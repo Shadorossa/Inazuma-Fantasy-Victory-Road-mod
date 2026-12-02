@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026940"
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x2C3D95DD, level = 15 },                        # Sleeping Dust
-  { move = 0x2A4E3349, level = 32 },                        # Heart Beat
-  { move = 0xBB21DDC9, level = 47 },                        # Trina Tumble
-]
+id = "lise_la_transe"
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00470 = 15  # Sleeping Dust
+who00930 = 32  # Heart Beat
+whd01240 = 47  # Trina Tumble
 
 [[edit.cards]]
-id = 0xE9172847  # DF/MF · fire
+id = "c05026940"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força compartilhada ardente[C]\\nPor cada colega 
 description.ja = "[CPASSIVE01]燃える共有の力[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热的共享之力[C]\\n场上每有1名「神秘」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱的共享之力[C]\\n場上每有1名「神秘」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026940"
+head = "_face/05_GO2/c05026940/c05026940.g4tx"
+hair = "#27221E"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

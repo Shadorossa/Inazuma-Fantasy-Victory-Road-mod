@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807180"  # Fortnum Pile
-moves = [
-  { move = 0xBD8A9EBE, level = 13 },                        # Infinite Wall
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0xEA12530F, level = 30 },                        # Double Rocket
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "fortnum_pile"  # Fortnum Pile
+
+[edit.moves]
+whk00230 = 13  # Infinite Wall
+whk00170 = 20  # Gigant Wall
+whk00350 = 30  # Double Rocket
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0x5D7BA416  # GK/FW · fire
+id = "c11807180"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 216, technique = 211, pressure = 190, physical = 224, intelligence = 203, agility = 234, freedom = 223 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate seco[C]\\nRemate [CPASSIVE01]+2%[C] para to
 description.ja = "[CPASSIVE01]鋭いキック[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]干脆射门[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]乾脆射門[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807180"
+head = "_face/11_VICTORY/c11807180/c11807180.g4tx"
+hair = "#3F5622"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

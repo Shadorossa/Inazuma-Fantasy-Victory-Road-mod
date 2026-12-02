@@ -1,0 +1,42 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Bracelet of Passion: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_mi0105901"
+passive = "item_eq_mi0105901"
+[edit.scale_stats]
+kick = 0
+control = -0.1429
+technique = 0
+pressure = 0.3571
+physical = 0
+intelligence = 0.5
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.add]]
+id = "item_eq_mi0105901"
+blocks = ["wears_eq_mi0105901", "on_duel_won", "tension_3"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_mi0105901"
+items = ["eq_mi0105901"]
+
+[[edit.embed.VRFW.Trigger]]
+id = "on_duel_won"
+on = "match:duel_won"
+by = "self"
+
+[[edit.embed.VRFW.Tension]]
+id = "tension_3"
+units = 3

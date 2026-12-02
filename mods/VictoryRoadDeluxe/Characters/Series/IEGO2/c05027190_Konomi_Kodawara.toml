@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027190"  # Konomi Kodawara
-moves = [
-  { move = 0x0BFD4D80, level = 2 },                         # Grand Slam
-  { move = 0x141046AB, level = 15 },                        # Overnight Fortress
-  { move = 0xAF150D21, level = 35 },                        # Swallow Counter
-  { move = 0x15138722, level = 56 },                        # Will-o'-the-Wisp Shot
-]
+id = "konomi_kodawara"  # Konomi Kodawara
+
+[edit.moves]
+who00700 = 2  # Grand Slam
+whd01080 = 15  # Overnight Fortress
+who01010 = 35  # Swallow Counter
+whs01590 = 56  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0xEA1660D7  # MF/DF · fire
+id = "c05027190"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Exemplo vivo de brasas[C]\\nPoder de [CPASSIVE01]d
 description.ja = "[CPASSIVE01]燠火の生きた手本[C]\\n「頭脳派」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]余烬的活榜样[C]\\n所有「智将」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼的活榜樣[C]\\n所有「智將」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027190"
+head = "_face/05_GO2/c05027190/c05027190.g4tx"
+hair = "#1A3D3F"
+face = "#C9966B"
+iris = "#9C2255"
+skin = "#C9966B"

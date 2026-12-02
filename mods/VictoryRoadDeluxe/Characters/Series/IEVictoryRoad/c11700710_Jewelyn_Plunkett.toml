@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700710"  # Jewelyn Plunkett
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "jewelyn_plunkett"  # Jewelyn Plunkett
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whd00900 = 20  # Mystic Mist
+whd00730 = 30  # Hunter's Net
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xE4B5E981  # DF/MF · forest
+id = "c11700710"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferro Forjado[C]\\nPor cada colega «Ilusionista»
 description.ja = "[CPASSIVE01]鍛鉄[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锻铁[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鍛鐵[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700710"
+head = "_face/11_VICTORY/c11700710/c11700710.g4tx"
+hair = "#9F9A7C"
+face = "#F4D0C4"
+iris = "#706262"
+skin = "#F4D0C4"

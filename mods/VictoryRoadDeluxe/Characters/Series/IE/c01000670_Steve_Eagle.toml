@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000670"  # Steve Eagle
-moves = [
-  { move = 0x1D4E888F, level = 1 },                         # Condor Dive
-  { move = 0x7B64F3D2, level = 20 },                        # Hawk Shot
-  { move = 0xC7A9BB3A, level = 32 },                        # Whirlwind Cut
-  { move = 0x4DDFEDE2, level = 71 },                        # Eagle Buster
-]
+id = "steve_eagle"  # Steve Eagle
+
+[edit.moves]
+whs00240 = 1  # Condor Dive
+whs00100 = 20  # Hawk Shot
+who00180 = 32  # Whirlwind Cut
+whs00720 = 71  # Eagle Buster
 
 [[edit.cards]]
-id = 0x62821416  # MF/FW · wind
+id = "c01000670"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 270, technique = 296, pressure = 143, physical = 192, intelligence = 219, agility = 180, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mergulho da águia[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]鷲の急降下[C]\\nピッチ上の[CPASSIVE01]野生中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]鹰之俯冲[C]\\n场上每有1名[CPASSIVE01]野生[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鷹之俯衝[C]\\n場上每有1名[CPASSIVE01]野生[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000670"
+head = "_face/01_IE1/c01000670/c01000670.g4tx"
+hair = "#D5CDB1"
+face = "#BD944A"
+iris = "#8F8760"
+skin = "#BD944A"

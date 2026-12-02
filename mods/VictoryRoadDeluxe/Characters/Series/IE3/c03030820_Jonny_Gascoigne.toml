@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030820"  # Jonny Gascoigne
-moves = [
-  { move = 0x2FB941B3, level = 1 },                         # Stone Prison
-  { move = 0x637C031A, level = 1 },                         # No Escape
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0xACAC21CE, level = 63 },                        # Fake Ball
-]
+id = "jonny_gascoigne"  # Jonny Gascoigne
+
+[edit.moves]
+whd00670 = 1  # Stone Prison
+whd00400 = 1  # No Escape
+who00070 = 29  # Scorching Tackle
+whd00080 = 63  # Fake Ball
 
 [[edit.cards]]
-id = 0xC554A6A0  # DF/MF · forest
+id = "c03030820"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 207, technique = 224, pressure = 252, physical = 255, intelligence = 319, agility = 215, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Prisão de pedra[C]\\nPor cada adversário «Veloc
 description.ja = "[CPASSIVE01]石の牢獄[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]石之牢笼[C]\\n场上每有1名「速度型」的对手：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]石之牢籠[C]\\n場上每有1名「速度型」的對手：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030820"
+head = "_face/03_IE3/c03030820/c03030820.g4tx"
+hair = "#CEB58A"
+face = "#CDB48C"
+iris = "#000000"
+skin = "#CEB58A"

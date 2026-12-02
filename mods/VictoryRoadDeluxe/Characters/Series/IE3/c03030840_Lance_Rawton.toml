@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030840"  # Lance Rawton
-moves = [
-  { move = 0x2FB941B3, level = 1 },                         # Stone Prison
-  { move = 0x60397CCA, level = 21 },                        # Cross Drive
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x3A3634AD, level = 60 },                        # Excalibur
-]
+id = "lance_rawton"  # Lance Rawton
+
+[edit.moves]
+whd00670 = 1  # Stone Prison
+whs00210 = 21  # Cross Drive
+whd00400 = 30  # No Escape
+whs00970 = 60  # Excalibur
 
 [[edit.cards]]
-id = 0x930E0126  # DF/FW · wind
+id = "c03030840"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 181, technique = 181, pressure = 212, physical = 251, intelligence = 250, agility = 217, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Lança em riste[C]\\nNas bolas paradas da sua equi
 description.ja = "[CPASSIVE01]槍を構えて[C]\\n自チームのセットプレー：[CR]クロスドライブ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]长枪在握[C]\\n己方定位球时：[CR]十字冲击[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]長槍在握[C]\\n己方定位球時：[CR]十字衝擊[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030840"
+head = "_face/03_IE3/c03030840/c03030840.g4tx"
+hair = "#B7B7A3"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

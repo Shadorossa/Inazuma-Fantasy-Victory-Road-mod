@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712080"  # Chaunce Gambell
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "chaunce_gambell"  # Chaunce Gambell
+
+[edit.moves]
+whd00010 = 1  # The Wall
+who00870 = 20  # Acrobatic Keep
+who00840 = 30  # Rising Dragon
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xA751A576  # MF/GK · mountain
+id = "c11712080"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Precisão de relógio[C]\\nTécnica [CPASSIVE01]+3
 description.ja = "[CPASSIVE01]時計仕掛けの精度[C]\\nチーム全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]钟表般精准[C]\\n全队技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]鐘錶般精準[C]\\n全隊技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712080"
+head = "_face/11_VICTORY/c11712080/c11712080.g4tx"
+hair = "#C1A3AD"
+face = "#FDC0A1"
+iris = "#786169"
+skin = "#FDC0A1"

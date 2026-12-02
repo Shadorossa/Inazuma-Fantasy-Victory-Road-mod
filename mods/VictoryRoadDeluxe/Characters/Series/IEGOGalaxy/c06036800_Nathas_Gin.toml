@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036800"  # Nathas Gin
-moves = [
-  { move = 0xB0BC314A, level = 1 },                         # Spin Meister
-  { move = 0x7C6D5B0E, level = 16 },                        # Astro Break
-  { move = 0x0C08B663, level = 33 },                        # Doom Dive Drive
-  { move = 0x7FE98F60, level = 46 },                        # Ganymede Ray
-]
+id = "nathas_gin"  # Nathas Gin
+
+[edit.moves]
+whs01950 = 1  # Spin Meister
+whs00500 = 16  # Astro Break
+whs01580 = 33  # Doom Dive Drive
+whs00700 = 46  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x8031B459  # FW/MF · forest
+id = "c06036800"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 265, technique = 184, pressure = 247, physical = 208, intelligence = 257, agility = 196, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036800"
+head = "_face/06_GO3/c06036800/c06036800.g4tx"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

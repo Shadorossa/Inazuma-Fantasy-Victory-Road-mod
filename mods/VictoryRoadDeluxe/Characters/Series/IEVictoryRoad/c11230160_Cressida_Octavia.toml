@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230160"  # Cressida Octavia
-moves = [
-  { move = 0x768AB9C5, level = 13 },                        # Frosticle
-  { move = 0x016DEA27, level = 20 },                        # Accelerator Gears
-  { move = 0xF94FAAA7, level = 30 },                        # Decoy Deploy
-  { move = 0xB0F8060A, level = 38 },                        # Ozone Flayer
-]
+id = "cressida_octavia"  # Cressida Octavia
+
+[edit.moves]
+who00750 = 13  # Frosticle
+whs02090 = 20  # Accelerator Gears
+who01070 = 30  # Decoy Deploy
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xB814E897  # FW/MF · mountain
+id = "c11230160"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Geada na Corrida[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]疾走に宿る霜[C]\\n[CPASSIVE01]ゲートキーパーズ[C]の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]步伐中的寒霜[C]\\n[CPASSIVE01]守门人[C]的队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]步伐中的寒霜[C]\\n[CPASSIVE01]守關者[C]的隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230160"
+head = "_face/11_VICTORY/c11230160/c11230160.g4tx"
+hair = "#AB8175"
+face = "#FEDACA"
+iris = "#6EB1CB"
+skin = "#FFDACA"

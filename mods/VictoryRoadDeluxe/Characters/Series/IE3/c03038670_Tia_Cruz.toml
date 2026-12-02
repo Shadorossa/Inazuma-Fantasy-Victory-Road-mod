@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038670"  # Tia Cruz
-moves = [
-  { move = 0x13D845C9, level = 10 },                        # Samba Strike
-  { move = 0xEFFC6FA8, level = 21 },                        # Warhead
-  { move = 0xAF28F5A0, level = 32 },                        # The Tower
-  { move = 0x90CD25B4, level = 49 },                        # Supernatural Strike
-]
+id = "tia_cruz"  # Tia Cruz
+
+[edit.moves]
+whs01090 = 10  # Samba Strike
+whs01530 = 21  # Warhead
+whd00280 = 32  # The Tower
+whs01660 = 49  # Supernatural Strike
 
 [[edit.cards]]
-id = 0x77095700  # FW/DF · wind
+id = "c03038670"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 246, technique = 227, pressure = 197, physical = 178, intelligence = 207, agility = 194, freedom = 247 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Voo do vento[C]\\nPoder de [CPASSIVE01]remate enca
 description.ja = "[CPASSIVE01]風の飛翔[C]\\n風属性の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之飞翔[C]\\n所有风属性的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之飛翔[C]\\n所有風屬性的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038670"
+head = "_face/03_IE3/c03038670/c03038670.g4tx"
+hair = "#C0CEB5"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

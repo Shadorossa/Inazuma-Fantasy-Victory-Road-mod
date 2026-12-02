@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012010"  # Troi Dryer
-moves = [
-  { move = 0x5DA7EA06, level = 16 },                        # Boomerang Bluff
-  { move = 0x05567847, level = 26 },                        # Runaway Train
-  { move = 0xCABBA212, level = 29 },                        # Menacing Glare
-  { move = 0x7F15DC5F, level = 65 },                        # Desert Drift
-]
+id = "troi_dryer"  # Troi Dryer
+
+[edit.moves]
+who00760 = 16  # Boomerang Bluff
+whd00740 = 26  # Runaway Train
+who01150 = 29  # Menacing Glare
+who01180 = 65  # Desert Drift
 
 [[edit.cards]]
-id = 0xF50401BE  # DF/MF · mountain
+id = "c04012010"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 223, technique = 211, pressure = 208, physical = 235, intelligence = 281, agility = 144, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012010"
+head = "_face/04_GO1/c04012010/c04012010.g4tx"
+hair = "#B9363F"
+face = "#F9EAD0"
+iris = "#9B8295"
+skin = "#F9EAD0"

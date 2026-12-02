@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007720"  # Teagen Brewer
-moves = [
-  { move = 0x5643C944, level = 9 },                         # Killer Slide
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x7D6E9A87, level = 26 },                        # The Wall
-  { move = 0x485150D9, level = 50 },                        # Body Shield
-]
+id = "teagen_brewer"  # Teagen Brewer
+
+[edit.moves]
+whd00020 = 9  # Killer Slide
+whd00110 = 13  # Horn Train
+whd00010 = 26  # The Wall
+whd00430 = 50  # Body Shield
 
 [[edit.cards]]
-id = 0x83E0B2DD  # DF/GK · forest
+id = "c01007720"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 181, technique = 153, pressure = 251, physical = 216, intelligence = 236, agility = 188, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso acelerado[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]加速した拍子[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]加速节拍[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]加速節拍[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007720"
+head = "_face/01_IE1/c01007720/c01007720.g4tx"
+hair = "#CAC5A5"
+face = "#CC9753"
+iris = "#000000"
+skin = "#CC9753"

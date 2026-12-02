@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008920"  # Jacky Lantern
-moves = [
-  { move = 0x44E1A25A, level = 16 },                        # Pressure Punch
-  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
-  { move = 0xA7157B91, level = 24 },                        # Power Shield
-  { move = 0x5B3151F0, level = 33 },                        # Nitro Slap
-]
+id = "jacky_lantern"  # Jacky Lantern
+
+[edit.moves]
+whk00090 = 16  # Pressure Punch
+whk00110 = 16  # Toughness Block
+whk00020 = 24  # Power Shield
+whk00580 = 33  # Nitro Slap
 
 [[edit.cards]]
-id = 0xD11D8F81  # GK/DF · fire
+id = "c01008920"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 197, technique = 167, pressure = 244, physical = 189, intelligence = 204, agility = 231, freedom = 400 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fôlego valente[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]勇敢な息吹[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]勇敢气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]勇敢氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008920"
+head = "_face/01_IE1/c01008920/c01008920.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

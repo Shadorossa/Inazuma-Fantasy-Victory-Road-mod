@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023160"  # Sid Safehouse
-moves = [
-  { move = 0x5405771D, level = 16 },                        # Supreme Spin
-  { move = 0x65B7C1F1, level = 20 },                        # Sumo Stomp
-  { move = 0x1E0BF75F, level = 20 },                        # Mega Wall
-  { move = 0x485150D9, level = 59 },                        # Body Shield
-]
+id = "sid_safehouse"  # Sid Safehouse
+
+[edit.moves]
+whd00320 = 16  # Supreme Spin
+whd00100 = 20  # Sumo Stomp
+whd00450 = 20  # Mega Wall
+whd00430 = 59  # Body Shield
 
 [[edit.cards]]
-id = 0x274BD5C1  # DF/GK · fire
+id = "c02023160"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 174, technique = 167, pressure = 246, physical = 271, intelligence = 262, agility = 225, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Câmara blindada[C]\\nPor cada colega com uma supe
 description.ja = "[CPASSIVE01]金庫室[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]保险库[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]击球[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]保險庫[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023160"
+head = "_face/02_IE2/c02023160/c02023160.g4tx"
+hair = "#B2BEC4"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

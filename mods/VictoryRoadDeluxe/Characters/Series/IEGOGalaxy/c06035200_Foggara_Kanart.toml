@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035200"  # Foggara Kanart
-moves = [
-  { move = 0x81FC5E34, level = 1 },                         # Driving Header
-  { move = 0xBA221C40, level = 23 },                        # Dragon's Tail
-  { move = 0x9FEEC7A9, level = 35 },                        # Gigaton Head
-  { move = 0x1876DB66, level = 54 },                        # Disaster Strike
-]
+id = "foggara_kanart"  # Foggara Kanart
+
+[edit.moves]
+whs02460 = 1  # Driving Header
+whs01750 = 23  # Dragon's Tail
+whs02070 = 35  # Gigaton Head
+whs02080 = 54  # Disaster Strike
 
 [[edit.cards]]
-id = 0x9F139E61  # FW/MF · mountain
+id = "c06035200"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 239, technique = 227, pressure = 223, physical = 207, intelligence = 227, agility = 201, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra ventos e marés[C]\\nSe estiver a perder:\\
 description.ja = "[CPASSIVE01]逆境に抗え[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆风破浪[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆風破浪[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035200"
+head = "_face/06_GO3/c06035200/c06035200.g4tx"
+hair = "#94B1AB"
+face = "#C77454"
+iris = "#5C5064"
+skin = "#C77354"

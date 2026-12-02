@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015130"  # Faye Ted
-moves = [
-  { move = 0x12E67CC1, level = 4 },                         # Future Eye
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0x9B916289, level = 30 },                        # Jurassic Jaws
-  { move = 0x1F7F73BA, level = 46 },                        # Bicycle Slash
-]
+id = "faye_ted"  # Faye Ted
+
+[edit.moves]
+who00710 = 4  # Future Eye
+who00680 = 22  # Log Roll
+whs01960 = 30  # Jurassic Jaws
+whs02480 = 46  # Bicycle Slash
 
 [[edit.cards]]
-id = 0x5B2731B2  # MF/FW · mountain
+id = "c04015130"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 230, technique = 321, pressure = 211, physical = 232, intelligence = 232, agility = 159, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015130"
+head = "_face/04_GO1/c04015130/c04015130.g4tx"
+hair = "#F6EFCA"
+face = "#C9956B"
+iris = "#40B6D3"
+skin = "#C9956B"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023250"  # Sean Snowfield
 birthday = { month = 11, day = 28 }
-moves = [
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x3069B219, level = 29 },                        # Super Sumo Stomp
-  { move = 0xD8794890, level = 29 },                        # Kangaroo Kick
-  { move = 0x67F17FA8, level = 52 },                        # Mega Quake
-]
+
+[edit.moves]
+whd00220 = 1  # About Face
+whd00360 = 29  # Super Sumo Stomp
+who00490 = 29  # Kangaroo Kick
+whd00200 = 52  # Mega Quake
 
 [[edit.cards]]
-id = 0x0E20385B  # MF/DF · mountain
+id = "c02023250"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 211, technique = 200, pressure = 250, physical = 209, intelligence = 248, agility = 230, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sumo dos cumes[C]\\nCom um aliado de [CPASSIVE01]E
 description.ja = "[CPASSIVE01]山頂の相撲[C]\\n[CPASSIVE01]白恋中[C]の味方がピッチにいる間：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山巅相扑[C]\\n场上有[CPASSIVE01]白恋[C]的队友时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山巔相撲[C]\\n場上有[CPASSIVE01]白戀[C]的隊友時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023250"
+head = "_face/02_IE2/c02023250/c02023250.g4tx"
+hair = "#D36C67"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

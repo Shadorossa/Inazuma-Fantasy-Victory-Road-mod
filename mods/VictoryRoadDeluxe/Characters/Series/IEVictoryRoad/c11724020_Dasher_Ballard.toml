@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724020"  # Dasher Ballard
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x4E5B398C, level = 20 },                        # Acrobat Bomber
-  { move = 0x8B90AAAC, level = 30 },                        # Fortissimo
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "dasher_ballard"  # Dasher Ballard
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whs00520 = 20  # Acrobat Bomber
+whs01570 = 30  # Fortissimo
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x3F7568F0  # FW/MF · forest
+id = "c11724020"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salto de dupla falta[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]ダブルフォルトの跳躍[C]\\nピッチ上の[CPASSIVE01]テニス部[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双误之跃[C]\\n场上每有1名[CPASSIVE01]网球社[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙誤之躍[C]\\n場上每有1名[CPASSIVE01]網球社[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724020"
+head = "_face/11_VICTORY/c11724020/c11724020.g4tx"
+hair = "#EAF49E"
+face = "#FECBB8"
+iris = "#6A94A4"
+skin = "#FECBB8"

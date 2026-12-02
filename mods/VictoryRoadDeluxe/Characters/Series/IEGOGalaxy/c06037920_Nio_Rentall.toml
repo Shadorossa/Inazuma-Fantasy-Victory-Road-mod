@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037920"  # Nio Rentall
-moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x2296A01A, level = 13 },                        # Southern Cross
-  { move = 0x828A53C8, level = 27 },                        # Plasma Ball
-  { move = 0x1EBD198D, level = 63 },                        # Magic Amp
-]
+id = "nio_rentall"  # Nio Rentall
+
+[edit.moves]
+whs02330 = 1  # Double Helix
+who00430 = 13  # Southern Cross
+whs01970 = 27  # Plasma Ball
+whs02580 = 63  # Magic Amp
 
 [[edit.cards]]
-id = 0x0B79DB89  # FW/MF · forest
+id = "c06037920"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate da floresta[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]森のシュート[C]\\n林属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]森之射门[C]\\n所有林属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]森之射門[C]\\n所有林屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037920"
+head = "_face/06_GO3/c06037920/c06037920.g4tx"
+hair = "#44537E"
+face = "#E7E7E7"
+iris = "#000000"
+skin = "#E7E7E7"

@@ -1,5 +1,5 @@
 -- The event the game plays now (a pre-match scene, a technique cut-in): read it, name it, run it to its end.
--- Structs in Match/Prematch/prematch.toml; used by prematch_skip.lua and cutin_skip.lua.
+-- Structs in Match/Prematch/Patches/prematch.toml; used by prematch_skip.lua and cutin_skip.lua.
 local running_event = {}
 
 -- The event manager holds its slots from its own address, one every SLOT_SIZE bytes (BasicQOL.EventSlot size).

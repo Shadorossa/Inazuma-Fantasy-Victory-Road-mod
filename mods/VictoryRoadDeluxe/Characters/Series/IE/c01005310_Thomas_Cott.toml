@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005310"  # Thomas Cott
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x94E17324, level = 11 },                        # Tornado Catch
-  { move = 0xC0FD6AFB, level = 27 },                        # Fireball Head
-  { move = 0x8FBCFC3C, level = 40 },                        # Blazing Knuckle
-]
+id = "thomas_cott"  # Thomas Cott
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00100 = 11  # Tornado Catch
+whk00260 = 27  # Fireball Head
+whk00210 = 40  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x05CD8149  # GK/DF · wind
+id = "c01005310"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 208, technique = 186, pressure = 198, physical = 236, intelligence = 190, agility = 239, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo sólido[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]堅牢な盾[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚实盾牌[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅實盾牌[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005310"
+head = "_face/01_IE1/c01005310/c01005310.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

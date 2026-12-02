@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005370"  # Nester Damus
-moves = [
-  { move = 0x94E17324, level = 8 },                         # Tornado Catch
-  { move = 0x4523C86D, level = 16 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 28 },                        # Wood Chopper
-  { move = 0xF08DB620, level = 37 },                        # Whirlwind
-]
+id = "nester_damus"  # Nester Damus
+
+[edit.moves]
+whk00100 = 8  # Tornado Catch
+whk00190 = 16  # Killer Blade
+whk00130 = 28  # Wood Chopper
+whk00140 = 37  # Whirlwind
 
 [[edit.cards]]
-id = 0x539726CF  # GK/DF · wind
+id = "c01005370"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 223, technique = 219, pressure = 201, physical = 211, intelligence = 219, agility = 236, freedom = 339 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza segura[C]\\nCom um colega guarda-redes d
 description.ja = "[CPASSIVE01]確実な要害[C]\\n風属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥要塞[C]\\n场上有风属性的门将的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥要塞[C]\\n場上有風屬性的門將的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005370"
+head = "_face/01_IE1/c01005370/c01005370.g4tx"
+hair = "#DAD7A0"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

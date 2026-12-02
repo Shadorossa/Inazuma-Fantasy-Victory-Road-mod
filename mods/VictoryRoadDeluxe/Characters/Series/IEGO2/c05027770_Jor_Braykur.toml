@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027770"  # Jor Braykur
-moves = [
-  { move = 0x05567847, level = 2 },                         # Runaway Train
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x414BA9BD, level = 31 },                        # Pincer Pinch
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "jor_braykur"  # Jor Braykur
+
+[edit.moves]
+whd00740 = 2  # Runaway Train
+whd00820 = 20  # Slice and Dice
+whd00830 = 31  # Pincer Pinch
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x701831EB  # DF/MF · fire
+id = "c05027770"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 166, technique = 127, pressure = 228, physical = 297, intelligence = 203, agility = 209, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência ardente[C]\\nQuando um colega «Muralha
 description.ja = "[CPASSIVE01]燃える好調[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炽热连势[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]熾熱連勢[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027770"
+head = "_face/05_GO2/c05027770/c05027770.g4tx"
+hair = ""
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

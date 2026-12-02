@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060030"  # Terry Stronger
-moves = [
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x520F1E48, level = 30 },                        # Psycho Shot
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+whs00180 = 30  # Patriot Shot
+whs00230 = 30  # Psycho Shot
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0xEEF36D3A  # DF/FW · fire
+id = "c07060030"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 184, technique = 170, pressure = 239, physical = 203, intelligence = 250, agility = 177, freedom = 271 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Plano de assalto[C]\\nSe estiver a perder:\\npoder
 description.ja = "[CPASSIVE01]突撃計画[C]\\nビハインド中：\\nチーム全員の[CR]スーパースキャン[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]突击计划[C]\\n落后时：全队[CR]超级扫描[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]突擊計畫[C]\\n落後時：全隊[CR]超級掃描[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060030"
+head = "_face/07_ARES/c07060030/c07060030.g4tx"
+hair = "#682D1D"
+face = "#E4A77B"
+iris = "#353535"
+skin = "#E4A77B"

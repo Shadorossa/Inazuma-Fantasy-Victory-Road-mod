@@ -1,0 +1,106 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Armadurizados (cs_05, 3DS team 12B95316; template tm_cro_legend_GO2_01)
+[[add]]
+based_on = "tm_cro_legend_GO2_01"
+level = 119
+series = "GO2"
+kit = { home = "ARES_teikoku", flip = true }  # Royal Kit (Ares) worn with its away model: the closest Victory Road kit to the original Tanren Wear (research/build/taisen_route_kits.tsv).
+formation = "f_gar"  # F-Gar (F-Gar)
+roster = "exact"
+name = { all = "All Armoured", es = "Armadurizados", ja = "オールアームズ" }
+short = { all = "All Armoured", es = "Armadurizados", ja = "オールアームズ" }
+emblem = "VictoryRoadDeluxe.cs_truth_m06"
+
+[[add.member]]
+player = "c05021010"  # Norimaru Gazen
+number = 1
+moves = { whk01080 = 1, whk01070 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c05021830"  # Ayt Bee
+number = 2
+moves = { whd01110 = 1, whd00820 = 1, who00680 = 1, whd00980 = 1 }
+
+[[add.member]]
+player = "c05020140"  # Goldie Lemmon
+number = 3
+moves = { whd01060 = 1, whs02240 = 1, who00810 = 1 }
+
+[[add.member]]
+player = "c04000030"  # Gabriel Garcia
+number = 4
+moves = { whd00900 = 1, who00430 = 1, whd01020 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c05020460"  # Lima
+number = 5
+moves = { who00940 = 1, who00960 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c05023050"  # Yurkeh
+number = 6
+moves = { who00740 = 1, whs01070 = 1 }
+
+[[add.member]]
+player = "c05023260"  # Katya Felis
+number = 7
+moves = { who00980 = 1, whd01070 = 1, whs02060 = 1 }
+
+[[add.member]]
+player = "c05022710"  # Garreau
+number = 8
+moves = { whs00650 = 1, whd00820 = 1, who00780 = 1 }
+
+[[add.member]]
+player = "c05021910"  # Ough Cee
+number = 9
+moves = { whs02120 = 1, whs01470 = 1, whs01510 = 1, whs01180 = 1 }
+
+[[add.member]]
+player = "c05023110"  # Yuh
+number = 10
+moves = { whs00600 = 1, who01070 = 1, whd00240 = 1 }
+
+[[add.member]]
+player = "c05023310"  # Kyon Canis
+number = 11
+moves = { whs01400 = 1, who00940 = 1, whs01710 = 1 }
+
+[[add.member]]
+player = "c05022610"  # Feduhm
+number = 12
+moves = { whk01130 = 1, whk00830 = 1, whk00020 = 1 }
+
+[[add.member]]
+player = "c05022620"  # Tsync
+number = 13
+moves = { whd00820 = 1, who00670 = 1 }
+
+[[add.member]]
+player = "c05023230"  # Djung Hamstah
+number = 14
+moves = { whd01140 = 1, whd01000 = 1, who00960 = 1 }
+
+[[add.member]]
+player = "c05022860"  # Tzeikh
+number = 15
+moves = { who01070 = 1, whd00970 = 1, who00870 = 1 }
+
+[[add.member]]
+player = "c05023100"  # Dekih
+number = 16
+moves = { whs02330 = 1, who00960 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "cs_truth_m06"
+card_moves = 4

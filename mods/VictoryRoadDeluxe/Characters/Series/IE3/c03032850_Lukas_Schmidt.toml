@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032850"  # Lukas Schmidt
-moves = [
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0x7CACF0B0, level = 26 },                        # Horn Train
-  { move = 0x1C8CE2B8, level = 62 },                        # God Knows
-]
+id = "lukas_schmidt"  # Lukas Schmidt
+
+[edit.moves]
+who00510 = 1  # Bewilder Blast
+whd00630 = 1  # Power Charge
+whd00110 = 26  # Horn Train
+whs00340 = 62  # God Knows
 
 [[edit.cards]]
-id = 0x201CF8EC  # DF/MF · mountain
+id = "c03032850"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 203, technique = 216, pressure = 232, physical = 250, intelligence = 296, agility = 236, freedom = 213 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Trem de carga[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]貨物列車[C]\\n[CPASSIVE01]ブロッケンボーグ[C]の味方のブロック成功時：\\nフィジカル[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]货运列车[C]\\n[CPASSIVE01]布罗肯堡[C]的队友拦截成功时：体格[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]貨運列車[C]\\n[CPASSIVE01]布洛肯要塞[C]的隊友攔截成功時：體格[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032850"
+head = "_face/03_IE3/c03032850/c03032850.g4tx"
+hair = "#D6D8E0"
+face = "#FFE0B3"
+iris = "#458BC7"
+skin = "#FFE0B3"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020110"  # Mama Sigdale
-moves = [
-  { move = 0x609ABAAB, level = 13 },                        # Sacred Embrace
-  { move = 0xED1BFBD3, level = 20 },                        # Fingers of Gaia
-  { move = 0x8C382852, level = 30 },                        # God Hand
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-]
+id = "mama_sigdale"  # Mama Sigdale
+
+[edit.moves]
+whk10080 = 13  # Sacred Embrace
+whk00750 = 20  # Fingers of Gaia
+whk00010 = 30  # God Hand
+whk00550 = 38  # God Catch
 
 [[edit.cards]]
-id = 0x87FDF6EB  # GK/MF · mountain
+id = "c11020110"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 197, technique = 181, pressure = 244, physical = 265, intelligence = 232, agility = 250, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Abraço sagrado[C]\\nPoder dos remates que sofre d
 description.ja = "[CPASSIVE01]聖なる抱擁[C]\\n「ストライカー」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]神圣拥抱[C]\\n所受「射手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]神聖擁抱[C]\\n所受「射手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020110"
+head = "_face/11_VICTORY/c11020110/c11020110.g4tx"
+hair = "#458C7D"
+face = "#D3A898"
+iris = "#0B1E25"
+skin = "#D3A898"

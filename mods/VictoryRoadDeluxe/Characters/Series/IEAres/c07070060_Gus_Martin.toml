@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070060"  # Gus Martin
 birthday = { month = 5, day = 10 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00010 = 20  # Clone Faker
+who00500 = 30  # Heel Drop
+who00630 = 38  # Ultra Moon
 
 [[edit.cards]]
-id = 0xAEE4B0CF  # DF/MF · forest
+id = "c07070060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Duplo de sombra[C]\\nQuando um adversário de [CPA
 description.ja = "[CPASSIVE01]影の替え玉[C]\\n[CPASSIVE01]雷門中[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]影之替身[C]\\n[CPASSIVE01]雷门中学[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]影之替身[C]\\n[CPASSIVE01]雷門中學[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070060"
+head = "_face/01_IE1/c01000250/c01000250.g4tx"
+hair = "#5F4012"
+face = "#FDC7A1"
+iris = ""
+skin = "#FCC7A1"

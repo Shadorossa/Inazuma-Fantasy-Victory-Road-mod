@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021030"  # Gigs
-moves = [
-  { move = 0x6633159F, level = 20 },                        # Gravitation
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x3069B219, level = 38 },                        # Super Sumo Stomp
-  { move = 0x10A0C298, level = 46 },                        # Warp Drive
-]
+id = "gigs"  # Gigs
+
+[edit.moves]
+whd00300 = 20  # Gravitation
+whd00040 = 30  # Earthquake
+whd00360 = 38  # Super Sumo Stomp
+who00410 = 46  # Warp Drive
 
 [[edit.cards]]
-id = 0xF1F78338  # DF/MF · fire
+id = "c02021030"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 196, technique = 194, pressure = 235, physical = 242, intelligence = 281, agility = 200, freedom = 234 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Pisão gravitacional[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]重力ストンプ[C]\\n「野獣」の相手がボール保持中：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]重力践踏[C]\\n「野兽」的对手持球时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]重力踐踏[C]\\n「野獸」的對手持球時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021030"
+head = "_face/02_IE2/c02021030/c02021030.g4tx"
+hair = "#9F1A1A"
+face = "#E19084"
+iris = ""
+skin = "#E19084"

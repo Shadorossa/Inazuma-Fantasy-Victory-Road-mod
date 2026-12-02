@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036350"  # Inke Marks
-moves = [
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0xE9968761, level = 45 },                        # Rocket Kobushi
-  { move = 0xECD991E4, level = 63 },                        # The Stinger
-]
+id = "inke_marks"  # Inke Marks
+
+[edit.moves]
+whk00530 = 20  # God Hand X
+whk00120 = 38  # Full Power Shield
+whk00150 = 45  # Rocket Kobushi
+whk00650 = 63  # The Stinger
 
 [[edit.cards]]
-id = 0xA32B805A  # GK/DF · fire
+id = "c03036350"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]炎の城壁[C]\\n火属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰城墙[C]\\n所有火属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰城牆[C]\\n所有火屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036350"
+head = "_face/03_IE3/c03036350/c03036350.g4tx"
+hair = "#93C44E"
+face = "#FFE1B2"
+iris = "#8C2902"
+skin = "#FFE1B2"

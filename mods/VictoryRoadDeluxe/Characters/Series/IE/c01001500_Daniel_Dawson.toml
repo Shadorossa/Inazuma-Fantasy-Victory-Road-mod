@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001500"  # Daniel Dawson
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0x0455B9CE, level = 1 },                         # Run Ball Run
-  { move = 0x2EBA803A, level = 42 },                        # Dirt Ball
-  { move = 0x029E7B25, level = 55 },                        # Gaia Break
-]
+id = "daniel_dawson"  # Daniel Dawson
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+whs00250 = 1  # Run Ball Run
+whs00360 = 42  # Dirt Ball
+whs00750 = 55  # Gaia Break
 
 [[edit.cards]]
-id = 0x97395BED  # MF/FW · wind
+id = "c01001500"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 221, technique = 219, pressure = 251, physical = 174, intelligence = 261, agility = 197, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Túnel compartilhado[C]\\nQuando um colega ganha c
 description.ja = "[CPASSIVE01]共有のトンネル[C]\\n味方の[CR]モグラフェイント[C]の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]共用隧道[C]\\n队友的[CR]鼹鼠遁地[C]成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]共用隧道[C]\\n隊友的[CR]鼴鼠遁地[C]成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001500"
+head = "_face/01_IE1/c01001500/c01001500.g4tx"
+hair = "#886A38"
+face = "#E7B06D"
+iris = "#000000"
+skin = "#E7B06D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220350"  # Crysis Murdok
-moves = [
-  { move = 0x07704782, level = 13 },                        # Rejection
-  { move = 0x49F3BB72, level = 20 },                        # Psychlone
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-]
+
+[edit.moves]
+whk01130 = 13  # Rejection
+whk01040 = 20  # Psychlone
+whk01020 = 30  # Negative Feedback
+who01010 = 30  # Swallow Counter
 
 [[edit.cards]]
-id = 0xADDD468A  # GK/FW · fire
+id = "c11220350"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 205, technique = 213, pressure = 203, physical = 257, intelligence = 216, agility = 238, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muro que Repele[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]跳ね返す壁[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]拒敌之墙[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]拒敵之牆[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220350"
+head = "_face/11_VICTORY/c11220350/c11220350.g4tx"
+hair = "#C59D9D"
+face = "#FDC7A1"
+iris = "#FF7BE8"
+skin = "#FDC7A1"

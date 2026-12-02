@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11901080"  # Chester Horse Sr
-moves = [
-  { move = 0x2D9F7E76, level = 1 },                         # Breath Taker
-  { move = 0xEBD03938, level = 3 },                         # Utter Gutsiness Catch
-  { move = 0xE546F47E, level = 14 },                        # Dust Devil
-  { move = 0xD471DE6C, level = 45 },                        # Snakebite
-]
+
+[edit.moves]
+whk01000 = 1  # Breath Taker
+whk00250 = 3  # Utter Gutsiness Catch
+whk01080 = 14  # Dust Devil
+whk00870 = 45  # Snakebite
 
 [[edit.cards]]
-id = 0xB28E4258  # GK/DF · mountain
+id = "c11901080"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 213, technique = 146, pressure = 216, physical = 240, intelligence = 221, agility = 258, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da família[C]\\nPoder de [CPASSIVE01]bloq
 description.ja = "[CPASSIVE01]家族の城壁[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]家族城墙[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]家族城牆[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11901080"
+head = "_face/11_VICTORY/c11901080/c11901080.g4tx"
+hair = "#806959"
+face = "#D5975E"
+iris = ""
+skin = "#D5975E"

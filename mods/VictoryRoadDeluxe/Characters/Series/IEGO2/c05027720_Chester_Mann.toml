@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027720"  # Chester Mann
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0x50E88A33, level = 20 },                        # Fist Beam
-  { move = 0xB01D1B68, level = 23 },                        # Power Spike
-  { move = 0xA7157B91, level = 28 },                        # Power Shield
-]
+id = "chester_mann"  # Chester Mann
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk01050 = 20  # Fist Beam
+whk00830 = 23  # Power Spike
+whk00020 = 28  # Power Shield
 
 [[edit.cards]]
-id = 0x0D6FC5AE  # GK/MF · fire
+id = "c05027720"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Orgulho da casa[C]\\nQuando um colega da sua próp
 description.ja = "[CPASSIVE01]我が家の誇り[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]主场骄傲[C]\\n同队的队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]主場驕傲[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027720"
+head = "_face/05_GO2/c05027720/c05027720.g4tx"
+hair = "#E6DFC2"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

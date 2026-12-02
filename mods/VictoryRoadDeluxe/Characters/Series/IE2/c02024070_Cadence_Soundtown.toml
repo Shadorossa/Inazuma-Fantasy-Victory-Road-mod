@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024070"  # Cadence Soundtown
-moves = [
-  { move = 0x7A67325B, level = 1 },                         # Flame Dance
-  { move = 0x3EC287DE, level = 33 },                        # Bubble Gum
-  { move = 0x47380F29, level = 40 },                        # Echo Ball
-  { move = 0x13D845C9, level = 62 },                        # Samba Strike
-]
+
+[edit.moves]
+whd00410 = 1  # Flame Dance
+who00320 = 33  # Bubble Gum
+who00570 = 40  # Echo Ball
+whs01090 = 62  # Samba Strike
 
 [[edit.cards]]
-id = 0xA245B60E  # MF/DF · forest
+id = "c02024070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de samba[C]\\nTempo de recarga [CPASSIVE01]-
 description.ja = "[CPASSIVE01]サンバのリズム[C]\\n「アクロバット」の味方全員のリキャスト時間[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]桑巴节奏[C]\\n所有「杂技型」的队友的冷却时间[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]森巴節奏[C]\\n所有「雜技型」的隊友的冷卻時間[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024070"
+head = "_face/02_IE2/c02024070/c02024070.g4tx"
+hair = "#6AB1B3"
+face = "#FFC988"
+iris = "#87225E"
+skin = "#FFC988"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902250"  # Tytan
-moves = [
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x00196EC2, level = 40 },                        # Earthquake
-  { move = 0x28B0E96F, level = 46 },                        # Heavy Mettle
-  { move = 0x7BA5586C, level = 65 },                        # Mad Express
-]
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+whd00040 = 40  # Earthquake
+whd00270 = 46  # Heavy Mettle
+whd00510 = 65  # Mad Express
 
 [[edit.cards]]
-id = 0x16114795  # DF/MF · mountain
+id = "c11902250"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Titã de aço[C]\\nPor cada colega «Fera» em cam
 description.ja = "[CPASSIVE01]鋼のタイタン[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]钢铁泰坦[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵泰坦[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902250"
+head = "_face/11_VICTORY/c11902250/c11902250.g4tx"
+hair = "#905470"
+face = "#EDB991"
+iris = ""
+skin = "#ECB990"

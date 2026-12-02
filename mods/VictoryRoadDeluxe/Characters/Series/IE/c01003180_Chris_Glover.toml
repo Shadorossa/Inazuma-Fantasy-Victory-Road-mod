@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003180"  # Chris Glover
-moves = [
-  { move = 0x0F703132, level = 12 },                        # Black Magic
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x70417B2E, level = 21 },                        # Deceptor Dribble
-  { move = 0x4CDC2C6B, level = 39 },                        # Shooting Star
-]
+id = "chris_glover"  # Chris Glover
+
+[edit.moves]
+who00100 = 12  # Black Magic
+who00040 = 13  # Illusory Ball
+who00250 = 21  # Deceptor Dribble
+whd00230 = 39  # Shooting Star
 
 [[edit.cards]]
-id = 0xF2E0B1B2  # MF/DF · forest
+id = "c01003180"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 236, technique = 242, pressure = 236, physical = 189, intelligence = 257, agility = 203, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Critério desperto[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]冴えた判断力[C]\\nピッチ上の同じシリーズの味方1人につき：\\nテンション消費[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]机敏判断力[C]\\n场上每有1名同系列的队友：气势消耗[CPASSIVE01]-2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]機敏判斷力[C]\\n場上每有1名同系列的隊友：氣勢消耗[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003180"
+head = "_face/01_IE1/c01003180/c01003180.g4tx"
+hair = "#947D47"
+face = "#F1CE98"
+iris = "#817384"
+skin = "#F1CE98"

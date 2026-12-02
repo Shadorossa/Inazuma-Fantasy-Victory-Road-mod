@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029160"  # Finn Geld
-moves = [
-  { move = 0x568262FA, level = 34 },                        # Dark Tornado
-  { move = 0xD8851BAF, level = 40 },                        # Unicorn Boost
-  { move = 0xADAFE047, level = 60 },                        # Dual Strike
-  { move = 0x6DAEF91C, level = 63 },                        # Supernova
-]
+id = "finn_geld"  # Finn Geld
+
+[edit.moves]
+whs00430 = 34  # Dark Tornado
+whs01210 = 40  # Unicorn Boost
+whs00590 = 60  # Dual Strike
+whs00810 = 63  # Supernova
 
 [[edit.cards]]
-id = 0x48F635A5  # FW/MF · forest
+id = "c02029160"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último empurrão incansável[C]\\nNo último ter�
 description.ja = "[CPASSIVE01]休まぬ最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029160"
+head = "_face/02_IE2/c02029160/c02029160.g4tx"
+hair = "#E6D66C"
+face = ""
+iris = ""
+skin = "#FABC71"

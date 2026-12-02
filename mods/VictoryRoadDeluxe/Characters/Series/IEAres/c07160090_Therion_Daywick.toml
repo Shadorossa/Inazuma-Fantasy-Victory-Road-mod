@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160090"  # Therion Daywick
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "therion_daywick"  # Therion Daywick
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+who00280 = 20  # Three-Legged Rush
+whd01110 = 30  # Acrobotics
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xDF405615  # DF/MF · mountain
+id = "c07160090"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 193, technique = 196, pressure = 224, physical = 254, intelligence = 263, agility = 208, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]A montanha imóvel[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]不動の山[C]\\nピッチ上の[CPASSIVE01]緑ヶ丘中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不动之山[C]\\n场上每有1名[CPASSIVE01]绿丘中学[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不動之山[C]\\n場上每有1名[CPASSIVE01]綠丘中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160090"
+head = "_face/07_ARES/c07160090/c07160090.g4tx"
+hair = "#434142"
+face = "#BE8E68"
+iris = ""
+skin = "#BE8E68"

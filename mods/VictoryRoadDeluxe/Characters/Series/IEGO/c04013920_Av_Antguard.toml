@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013920"  # Av Antguard
-moves = [
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0x20D01E43, level = 31 },                        # Hey Presto
-  { move = 0x56FBAD3B, level = 32 },                        # Seal Matrix
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-]
+id = "av_antguard"  # Av Antguard
+
+[edit.moves]
+whd00850 = 22  # Jumbo Sandwich
+who00730 = 31  # Hey Presto
+who00860 = 32  # Seal Matrix
+whd00010 = 62  # The Wall
 
 [[edit.cards]]
-id = 0x69440E97  # DF/MF · wind
+id = "c04013920"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 220, technique = 177, pressure = 217, physical = 185, intelligence = 269, agility = 201, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013920"
+head = "_face/04_GO1/c04013920/c04013920.g4tx"
+hair = "#7786A4"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006610"  # Homer Sockshell
-moves = [
-  { move = 0x011AAF4B, level = 21 },                        # Gyro Head
-  { move = 0x79224D8B, level = 24 },                        # Freeze Shot
-  { move = 0x17A96A44, level = 35 },                        # Clone Faker
-  { move = 0x0710C61E, level = 42 },                        # Perimeter Zone
-]
+id = "homer_sockshell"  # Homer Sockshell
+
+[edit.moves]
+whs00550 = 21  # Gyro Head
+whs00200 = 24  # Freeze Shot
+who00010 = 35  # Clone Faker
+whd00440 = 42  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x11B3EC4C  # FW/MF · fire
+id = "c01006610"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto certeiro[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]的確な本能[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精确本能[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精確本能[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006610"
+head = "_face/01_IE1/c01006610/c01006610.g4tx"
+hair = "#779349"
+face = "#C1975D"
+iris = "#AC8683"
+skin = "#C1975D"

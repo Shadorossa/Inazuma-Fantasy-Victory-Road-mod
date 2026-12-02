@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027630"  # Terry Toolan
-moves = [
-  { move = 0x5049A011, level = 12 },                        # Spinning Shot
-  { move = 0x34256515, level = 28 },                        # Dynamite Shot
-  { move = 0x41F3CDC2, level = 35 },                        # Scorching Tackle
-  { move = 0x74CC079C, level = 37 },                        # Big Fan
-]
+id = "terry_toolan"  # Terry Toolan
+
+[edit.moves]
+whs00130 = 12  # Spinning Shot
+whs00170 = 28  # Dynamite Shot
+who00070 = 35  # Scorching Tackle
+who00450 = 37  # Big Fan
 
 [[edit.cards]]
-id = 0xD011A056  # FW/MF · wind
+id = "c02027630"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 235, technique = 207, pressure = 200, physical = 188, intelligence = 197, agility = 192, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Debandada do cata-vento[C]\\nPor cada colega de Ve
 description.ja = "[CPASSIVE01]風見鶏の暴走[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]风向标狂奔[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風向標狂奔[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027630"
+head = "_face/02_IE2/c02027630/c02027630.g4tx"
+hair = "#37312E"
+face = "#FABC71"
+iris = "#A35B3F"
+skin = "#FABC71"

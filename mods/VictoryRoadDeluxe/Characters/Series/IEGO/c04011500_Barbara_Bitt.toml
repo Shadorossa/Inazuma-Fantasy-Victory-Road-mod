@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011500"  # Barbara Bitt
-moves = [
-  { move = 0xA9A7000B, level = 10 },                        # Bouncing Bunny
-  { move = 0x6F918884, level = 19 },                        # Easy Breezy
-  { move = 0xA37D1A41, level = 26 },                        # Hyper-Swiper
-  { move = 0x00AF8010, level = 40 },                        # Splitting Hares
-]
+id = "barbara_bitt"  # Barbara Bitt
+
+[edit.moves]
+whs01940 = 10  # Bouncing Bunny
+who00740 = 19  # Easy Breezy
+whd00980 = 26  # Hyper-Swiper
+whs02190 = 40  # Splitting Hares
 
 [[edit.cards]]
-id = 0xF8615DFA  # FW/MF · forest
+id = "c04011500"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 257, technique = 231, pressure = 186, physical = 178, intelligence = 186, agility = 170, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011500"
+head = "_face/04_GO1/c04011500/c04011500.g4tx"
+hair = "#EFEBE8"
+face = "#F0CFB0"
+iris = "#F38E90"
+skin = "#F0CFB0"

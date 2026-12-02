@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025040"  # Roy Diggins
-moves = [
-  { move = 0x18C035B4, level = 14 },                        # Ghost Pull
-  { move = 0x322F0C40, level = 28 },                        # Spider Web
-  { move = 0x3EC287DE, level = 43 },                        # Bubble Gum
-  { move = 0x025FD09B, level = 51 },                        # Volcano Cut
-]
+id = "roy_diggins"  # Roy Diggins
+
+[edit.moves]
+whd00150 = 14  # Ghost Pull
+whd00060 = 28  # Spider Web
+who00320 = 43  # Bubble Gum
+whd00340 = 51  # Volcano Cut
 
 [[edit.cards]]
-id = 0x31D482A8  # DF/MF · forest
+id = "c02025040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Retaguarda de folhagem[C]\\nPor cada colega com um
 description.ja = "[CPASSIVE01]落ち葉の後衛[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]落叶后卫[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]落葉後衛[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025040"
+head = "_face/02_IE2/c02025040/c02025040.g4tx"
+hair = "#598006"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

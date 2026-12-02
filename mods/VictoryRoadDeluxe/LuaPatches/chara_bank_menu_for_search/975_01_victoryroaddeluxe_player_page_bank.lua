@@ -2200,33 +2200,14 @@ do
         return table.unpack(r, 1, r.n)
       end
     end)
-    -- The retail OpenPersonalPlate resumes the plate and opens it as a menu. A plate the bank only suspended is up
-    -- already, and its second open ran the plate's whole set-up again (owner log 17:33: «menu 0x55194F9F opened again
-    -- while it is up», a slow frame of 8,782 commands): such a plate is only resumed (owner 2026-11-29). Its page needs
-    -- nothing more: the retail open's own UpdatePersonalPlate still sets the plate's character and page from the bank's
-    -- page index. Nothing here calls into the plate's script (2026-11-30: a cross-call of the plate's GetNowPageIdx
-    -- crashed the game when a bank player's plate was opened again).
-    local function without_plate_open(real)
-      return function(id, menu, ...)
-        if id == VRFW.commands.OPEN_MENU_OBJECT and menu == B.PLATE_MENU then
-          B.openSkipped = true
-          return nil
-        end
-        return real(id, menu, ...)
-      end
-    end
+    -- The retail OpenPersonalPlate (the bank's stats key, CMD_FUNC3) resumes the plate and opens it as a menu, whole:
+    -- the open is what shows the plate's layers again. The plate is often up already (the team dock opened it, or the
+    -- bank suspended it at its last «Hide stats»), and the resume alone shows nothing (2026-12-01: with the open left
+    -- out, 9b8ba6e22, the key only flipped the guide to «Hide stats» over an empty right side). Nothing here calls into
+    -- the plate's script (2026-11-30: a cross-call of the plate's GetNowPageIdx crashed the game).
     VRFW.host.wrap("OpenPersonalPlate", function(orig)
       return function(...)
-        local r
-        B.openSkipped = false
-        if VRFW.host.menu_command(VRFW.commands.IS_EXIST_MENU_OBJECT, B.PLATE_MENU) == true then
-          r = table.pack(VRFW.host.with_function("funcLuaCommand", without_plate_open, orig, ...))
-          if B.openSkipped then
-            Log("plate resumed, not opened again")
-          end
-        else
-          r = table.pack(orig(...))
-        end
+        local r = table.pack(orig(...))
         B.open = true
         B.leftOpen = B.ui == 1
         pcall(AskShown)

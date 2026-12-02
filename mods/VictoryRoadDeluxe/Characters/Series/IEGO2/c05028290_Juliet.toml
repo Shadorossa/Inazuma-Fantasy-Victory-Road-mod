@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028290"  # Juliet
-moves = [
-  { move = 0xFB8202AD, level = 3 },                         # Gaussian Goal
-  { move = 0x828A53C8, level = 25 },                        # Plasma Ball
-  { move = 0x650FA58E, level = 30 },                        # Spin Out
-  { move = 0x768AB9C5, level = 58 },                        # Frosticle
-]
+
+[edit.moves]
+whs02030 = 3  # Gaussian Goal
+whs01970 = 25  # Plasma Ball
+who00940 = 30  # Spin Out
+who00750 = 58  # Frosticle
 
 [[edit.cards]]
-id = 0xB033CED8  # FW/MF · wind
+id = "c05028290"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 248, technique = 213, pressure = 142, physical = 177, intelligence = 165, agility = 177, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faísca mortal[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]必殺の火花[C]\\n[CPASSIVE01]プロトコル・オメガ[C]の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]致命火花[C]\\n[CPASSIVE01]欧米伽协议[C]的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]致命火花[C]\\n[CPASSIVE01]歐米伽協議[C]的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028290"
+head = "_face/05_GO2/c05028290/c05028290.g4tx"
+hair = "#62BBC1"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77354"

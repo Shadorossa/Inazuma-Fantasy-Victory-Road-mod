@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700210"  # Aimee Porteret
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "aimee_porteret"  # Aimee Porteret
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+who00070 = 20  # Scorching Tackle
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xE27E2B6A  # MF/FW · fire
+id = "c11700210"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque de Berço II[C]\\nControlo [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]ゆりかごの感触II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]摇篮之触II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]搖籃之觸II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700210"
+head = "_face/11_VICTORY/c11700210/c11700210.g4tx"
+hair = "#614331"
+face = "#FDDCD0"
+iris = "#928282"
+skin = "#FDDCD0"

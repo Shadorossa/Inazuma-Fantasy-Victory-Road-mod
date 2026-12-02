@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700620"  # Cane Fangley
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x1FC99D68, level = 20 },                        # Snow Angel
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00550 = 20  # Snow Angel
+whd00700 = 38  # Dawnrise
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xCE5AD075  # DF/MF · wind
+id = "c11700620"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Uivo de rua[C]\\nPor cada aliado de [CPASSIVE01]Lo
 description.ja = "[CPASSIVE01]路地裏の遠吠え[C]\\nピッチ上の[CPASSIVE01]ウルフズ＆ドックス[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]街头嚎叫[C]\\n场上每有1名[CPASSIVE01]狼与狗[C]的队友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]街頭嚎叫[C]\\n場上每有1名[CPASSIVE01]狼與狗[C]的隊友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700620"
+head = "_face/11_VICTORY/c11700620/c11700620.g4tx"
+hair = "#40362D"
+face = "#C38C77"
+iris = "#BEAC98"
+skin = "#C38C77"

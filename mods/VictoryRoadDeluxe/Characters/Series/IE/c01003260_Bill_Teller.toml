@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003260"  # Bill Teller
-moves = [
-  { move = 0x4F58F805, level = 9 },                         # Coil Turn
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x035C1112, level = 21 },                        # Gungnir
-  { move = 0x5781A373, level = 58 },                        # Hurricane Arrows
-]
+id = "bill_teller"  # Bill Teller
+
+[edit.moves]
+whd00030 = 9  # Coil Turn
+whd00090 = 20  # Shadow Stitch
+whs00650 = 21  # Gungnir
+whd00120 = 58  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x6E252265  # DF/FW · forest
+id = "c01003260"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fôlego cabeça-dura[C]\\nSe estiver a perder:\\nt
 description.ja = "[CPASSIVE01]強情な息[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003260"
+head = "_face/01_IE1/c01003260/c01003260.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#82511A"
+skin = "#E7B06F"

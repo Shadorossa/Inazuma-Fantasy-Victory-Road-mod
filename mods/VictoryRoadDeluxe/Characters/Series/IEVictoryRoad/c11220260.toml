@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220260"  # Denowar Krell
-moves = [
-  { move = 0x828A53C8, level = 13 },                        # Plasma Ball
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x4E22F64D, level = 30 },                        # Transporter Device
-  { move = 0x0A02DF36, level = 38 },                        # Containment Field
-]
+
+[edit.moves]
+whs01970 = 13  # Plasma Ball
+who01000 = 20  # Plasma Cut
+who00970 = 30  # Transporter Device
+whd01490 = 38  # Containment Field
 
 [[edit.cards]]
-id = 0x87327F7E  # MF/FW · forest
+id = "c11220260"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 246, technique = 279, pressure = 184, physical = 203, intelligence = 227, agility = 178, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Faísca de Inspiração[C]\\nQuando um aliado de [
 description.ja = "[CPASSIVE01]ひらめきの火花[C]\\n[CPASSIVE01]デストロイヤーズ[C]の味方のダッシュ時：\\nコントロール[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]灵感火花[C]\\n[CPASSIVE01]毁灭者[C]的队友冲刺时：控球[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]靈感火花[C]\\n[CPASSIVE01]毀滅者[C]的隊友衝刺時：控球[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220260"
+head = "_face/11_VICTORY/c11220260/c11220260.g4tx"
+hair = "#89A6C6"
+face = "#F6C9A0"
+iris = "#DD0489"
+skin = "#F6C9A0"

@@ -1,0 +1,22 @@
+type = "VRFW.Team"
+if_mod = "InazumaFantasy"
+read_order = "4InazumaFantasy"
+schema = 3
+# Inazuma Fantasy's Deep Star fields three game Hero / Fabled cards, which VictoryRoadDeluxe hides everywhere (owner
+# 2026-11-28, Characters/Rarities/game_*_cards_hidden.toml): with VictoryRoadDeluxe they play their character's first
+# normal card instead.
+
+[[edit]]
+id = "InazumaFantasy.ct_ft_deep_star"
+[[edit.member]]
+slot = 4
+patch = true
+card = "c05020140"  # Goldie Lemmon's first normal card (was her red Hero card 0x7CD71DC7)
+[[edit.member]]
+slot = 7
+patch = true
+card = "c01000020"  # Nathan Swift's first normal card (was his red Hero card 0x8C0813F7)
+[[edit.member]]
+slot = 10
+patch = true
+card = "c04003700"  # Tezcat's first normal card (was his Fabled card 0xE0188C12)

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008800"  # Jon Quill
-moves = [
-  { move = 0x60397CCA, level = 17 },                        # Cross Drive
-  { move = 0x1ECA5CE1, level = 22 },                        # Wrath Shot
-  { move = 0xA8E0F6C2, level = 28 },                        # Kung Fu Header
-  { move = 0x121A2FFE, level = 41 },                        # Mirage Shot
-]
+id = "jon_quill"  # Jon Quill
+
+[edit.moves]
+whs00210 = 17  # Cross Drive
+whs00040 = 22  # Wrath Shot
+whs00290 = 28  # Kung Fu Header
+whs01190 = 41  # Mirage Shot
 
 [[edit.cards]]
-id = 0xE2E98734  # FW/MF · forest
+id = "c01008800"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute letal[C]\\nCom um colega avançado de Flores
 description.ja = "[CPASSIVE01]致命的な強打[C]\\n林属性のFWの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]致命击球[C]\\n场上有林属性的前锋的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]致命擊球[C]\\n場上有林屬性的前鋒的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008800"
+head = "_face/01_IE1/c01008800/c01008800.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#7AA699"
+skin = "#E7B06F"

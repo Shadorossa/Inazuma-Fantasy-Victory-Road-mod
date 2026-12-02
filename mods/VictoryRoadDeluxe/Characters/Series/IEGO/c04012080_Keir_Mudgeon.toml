@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012080"  # Keir Mudgeon
-moves = [
-  { move = 0x928B9BED, level = 8 },                         # Optimal Trajectory
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0xED7B7A4F, level = 22 },                        # Defence Equation
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-]
+id = "keir_mudgeon"  # Keir Mudgeon
+
+[edit.moves]
+whs01560 = 8  # Optimal Trajectory
+whd00770 = 13  # Thief's Eye
+whd01220 = 22  # Defence Equation
+who00680 = 27  # Log Roll
 
 [[edit.cards]]
-id = 0x24C6BAF7  # MF/DF · wind
+id = "c04012080"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012080"
+head = "_face/04_GO1/c04012080/c04012080.g4tx"
+hair = "#485040"
+face = "#DAC6A8"
+iris = "#B44A50"
+skin = "#DAC6A8"

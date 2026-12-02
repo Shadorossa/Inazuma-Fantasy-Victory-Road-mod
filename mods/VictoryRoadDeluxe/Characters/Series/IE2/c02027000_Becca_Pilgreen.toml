@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027000"  # Becca Pilgreen
-moves = [
-  { move = 0x55C71D2A, level = 18 },                        # About Face
-  { move = 0x4031A7F5, level = 31 },                        # Mole Fake
-  { move = 0x74CC079C, level = 31 },                        # Big Fan
-  { move = 0x2AF65736, level = 46 },                        # Bamboo Pattern
-]
+id = "becca_pilgreen"  # Becca Pilgreen
+
+[edit.moves]
+whd00220 = 18  # About Face
+who00170 = 31  # Mole Fake
+who00450 = 31  # Big Fan
+whd00170 = 46  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xFFB18F27  # DF/MF · forest
+id = "c02027000"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 184, technique = 184, pressure = 242, physical = 258, intelligence = 273, agility = 219, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guarda de ramo[C]\\nQuando um adversário «Canhon
 description.ja = "[CPASSIVE01]枝の守り[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树枝守卫[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹枝守衛[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027000"
+head = "_face/02_IE2/c02027000/c02027000.g4tx"
+hair = "#403850"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

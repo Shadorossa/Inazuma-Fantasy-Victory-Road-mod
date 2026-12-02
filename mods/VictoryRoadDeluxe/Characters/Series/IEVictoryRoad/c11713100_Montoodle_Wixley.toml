@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713100"  # Montoodle Wixley
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "montoodle_wixley"  # Montoodle Wixley
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00900 = 20  # Mystic Mist
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xD6F6222C  # DF/MF · forest
+id = "c11713100"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voz de comando na defesa[C]\\nPoder de [CPASSIVE01
 description.ja = "[CPASSIVE01]守備の号令[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守号令[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守號令[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713100"
+head = "_face/11_VICTORY/c11713100/c11713100.g4tx"
+hair = "#9E5477"
+face = "#FDC0A1"
+iris = "#A29455"
+skin = "#FDC0A1"

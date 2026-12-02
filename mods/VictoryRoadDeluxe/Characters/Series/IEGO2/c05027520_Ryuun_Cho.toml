@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027520"  # Ryuun Cho
-moves = [
-  { move = 0x7C6D5B0E, level = 11 },                        # Astro Break
-  { move = 0x2CFC3E63, level = 16 },                        # Dragon Crash
-  { move = 0xC513565C, level = 45 },                        # Doom Spear
-  { move = 0xCA30B441, level = 59 },                        # Thundertaker
-]
+id = "ryuun_cho"  # Ryuun Cho
+
+[edit.moves]
+whs00500 = 11  # Astro Break
+whs00060 = 16  # Dragon Crash
+whs01400 = 45  # Doom Spear
+whs02210 = 59  # Thundertaker
 
 [[edit.cards]]
-id = 0x0EEB11C0  # FW/MF · mountain
+id = "c05027520"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 346, control = 266, technique = 235, pressure = 182, physical = 204, intelligence = 227, agility = 162, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pé de apoio da montanha[C]\\nQuando um colega «C
 description.ja = "[CPASSIVE01]山の軸足[C]\\n「キャノン」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山之支撑脚[C]\\n「重炮手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山之支撐腳[C]\\n「重砲手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027520"
+head = "_face/05_GO2/c05027520/c05027520.g4tx"
+hair = "#C7CED6"
+face = "#FBDDB0"
+iris = "#969FCD"
+skin = "#FBDDB0"

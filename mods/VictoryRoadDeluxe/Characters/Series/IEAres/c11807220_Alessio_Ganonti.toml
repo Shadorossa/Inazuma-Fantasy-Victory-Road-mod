@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807220"  # Alessio Ganonti
-moves = [
-  { move = 0x2296A01A, level = 13 },                        # Southern Cross
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "alessio_ganonti"  # Alessio Ganonti
+
+[edit.moves]
+who00430 = 13  # Southern Cross
+whd00730 = 20  # Hunter's Net
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xA5D2F2C5  # MF/DF · forest
+id = "c11807220"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 251, technique = 271, pressure = 204, physical = 176, intelligence = 244, agility = 192, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo a passo[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]一歩ずつ[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]步步为营[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]步步為營[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807220"
+head = "_face/11_VICTORY/c11807220/c11807220.g4tx"
+hair = "#C0AB80"
+face = "#F5C8A7"
+iris = "#000000"
+skin = "#F5C8A7"

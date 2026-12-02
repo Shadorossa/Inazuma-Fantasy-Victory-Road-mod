@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036810"  # Nat Meg
-moves = [
-  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
-  { move = 0x19025F83, level = 16 },                        # Quick Draw
-  { move = 0xB4757AB8, level = 35 },                        # Divine Stamp
-  { move = 0xB7300568, level = 46 },                        # Double Tornado
-]
+id = "nat_meg"  # Nat Meg
+
+[edit.moves]
+whd00380 = 13  # Sigma Zone
+whd00050 = 16  # Quick Draw
+whd00190 = 35  # Divine Stamp
+whs00780 = 46  # Double Tornado
 
 [[edit.cards]]
-id = 0xCB12AABF  # MF/DF · forest
+id = "c03036810"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Largada ardente da floresta[C]\\nNo início de cad
 description.ja = "[CPASSIVE01]森の熱いスタート[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]森林之热烈开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]森林之熱烈開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036810"
+head = "_face/03_IE3/c03036810/c03036810.g4tx"
+hair = "#7D8289"
+face = "#FABC71"
+iris = "#944235"
+skin = "#FABC71"

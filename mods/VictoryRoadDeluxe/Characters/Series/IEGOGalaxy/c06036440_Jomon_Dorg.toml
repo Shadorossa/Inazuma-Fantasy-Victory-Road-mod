@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036440"  # Jomon Dorg
-moves = [
-  { move = 0xCF7FA2C4, level = 7 },                         # Gold Rush
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
-  { move = 0x7FE98F60, level = 46 },                        # Ganymede Ray
-]
+id = "jomon_dorg"  # Jomon Dorg
+
+[edit.moves]
+whs02510 = 7  # Gold Rush
+who00840 = 30  # Rising Dragon
+whd00840 = 38  # Spatial Portal
+whs00700 = 46  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xED478839  # FW/MF · mountain
+id = "c06036440"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 301, control = 284, technique = 176, pressure = 153, physical = 170, intelligence = 209, agility = 166, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036440"
+head = "_face/06_GO3/c06036440/c06036440.g4tx"
+hair = "#D8CFA4"
+face = "#DCC251"
+iris = ""
+skin = "#DCC251"

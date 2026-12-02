@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031920"  # Bala Gasgula
+id = "bala_gasgula"  # Bala Gasgula
 moves = [
-  { move = 0x99250542, level = 13 },                        # Volcanic Lightning
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0xECB91078, level = 30 },                        # Volcanic Flight
-  { move = 0x79E3E635, level = 41 },                        # Racing Flame
+  { move = "whs02570", level = 13 },                        # Volcanic Lightning
+  { move = "whs00980", level = 30 },                        # Hellfire
+  { move = "whd01320", level = 30 },                        # Volcanic Flight
+  { move = "whd00610", level = 41 },                        # Racing Flame
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1F8FA71D, level = 20 },                        # wss000210
+  { move = "wss000210", level = 20 },                        # wss000210
 ]
 
 [[edit.cards]]
-id = 0x2E128455  # FW/DF · fire
+id = "c06031920"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 265, technique = 213, pressure = 232, physical = 135, intelligence = 257, agility = 209, freedom = 351 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Relâmpago da cratera[C]\\nPoder de [CPASSIVE01]re
 description.ja = "[CPASSIVE01]火口の稲妻[C]\\n[CPASSIVE01]ガードンイレブン[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火山口闪电[C]\\n所有[CPASSIVE01]卡顿十一人[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火山口閃電[C]\\n所有[CPASSIVE01]卡頓十一人[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031920"
+head = "_face/06_GO3/c06031920/c06031920.g4tx"
+hair = "#84A48C"
+face = "#FBF7EC"
+iris = "#CA7687"
+skin = "#FBF7EC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736050"  # Barrac Kuda
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0x06B22DB5, level = 20 },                        # Gyro-Blocker
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "barrac_kuda"  # Barrac Kuda
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+whk01030 = 20  # Gyro-Blocker
+whk00600 = 30  # Giant Spider
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0xE75D1F0C  # GK/DF · forest
+id = "c11736050"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Corrente Elétrica[C]\\nAo ganhar com [CR]Elevaç�
 description.ja = "[CPASSIVE01]電流[C]\\n[CR]コイルアッパー[C]の成功時：\\n相手チーム全員の移動速度[CPASSIVE01]-3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]电流[C]\\n[CR]上旋电圈[C]成功时：对方全队移动速度[CPASSIVE01]-3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]電流[C]\\n[CR]電磁渦旋[C]成功時：對方全隊移動速度[CPASSIVE01]-3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736050"
+head = "_face/11_VICTORY/c11736050/c11736050.g4tx"
+hair = "#3B8C90"
+face = "#FFDCC9"
+iris = "#D9AA9D"
+skin = "#FFDCC9"

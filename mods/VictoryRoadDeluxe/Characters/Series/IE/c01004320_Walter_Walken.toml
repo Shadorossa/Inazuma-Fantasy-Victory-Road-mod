@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004320"  # Walter Walken
-moves = [
-  { move = 0x2BF596BF, level = 19 },                        # Tsunami Boost
-  { move = 0x322F0C40, level = 22 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 28 },                        # Dark Whirlwind
-  { move = 0xF1EEF635, level = 50 },                        # The Hurricane
-]
+id = "walter_walken"  # Walter Walken
+
+[edit.moves]
+whs00460 = 19  # Tsunami Boost
+whd00060 = 22  # Spider Web
+who00400 = 28  # Dark Whirlwind
+whs01120 = 50  # The Hurricane
 
 [[edit.cards]]
-id = 0x965CB5EF  # DF/FW · wind
+id = "c01004320"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira coletiva[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]集団の防壁[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体屏障[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體屏障[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004320"
+head = "_face/01_IE1/c01004320/c01004320.g4tx"
+hair = "#6B949A"
+face = "#C89150"
+iris = "#949377"
+skin = "#C89150"

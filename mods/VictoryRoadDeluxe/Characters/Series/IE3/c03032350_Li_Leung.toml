@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032350"  # Li Leung
-moves = [
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x2354CA2D, level = 58 },                        # Wind God's Dance
-  { move = 0xB2BEB853, level = 62 },                        # Whale Guard
-]
+id = "li_leung"  # Li Leung
+
+[edit.moves]
+whs00440 = 1  # Eternal Blizzard
+who00080 = 20  # Zigzag Spark
+who00530 = 58  # Wind God's Dance
+whd00490 = 62  # Whale Guard
 
 [[edit.cards]]
-id = 0x2C49170D  # MF/DF · wind
+id = "c03032350"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 335, control = 219, technique = 204, pressure = 170, physical = 215, intelligence = 182, agility = 189, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Nevasca eterna[C]\\nQuando um colega de Vento tem 
 description.ja = "[CPASSIVE01]永遠の吹雪[C]\\n風属性の味方がボール保持中：\\n[CR]エターナルブリザード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]永恒暴风雪[C]\\n风属性的队友持球时：[CR]永恒暴风雪[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]永恆暴風雪[C]\\n風屬性的隊友持球時：[CR]永恆暴風雪[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032350"
+head = "_face/03_IE3/c03032350/c03032350.g4tx"
+hair = "#E7DDBB"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

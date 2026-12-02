@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03034310"  # Destra
-moves = [
-  { move = 0xBD2BB49C, level = 1 },                         # Dark Matter
-  { move = 0x6633159F, level = 32 },                        # Gravitation
-  { move = 0x9606E75F, level = 60 },                        # Shadow Ray
-  { move = 0xBDAE2862, level = 75 },                        # Hellfire
-]
+
+[edit.moves]
+whs01350 = 1  # Dark Matter
+whd00300 = 32  # Gravitation
+whs01360 = 60  # Shadow Ray
+whs00980 = 75  # Hellfire
 
 [[edit.cards]]
-id = 0x6D4E8DD5  # FW/MF · mountain
+id = "c03034310"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 324, control = 255, technique = 231, pressure = 196, physical = 200, intelligence = 221, agility = 192, freedom = 255 }
 cells = { rogue_rarity = 4 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Gravidade do abismo[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]深淵の重力[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]魔界軍団Ｚ[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]深渊重力[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]魔界军团Z[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]深淵重力[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]魔界軍團Z[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034310"
+head = "_face/03_IE3/c03034310/c03034310.g4tx"
+hair = "#7F3C2C"
+face = "#C9966B"
+iris = "#90955F"
+skin = "#C9966B"

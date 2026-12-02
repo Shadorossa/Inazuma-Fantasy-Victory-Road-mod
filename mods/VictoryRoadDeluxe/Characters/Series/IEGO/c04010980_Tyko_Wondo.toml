@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010980"  # Tyko Wondo
-moves = [
-  { move = 0xA9062A29, level = 15 },                        # Ultrasonic
-  { move = 0x8C382852, level = 18 },                        # God Hand
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0xFF5C8DAF, level = 39 },                        # Shot Stopper
-]
+id = "tyko_wondo"  # Tyko Wondo
+
+[edit.moves]
+whk00820 = 15  # Ultrasonic
+whk00010 = 18  # God Hand
+whk00780 = 19  # Whip Crack
+whk00840 = 39  # Shot Stopper
 
 [[edit.cards]]
-id = 0x811E49F3  # GK/MF · mountain
+id = "c04010980"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 212, technique = 284, pressure = 139, physical = 180, intelligence = 136, agility = 213, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010980"
+head = "_face/04_GO1/c04010980/c04010980.g4tx"
+hair = "#F8CD76"
+face = "#C9956B"
+iris = "#519B9A"
+skin = "#C9956B"

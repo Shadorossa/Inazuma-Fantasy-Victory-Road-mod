@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100110"  # Claire Lesnow
+id = "claire_lesnow"  # Claire Lesnow
 birthday = { month = 5, day = 22 }
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0xB633C4E1, level = 30 },                        # Photon Crash
-  { move = 0x50880BAF, level = 38 },                        # Frozen Steal
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-]
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whd00290 = 30  # Photon Crash
+whd00520 = 38  # Frozen Steal
+who00290 = 38  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x991B438A  # DF/MF · wind
+id = "c07100110"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gelo na mão[C]\\nPor cada colega de Vento em camp
 description.ja = "[CPASSIVE01]手の中の氷[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]掌中寒冰[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]掌中寒冰[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100110"
+head = "_face/02_IE2/c02020830/c02020830.g4tx"
+hair = "#375989"
+face = "#FDC7A1"
+iris = "#5A6D71"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030640"  # Sunny Fishton
-moves = [
-  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
-  { move = 0x3C843987, level = 18 },                        # Flurry Dash
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0xD9BB22A7, level = 40 },                        # Air Ride
-]
+id = "sunny_fishton"  # Sunny Fishton
+
+[edit.moves]
+whd01260 = 1  # Willy-Willy
+who00020 = 18  # Flurry Dash
+whd00530 = 38  # Perfect Tower
+who00590 = 40  # Air Ride
 
 [[edit.cards]]
-id = 0xCBA8038B  # DF/MF · wind
+id = "c06030640"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 200, technique = 203, pressure = 216, physical = 171, intelligence = 259, agility = 238, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Peixe-voador[C]\\nVelocidade de movimento [CPASSIV
 description.ja = "[CPASSIVE01]トビウオ[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]飞鱼[C]\\n所有[CPASSIVE01]蔚蓝巨浪[C]的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]飛魚[C]\\n所有[CPASSIVE01]蔚藍巨浪[C]的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030640"
+head = "_face/06_GO3/c06030640/c06030640.g4tx"
+hair = "#9EDAD8"
+face = "#F2B57C"
+iris = "#B5C981"
+skin = "#F2B57C"

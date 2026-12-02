@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008500"  # Butler Chambers
-moves = [
-  { move = 0x06130797, level = 11 },                        # Rolling Kick
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0x427719AC, level = 37 },                        # Gale Dash
-  { move = 0x0597D3F9, level = 49 },                        # Dragon Tornado
-]
+id = "butler_chambers"  # Butler Chambers
+
+[edit.moves]
+whs00150 = 11  # Rolling Kick
+whd00410 = 20  # Flame Dance
+who00270 = 37  # Gale Dash
+whs00350 = 49  # Dragon Tornado
 
 [[edit.cards]]
-id = 0xEA311467  # FW/MF · fire
+id = "c01008500"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute certeiro[C]\\nCom um colega da sua própria 
 description.ja = "[CPASSIVE01]的確な強打[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精确击球[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精確擊球[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008500"
+head = "_face/01_IE1/c01008500/c01008500.g4tx"
+hair = "#779349"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

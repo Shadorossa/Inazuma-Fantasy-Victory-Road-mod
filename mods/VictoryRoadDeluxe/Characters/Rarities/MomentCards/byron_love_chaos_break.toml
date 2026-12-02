@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Byron Love's Moment card (owner 2026-11-23, kept as a card of its own when the rarities went on 2026-11-28; no
@@ -14,9 +14,9 @@ language = "en"
 id = "c01001900"  # Byron Love
 
 [[edit.cards]]
-id = 0x447D73F8  # crc32("c01001900_moment_card")
-from = 0x9E23A289  # Byron's IE3 Fire Dragon card
-moment_kit = 0x1813F4FF  # F. Dragon Wear (Fire Dragon), his IE3 kit
+id = "c01001900_moment_card"  # crc32("c01001900_moment_card")
+from = "c01001900"  # Byron's IE3 Fire Dragon card
+moment_kit = "f_dragon_wear"  # F. Dragon Wear (Fire Dragon), his IE3 kit
 # Card 0x9E23A289's stats in Characters/Series/IE/: a card added with `from` copies its template as the
 # game has it, and Byron's roster stats are per card, so the Momento card repeats them (no inflated stats).
 stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, freedom = 209 }

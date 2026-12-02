@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014890"  # Mick Sologee
-moves = [
-  { move = 0x2E7B2B84, level = 10 },                        # Thief's Eye
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xC2E6ADBF, level = 28 },                        # Log Roll
-  { move = 0x530CDFC1, level = 34 },                        # Mystifying Mist
-]
+id = "mick_sologee"  # Mick Sologee
+
+[edit.moves]
+whd00770 = 10  # Thief's Eye
+who01060 = 20  # Easy Breezy Kid
+who00680 = 28  # Log Roll
+whd00720 = 34  # Mystifying Mist
 
 [[edit.cards]]
-id = 0x16A585D2  # DF/MF · wind
+id = "c04014890"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 181, technique = 190, pressure = 236, physical = 205, intelligence = 235, agility = 209, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014890"
+head = "_face/04_GO1/c04014890/c04014890.g4tx"
+hair = "#F6F0DF"
+face = "#BA8D6C"
+iris = "#279572"
+skin = "#BA8D6C"

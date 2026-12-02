@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025180"  # Arnan Wheelie
-moves = [
-  { move = 0x011AAF4B, level = 21 },                        # Gyro Head
-  { move = 0xA8E0F6C2, level = 29 },                        # Kung Fu Header
-  { move = 0x55C71D2A, level = 34 },                        # About Face
-  { move = 0x43B5739B, level = 40 },                        # Lightning Bolt
-]
+id = "arnan_wheelie"  # Arnan Wheelie
+
+[edit.moves]
+whs00550 = 21  # Gyro Head
+whs00290 = 29  # Kung Fu Header
+whd00220 = 34  # About Face
+who00370 = 40  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x9CA3A793  # MF/FW · fire
+id = "c02025180"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 246, technique = 242, pressure = 213, physical = 167, intelligence = 234, agility = 181, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia de fumo[C]\\nQuando um colega da sua pró
 description.ja = "[CPASSIVE01]煙の同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烟之共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]煙之共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025180"
+head = "_face/02_IE2/c02025180/c02025180.g4tx"
+hair = "#E1D3B8"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

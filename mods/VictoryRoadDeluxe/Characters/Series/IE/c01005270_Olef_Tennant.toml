@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005270"  # Olef Tennant
-moves = [
-  { move = 0x7EEA4EE9, level = 15 },                        # Blade Attack
-  { move = 0x1162A8AF, level = 32 },                        # Bewilder Blast
-  { move = 0xA5777314, level = 36 },                        # Assault Shot
-  { move = 0x2B343D01, level = 45 },                        # Cyclone
-]
+id = "olef_tennant"  # Olef Tennant
+
+[edit.moves]
+whd00210 = 15  # Blade Attack
+who00510 = 32  # Bewilder Blast
+whs00890 = 36  # Assault Shot
+whd00070 = 45  # Cyclone
 
 [[edit.cards]]
-id = 0x52554CF8  # DF/MF · wind
+id = "c01005270"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 213, technique = 220, pressure = 223, physical = 153, intelligence = 285, agility = 182, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar robusto[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]屈強な眼差し[C]\\n味方のデュエル勝利時：テンション消費[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]强健目光[C]\\n队友赢得对决时：气势消耗[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]強健目光[C]\\n隊友贏得對決時：氣勢消耗[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005270"
+head = "_face/01_IE1/c01005270/c01005270.g4tx"
+hair = "#779349"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

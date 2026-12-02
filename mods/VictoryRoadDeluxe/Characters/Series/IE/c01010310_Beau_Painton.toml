@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010310"  # Beau Painton
-moves = [
-  { move = 0x33ED6677, level = 13 },                        # Doppelganger
-  { move = 0x1F0836D6, level = 23 },                        # Comet Shot
-  { move = 0x0455B9CE, level = 28 },                        # Run Ball Run
-  { move = 0x60F8D774, level = 37 },                        # Gravestone
-]
+id = "beau_painton"  # Beau Painton
+
+[edit.moves]
+whd00160 = 13  # Doppelganger
+whs00140 = 23  # Comet Shot
+whs00250 = 28  # Run Ball Run
+whd00600 = 37  # Gravestone
 
 [[edit.cards]]
-id = 0x0F7358CB  # MF/DF · fire
+id = "c01010310"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Malabarismo sutil[C]\\nSe estiver a perder:\\ntemp
 description.ja = "[CPASSIVE01]巧妙なジャグリング[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]微妙杂耍[C]\\n落后时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]微妙雜耍[C]\\n落後時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010310"
+head = "_face/01_IE1/c01010310/c01010310.g4tx"
+hair = "#F8D8AF"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

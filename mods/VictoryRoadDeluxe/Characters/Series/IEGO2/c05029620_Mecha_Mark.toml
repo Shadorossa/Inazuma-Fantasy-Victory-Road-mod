@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029620"  # Mecha-Mark
 moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x1E6B76C3, level = 1 },                         # Penguin the Hand
-  { move = 0xA491AFFF, level = 38 },                        # Majin the Hand
-  { move = 0xE647BCEE, level = 53 },                        # God Hand V
+  { move = "whk00010", level = 1 },                         # God Hand
+  { move = "whk01120", level = 1 },                         # Penguin the Hand
+  { move = "whk00220", level = 38 },                        # Majin the Hand
+  { move = "whk00850", level = 53 },                        # God Hand V
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xD7AFA673, level = 43 },                        # wkk00850
+  { move = "wkk00850", level = 43 },                        # wkk00850
 ]
 
 [[edit.cards]]
-id = 0xEC72D8AA  # GK/MF · mountain
+id = "c05029620"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 220, technique = 163, pressure = 228, physical = 177, intelligence = 236, agility = 262, freedom = 335 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Mão mecânica[C]\\nQuando um colega da saga Galax
 description.ja = "[CPASSIVE01]メカニカルハンド[C]\\nGalaxyシリーズの味方のブロック成功時：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]机械之手[C]\\nGalaxy系列的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]機械之手[C]\\nGalaxy系列的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029620"
+head = "_face/05_GO2/c05029620/c05029620.g4tx"
+hair = "#323931"
+face = "#9EA1A8"
+iris = "#000000"
+skin = "#9EA1A8"

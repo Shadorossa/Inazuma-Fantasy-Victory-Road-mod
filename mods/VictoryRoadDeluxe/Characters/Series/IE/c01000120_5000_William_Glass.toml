@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000120_5000"  # William Glass
-moves = [
-  { move = 0x01DB04F5, level = 28 },                        # Defence Scan
-  { move = 0x29B328E6, level = 30 },                        # Spectacle Crash
-  { move = 0x61FB16FD, level = 75 },                        # Divine Arrows
-  { move = 0xBCE9DEAB, level = 75 },                        # Chaos Break
-]
+
+[edit.moves]
+whd00140 = 28  # Defence Scan
+whs00760 = 30  # Spectacle Crash
+whs00310 = 75  # Divine Arrows
+whs01250 = 75  # Chaos Break
 
 [[edit.cards]]
-id = 0xBB3C06C4  # FW/MF · forest
+id = "c01000120_5000"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo de poupança[C]\\nCusto de tensão [CPASS
 description.ja = "[CPASSIVE01]節約の計算[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]节能计算[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]節能計算[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000120_5000"
+head = "_face/01_IE1/c01000120/c01000120.g4tx"
+hair = "#4C3A2A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#F2B77A"

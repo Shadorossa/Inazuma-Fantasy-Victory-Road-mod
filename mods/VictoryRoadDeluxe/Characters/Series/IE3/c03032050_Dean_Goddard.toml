@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032050"  # Dean Goddard
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x514A6198, level = 30 },                        # Asteroid Belt
-  { move = 0xC42D6F54, level = 45 },                        # Aikido
-  { move = 0xC5EF0563, level = 65 },                        # Three-Legged Rush
-]
+id = "dean_goddard"  # Dean Goddard
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whd00420 = 30  # Asteroid Belt
+who00380 = 45  # Aikido
+who00280 = 65  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0x2E0FA954  # DF/MF · mountain
+id = "c03032050"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 208, technique = 216, pressure = 224, physical = 263, intelligence = 285, agility = 205, freedom = 213 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Cinturão de asteroides[C]\\nQuando um adversário
 description.ja = "[CPASSIVE01]アステロイドベルト[C]\\n「キャノン」の相手がボール保持中：\\n[CR]アステロイドベルト[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]小行星带[C]\\n「重炮手」的对手持球时：[CR]碎行星带[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]小行星帶[C]\\n「重砲手」的對手持球時：[CR]碎行星帶[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032050"
+head = "_face/03_IE3/c03032050/c03032050.g4tx"
+hair = "#BCC8AE"
+face = "#C9956B"
+iris = "#2A5E71"
+skin = "#C8946B"

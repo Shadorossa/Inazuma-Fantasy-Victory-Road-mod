@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080050"  # Kaien Spiradawn
-moves = [
-  { move = 0xFB0BF8BD, level = 13 },                        # Marshal's Light
-  { move = 0x5643C944, level = 20 },                        # Killer Slide
-  { move = 0x0F4F25F0, level = 30 },                        # The Stronghold
-  { move = 0x0DCADC54, level = 38 },                        # Emperor Penguin 7
-]
+id = "kaien_spiradawn"  # Kaien Spiradawn
+
+[edit.moves]
+who10080 = 13  # Marshal's Light
+whd00020 = 20  # Killer Slide
+whd10060 = 30  # The Stronghold
+whs01480 = 38  # Emperor Penguin 7
 
 [[edit.cards]]
-id = 0xA8E34179  # FW/MF · wind
+id = "c11080050"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 304, control = 246, technique = 232, pressure = 194, physical = 205, intelligence = 208, agility = 170, freedom = 217 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sétimo céu[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]第七天国[C]\\n[CPASSIVE01]帝国学園[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]七重天[C]\\n[CPASSIVE01]帝国[C]的队友进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]七重天[C]\\n[CPASSIVE01]帝國[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080050"
+head = "_face/11_VICTORY/c11080050/c11080050.g4tx"
+hair = "#FED699"
+face = "#F2C5A6"
+iris = "#347998"
+skin = "#F2C5A6"

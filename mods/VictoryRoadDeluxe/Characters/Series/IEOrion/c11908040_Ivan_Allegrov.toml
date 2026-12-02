@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11908040"  # Ivan Allegrov
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x7C1494CF, level = 20 },                        # Tornado Tunnel
-  { move = 0x19C3F43D, level = 30 },                        # Eternal Blizzard
-  { move = 0x0C7FF30F, level = 38 },                        # Divine Drive
-]
+id = "ivan_allegrov"  # Ivan Allegrov
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00950 = 20  # Tornado Tunnel
+whs00440 = 30  # Eternal Blizzard
+whs03040 = 38  # Divine Drive
 
 [[edit.cards]]
-id = 0x633342DE  # MF/DF · wind
+id = "c11908040"  # MF/DF · wind
 growth = "normal"
 stats = { kick = 298, control = 247, technique = 263, pressure = 194, physical = 154, intelligence = 243, agility = 171, freedom = 258 }
 cells = { rogue_rarity = 4 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Nevasca eterna[C]\\nInteligência [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]永遠の吹雪[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]永恒暴风雪[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]永恆暴風雪[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908040"
+head = "_face/11_VICTORY/c11908040/c11908040.g4tx"
+hair = "#E5EBF7"
+face = "#FEE8D0"
+iris = "#798FC8"
+skin = "#FEE8D0"

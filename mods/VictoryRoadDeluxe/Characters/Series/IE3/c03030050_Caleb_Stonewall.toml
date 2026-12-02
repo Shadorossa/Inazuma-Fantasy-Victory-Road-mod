@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03030050"  # Caleb Stonewall
@@ -8,62 +8,47 @@ celebrations = ["VictoryRoadDeluxe.cross_fudou"]
 celebration_auto = "VictoryRoadDeluxe.cross_fudou"
 
 [[edit.cards]]
-id = 0x840661DF  # MF/FW · fire
-moves = [
-    { move = 0x5643C944, level = 1 },                       # Killer Slide
-    { move = 0x71831119, level = 1 },                       # Foul Offence 2
-    { move = 0xC16279D1, level = 1 },                       # Field of Force
-    { move = 0xBF6D0AC5, level = 50 },                      # Emperor Penguin No. 3
-  ]
+id = "c03030050"  # MF/FW · fire
 VRFW.MoveGrades = [
-  { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
+  { Move = "whd00020", Grade = 1 },                         # Killer Slide
 ]
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, freedom = 293 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x3ABE5A3B  # special card, list of card 0x840661DF
-moves = [
-    { move = 0x5643C944, level = 1 },                       # Killer Slide
-    { move = 0x71831119, level = 1 },                       # Foul Offence 2
-    { move = 0xC16279D1, level = 1 },                       # Field of Force
-    { move = 0xBF6D0AC5, level = 50 },                      # Emperor Penguin No. 3
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x1376EEC9  # special card, list of card 0x840661DF
-moves = [
-    { move = 0x5643C944, level = 1 },                       # Killer Slide
-    { move = 0x71831119, level = 1 },                       # Foul Offence 2
-    { move = 0xC16279D1, level = 1 },                       # Field of Force
-    { move = 0xBF6D0AC5, level = 50 },                      # Emperor Penguin No. 3
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03030050@hero5"  # special card, list of card 0x840661DF
+
+[edit.cards.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x08928562  # special card, list of card 0x840661DF
-moves = [
-    { move = 0x5643C944, level = 1 },                       # Killer Slide
-    { move = 0x71831119, level = 1 },                       # Foul Offence 2
-    { move = 0xC16279D1, level = 1 },                       # Field of Force
-    { move = 0xBF6D0AC5, level = 50 },                      # Emperor Penguin No. 3
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03030050@hero7"  # special card, list of card 0x840661DF
+
+[edit.cards.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
+
+[[edit.cards]]
+id = "c03030050@fabled"  # special card, list of card 0x840661DF
+
+[edit.cards.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -118,3 +103,15 @@ description.pt = "[CPASSIVE01]Rebeldia fria[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]冷たき反逆[C]\\n[CPASSIVE01]イナズマジャパン[C]の味方のデュエル勝利時：\\nプレッシャー[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冷酷叛逆[C]\\n[CPASSIVE01]闪电日本[C]的队友赢得对决时：压迫[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冷酷叛逆[C]\\n[CPASSIVE01]閃電日本[C]的隊友贏得對決時：壓迫[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030050"
+head = "_face/03_IE3/c03030050/c03030050.g4tx"
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"

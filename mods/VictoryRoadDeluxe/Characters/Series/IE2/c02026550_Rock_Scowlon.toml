@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026550"  # Rock Scowlon
-moves = [
-  { move = 0x33ED6677, level = 12 },                        # Doppelganger
-  { move = 0x695A4A6F, level = 18 },                        # Magic
-  { move = 0x2FB941B3, level = 28 },                        # Stone Prison
-  { move = 0xB5B7108F, level = 36 },                        # Shadow Stitch
-]
+id = "rock_scowlon"  # Rock Scowlon
+
+[edit.moves]
+whd00160 = 12  # Doppelganger
+who00240 = 18  # Magic
+whd00670 = 28  # Stone Prison
+whd00090 = 36  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x3CB1DEEC  # DF/MF · wind
+id = "c02026550"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 180, technique = 151, pressure = 250, physical = 217, intelligence = 235, agility = 193, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corte de nortada[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]北風の切り込み[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]北风切入[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]北風切入[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026550"
+head = "_face/02_IE2/c02026550/c02026550.g4tx"
+hair = "#4C6F5F"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

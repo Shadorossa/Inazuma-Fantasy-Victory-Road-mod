@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025720"  # Skip Docker
-moves = [
-  { move = 0x4523C86D, level = 9 },                         # Killer Blade
-  { move = 0xE854ED56, level = 38 },                        # Warp Space
-  { move = 0x8FBCFC3C, level = 38 },                        # Blazing Knuckle
-  { move = 0x96A7CD7D, level = 53 },                        # Tsunami Wall
-]
+id = "skip_docker"  # Skip Docker
+
+[edit.moves]
+whk00190 = 9  # Killer Blade
+whk00050 = 38  # Warp Space
+whk00210 = 38  # Blazing Knuckle
+whk00200 = 53  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x62C133AB  # GK/MF · forest
+id = "c02025720"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Porta do tronco[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]幹の門[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]树干之门[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]樹幹之門[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025720"
+head = "_face/02_IE2/c02025720/c02025720.g4tx"
+hair = "#D7C39E"
+face = "#D6A05A"
+iris = "#8D6784"
+skin = "#D6A05A"

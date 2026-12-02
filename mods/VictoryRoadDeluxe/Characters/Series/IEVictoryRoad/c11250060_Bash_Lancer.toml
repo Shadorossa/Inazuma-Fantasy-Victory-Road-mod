@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250060"  # Bash Lancer
 moves = [
-  { move = 0xC513565C, level = 13 },                        # Doom Spear
-  { move = 0xC324C788, level = 20 },                        # Blast Mine
-  { move = 0xDC08671D, level = 30 },                        # Doom Break
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
+  { move = "whs01400", level = 13 },                        # Doom Spear
+  { move = "who00780", level = 20 },                        # Blast Mine
+  { move = "whs01410", level = 30 },                        # Doom Break
+  { move = "who00480", level = 38 },                        # Field of Force
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8013DD1E, level = 43 },                        # wks00280
+  { move = "wks00280", level = 43 },                        # wks00280
 ]
 
 [[edit.cards]]
-id = 0x36967700  # FW/MF · forest
+id = "c11250060"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 370, control = 239, technique = 257, pressure = 198, physical = 180, intelligence = 211, agility = 171, freedom = 217 }
 cells = { rogue_rarity = 5 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Lança Sem Piedade[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]無慈悲の槍[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]无情之枪[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]無情之槍[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250060"
+head = "_face/11_VICTORY/c11250060/c11250060.g4tx"
+hair = "#77B2B0"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77454"

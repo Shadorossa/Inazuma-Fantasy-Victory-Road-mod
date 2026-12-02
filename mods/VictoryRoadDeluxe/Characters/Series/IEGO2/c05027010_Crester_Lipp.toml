@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027010"  # Crester Lipp
-moves = [
-  { move = 0xA9A7000B, level = 2 },                         # Bouncing Bunny
-  { move = 0xA2FB4736, level = 3 },                         # Flying Fish
-  { move = 0xC2E6ADBF, level = 4 },                         # Log Roll
-  { move = 0xCBF2DE76, level = 65 },                        # Nocturne
-]
+id = "crester_lipp"  # Crester Lipp
+
+[edit.moves]
+whs01940 = 2  # Bouncing Bunny
+whs01640 = 3  # Flying Fish
+who00680 = 4  # Log Roll
+whs02310 = 65  # Nocturne
 
 [[edit.cards]]
-id = 0x230D80E8  # FW/MF · wind
+id = "c05027010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 275, technique = 171, pressure = 169, physical = 196, intelligence = 173, agility = 217, freedom = 351 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Laço de equipe de acrobata[C]\\nPor cada colega �
 description.ja = "[CPASSIVE01]軽業師のチームの絆[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]杂技师的团队纽带[C]\\n场上每有1名「神秘」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]雜技師的團隊紐帶[C]\\n場上每有1名「神秘」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027010"
+head = "_face/05_GO2/c05027010/c05027010.g4tx"
+hair = "#E1C794"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

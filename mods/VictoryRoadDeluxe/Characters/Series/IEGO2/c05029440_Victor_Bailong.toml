@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029440"  # Victor Blade
 moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x1F7F73BA, level = 13 },                        # Bicycle Slash
-  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
+  { move = "whs01470", level = 1 },                         # Doomsword Slash
+  { move = "whs01580", level = 1 },                         # Doom Dive Drive
+  { move = "whs02480", level = 13 },                        # Bicycle Slash
+  { move = "whs01660", level = 20 },                        # Supernatural Strike
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7978E1FA, level = 20 },                        # wks00020
+  { move = "wks00020", level = 20 },                        # wks00020
 ]
 celebrations = ["VictoryRoadDeluxe.cross_tsurugi"]
 celebration_auto = "VictoryRoadDeluxe.cross_tsurugi"
 
 [[edit.cards]]
-id = 0xB9ACAB42  # FW/MF · fire
+id = "c05029440"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Herdeiro da espada[C]\\nQuando um colega «Nobre»
 description.ja = "[CPASSIVE01]剣の継承者[C]\\n「貴族」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]剑之继承者[C]\\n「贵族」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]劍之繼承者[C]\\n「貴族」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029440"
+head = "_face/05_GO2/c05029440/c05029440.g4tx"
+hair = "#6197A3"
+face = "#F0CFB0"
+iris = "#A1601C"
+skin = "#F0CFB0"

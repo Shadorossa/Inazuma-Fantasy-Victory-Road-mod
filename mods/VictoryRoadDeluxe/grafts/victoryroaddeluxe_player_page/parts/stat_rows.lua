@@ -23,7 +23,7 @@
     if not Exists(G.BAR) then
       return
     end
-    for k = 0, 7 do
+    for k = 0, 15 do
       if Cmd(C.IS_OPEN, G.BAR, k) == true then
         Cmd(C.VIS, G.BAR, k, on)
       end
@@ -94,21 +94,22 @@
     return t ~= nil and (tonumber(t[G.STAT[g] + 1]) or 0) or 0
   end
 
+  -- Reads each row's gauge end (G.tops) and its committed trained points (G.trained, the segmented bar's trained part).
   function G.read_tops(hdl)
-    G.tops = nil
+    G.tops, G.trained = nil, nil
     local page = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe.page or nil
     if type(hdl) ~= "number" or type(page) ~= "table" or type(page.stat_top) ~= "function" then
       return
     end
-    local t = {}
+    local t, d = {}, {}
     for g = 1, 8 do
-      local top = page.stat_top(hdl, G.STAT[g])
+      local top, trained = page.stat_top(hdl, G.STAT[g])
       if top == nil then
         return
       end
-      t[g] = top
+      t[g], d[g] = top, trained or 0
     end
-    G.tops = t
+    G.tops, G.trained = t, d
   end
 
   -- The stat icon of bar instance k (group g) left of the row's name: the item card's icon of the stat
@@ -157,6 +158,106 @@
     Cmd(C.NODE_POS, G.BAR, k, GG.FILL_QUAD, 1, GG.TRACK_Y)
     Cmd(C.NODE_SCALE, G.BAR, k, GG.FILL_QUAD, math.max(fill_w, GG.MIN_W), GG.TRACK_H)
     Cmd(C.MESH, G.BAR, GG.FILL_QUAD, fill_w * sx >= GG.MIN_W, k)
+  end
+
+  -- Bar instance i at scale 1 with its bar node scaled to the row's track size, the track's top-left on the origin.
+  local function BarNode(i, sx, sy)
+    local GG = G.GG
+    Cmd(C.SCALE, G.BAR, 1, 1, 1, i)
+    Cmd(C.NODE_POS, G.BAR, i, GG.NODE, 0, -GG.TRACK_X * sx)
+    Cmd(C.NODE_POS, G.BAR, i, GG.NODE, 1, -GG.TRACK_Y * sy)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.NODE, sx, sy)
+  end
+
+  -- The segmented bar of this host ([<host>.segments]: base / trained / talent / form gain), nil on a host without.
+  G.SEGMENTS = G.H.segments
+
+  -- True when row instance k draws the segmented bar: the host has segments and its overlay instance is open.
+  local function Segmented(k)
+    local S = G.SEGMENTS
+    return S ~= nil and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k + S.overlay) == true
+  end
+
+  -- The fill quad of bar instance i over the track fraction [a, b] (bar node units).
+  local function FillSpan(i, a, b, sx)
+    local GG = G.GG
+    local w = GG.FILL_W * (b - a)
+    Cmd(C.NODE_POS, G.BAR, i, GG.FILL_QUAD, 0, GG.FILL_X + GG.FILL_W * a)
+    Cmd(C.NODE_POS, G.BAR, i, GG.FILL_QUAD, 1, GG.TRACK_Y)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.FILL_QUAD, math.max(w, GG.MIN_W), GG.TRACK_H)
+    Cmd(C.MESH, G.BAR, GG.FILL_QUAD, w * sx >= GG.MIN_W, i)
+  end
+
+  -- The gain quad of bar instance i over the track fraction [a, b] (layer units, the track's top-left on the origin).
+  local function GainSpan(i, a, b, sx, sy)
+    local GG = G.GG
+    local w = GG.FILL_W * (b - a) * sx
+    Cmd(C.NODE_POS, G.BAR, i, GG.GAIN_QUAD, 0, (GG.FILL_X - GG.TRACK_X + GG.FILL_W * a) * sx)
+    Cmd(C.NODE_POS, G.BAR, i, GG.GAIN_QUAD, 1, 0)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.GAIN_QUAD, math.max(w, GG.MIN_W), GG.TRACK_H * sy)
+    Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, w >= GG.MIN_W, i)
+  end
+
+  -- Gives slot `slot` of bar instance i sprite `sprite` of the page atlas, once per change.
+  local function SegmentSprite(i, slot, sprite)
+    local key = i * 2 + (slot == G.GG.SLOT_FILL_QUAD and 0 or 1)
+    if G.segmentSprite[key] ~= sprite then
+      G.segmentSprite[key] = sprite
+      Cmd(VRFW.commands.SET_SPRITE, G.BAR, G.TX_OWN, sprite, slot, 0, i)
+    end
+  end
+  G.segmentSprite = G.segmentSprite or {}
+
+  -- Sets up overlay instance o of row instance k once: on the same locator, no track, icon, numbers or masked fill.
+  local function OverlaySetup(k, o, sx, sy)
+    if G.ready[G.BAR * 16 + o] then
+      return
+    end
+    G.ready[G.BAR * 16 + o] = true
+    G.segmentSprite[o * 2], G.segmentSprite[o * 2 + 1] = nil, nil
+    local GG = G.GG
+    Cmd(C.TRACE, G.GRAPH, 0, G.TRACE[k], true)
+    for _, m in ipairs(GG.HIDE) do
+      Cmd(C.MESH, G.BAR, m, false, o)
+    end
+    for _, p in ipairs(GG.PRIMS) do
+      Cmd(GG.PRIM_VIS, G.BAR, o, p, false)
+    end
+    Cmd(C.MESH, G.BAR, GG.TRACK_QUAD, false, o)
+    Cmd(C.MESH, G.BAR, ROWS.icon_mesh, false, o)
+    BarNode(o, sx, sy)
+  end
+
+  -- Draws row g on instance k as segments of the gauge end `top` (owner 2026-11-30, design A, like the training card):
+  -- base, trained (the committed trained points), talent (or a temporary boost) and the form gain `gain` (the running
+  -- miximax's, Miximax.Gains), each in its own colour ([<host>.segments]). Instance k holds base + trained, its overlay
+  -- instance talent + gain, so the talent stays shown in the Mix form.
+  function G.segment_bar(k, g, v, gain, top, sx, sy)
+    local S, o = G.SEGMENTS, k + G.SEGMENTS.overlay
+    OverlaySetup(k, o, sx, sy)
+    local own = G.vals == G.boostVals
+    local talent = own and G.talents ~= nil and (G.talents[g] or 0) or 0
+    local boost = own and G.boosts ~= nil and (G.boosts[g] or 0) or 0
+    local part = talent > 0 and talent or boost
+    local trained = math.max(G.trained ~= nil and G.trained[g] or 0, 0)
+    local base = math.max(v - part - trained, 0)
+    local function at(points)
+      return math.max(0, math.min(1, points / top))
+    end
+    local e1, e2, e3 = at(base), at(base + trained), at(base + trained + part)
+    local e4 = at(base + trained + part + math.max(gain, 0))
+    SegmentSprite(k, G.GG.SLOT_FILL_QUAD, S.base)
+    SegmentSprite(k, G.GG.SLOT_GAIN_QUAD, S.trained)
+    G.boostOn[k] = 0                         -- the plain bar's gain sprite is set again if it draws this row
+    SegmentSprite(o, G.GG.SLOT_FILL_QUAD, talent > 0 and G.TALENT.sprite or G.SP_BOOST)
+    SegmentSprite(o, G.GG.SLOT_GAIN_QUAD, S.gain)
+    FillSpan(k, 0, e1, sx)
+    GainSpan(k, e1, e2, sx, sy)
+    FillSpan(o, e2, e3, sx)
+    GainSpan(o, e3, e4, sx, sy)
+    Cmd(C.POS, G.BAR, G.ROW_X0[math.floor(k / 4)] + G.GAUGE.X, G.ROW_Y[k % 4] + G.GAUGE.H / 2, 0, o)
+    Cmd(C.VIS, G.BAR, k, true)
+    Cmd(C.VIS, G.BAR, o, true)
   end
 
   -- The equipment item preview hooks that a host sets on the page table (nil: no preview). row_state(g, value) answers
@@ -232,62 +333,63 @@
         Cmd(VRFW.commands.SET_SPRITE, G.BAR, G.TX_OWN, CALC_CRC("victoryroaddeluxe_page_gauge_" .. G.STAT_FILL[g]), GG.SLOT_FILL_QUAD, 0, k)
         local gs, ga = G.gain_sprite(k)
         Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, GG.SLOT_GAIN_QUAD, 0, k)
-        Cmd(C.SCALE, G.BAR, 1, 1, 1, k)
-        -- the bar node scaled to the row's track size, the track's top-left on the layer's origin
-        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 0, -GG.TRACK_X * sx)
-        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 1, -GG.TRACK_Y * sy)
-        Cmd(C.NODE_SCALE, G.BAR, k, GG.NODE, sx, sy)
+        BarNode(k, sx, sy)
         RowIcon(k, g)
+        G.segmentSprite[k * 2], G.segmentSprite[k * 2 + 1] = nil, nil   -- the game's sprites again
       end
       local col, row = math.floor(k / 4), k % 4
       Cmd(C.POS, G.BAR, G.ROW_X0[col] + Q.X, G.ROW_Y[row] + Q.H / 2, 0, k)
       local gain = G.gain(g)
       local top = math.max((G.tops ~= nil and G.tops[g] or scale) + gain, 1)
       local v = G.vals[g] or 0
-      local r = math.max(0, math.min(1, v / top))
-      local r2 = math.max(0, math.min(1, (v + gain) / top))
-      -- a row with Talent points: the fill ends at the value without them, the gain quad shows them up to the value in
-      -- the talents' colour and height (owner 2026-11-28); else a boosted row: the same with the boost's points
-      local talent, boost = G.talent(g, gain), G.boost(g, gain)
-      local part, sprite, gain_h = talent > 0 and talent or boost, nil, nil
-      if talent > 0 then
-        sprite, gain_h = G.TALENT.sprite, G.TALENT.height
-      elseif boost > 0 then
-        sprite = G.SP_BOOST
-      end
-      if part > 0 then
-        r = math.max(0, math.min(1, (v - part) / top))
-        r2 = math.max(0, math.min(1, v / top))
-      end
-      G.boost_sprite(k, sprite)
-      -- Handles a row with a change.
-      local lo, hi = nil, nil
-      if other[g] ~= nil and change ~= nil and change[g] ~= nil and G.delta_segment ~= nil then
-        local D = G.H.item_card.row_mark.delta
-        local ro = math.max(0, math.min(1, other[g] / top))
-        local width = D.min_width / (GG.FILL_W * sx)
-        lo, hi = math.min(r, ro), math.max(r, ro)
-        if hi - lo < width then
-          if change[g] > 0 then
-            hi = math.min(1, lo + width)
-            lo = math.max(0, hi - width)
-          else
-            lo = math.max(0, hi - width)
-            hi = math.min(1, lo + width)
-          end
+      if Segmented(k) then
+        G.segment_bar(k, g, v, gain, top, sx, sy)
+      else
+        local r = math.max(0, math.min(1, v / top))
+        local r2 = math.max(0, math.min(1, (v + gain) / top))
+        -- a row with Talent points: the fill ends at the value without them, the gain quad shows them up to the value in
+        -- the talents' colour and height (owner 2026-11-28); else a boosted row: the same with the boost's points
+        local talent, boost = G.talent(g, gain), G.boost(g, gain)
+        local part, sprite, gain_h = talent > 0 and talent or boost, nil, nil
+        if talent > 0 then
+          sprite, gain_h = G.TALENT.sprite, G.TALENT.height
+        elseif boost > 0 then
+          sprite = G.SP_BOOST
         end
-        r = math.max(0, lo - D.gap / (GG.FILL_W * sx))
-        r2 = r
-      end
-      G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
-      Cmd(C.VIS, G.BAR, k, true)
-      -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
-      if lo ~= nil then
-        -- The bars hang on the chart's base, placed at G.CHART_AT.
-        local fx = G.CHART_AT[1] + G.ROW_X0[col] + Q.X + (GG.FILL_X - GG.TRACK_X) * sx
-        local ty = G.CHART_AT[2] - (G.ROW_Y[row] + Q.H / 2)
-        segs = segs or {}
-        segs[#segs + 1] = {fx + GG.FILL_W * sx * lo, ty, GG.FILL_W * sx * (hi - lo), Q.H, change[g] > 0}
+        if part > 0 then
+          r = math.max(0, math.min(1, (v - part) / top))
+          r2 = math.max(0, math.min(1, v / top))
+        end
+        G.boost_sprite(k, sprite)
+        -- Handles a row with a change.
+        local lo, hi = nil, nil
+        if other[g] ~= nil and change ~= nil and change[g] ~= nil and G.delta_segment ~= nil then
+          local D = G.H.item_card.row_mark.delta
+          local ro = math.max(0, math.min(1, other[g] / top))
+          local width = D.min_width / (GG.FILL_W * sx)
+          lo, hi = math.min(r, ro), math.max(r, ro)
+          if hi - lo < width then
+            if change[g] > 0 then
+              hi = math.min(1, lo + width)
+              lo = math.max(0, hi - width)
+            else
+              lo = math.max(0, hi - width)
+              hi = math.min(1, lo + width)
+            end
+          end
+          r = math.max(0, lo - D.gap / (GG.FILL_W * sx))
+          r2 = r
+        end
+        G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
+        Cmd(C.VIS, G.BAR, k, true)
+        -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
+        if lo ~= nil then
+          -- The bars hang on the chart's base, placed at G.CHART_AT.
+          local fx = G.CHART_AT[1] + G.ROW_X0[col] + Q.X + (GG.FILL_X - GG.TRACK_X) * sx
+          local ty = G.CHART_AT[2] - (G.ROW_Y[row] + Q.H / 2)
+          segs = segs or {}
+          segs[#segs + 1] = {fx + GG.FILL_W * sx * lo, ty, GG.FILL_W * sx * (hi - lo), Q.H, change[g] > 0}
+        end
       end
     end
     if G.delta_segment ~= nil then

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000510"  # Flam Berger
-moves = [
-  { move = 0x8A52C09B, level = 11 },                        # Doomsword Slash
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
-  { move = 0x9B916289, level = 82 },                        # Jurassic Jaws
-]
+id = "flam_berger"  # Flam Berger
+
+[edit.moves]
+whs01470 = 11  # Doomsword Slash
+who00790 = 30  # Criss-Cross
+whs01690 = 82  # Dark Energy Star
+whs01960 = 82  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0x64A6226E  # FW/MF · fire
+id = "c04000510"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 327, control = 234, technique = 181, pressure = 212, physical = 165, intelligence = 200, agility = 178, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra do cruzado[C]\\nAo ganhar um duelo:\\npoder
 description.ja = "[CPASSIVE01]十字軍の影[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]十字军之影[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]十字軍之影[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000510"
+head = "_face/04_GO1/c04000510/c04000510.g4tx"
+hair = "#F15D00"
+face = "#F8C89A"
+iris = ""
+skin = "#F8C89A"

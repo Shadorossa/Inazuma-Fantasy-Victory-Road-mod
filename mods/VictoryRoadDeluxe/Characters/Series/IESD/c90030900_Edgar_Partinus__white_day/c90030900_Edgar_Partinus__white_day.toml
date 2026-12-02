@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Edgar Partinus (Edgar Valtinas, エドガー・バルチナス, Knights of Queen, c03030900) in the look of his SD «White Day»
@@ -14,50 +14,41 @@ language = "en"
 # * face icon: his retail icon (VRFW.LookSprite in Characters/Outfits/Looks/figure_outfits.toml).
 [[add]]
 id = "edgar_partinus_white_day"  # Edgar Partinus (White Day)
-base = "c03030900"  # template: Edgar Partinus
+template = "edgar_partinus"  # template: Edgar Partinus
 order = 123
+team = 0
 
 [add.base_row]
-id = 0x71F3A1D1  # crc32("c90030900")
-name = "c90030900"
-team_1 = 0
 team_2 = 0
-team_3 = 0xDA6593C5  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
+team_3 = "sd_belong_team"  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
 
 [add.new_model]
-id = 0x08685CC7  # crc32("c90030900_model")
-from = 0xC673C626  # Edgar's model (body c000301)
+from = "c03030900"  # Edgar's model (body c000301)
 order = 123
 [add.new_model.cells]
-clothes = 0xB53BBB1A  # crc32("victoryroaddeluxe_uwhite_day_edgar"): the White Day outfit
-shoes = 0xE6AAD2FE  # crc32("victoryroaddeluxe_swhite_day_edgar"): its brown shoes
+clothes = "victoryroaddeluxe_uwhite_day_edgar"  # crc32("victoryroaddeluxe_uwhite_day_edgar"): the White Day outfit
+shoes = "victoryroaddeluxe_swhite_day_edgar"  # crc32("victoryroaddeluxe_swhite_day_edgar"): its brown shoes
 
 [[add.cards]]
-id = 0x8BD5457F  # crc32("c90030900_card")
-from = 0xF6A0AE15  # Edgar's first card
+from = "c03030900"  # Edgar's first card
 order = 123
 title = 0  # no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
 element = "forest"
 position = "fw"
 sub_position = "mf"
-moves = [
-    { move = 0x3A3634AD, level = 1 },                     # Excalibur
-    { move = 0xA7B451B3, level = 1 },                     # Paladin Strike
-    { move = 0x21127474, level = 1 },                     # Ultra Moon
-    { move = 0x8B90AAAC, level = 12 },                    # Fortissimo
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-  ]
+
+[add.cards.moves]
+whs00970 = 1  # Excalibur
+whs01140 = 1  # Paladin Strike
+who00630 = 1  # Ultra Moon
+whs01570 = 12  # Fortissimo
 
 # Edgar Partinus (White Day): Edgar's own VRD stats and passive Sword in the Stone (the same person, as the Chronicle copies)
 [[edit]]
 id = "VictoryRoadDeluxe.edgar_partinus_white_day"
 
 [[edit.cards]]
-id = 0x8BD5457F
+id = "c90030900_card"
 rank = 3
 growth = "normal"
 stats = { kick = 315, control = 254, technique = 240, pressure = 194, physical = 184, intelligence = 213, agility = 167, freedom = 335 }  # copy of Edgar's (c03030900, Characters/Roster/inazuma_eleven_3.toml)

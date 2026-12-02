@@ -88,22 +88,23 @@ function M.Favoured(position, element, gender)
   return favoured
 end
 
---- The partner's 9 stats ({ [0] … [8] }) as his page shows them; nil when the training script is missing or he can not be read.
+--- The partner's 9 stats ({ [0] … [8] }) as his page shows them; nil and the reason when the training script is missing or
+--- he can not be read.
 function M.PartnerStats(hdl)
-  if hdl == 0 then return nil end
-  local ok, shown = pcall(VRFW.call_script, SHOWN_STATS, hdl)
+  if hdl == 0 then return nil, "no partner handle" end
+  local ok, shown, why = pcall(VRFW.call_script, SHOWN_STATS, hdl)
   if not ok then
     if not NO_STATS_LOGGED then
       NO_STATS_LOGGED = true
       warn(string.format("%s is not reachable (%s): a miximax gives no stats", SHOWN_STATS, tostring(shown)))
     end
-    return nil
+    return nil, "training script not reachable"
   end
-  if type(shown) ~= "table" then return nil end
+  if type(shown) ~= "table" then return nil, "partner not readable: " .. tostring(why) end
   local out = {}
   for i = 0, M.STAT_COUNT - 1 do
     local v = tonumber(shown[i])
-    if v == nil or v < 0 then return nil end
+    if v == nil or v < 0 then return nil, string.format("partner stat %d is %s", i, tostring(shown[i])) end
     out[i] = v
   end
   return out
@@ -115,14 +116,16 @@ function M.Kind(record)
   return 0
 end
 
+--- The favoured mask and the gains (index 1 = stat 0) of fusion record `record`; nil and the reason when the partner's
+--- stats can not be read.
 function M.Gains(record)
   local f, r = record.f, M.Rules()
   local ideal = M.Kind(record) ~= 0
   local favoured = M.Favoured(f.partner_position, f.partner_element, f.partner_gender)
   local favoured_share = ideal and r.ideal_favoured or r.favoured
   local other_share = ideal and r.ideal_other or r.other
-  local stats = M.PartnerStats(u32(f.partner_hdl))
-  if not stats then return nil end
+  local stats, why = M.PartnerStats(u32(f.partner_hdl))
+  if not stats then return nil, why end
   local mask, gains = 0, {}
   for i = 0, M.STAT_COUNT - 1 do
     if favoured[i] then mask = bit32.bor(mask, bit32.lshift(1, i)) end

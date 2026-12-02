@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003090"  # Rupert Spiers
-moves = [
-  { move = 0x259F08C6, level = 6 },                         # Whirlwind Twister
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0xC7A9BB3A, level = 24 },                        # Whirlwind Cut
-  { move = 0xB7F1AED6, level = 32 },                        # Double Cyclone
-]
+id = "rupert_spiers"  # Rupert Spiers
+
+[edit.moves]
+who00030 = 6  # Whirlwind Twister
+who00020 = 8  # Flurry Dash
+who00180 = 24  # Whirlwind Cut
+whd00390 = 32  # Double Cyclone
 
 [[edit.cards]]
-id = 0xEA39EAC4  # MF/DF · wind
+id = "c01003090"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 254, technique = 271, pressure = 220, physical = 188, intelligence = 262, agility = 196, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visão silenciosa[C]\\nSe estiver a perder: tempo 
 description.ja = "[CPASSIVE01]無言の視野[C]\\nビハインド中：リキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]无声视野[C]\\n落后时：冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]無聲視野[C]\\n落後時：冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003090"
+head = "_face/01_IE1/c01003090/c01003090.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

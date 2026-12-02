@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_011"  # index number 11, retail row c11500970
+template = "stan_proud"
+icon = "c11500970"
+row = "c91500970"
+voice = "none"
+
+[add.base_row]
+name_text = 0x20BDF236
+short_name_text = 0x208952BA
+upper_name_text = 0
+model = "c11500970"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_011_card"
+from = "c01009560"
+rank = 3
+element = "forest"
+position = "df"
+sub_position = "df"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500970"  # npc_face_011
+head = "_face/11_VICTORY/c11500970/c11500970.g4tx"
+hair = "#3B331C"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"
+zones = { face = "c11500970_face.png" }

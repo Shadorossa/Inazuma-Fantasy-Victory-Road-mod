@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006690"  # Gregory Bones
-moves = [
-  { move = 0x79224D8B, level = 20 },                        # Freeze Shot
-  { move = 0x60397CCA, level = 26 },                        # Cross Drive
-  { move = 0xDD365E15, level = 42 },                        # Mole Shuffle
-  { move = 0xADAFE047, level = 59 },                        # Dual Strike
-]
+id = "gregory_bones"  # Gregory Bones
+
+[edit.moves]
+whs00200 = 20  # Freeze Shot
+whs00210 = 26  # Cross Drive
+who00390 = 42  # Mole Shuffle
+whs00590 = 59  # Dual Strike
 
 [[edit.cards]]
-id = 0xD96A6644  # MF/FW · forest
+id = "c01006690"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 235, technique = 224, pressure = 205, physical = 200, intelligence = 216, agility = 192, freedom = 279 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Prancheta paciente[C]\\nCom a bola, no meio-campo 
 description.ja = "[CPASSIVE01]忍耐の作戦盤[C]\\nボール保持中、敵陣：テンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]耐心战术板[C]\\n持球时、在对方半场：气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]耐心戰術板[C]\\n持球時、在對方半場：氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006690"
+head = "_face/01_IE1/c01006690/c01006690.g4tx"
+hair = "#43586D"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

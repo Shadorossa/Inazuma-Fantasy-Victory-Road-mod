@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028280"  # Sierra
-moves = [
-  { move = 0x5739C70C, level = 2 },                         # Guided Collide
-  { move = 0x828A53C8, level = 14 },                        # Plasma Ball
-  { move = 0x4E22F64D, level = 40 },                        # Transporter Device
-  { move = 0x90CD25B4, level = 66 },                        # Supernatural Strike
-]
+
+[edit.moves]
+who00960 = 2  # Guided Collide
+whs01970 = 14  # Plasma Ball
+who00970 = 40  # Transporter Device
+whs01660 = 66  # Supernatural Strike
 
 [[edit.cards]]
-id = 0xA928FF99  # MF/FW · forest
+id = "c05028280"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Além do portal[C]\\nQuando um colega «Místico»
 description.ja = "[CPASSIVE01]ゲートの向こうへ[C]\\n「神秘」の味方の必殺技の成功時：テクニック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]跨越传送门[C]\\n「神秘」的队友的必杀技成功时：技术[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]跨越傳送門[C]\\n「神秘」的隊友的必殺技成功時：技術[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028280"
+head = "_face/05_GO2/c05028280/c05028280.g4tx"
+hair = "#2F4D57"
+face = "#C77454"
+iris = "#A20034"
+skin = "#C77454"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736060"  # Mako Carcher
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "mako_carcher"  # Mako Carcher
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who00070 = 20  # Scorching Tackle
+who01000 = 30  # Plasma Cut
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xCC704CCF  # MF/FW · fire
+id = "c11736060"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Maré Ardente[C]\\nQuando um colega de Fogo tem a 
 description.ja = "[CPASSIVE01]燃える潮[C]\\n火属性の味方がボール保持中：キック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]烈焰之潮[C]\\n火属性的队友持球时：踢力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]烈焰之潮[C]\\n火屬性的隊友持球時：踢力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736060"
+head = "_face/11_VICTORY/c11736060/c11736060.g4tx"
+hair = "#1C2739"
+face = "#FEE0D6"
+iris = "#77CEE1"
+skin = "#FEE0D6"

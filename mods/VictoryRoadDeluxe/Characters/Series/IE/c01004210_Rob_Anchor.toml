@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004210"  # Rob Anchor
-moves = [
-  { move = 0x4F58F805, level = 10 },                        # Coil Turn
-  { move = 0x4E9A9232, level = 20 },                        # Spinning Cut
-  { move = 0xC66BD10D, level = 33 },                        # Zigzag Spark
-  { move = 0x7F2824DE, level = 58 },                        # Dual Storm
-]
+id = "rob_anchor"  # Rob Anchor
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+whd00130 = 20  # Spinning Cut
+who00080 = 33  # Zigzag Spark
+whd00310 = 58  # Dual Storm
 
 [[edit.cards]]
-id = 0xBCB38C1B  # DF/MF · wind
+id = "c01004210"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Garra constante[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]不断の爪[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不懈利爪[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不懈利爪[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004210"
+head = "_face/01_IE1/c01004210/c01004210.g4tx"
+hair = "#9C7E73"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036660"  # Tech Nobit
-moves = [
-  { move = 0x4E22F64D, level = 5 },                         # Transporter Device
-  { move = 0x5739C70C, level = 20 },                        # Guided Collide
-  { move = 0xF626F557, level = 35 },                        # Electric Impedance
-  { move = 0xF7E49F60, level = 45 },                        # Magnetism
-]
+id = "tech_nobit"  # Tech Nobit
+
+[edit.moves]
+who00970 = 5  # Transporter Device
+who00960 = 20  # Guided Collide
+whd01130 = 35  # Electric Impedance
+whd01030 = 45  # Magnetism
 
 [[edit.cards]]
-id = 0xDCF53ED5  # DF/MF · fire
+id = "c06036660"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 192, technique = 204, pressure = 216, physical = 211, intelligence = 265, agility = 228, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estragar a festa[C]\\nTensão ganha [CPASSIVE01]-5
 description.ja = "[CPASSIVE01]水を差す[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]扫兴[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]掃興[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036660"
+head = "_face/06_GO3/c06036660/c06036660.g4tx"
+hair = "#44494D"
+face = "#9EA1A8"
+iris = ""
+skin = "#9EA1A8"

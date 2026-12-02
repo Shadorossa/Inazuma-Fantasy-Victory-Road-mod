@@ -5,9 +5,22 @@ schema = 1
 # «Energía+», a generic passive (Characters/Passives/Generic/energy_plus_move.toml of the mod root): a player carrying its game passive in a
 # passive slot has a bigger full PE bar every match, by the % its game row holds (game_value: the row's value, the
 # number its text shows, is the one source). In this part, so it works only while the PE option is on.
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[add]]
 id = "energy_plus"
 blocks = ["energy_plus_max_pe"]
 carried_by = ["victoryroaddeluxe_energy_plus"]
 game_value = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# his full PE bar this match: + 1 % of his card's own bar at his level per point of the game passive's value (the
+# passive is game_value: the number lives only in its game row, Characters/Passives/Generic/energy_plus_move.toml of the mod root)
+[[add.embed.VRFW.ResourceMax]]
+id = "energy_plus_max_pe"
+resource = "VRFW.stamina"
+percent = 1
+target = "self"

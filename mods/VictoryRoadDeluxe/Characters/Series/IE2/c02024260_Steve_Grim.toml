@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024260"  # Steve Grim
-moves = [
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x8D5B6847, level = 66 },                        # Odin Sword
-]
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00150 = 12  # Rolling Kick
+whd00230 = 30  # Shooting Star
+whs01070 = 66  # Odin Sword
 
 [[edit.cards]]
-id = 0xB8DA5321  # MF/DF · wind
+id = "c02024260"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 240, technique = 279, pressure = 167, physical = 180, intelligence = 201, agility = 197, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estratégia sombria[C]\\nTécnica [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]闇の戦略[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]黑暗战略[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]黑暗戰略[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024260"
+head = "_face/02_IE2/c02024260/c02024260.g4tx"
+hair = "#533F26"
+face = "#EFBC85"
+iris = "#7E5138"
+skin = "#EFBC85"

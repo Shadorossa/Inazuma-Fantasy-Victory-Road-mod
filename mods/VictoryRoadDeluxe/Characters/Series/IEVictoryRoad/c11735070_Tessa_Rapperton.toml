@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735070"  # Tessa Rapperton
-moves = [
-  { move = 0x86F5F6E8, level = 7 },                         # Cupid's Arrow
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "tessa_rapperton"  # Tessa Rapperton
+
+[edit.moves]
+whs02060 = 7  # Cupid's Arrow
+whd00610 = 20  # Racing Flame
+whd00660 = 30  # Rolling Slide
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xC7DED260  # DF/GK · fire
+id = "c11735070"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Camada de Blindagem[C]\\nQuando alguém da sua equ
 description.ja = "[CPASSIVE01]装甲の層[C]\\n自チームの選手のセーブ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]装甲层[C]\\n己方球员扑救成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]裝甲層[C]\\n己方球員撲救成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735070"
+head = "_face/11_VICTORY/c11735070/c11735070.g4tx"
+hair = "#465052"
+face = "#FCD9C9"
+iris = "#181B20"
+skin = "#FFDACA"

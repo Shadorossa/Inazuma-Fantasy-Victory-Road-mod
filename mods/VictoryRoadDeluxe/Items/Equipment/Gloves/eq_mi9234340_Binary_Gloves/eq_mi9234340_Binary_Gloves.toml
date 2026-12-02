@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 8E23D848 バイナリィグローブ, Chrono Stone/Galaxy
+id = "binary_gloves"
+base = "eq_mi0104701"
+category = "gloves"
+icon_key = "eq_mi9234340"
+icon_png = "eq_mi9234340_Binary_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes binarios"
+name.en = "Binary gloves"
+name.fr = "Gants binaires"
+name.de = "Binärhandschuhe"
+name.it = "Guanti binari"
+name.pt = "Luvas Binárias"
+name.ja = "バイナリィグローブ"
+name.zh_hans = "二进制手套"
+name.zh_hant = "二進位手套"
+description.es = "Unos guantes que fueron diseñados por\nun superordenador durante años."
+description.en = "These gloves were designed by a super-\ncomputer over several years."
+description.fr = "Des gants créés par un super-ordinateur\naprès des années de recherche."
+description.de = "Für die Entwicklung saß man lange am\nRechner: 1:0 für die Informatik!"
+description.it = "Questi guanti sono il frutto di diversi\nanni di lavoro di un supercomputer."
+description.pt = "Estas luvas foram concebidas por um\nsupercomputador ao longo de vários anos."
+description.ja = "スーパーコンピュータが\n数年かけて設計したグローブ。"
+description.zh_hans = "由超级计算机\n花数年设计的手套。"
+description.zh_hant = "由超級電腦\n花數年設計的手套。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.5571
+physical = 0.2286
+intelligence = 0
+agility = 0.2143
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.binary_gloves"
+costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.binary_gloves"
+price = 11
+currency = "tk_bb000001"

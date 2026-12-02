@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021300"  # Metron
-moves = [
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x60397CCA, level = 37 },                        # Cross Drive
-  { move = 0x7C6D5B0E, level = 55 },                        # Astro Break
-]
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+who00410 = 1  # Warp Drive
+whs00210 = 37  # Cross Drive
+whs00500 = 55  # Astro Break
 
 [[edit.cards]]
-id = 0xD89C6EA2  # FW/MF · wind
+id = "c02021300"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Metrónomo do grupo[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]チームのメトロノーム[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队节拍器[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊節拍器[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021300"
+head = "_face/02_IE2/c02021300/c02021300.g4tx"
+hair = "#5A539D"
+face = "#ECB890"
+iris = "#8B580F"
+skin = "#ECB890"

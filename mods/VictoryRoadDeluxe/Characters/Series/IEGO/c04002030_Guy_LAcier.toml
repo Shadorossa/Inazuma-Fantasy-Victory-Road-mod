@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002030"  # Guy l'Acier
-moves = [
-  { move = 0x039DBAAC, level = 5 },                         # Land of Ice
-  { move = 0x2354CA2D, level = 35 },                        # Wind God's Dance
-  { move = 0x016DEA27, level = 35 },                        # Accelerator Gears
-  { move = 0xD9BB22A7, level = 51 },                        # Air Ride
-]
+id = "guy_l_acier"  # Guy l'Acier
+
+[edit.moves]
+whd00240 = 5  # Land of Ice
+who00530 = 35  # Wind God's Dance
+whs02090 = 35  # Accelerator Gears
+who00590 = 51  # Air Ride
 
 [[edit.cards]]
-id = 0xFA524A8C  # DF/MF · mountain
+id = "c04002030"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 235, technique = 197, pressure = 147, physical = 244, intelligence = 246, agility = 182, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engrenagem de aço[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]鋼の歯車[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁齿轮[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵齒輪[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002030"
+head = "_face/04_GO1/c04002030/c04002030.g4tx"
+hair = "#E3DDBD"
+face = "#F2B77C"
+iris = ""
+skin = "#F2B77C"

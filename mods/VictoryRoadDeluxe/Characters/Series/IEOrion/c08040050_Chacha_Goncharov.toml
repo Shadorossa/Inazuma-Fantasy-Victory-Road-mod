@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040050"  # Chacha Goncharov
-moves = [
-  { move = 0xA2BF7076, level = 13 },                        # Side Swipe
-  { move = 0x2354CA2D, level = 20 },                        # Wind God's Dance
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0xC0A013E6, level = 38 },                        # Liar Shot
-]
+id = "chacha_goncharov"  # Chacha Goncharov
+
+[edit.moves]
+whd00880 = 13  # Side Swipe
+who00530 = 20  # Wind God's Dance
+who00510 = 30  # Bewilder Blast
+who00580 = 38  # Liar Shot
 
 [[edit.cards]]
-id = 0x3421E935  # DF/MF · wind
+id = "c08040050"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 178, technique = 140, pressure = 219, physical = 211, intelligence = 225, agility = 209, freedom = 293 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Chá-chá-chá[C]\\nQuando um colega «Bailarino»
 description.ja = "[CPASSIVE01]チャチャチャ[C]\\n「ダンサー」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]恰恰恰[C]\\n「舞者」的队友的[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]恰恰恰[C]\\n「舞者」的隊友的[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040050"
+head = "_face/08_ORION/c08040050/c08040050.g4tx"
+hair = "#385B83"
+face = "#FFC9A3"
+iris = "#DB9056"
+skin = "#FFC9A3"

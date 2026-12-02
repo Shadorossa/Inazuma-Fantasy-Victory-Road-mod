@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027250"  # Souta Hayari
-moves = [
-  { move = 0x0BFD4D80, level = 3 },                         # Grand Slam
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x457EB170, level = 18 },                        # Pyrokinetic
-  { move = 0xD0A1DBC3, level = 57 },                        # Bungee Ball Burst
-]
+id = "souta_hayari"  # Souta Hayari
+
+[edit.moves]
+who00700 = 3  # Grand Slam
+whd01070 = 13  # Fire Drill
+who00670 = 18  # Pyrokinetic
+who00990 = 57  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x44E59182  # MF/DF · fire
+id = "c05027250"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raízes compartilhadas de brasas[C]\\nPor cada col
 description.ja = "[CPASSIVE01]燠火の共通の根[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]余烬的共同之根[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：技术[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]餘燼的共同之根[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：技術[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027250"
+head = "_face/05_GO2/c05027250/c05027250.g4tx"
+hair = "#1F2438"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

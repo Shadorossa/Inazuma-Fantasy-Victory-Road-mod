@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500540"  # Maeve Smith
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0x00D8C57C, level = 20 },                        # Fireball Storm
-  { move = 0x3A4FFB6C, level = 30 },                        # The Ikaros
-  { move = 0x910F4F83, level = 38 },                        # Fire Tornado DD
-]
+id = "maeve_smith"  # Maeve Smith
+
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+whs00450 = 20  # Fireball Storm
+who00520 = 30  # The Ikaros
+whs01760 = 38  # Fire Tornado DD
 
 [[edit.cards]]
-id = 0xD78E68A1  # FW/DF · fire
+id = "c11500540"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chama herdada[C]\\nQuando um colega da saga IE1 ma
 description.ja = "[CPASSIVE01]受け継がれる炎[C]\\nIE1シリーズの味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]传承之火[C]\\nIE1系列的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]傳承之火[C]\\nIE1系列的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500540"
+head = "_face/11_VICTORY/c11500540/c11500540.g4tx"
+hair = "#61523A"
+face = "#F2C5A6"
+iris = "#1C494A"
+skin = "#F2C5A6"

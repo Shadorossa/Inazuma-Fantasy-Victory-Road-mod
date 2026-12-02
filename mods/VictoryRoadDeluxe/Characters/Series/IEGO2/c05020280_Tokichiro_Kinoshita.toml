@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020280"  # Tokichiro Kinoshita
-moves = [
-  { move = 0x141046AB, level = 1 },                         # Overnight Fortress
-  { move = 0x04941270, level = 24 },                        # Vac Attack
-  { move = 0xADD8A52B, level = 38 },                        # Matchlock Bullet
-  { move = 0x4FE09C7A, level = 38 },                        # Acrobatic Keep
-]
+id = "tokichiro_kinoshita"  # Tokichiro Kinoshita
+
+[edit.moves]
+whd01080 = 1  # Overnight Fortress
+whd00640 = 24  # Vac Attack
+whs02050 = 38  # Matchlock Bullet
+who00870 = 38  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0x6C9CD776  # DF/FW · fire
+id = "c05020280"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Da lama à glória[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]泥から栄光へ[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]从泥泞到荣耀[C]\\n落后时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]從泥濘到榮耀[C]\\n落後時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020280"
+head = "_face/05_GO2/c05020280/c05020280.g4tx"
+hair = "#5F4D35"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

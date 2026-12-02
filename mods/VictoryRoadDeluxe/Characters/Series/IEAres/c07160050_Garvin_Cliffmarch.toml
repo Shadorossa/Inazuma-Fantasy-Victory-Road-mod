@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160050"  # Garvin Cliffmarch
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "garvin_cliffmarch"  # Garvin Cliffmarch
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+whd00090 = 20  # Shadow Stitch
+whd00540 = 38  # Diabolical Cut
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0x73F51919  # DF/FW · forest
+id = "c07160050"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Corte diabólico[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]悪魔の切り返し[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]恶魔切入[C]\\n场上每有1名「神秘」的队友：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]惡魔切入[C]\\n場上每有1名「神秘」的隊友：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160050"
+head = "_face/07_ARES/c07160050/c07160050.g4tx"
+hair = "#A4C672"
+face = "#FCC8A1"
+iris = "#D36E9B"
+skin = "#FBC8A1"

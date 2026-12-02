@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037370"  # Lucia
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x8D5B6847, level = 35 },                        # Odin Sword
-  { move = 0xD16D3B59, level = 70 },                        # Supermassive Shot
-]
+id = "lucia"  # Lucia
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00040 = 20  # Illusory Ball
+whs01070 = 35  # Odin Sword
+whs02100 = 70  # Supermassive Shot
 
 [[edit.cards]]
-id = 0x7B99AA1A  # FW/MF · mountain
+id = "c06037370"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 224, technique = 192, pressure = 251, physical = 189, intelligence = 235, agility = 212, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de Gaia[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]ガイアの意志[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]盖亚之志[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蓋亞之志[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037370"
+head = "_face/06_GO3/c06037370/c06037370.g4tx"
+hair = "#EFF2A5"
+face = "#FFE1B2"
+iris = "#50995A"
+skin = "#FFE1B2"

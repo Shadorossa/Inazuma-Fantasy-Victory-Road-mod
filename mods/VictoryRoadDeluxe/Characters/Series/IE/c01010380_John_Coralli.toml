@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010380"  # John Coralli
-moves = [
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0x94E17324, level = 17 },                        # Tornado Catch
-  { move = 0xD9E65BBA, level = 32 },                        # Aurora Curtain
-  { move = 0xEF5D458A, level = 58 },                        # Burnout
-]
+id = "john_coralli"  # John Coralli
+
+[edit.moves]
+whk00190 = 12  # Killer Blade
+whk00100 = 17  # Tornado Catch
+whk00270 = 32  # Aurora Curtain
+whk00450 = 58  # Burnout
 
 [[edit.cards]]
-id = 0xDEB1E382  # GK/DF · forest
+id = "c01010380"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Resguardo fechado[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]閉ざされた庇護[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]封闭庇护[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]封閉庇護[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010380"
+head = "_face/01_IE1/c01010380/c01010380.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

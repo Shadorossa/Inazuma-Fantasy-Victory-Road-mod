@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004240"  # Nev Erin
-moves = [
-  { move = 0x568262FA, level = 29 },                        # Dark Tornado
-  { move = 0xDCF43422, level = 33 },                        # Aurora Dribble
-  { move = 0x3F00EDE9, level = 46 },                        # Dash Storm
-  { move = 0x3663DB4C, level = 50 },                        # Utter Gutsiness Bat
-]
+id = "nev_erin"  # Nev Erin
+
+[edit.moves]
+whs00430 = 29  # Dark Tornado
+who00290 = 33  # Aurora Dribble
+who00220 = 46  # Dash Storm
+whs00270 = 50  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xC1C4785E  # FW/MF · wind
+id = "c01004240"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 261, technique = 254, pressure = 186, physical = 203, intelligence = 219, agility = 192, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Batida ambiciosa[C]\\nPor cada colega «Ilusionist
 description.ja = "[CPASSIVE01]野心的な一撃[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野心一击[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]野心一擊[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004240"
+head = "_face/01_IE1/c01004240/c01004240.g4tx"
+hair = "#A74B1A"
+face = "#E7B06F"
+iris = "#8D9639"
+skin = "#E7B06F"

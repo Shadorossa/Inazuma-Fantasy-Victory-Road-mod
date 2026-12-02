@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210230"  # Orpheus Clayridge
-moves = [
-  { move = 0x19B4B151, level = 13 },                        # Great Blaster
-  { move = 0xDE4ED944, level = 20 },                        # Snowstorm Leopard
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-]
+
+[edit.moves]
+whs02180 = 13  # Great Blaster
+whs01710 = 20  # Snowstorm Leopard
+who00950 = 30  # Tornado Tunnel
+who00750 = 30  # Frosticle
 
 [[edit.cards]]
-id = 0xBDE5F1EB  # FW/MF · wind
+id = "c11210230"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 355, control = 248, technique = 246, pressure = 185, physical = 204, intelligence = 211, agility = 167, freedom = 240 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Concerto ao ar livre[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]野外コンサート[C]\\n[CPASSIVE01]プラトス[C]の味方のダッシュ時：コントロール[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]露天音乐会[C]\\n[CPASSIVE01]普拉托斯[C]的队友冲刺时：控球[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]露天音樂會[C]\\n[CPASSIVE01]普拉托斯[C]的隊友衝刺時：控球[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210230"
+head = "_face/11_VICTORY/c11210230/c11210230.g4tx"
+hair = "#E5E2EB"
+face = "#FEC6AD"
+iris = "#FF70F6"
+skin = "#FDC6AD"

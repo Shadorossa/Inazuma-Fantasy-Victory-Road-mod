@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190130"  # Ivar Trialton
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+id = "ivar_trialton"  # Ivar Trialton
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+whd00260 = 20  # Circus Block
+whd00670 = 30  # Stone Prison
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x094776DD  # DF/MF · mountain
+id = "c11190130"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Prisão de Rocha e Gelo[C]\\nPor cada colega de Mo
 description.ja = "[CPASSIVE01]岩と氷の牢獄[C]\\nピッチ上の山属性の味方1人につき：\\n相手チーム全員の移動速度[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩冰之牢[C]\\n场上每有1名山属性的队友：对方全队移动速度[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩冰之牢[C]\\n場上每有1名山屬性的隊友：對方全隊移動速度[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190130"
+head = "_face/11_VICTORY/c11190130/c11190130.g4tx"
+hair = "#7C88B0"
+face = "#FDC0A1"
+iris = ""
+skin = "#FCC0A1"

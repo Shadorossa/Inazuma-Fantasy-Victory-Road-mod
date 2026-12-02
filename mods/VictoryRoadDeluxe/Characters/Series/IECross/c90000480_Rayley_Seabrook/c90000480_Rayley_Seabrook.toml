@@ -1,6 +1,6 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 # Rayley Seabrook: a Cross character, extracted from Inazuma Eleven Cross by tonsy (his mod «RayleySeabrook» 1.0 for game 1.7.2, exported by a mod tool
@@ -12,79 +12,65 @@ language = "en"
 # translations. The credit line closes the description in every language.
 [[add]]
 id = "rayley_seabrook"  # Rayley Seabrook
-base = "c01005470"  # template: Spike Pitt (the character the original mod replaced)
+template = "spike_pitt"  # template: Spike Pitt (the character the original mod replaced)
 order = 92
 gender = "male"
-name.ja = "レイリー・シーブルック"
-name.en = "Rayley Seabrook"
-name.zh_hans = "雷利·西布鲁克"
-name.zh_hant = "雷利·西布魯克"
-name.es = "Rayley Seabrook"
-name.fr = "Rayley Seabrook"
-name.de = "Rayley Seabrook"
-name.it = "Rayley Seabrook"
-name.pt = "Rayley Seabrook"
-short.ja = "レイリー"
-short.en = "Rayley"
-short.zh_hans = "雷利"
-short.zh_hant = "雷利"
-short.es = "Rayley"
-short.fr = "Rayley"
-short.de = "Rayley"
-short.it = "Rayley"
-short.pt = "Rayley"
+name = { all = "Rayley Seabrook", ja = "レイリー・シーブルック", zh_hans = "雷利·西布鲁克", zh_hant = "雷利·西布魯克" }
+short = { all = "Rayley", ja = "レイリー", zh = "雷利" }
 upper = "SEABROOK"
-description.ja = "[行方不明/ゆくえふめい]の[兄弟/きょうだい]の[真実/しんじつ]を[知/し]るため、\nマネージャーとしてイナズマジャパンに[加/くわ]わる。"
-description.en = "He joins Inazuma Japan as its manager to find out\nthe truth about his brother's disappearance."
-description.es = "Se une a Inazuma Japón como mánager para descubrir\nla verdad sobre la desaparición de su hermano."
-description.fr = "Il rejoint l'équipe d'Inazuma Japan en tant que manager\nafin de découvrir la vérité sur la disparition de son frère."
-description.de = "Er kommt als Manager zu Inazuma Japan, um die Wahrheit\nüber das Verschwinden seines Bruders herauszufinden."
-description.it = "Entra nell'Inazuma Japan come manager per scoprire\nla verità sulla scomparsa di suo fratello."
-description.pt = "Junta-se ao Inazuma Japan como manager para descobrir\na verdade sobre o desaparecimento do irmão."
-description.zh_hans = "为了查明兄弟失踪的真相，\n以经理的身份加入了闪电日本。"
-description.zh_hant = "為了查明兄弟失蹤的真相，\n以經理的身分加入了閃電日本。"
+description = { all = """
+He joins Inazuma Japan as its manager to find out
+the truth about his brother's disappearance.""", es = """
+Se une a Inazuma Japón como mánager para descubrir
+la verdad sobre la desaparición de su hermano.""", fr = """
+Il rejoint l'équipe d'Inazuma Japan en tant que manager
+afin de découvrir la vérité sur la disparition de son frère.""", de = """
+Er kommt als Manager zu Inazuma Japan, um die Wahrheit
+über das Verschwinden seines Bruders herauszufinden.""", it = """
+Entra nell'Inazuma Japan come manager per scoprire
+la verità sulla scomparsa di suo fratello.""", pt = """
+Junta-se ao Inazuma Japan como manager para descobrir
+a verdade sobre o desaparecimento do irmão.""", ja = """
+[行方不明/ゆくえふめい]の[兄弟/きょうだい]の[真実/しんじつ]を[知/し]るため、
+マネージャーとしてイナズマジャパンに[加/くわ]わる。""", zh_hans = """
+为了查明兄弟失踪的真相，
+以经理的身份加入了闪电日本。""", zh_hant = """
+為了查明兄弟失蹤的真相，
+以經理的身分加入了閃電日本。""" }
+team = "cross_belong_team"  # crc32("cross_belong_team")
+voice = "none"
 
 [add.base_row]
-id = 0xF652C25A  # crc32("c90000480")
-name = "c90000480"
-name_text = 0x803F431F  # crc32("c90000480_name")
-short_name_text = 0xEB9D245F  # crc32("c90000480_short")
-upper_name_text = 0x0AEA6B61  # crc32("c90000480_upper")
-description_text = 0x44DD3961  # crc32("c90000480_description")
-voice_bank = 0  # no voice: a community character with no recording of his own (the original mod gave him Spike Pitt's bank); the row's own bank, which the game does not have
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
 team_2 = 0  # no team of origin: the template's teams are cleared
 team_3 = 0
 
 # The extracted Cross head on Cedric Freud's model row (his kit and shoes, as the original); the skin colour is the original's.
 [add.new_model]
-id = 0xB320C624  # crc32("c90000480_model")
-from = 0x95204B3B  # model of c11010050 (Cedric Freud)
+from = "c11010050"  # model of c11010050 (Cedric Freud)
 order = 100
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c09900730/c09900730.g4md"
-skin_color = 0xF2C5A7FF
+skin_color = "#F2C5A7"
 
 # Riccardo Di Rigo's first card (the original's stats source; own stats in Characters/Roster/cross_series.toml), with the
 # original's element, positions and nine moves (slot 9 is the aura slot).
 [[add.cards]]
-id = 0xC808A5CA  # crc32("c90000480_card")
-from = 0xAAB46A8D  # Riccardo Di Rigo's first card (c04000090)
+from = "c04000090"  # Riccardo Di Rigo's first card (c04000090)
 order = 97
 element = "wind"
 position = "mf"
 sub_position = "df"
-moves = [
-    { move = 0x2D68DB57, level = 1 },                     # Deceptive Step
-    { move = 0x46FA651E, level = 13 },                    # Water Veil
-    { move = 0xC79443BB, level = 20 },                    # Waterfall
-    { move = 0xC19E2AEE, level = 30 },                    # Pegasus Shot
-    { move = 0x69D15C3C, level = 38 },                    # Shark Shooter
-    { move = 0xBC6C4255, level = 43 },                    # Neo Galaxy
-    { move = 0xED7B7A4F, level = 30 },                    # Defence Equation
-    { move = 0x1755397B, level = 38 },                    # Dark Energy Star
-    { move = 0xD67B0DE4, level = 43 },                    # slot 9, the aura slot: Elemental Catalyst
-  ]
+
+[add.cards.moves]
+rho10060 = 1  # Deceptive Step
+who00470 = 13  # Water Veil
+whd01310 = 20  # Waterfall
+whs01200 = 30  # Pegasus Shot
+whs03100 = 38  # Shark Shooter
+whs00880 = 43  # Neo Galaxy
+whd01220 = 30  # Defence Equation
+whs01690 = 38  # Dark Energy Star
+wap01004 = 43  # slot 9, the aura slot: Elemental Catalyst
 
 # The original sold him in the game's spirit shop; here he gets an office row on the page of his card template.
 [add.recruit]
@@ -95,53 +81,26 @@ beside = "c04000090"
 id = "VictoryRoadDeluxe.rayley_seabrook"
 
 [[edit.cards]]
-id = 0xC808A5CA
+id = "c90000480_card"
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, freedom = 221 }  # own stats: copy of c04000090 (his card template, the original mod's stats source)
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.add]]
-id = "c90000480_truth_seeker"
-blocks = ["cross_when_duel_won_by_self", "cross_stack_max3_per_half", "cross_tension_2_carrier", "cross_card_c90000480"]
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "truth_seeker"
+name.en = "Truth Seeker"
+name.es = "Buscador de la verdad"
+name.fr = "En quête de vérité"
+name.de = "Wahrheitssucher"
+name.it = "Cercatore di verità"
+name.pt = "Em busca da verdade"
+name.ja = "真実を追う者"
+name.zh_hans = "真相追寻者"
+name.zh_hant = "真相追尋者"
 icon = "VictoryRoadDeluxe.passive_tension_self_event"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
-character = "VictoryRoadDeluxe.rayley_seabrook"
-passive = "c90000480_truth_seeker"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cross_card_c90000480"
-passive = "own_c90000480"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "own_c90000480"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Truth Seeker[C]\nOn winning a duel: his team's tension [CPASSIVE01]+2[C]\n(stacks up to 3 times per half)"
-description.es = "[CPASSIVE01]Buscador de la verdad[C]\nAl ganar un duelo: tensión de su equipo [CPASSIVE01]+2[C]\n(acumulable hasta 3 veces por parte)"
-description.fr = "[CPASSIVE01]En quête de vérité[C]\nEn gagnant un duel : tension de son équipe [CPASSIVE01]+2[C]\n(cumulable jusqu'à 3 fois par mi-temps)"
-description.de = "[CPASSIVE01]Wahrheitssucher[C]\nBei gewonnenem Duell: Spannung seines Teams [CPASSIVE01]+2[C]\n(bis zu 3× pro Halbzeit stapelbar)"
-description.it = "[CPASSIVE01]Cercatore di verità[C]\nQuando vince un duello: tensione della sua squadra [CPASSIVE01]+2[C]\n(cumulabile fino a 3 volte per tempo)"
-description.pt = "[CPASSIVE01]Em busca da verdade[C]\nAo ganhar um duelo: tensão da sua equipa [CPASSIVE01]+2[C]\n(acumulável até 3 vezes por parte)"
-description.ja = "[CPASSIVE01]真実を追う者[C]\nデュエル勝利時：自チームのテンション[CPASSIVE01]+2[C]\n（ハーフごとに最大3回累積）"
-description.zh_hans = "[CPASSIVE01]真相追寻者[C]\n赢得对决时：己方的气势[CPASSIVE01]+2[C]\n（每半场最多叠加3次）"
-description.zh_hant = "[CPASSIVE01]真相追尋者[C]\n贏得對決時：己方的氣勢[CPASSIVE01]+2[C]\n（每半場最多疊加3次）"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"

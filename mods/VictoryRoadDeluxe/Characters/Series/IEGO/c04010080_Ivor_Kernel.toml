@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010080"  # Ivor Kernel
-moves = [
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xCABBA212, level = 16 },                        # Menacing Glare
-  { move = 0xC6978232, level = 36 },                        # Dinosaur Roar
-  { move = 0x8A52C09B, level = 45 },                        # Doomsword Slash
-]
+id = "ivor_kernel"  # Ivor Kernel
+
+[edit.moves]
+who00670 = 15  # Pyrokinetic
+who01150 = 16  # Menacing Glare
+whs01600 = 36  # Dinosaur Roar
+whs01470 = 45  # Doomsword Slash
 
 [[edit.cards]]
-id = 0x8ECF727C  # FW/MF · mountain
+id = "c04010080"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 244, technique = 217, pressure = 186, physical = 204, intelligence = 181, agility = 171, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Finalizador de Montanha[C]\\nPoder de [CPASSIVE01]
 description.ja = "[CPASSIVE01]山のストライカー[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射手[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射手[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010080"
+head = "_face/04_GO1/c04010080/c04010080.g4tx"
+hair = "#2C4A54"
+face = "#F1B67B"
+iris = "#A78A53"
+skin = "#F1B67A"

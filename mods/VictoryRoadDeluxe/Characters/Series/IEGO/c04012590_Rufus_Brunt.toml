@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012590"  # Rufus Brunt
-moves = [
-  { move = 0xE546F47E, level = 1 },                         # Dust Devil
-  { move = 0x2D9F7E76, level = 12 },                        # Breath Taker
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-  { move = 0xED1BFBD3, level = 49 },                        # Fingers of Gaia
-]
+id = "rufus_brunt"  # Rufus Brunt
+
+[edit.moves]
+whk01080 = 1  # Dust Devil
+whk01000 = 12  # Breath Taker
+whk00830 = 19  # Power Spike
+whk00750 = 49  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x3B16495D  # GK/MF · mountain
+id = "c04012590"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 193, technique = 266, pressure = 161, physical = 240, intelligence = 153, agility = 215, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012590"
+head = "_face/04_GO1/c04012590/c04012590.g4tx"
+hair = "#FAE1A5"
+face = "#FFC988"
+iris = "#63743E"
+skin = "#FFC988"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032830"  # Meteo Garnet
-moves = [
-  { move = 0x88D5D57C, level = 1 },                         # Judgment Ray
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x2B8C597E, level = 39 },                        # Fugue Wave
-  { move = 0xB9676390, level = 53 },                        # Particle Accelerator
-]
+id = "meteo_garnet"  # Meteo Garnet
+
+[edit.moves]
+whd01360 = 1  # Judgment Ray
+whd00880 = 38  # Side Swipe
+who00830 = 39  # Fugue Wave
+whd01140 = 53  # Particle Accelerator
 
 [[edit.cards]]
-id = 0x247E70CD  # DF/MF · fire
+id = "c06032830"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Contra ventos e marés[C]\\nSe estiver a perder:\\
 description.ja = "[CPASSIVE01]逆境に抗え[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆风破浪[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆風破浪[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032830"
+head = "_face/06_GO3/c06032830/c06032830.g4tx"
+hair = "#548BB4"
+face = "#E8E6E7"
+iris = "#AF8F94"
+skin = "#E8E6E7"

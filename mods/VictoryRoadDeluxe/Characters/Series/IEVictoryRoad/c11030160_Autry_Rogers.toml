@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030160"  # Autry Rogers
-moves = [
-  { move = 0x4EA586F0, level = 13 },                        # Grand Glow
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-  { move = 0x585098FC, level = 38 },                        # Slice and Dice
-]
+id = "autry_rogers"  # Autry Rogers
+
+[edit.moves]
+who10050 = 13  # Grand Glow
+whd00690 = 30  # Zigzag Flame
+whs00910 = 38  # Megaton Head
+whd00820 = 38  # Slice and Dice
 
 [[edit.cards]]
-id = 0xF5DC499C  # DF/FW · fire
+id = "c11030160"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Carga de cavalaria[C]\\nPor cada colega da saga GO
 description.ja = "[CPASSIVE01]騎兵突撃[C]\\nピッチ上のGOシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]骑兵冲锋[C]\\n场上每有1名GO系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]騎兵衝鋒[C]\\n場上每有1名GO系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030160"
+head = "_face/11_VICTORY/c11030160/c11030160.g4tx"
+hair = "#1B466D"
+face = "#C38C77"
+iris = "#66A880"
+skin = "#C38C77"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039440"  # Ducksquiggan Zarboyle
-moves = [
-  { move = 0x6A66FA7E, level = 17 },                        # Killer Whale
-  { move = 0x2B343D01, level = 20 },                        # Cyclone
-  { move = 0x49933AEE, level = 30 },                        # Perfect Tower
-  { move = 0x0F4DC9B3, level = 50 },                        # Logicstical Sync
-]
+id = "ducksquiggan_zarboyle"  # Ducksquiggan Zarboyle
+
+[edit.moves]
+whd00800 = 17  # Killer Whale
+whd00070 = 20  # Cyclone
+whd00530 = 30  # Perfect Tower
+whd01390 = 50  # Logicstical Sync
 
 [[edit.cards]]
-id = 0xB524986F  # DF/MF · wind
+id = "c06039440"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039440"
+head = "_face/06_GO3/c06039440/c06039440.g4tx"
+hair = "#8E5AA5"
+face = "#D9D9D9"
+iris = "#000000"
+skin = "#9DA2A8"

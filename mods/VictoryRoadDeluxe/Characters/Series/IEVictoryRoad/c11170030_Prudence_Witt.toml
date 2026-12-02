@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170030"  # Prudence Witt
-moves = [
-  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
-  { move = 0xC41097D5, level = 20 },                        # Acrobotics
-  { move = 0x27D9B69F, level = 30 },                        # Prima Donna
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-]
+id = "prudence_witt"  # Prudence Witt
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whd01110 = 20  # Acrobotics
+who00330 = 30  # Prima Donna
+whs02320 = 38  # No Future
 
 [[edit.cards]]
-id = 0xB7B5A28B  # MF/FW · fire
+id = "c11170030"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 243, technique = 240, pressure = 178, physical = 209, intelligence = 212, agility = 178, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linhagem que Abre os Tempos[C]\\nNo início de cad
 description.ja = "[CPASSIVE01]前後半を開く血統[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]开启半场的血脉[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]開啟半場的血脈[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170030"
+head = "_face/11_VICTORY/c11170030/c11170030.g4tx"
+hair = "#6D1627"
+face = "#FEE0D6"
+iris = "#2F9089"
+skin = "#FDE0D6"

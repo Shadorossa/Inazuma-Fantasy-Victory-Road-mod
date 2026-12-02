@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020300"  # La Hire
-moves = [
-  { move = 0xA0BDF96F, level = 10 },                        # Ballista Barrage
-  { move = 0xBA221C40, level = 18 },                        # Dragon's Tail
-  { move = 0x2296A01A, level = 39 },                        # Southern Cross
-  { move = 0xAE5C7145, level = 65 },                        # Fangtasmagoria
-]
+id = "la_hire"  # La Hire
+
+[edit.moves]
+whs01540 = 10  # Ballista Barrage
+whs01750 = 18  # Dragon's Tail
+who00430 = 39  # Southern Cross
+whs02250 = 65  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0xA5873749  # FW/MF · forest
+id = "c05020300"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 381, control = 242, technique = 242, pressure = 167, physical = 243, intelligence = 185, agility = 140, freedom = 367 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lança do capitão de ferro[C]\\nQuando um colega 
 description.ja = "[CPASSIVE01]鉄の隊長の槍[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]铁血队长之枪[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鐵血隊長之槍[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020300"
+head = "_face/05_GO2/c05020300/c05020300.g4tx"
+hair = "#687059"
+face = "#F6E5CB"
+iris = "#D58C13"
+skin = "#F6E5CB"

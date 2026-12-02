@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000820"  # Worff Chewback
-moves = [
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0x05567847, level = 30 },                        # Runaway Train
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0xBBA44137, level = 42 },                        # Great Wall
-]
+id = "worff_chewback"  # Worff Chewback
+
+[edit.moves]
+whd00850 = 22  # Jumbo Sandwich
+whd00740 = 30  # Runaway Train
+whd00610 = 30  # Racing Flame
+whd00890 = 42  # Great Wall
 
 [[edit.cards]]
-id = 0x4753E2FE  # DF/MF · mountain
+id = "c04000820"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guerreiro de outro mundo[C]\\nPor cada aliado de [
 description.ja = "[CPASSIVE01]異世界の戦士[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]异界战士[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]異界戰士[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000820"
+head = "_face/04_GO1/c04000820/c04000820.g4tx"
+hair = "#423747"
+face = "#BC8652"
+iris = "#88624A"
+skin = "#BC8652"

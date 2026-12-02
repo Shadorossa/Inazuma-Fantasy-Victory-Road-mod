@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007570"  # Bobby Constable
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x0F703132, level = 8 },                         # Black Magic
-  { move = 0x74B5C85D, level = 24 },                        # Security Shot
-  { move = 0x2FB941B3, level = 43 },                        # Stone Prison
-]
+id = "bobby_constable"  # Bobby Constable
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+who00100 = 8  # Black Magic
+whs00800 = 24  # Security Shot
+whd00670 = 43  # Stone Prison
 
 [[edit.cards]]
-id = 0xFD1392F6  # FW/DF · fire
+id = "c01007570"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 258, technique = 243, pressure = 207, physical = 181, intelligence = 221, agility = 189, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar afiado[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]鋭い眼差し[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锋利目光[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋒利目光[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007570"
+head = "_face/01_IE1/c01007570/c01007570.g4tx"
+hair = "#605168"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

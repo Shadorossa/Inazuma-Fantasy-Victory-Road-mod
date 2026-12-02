@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030810"  # Freddy McQueen
-moves = [
-  { move = 0x88B554E0, level = 1 },                         # Galatyn
-  { move = 0x922AB1CF, level = 14 },                        # Safety First
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0x46A71C03, level = 47 },                        # Black Hole
-]
+id = "freddy_mcqueen"  # Freddy McQueen
 VRFW.MoveGrades = [
   { Move = 0x88B554E0, Grade = 1 },                         # Galatyn
 ]
 
+[edit.moves]
+whk00610 = 1  # Galatyn
+whk00400 = 14  # Safety First
+whk00170 = 30  # Gigant Wall
+whk00390 = 47  # Black Hole
+
 [[edit.cards]]
-id = 0xEE79F563  # GK/MF · fire
+id = "c03030810"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 174, technique = 150, pressure = 284, physical = 223, intelligence = 224, agility = 305, freedom = 238 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Juramento da rainha[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]女王の誓い[C]\\nピッチ上の[CPASSIVE01]ナイツオブクィーン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]女王的誓言[C]\\n场上每有1名[CPASSIVE01]女王骑士[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]女王的誓言[C]\\n場上每有1名[CPASSIVE01]女王騎士[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030810"
+head = "_face/03_IE3/c03030810/c03030810.g4tx"
+hair = "#69503C"
+face = "#FFDFAE"
+iris = "#000000"
+skin = "#FFDFAE"

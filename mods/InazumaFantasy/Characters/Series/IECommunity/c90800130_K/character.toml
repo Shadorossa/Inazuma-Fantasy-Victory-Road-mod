@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # k.: forward of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
@@ -8,71 +8,58 @@ language = "en"
 # description as the supporter asked; her passive Samford's Rising Star: Characters/Passives.
 [[add]]
 id = "k"
-base = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
+template = "c01000290"  # template: Daniel Hatch (forward of Joseph King's team)
 order = 312
 gender = "female"
-name.ja = "k."
-name.en = "k."
-name.zh_hans = "k."
-name.zh_hant = "k."
-name.es = "k."
-name.fr = "k."
-name.de = "k."
-name.it = "k."
-name.pt = "k."
-short.ja = "k."
-short.en = "k."
-short.zh_hans = "k."
-short.zh_hant = "k."
-short.es = "k."
-short.fr = "k."
-short.de = "k."
-short.it = "k."
-short.pt = "k."
+name = { all = "k." }
+short = { all = "k." }
 upper = "K."
-description.ja = "佐久間に引き取られて以来、\n恩返しのためにサッカーを\n生きがいにしている。"
-description.en = "After being adopted by Samford, she made\nfootball her reason for living to repay him."
-description.zh_hans = "被佐久间收养后，\n她把足球当作人生的意义，\n以此报答他。"
-description.zh_hant = "被佐久間收養後，\n她把足球當作人生的意義，\n以此報答他。"
-description.es = "Tras ser adoptada por Samford, hizo del fútbol\nsu razón de vivir para devolverle el favor."
-description.fr = "Adoptée par Samford, elle a fait du football\nsa raison de vivre pour le remercier."
-description.de = "Von Samford adoptiert, machte sie den Fußball\nzu ihrem Lebenssinn, um es ihm zu vergelten."
-description.it = "Adottata da Samford, ha fatto del calcio\nla sua ragione di vita per ripagarlo."
-description.pt = "Depois de ser adotada por Samford, fez do\nfutebol a sua razão de viver para lhe retribuir."
+description = { all = """
+After being adopted by Samford, she made
+football her reason for living to repay him.""", es = """
+Tras ser adoptada por Samford, hizo del fútbol
+su razón de vivir para devolverle el favor.""", fr = """
+Adoptée par Samford, elle a fait du football
+sa raison de vivre pour le remercier.""", de = """
+Von Samford adoptiert, machte sie den Fußball
+zu ihrem Lebenssinn, um es ihm zu vergelten.""", it = """
+Adottata da Samford, ha fatto del calcio
+la sua ragione di vita per ripagarlo.""", pt = """
+Depois de ser adotada por Samford, fez do
+futebol a sua razão de viver para lhe retribuir.""", ja = """
+佐久間に引き取られて以来、
+恩返しのためにサッカーを
+生きがいにしている。""", zh_hans = """
+被佐久间收养后，
+她把足球当作人生的意义，
+以此报答他。""", zh_hant = """
+被佐久間收養後，
+她把足球當作人生的意義，
+以此報答他。""" }
+team = 0
 
 [add.base_row]
-id = 0xFF3E5B17  # crc32("c90800130")
-name = "c90800130"
-name_text = 0x701BF8C4  # crc32("c90800130_name")
-short_name_text = 0xFA6C0BB8  # crc32("c90800130_short")
-upper_name_text = 0x1B1B4486  # crc32("c90800130_upper")
-description_text = 0x2F33120B  # crc32("c90800130_description")
-model = 0xA2D1E9C3
-  # album only: not on any team, so the template's belong teams are cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
 
 # Her look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
 # code, a head model with the face texture baked from the code and the hair as extra meshes
 # (Characters/Series/IECommunity/c90800130_K/Model, Models/h90800130N, Characters/Series/IECommunity/c90800130_K/c90800130_K.looks.toml; scratch avatar baker, docs/guides/community-character.md).
 [add.new_model]
-id = 0xA2D1E9C3  # crc32("c90800130_model")
 from = "c01000290"
 avatar_code = "D&+D DM3= t>qH >ph3 B3pD wqDw chtX r5Fx 8EMq pDwq k4yR F6$p WGCD gDqD #jx5 wtxD gxF3 #dPi rpHW D"
 [add.new_model.cells]
-body = 0xDF68296A  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+body = "body_female"  # body_female (skeleton c000101): the retail twin of the code's body type edit_body_female, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
 head_mesh_path = "_face/20_EDIT/c90800130/c90800130.g4md"  # face51_nose02
 head_texture_path = "_face/20_EDIT/c90800130/c90800130.g4tx"
-skin_color = 0xEFAB70FF  # the code's skin colour
-exmesh_1 = 0xF810AFDC  # crc32("h908001301"): hairU018
+skin_color = "#EFAB70"  # the code's skin colour
+exmesh_1 = "h908001301"  # crc32("h908001301"): hairU018
 exmesh_2 = 0  # one hair model
 exmesh_3 = 0
 facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
 
 [[add.cards]]
-id = 0x382C1E11  # crc32("c90800130_card")
-from = 0xFB089144  # template: Daniel Hatch's card
+from = "c01000290"  # template: Daniel Hatch's card
 order = 312
 position = "fw"
 element = "fire"
@@ -85,3 +72,75 @@ moves = [
     { move = "whd00880", level = 80 },                    # Salto dimensional / Side Swipe
     { move = "who00320", level = 100 },                   # Pompa de chicle / Bubble Gum
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# k.: Samford's Rising Star — with David Samford in her team on the pitch, the power of her Emperor Penguin moves +30 %
+[[add.embed.add]]
+id = "c90800130_samfords_rising_star"
+blocks = ["k_present_david_samford_team", "k_family_penguin", "k_techniquepower_self_30", "k_card_c90800130"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.k"
+passive = "c90800130_samfords_rising_star"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+[[add.embed.VRFW.Present]]
+id = "k_present_david_samford_team"
+trait = "k_trait_david_samford"
+side = "team"
+min = 1
+others = true
+
+[[add.embed.VRFW.MoveFamily]]
+id = "k_family_penguin"
+families = ["VictoryRoadDeluxe.Penguin"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "k_techniquepower_self_30"
+value = 30
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "k_card_c90800130"
+passive = "own_c90800130"
+unlock = "always"
+
+# k.: Samford's Rising Star (every character named David Samford in chara_base: his Inazuma Eleven, Ares, Orion and
+# other versions, every card of each)
+[[add.embed.VRFW.Trait]]
+id = "k_trait_david_samford"
+characters = ["c01000310", "c02023710", "c05024620", "c07070020"]  # David Samford
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Samford's Rising Star[C]\\nWith [CR]David Samford[C] on the pitch:\\n[CPASSIVE01]Emperor Penguin[C] technique power [CPASSIVE01]+30%[C]"
+description.es = "[CPASSIVE01]Estrella emergente de Samford[C]\\nCon [CR]David Samford[C] en el campo:\\npoder de supertécnica [CPASSIVE01]Pingüino emperador[C] [CPASSIVE01]+30 %[C]"
+description.fr = "[CPASSIVE01]Étoile montante de Samford[C]\\nAvec [CR]David Samford[C] sur le terrain :\\npuissance des supertechniques [CPASSIVE01]Manchot empereur[C] [CPASSIVE01]+30 %[C]"
+description.de = "[CPASSIVE01]Samfords aufsteigender Stern[C]\\nMit [CR]David Samford[C] auf dem Platz:\\nStärke der [CPASSIVE01]Kaiserpinguin[C]-Supertechniken [CPASSIVE01]+30 %[C]"
+description.it = "[CPASSIVE01]Stella nascente di Samford[C]\\nCon [CR]David Samford[C] in campo:\\npotenza delle supertecniche [CPASSIVE01]Pinguino Imperatore[C] [CPASSIVE01]+30%[C]"
+description.pt = "[CPASSIVE01]Estrela em ascensão de Samford[C]\\nCom [CR]David Samford[C] em campo:\\npoder das supertécnicas [CPASSIVE01]Pinguins Imperiais[C] [CPASSIVE01]+30%[C]"
+description.ja = "[CPASSIVE01]佐久間の新星[C]\\n[CR]佐久間 次郎[C]が味方にいる間：\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+30％[C]"
+description.zh_hans = "[CPASSIVE01]佐久间的新星[C]\\n[CR]佐久间 次郎[C]在己方场上时：\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+30%[C]"
+description.zh_hant = "[CPASSIVE01]佐久間的新星[C]\\n[CR]佐久間 次郎[C]在己方場上時：\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+30%[C]"

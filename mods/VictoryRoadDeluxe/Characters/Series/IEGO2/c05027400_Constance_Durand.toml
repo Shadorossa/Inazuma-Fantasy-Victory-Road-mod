@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027400"  # Constance Durand
-moves = [
-  { move = 0xBBE07677, level = 7 },                         # Sidewinder
-  { move = 0x6F918884, level = 19 },                        # Easy Breezy
-  { move = 0x8D5B6847, level = 48 },                        # Odin Sword
-  { move = 0x89D614F5, level = 55 },                        # White Hurricane
-]
+id = "constance_durand"  # Constance Durand
+
+[edit.moves]
+whs01650 = 7  # Sidewinder
+who00740 = 19  # Easy Breezy
+whs01070 = 48  # Odin Sword
+whs01670 = 55  # White Hurricane
 
 [[edit.cards]]
-id = 0x3D1F1975  # FW/MF · mountain
+id = "c05027400"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 352, control = 224, technique = 263, pressure = 190, physical = 176, intelligence = 194, agility = 216, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso de velocista[C]\\nQuando um colega «Veloc
 description.ja = "[CPASSIVE01]スピードスターの勢い[C]\\n「スピードスター」の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]飞毛腿的冲劲[C]\\n「速度型」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]飛毛腿的衝勁[C]\\n「速度型」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027400"
+head = "_face/05_GO2/c05027400/c05027400.g4tx"
+hair = "#879ED2"
+face = "#C9966B"
+iris = "#71D5C9"
+skin = "#C9966B"

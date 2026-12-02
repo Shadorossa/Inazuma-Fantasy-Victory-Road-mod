@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028030"  # Ardel Kernel
-moves = [
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x6B1CF436, level = 32 },                        # Bewildered
-  { move = 0x3F00EDE9, level = 45 },                        # Dash Storm
-  { move = 0x142DBE2A, level = 46 },                        # Foul Offence
-]
+id = "ardel_kernel"  # Ardel Kernel
+
+[edit.moves]
+whd00030 = 11  # Coil Turn
+who00140 = 32  # Bewildered
+who00220 = 45  # Dash Storm
+who00210 = 46  # Foul Offence
 
 [[edit.cards]]
-id = 0x8CFFCCB2  # DF/MF · mountain
+id = "c02028030"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro do glaciar[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]氷河の壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰川之墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰川之牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028030"
+head = "_face/02_IE2/c02028030/c02028030.g4tx"
+hair = "#A39A26"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

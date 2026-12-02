@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033660"  # Mystral Callous
-moves = [
-  { move = 0xC513565C, level = 1 },                         # Doom Spear
-  { move = 0x119EFB90, level = 41 },                        # Doom Rain
-  { move = 0x71831119, level = 53 },                        # Foul Offence 2
-  { move = 0x7748D3F2, level = 54 },                        # Devil Ball
-]
+id = "mystral_callous"  # Mystral Callous
 VRFW.MoveGrades = [
   { Move = 0x7748D3F2, Grade = 1 },                         # Devil Ball
 ]
 
+[edit.moves]
+whs01400 = 1  # Doom Spear
+whs01390 = 41  # Doom Rain
+who00350 = 53  # Foul Offence 2
+who00650 = 54  # Devil Ball
+
 [[edit.cards]]
-id = 0xB913E140  # FW/MF · mountain
+id = "c03033660"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 304, control = 234, technique = 311, pressure = 150, physical = 173, intelligence = 162, agility = 159, freedom = 339 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Chuva da condenação[C]\\nSe estiver a ganhar:\\n
 description.ja = "[CPASSIVE01]破滅の雨[C]\\nリード中：[CR]デスレイン[C]と[CR]デススピアー[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]灭世之雨[C]\\n领先时：[CR]死亡弹雨[C]和[CR]死亡之枪[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]滅世之雨[C]\\n領先時：[CR]死亡彈雨[C]和[CR]驟死巨矛[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033660"
+head = "_face/03_IE3/c03033660/c03033660.g4tx"
+hair = "#286270"
+face = "#FBD5C2"
+iris = "#6D475C"
+skin = "#FBD5C2"

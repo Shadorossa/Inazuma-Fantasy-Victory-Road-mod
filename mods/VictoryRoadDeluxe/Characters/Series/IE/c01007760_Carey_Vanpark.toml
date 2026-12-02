@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007760"  # Carey Vanpark
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x142DBE2A, level = 25 },                        # Foul Offence
-  { move = 0x34256515, level = 29 },                        # Dynamite Shot
-  { move = 0x97C48D68, level = 58 },                        # Astro Gate
-]
+id = "carey_vanpark"  # Carey Vanpark
 VRFW.MoveGrades = [
   { Move = 0x0CF4E55C, Grade = 1 },                         # Double Touch
 ]
 
+[edit.moves]
+who00300 = 13  # Double Touch
+who00210 = 25  # Foul Offence
+whs00170 = 29  # Dynamite Shot
+whs01260 = 58  # Astro Gate
+
 [[edit.cards]]
-id = 0xE78C77D9  # MF/FW · fire
+id = "c01007760"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 236, technique = 242, pressure = 236, physical = 189, intelligence = 257, agility = 203, freedom = 251 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Espírito compartilhado[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]分かち合う魂[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享精神[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享精神[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007760"
+head = "_face/01_IE1/c01007760/c01007760.g4tx"
+hair = "#9AC1BE"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

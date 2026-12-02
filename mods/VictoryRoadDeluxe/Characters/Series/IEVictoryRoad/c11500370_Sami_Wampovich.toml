@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500370"  # Sami Wampovich
-moves = [
-  { move = 0x2D9F7E76, level = 13 },                        # Breath Taker
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-]
+id = "sami_wampovich"  # Sami Wampovich
+
+[edit.moves]
+whk01000 = 13  # Breath Taker
+who00280 = 20  # Three-Legged Rush
+whk00510 = 30  # Hammer of Fury
+whk00550 = 38  # God Catch
 
 [[edit.cards]]
-id = 0xF82E47D0  # GK/MF · mountain
+id = "c11500370"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 194, technique = 167, pressure = 193, physical = 278, intelligence = 178, agility = 248, freedom = 339 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rematar a correr[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]走りながら決める[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]奔跑中射门[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]奔跑中射門[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500370"
+head = "_face/11_VICTORY/c11500370/c11500370.g4tx"
+hair = "#4A3436"
+face = "#F4CAB4"
+iris = "#CF9B8B"
+skin = "#F4CAB4"

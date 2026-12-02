@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027010"  # Langley Span
-moves = [
-  { move = 0x19025F83, level = 9 },                         # Quick Draw
-  { move = 0x7EEA4EE9, level = 17 },                        # Blade Attack
-  { move = 0x6B1CF436, level = 29 },                        # Bewildered
-  { move = 0x427719AC, level = 42 },                        # Gale Dash
-]
+id = "langley_span"  # Langley Span
+
+[edit.moves]
+whd00050 = 9  # Quick Draw
+whd00210 = 17  # Blade Attack
+who00140 = 29  # Bewildered
+who00270 = 42  # Gale Dash
 
 [[edit.cards]]
-id = 0xE6AABE66  # DF/MF · mountain
+id = "c02027010"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passada de falésia[C]\\nAo ganhar um bloqueio: te
 description.ja = "[CPASSIVE01]断崖の一歩[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]悬崖大步[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]懸崖大步[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027010"
+head = "_face/02_IE2/c02027010/c02027010.g4tx"
+hair = "#727E88"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

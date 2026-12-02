@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11904010"  # Aitor Cazador
-moves = [
-  { move = 0x4A17EE80, level = 1 },                         # Hunter's Net
-  { move = 0xC324C788, level = 25 },                        # Blast Mine
-  { move = 0x6ADE9E01, level = 37 },                        # Illusory Ball
-  { move = 0x0E0A3F7A, level = 63 },                        # Spatial Portal
-]
+
+[edit.moves]
+whd00730 = 1  # Hunter's Net
+who00780 = 25  # Blast Mine
+who00040 = 37  # Illusory Ball
+whd00840 = 63  # Spatial Portal
 
 [[edit.cards]]
-id = 0x54920923  # DF/MF · forest
+id = "c11904010"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 198, technique = 220, pressure = 243, physical = 224, intelligence = 288, agility = 219, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Armadilha de caça[C]\\nAo ganhar um bloqueio:\\na
 description.ja = "[CPASSIVE01]狩りの罠[C]\\nブロック成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]狩猎陷阱[C]\\n拦截成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]狩獵陷阱[C]\\n攔截成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11904010"
+head = "_face/11_VICTORY/c11904010/c11904010.g4tx"
+hair = "#618C93"
+face = "#F1B67C"
+iris = "#806410"
+skin = "#E9B47F"

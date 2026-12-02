@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003590"  # Kim Arite
-moves = [
-  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
-  { move = 0xA7157B91, level = 19 },                        # Power Shield
-  { move = 0xE9968761, level = 24 },                        # Rocket Kobushi
-  { move = 0x5B3151F0, level = 42 },                        # Nitro Slap
-]
+id = "kim_arite"  # Kim Arite
+
+[edit.moves]
+whk00110 = 1  # Toughness Block
+whk00020 = 19  # Power Shield
+whk00150 = 24  # Rocket Kobushi
+whk00580 = 42  # Nitro Slap
 
 [[edit.cards]]
-id = 0xECF2282F  # GK/DF · mountain
+id = "c01003590"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira imperturbável[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]動じない塹壕[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]泰然战壕[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]泰然戰壕[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003590"
+head = "_face/01_IE1/c01003590/c01003590.g4tx"
+hair = "#817384"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

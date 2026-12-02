@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023660_5000"  # Dave Walker
-moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x04941270, level = 22 },                        # Vac Attack
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x84385EE2, level = 65 },                        # Black Tide Ride
-]
+
+[edit.moves]
+who00750 = 1  # Frosticle
+whd00640 = 22  # Vac Attack
+whd00530 = 38  # Perfect Tower
+who01020 = 65  # Black Tide Ride
 
 [[edit.cards]]
-id = 0x7BC8FC49  # MF/DF · fire
+id = "c05023660_5000"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 232, technique = 285, pressure = 240, physical = 165, intelligence = 259, agility = 225, freedom = 217 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023660_5000"
+head = "_face/05_GO2/c05023660/c05023660.g4tx"
+hair = "#B9D1D7"
+face = "#AB8764"
+iris = "#B8263E"
+skin = "#AC8864"

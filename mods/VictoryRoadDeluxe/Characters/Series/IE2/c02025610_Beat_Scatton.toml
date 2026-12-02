@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025610"  # Beat Scatton
-moves = [
-  { move = 0x6ADE9E01, level = 18 },                        # Illusory Ball
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x4890FB67, level = 37 },                        # Twin Boost
-  { move = 0x30A819A7, level = 57 },                        # Twin Boost F
-]
+id = "beat_scatton"  # Beat Scatton
 VRFW.MoveGrades = [
   { Move = 0x6ADE9E01, Grade = 1 },                         # Illusory Ball
 ]
 
+[edit.moves]
+who00040 = 18  # Illusory Ball
+whd00210 = 22  # Blade Attack
+whs00020 = 37  # Twin Boost
+whs00770 = 57  # Twin Boost F
+
 [[edit.cards]]
-id = 0x482E0A5F  # MF/DF · forest
+id = "c02025610"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 232, technique = 211, pressure = 213, physical = 171, intelligence = 213, agility = 176, freedom = 347 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sintonia da folhagem[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]茂みの同調[C]\\nチーム全員の[CPASSIVE01]ツインブースト[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶共鸣[C]\\n全队[CPASSIVE01]双重推进[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉共鳴[C]\\n全隊[CPASSIVE01]雙重噴射[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025610"
+head = "_face/02_IE2/c02025610/c02025610.g4tx"
+hair = "#6B9AAE"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

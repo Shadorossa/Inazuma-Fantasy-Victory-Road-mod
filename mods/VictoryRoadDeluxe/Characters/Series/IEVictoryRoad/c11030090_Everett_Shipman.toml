@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030090"  # Everett Shipman
-moves = [
-  { move = 0x4EA586F0, level = 13 },                        # Grand Glow
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x637C031A, level = 38 },                        # No Escape
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-]
+id = "everett_shipman"  # Everett Shipman
+
+[edit.moves]
+who10050 = 13  # Grand Glow
+whd00180 = 30  # Harvest
+whd00400 = 38  # No Escape
+whd00300 = 38  # Gravitation
 
 [[edit.cards]]
-id = 0x73863F64  # MF/DF · mountain
+id = "c11030090"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca contagiante[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]伝わる火花[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]感染之火花[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]感染之火花[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030090"
+head = "_face/11_VICTORY/c11030090/c11030090.g4tx"
+hair = "#364C4E"
+face = "#FFBF91"
+iris = "#222328"
+skin = "#FFBF91"

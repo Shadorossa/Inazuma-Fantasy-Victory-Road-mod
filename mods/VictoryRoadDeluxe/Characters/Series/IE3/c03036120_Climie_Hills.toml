@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036120"  # Climie Hills
-moves = [
-  { move = 0xEF5D458A, level = 13 },                        # Burnout
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xBFCC20E7, level = 41 },                        # Wood Chopper
-  { move = 0xA6D711A6, level = 48 },                        # Full Power Shield
-]
+id = "climie_hills"  # Climie Hills
+
+[edit.moves]
+whk00450 = 13  # Burnout
+whk00530 = 30  # God Hand X
+whk00130 = 41  # Wood Chopper
+whk00120 = 48  # Full Power Shield
 
 [[edit.cards]]
-id = 0xEFEEC2F3  # GK/DF · fire
+id = "c03036120"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 194, technique = 167, pressure = 259, physical = 151, intelligence = 216, agility = 234, freedom = 367 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte do fogo[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]炎の砦[C]\\n[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰堡垒[C]\\n[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰堡壘[C]\\n[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036120"
+head = "_face/03_IE3/c03036120/c03036120.g4tx"
+hair = "#505B55"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

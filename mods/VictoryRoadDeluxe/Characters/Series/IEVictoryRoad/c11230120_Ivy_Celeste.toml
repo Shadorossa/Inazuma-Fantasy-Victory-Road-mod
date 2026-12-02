@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230120"  # Ivy Celeste
-moves = [
-  { move = 0xF626F557, level = 1 },                         # Electric Impedance
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0x93885A64, level = 20 },                        # Fire Drill
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-]
+id = "ivy_celeste"  # Ivy Celeste
+
+[edit.moves]
+whd01130 = 1  # Electric Impedance
+who01070 = 13  # Decoy Deploy
+whd01070 = 20  # Fire Drill
+who00800 = 30  # Ball Lightning
 
 [[edit.cards]]
-id = 0xDC782D93  # DF/MF · fire
+id = "c11230120"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faísca que Mantém a Linha[C]\\nNo último terço
 description.ja = "[CPASSIVE01]ラインを支える火花[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳住防线的火花[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩住防線的火花[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230120"
+head = "_face/11_VICTORY/c11230120/c11230120.g4tx"
+hair = "#E5CE9C"
+face = "#FECBB8"
+iris = "#34FCFC"
+skin = "#FECBB8"

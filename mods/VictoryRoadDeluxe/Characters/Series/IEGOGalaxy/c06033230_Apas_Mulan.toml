@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033230"  # Apas Mulan
+id = "apas_mulan"  # Apas Mulan
 moves = [
-  { move = 0x1656F8F2, level = 11 },                        # Psychic Lift
-  { move = 0x414BA9BD, level = 27 },                        # Pincer Pinch
-  { move = 0x64CDCFB9, level = 45 },                        # Rising Dragon
-  { move = 0xA1BE38E6, level = 56 },                        # La Flamme
+  { move = "whd01380", level = 11 },                        # Psychic Lift
+  { move = "whd00830", level = 27 },                        # Pincer Pinch
+  { move = "who00840", level = 45 },                        # Rising Dragon
+  { move = "whd01050", level = 56 },                        # La Flamme
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xC60BD950, level = 20 },                        # wso000440
+  { move = "wso000440", level = 20 },                        # wso000440
 ]
 
 [[edit.cards]]
-id = 0x9155927E  # DF/MF · forest
+id = "c06033230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dragão ascendente[C]\\nPor cada colega de Florest
 description.ja = "[CPASSIVE01]昇り竜[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]升龙[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]昇龍[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033230"
+head = "_face/06_GO3/c06033230/c06033230.g4tx"
+hair = "#60765F"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

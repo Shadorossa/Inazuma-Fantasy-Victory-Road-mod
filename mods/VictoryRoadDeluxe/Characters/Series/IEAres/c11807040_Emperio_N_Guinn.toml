@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807040"  # Emperio N. Guinn
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 20 },                        # Foul Offence
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0xB0F8060A, level = 38 },                        # Ozone Flayer
-]
+id = "emperio_n_guinn"  # Emperio N. Guinn
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00210 = 20  # Foul Offence
+whd00070 = 30  # Cyclone
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xF00C812D  # DF/GK · wind
+id = "c11807040"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cortina de ozono[C]\\nSe estiver a ganhar: poder d
 description.ja = "[CPASSIVE01]オゾンのカーテン[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]臭氧帷幕[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]臭氧帷幕[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807040"
+head = "_face/11_VICTORY/c11807040/c11807040.g4tx"
+hair = "#303030"
+face = "#FDC0A1"
+iris = "#3C3F6C"
+skin = "#FDC0A1"

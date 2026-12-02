@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210240"  # Rhea Loriandrin
-moves = [
-  { move = 0x0D0B77EA, level = 13 },                        # Floral Fiesta
-  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x00AF8010, level = 38 },                        # Splitting Hares
-]
+
+[edit.moves]
+whd01090 = 13  # Floral Fiesta
+whd00310 = 20  # Dual Storm
+who00810 = 30  # Dance on Air
+whs02190 = 38  # Splitting Hares
 
 [[edit.cards]]
-id = 0xF2A4672C  # DF/FW · mountain
+id = "c11210240"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 181, technique = 185, pressure = 239, physical = 285, intelligence = 270, agility = 201, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Jardim fechado[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]閉ざされた庭[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]封闭花园[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]封閉花園[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210240"
+head = "_face/11_VICTORY/c11210240/c11210240.g4tx"
+hair = "#F48152"
+face = "#FECBB8"
+iris = "#FC0AAD"
+skin = "#FDCBB8"

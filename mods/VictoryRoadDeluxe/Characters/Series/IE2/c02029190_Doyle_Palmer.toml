@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029190"  # Doyle Palmer
-moves = [
-  { move = 0x4523C86D, level = 18 },                        # Killer Blade
-  { move = 0x8AF3EAB9, level = 20 },                        # Hammer of Fury
-  { move = 0xA6D711A6, level = 34 },                        # Full Power Shield
-  { move = 0x422A60B1, level = 34 },                        # Barrier Reef
-]
+id = "doyle_palmer"  # Doyle Palmer
+
+[edit.moves]
+whk00190 = 18  # Killer Blade
+whk00510 = 20  # Hammer of Fury
+whk00120 = 34  # Full Power Shield
+whk00590 = 34  # Barrier Reef
 
 [[edit.cards]]
-id = 0xCF6E296A  # GK/MF · mountain
+id = "c02029190"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cortina do penhasco[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]岩山の幕[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]岩峰之幕[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]岩峰之幕[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029190"
+head = "_face/02_IE2/c02029190/c02029190.g4tx"
+hair = "#BE9B27"
+face = "#88B4A5"
+iris = "#000000"
+skin = "#88B4A5"

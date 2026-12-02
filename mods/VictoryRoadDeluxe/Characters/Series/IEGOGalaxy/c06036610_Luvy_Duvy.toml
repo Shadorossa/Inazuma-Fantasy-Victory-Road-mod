@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036610"  # Luvy & Duvy
-moves = [
-  { move = 0xF14FDC17, level = 18 },                        # Shot Pocket
-  { move = 0xCD6AEF2D, level = 32 },                        # All-Star
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0x78410D9E, level = 47 },                        # Venus Balltrap
-]
+id = "luvy_duvy"  # Luvy & Duvy
+
+[edit.moves]
+whk00040 = 18  # Shot Pocket
+whk00860 = 32  # All-Star
+whk00900 = 38  # Gravity Point
+whk01260 = 47  # Venus Balltrap
 
 [[edit.cards]]
-id = 0x93B4A812  # GK/MF · forest
+id = "c06036610"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 209, technique = 198, pressure = 215, physical = 216, intelligence = 216, agility = 257, freedom = 254 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Arte coletiva[C]\\nTécnica [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]全員の技[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体技艺[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體技藝[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036610"
+head = "_face/06_GO3/c06036610/c06036610.g4tx"
+hair = "#5EB7BF"
+face = "#F0CFB0"
+iris = "#7A0F39"
+skin = "#F0CFB0"

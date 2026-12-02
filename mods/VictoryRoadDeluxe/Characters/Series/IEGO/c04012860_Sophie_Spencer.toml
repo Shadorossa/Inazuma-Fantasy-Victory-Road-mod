@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012860"  # Sophie Spencer
-moves = [
-  { move = 0x035C1112, level = 27 },                        # Gungnir
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x05124F07, level = 40 },                        # Fission and Fusion
-  { move = 0x86F5F6E8, level = 58 },                        # Cupid's Arrow
-]
+id = "sophie_spencer"  # Sophie Spencer
+
+[edit.moves]
+whs00650 = 27  # Gungnir
+whs01640 = 30  # Flying Fish
+whs01980 = 40  # Fission and Fusion
+whs02060 = 58  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0xB456C6C1  # FW/MF · forest
+id = "c04012860"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 343, control = 198, technique = 296, pressure = 250, physical = 149, intelligence = 216, agility = 158, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha de Floresta[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]林の群れ[C]\\n林属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]林之群[C]\\n所有林属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]林之群[C]\\n所有林屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012860"
+head = "_face/04_GO1/c04012860/c04012860.g4tx"
+hair = "#595456"
+face = "#F7E5CB"
+iris = "#9C496D"
+skin = "#F7E5CB"

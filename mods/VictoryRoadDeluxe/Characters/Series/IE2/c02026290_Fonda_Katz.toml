@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026290"  # Fonda Katz
-moves = [
-  { move = 0xC66BD10D, level = 22 },                        # Zigzag Spark
-  { move = 0xACAC21CE, level = 30 },                        # Fake Ball
-  { move = 0x4C1D87D5, level = 37 },                        # Bed of Roses
-  { move = 0xC5EF0563, level = 46 },                        # Three-Legged Rush
-]
+id = "fonda_katz"  # Fonda Katz
+
+[edit.moves]
+who00080 = 22  # Zigzag Spark
+whd00080 = 30  # Fake Ball
+whs00620 = 37  # Bed of Roses
+who00280 = 46  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0x954B8765  # MF/FW · forest
+id = "c02026290"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 250, technique = 254, pressure = 205, physical = 158, intelligence = 238, agility = 170, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fecho do capitão[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]キャプテンの締め[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长的收尾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的收尾[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026290"
+head = "_face/02_IE2/c02026290/c02026290.g4tx"
+hair = "#AA4146"
+face = "#ECB990"
+iris = "#705C74"
+skin = "#ECB990"

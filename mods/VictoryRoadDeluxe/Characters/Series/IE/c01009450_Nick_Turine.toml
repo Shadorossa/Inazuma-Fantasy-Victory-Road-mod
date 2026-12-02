@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009450"  # Nick Turine
-moves = [
-  { move = 0x00196EC2, level = 11 },                        # Earthquake
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0x53CD747F, level = 34 },                        # Tarzan Kick
-  { move = 0x132416F6, level = 64 },                        # Dog Run
-]
+id = "nick_turine"  # Nick Turine
+
+[edit.moves]
+whd00040 = 11  # Earthquake
+who00140 = 26  # Bewildered
+whs00330 = 34  # Tarzan Kick
+who00610 = 64  # Dog Run
 
 [[edit.cards]]
-id = 0x2E38ED70  # DF/MF · forest
+id = "c01009450"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda robusta[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]屈強な守り[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]强韧守卫[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]強韌守衛[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009450"
+head = "_face/01_IE1/c01009450/c01009450.g4tx"
+hair = "#82501D"
+face = "#E7B06F"
+iris = "#7399A2"
+skin = "#E7B06F"

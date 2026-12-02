@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039450"  # Ducksquiggan Garboyle
-moves = [
-  { move = 0xFD9FAF08, level = 21 },                        # Twist 'n' Clout
-  { move = 0x93E8DBF8, level = 30 },                        # Dimensional Hand
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-  { move = 0x06B22DB5, level = 50 },                        # Gyro-Blocker
-]
+id = "ducksquiggan_garboyle"  # Ducksquiggan Garboyle
+
+[edit.moves]
+whk01190 = 21  # Twist 'n' Clout
+whk00500 = 30  # Dimensional Hand
+whd01340 = 38  # Stealth Step
+whk01030 = 50  # Gyro-Blocker
 
 [[edit.cards]]
-id = 0xAC3FA92E  # GK/MF · forest
+id = "c06039450"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 180, technique = 213, pressure = 221, physical = 220, intelligence = 189, agility = 235, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039450"
+head = "_face/06_GO3/c06039450/c06039450.g4tx"
+hair = "#239A3E"
+face = "#D9D9D9"
+iris = "#000000"
+skin = "#9DA2A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11723050"  # Madeline Milke
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x1A868BED, level = 30 },                        # Clone Defence
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "madeline_milke"  # Madeline Milke
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whd00180 = 20  # Harvest
+whd00250 = 30  # Clone Defence
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xEDE3C68E  # DF/GK · forest
+id = "c11723050"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão do Mago[C]\\nPoder das supertécnicas [CPASSI
 description.ja = "[CPASSIVE01]魔術師の手[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]魔法师之手[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]魔法師之手[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11723050"
+head = "_face/11_VICTORY/c11723050/c11723050.g4tx"
+hair = "#473124"
+face = "#FECBB8"
+iris = "#9ECCCC"
+skin = "#FECBB8"

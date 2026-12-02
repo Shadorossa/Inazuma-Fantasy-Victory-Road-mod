@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020040"  # Jazmine Carmine
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x6F918884, level = 20 },                        # Easy Breezy
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "jazmine_carmine"  # Jazmine Carmine
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00740 = 20  # Easy Breezy
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xFB486899  # MF/GK · fire
+id = "c11020040"  # MF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Névoa de mil faces[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]千の顔の霧[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]千面迷雾[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]千面迷霧[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020040"
+head = "_face/11_VICTORY/c11020040/c11020040.g4tx"
+hair = "#CDD2D8"
+face = "#FEDACA"
+iris = "#615D7C"
+skin = "#FFDACA"

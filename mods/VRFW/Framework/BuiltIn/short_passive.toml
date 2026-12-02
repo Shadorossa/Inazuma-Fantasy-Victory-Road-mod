@@ -1,0 +1,415 @@
+type = "VRFW.Framework.ShortPassive"
+# The short passive of a character (`[edit.passive]` of a VRFW.Character `[[edit]]` record,
+# docs/framework/mod-layout-v2.md section 9g): the blocks each of its keys makes and the description templates in the
+# nine languages. The walk (vrfw_base::mods::v2::short_passive) reads this file; the holder mod's
+# `[defaults.short_passive]` adds its option gate and caps. Compiled into the framework: a mod cannot change it.
+schema = 1
+#
+# Blocks: a value "{name}" is the short passive's value of that name; a key (or list item) whose value is missing is
+# left out. Texts: "{value}", "{trait}", "{family}" and "{max}" are filled in and a *word* is highlighted; a trait name
+# written "prefix|name" shows the prefix plain and the name highlighted.
+
+# How the description is put together.
+[format]
+highlight = ["[CPASSIVE01]", "[C]"]   # around the name, the values, the names and each *word* of the texts
+new_line = '\n'                       # the game's line break, written as the two characters
+game_passive = "own_{row}"            # the game passive the description lives on
+hissatsu_from = "ps10020"             # the game passive it copies
+
+# What the walk writes: the type whose records hold a short passive, and the declarations it makes. The blocks are
+# `[[<record_prefix>.<block type>]]` records; the passive gives its character with a `[[<record_prefix>.<character>]]`.
+[declarations]
+holder = "VRFW.Character"
+row_keys = ["row", "base_row.name"]   # where a character record writes its row (else its [[add]]'s, else its id)
+record_prefix = "VRFW"
+passive = { type = "VRFW.Passive", schema = 1, character = "Character" }
+blocks = { type = "VRFW.Passive.Block", schema = 1 }
+hissatsu = { type = "VRFW.Hissatsu", schema = 3, language = "none", record = "HissatsuPassive" }
+
+# The blocks of the `when` keys; `line` is where the text goes on after the condition ("same" line or "new" line).
+[when.opponent_half]
+line = "same"
+block = { type = "Zone", z = [0.0, 200.0], frame = "team" }
+
+[when.own_half]
+line = "same"
+block = { type = "Zone", z = [-200.0, 0.0], frame = "team" }
+
+[when.first_third]
+line = "new"
+block = { type = "Clock", half_fraction_to = "1/3" }
+
+[when.last_third]
+line = "new"
+block = { type = "Clock", half_fraction_from = "2/3" }
+
+[when.second_half]
+line = "new"
+block = { type = "Half", halves = [2] }
+
+[when.duel_won]
+line = "same"
+event = true
+block = { type = "Trigger", on = "match:duel_won", by = "self" }
+
+[when.teammate_block_won]
+line = "same"
+event = true
+block = { type = "Trigger", on = "match:block_won", by = "teammate" }
+
+# `with:<trait>`: a teammate of that trait on the pitch
+[when.with]
+line = "new"
+block = { type = "Present", trait = "{trait}", side = "team", min = 1, others = true }
+
+# `per:<trait>`: per teammate of that trait on the pitch, at most `max`
+[when.per]
+line = "new"
+block = { type = "Count", trait = "{trait}", side = "team", max = "{max}", others = true }
+
+# `family:<family>`: the techniques of that family; named in the effect, never a line of its own
+[when.family]
+block = { type = "MoveFamily", families = ["{family}"] }
+
+# an event condition with `max`: the effect stacks up to `max` times (`per_half`: back to 0 each half)
+[stack]
+block = { type = "Stack", max = "{max}", per_half = "{per_half}" }
+
+# the block that puts the description's game passive on the character's card
+[card]
+block = { type = "GamePassive", passive = "{game_passive}", unlock = "always" }
+
+# a trait: an element name, else a team group (`<mod>.<group>`)
+[trait]
+element = { type = "Trait", elements = ["{element}"] }
+team_group = { type = "Trait", team_groups = ["{group}"] }
+elements = ["fire", "wind", "forest", "mountain"]
+
+# The effect keys: a percent ("+6%") or, for `tension`, units ("+2") given to the team `to` names.
+[effect.shot_power]
+block = { type = "TechniquePower", value = "{n}", kinds = ["shoot"], target = "{target}", trait = "{target_trait}", mode = "percent" }
+[effect.dribble_power]
+block = { type = "TechniquePower", value = "{n}", kinds = ["dribble"], target = "{target}", trait = "{target_trait}", mode = "percent" }
+[effect.block_power]
+block = { type = "TechniquePower", value = "{n}", kinds = ["block"], target = "{target}", trait = "{target_trait}", mode = "percent" }
+[effect.catch_power]
+block = { type = "TechniquePower", value = "{n}", kinds = ["catch", "punch"], target = "{target}", trait = "{target_trait}", mode = "percent" }
+[effect.technique_power]
+block = { type = "TechniquePower", value = "{n}", target = "{target}", trait = "{target_trait}", mode = "percent" }
+[effect.duel_power]
+block = { type = "DuelPower", percent = "{n}", target = "{target}", trait = "{target_trait}" }
+[effect.move_speed]
+block = { type = "MoveSpeed", percent = "{n}", target = "{target}", trait = "{target_trait}" }
+[effect.tension_cost]
+block = { type = "TensionCost", percent = "{n}", target = "{target}", trait = "{target_trait}" }
+[effect.tension_gain]
+block = { type = "TensionGain", percent = "{n}", target = "{target}", trait = "{target_trait}" }
+[effect.tension]
+units = true
+block = { type = "Tension", units = "{n}", team = "{to}" }
+
+# ------------------------------------------------------------------------------------------------ English
+[text.en]
+same_line = " "
+percent = "{n}%"
+stack = "(stacks up to {max} times per half)"
+stack_match = "(stacks up to {max} times)"
+count_max = " (max {max})"
+effect_join = ", "
+when.opponent_half = "In the opponent's half:"
+when.own_half = "In his own half:"
+when.first_third = "In the first third of each half:"
+when.last_third = "In the last third of each half:"
+when.second_half = "In the second half:"
+when.duel_won = "On winning a duel:"
+when.teammate_block_won = "When a teammate wins a block:"
+when.with = "With a teammate from {trait} on the pitch:"
+when.per = "Per {trait} teammate on the pitch:"
+effect.shot_power = "*shot* power {value}"
+effect.dribble_power = "*dribble* power {value}"
+effect.block_power = "*block* power {value}"
+effect.catch_power = "*save* power {value}"
+effect.technique_power = "technique power {value}"
+effect.technique_power_family = "{family} technique power {value}"
+effect.duel_power = "*AT* and *DF* {value}"
+effect.move_speed = "move speed {value}"
+effect.tension_cost = "tension cost {value}"
+effect.tension_gain = "tension earned {value}"
+effect.tension_carrier = "his team's tension {value}"
+effect.tension_carrier_opponent = "rival team tension {value}"
+target.team = { after = " for the whole team" }
+target.opponents = { after = " for the whole rival team" }
+target.trait = { after = " for {trait} players" }
+element = { fire = "Fire", wind = "Wind", forest = "Forest", mountain = "Mountain" }
+
+# ------------------------------------------------------------------------------------------------ Spanish
+[text.es]
+same_line = " "
+percent = "{n} %"
+stack = "(acumulable hasta {max} veces por parte)"
+stack_match = "(acumulable hasta {max} veces)"
+count_max = " (máx. {max})"
+effect_join = ", "
+when.opponent_half = "En campo rival:"
+when.own_half = "En campo propio:"
+when.first_third = "En el primer tercio de cada parte:"
+when.last_third = "En el último tercio de cada parte:"
+when.second_half = "En la segunda parte:"
+when.duel_won = "Al ganar un duelo:"
+when.teammate_block_won = "Cuando un compañero gana un bloqueo:"
+when.with = "Con un aliado {trait} en el campo:"
+when.per = "Por cada aliado {trait} en el campo:"
+effect.shot_power = "poder de *tiro* {value}"
+effect.dribble_power = "poder de *regate* {value}"
+effect.block_power = "poder de *bloqueo* {value}"
+effect.catch_power = "poder de *parada* {value}"
+effect.technique_power = "poder de supertécnica {value}"
+effect.technique_power_family = "poder de supertécnica {family} {value}"
+effect.duel_power = "*AT* y *DF* {value}"
+effect.move_speed = "velocidad de movimiento {value}"
+effect.tension_cost = "coste de tensión {value}"
+effect.tension_gain = "tensión ganada {value}"
+effect.tension_carrier = "tensión de su equipo {value}"
+effect.tension_carrier_opponent = "tensión del rival {value}"
+target.team = { after = " para todo el equipo" }
+target.opponents = { after = " para todo el equipo rival" }
+target.trait = { after = " para los jugadores {trait}" }
+element = { fire = "de |fuego", wind = "de |viento", forest = "de |bosque", mountain = "de |montaña" }
+
+# ------------------------------------------------------------------------------------------------ French
+[text.fr]
+same_line = " "
+percent = "{n} %"
+stack = "(cumulable jusqu'à {max} fois par mi-temps)"
+stack_match = "(cumulable jusqu'à {max} fois)"
+count_max = " (max {max})"
+effect_join = ", "
+when.opponent_half = "Dans le camp adverse :"
+when.own_half = "Dans son camp :"
+when.first_third = "Dans le premier tiers de chaque mi-temps :"
+when.last_third = "Dans le dernier tiers de chaque mi-temps :"
+when.second_half = "En seconde mi-temps :"
+when.duel_won = "En gagnant un duel :"
+when.teammate_block_won = "Quand un coéquipier remporte un blocage :"
+when.with = "Avec un allié {trait} sur le terrain :"
+when.per = "Par allié {trait} sur le terrain :"
+effect.shot_power = "puissance de *tir* {value}"
+effect.dribble_power = "puissance de *dribble* {value}"
+effect.block_power = "puissance de *blocage* {value}"
+effect.catch_power = "puissance d'*arrêt* {value}"
+effect.technique_power = "puissance des supertechniques {value}"
+effect.technique_power_family = "puissance des supertechniques {family} {value}"
+effect.duel_power = "*AT* et *DF* {value}"
+effect.move_speed = "vitesse de déplacement {value}"
+effect.tension_cost = "coût de tension {value}"
+effect.tension_gain = "tension gagnée {value}"
+effect.tension_carrier = "tension de son équipe {value}"
+effect.tension_carrier_opponent = "tension de l'équipe adverse {value}"
+target.team = { after = " pour toute l'équipe" }
+target.opponents = { after = " pour toute l'équipe adverse" }
+target.trait = { after = " pour les joueurs {trait}" }
+element = { fire = "Feu", wind = "Vent", forest = "Forêt", mountain = "Montagne" }
+
+# ------------------------------------------------------------------------------------------------ German
+[text.de]
+same_line = " "
+percent = "{n} %"
+stack = "(bis zu {max}× pro Halbzeit stapelbar)"
+stack_match = "(bis zu {max}× stapelbar)"
+count_max = " (max. {max})"
+effect_join = ", "
+when.opponent_half = "In der gegnerischen Hälfte:"
+when.own_half = "In der eigenen Hälfte:"
+when.first_third = "Im ersten Drittel jeder Halbzeit:"
+when.last_third = "Im letzten Drittel jeder Halbzeit:"
+when.second_half = "In der zweiten Halbzeit:"
+when.duel_won = "Bei gewonnenem Duell:"
+when.teammate_block_won = "Wenn ein Mitspieler einen Block gewinnt:"
+when.with = "Mit einem Mitspieler von {trait} auf dem Platz:"
+when.per = "Pro {trait}-Mitspieler auf dem Platz:"
+effect.shot_power = "*Schuss*-Stärke {value}"
+effect.dribble_power = "*Dribbling*-Stärke {value}"
+effect.block_power = "*Block*-Stärke {value}"
+effect.catch_power = "*Parade*-Stärke {value}"
+effect.technique_power = "Stärke der Supertechniken {value}"
+effect.technique_power_family = "Stärke der {family}-Supertechniken {value}"
+effect.duel_power = "*AT* und *DF* {value}"
+effect.move_speed = "Laufgeschwindigkeit {value}"
+effect.tension_cost = "Spannungskosten {value}"
+effect.tension_gain = "gewonnene Spannung {value}"
+effect.tension_carrier = "Spannung seines Teams {value}"
+effect.tension_carrier_opponent = "Spannung des gegnerischen Teams {value}"
+target.team = { after = " für das ganze Team" }
+target.opponents = { after = " für das ganze gegnerische Team" }
+target.trait = { after = " für die Spieler von {trait}" }
+element = { fire = "Feuer", wind = "Wind", forest = "Wald", mountain = "Berg" }
+
+# ------------------------------------------------------------------------------------------------ Italian
+[text.it]
+same_line = " "
+percent = "{n}%"
+stack = "(cumulabile fino a {max} volte per tempo)"
+stack_match = "(cumulabile fino a {max} volte)"
+count_max = " (max {max})"
+effect_join = ", "
+when.opponent_half = "Nella metà campo avversaria:"
+when.own_half = "Nella propria metà campo:"
+when.first_third = "Nel primo terzo di ogni tempo:"
+when.last_third = "Nell'ultimo terzo di ogni tempo:"
+when.second_half = "Nel secondo tempo:"
+when.duel_won = "Quando vince un duello:"
+when.teammate_block_won = "Quando un compagno vince un blocco:"
+when.with = "Con un alleato {trait} in campo:"
+when.per = "Per ogni alleato {trait} in campo:"
+effect.shot_power = "potenza di *tiro* {value}"
+effect.dribble_power = "potenza di *dribbling* {value}"
+effect.block_power = "potenza di *blocco* {value}"
+effect.catch_power = "potenza di *parata* {value}"
+effect.technique_power = "potenza delle supertecniche {value}"
+effect.technique_power_family = "potenza delle supertecniche {family} {value}"
+effect.duel_power = "*AT* e *DF* {value}"
+effect.move_speed = "velocità di movimento {value}"
+effect.tension_cost = "costo tensione {value}"
+effect.tension_gain = "tensione ottenuta {value}"
+effect.tension_carrier = "tensione della sua squadra {value}"
+effect.tension_carrier_opponent = "tensione della squadra avversaria {value}"
+target.team = { after = " per tutta la squadra" }
+target.opponents = { after = " per tutta la squadra avversaria" }
+target.trait = { after = " per i giocatori {trait}" }
+element = { fire = "Fuoco", wind = "Vento", forest = "Foresta", mountain = "Montagna" }
+
+# ------------------------------------------------------------------------------------------------ Portuguese
+[text.pt]
+same_line = " "
+percent = "{n}%"
+stack = "(acumulável até {max} vezes por parte)"
+stack_match = "(acumulável até {max} vezes)"
+count_max = " (máx. {max})"
+effect_join = ", "
+when.opponent_half = "No meio-campo adversário:"
+when.own_half = "No próprio meio-campo:"
+when.first_third = "No primeiro terço de cada parte:"
+when.last_third = "No último terço de cada parte:"
+when.second_half = "Na segunda parte:"
+when.duel_won = "Ao ganhar um duelo:"
+when.teammate_block_won = "Quando um colega ganha um bloqueio:"
+when.with = "Com um aliado {trait} em campo:"
+when.per = "Por cada aliado {trait} em campo:"
+effect.shot_power = "poder de *remate* {value}"
+effect.dribble_power = "poder de *drible* {value}"
+effect.block_power = "poder de *bloqueio* {value}"
+effect.catch_power = "poder de *defesa* {value}"
+effect.technique_power = "poder das supertécnicas {value}"
+effect.technique_power_family = "poder das supertécnicas {family} {value}"
+effect.duel_power = "*AT* e *DF* {value}"
+effect.move_speed = "velocidade de movimento {value}"
+effect.tension_cost = "custo de tensão {value}"
+effect.tension_gain = "tensão ganha {value}"
+effect.tension_carrier = "tensão da sua equipa {value}"
+effect.tension_carrier_opponent = "tensão da equipa adversária {value}"
+target.team = { after = " para toda a equipa" }
+target.opponents = { after = " para toda a equipa adversária" }
+target.trait = { after = " para os jogadores {trait}" }
+element = { fire = "de |Fogo", wind = "de |Vento", forest = "de |Floresta", mountain = "de |Montanha" }
+
+# ------------------------------------------------------------------------------------------------ Japanese
+[text.ja]
+same_line = ""
+percent = "{n}％"
+stack = "（ハーフごとに最大{max}回累積）"
+stack_match = "（最大{max}回累積）"
+count_max = "（最大{max}人）"
+effect_join = "、"
+when.opponent_half = "敵陣："
+when.own_half = "自陣："
+when.first_third = "各ハーフの最初の3分の1："
+when.last_third = "各ハーフの最後の3分の1："
+when.second_half = "後半："
+when.duel_won = "デュエル勝利時："
+when.teammate_block_won = "味方のブロック成功時："
+when.with = "{trait}の味方がピッチにいる間："
+when.per = "ピッチ上の{trait}属性の味方1人につき："
+effect.shot_power = "*シュート*威力{value}"
+effect.dribble_power = "*ドリブル*威力{value}"
+effect.block_power = "*ブロック*威力{value}"
+effect.catch_power = "*キャッチ*威力{value}"
+effect.technique_power = "必殺技の威力{value}"
+effect.technique_power_family = "{family}系の必殺技の威力{value}"
+effect.duel_power = "*AT*・*DF*{value}"
+effect.move_speed = "移動速度{value}"
+effect.tension_cost = "テンション消費{value}"
+effect.tension_gain = "獲得テンション{value}"
+effect.tension_carrier = "自チームのテンション{value}"
+effect.tension_carrier_opponent = "相手チームのテンション{value}"
+target.team = { before = "チーム全員の" }
+target.opponents = { before = "相手チーム全員の" }
+target.trait = { before = "{trait}の選手の" }
+element = { fire = "火", wind = "風", forest = "林", mountain = "山" }
+
+# ------------------------------------------------------------------------------------------------ Chinese (simplified)
+[text.zh_hans]
+same_line = ""
+percent = "{n}%"
+stack = "（每半场最多叠加{max}次）"
+stack_match = "（最多叠加{max}次）"
+count_max = "（最多{max}名）"
+effect_join = "，"
+when.opponent_half = "在对方半场："
+when.own_half = "在己方半场："
+when.first_third = "每个半场的最初三分之一："
+when.last_third = "每个半场的最后三分之一："
+when.second_half = "下半场："
+when.duel_won = "赢得对决时："
+when.teammate_block_won = "队友拦截成功时："
+when.with = "场上有{trait}的队友时："
+when.per = "场上每有1名{trait}属性的队友："
+effect.shot_power = "*射门*威力{value}"
+effect.dribble_power = "*盘带*威力{value}"
+effect.block_power = "*拦截*威力{value}"
+effect.catch_power = "*扑救*威力{value}"
+effect.technique_power = "必杀技威力{value}"
+effect.technique_power_family = "{family}系必杀技威力{value}"
+effect.duel_power = "*AT*和*DF*{value}"
+effect.move_speed = "移动速度{value}"
+effect.tension_cost = "气势消耗{value}"
+effect.tension_gain = "获得的气势{value}"
+effect.tension_carrier = "己方的气势{value}"
+effect.tension_carrier_opponent = "对方的气势{value}"
+target.team = { before = "全队" }
+target.opponents = { before = "对方全队" }
+target.trait = { before = "{trait}球员的" }
+element = { fire = "火", wind = "风", forest = "林", mountain = "山" }
+
+# ------------------------------------------------------------------------------------------------ Chinese (traditional)
+[text.zh_hant]
+same_line = ""
+percent = "{n}%"
+stack = "（每半場最多疊加{max}次）"
+stack_match = "（最多疊加{max}次）"
+count_max = "（最多{max}名）"
+effect_join = "，"
+when.opponent_half = "在對方半場："
+when.own_half = "在己方半場："
+when.first_third = "每個半場的最初三分之一："
+when.last_third = "每個半場的最後三分之一："
+when.second_half = "下半場："
+when.duel_won = "贏得對決時："
+when.teammate_block_won = "隊友攔截成功時："
+when.with = "場上有{trait}的隊友時："
+when.per = "場上每有1名{trait}屬性的隊友："
+effect.shot_power = "*射門*威力{value}"
+effect.dribble_power = "*盤帶*威力{value}"
+effect.block_power = "*攔截*威力{value}"
+effect.catch_power = "*撲救*威力{value}"
+effect.technique_power = "必殺技威力{value}"
+effect.technique_power_family = "{family}系必殺技威力{value}"
+effect.duel_power = "*AT*和*DF*{value}"
+effect.move_speed = "移動速度{value}"
+effect.tension_cost = "氣勢消耗{value}"
+effect.tension_gain = "獲得的氣勢{value}"
+effect.tension_carrier = "己方的氣勢{value}"
+effect.tension_carrier_opponent = "對方的氣勢{value}"
+target.team = { before = "全隊" }
+target.opponents = { before = "對方全隊" }
+target.trait = { before = "{trait}球員的" }
+element = { fire = "火", wind = "風", forest = "林", mountain = "山" }

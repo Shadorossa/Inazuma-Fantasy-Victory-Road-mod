@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025630"  # Rock Poulon
-moves = [
-  { move = 0xD824318D, level = 13 },                        # Swan Dive
-  { move = 0xC0FD6AFB, level = 24 },                        # Fireball Head
-  { move = 0x422A60B1, level = 48 },                        # Barrier Reef
-  { move = 0x96A7CD7D, level = 58 },                        # Tsunami Wall
-]
+id = "rock_poulon"  # Rock Poulon
 VRFW.MoveGrades = [
   { Move = 0xD824318D, Grade = 2 },                         # Swan Dive
 ]
 
+[edit.moves]
+whk00370 = 13  # Swan Dive
+whk00260 = 24  # Fireball Head
+whk00590 = 48  # Barrier Reef
+whk00200 = 58  # Tsunami Wall
+
 [[edit.cards]]
-id = 0x7A1868DD  # GK/MF · wind
+id = "c02025630"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 192, technique = 169, pressure = 213, physical = 262, intelligence = 190, agility = 261, freedom = 251 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Pulso do intervalo[C]\\nControlo [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]ハーフタイムの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中场的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中場的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025630"
+head = "_face/02_IE2/c02025630/c02025630.g4tx"
+hair = "#5F7B6F"
+face = "#F1B67B"
+iris = "#010207"
+skin = "#F1B67B"

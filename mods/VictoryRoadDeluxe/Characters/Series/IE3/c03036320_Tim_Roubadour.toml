@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036320"  # Tim Roubadour
-moves = [
-  { move = 0x259F08C6, level = 8 },                         # Whirlwind Twister
-  { move = 0x47380F29, level = 34 },                        # Echo Ball
-  { move = 0x3C843987, level = 45 },                        # Flurry Dash
-  { move = 0x7577A26A, level = 70 },                        # God Break
-]
+id = "tim_roubadour"  # Tim Roubadour
+
+[edit.moves]
+who00030 = 8  # Whirlwind Twister
+who00570 = 34  # Echo Ball
+who00020 = 45  # Flurry Dash
+whs00900 = 70  # God Break
 
 [[edit.cards]]
-id = 0xEC6A169D  # MF/DF · forest
+id = "c03036320"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tática da serapilheira[C]\\nQuando um colega «Go
 description.ja = "[CPASSIVE01]落ち葉の戦術[C]\\n「ストライカー」の味方のデュエル勝利時：\\nテクニック[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]落叶之战术[C]\\n「射手」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]落葉之戰術[C]\\n「射手」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036320"
+head = "_face/03_IE3/c03036320/c03036320.g4tx"
+hair = "#AE8981"
+face = "#F8C89A"
+iris = "#940B01"
+skin = "#F8C89A"

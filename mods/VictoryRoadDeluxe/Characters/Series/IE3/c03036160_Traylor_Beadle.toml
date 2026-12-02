@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036160"  # Traylor Beadle
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x7A67325B, level = 15 },                        # Flame Dance
-  { move = 0x0CF4E55C, level = 22 },                        # Double Touch
-  { move = 0x4DDFEDE2, level = 45 },                        # Eagle Buster
-]
+id = "traylor_beadle"  # Traylor Beadle
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd00410 = 15  # Flame Dance
+who00300 = 22  # Double Touch
+whs00720 = 45  # Eagle Buster
 
 [[edit.cards]]
-id = 0x8B8207F7  # MF/DF · fire
+id = "c03036160"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 313, control = 217, technique = 177, pressure = 127, physical = 204, intelligence = 147, agility = 166, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Plano do fogo[C]\\nQuando um colega «Nobre» tem 
 description.ja = "[CPASSIVE01]炎の作戦[C]\\n「貴族」の味方がボール保持中：テクニック[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之计划[C]\\n「贵族」的队友持球时：技术[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之計劃[C]\\n「貴族」的隊友持球時：技術[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036160"
+head = "_face/03_IE3/c03036160/c03036160.g4tx"
+hair = "#6C1A00"
+face = "#D6A05A"
+iris = "#B33104"
+skin = "#D6A05A"

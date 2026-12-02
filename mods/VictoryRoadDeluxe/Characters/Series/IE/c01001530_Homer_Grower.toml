@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001530"  # Homer Grower
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0x55C71D2A, level = 28 },                        # About Face
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-  { move = 0xC7A9BB3A, level = 40 },                        # Whirlwind Cut
-]
+id = "homer_grower"  # Homer Grower
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+whd00220 = 28  # About Face
+whd00580 = 38  # Desert Blast
+who00180 = 40  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0xBC14082E  # DF/MF · mountain
+id = "c01001530"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 154, technique = 130, pressure = 304, physical = 257, intelligence = 265, agility = 217, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Passe do capataz[C]\\nCom um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]現場監督のパス[C]\\n[CPASSIVE01]千羽山中[C]の味方がピッチにいる間：コントロール[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]工头传球[C]\\n场上有[CPASSIVE01]千羽山[C]的队友时：控球[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]工頭傳球[C]\\n場上有[CPASSIVE01]千羽山[C]的隊友時：控球[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001530"
+head = "_face/01_IE1/c01001530/c01001530.g4tx"
+hair = "#938C70"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

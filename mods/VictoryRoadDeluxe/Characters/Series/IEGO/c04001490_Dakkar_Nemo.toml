@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001490"  # Dakkar Nemo
 moves = [
-  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
-  { move = 0x6A66FA7E, level = 20 },                        # Killer Whale
-  { move = 0xDA3FF6C9, level = 31 },                        # Criss-Cross
-  { move = 0xA4B51923, level = 46 },                        # The Typhoon
+  { move = "whs01610", level = 1 },                         # Sonic Shot
+  { move = "whd00800", level = 20 },                        # Killer Whale
+  { move = "who00790", level = 31 },                        # Criss-Cross
+  { move = "whs00990", level = 46 },                        # The Typhoon
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEE98FAD1, level = 20 },                        # wko00090
+  { move = "wko00090", level = 20 },                        # wko00090
 ]
 
 [[edit.cards]]
-id = 0x1501A534  # MF/FW · wind
+id = "c04001490"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Vento do capitão[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]船長の風[C]\\n[CPASSIVE01]海王学園[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]船长之风[C]\\n所有[CPASSIVE01]海王[C]的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]船長之風[C]\\n所有[CPASSIVE01]海王[C]的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001490"
+head = "_face/04_GO1/c04001490/c04001490.g4tx"
+hair = "#539893"
+face = "#F1B67B"
+iris = "#030303"
+skin = "#F1B67B"

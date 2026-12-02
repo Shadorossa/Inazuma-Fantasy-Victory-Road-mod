@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100120"
-moves = [
-  { move = 0x2690CAFB, level = 13 },                        # Beyond the Sambadrome
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x2DFFFFEA, level = 30 },                        # Ground Quake
-  { move = 0x6A66FA7E, level = 38 },                        # Killer Whale
-]
+id = "bel_m"
+
+[edit.moves]
+whs03170 = 13  # Beyond the Sambadrome
+who00630 = 20  # Ultra Moon
+whd00570 = 30  # Ground Quake
+whd00800 = 38  # Killer Whale
 
 [[edit.cards]]
-id = 0x447E60A0  # DF/GK · mountain
+id = "c08100120"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 159, technique = 124, pressure = 243, physical = 231, intelligence = 220, agility = 220, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Terra que treme[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]揺れる大地[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]震颤大地[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]震顫大地[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100120"
+head = "_face/08_ORION/c08100120/c08100120.g4tx"
+hair = "#D2CFBE"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002910"  # Triton Nettuno
 moves = [
-  { move = 0x65766A4F, level = 1 },                         # Meteor Blade
-  { move = 0x82788A5A, level = 1 },                         # Straight Counter
-  { move = 0x20D01E43, level = 18 },                        # Hey Presto
-  { move = 0xFD49C046, level = 47 },                        # Bubble Trouble
+  { move = "whs00510", level = 1 },                         # Meteor Blade
+  { move = "whs02660", level = 1 },                         # Straight Counter
+  { move = "who00730", level = 18 },                        # Hey Presto
+  { move = "whs02530", level = 47 },                        # Bubble Trouble
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3130DFE1, level = 20 },                        # wks00450
+  { move = "wks00450", level = 20 },                        # wks00450
 ]
 
 [[edit.cards]]
-id = 0xC7B51381  # FW/MF · wind
+id = "c04002910"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 228, technique = 213, pressure = 174, physical = 216, intelligence = 169, agility = 192, freedom = 389 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Maré de espuma[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]泡の潮[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]泡沫潮[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]泡沫潮[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002910"
+head = "_face/04_GO1/c04002910/c04002910.g4tx"
+hair = "#ABB3B6"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

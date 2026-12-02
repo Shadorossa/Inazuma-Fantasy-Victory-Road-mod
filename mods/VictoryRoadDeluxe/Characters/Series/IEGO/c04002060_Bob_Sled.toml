@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002060"  # Bob Sled
 moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x039DBAAC, level = 39 },                        # Land of Ice
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-  { move = 0x5E5AF1A9, level = 63 },                        # Northern Impact
+  { move = "who00750", level = 1 },                         # Frosticle
+  { move = "whd00240", level = 39 },                        # Land of Ice
+  { move = "who00020", level = 62 },                        # Flurry Dash
+  { move = "whs00930", level = 63 },                        # Northern Impact
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x8725BEC9  # MF/DF · fire
+id = "c04002060"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 122, control = 278, technique = 201, pressure = 189, physical = 190, intelligence = 243, agility = 177, freedom = 375 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Deslize no gelo[C]\\nCom a bola: velocidade de mov
 description.ja = "[CPASSIVE01]氷上スライド[C]\\nボール保持中：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]冰上滑行[C]\\n持球时：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]冰上滑行[C]\\n持球時：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002060"
+head = "_face/04_GO1/c04002060/c04002060.g4tx"
+hair = "#E5EEEB"
+face = "#ECB990"
+iris = "#A34658"
+skin = "#ECB990"

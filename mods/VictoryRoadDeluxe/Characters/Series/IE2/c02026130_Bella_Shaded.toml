@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026130"  # Bella Shaded
-moves = [
-  { move = 0x5C38F92C, level = 16 },                        # Mistral
-  { move = 0xBC48F489, level = 35 },                        # Claw Slash
-  { move = 0xA553C5C8, level = 44 },                        # Clone Block
-  { move = 0x8E7E960B, level = 51 },                        # Drill Smasher
-]
+id = "bella_shaded"  # Bella Shaded
+
+[edit.moves]
+whk00180 = 16  # Mistral
+whk00330 = 35  # Claw Slash
+whk00320 = 44  # Clone Block
+whk00310 = 51  # Drill Smasher
 
 [[edit.cards]]
-id = 0x6DE2D1B6  # GK/MF · fire
+id = "c02026130"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 207, technique = 207, pressure = 201, physical = 259, intelligence = 215, agility = 247, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso ao apito[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]笛の合図の檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]哨响时的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]哨響時的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026130"
+head = "_face/02_IE2/c02026130/c02026130.g4tx"
+hair = "#96334F"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

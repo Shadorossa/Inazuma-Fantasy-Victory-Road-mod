@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003290"  # Martin Sheller
-moves = [
-  { move = 0x35E70F22, level = 10 },                        # Grenade Shot
-  { move = 0x166B0073, level = 11 },                        # Super Armadillo
-  { move = 0x4031A7F5, level = 27 },                        # Mole Fake
-  { move = 0x7D6E9A87, level = 33 },                        # The Wall
-]
+id = "martin_sheller"  # Martin Sheller
+
+[edit.moves]
+whs00070 = 10  # Grenade Shot
+who00110 = 11  # Super Armadillo
+who00170 = 27  # Mole Fake
+whd00010 = 33  # The Wall
 
 [[edit.cards]]
-id = 0xE9BD3EAA  # FW/MF · fire
+id = "c01003290"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Garrada ambiciosa[C]\\nAo ganhar um duelo: custo d
 description.ja = "[CPASSIVE01]野心的な爪撃[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]野心爪击[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]野心爪擊[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003290"
+head = "_face/01_IE1/c01003290/c01003290.g4tx"
+hair = "#C87028"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

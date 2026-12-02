@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010630"  # Joe Leggit
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x9B916289, level = 7 },                         # Jurassic Jaws
-  { move = 0xE452F107, level = 31 },                        # Dust Javelin
-  { move = 0x9EA7BBCD, level = 64 },                        # Magmire
-]
+id = "joe_leggit"  # Joe Leggit
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01960 = 7  # Jurassic Jaws
+whs02520 = 31  # Dust Javelin
+who01230 = 64  # Magmire
 
 [[edit.cards]]
-id = 0x69B6D705  # MF/FW · mountain
+id = "c04010630"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010630"
+head = "_face/04_GO1/c04010630/c04010630.g4tx"
+hair = "#6A2D3B"
+face = "#BA8D6C"
+iris = "#C1BF55"
+skin = "#BA8D6C"

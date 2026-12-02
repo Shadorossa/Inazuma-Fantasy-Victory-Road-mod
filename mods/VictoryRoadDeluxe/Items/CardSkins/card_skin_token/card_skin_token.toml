@@ -1,0 +1,65 @@
+type = "VRFW.Item"
+# The card skin token («ficha»): one token unlocks one card skin of the player's choice on one owned card (the skin page
+# of the player viewer; docs/plans/mods/card-skins.md §5.1, §8). A plain item, so a rule, a prize or an achievement can
+# give it.
+schema = 2
+language = "es"
+
+[[add]]
+id = "card_skin_token"
+base = "tk_hr000008"
+category = "currency"
+# its id is crc32(icon_key), as every retail item's: the game's item icon command (the cost icon of the card look panel)
+# finds an item's icon through that id and draws an item with another id blank (owner 2026-11-28). Card skin files
+# name the token by this key (Cards/rarity_looks.toml token_item); Framework/Migrations/0702 moves held tokens to it.
+key_id = true
+# the Inazuma Eleven Cross token the owner chose (card_skin_token.png, drawn and served by the declarations embedded below)
+icon_key = "tk_vrd_skin01"
+max_stack = 999
+name.es = "Ficha de aspecto"
+name.en = "Skin Token"
+name.fr = "Jeton d'apparence"
+name.de = "Design-Marke"
+name.it = "Gettone aspetto"
+name.pt = "Ficha de visual"
+name.ja = "スキンチップ"
+name.zh_hans = "外观代币"
+name.zh_hant = "外觀代幣"
+description.es = "Desbloquea un aspecto de carta a tu elección\npara una carta tuya. Solo cambia el aspecto:\nnunca las estadísticas."
+description.en = "Unlocks one card skin of your choice\nfor one of your cards. It only changes the look:\nnever the stats."
+description.fr = "Débloque une apparence de carte au choix\npour une de tes cartes. Elle ne change que l'aspect :\njamais les statistiques."
+description.de = "Schaltet ein Kartendesign deiner Wahl\nfür eine deiner Karten frei. Es ändert nur das Aussehen,\nnie die Werte."
+description.it = "Sblocca un aspetto di carta a scelta\nper una delle tue carte. Cambia solo l'aspetto:\nmai le statistiche."
+description.pt = "Desbloqueia um visual de carta à tua escolha\npara uma das tuas cartas. Só muda o visual:\nnunca as estatísticas."
+description.ja = "好きなカードスキンを1つ\n自分のカード1枚に解放する。\n変わるのは見た目だけで、能力値は変わらない。"
+description.zh_hans = "为你的一张卡牌解锁一个\n自选的卡牌外观。只改变外观，\n不改变能力值。"
+description.zh_hant = "為你的一張卡牌解鎖一個\n自選的卡牌外觀。只改變外觀，\n不改變能力值。"
+
+# The token's item icon: the item icon atlas of the token items serves it from the own atlas below.
+[[add.embed]]
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+
+[[add.embed.add]]
+id = "card_skin_token"
+atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
+own_atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_card_skin_icons.g4tx"
+sprites = ["tk_vrd_skin01"]
+
+# The token's own atlas: the Inazuma Eleven Cross token Icon_Token_MaxAwakening (128 px, owner's choice of
+# 2026-11-19), at the size of the game's item icons.
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "token"
+png = "card_skin_token.png"
+ops = [{ op = "resize", size = [256, 256] }]
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/02_icon_item/victoryroaddeluxe_card_skin_icons.g4tx"
+id = "tk_vrd_skin01"
+recipe = "token"
+size = [256, 256]
+mips = 1

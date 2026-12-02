@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726110"  # Emil Tait
-moves = [
-  { move = 0xF7E49F60, level = 13 },                        # Magnetism
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "emil_tait"  # Emil Tait
+
+[edit.moves]
+whd01030 = 13  # Magnetism
+who00630 = 30  # Ultra Moon
+whd00180 = 30  # Harvest
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xBF93998F  # MF/DF · forest
+id = "c11726110"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Magnetismo[C]\\nPor cada colega «Ilusionista» em
 description.ja = "[CPASSIVE01]マグネティズム[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]磁力[C]\\n场上每有1名「幻术师」的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]磁力[C]\\n場上每有1名「幻術師」的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726110"
+head = "_face/11_VICTORY/c11726110/c11726110.g4tx"
+hair = "#E45C4C"
+face = "#FEDACA"
+iris = "#293B47"
+skin = "#FFDACA"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031900"  # Mac Robingo
-moves = [
-  { move = 0x13D845C9, level = 1 },                         # Samba Strike
-  { move = 0x5E233E68, level = 1 },                         # Super Elastico
-  { move = 0x9349F1DA, level = 19 },                        # Zephyr Shot
-  { move = 0x5049A011, level = 40 },                        # Spinning Shot
-]
+id = "mac_robingo"  # Mac Robingo
 VRFW.MoveGrades = [
   { Move = 0x13D845C9, Grade = 1 },                         # Samba Strike
 ]
 
+[edit.moves]
+whs01090 = 1  # Samba Strike
+who00560 = 1  # Super Elastico
+whs01460 = 19  # Zephyr Shot
+whs00130 = 40  # Spinning Shot
+
 [[edit.cards]]
-id = 0x4E1CC970  # FW/MF · fire
+id = "c03031900"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 273, technique = 250, pressure = 211, physical = 178, intelligence = 244, agility = 163, freedom = 284 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Samba de gol[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]ゴールサンバ[C]\\n[CPASSIVE01]ザ・キングダム[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球桑巴[C]\\n[CPASSIVE01]足球帝国[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球森巴[C]\\n[CPASSIVE01]足球帝國[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031900"
+head = "_face/03_IE3/c03031900/c03031900.g4tx"
+hair = "#4D5353"
+face = "#9D6B50"
+iris = "#000000"
+skin = "#9D6B50"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013880"  # Ruff Weedon
-moves = [
-  { move = 0x3663DB4C, level = 9 },                         # Utter Gutsiness Bat
-  { move = 0x15138722, level = 21 },                        # Will-o'-the-Wisp Shot
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0xD6649385, level = 33 },                        # Tusk Force
-]
+id = "ruff_weedon"  # Ruff Weedon
+
+[edit.moves]
+whs00270 = 9  # Utter Gutsiness Bat
+whs01590 = 21  # Will-o'-the-Wisp Shot
+whs01640 = 30  # Flying Fish
+whs02500 = 33  # Tusk Force
 
 [[edit.cards]]
-id = 0x92698C2A  # FW/MF · fire
+id = "c04013880"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 379, control = 258, technique = 157, pressure = 128, physical = 244, intelligence = 132, agility = 169, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013880"
+head = "_face/04_GO1/c04013880/c04013880.g4tx"
+hair = "#EA9596"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

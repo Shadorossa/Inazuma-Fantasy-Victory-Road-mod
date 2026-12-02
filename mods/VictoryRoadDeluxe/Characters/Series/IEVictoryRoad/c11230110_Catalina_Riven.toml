@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230110"  # Catalina Riven
-moves = [
-  { move = 0x37009B59, level = 1 },                         # Burnout Burst
-  { move = 0x0536F9DB, level = 13 },                        # Sand Blaster
-  { move = 0x922AB1CF, level = 20 },                        # Safety First
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-]
+id = "catalina_riven"  # Catalina Riven
+
+[edit.moves]
+whk01210 = 1  # Burnout Burst
+whk01230 = 13  # Sand Blaster
+whk00400 = 20  # Safety First
+who00870 = 30  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0xF7557E50  # GK/MF · mountain
+id = "c11230110"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chão Firme Sob as Luvas[C]\\nSem outro colega «M
 description.ja = "[CPASSIVE01]グローブの下の揺るがぬ大地[C]\\n他の「壁」のDFの味方がピッチにいない間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]手套之下的坚实大地[C]\\n场上没有其他「铁壁」的后卫的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]手套之下的堅實大地[C]\\n場上沒有其他「鐵壁」的後衛的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230110"
+head = "_face/11_VICTORY/c11230110/c11230110.g4tx"
+hair = "#C99B7A"
+face = "#FDC7A1"
+iris = "#4FE487"
+skin = "#FDC7A1"

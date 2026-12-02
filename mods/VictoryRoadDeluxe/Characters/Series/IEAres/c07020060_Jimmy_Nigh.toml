@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020060"  # Jimmy Nigh
+id = "jimmy_nigh"  # Jimmy Nigh
 birthday = { month = 6, day = 14 }
-moves = [
-  { move = 0x142DBE2A, level = 13 },                        # Foul Offence
-  { move = 0x0A02DF36, level = 20 },                        # Containment Field
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x4CDC2C6B, level = 38 },                        # Shooting Star
-]
+
+[edit.moves]
+who00210 = 13  # Foul Offence
+whd01490 = 20  # Containment Field
+whd00540 = 38  # Diabolical Cut
+whd00230 = 38  # Shooting Star
 
 [[edit.cards]]
-id = 0x66043FBF  # MF/DF · wind
+id = "c07020060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 255, technique = 267, pressure = 208, physical = 177, intelligence = 251, agility = 186, freedom = 267 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Falta calculada[C]\\nAo cometer falta: tensão da 
 description.ja = "[CPASSIVE01]計算されたファウル[C]\\nファウル時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大2回累積）"
 description.zh_hans = "[CPASSIVE01]算计犯规[C]\\n犯规时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]算計犯規[C]\\n犯規時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020060"
+head = "_face/07_ARES/c07020060/c07020060.g4tx"
+hair = "#897B70"
+face = "#F6C9A0"
+iris = "#020106"
+skin = "#F6C9A0"

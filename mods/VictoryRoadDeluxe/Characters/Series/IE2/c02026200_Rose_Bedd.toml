@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026200"  # Rose Bedd
-moves = [
-  { move = 0x3C843987, level = 16 },                        # Flurry Dash
-  { move = 0x4C1D87D5, level = 21 },                        # Bed of Roses
-  { move = 0xB13A6C3D, level = 29 },                        # Zigzag Flame
-  { move = 0x2C3D95DD, level = 39 },                        # Sleeping Dust
-]
+id = "rose_bedd"  # Rose Bedd
 VRFW.MoveGrades = [
   { Move = 0x3C843987, Grade = 1 },                         # Flurry Dash
 ]
 
+[edit.moves]
+who00020 = 16  # Flurry Dash
+whs00620 = 21  # Bed of Roses
+whd00690 = 29  # Zigzag Flame
+whd00470 = 39  # Sleeping Dust
+
 [[edit.cards]]
-id = 0x44893C2C  # MF/DF · fire
+id = "c02026200"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 224, technique = 212, pressure = 234, physical = 176, intelligence = 235, agility = 197, freedom = 259 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Compasso da fogueira[C]\\nQuando um colega «Golea
 description.ja = "[CPASSIVE01]焚き火の拍子[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]篝火节拍[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]篝火節拍[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026200"
+head = "_face/02_IE2/c02026200/c02026200.g4tx"
+hair = "#ECBD2D"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

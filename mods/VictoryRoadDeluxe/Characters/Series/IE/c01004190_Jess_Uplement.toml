@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004190"  # Jess Uplement
-moves = [
-  { move = 0x3D4653B0, level = 15 },                        # Poison Fog
-  { move = 0x592A96B4, level = 25 },                        # Afterimage
-  { move = 0x09BBF3D9, level = 33 },                        # Dark Whirlwind
-  { move = 0x65B7C1F1, level = 40 },                        # Sumo Stomp
-]
+id = "jess_uplement"  # Jess Uplement
+
+[edit.moves]
+who00120 = 15  # Poison Fog
+who00160 = 25  # Afterimage
+who00400 = 33  # Dark Whirlwind
+whd00100 = 40  # Sumo Stomp
 
 [[edit.cards]]
-id = 0x762CB84A  # MF/DF · mountain
+id = "c01004190"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 240, technique = 205, pressure = 157, physical = 198, intelligence = 159, agility = 182, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização desperta[C]\\nPor cada colega de [CP
 description.ja = "[CPASSIVE01]冴えたフィニッシュ[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]机敏终结[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]機敏終結[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004190"
+head = "_face/01_IE1/c01004190/c01004190.g4tx"
+hair = "#506070"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

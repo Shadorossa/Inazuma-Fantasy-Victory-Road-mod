@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006730"  # Buster Clout
-moves = [
-  { move = 0x34256515, level = 10 },                        # Dynamite Shot
-  { move = 0x5405771D, level = 12 },                        # Supreme Spin
-  { move = 0x4BD584B7, level = 37 },                        # Power Charge
-  { move = 0x029E7B25, level = 66 },                        # Gaia Break
-]
+id = "buster_clout"  # Buster Clout
+
+[edit.moves]
+whs00170 = 10  # Dynamite Shot
+whd00320 = 12  # Supreme Spin
+whd00630 = 37  # Power Charge
+whs00750 = 66  # Gaia Break
 
 [[edit.cards]]
-id = 0x2247E4F9  # DF/FW · fire
+id = "c01006730"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira áspera[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]荒々しい防壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]粗粝屏障[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]粗糲屏障[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006730"
+head = "_face/01_IE1/c01006730/c01006730.g4tx"
+hair = "#589864"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

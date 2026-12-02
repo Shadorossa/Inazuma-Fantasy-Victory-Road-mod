@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022620"  # Arkew
-moves = [
-  { move = 0x50880BAF, level = 1 },                         # Frozen Steal
-  { move = 0x19C3F43D, level = 43 },                        # Eternal Blizzard
-  { move = 0x01DB04F5, level = 62 },                        # Defence Scan
-  { move = 0x5E5AF1A9, level = 62 },                        # Northern Impact
-]
+id = "arkew"  # Arkew
+
+[edit.moves]
+whd00520 = 1  # Frozen Steal
+whs00440 = 43  # Eternal Blizzard
+whd00140 = 62  # Defence Scan
+whs00930 = 62  # Northern Impact
 
 [[edit.cards]]
-id = 0xFED46125  # DF/GK · wind
+id = "c02022620"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 189, technique = 205, pressure = 248, physical = 240, intelligence = 290, agility = 200, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leitura polar[C]\\nTécnica [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]極地の読み[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]极地解读[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]極地解讀[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022620"
+head = "_face/02_IE2/c02022620/c02022620.g4tx"
+hair = "#4C5250"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

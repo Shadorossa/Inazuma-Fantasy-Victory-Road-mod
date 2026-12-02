@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028090"  # Fei Rune
 moves = [
-  { move = 0xA9A7000B, level = 7 },                         # Bouncing Bunny
-  { move = 0x19BA3BFC, level = 13 },                        # Dance on Air
-  { move = 0xB0F8060A, level = 40 },                        # Ozone Flayer
-  { move = 0x00AF8010, level = 52 },                        # Splitting Hares
+  { move = "whs01940", level = 7 },                         # Bouncing Bunny
+  { move = "who00810", level = 13 },                        # Dance on Air
+  { move = "whd00790", level = 40 },                        # Ozone Flayer
+  { move = "whs02190", level = 52 },                        # Splitting Hares
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x185B327B, level = 20 },                        # wks00760
+  { move = "wks00760", level = 20 },                        # wks00760
 ]
 celebrations = ["VictoryRoadDeluxe.cross_fei"]
 celebration_auto = "VictoryRoadDeluxe.cross_fei"
 
 [[edit.cards]]
-id = 0xB3B71AB6  # FW/MF · forest
+id = "c05028090"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 317 }
 cells = { rogue_rarity = 5 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Primeiro salto do dia[C]\\nNo início de cada part
 description.ja = "[CPASSIVE01]今日最初の跳躍[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]今日第一跃[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]今日第一躍[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028090"
+head = "_face/05_GO2/c05028090/c05028090.g4tx"
+hair = "#3089EF"
+face = "#C9966B"
+iris = "#2A98A9"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009980"  # Nathan Weyton
-moves = [
-  { move = 0x6B1CF436, level = 18 },                        # Bewildered
-  { move = 0x4E9A9232, level = 35 },                        # Spinning Cut
-  { move = 0x025FD09B, level = 52 },                        # Volcano Cut
-  { move = 0x09BBF3D9, level = 66 },                        # Dark Whirlwind
-]
+id = "nathan_weyton"  # Nathan Weyton
+
+[edit.moves]
+who00140 = 18  # Bewildered
+whd00130 = 35  # Spinning Cut
+whd00340 = 52  # Volcano Cut
+who00400 = 66  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x934E006E  # DF/MF · wind
+id = "c01009980"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha robusta[C]\\nCom um colega defesa de Vento
 description.ja = "[CPASSIVE01]屈強な城壁[C]\\n風属性のDFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]强韧城墙[C]\\n场上有风属性的后卫的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]強韌城牆[C]\\n場上有風屬性的後衛的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009980"
+head = "_face/01_IE1/c01009980/c01009980.g4tx"
+hair = "#B37E6E"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

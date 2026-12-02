@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023700"  # Woodrow Stake
 moves = [
-  { move = 0x5E5AF1A9, level = 4 },                         # Northern Impact
-  { move = 0x2B8C597E, level = 21 },                        # Fugue Wave
-  { move = 0xEDBAD1F1, level = 49 },                        # Brimstone Rain
-  { move = 0xD2E9EF37, level = 75 },                        # Bloodsucker Bite
+  { move = "whs00930", level = 4 },                         # Northern Impact
+  { move = "who00830", level = 21 },                        # Fugue Wave
+  { move = "whs01630", level = 49 },                        # Brimstone Rain
+  { move = "whs02300", level = 75 },                        # Bloodsucker Bite
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x66A81250, level = 43 },                        # wks00530
+  { move = "wks00530", level = 43 },                        # wks00530
 ]
 
 [[edit.cards]]
-id = 0xB03B307B  # FW/MF · forest
+id = "c05023700"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 344, control = 244, technique = 286, pressure = 209, physical = 171, intelligence = 224, agility = 186, freedom = 213 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Estaca de madeira[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]木の杭[C]\\n[CPASSIVE01]ヴァンプティム[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]木桩[C]\\n[CPASSIVE01]血色夜影[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]木樁[C]\\n[CPASSIVE01]血色夜影[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023700"
+head = "_face/05_GO2/c05023700/c05023700.g4tx"
+hair = "#D3D3B1"
+face = "#FFE1B2"
+iris = "#729C91"
+skin = "#FFE1B1"

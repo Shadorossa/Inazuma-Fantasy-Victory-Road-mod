@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007750"  # Armstrong Peck
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0xE9968761, level = 30 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 50 },                        # Double Rocket
-]
+id = "armstrong_peck"  # Armstrong Peck
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00110 = 20  # Toughness Block
+whk00150 = 30  # Rocket Kobushi
+whk00350 = 50  # Double Rocket
 
 [[edit.cards]]
-id = 0xCCA1241A  # GK/MF · fire
+id = "c01007750"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 223, technique = 204, pressure = 213, physical = 196, intelligence = 208, agility = 219, freedom = 412 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira intransponível[C]\\nPor cada colega «
 description.ja = "[CPASSIVE01]越えられない塹壕[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n獲得テンション[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]难越战壕[C]\\n场上每有1名「速度型」的队友：获得的气势[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]難越戰壕[C]\\n場上每有1名「速度型」的隊友：獲得的氣勢[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007750"
+head = "_face/01_IE1/c01007750/c01007750.g4tx"
+hair = "#A23608"
+face = "#E8AE6E"
+iris = "#000000"
+skin = "#E6AF6E"

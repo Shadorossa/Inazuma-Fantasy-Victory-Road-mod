@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023880"  # Dave Fate
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0x74CC079C, level = 1 },                         # Big Fan
-  { move = 0x2A37FC88, level = 39 },                        # Revolution V
-]
+id = "dave_fate"  # Dave Fate
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00360 = 1  # Super Sumo Stomp
+who00450 = 1  # Big Fan
+whs00560 = 39  # Revolution V
 
 [[edit.cards]]
-id = 0xB619C3C0  # FW/MF · mountain
+id = "c02023880"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 243, technique = 220, pressure = 167, physical = 227, intelligence = 182, agility = 193, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Destino pesado[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]重い運命[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]沉重的命运[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]沉重的命運[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023880"
+head = "_face/02_IE2/c02023880/c02023880.g4tx"
+hair = "#A8AFB9"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

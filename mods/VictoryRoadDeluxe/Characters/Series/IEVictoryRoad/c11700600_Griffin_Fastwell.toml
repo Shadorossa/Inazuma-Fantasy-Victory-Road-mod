@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700600"  # Griffin Fastwell
-moves = [
-  { move = 0x0455B9CE, level = 1 },                         # Run Ball Run
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0xDCC9CCA3, level = 30 },                        # Tesla Coil
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+
+[edit.moves]
+whs00250 = 1  # Run Ball Run
+whd00250 = 20  # Clone Defence
+whd01000 = 30  # Tesla Coil
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xFC6CB2F7  # DF/GK · forest
+id = "c11700600"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Deus dos Reflexos[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]反射神経の神[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反射之神[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反射之神[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700600"
+head = "_face/11_VICTORY/c11700600/c11700600.g4tx"
+hair = "#5E5C63"
+face = "#FEDACA"
+iris = "#7FB093"
+skin = "#FFDACA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050050"  # Laymark Starwyn
-moves = [
-  { move = 0x8F1F3A5D, level = 13 },                        # Sniper Shot
-  { move = 0x57BEB7B1, level = 20 },                        # Endeavor Rush
-  { move = 0x2E7B2B84, level = 30 },                        # Thief's Eye
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "laymark_starwyn"  # Laymark Starwyn
+
+[edit.moves]
+whs10080 = 13  # Sniper Shot
+who10040 = 20  # Endeavor Rush
+whd00770 = 30  # Thief's Eye
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x507385C8  # MF/FW · mountain
+id = "c11050050"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 238, technique = 248, pressure = 196, physical = 219, intelligence = 225, agility = 184, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar de mordomo[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]執事のまなざし[C]\\n[CPASSIVE01]西ノ宮中[C]の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]管家的目光[C]\\n[CPASSIVE01]西之宫中学[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]管家的目光[C]\\n[CPASSIVE01]西之宮中學[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050050"
+head = "_face/11_VICTORY/c11050050/c11050050.g4tx"
+hair = "#EABE9D"
+face = "#FFCB9F"
+iris = "#993E4D"
+skin = "#FFCB9F"

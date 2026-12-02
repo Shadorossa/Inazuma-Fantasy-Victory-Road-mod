@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013300"  # Leafy Tryadd
-moves = [
-  { move = 0x5AF33BC7, level = 6 },                         # God Hand
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xDF2D9951, level = 32 },                        # Close Counter
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "leafy_tryadd"  # Leafy Tryadd
+
+[edit.moves]
+whk00480 = 6  # God Hand
+whk00990 = 13  # Stomper Stopper
+whk00770 = 32  # Close Counter
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x56E5E9C3  # GK/MF · forest
+id = "c04013300"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 196, technique = 269, pressure = 174, physical = 213, intelligence = 162, agility = 240, freedom = 347 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Herança da Mão[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]手の遺産[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]神手传承[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]神手傳承[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013300"
+head = "_face/04_GO1/c04013300/c04013300.g4tx"
+hair = "#79AD58"
+face = "#FFC988"
+iris = "#AD5425"
+skin = "#FFC988"

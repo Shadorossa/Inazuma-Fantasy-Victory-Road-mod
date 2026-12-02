@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014900"  # Colin Urlane
-moves = [
-  { move = 0x39CB2F02, level = 19 },                        # Dragster
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0x5739C70C, level = 41 },                        # Guided Collide
-  { move = 0xDBFD9CFE, level = 56 },                        # Big Ball Trick
-]
+id = "colin_urlane"  # Colin Urlane
+
+[edit.moves]
+who00720 = 19  # Dragster
+who00780 = 39  # Blast Mine
+who00960 = 41  # Guided Collide
+who00690 = 56  # Big Ball Trick
 
 [[edit.cards]]
-id = 0xC6A554AC  # MF/DF · forest
+id = "c04014900"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Drenagem[C]\\nAo ganhar um duelo: tensão da equip
 description.ja = "[CPASSIVE01]吸い取り[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]汲取[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]汲取[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014900"
+head = "_face/04_GO1/c04014900/c04014900.g4tx"
+hair = "#FEFBE9"
+face = "#F1B67B"
+iris = "#63AF95"
+skin = "#F1B67B"

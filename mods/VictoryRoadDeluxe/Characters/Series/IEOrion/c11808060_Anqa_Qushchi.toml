@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808060"  # Anqa Qushchi
-moves = [
-  { move = 0x4F387999, level = 13 },                        # Sun Block
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0xDF2D9951, level = 38 },                        # Close Counter
-]
+id = "anqa_qushchi"  # Anqa Qushchi
+
+[edit.moves]
+whk01540 = 13  # Sun Block
+whk00350 = 20  # Double Rocket
+whk00040 = 30  # Shot Pocket
+whk00770 = 38  # Close Counter
 
 [[edit.cards]]
-id = 0x9A59F3F9  # GK/DF · mountain
+id = "c11808060"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canto da fênix[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]不死鳥の歌[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]凤凰之歌[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]鳳凰之歌[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808060"
+head = "_face/11_VICTORY/c11808060/c11808060.g4tx"
+hair = "#261A1A"
+face = "#FFC9A3"
+iris = "#DB1526"
+skin = "#FFC9A3"

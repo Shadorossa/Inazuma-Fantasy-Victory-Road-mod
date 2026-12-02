@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012350"  # Philip Stic
-moves = [
-  { move = 0xA9062A29, level = 20 },                        # Ultrasonic
-  { move = 0xB01D1B68, level = 31 },                        # Power Spike
-  { move = 0x8B31808E, level = 34 },                        # Wormhole
-  { move = 0x1C2DC89A, level = 40 },                        # Menace Elbow
-]
+id = "philip_stic"  # Philip Stic
+
+[edit.moves]
+whk00820 = 20  # Ultrasonic
+whk00830 = 31  # Power Spike
+whk00410 = 34  # Wormhole
+whk01220 = 40  # Menace Elbow
 
 [[edit.cards]]
-id = 0x932E7AE3  # GK/MF · forest
+id = "c04012350"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 208, technique = 201, pressure = 177, physical = 223, intelligence = 176, agility = 220, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012350"
+head = "_face/04_GO1/c04012350/c04012350.g4tx"
+hair = "#CB495C"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031750"  # Giuseppe Cannavaro
-moves = [
-  { move = 0x31ABD82E, level = 1 },                         # Circus Block
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0xDD365E15, level = 48 },                        # Mole Shuffle
-  { move = 0x47380F29, level = 62 },                        # Echo Ball
-]
+id = "giuseppe_cannavaro"  # Giuseppe Cannavaro
+
+[edit.moves]
+whd00260 = 1  # Circus Block
+who00170 = 1  # Mole Fake
+who00390 = 48  # Mole Shuffle
+who00570 = 62  # Echo Ball
 
 [[edit.cards]]
-id = 0x39F5103F  # DF/MF · wind
+id = "c03031750"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 186, technique = 185, pressure = 304, physical = 165, intelligence = 316, agility = 204, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha de Nápoles[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]ナポリの壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]那不勒斯之墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]那不勒斯之牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031750"
+head = "_face/03_IE3/c03031750/c03031750.g4tx"
+hair = "#69B7BF"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

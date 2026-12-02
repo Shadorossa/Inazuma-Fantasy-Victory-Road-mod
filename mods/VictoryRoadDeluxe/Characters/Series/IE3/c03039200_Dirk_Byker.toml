@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039200"  # Dirk Byker
-moves = [
-  { move = 0xAA67E325, level = 10 },                        # Desert Blast
-  { move = 0xDF70E04C, level = 13 },                        # Rodeo Clown
-  { move = 0x60F8D774, level = 46 },                        # Gravestone
-  { move = 0x43B5739B, level = 51 },                        # Lightning Bolt
-]
+id = "dirk_byker"  # Dirk Byker
+
+[edit.moves]
+whd00580 = 10  # Desert Blast
+who00090 = 13  # Rodeo Clown
+whd00600 = 46  # Gravestone
+who00370 = 51  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x87FD0E7E  # DF/MF · wind
+id = "c03039200"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Névoa do vento[C]\\nTécnica [CPASSIVE01]-3%[C] p
 description.ja = "[CPASSIVE01]風の霧[C]\\n6m以内の相手のテクニック[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]风之雾[C]\\n6米内对手的技术[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]風之霧[C]\\n6米內對手的技術[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039200"
+head = "_face/03_IE3/c03039200/c03039200.g4tx"
+hair = "#196CAD"
+face = "#000000"
+iris = ""
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210710"  # Muriela Stone
-moves = [
-  { move = 0xB0F8060A, level = 13 },                        # Ozone Flayer
-  { move = 0x86F5F6E8, level = 20 },                        # Cupid's Arrow
-  { move = 0x19B4B151, level = 30 },                        # Great Blaster
-  { move = 0xC9BAEA82, level = 38 },                        # Eye of the Storm
-]
+
+[edit.moves]
+whd00790 = 13  # Ozone Flayer
+whs02060 = 20  # Cupid's Arrow
+whs02180 = 30  # Great Blaster
+who00980 = 38  # Eye of the Storm
 
 [[edit.cards]]
-id = 0x89185182  # MF/FW · mountain
+id = "c11210710"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 239, technique = 255, pressure = 189, physical = 216, intelligence = 225, agility = 182, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Um duelo, um impulso[C]\\nQuando alguém da sua eq
 description.ja = "[CPASSIVE01]一つの競り合い、一つの勢い[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]一次对抗，一股冲劲[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]一次對抗，一股衝勁[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210710"
+head = "_face/11_VICTORY/c11210710/c11210710.g4tx"
+hair = "#A0CBEB"
+face = "#F2C5A6"
+iris = "#FF6FF3"
+skin = "#F2C5A6"

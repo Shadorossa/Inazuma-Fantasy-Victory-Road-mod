@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026400"  # Kaya Haskell
-moves = [
-  { move = 0xB3BD79DA, level = 22 },                        # Patriot Shot
-  { move = 0x5B6C28ED, level = 22 },                        # Invisible Fake
-  { move = 0x4C1D87D5, level = 30 },                        # Bed of Roses
-  { move = 0x74B5C85D, level = 38 },                        # Security Shot
-]
+id = "kaya_haskell"  # Kaya Haskell
+
+[edit.moves]
+whs00180 = 22  # Patriot Shot
+who00260 = 22  # Invisible Fake
+whs00620 = 30  # Bed of Roses
+whs00800 = 38  # Security Shot
 
 [[edit.cards]]
-id = 0x4004409E  # FW/MF · forest
+id = "c02026400"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão da folhagem[C]\\nQuando um colega «Canhon
 description.ja = "[CPASSIVE01]茂みの閃光[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]枝叶闪光[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]枝葉閃光[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026400"
+head = "_face/02_IE2/c02026400/c02026400.g4tx"
+hair = "#906329"
+face = "#ECB990"
+iris = "#67958A"
+skin = "#ECB990"

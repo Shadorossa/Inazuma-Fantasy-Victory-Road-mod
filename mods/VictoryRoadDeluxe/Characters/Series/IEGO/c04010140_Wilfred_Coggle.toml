@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010140"  # Wilfred Coggle
-moves = [
-  { move = 0x141046AB, level = 17 },                        # Overnight Fortress
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0x322F0C40, level = 28 },                        # Spider Web
-  { move = 0xB37CD264, level = 47 },                        # Am-Bush
-]
+id = "wilfred_coggle"  # Wilfred Coggle
+
+[edit.moves]
+whd01080 = 17  # Overnight Fortress
+whd00720 = 19  # Mystifying Mist
+whd00060 = 28  # Spider Web
+whd00590 = 47  # Am-Bush
 
 [[edit.cards]]
-id = 0x23B85747  # DF/MF · mountain
+id = "c04010140"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mau-olhado[C]\\nPor cada colega «Místico» em ca
 description.ja = "[CPASSIVE01]邪視[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]邪眼[C]\\n场上每有1名「神秘」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]邪眼[C]\\n場上每有1名「神秘」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010140"
+head = "_face/04_GO1/c04010140/c04010140.g4tx"
+hair = "#566475"
+face = "#DAC6A8"
+iris = "#781C18"
+skin = "#DAC6A8"

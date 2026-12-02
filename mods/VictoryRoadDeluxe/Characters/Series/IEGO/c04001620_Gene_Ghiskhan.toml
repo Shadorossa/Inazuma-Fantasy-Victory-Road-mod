@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001620"  # Gene Ghiskhan
-moves = [
-  { move = 0x585098FC, level = 3 },                         # Slice and Dice
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x7D6E9A87, level = 38 },                        # The Wall
-]
+id = "gene_ghiskhan"  # Gene Ghiskhan
+
+[edit.moves]
+whd00820 = 3  # Slice and Dice
+whd00850 = 20  # Jumbo Sandwich
+whs01530 = 30  # Warhead
+whd00010 = 38  # The Wall
 
 [[edit.cards]]
-id = 0xF571A891  # DF/MF · mountain
+id = "c04001620"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 165, technique = 140, pressure = 285, physical = 271, intelligence = 255, agility = 157, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001620"
+head = "_face/04_GO1/c04001620/c04001620.g4tx"
+hair = "#F6E5CB"
+face = "#F6E5CB"
+iris = "#1B1915"
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004280"  # Per Hockside
-moves = [
-  { move = 0x35E70F22, level = 14 },                        # Grenade Shot
-  { move = 0x73C5AF40, level = 20 },                        # Dash Accelerator
-  { move = 0x5643C944, level = 30 },                        # Killer Slide
-  { move = 0x4E5B398C, level = 40 },                        # Acrobat Bomber
-]
+id = "per_hockside"  # Per Hockside
+
+[edit.moves]
+whs00070 = 14  # Grenade Shot
+who00050 = 20  # Dash Accelerator
+whd00020 = 30  # Killer Slide
+whs00520 = 40  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x6D713752  # FW/MF · fire
+id = "c01004280"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 259, technique = 235, pressure = 186, physical = 200, intelligence = 200, agility = 176, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finta faminta[C]\\nPor cada colega «Cérebro» em
 description.ja = "[CPASSIVE01]飢えたフェイント[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]饥饿假动作[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飢餓假動作[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004280"
+head = "_face/01_IE1/c01004280/c01004280.g4tx"
+hair = "#735056"
+face = "#E7B06F"
+iris = "#B2DDD4"
+skin = "#E7B06F"

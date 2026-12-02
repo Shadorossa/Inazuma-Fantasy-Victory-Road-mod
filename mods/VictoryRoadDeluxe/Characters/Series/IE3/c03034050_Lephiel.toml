@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034050"  # Lephiel
-moves = [
-  { move = 0x613ABD43, level = 1 },                         # Dawnrise
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0xA6763B84, level = 58 },                        # Gladius Arch
-  { move = 0x47380F29, level = 62 },                        # Echo Ball
-]
+id = "lephiel"  # Lephiel
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+who00760 = 15  # Boomerang Bluff
+whs01040 = 58  # Gladius Arch
+who00570 = 62  # Echo Ball
 
 [[edit.cards]]
-id = 0x0B64F688  # DF/MF · mountain
+id = "c03034050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espada flamejante[C]\\nNo meio-campo adversário: 
 description.ja = "[CPASSIVE01]炎の剣[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]烈焰之剑[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]烈焰之劍[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034050"
+head = "_face/03_IE3/c03034050/c03034050.g4tx"
+hair = "#5F6839"
+face = "#FECA88"
+iris = "#839B3B"
+skin = "#FFCA88"

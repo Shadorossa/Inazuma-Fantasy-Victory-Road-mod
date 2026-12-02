@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500270"  # Colette Brushmont
-moves = [
-  { move = 0x627FC293, level = 11 },                        # Meteor Attack
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "colette_brushmont"  # Colette Brushmont
+
+[edit.moves]
+whs00110 = 11  # Meteor Attack
+whd01070 = 13  # Fire Drill
+whd00340 = 30  # Volcano Cut
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xF9EC2DE7  # DF/GK · fire
+id = "c11500270"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 182, technique = 176, pressure = 220, physical = 278, intelligence = 243, agility = 200, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Broca de Fogo[C]\\nCom um colega avançado de Fogo
 description.ja = "[CPASSIVE01]ファイアドリル[C]\\n火属性のFWの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]烈火钻[C]\\n场上有火属性的前锋的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]烈火鑽[C]\\n場上有火屬性的前鋒的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500270"
+head = "_face/11_VICTORY/c11500270/c11500270.g4tx"
+hair = "#352F3E"
+face = "#FEDACA"
+iris = "#3C5166"
+skin = "#FFDACA"

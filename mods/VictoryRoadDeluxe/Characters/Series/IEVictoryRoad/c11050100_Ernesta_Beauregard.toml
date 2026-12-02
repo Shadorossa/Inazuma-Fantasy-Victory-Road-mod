@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050100"  # Ernesta Beauregard
-moves = [
-  { move = 0x27D9B69F, level = 13 },                        # Prima Donna
-  { move = 0x06130797, level = 20 },                        # Rolling Kick
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-]
+id = "ernesta_beauregard"  # Ernesta Beauregard
+
+[edit.moves]
+who00330 = 13  # Prima Donna
+whs00150 = 20  # Rolling Kick
+whd00660 = 30  # Rolling Slide
+whd00410 = 38  # Flame Dance
 
 [[edit.cards]]
-id = 0x2CC61BBA  # MF/DF · fire
+id = "c11050100"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança de salão[C]\\nCom a bola: poder de [CPASSI
 description.ja = "[CPASSIVE01]社交ダンス[C]\\nボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]交谊舞[C]\\n持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]交誼舞[C]\\n持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050100"
+head = "_face/11_VICTORY/c11050100/c11050100.g4tx"
+hair = "#62314A"
+face = "#FFDCC9"
+iris = "#AA1C44"
+skin = "#FFDECD"

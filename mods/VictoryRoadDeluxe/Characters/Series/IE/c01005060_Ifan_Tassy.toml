@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005060"  # Ifan Tassy
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x6B1CF436, level = 16 },                        # Bewildered
-  { move = 0x55C71D2A, level = 20 },                        # About Face
-  { move = 0x4D1E465C, level = 33 },                        # Fake Bomber
-]
+id = "ifan_tassy"  # Ifan Tassy
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+who00140 = 16  # Bewildered
+whd00220 = 20  # About Face
+whd00330 = 33  # Fake Bomber
 
 [[edit.cards]]
-id = 0x48CAA9D7  # MF/DF · mountain
+id = "c01005060"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 250, technique = 250, pressure = 185, physical = 169, intelligence = 217, agility = 158, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Malabarismo fluido[C]\\nAo ganhar um duelo: poder 
 description.ja = "[CPASSIVE01]流麗なジャグリング[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]流畅杂耍[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]流暢雜耍[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005060"
+head = "_face/01_IE1/c01005060/c01005060.g4tx"
+hair = "#637969"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

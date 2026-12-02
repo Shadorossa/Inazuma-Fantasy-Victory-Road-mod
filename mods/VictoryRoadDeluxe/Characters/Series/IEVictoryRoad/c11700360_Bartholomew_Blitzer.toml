@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700360"  # Bartholomew Blitzer
-moves = [
-  { move = 0xC8760A18, level = 1 },                         # Falling Planet
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "bartholomew_blitzer"  # Bartholomew Blitzer
+
+[edit.moves]
+whs02110 = 1  # Falling Planet
+whd00260 = 20  # Circus Block
+whd00400 = 30  # No Escape
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xACFDD79A  # DF/GK · mountain
+id = "c11700360"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Placagem de campeonato[C]\\nNo seu meio-campo: pod
 description.ja = "[CPASSIVE01]選手権タックル[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]锦标赛擒抱[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]錦標賽擒抱[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700360"
+head = "_face/11_VICTORY/c11700360/c11700360.g4tx"
+hair = "#19110E"
+face = "#E0987F"
+iris = "#D5544F"
+skin = "#E0987F"

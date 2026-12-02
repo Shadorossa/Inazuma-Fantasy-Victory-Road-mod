@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc0259"  # npc0259
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0xA3980723, level = 30 },                        # Colosseum Guard
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-]
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whk00070 = 20  # Sliding Goal
+whk00620 = 30  # Colosseum Guard
+whk00170 = 38  # Gigant Wall
 
 [[edit.cards]]
-id = 0x733B0A77  # GK/MF · mountain
+id = "npc0259"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"

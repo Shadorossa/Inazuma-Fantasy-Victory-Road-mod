@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030410"  # Nasir Mustafa
-moves = [
-  { move = 0xC5B27C7E, level = 1 },                         # Storm Rider
-  { move = 0x7BC5D9F0, level = 20 },                        # Rotary Sander
-  { move = 0xF5C2A0A5, level = 30 },                        # Capoeira Grab
-  { move = 0xC379BE95, level = 49 },                        # Counter Strike
-]
+id = "nasir_mustafa"  # Nasir Mustafa
 VRFW.MoveGrades = [
   { Move = 0xC5B27C7E, Grade = 1 },                         # Storm Rider
 ]
 
+[edit.moves]
+whk00560 = 1  # Storm Rider
+whk01060 = 20  # Rotary Sander
+whk00640 = 30  # Capoeira Grab
+whk00060 = 49  # Counter Strike
+
 [[edit.cards]]
-id = 0xE7630C07  # GK/DF · fire
+id = "c03030410"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 176, technique = 147, pressure = 263, physical = 285, intelligence = 208, agility = 267, freedom = 263 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Cavaleiro da tempestade de areia[C]\\nSe estiver a
 description.ja = "[CPASSIVE01]砂嵐のライダー[C]\\nリード中：[CPASSIVE01]キャッチ[C]のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]沙暴骑士[C]\\n领先时：[CPASSIVE01]扑救[C]的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]沙暴騎士[C]\\n領先時：[CPASSIVE01]撲救[C]的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030410"
+head = "_face/03_IE3/c03030410/c03030410.g4tx"
+hair = "#4A2C30"
+face = "#B47543"
+iris = "#D09C1E"
+skin = "#B47543"

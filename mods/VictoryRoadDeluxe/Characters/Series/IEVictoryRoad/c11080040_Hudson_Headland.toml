@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080040"  # Hudson Headland
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x7DAF3139, level = 30 },                        # Emperor Penguin No. 2
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-]
+id = "hudson_headland"  # Hudson Headland
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+who00790 = 20  # Criss-Cross
+whs00400 = 30  # Emperor Penguin No. 2
+whd00750 = 30  # Whirlpool
 
 [[edit.cards]]
-id = 0xB1F87038  # DF/MF · wind
+id = "c11080040"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 194, technique = 194, pressure = 232, physical = 261, intelligence = 274, agility = 186, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Corte de pinguins[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]ペンギンの宮廷[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]企鹅宫廷[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]企鵝宮廷[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080040"
+head = "_face/11_VICTORY/c11080040/c11080040.g4tx"
+hair = "#696073"
+face = "#FDC0A1"
+iris = "#383140"
+skin = "#FCC0A1"

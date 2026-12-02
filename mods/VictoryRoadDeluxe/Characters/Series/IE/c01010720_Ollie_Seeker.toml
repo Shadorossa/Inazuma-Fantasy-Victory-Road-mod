@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010720"  # Ollie Seeker
-moves = [
-  { move = 0x65B7C1F1, level = 9 },                         # Sumo Stomp
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x7D6E9A87, level = 38 },                        # The Wall
-  { move = 0x7BA5586C, level = 51 },                        # Mad Express
-]
+id = "ollie_seeker"  # Ollie Seeker
+
+[edit.moves]
+whd00100 = 9  # Sumo Stomp
+who00110 = 20  # Super Armadillo
+whd00010 = 38  # The Wall
+whd00510 = 51  # Mad Express
 
 [[edit.cards]]
-id = 0x2357A3D4  # MF/DF · mountain
+id = "c01010720"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 227, technique = 216, pressure = 186, physical = 188, intelligence = 201, agility = 180, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Clima comum[C]\\nTécnica [CPASSIVE01]+2%[C] para 
 description.ja = "[CPASSIVE01]平凡な空気[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]普通气氛[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]普通氣氛[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010720"
+head = "_face/01_IE1/c01010720/c01010720.g4tx"
+hair = "#5F5C33"
+face = "#C1975D"
+iris = "#040000"
+skin = "#C1975D"

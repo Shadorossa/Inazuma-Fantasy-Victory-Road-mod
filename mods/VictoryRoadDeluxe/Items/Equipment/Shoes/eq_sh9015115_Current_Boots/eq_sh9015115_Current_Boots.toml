@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # D285C01D カレントシューズ, Galaxy
+id = "current_boots"
+base = "eq_sh070201"
+category = "shoes"
+icon_key = "eq_sh9015115"
+icon_png = "eq_sh9015115_Current_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas Corriente"
+name.en = "Current Boots"
+name.fr = "Crampons Courant"
+name.de = "Strömungs-Schuhe"
+name.it = "Scarpini Corrente"
+name.pt = "Chuteiras Corrente"
+name.ja = "カレントシューズ"
+name.zh_hans = "洋流球鞋"
+name.zh_hant = "洋流球鞋"
+[add.scale_stats]
+kick = 0.6
+control = 0.2429
+technique = 0
+pressure = 0
+physical = 0.1571
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_sh070201
+item = "VictoryRoadDeluxe.current_boots"
+costs = [{ currency = "tk_hr000002", count = 10 }, { currency = "tk_hr000006", count = 10 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh070201
+item = "VictoryRoadDeluxe.current_boots"
+price = 7
+currency = "tk_bb000001"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015380"  # Bill Froger
-moves = [
-  { move = 0x20D01E43, level = 11 },                        # Hey Presto
-  { move = 0x737DCB3F, level = 18 },                        # Pancake Defence
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-  { move = 0x7DAF3139, level = 55 },                        # Emperor Penguin No. 2
-]
+id = "bill_froger"  # Bill Froger
+
+[edit.moves]
+who00730 = 11  # Hey Presto
+whd00810 = 18  # Pancake Defence
+who00040 = 47  # Illusory Ball
+whs00400 = 55  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0xBB573C17  # MF/DF · wind
+id = "c04015380"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Golpe baixo[C]\\nQuando um colega «Rebelde» tem 
 description.ja = "[CPASSIVE01]卑怯な一撃[C]\\n「反逆者」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]阴招[C]\\n「叛逆」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]陰招[C]\\n「叛逆」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015380"
+head = "_face/04_GO1/c04015380/c04015380.g4tx"
+hair = "#EFF7E2"
+face = "#BB8755"
+iris = ""
+skin = "#BB8652"

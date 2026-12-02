@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024100"  # Joston Easton
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0x3EC287DE, level = 43 },                        # Bubble Gum
-  { move = 0x261BDCA8, level = 55 },                        # Moonsault
-]
+id = "joston_easton"  # Joston Easton
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00470 = 1  # Water Veil
+who00320 = 43  # Bubble Gum
+who00230 = 55  # Moonsault
 
 [[edit.cards]]
-id = 0xECC64AFE  # FW/MF · wind
+id = "c02024100"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Lua de praia[C]\\nSe estiver empatado:\\ntempo de 
 description.ja = "[CPASSIVE01]浜辺の月[C]\\n同点時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]海滩之月[C]\\n平局时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]海灘之月[C]\\n平局時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024100"
+head = "_face/02_IE2/c02024100/c02024100.g4tx"
+hair = "#7ABCD8"
+face = "#BF8C6B"
+iris = "#858BC7"
+skin = "#BF8C6B"

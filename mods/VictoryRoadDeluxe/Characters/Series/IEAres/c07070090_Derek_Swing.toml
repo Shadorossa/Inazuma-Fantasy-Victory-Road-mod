@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070090"  # Derek Swing
 birthday = { month = 8, day = 12 }
-moves = [
-  { move = 0x17A96A44, level = 13 },                        # Clone Faker
-  { move = 0x5643C944, level = 20 },                        # Killer Slide
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+
+[edit.moves]
+who00010 = 13  # Clone Faker
+whd00020 = 20  # Killer Slide
+whs00080 = 38  # Death Zone
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x297CAC00  # MF/FW · wind
+id = "c07070090"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 286, technique = 325, pressure = 200, physical = 180, intelligence = 279, agility = 180, freedom = 217 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fôlego de equipa[C]\\nRecuperação de fôlego [C
 description.ja = "[CPASSIVE01]チームの息吹[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]团队之息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]團隊之息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070090"
+head = "_face/01_IE1/c01000280/c01000280.g4tx"
+hair = "#6F6242"
+face = "#F4CFA2"
+iris = "#D98B3E"
+skin = "#F4CFA2"

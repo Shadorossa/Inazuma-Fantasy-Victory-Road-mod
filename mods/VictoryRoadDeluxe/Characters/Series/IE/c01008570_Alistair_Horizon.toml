@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008570"  # Alistair Horizon
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x3EC287DE, level = 17 },                        # Bubble Gum
-  { move = 0x322F0C40, level = 26 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 39 },                        # Dark Whirlwind
-]
+id = "alistair_horizon"  # Alistair Horizon
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+who00320 = 17  # Bubble Gum
+whd00060 = 26  # Spider Web
+who00400 = 39  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0xA57082A0  # MF/DF · forest
+id = "c01008570"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 130, control = 297, technique = 324, pressure = 127, physical = 196, intelligence = 216, agility = 158, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Véu ágil[C]\\nQuando um colega ganha um duelo:\\
 description.ja = "[CPASSIVE01]敏捷なベール[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷面纱[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷面紗[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008570"
+head = "_face/01_IE1/c01008570/c01008570.g4tx"
+hair = "#CC8277"
+face = "#C6944A"
+iris = ""
+skin = "#C6944A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028580"  # Dom Round
-moves = [
-  { move = 0x3663DB4C, level = 5 },                         # Utter Gutsiness Bat
-  { move = 0x7CACF0B0, level = 17 },                        # Horn Train
-  { move = 0x2EBA803A, level = 29 },                        # Dirt Ball
-  { move = 0x3EC287DE, level = 38 },                        # Bubble Gum
-]
+id = "dom_round"  # Dom Round
+
+[edit.moves]
+whs00270 = 5  # Utter Gutsiness Bat
+whd00110 = 17  # Horn Train
+whs00360 = 29  # Dirt Ball
+who00320 = 38  # Bubble Gum
 
 [[edit.cards]]
-id = 0x69C0D792  # DF/FW · mountain
+id = "c02028580"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cadeia da cordilheira[C]\\nAo ganhar um bloqueio: 
 description.ja = "[CPASSIVE01]山脈の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]山脉连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]山脈連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028580"
+head = "_face/02_IE2/c02028580/c02028580.g4tx"
+hair = "#8A768E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

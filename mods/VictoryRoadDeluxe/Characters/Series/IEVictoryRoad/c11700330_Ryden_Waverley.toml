@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700330"  # Ryden Waverley
-moves = [
-  { move = 0x60397CCA, level = 13 },                        # Cross Drive
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "ryden_waverley"  # Ryden Waverley
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+who00200 = 20  # Heaven's Time
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xD18A23DF  # MF/FW · wind
+id = "c11700330"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rumo ao horizonte[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]水平線へ針路[C]\\nピッチ上の[CPASSIVE01]サーフィン部[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]驶向地平线[C]\\n场上每有1名[CPASSIVE01]冲浪社[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]駛向地平線[C]\\n場上每有1名[CPASSIVE01]衝浪社[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700330"
+head = "_face/11_VICTORY/c11700330/c11700330.g4tx"
+hair = "#546A78"
+face = "#B3705D"
+iris = "#A99385"
+skin = "#B3705D"

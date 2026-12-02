@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023110"  # Joe Kenneddy
-moves = [
-  { move = 0x4E5B398C, level = 1 },                         # Acrobat Bomber
-  { move = 0x74B5C85D, level = 1 },                         # Security Shot
-  { move = 0x34256515, level = 16 },                        # Dynamite Shot
-  { move = 0x4D1E465C, level = 27 },                        # Fake Bomber
-]
+id = "joe_kenneddy"  # Joe Kenneddy
+
+[edit.moves]
+whs00520 = 1  # Acrobat Bomber
+whs00800 = 1  # Security Shot
+whs00170 = 16  # Dynamite Shot
+whd00330 = 27  # Fake Bomber
 
 [[edit.cards]]
-id = 0x680A4306  # FW/DF · forest
+id = "c02023110"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 257, technique = 255, pressure = 223, physical = 197, intelligence = 244, agility = 216, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Atirador da comitiva[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]車列の射手[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]车队射手[C]\\n每个半场的最后三分之一：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]車隊射手[C]\\n每個半場的最後三分之一：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023110"
+head = "_face/02_IE2/c02023110/c02023110.g4tx"
+hair = "#935D00"
+face = "#FFB75E"
+iris = ""
+skin = "#FFB75E"

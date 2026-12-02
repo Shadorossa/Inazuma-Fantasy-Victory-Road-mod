@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11802050"  # Jambo Reemoth
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0xA8E0F6C2, level = 13 },                        # Kung Fu Header
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "jambo_reemoth"  # Jambo Reemoth
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whs00290 = 13  # Kung Fu Header
+whs00740 = 30  # Cosmic Blast
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0xDEC9405E  # FW/GK · forest
+id = "c11802050"  # FW/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 242, technique = 224, pressure = 203, physical = 185, intelligence = 207, agility = 190, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Salto do mamute[C]\\nPor cada colega «Fera» em c
 description.ja = "[CPASSIVE01]マンモスジャンプ[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]猛犸之跃[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]猛獁之躍[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11802050"
+head = "_face/11_VICTORY/c11802050/c11802050.g4tx"
+hair = "#EAD583"
+face = "#BA8550"
+iris = "#5E6543"
+skin = "#BA8550"

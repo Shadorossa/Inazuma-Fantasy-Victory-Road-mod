@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027590"  # Toby Cohill
-moves = [
-  { move = 0x33ED6677, level = 20 },                        # Doppelganger
-  { move = 0xB13A6C3D, level = 28 },                        # Zigzag Flame
-  { move = 0x2B343D01, level = 35 },                        # Cyclone
-  { move = 0x74CC079C, level = 49 },                        # Big Fan
-]
+id = "toby_cohill"  # Toby Cohill
+
+[edit.moves]
+whd00160 = 20  # Doppelganger
+whd00690 = 28  # Zigzag Flame
+whd00070 = 35  # Cyclone
+who00450 = 49  # Big Fan
 
 [[edit.cards]]
-id = 0x28B8F685  # DF/MF · fire
+id = "c02027590"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 188, technique = 176, pressure = 203, physical = 216, intelligence = 230, agility = 171, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso da bancada[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]スタンドの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027590"
+head = "_face/02_IE2/c02027590/c02027590.g4tx"
+hair = "#494E40"
+face = "#FFE1B1"
+iris = "#7A510D"
+skin = "#FFDEAD"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036650"  # Shep Woolacombe
-moves = [
-  { move = 0x5B6C28ED, level = 20 },                        # Invisible Fake
-  { move = 0x121A2FFE, level = 44 },                        # Mirage Shot
-  { move = 0xB633C4E1, level = 45 },                        # Photon Crash
-  { move = 0x3C843987, level = 46 },                        # Flurry Dash
-]
+id = "shep_woolacombe"  # Shep Woolacombe
+
+[edit.moves]
+who00260 = 20  # Invisible Fake
+whs01190 = 44  # Mirage Shot
+whd00290 = 45  # Photon Crash
+who00020 = 46  # Flurry Dash
 
 [[edit.cards]]
-id = 0xA5E042B1  # FW/MF · mountain
+id = "c03036650"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 246, technique = 165, pressure = 162, physical = 197, intelligence = 167, agility = 182, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rajada da rocha[C]\\nPoder de [CPASSIVE01]remate[C
 description.ja = "[CPASSIVE01]岩のラッシュ[C]\\n「キャノン」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之爆发[C]\\n所有「重炮手」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之爆發[C]\\n所有「重砲手」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036650"
+head = "_face/03_IE3/c03036650/c03036650.g4tx"
+hair = "#BEA891"
+face = "#FFE1B2"
+iris = "#617807"
+skin = "#FFE1B2"

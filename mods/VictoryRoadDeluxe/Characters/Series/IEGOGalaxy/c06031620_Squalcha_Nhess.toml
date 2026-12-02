@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031620"  # Squalcha Nhess
-moves = [
-  { move = 0xC79443BB, level = 5 },                         # Waterfall
-  { move = 0x039DBAAC, level = 18 },                        # Land of Ice
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0x0F4DC9B3, level = 50 },                        # Logicstical Sync
-]
+id = "squalcha_nhess"  # Squalcha Nhess
+
+[edit.moves]
+whd01310 = 5  # Waterfall
+whd00240 = 18  # Land of Ice
+whd00710 = 38  # Duskfall
+whd01390 = 50  # Logicstical Sync
 
 [[edit.cards]]
-id = 0x254EC368  # DF/MF · forest
+id = "c06031620"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Liberdade de movimentos[C]\\nAgilidade [CPASSIVE01
 description.ja = "[CPASSIVE01]動きの自由[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]行动自如[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]行動自如[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031620"
+head = "_face/06_GO3/c06031620/c06031620.g4tx"
+hair = "#84698C"
+face = "#B7DCE5"
+iris = "#E0B3B6"
+skin = "#B7DCE5"

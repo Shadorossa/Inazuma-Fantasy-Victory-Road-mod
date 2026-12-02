@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008260"  # Pica Vellosum
-moves = [
-  { move = 0x01DB04F5, level = 10 },                        # Defence Scan
-  { move = 0x18C035B4, level = 16 },                        # Ghost Pull
-  { move = 0x5B6C28ED, level = 21 },                        # Invisible Fake
-  { move = 0x5506B694, level = 35 },                        # Utter Gutsiness Club
-]
+id = "pica_vellosum"  # Pica Vellosum
+
+[edit.moves]
+whd00140 = 10  # Defence Scan
+whd00150 = 16  # Ghost Pull
+who00260 = 21  # Invisible Fake
+whs00630 = 35  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0xB924A564  # FW/MF · mountain
+id = "c01008260"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Unhada fulminante[C]\\nSe estiver a perder: custo 
 description.ja = "[CPASSIVE01]電撃の爪撃[C]\\nビハインド中：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]雷霆爪击[C]\\n落后时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]雷霆爪擊[C]\\n落後時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008260"
+head = "_face/01_IE1/c01008260/c01008260.g4tx"
+hair = "#898B42"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

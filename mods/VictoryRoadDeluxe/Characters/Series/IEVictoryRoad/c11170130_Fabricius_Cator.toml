@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170130"  # Fabricius Cator
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "fabricius_cator"  # Fabricius Cator
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00730 = 20  # Hunter's Net
+whd00640 = 30  # Vac Attack
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xB677C8BC  # MF/DF · wind
+id = "c11170130"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impressão Digital[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]指紋[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]指纹[C]\\n场上每有1名风属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]指紋[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170130"
+head = "_face/11_VICTORY/c11170130/c11170130.g4tx"
+hair = "#47758D"
+face = "#FECBB8"
+iris = "#94B767"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006080"  # Kit Chapman
-moves = [
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0xB3BD79DA, level = 22 },                        # Patriot Shot
-  { move = 0xADAFE047, level = 40 },                        # Dual Strike
-]
+id = "kit_chapman"  # Kit Chapman
+
+[edit.moves]
+whs00070 = 12  # Grenade Shot
+who00300 = 20  # Double Touch
+whs00180 = 22  # Patriot Shot
+whs00590 = 40  # Dual Strike
 
 [[edit.cards]]
-id = 0xC4FC2BB7  # FW/MF · fire
+id = "c01006080"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Presa veloz[C]\\nSe estiver a perder: custo de ten
 description.ja = "[CPASSIVE01]素早い牙[C]\\nビハインド中：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷獠牙[C]\\n落后时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷獠牙[C]\\n落後時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006080"
+head = "_face/01_IE1/c01006080/c01006080.g4tx"
+hair = "#EADDBA"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

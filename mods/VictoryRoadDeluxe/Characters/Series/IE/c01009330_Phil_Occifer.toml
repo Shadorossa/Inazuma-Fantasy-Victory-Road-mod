@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009330"  # Phil Occifer
-moves = [
-  { move = 0x0CF4E55C, level = 19 },                        # Double Touch
-  { move = 0x1F0836D6, level = 27 },                        # Comet Shot
-  { move = 0x1D8F2331, level = 34 },                        # Yo-Yo Ball
-  { move = 0xB576BB31, level = 75 },                        # The Earth
-]
+id = "phil_occifer"  # Phil Occifer
+
+[edit.moves]
+who00300 = 19  # Double Touch
+whs00140 = 27  # Comet Shot
+whd00650 = 34  # Yo-Yo Ball
+whs00480 = 75  # The Earth
 
 [[edit.cards]]
-id = 0x7D2D5C73  # MF/FW · forest
+id = "c01009330"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto sutil[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]巧妙な本能[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]微妙本能[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]微妙本能[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009330"
+head = "_face/01_IE1/c01009330/c01009330.g4tx"
+hair = "#764C56"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"

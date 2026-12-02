@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003080"  # Cronus Fourseasons
 moves = [
-  { move = 0xA0BDF96F, level = 3 },                         # Ballista Barrage
-  { move = 0x00A10ABD, level = 17 },                        # Ball Lightning
-  { move = 0xB0F8060A, level = 40 },                        # Ozone Flayer
-  { move = 0x910F4F83, level = 62 },                        # Fire Tornado DD
+  { move = "whs01540", level = 3 },                         # Ballista Barrage
+  { move = "who00800", level = 17 },                        # Ball Lightning
+  { move = "whd00790", level = 40 },                        # Ozone Flayer
+  { move = "whs01760", level = 62 },                        # Fire Tornado DD
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4A8CE94F, level = 20 },                        # wks00100
+  { move = "wks00100", level = 20 },                        # wks00100
 ]
 
 [[edit.cards]]
-id = 0xA11AF422  # MF/FW · fire
+id = "c04003080"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Quatro estações[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]四季[C]\\nピッチ上の[CPASSIVE01]聖堂山中[C]の味方1人につき：\\n全パラメータ[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]四季[C]\\n场上每有1名[CPASSIVE01]圣堂山[C]的队友：全部参数[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]四季[C]\\n場上每有1名[CPASSIVE01]聖堂山[C]的隊友：全部參數[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003080"
+head = "_face/04_GO1/c04003080/c04003080.g4tx"
+hair = "#886746"
+face = "#FFE1B2"
+iris = "#AF1201"
+skin = "#FFE1B1"

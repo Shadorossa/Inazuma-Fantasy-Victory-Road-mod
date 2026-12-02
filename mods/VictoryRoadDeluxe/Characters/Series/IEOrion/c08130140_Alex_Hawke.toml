@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130140"  # Alex Hawke
-moves = [
-  { move = 0xDCA94D3F, level = 13 },                        # Flash Upper
-  { move = 0xBD8A9EBE, level = 20 },                        # Infinite Wall
-  { move = 0xF08DB620, level = 30 },                        # Whirlwind
-  { move = 0xC5B27C7E, level = 38 },                        # Storm Rider
-]
+
+[edit.moves]
+whk00570 = 13  # Flash Upper
+whk00230 = 20  # Infinite Wall
+whk00140 = 30  # Whirlwind
+whk00560 = 38  # Storm Rider
 
 [[edit.cards]]
-id = 0x5584BDF6  # GK/FW · mountain
+id = "c08130140"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 161, technique = 120, pressure = 161, physical = 224, intelligence = 123, agility = 277, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Golpe de falcão[C]\\nFísico [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]鷹の一撃[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]鹰击[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鷹擊[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130140"
+head = "_face/03_IE3/c03031520/c03031520.g4tx"
+hair = "#664526"
+face = "#EBB684"
+iris = "#373737"
+skin = "#EBB684"

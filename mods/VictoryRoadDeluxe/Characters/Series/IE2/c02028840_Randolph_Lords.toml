@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028840"  # Randolph Lords
-moves = [
-  { move = 0xE854ED56, level = 13 },                        # Warp Space
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-  { move = 0xDBA0E5E3, level = 40 },                        # Gigant Wall
-]
+id = "randolph_lords"  # Randolph Lords
+
+[edit.moves]
+whk00050 = 13  # Warp Space
+whk00460 = 13  # Ice Block
+whk00550 = 38  # God Catch
+whk00170 = 40  # Gigant Wall
 
 [[edit.cards]]
-id = 0xCDAD0BCD  # GK/DF · mountain
+id = "c02028840"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 201, technique = 186, pressure = 211, physical = 251, intelligence = 201, agility = 263, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último recurso da cordilheira[C]\\nPor cada coleg
 description.ja = "[CPASSIVE01]山脈の最後の手段[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山脉的最后手段[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山脈的最後手段[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028840"
+head = "_face/02_IE2/c02028840/c02028840.g4tx"
+hair = "#516F7A"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

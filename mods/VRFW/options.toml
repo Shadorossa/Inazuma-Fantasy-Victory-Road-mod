@@ -126,7 +126,7 @@ sound_pick = "sy0000"
 sound_back = "sy0006"
 sound_refused = "sy0003"
 # The tabs, in order: `reason` = the box reason a tab lists (a rule key or "hidden_card"; "" = every card), `text` = its
-# label's text key (mods/VRFW/Framework/Texts/card_box.toml).
+# label's text key (mods/VRFW/Characters/Bank/Texts/card_box.toml).
 tabs = [
     { reason = "", text = "vrfw_card_box_tab_all" },
     { reason = "hidden_card", text = "vrfw_card_box_tab_hidden" },
@@ -134,12 +134,12 @@ tabs = [
 # The sorts FUNC2 steps through, the first one at open: since (oldest first), level, name, rarity (each label is the
 # text key vrfw_card_box_sort_<sort>).
 sorts = ["since", "level", "name", "rarity"]
-# The sheet's trained points follow the engine order of VRFW.character.stats.INDEX (Framework/Scripts/card_box.lua; speed, the
+# The sheet's trained points follow the engine order of VRFW.character.stats.INDEX (Characters/Bank/Scripts/card_box.lua; speed, the
 # game's retired stat, is left out); each label is the text key vrfw_card_box_stat_<stat>.
 
 # ---------------------------------------------------------------- limits
 [config.unit_probe]
-# The match unit probe (docs/framework/match-unit-probe.md, Framework/Scripts/unit_probe.lua), only with [config.debug] unit_probe
+# The match unit probe (docs/framework/match-unit-probe.md, Framework/Debug/Scripts/unit_probe.lua), only with [config.debug] unit_probe
 # on: the matches of a session whose live units and actor teams are logged at the start and at the first possession
 # (0 = none). The plugin's install lines (`unit probe: install`) are logged then too, at most 320 a session.
 matches = 3
@@ -164,6 +164,10 @@ extra_build_first = 1000
 card_layers = ["team00_01_chara_card_for_soccer", "team00_01_chara_card_left", "team00_01_chara_card_right"]
 blank_layers = ["team00_01_p1_chara_card_blank"]
 game_card_size = [198.0, 116.0]
+# The y every caller of CalcFormationIconPosition (SetupFormationIconPosition, soccer_vs_mydock, the Victory Road
+# class select and line-ups) adds to the keeper's place after the call, when its big-card argument is set (retail Lua,
+# layout px, y up): the spread solves the keeper at that lifted place, so he cannot land on the defenders.
+keeper_lift = 20.0
 
 # ---------------------------------------------------------------- slot card
 [config.slot_card]
@@ -253,6 +257,19 @@ focus_stuck_s = 60
 # the most watchdog lines one session writes; past it one line a minute sums the held ones and keeps the worst
 max_lines = 300
 
+# the Lua error lines (docs/framework/diagnostics.md «Lua errors»), always on, with or without the loader's [modules]
+# debug: every Lua error of a script, a patch file, a graft or a menu callback is one LUAERR line in loader.log and
+# issues.log (message, owning mod), its traceback under it; read by the loader at start
+[config.diagnostics.lua_errors]
+# errors of one site (chunk + line) written in full; after them only one count line at the 2nd, 4th, 8th ... error
+full_lines = 1
+# traceback lines written under a full error
+trace_lines = 30
+# error sites remembered in a session; errors at sites past this count are counted together
+sites = 4096
+# also errors a script caught itself with pcall / xpcall
+caught = true
+
 # the save block word check (docs/framework/diagnostics.md «Block word check»): the first word (the vtable pointer) of
 # the save blocks of [config.diagnostics.write_watch] blocks is read at each slot read and compared at moments that happen
 # anyway (the save engine's Steam file reads, async read completions and writes, Save.ApplyLoadedData entry and return,
@@ -277,6 +294,10 @@ scope = "session"
 # vtable word two players' games of 2026-11-30 found overwritten (crashes at nie.exe+0xD51398 in a load, nie.exe+0xD493D7 in a save)
 blocks = [0x0A]
 anti_cheat_modules = ["EasyAntiCheat_EOS.dll", "EasyAntiCheat_x64.dll"]
+# modules outside the watch's scope: overlays (Epic's, Steam's) that draw over the game and run none of its code; a
+# thread started in one of them is left out by design (never stopped: Epic's overlay thread refuses to be) and named in
+# one INFO line at the arming; at most 8
+outside_modules = ["EOSOVH-Win64-Shipping.dll", "GameOverlayRenderer64.dll"]
 # right after arming, each watched word is written back with its own value from the arming thread and from a new
 # thread: two «WRITE» lines per word prove the watch traps (the value never changes); for the owner's check only
 self_test = false
@@ -332,6 +353,17 @@ stand_in_kit_team = "start_team_01"
 
 [config.team]
 lang = "game"
+
+# The menus that lead into the game's online rooms (docs/framework/shadow-records.md §3.1): opening one holds every
+# shadow record out of its team first, before the menu opens, so no team a room builds or sends holds one. Competición
+# online (network_top_menu), the room screens of Competición and Estadio BB «Multijugador» (network_room_match_*, also
+# reached from an invite) and Kizuna online. The shadows come back at the next menu that opens offline.
+[config.team_shadows]
+online_menus = [
+  "network_top_menu", "network_room_match_top", "network_room_match_offer", "network_room_match_search",
+  "network_room_match_quick", "network_room_match_wait", "network_rank_match_setting_menu",
+  "kizuna_town_network_menu", "kizuna_town_online_menu",
+]
 
 [config.technique]
 report = true
@@ -442,6 +474,13 @@ text_shade = 0.5
 # multiplies, it cannot take saturation away (the retail gray_out look of a refused item is a multiply too).
 card_tint = [0.34, 0.36, 0.40]
 
+[config.bank_set_grid]
+# A player's own card on his set grid once he has a set (VRFW.bank_set_grid, docs/framework/bank-set-grid.md §2b): only
+# the example of his card, never greyed and with no state mark; its meshes `example_meshes` are multiplied by
+# `example_tint` (r, g, b; the game's prim colour command) so it reads orange, the other cards keep their colours.
+example_tint = [1.0, 0.62, 0.28]
+example_meshes = ["_icon_chr_base_s01", "_icon_chr_dmy_s01"]
+
 [config.pass_scramble_hud]
 # The pass scramble's prompts on the match HUD (graft vrfw_pass_scramble_hud, docs/framework/pass-scramble.md section 5):
 # row k of the layer vrfw_pass_scramble_text sits at (x, y - k x row_gap) in HUD layout units, at `scale`, the picked
@@ -490,13 +529,13 @@ start_on_highest = true
 
 # ---------------------------------------------------------------- paint (docs/framework/paint.md)
 [config.paint]
-# The paint mechanism (Interface/MenuEngine/_all/06_paint.lua). A texture the loader has not taken yet also answers «not
+# The paint mechanism (Interface/MenuEngine/Patches/all/006_paint.lua). A texture the loader has not taken yet also answers «not
 # loading»: a texture never seen loading counts as in after texture_settle_frames quiet main frames.
 texture_settle_frames = 10
 
 # ---------------------------------------------------------------- rank hexagons (docs/framework/match-difficulties.md RankBadge)
 [config.rank_badge]
-# The sprite of a difficulty's rank hexagon set (VRFW.rank_badge, Interface/MenuEngine/_all/34_rank_badge.lua): its RankBadge
+# The sprite of a difficulty's rank hexagon set (VRFW.rank_badge, Match/Difficulties/Patches/all/034_rank_badge.lua): its RankBadge
 # prefix + the best rank Id in lower case, or + won (a win with no rank recorded: the hexagon with a tick), or + none
 # (no win yet: the empty hexagon).
 none = "none"
@@ -504,7 +543,7 @@ won = "won"
 
 # ---------------------------------------------------------------- pick overlay (docs/framework/level-picker.md section 7)
 [config.pick_overlay]
-# The technique card and the item icons drawn over a pick window (Interface/MenuEngine/general_window/140_pick_overlay.lua),
+# The technique card and the item icons drawn over a pick window (Interface/MenuEngine/Patches/general_window/140_pick_overlay.lua),
 # design screen px (1920 x 1080, y down). The window's text lines are line_pitch apart and centred on (centre_x, centre_y).
 # The card is the retail move plate at card_scale, its visual centre on centre_x and the card line; card_dx / card_dy =
 # the plate's visual centre from its origin in plate px (x right, y up). The cost row is centred on its line: per item
@@ -538,7 +577,7 @@ label_middle_y = 144
 label_unit_px = 20
 
 [config.list_panel]
-# The list panel screen (docs/framework/list-panel.md; Framework/Scripts/list_panel.lua, graft list_panel): a small panel centred on
+# The list panel screen (docs/framework/list-panel.md; Interface/MenuEngine/Scripts/list_panel.lua, graft list_panel): a small panel centred on
 # (centre_x, centre_y), design screen px (1920 x 1080, y down). Rows of row_w x row_h, row_gap apart, pad inside the
 # panel's edge; a row's text starts text_dx right of its left edge at text_scale; the tick of the marked row is centred
 # tick_dx right of that edge (tick_w x tick_h); the focus marker (marker_w x marker_h) sits marker_gap left of the
@@ -592,8 +631,8 @@ result = "VRFW.ListPanel.Pick"
 
 # ---------------------------------------------------------------- card skin screen (Interface/Menus/card_skin)
 [config.card_skin_menu]
-# The card skin screen vrfw_card_skin_menu (docs/framework/card-skins.md «The skin screen»; Interface/MenuEngine/_all/
-# 94_card_skin_menu.lua opens it, Interface/Menus/card_skin draws it): the game's menu background and header, the
+# The card skin screen vrfw_card_skin_menu (docs/framework/card-skins.md «The skin screen»; Characters/Bank/Patches/all/
+# 094_card_skin_menu.lua opens it, Interface/Menus/card_skin draws it): the game's menu background and header, the
 # player's big card in the look under the cursor on top, centred, the worn line under it, and under that one game list
 # row per look in a grid of `columns` columns filled row by row, at most max_rows rows. Design screen px (1920 x 1080,
 # y down). The card: centred on (card_x, card_y) at card_scale, 1 = the player page's own big card (equip_menu hangs
@@ -674,7 +713,7 @@ result = "VRFW.CardSkinMenu.Pick"
 
 # ---------------------------------------------------------------- showroom (Interface/Menus/showroom)
 [config.showroom]
-# The showroom screen (docs/framework/showroom.md §4; Interface/Menus/showroom, Framework/Scripts/showroom.lua): menu = the screen;
+# The showroom screen (docs/framework/showroom.md §4; Interface/Menus/showroom, Interface/Showroom/Scripts/showroom.lua): menu = the screen;
 # plate_pool / text_pool = its pools (Interface/Menus/showroom/menu.toml); text_node_x = how far right of its origin the save list
 # item draws its text; text_box_w = the width of that text node's box at text scale 1 (save01_02 joint
 # `_text_list01_on`: the game breaks a wider line again inside it, so no line is laid out wider); text_box_margin = how
@@ -839,7 +878,10 @@ early_build_max = 64
 # one by default (owner 2026-11-24), so going back to an older accent colour builds it again
 kept_variants = 1
 # the menu atlases recoloured while the game draws them (docs/internal/types/theme.md §5.1); off = built and served
-tint = false
+tint = true
+# diagnostic: these game atlases log their load and the first bind of each texture (theme.md §5.1, «Trace»); the main
+# menu's ground (owner 2026-12-02: stays white with the tint); empty once that is settled
+tint_trace = ["data/dx11/menu/50_title/title02/title02_00/title02_00.g4tx"]
 
 [config.image]
 bc7 = "fast"
@@ -878,6 +920,10 @@ text_box_margin = 24
 # the Settings tab's help strip: the gap (screen px) between the help column and the value column («Ahora» /
 # «Por defecto»), whose left edge follows its widest line
 help_values_gap = 48
+# the swatch a colour row shows left of its #RRGGBB code (value box, «Ahora» / «Por defecto»): the picker's
+# swatch_glyph at this many times the line's text scale, and the gap (screen px) between it and the code
+colour_swatch_scale = 1.3
+colour_swatch_gap = 10
 
 [config.colour_picker]
 # The Mods screen's picker of a `colour` settings row (docs/framework/mods-panel.md «Colour rows»); screen px at 1920 x 1080.
@@ -1889,6 +1935,7 @@ launch_option_removed = "Launch option removed from Steam."
 window_title = "VRFW"
 build_unknown = "Unknown game version ({version}). Downgrade the game to {required} (the Inazuma Fantasy installer does it for you).\n\nLog: {log}"
 build_unknown_no_version = "Unknown game version. Downgrade the game to {required} (the Inazuma Fantasy installer does it for you).\n\nLog: {log}"
+framework_off = "The framework mod VRFW is not loaded ({why}). The game cannot run without it: open the Inazuma Fantasy launcher and press Search for update, which restores it.\n\nLog: {log}"
 build_modified = "Modified {required} executable. Restore it with Steam's «Verify integrity of game files».\n\nLog: {log}"
 data_folder_failed = "VRFW could not prepare its data folder, so the game will close. Your data was left as it was.\n\n{why}"
 data_folder_locked = "VRFW could not prepare its data folder because {program} keeps its lock file open. The game will close; your data was left as it was.\n\nWhat to do: close {program} and start the game again.\n\n{why}"
@@ -2350,6 +2397,7 @@ launch_option_removed = "Opción de arranque quitada de Steam."
 window_title = "VRFW"
 build_unknown = "Versión del juego desconocida ({version}). Baja el juego a la {required} (el instalador de Inazuma Fantasy lo hace por ti).\n\nLog: {log}"
 build_unknown_no_version = "Versión del juego desconocida. Baja el juego a la {required} (el instalador de Inazuma Fantasy lo hace por ti).\n\nLog: {log}"
+framework_off = "El mod del framework VRFW no se carga ({why}). El juego no puede ir sin él: abre el launcher de Inazuma Fantasy y pulsa Buscar actualización, que lo restaura.\n\nLog: {log}"
 build_modified = "Ejecutable de la {required} modificado. Restáuralo con «Verificar la integridad de los archivos del juego» de Steam.\n\nLog: {log}"
 data_folder_failed = "VRFW no pudo preparar su carpeta de datos, así que el juego se cerrará. Tus datos quedan como estaban.\n\n{why}"
 data_folder_locked = "VRFW no pudo preparar su carpeta de datos porque {program} tiene abierto su archivo de bloqueo. El juego se cerrará; tus datos quedan como estaban.\n\nQué hacer: cierra {program} y vuelve a abrir el juego.\n\n{why}"
@@ -2811,6 +2859,7 @@ launch_option_removed = "Option de lancement retirée de Steam."
 window_title = "VRFW"
 build_unknown = "Version du jeu inconnue ({version}). Rétrogradez le jeu en {required} (l'installateur d'Inazuma Fantasy le fait pour vous).\n\nLog : {log}"
 build_unknown_no_version = "Version du jeu inconnue. Rétrogradez le jeu en {required} (l'installateur d'Inazuma Fantasy le fait pour vous).\n\nLog : {log}"
+framework_off = "Le mod du framework VRFW n'est pas chargé ({why}). Le jeu ne peut pas fonctionner sans lui : ouvre le launcher d'Inazuma Fantasy et appuie sur Chercher une mise à jour, qui le restaure.\n\nLog : {log}"
 build_modified = "Exécutable {required} modifié. Restaurez-le avec « Vérifier l'intégrité des fichiers du jeu » de Steam.\n\nLog : {log}"
 data_folder_failed = "VRFW n'a pas pu préparer son dossier de données, le jeu va donc se fermer. Vos données n'ont pas été modifiées.\n\n{why}"
 data_folder_locked = "VRFW n'a pas pu préparer son dossier de données car {program} garde son fichier de verrou ouvert. Le jeu va se fermer ; vos données n'ont pas été modifiées.\n\nQue faire : fermez {program} et relancez le jeu.\n\n{why}"
@@ -3272,6 +3321,7 @@ launch_option_removed = "Startoption aus Steam entfernt."
 window_title = "VRFW"
 build_unknown = "Unbekannte Spielversion ({version}). Setze das Spiel auf {required} zurück (der Inazuma-Fantasy-Installer erledigt das für dich).\n\nLog: {log}"
 build_unknown_no_version = "Unbekannte Spielversion. Setze das Spiel auf {required} zurück (der Inazuma-Fantasy-Installer erledigt das für dich).\n\nLog: {log}"
+framework_off = "Der Framework-Mod VRFW wird nicht geladen ({why}). Ohne ihn läuft das Spiel nicht: Öffne den Inazuma-Fantasy-Launcher und drücke auf Nach Update suchen, das stellt ihn wieder her.\n\nLog: {log}"
 build_modified = "Veränderte {required}-Exe-Datei. Stelle sie mit Steams „Dateien auf Fehler überprüfen“ wieder her.\n\nLog: {log}"
 data_folder_failed = "VRFW konnte seinen Datenordner nicht vorbereiten, daher wird das Spiel geschlossen. Deine Daten bleiben unverändert.\n\n{why}"
 data_folder_locked = "VRFW konnte seinen Datenordner nicht vorbereiten, weil {program} seine Sperrdatei geöffnet hält. Das Spiel wird geschlossen; deine Daten bleiben unverändert.\n\nWas tun: Schließe {program} und starte das Spiel erneut.\n\n{why}"
@@ -3733,6 +3783,7 @@ launch_option_removed = "Opzione di avvio rimossa da Steam."
 window_title = "VRFW"
 build_unknown = "Versione del gioco sconosciuta ({version}). Riporta il gioco alla {required} (l'installer di Inazuma Fantasy lo fa per te).\n\nLog: {log}"
 build_unknown_no_version = "Versione del gioco sconosciuta. Riporta il gioco alla {required} (l'installer di Inazuma Fantasy lo fa per te).\n\nLog: {log}"
+framework_off = "La mod del framework VRFW non viene caricata ({why}). Il gioco non può funzionare senza: apri il launcher di Inazuma Fantasy e premi Cerca aggiornamento, che la ripristina.\n\nLog: {log}"
 build_modified = "Eseguibile {required} modificato. Ripristinalo con «Verifica integrità dei file di gioco» di Steam.\n\nLog: {log}"
 data_folder_failed = "VRFW non è riuscito a preparare la sua cartella dei dati, quindi il gioco verrà chiuso. I tuoi dati sono rimasti come erano.\n\n{why}"
 data_folder_locked = "VRFW non è riuscito a preparare la sua cartella dei dati perché {program} tiene aperto il suo file di blocco. Il gioco verrà chiuso; i tuoi dati sono rimasti come erano.\n\nCosa fare: chiudi {program} e riavvia il gioco.\n\n{why}"
@@ -4194,6 +4245,7 @@ launch_option_removed = "Opção de arranque removida do Steam."
 window_title = "VRFW"
 build_unknown = "Versão do jogo desconhecida ({version}). Volte o jogo para a {required} (o instalador do Inazuma Fantasy faz isso por você).\n\nLog: {log}"
 build_unknown_no_version = "Versão do jogo desconhecida. Volte o jogo para a {required} (o instalador do Inazuma Fantasy faz isso por você).\n\nLog: {log}"
+framework_off = "O mod do framework VRFW não foi carregado ({why}). O jogo não funciona sem ele: abra o launcher do Inazuma Fantasy e prima Procurar atualização, que o restaura.\n\nLog: {log}"
 build_modified = "Executável da {required} modificado. Restaure-o com «Verificar integridade dos arquivos» da Steam.\n\nLog: {log}"
 data_folder_failed = "O VRFW não conseguiu preparar a sua pasta de dados, por isso o jogo será fechado. Os seus dados ficaram como estavam.\n\n{why}"
 data_folder_locked = "O VRFW não conseguiu preparar a sua pasta de dados porque {program} mantém aberto o seu arquivo de bloqueio. O jogo será fechado; os seus dados ficaram como estavam.\n\nO que fazer: feche {program} e abra o jogo novamente.\n\n{why}"
@@ -4655,6 +4707,7 @@ launch_option_removed = "起動オプションを Steam から削除しました
 window_title = "VRFW"
 build_unknown = "不明なゲームバージョンです（{version}）。ゲームを{required}にダウングレードしてください（Inazuma Fantasyのインストーラーが代わりに行います）。\n\nログ：{log}"
 build_unknown_no_version = "不明なゲームバージョンです。ゲームを{required}にダウングレードしてください（Inazuma Fantasyのインストーラーが代わりに行います）。\n\nログ：{log}"
+framework_off = "フレームワークMOD「VRFW」が読み込まれていません（{why}）。これがないとゲームは動きません。Inazuma Fantasyのランチャーを開き、「アップデートを確認」を押すと復元されます。\n\nログ：{log}"
 build_modified = "改変された{required}の実行ファイルです。Steamの「ゲームファイルの整合性を確認」で元に戻してください。\n\nログ：{log}"
 data_folder_failed = "VRFWはデータフォルダーを準備できなかったため、ゲームを終了します。データは元のままです。\n\n{why}"
 data_folder_locked = "{program}がロックファイルを開いたままにしているため、VRFWはデータフォルダーを準備できませんでした。ゲームを終了します。データは元のままです。\n\n対処法：{program}を閉じてから、ゲームをもう一度起動してください。\n\n{why}"
@@ -5116,6 +5169,7 @@ launch_option_removed = "已从 Steam 移除启动选项。"
 window_title = "VRFW"
 build_unknown = "未知的游戏版本（{version}）。请将游戏降级到 {required}（Inazuma Fantasy 安装程序会替你完成）。\n\n日志：{log}"
 build_unknown_no_version = "未知的游戏版本。请将游戏降级到 {required}（Inazuma Fantasy 安装程序会替你完成）。\n\n日志：{log}"
+framework_off = "框架MOD VRFW 未加载（{why}）。没有它游戏无法运行：请打开 Inazuma Fantasy 启动器并按检查更新，即可恢复。\n\n日志：{log}"
 build_modified = "{required} 可执行文件已被修改。请用 Steam 的“验证游戏文件的完整性”恢复它。\n\n日志：{log}"
 data_folder_failed = "VRFW 无法准备其数据文件夹，因此游戏将关闭。你的数据保持原样。\n\n{why}"
 data_folder_locked = "VRFW 无法准备其数据文件夹，因为 {program} 一直打开着它的锁文件。游戏将关闭；你的数据保持原样。\n\n解决方法：关闭 {program}，然后重新启动游戏。\n\n{why}"
@@ -5578,6 +5632,7 @@ launch_option_removed = "已從 Steam 移除啟動選項。"
 window_title = "VRFW"
 build_unknown = "未知的遊戲版本（{version}）。請將遊戲降級至 {required}（Inazuma Fantasy 安裝程式會替你完成）。\n\n日誌：{log}"
 build_unknown_no_version = "未知的遊戲版本。請將遊戲降級至 {required}（Inazuma Fantasy 安裝程式會替你完成）。\n\n日誌：{log}"
+framework_off = "框架MOD VRFW 未載入（{why}）。沒有它遊戲無法執行：請開啟 Inazuma Fantasy 啟動器並按檢查更新，即可還原。\n\n日誌：{log}"
 build_modified = "{required} 執行檔已被修改。請用 Steam 的「驗證遊戲檔案的完整性」還原它。\n\n日誌：{log}"
 data_folder_failed = "VRFW 無法準備其資料夾，因此遊戲將關閉。你的資料保持原樣。\n\n{why}"
 data_folder_locked = "VRFW 無法準備其資料夾，因為 {program} 一直開著它的鎖定檔。遊戲將關閉；你的資料保持原樣。\n\n解決方法：關閉 {program}，然後重新啟動遊戲。\n\n{why}"
@@ -6415,6 +6470,12 @@ look_y = 1.6
 px_per_m_at_1m = 3060
 model_z = -2.35
 
+[defaults.script]
+# The settings every script of the framework starts from (docs/internal/scripts.md section 2): this mod's own, never
+# merged into other mods. A folder's [settings] and an entry's own keys go over them.
+budget = 5000000
+memory_kb = 65536
+
 [defaults.series_names.aliases]
 go = "go1"
 cs = "go2"
@@ -6511,6 +6572,37 @@ max_rewards_in_a_row = 1
 allow_start_dead_ends = false
 # A match tile may have one link only, a rival leading to no next tile, reward or lock (owner 2026-11-25: never).
 allow_dead_end_matches = false
+# Three tiles may all be linked to each other, a triangle of links (owner 2026-12-01: never; a road is a line or a
+# branch, never a shortcut between two linked tiles).
+allow_linked_triangles = false
+# The most locks (`blocked` tiles) on one straight line: tiles linked one after another in one direction, cut at every
+# junction (three links or more) and at the start (owner 2026-12-01: one; never two locks in a row on a line).
+max_locks_per_line = 1
+# A chest may ask for a rank (an S chest, a double chest; owner 2026-12-01: never, the lock before the chest asks for
+# rank S on every earlier match instead and the chest gives every reward at once).
+allow_rank_chests = false
+# The most chests one match tile may be linked to (owner 2026-12-01: one; a chest opens once a linked tile is won, so a
+# match linked to two chests opens both: «no two chests out of one team»; the extra chest's rewards go to the chest
+# beside it or into a drop of a match of the board).
+max_chests_per_match = 1
+# Two linked locks may ask for the same (owner 2026-12-01: never; one lock whose requirements are all among the other's
+# adds nothing to the road: keep one).
+allow_duplicate_locks = false
+# Where locks stand (owner 2026-12-01): a pass lock (`Item`) only opens a road, next to the start or a fork, never before
+# a road's last chest; a rank lock (`PreviousRank`, or any other requirement earned in play) only guards a road's last
+# chest, never a match, a fork or a road's start.
+pass_locks_at_road_starts_only = true
+rank_locks_before_final_chests_only = true
+# A road's last chest that this many matches or more lead to has a rank lock before it (owner 2026-12-01: every road's
+# last chest waits for rank S on its matches, not for one or a few; 0 = no such rule).
+final_chest_rank_lock_from = 3
+# The most tiles (and links) one board holds (owner 2026-12-01: a whole chain is always on one screen): the board screen
+# draws this many, so its menu declaration (Interface/Menus/chain_board.toml) creates this many instances of every tile
+# and link layer. With max_match_tiles it keeps that menu under the engine's layer instance stop (~844 per menu, see
+# chain_board.toml); the largest board today is VictoryRoadDeluxe cs_main_routes, 76 tiles, 37 matches.
+max_tiles = 80
+# The most match tiles one board holds: the declaration's match layers (rank badge, orb pill, two orbs each).
+max_match_tiles = 40
 # The chains these rules only report on (`<mod>.<chain>`).
 layout_exempt = []
 # An overhead board (its node's walk with `Board = "overhead"`): every tile inside this screen rectangle at the walk's
@@ -6892,7 +6984,7 @@ owner = "mod_options"
 id = "voice_pack"
 category_key = "mod_options.category_general"
 visual = true
-# Values: "None" plus the installed voice packs; custom row driven by lua/setting_menu/110_voice_pack.lua.
+# Values: "None" plus the installed voice packs; custom row driven by lua/setting_menu/070_voice_pack.lua.
 kind = "lua"
 label = "voice_pack"
 help.en = "Voice pack from your mods; undubbed lines keep the original voice."

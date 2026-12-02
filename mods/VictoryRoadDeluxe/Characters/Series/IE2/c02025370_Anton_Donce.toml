@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025370"  # Anton Donce
-moves = [
-  { move = 0xACAC21CE, level = 21 },                        # Fake Ball
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0x17A96A44, level = 39 },                        # Clone Faker
-  { move = 0x1A868BED, level = 44 },                        # Clone Defence
-]
+id = "anton_donce"  # Anton Donce
+
+[edit.moves]
+whd00080 = 21  # Fake Ball
+who00320 = 30  # Bubble Gum
+who00010 = 39  # Clone Faker
+whd00250 = 44  # Clone Defence
 
 [[edit.cards]]
-id = 0x18BF6F32  # MF/DF · wind
+id = "c02025370"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 212, technique = 184, pressure = 254, physical = 174, intelligence = 230, agility = 207, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso de vendaval[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]疾風の鼓動[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]狂风脉动[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]狂風脈動[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025370"
+head = "_face/02_IE2/c02025370/c02025370.g4tx"
+hair = "#1E6282"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

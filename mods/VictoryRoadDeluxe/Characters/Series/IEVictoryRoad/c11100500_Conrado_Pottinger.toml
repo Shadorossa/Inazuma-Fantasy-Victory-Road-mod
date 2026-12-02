@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100500"  # Conrado Pottinger
-moves = [
-  { move = 0x41F3CDC2, level = 13 },                        # Scorching Tackle
-  { move = 0x60397CCA, level = 20 },                        # Cross Drive
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
-]
+id = "conrado_pottinger"  # Conrado Pottinger
+
+[edit.moves]
+who00070 = 13  # Scorching Tackle
+whs00210 = 20  # Cross Drive
+who00870 = 30  # Acrobatic Keep
+whs00180 = 38  # Patriot Shot
 
 [[edit.cards]]
-id = 0x2873EFB3  # FW/MF · mountain
+id = "c11100500"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 236, technique = 204, pressure = 174, physical = 231, intelligence = 177, agility = 197, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Encruzilhada[C]\\nQuando um colega de Montanha mar
 description.ja = "[CPASSIVE01]岐路[C]\\n山属性の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]十字路口[C]\\n山属性的队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]十字路口[C]\\n山屬性的隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100500"
+head = "_face/11_VICTORY/c11100500/c11100500.g4tx"
+hair = "#12262F"
+face = "#A26854"
+iris = "#C2995B"
+skin = "#A26854"

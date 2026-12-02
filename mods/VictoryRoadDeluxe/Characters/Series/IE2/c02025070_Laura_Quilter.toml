@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025070"  # Laura Quilter
-moves = [
-  { move = 0x695A4A6F, level = 15 },                        # Magic
-  { move = 0x70417B2E, level = 34 },                        # Deceptor Dribble
-  { move = 0xAF28F5A0, level = 49 },                        # The Tower
-  { move = 0x2FB941B3, level = 58 },                        # Stone Prison
-]
+id = "laura_quilter"  # Laura Quilter
 VRFW.MoveGrades = [
   { Move = 0x695A4A6F, Grade = 1 },                         # Magic
 ]
 
+[edit.moves]
+who00240 = 15  # Magic
+who00250 = 34  # Deceptor Dribble
+whd00280 = 49  # The Tower
+whd00670 = 58  # Stone Prison
+
 [[edit.cards]]
-id = 0x1AF9D16B  # MF/DF · wind
+id = "c02025070"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 274, technique = 301, pressure = 171, physical = 192, intelligence = 242, agility = 176, freedom = 279 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Fecho de balneário[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]ロッカールームの締め[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的收尾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的收尾[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025070"
+head = "_face/02_IE2/c02025070/c02025070.g4tx"
+hair = "#774C46"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

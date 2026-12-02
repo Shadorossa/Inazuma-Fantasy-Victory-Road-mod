@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002510"  # Eddie Prentice
-moves = [
-  { move = 0x011AAF4B, level = 1 },                         # Gyro Head
-  { move = 0x4E5B398C, level = 19 },                        # Acrobat Bomber
-  { move = 0x3EC287DE, level = 33 },                        # Bubble Gum
-  { move = 0x4890FB67, level = 49 },                        # Twin Boost
-]
+id = "eddie_prentice"  # Eddie Prentice
+
+[edit.moves]
+whs00550 = 1  # Gyro Head
+whs00520 = 19  # Acrobat Bomber
+who00320 = 33  # Bubble Gum
+whs00020 = 49  # Twin Boost
 
 [[edit.cards]]
-id = 0x9C97C542  # FW/MF · mountain
+id = "c01002510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 244, technique = 227, pressure = 209, physical = 186, intelligence = 216, agility = 219, freedom = 209 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Veterania artilheira[C]\\nCom um aliado de [CPASSI
 description.ja = "[CPASSIVE01]ベテランの得点力[C]\\n[CPASSIVE01]一番街サリーズ[C]の味方がピッチにいる間：キック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]老将进球力[C]\\n场上有[CPASSIVE01]一号街沙理队[C]的队友时：踢力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]老將進球力[C]\\n場上有[CPASSIVE01]一號街沙理隊[C]的隊友時：踢力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002510"
+head = "_face/01_IE1/c01002510/c01002510.g4tx"
+hair = "#596A78"
+face = "#EEAC6A"
+iris = ""
+skin = "#EFAD6B"

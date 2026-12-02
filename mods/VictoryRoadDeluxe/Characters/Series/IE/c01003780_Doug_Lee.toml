@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003780"  # Doug Lee
-moves = [
-  { move = 0x65B7C1F1, level = 12 },                        # Sumo Stomp
-  { move = 0x7CACF0B0, level = 19 },                        # Horn Train
-  { move = 0x3526A49C, level = 60 },                        # Road Roller
-  { move = 0x06D2AC29, level = 71 },                        # Diabolical Cut
-]
+id = "doug_lee"  # Doug Lee
+
+[edit.moves]
+whd00100 = 12  # Sumo Stomp
+whd00110 = 19  # Horn Train
+whd00460 = 60  # Road Roller
+whd00540 = 71  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xF66DCD00  # DF/MF · fire
+id = "c01003780"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho implacável[C]\\nPor cada colega de [CPAS
 description.ja = "[CPASSIVE01]容赦なき閂[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]无情门闩[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]無情門閂[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003780"
+head = "_face/01_IE1/c01003780/c01003780.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

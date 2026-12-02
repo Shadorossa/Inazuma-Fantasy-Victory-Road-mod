@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050040"  # Tyler Murdock
 birthday = { month = 6, day = 3 }
-moves = [
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x2F78EA0D, level = 20 },                        # Triangle Z
-  { move = 0x7207C577, level = 30 },                        # Boost Glider
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-]
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+whs00260 = 20  # Triangle Z
+who00150 = 30  # Boost Glider
+who00210 = 30  # Foul Offence
 
 [[edit.cards]]
-id = 0xE612812D  # FW/MF · mountain
+id = "c07050040"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 327, control = 266, technique = 269, pressure = 180, physical = 186, intelligence = 224, agility = 180, freedom = 217 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Festa de irmãos[C]\\nQuando um colega com [CR]Tri
 description.ja = "[CPASSIVE01]兄弟の祭り[C]\\n[CR]トライアングルＺ[C]を持つの味方のゴール時：\\n自チームのテンション[CPASSIVE01]+3[C]（最大2回累積）"
 description.zh_hans = "[CPASSIVE01]兄弟狂欢[C]\\n持有[CR]三角Z[C]的队友进球时：己方的气势[CPASSIVE01]+3[C]\\n（最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]兄弟狂歡[C]\\n持有[CR]死亡三角洲Z[C]的隊友進球時：己方的氣勢[CPASSIVE01]+3[C]\\n（最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050040"
+head = "_face/01_IE1/c01001710/c01001710.g4tx"
+hair = "#345F49"
+face = "#DDA159"
+iris = ""
+skin = "#DDA159"

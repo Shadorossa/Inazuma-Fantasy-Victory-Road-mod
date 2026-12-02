@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902260"  # Fedora
-moves = [
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0xB633C4E1, level = 31 },                        # Photon Crash
-  { move = 0x4D1E465C, level = 39 },                        # Fake Bomber
-  { move = 0xA5777314, level = 65 },                        # Assault Shot
-]
+
+[edit.moves]
+who00420 = 1  # Meteor Shower
+whd00290 = 31  # Photon Crash
+whd00330 = 39  # Fake Bomber
+whs00890 = 65  # Assault Shot
 
 [[edit.cards]]
-id = 0x3D3C1456  # MF/DF · fire
+id = "c11902260"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 242, technique = 261, pressure = 194, physical = 201, intelligence = 234, agility = 180, freedom = 247 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Chapéu de estrelas[C]\\nAo ganhar com [CR]Chuva d
 description.ja = "[CPASSIVE01]星の帽子[C]\\n[CR]メテオシャワー[C]の成功時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]星辰帽[C]\\n[CR]陨石雨[C]成功时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]星辰帽[C]\\n[CR]流星雨[C]成功時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902260"
+head = "_face/11_VICTORY/c11902260/c11902260.g4tx"
+hair = "#6A9CB0"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

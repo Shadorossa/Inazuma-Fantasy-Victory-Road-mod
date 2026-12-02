@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011620"  # Luke Dwight
-moves = [
-  { move = 0xD471DE6C, level = 7 },                         # Snakebite
-  { move = 0xA9062A29, level = 24 },                        # Ultrasonic
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-]
+id = "luke_dwight"  # Luke Dwight
+
+[edit.moves]
+whk00870 = 7  # Snakebite
+whk00820 = 24  # Ultrasonic
+whk01100 = 30  # Song of the Three Kingdoms
+whk01090 = 38  # Double God Hand
 
 [[edit.cards]]
-id = 0xC8118121  # GK/DF · mountain
+id = "c04011620"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 197, technique = 197, pressure = 207, physical = 213, intelligence = 178, agility = 217, freedom = 255 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Herança da Estrela[C]\\nNa primeira parte: poder 
 description.ja = "[CPASSIVE01]星の遺産[C]\\n前半：[CR]アスタリスクロック[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]星之传承[C]\\n上半场：[CR]星印封锁[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]星之傳承[C]\\n上半場：[CR]星印封鎖[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011620"
+head = "_face/04_GO1/c04011620/c04011620.g4tx"
+hair = "#453D37"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

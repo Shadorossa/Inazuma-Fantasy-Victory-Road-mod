@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808070"  # Roc Nasr
-moves = [
-  { move = 0x4F387999, level = 13 },                        # Sun Block
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0x0536F9DB, level = 30 },                        # Sand Blaster
-  { move = 0xDF2D9951, level = 38 },                        # Close Counter
-]
+id = "roc_nasr"  # Roc Nasr
+
+[edit.moves]
+whk01540 = 13  # Sun Block
+whk00350 = 20  # Double Rocket
+whk01230 = 30  # Sand Blaster
+whk00770 = 38  # Close Counter
 
 [[edit.cards]]
-id = 0x8342C2B8  # GK/MF · mountain
+id = "c11808070"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Tempestade de areia[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]砂嵐[C]\\nピッチ上の[CPASSIVE01]アラブの火の鳥軍団[C]の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙暴[C]\\n场上每有1名[CPASSIVE01]阿拉伯火鸟军团[C]的队友：对方全队控球[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙暴[C]\\n場上每有1名[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友：對方全隊控球[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808070"
+head = "_face/11_VICTORY/c11808070/c11808070.g4tx"
+hair = "#57362D"
+face = "#E4A77B"
+iris = "#348868"
+skin = "#E4A77A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000810"  # Starbuck Rogers
-moves = [
-  { move = 0x58B5859E, level = 1 },                         # Whip Crack
-  { move = 0x2D9F7E76, level = 1 },                         # Breath Taker
-  { move = 0xA7157B91, level = 47 },                        # Power Shield
-  { move = 0xFF5C8DAF, level = 60 },                        # Shot Stopper
-]
+id = "starbuck_rogers"  # Starbuck Rogers
+
+[edit.moves]
+whk00780 = 1  # Whip Crack
+whk01000 = 1  # Breath Taker
+whk00020 = 47  # Power Shield
+whk00840 = 60  # Shot Stopper
 
 [[edit.cards]]
-id = 0x6C7EB13D  # GK/MF · mountain
+id = "c04000810"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 211, technique = 207, pressure = 196, physical = 176, intelligence = 186, agility = 277, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Capitão da ponte[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]艦橋の艦長[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]舰桥舰长[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]艦橋艦長[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000810"
+head = "_face/04_GO1/c04000810/c04000810.g4tx"
+hair = "#E7E6D1"
+face = "#E4A363"
+iris = "#7A8B95"
+skin = "#E4A363"

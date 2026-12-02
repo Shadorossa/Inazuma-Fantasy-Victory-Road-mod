@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037140"  # Zeke Valanche
 birthday = { month = 9, day = 4 }
-moves = [
-  { move = 0x7FE98F60, level = 1 },                         # Ganymede Ray
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0x7E2BE557, level = 21 },                        # Legendary Wolf
-  { move = 0xFD49C046, level = 48 },                        # Bubble Trouble
-]
+
+[edit.moves]
+whs00700 = 1  # Ganymede Ray
+whs00750 = 1  # Gaia Break
+whs00600 = 21  # Legendary Wolf
+whs02530 = 48  # Bubble Trouble
 
 [[edit.cards]]
-id = 0x53302DB7  # FW/GK · wind
+id = "c06037140"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 252, technique = 252, pressure = 192, physical = 193, intelligence = 209, agility = 194, freedom = 231 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Raio de Ganimedes[C]\\nPor cada colega da saga Gal
 description.ja = "[CPASSIVE01]ガニメデの雷光[C]\\nピッチ上のGalaxyシリーズの味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]木卫三之雷[C]\\n场上每有1名Galaxy系列的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]木衛三之雷[C]\\n場上每有1名Galaxy系列的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037140"
+head = "_face/02_IE2/c02021310/c02021310.g4tx"
+hair = "#E3DAD3"
+face = "#B17F5E"
+iris = "#DD5B21"
+skin = "#B17F5D"

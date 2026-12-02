@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110030"  # Adelina Gearhart
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x70417B2E, level = 38 },                        # Deceptor Dribble
-]
+id = "adelina_gearhart"  # Adelina Gearhart
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00770 = 20  # Thief's Eye
+who00630 = 30  # Ultra Moon
+who00250 = 38  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x38F5572B  # FW/MF · forest
+id = "c11110030"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 246, technique = 224, pressure = 170, physical = 213, intelligence = 180, agility = 188, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passos de dança[C]\\nAgilidade [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]ダンスステップ[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]舞步[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]舞步[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110030"
+head = "_face/11_VICTORY/c11110030/c11110030.g4tx"
+hair = "#B69377"
+face = "#FED5B9"
+iris = "#2E3627"
+skin = "#FED5B9"

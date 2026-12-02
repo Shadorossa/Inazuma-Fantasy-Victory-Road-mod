@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011470"  # Paco Dermott
-moves = [
-  { move = 0xB01D1B68, level = 18 },                        # Power Spike
-  { move = 0xE647BCEE, level = 38 },                        # God Hand V
-  { move = 0xDF2D9951, level = 52 },                        # Close Counter
-  { move = 0xE546F47E, level = 52 },                        # Dust Devil
-]
+id = "paco_dermott"  # Paco Dermott
+
+[edit.moves]
+whk00830 = 18  # Power Spike
+whk00850 = 38  # God Hand V
+whk00770 = 52  # Close Counter
+whk01080 = 52  # Dust Devil
 
 [[edit.cards]]
-id = 0xB6E2A10A  # GK/DF · mountain
+id = "c04011470"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 198, technique = 220, pressure = 171, physical = 297, intelligence = 174, agility = 232, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de Montanha[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]山の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]山之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]山之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011470"
+head = "_face/04_GO1/c04011470/c04011470.g4tx"
+hair = "#706C69"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

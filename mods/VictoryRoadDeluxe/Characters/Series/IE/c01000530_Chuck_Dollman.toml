@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000530"  # Chuck Dollman
-moves = [
-  { move = 0xAB6422AC, level = 9 },                         # Phantom Shot
-  { move = 0x322F0C40, level = 18 },                        # Spider Web
-  { move = 0x33ED6677, level = 32 },                        # Doppelganger
-  { move = 0xC42D6F54, level = 66 },                        # Aikido
-]
+id = "chuck_dollman"  # Chuck Dollman
+
+[edit.moves]
+whs00090 = 9  # Phantom Shot
+whd00060 = 18  # Spider Web
+whd00160 = 32  # Doppelganger
+who00380 = 66  # Aikido
 
 [[edit.cards]]
-id = 0x04A86F4B  # FW/DF · forest
+id = "c01000530"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 235, technique = 189, pressure = 170, physical = 228, intelligence = 159, agility = 215, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Boneco amaldiçoado[C]\\nQuando um colega «Ilusio
 description.ja = "[CPASSIVE01]呪いの人形[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]诅咒人偶[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]詛咒人偶[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000530"
+head = "_face/01_IE1/c01000530/c01000530.g4tx"
+hair = "#C77029"
+face = "#D8CDB7"
+iris = "#845A2A"
+skin = "#D8CDB7"

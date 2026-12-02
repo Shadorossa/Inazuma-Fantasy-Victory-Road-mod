@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036580"  # Liddy Gan
-moves = [
-  { move = 0x27D9B69F, level = 23 },                        # Prima Donna
-  { move = 0x1ECA5CE1, level = 24 },                        # Wrath Shot
-  { move = 0x54C4DCA3, level = 37 },                        # Butterfly Trance
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "liddy_gan"  # Liddy Gan
 VRFW.MoveGrades = [
   { Move = 0x27D9B69F, Grade = 2 },                         # Prima Donna
 ]
 
+[edit.moves]
+who00330 = 23  # Prima Donna
+whs00040 = 24  # Wrath Shot
+whs00730 = 37  # Butterfly Trance
+whd00680 = 38  # The Mountain
+
 [[edit.cards]]
-id = 0x120882A5  # DF/FW · mountain
+id = "c03036580"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 203, technique = 196, pressure = 254, physical = 165, intelligence = 282, agility = 184, freedom = 375 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ventania da montanha[C]\\nVelocidade de movimento 
 description.ja = "[CPASSIVE01]山の烈風[C]\\n「ストライカー」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之烈风[C]\\n所有「射手」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之烈風[C]\\n所有「射手」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036580"
+head = "_face/03_IE3/c03036580/c03036580.g4tx"
+hair = "#6C2A46"
+face = "#FFE1B2"
+iris = "#C50303"
+skin = "#FFE1B2"

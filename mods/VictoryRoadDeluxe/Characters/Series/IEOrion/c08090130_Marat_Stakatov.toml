@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090130"  # Marat Stakatov
-moves = [
-  { move = 0xD0AF516E, level = 13 },                        # Asteride
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x928B9BED, level = 38 },                        # Optimal Trajectory
-]
+id = "marat_stakatov"  # Marat Stakatov
+
+[edit.moves]
+whs02000 = 13  # Asteride
+who00290 = 20  # Aurora Dribble
+who00630 = 30  # Ultra Moon
+whs01560 = 38  # Optimal Trajectory
 
 [[edit.cards]]
-id = 0x9B29E035  # MF/DF · forest
+id = "c08090130"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 231, technique = 211, pressure = 188, physical = 154, intelligence = 198, agility = 190, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trajetória ótima[C]\\nTécnica [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]最適な軌道[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最佳轨迹[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最佳軌跡[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090130"
+head = "_face/08_ORION/c08090130/c08090130.g4tx"
+hair = "#704C56"
+face = "#FEDCB7"
+iris = "#E89277"
+skin = "#FEDCB7"

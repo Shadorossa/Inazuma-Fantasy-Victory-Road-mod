@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700050"  # Luceus Cloudstrider
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "luceus_cloudstrider"  # Luceus Cloudstrider
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+who01060 = 20  # Easy Breezy Kid
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x85963A00  # MF/DF · wind
+id = "c11700050"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sangue quente à saída[C]\\nNo início de cada pa
 description.ja = "[CPASSIVE01]熱血スタート[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]热血开场[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]熱血開場[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700050"
+head = "_face/11_VICTORY/c11700050/c11700050.g4tx"
+hair = "#A6AAB6"
+face = "#FEDACA"
+iris = "#5D6371"
+skin = "#FFDACA"

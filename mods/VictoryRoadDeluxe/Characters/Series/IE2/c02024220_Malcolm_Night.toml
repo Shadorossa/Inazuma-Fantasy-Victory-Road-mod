@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024220"  # Malcolm Night
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0x1ECA5CE1, level = 39 },                        # Wrath Shot
-  { move = 0xB6F26F5F, level = 60 },                        # Tri-Pegasus
-]
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whd00130 = 1  # Spinning Cut
+whs00040 = 39  # Wrath Shot
+whs00680 = 60  # Tri-Pegasus
 
 [[edit.cards]]
-id = 0xDCB69625  # DF/MF · fire
+id = "c02024220"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 182, technique = 180, pressure = 240, physical = 252, intelligence = 266, agility = 231, freedom = 238 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cem toques noturnos[C]\\nPor cada colega com uma s
 description.ja = "[CPASSIVE01]夜の百烈[C]\\nピッチ上の[CPASSIVE01]百烈ショット[C]系の技を持つの味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]夜之百裂[C]\\n场上每有1名持有[CPASSIVE01]百烈踢[C]系技能的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]夜之百裂[C]\\n場上每有1名持有[CPASSIVE01]百烈踢[C]系技能的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024220"
+head = "_face/01_IE1/c01001620/c01001620.g4tx"
+hair = "#898B42"
+face = "#DDA159"
+iris = "#000000"
+skin = "#DDA159"

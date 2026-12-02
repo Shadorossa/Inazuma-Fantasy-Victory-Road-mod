@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031640"  # Tinkel Urmia
-moves = [
-  { move = 0x87BC8A8C, level = 1 },                         # Hydro Flow
-  { move = 0xC79443BB, level = 10 },                        # Waterfall
-  { move = 0xFD49C046, level = 32 },                        # Bubble Trouble
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "tinkel_urmia"  # Tinkel Urmia
+
+[edit.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 10  # Waterfall
+whs02530 = 32  # Bubble Trouble
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x731464EE  # MF/DF · wind
+id = "c06031640"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Maré viva[C]\\nPor cada aliado de [CPASSIVE01]Onz
 description.ja = "[CPASSIVE01]大潮[C]\\nピッチ上の[CPASSIVE01]サザナーライレブン[C]の味方1人につき：\\n移動速度[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大潮[C]\\n场上每有1名[CPASSIVE01]萨扎纳拉十一人[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大潮[C]\\n場上每有1名[CPASSIVE01]薩扎納拉十一人[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031640"
+head = "_face/06_GO3/c06031640/c06031640.g4tx"
+hair = "#3F4372"
+face = "#B7DCE5"
+iris = "#79181F"
+skin = "#B7DCE5"

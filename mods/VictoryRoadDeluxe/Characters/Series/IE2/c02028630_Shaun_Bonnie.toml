@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028630"  # Shaun Bonnie
-moves = [
-  { move = 0x19025F83, level = 15 },                        # Quick Draw
-  { move = 0x01DB04F5, level = 26 },                        # Defence Scan
-  { move = 0x332CCDC9, level = 35 },                        # Heel Kick
-  { move = 0xA7B451B3, level = 39 },                        # Paladin Strike
-]
+id = "shaun_bonnie"  # Shaun Bonnie
+
+[edit.moves]
+whd00050 = 15  # Quick Draw
+whd00140 = 26  # Defence Scan
+whs00570 = 35  # Heel Kick
+whs01140 = 39  # Paladin Strike
 
 [[edit.cards]]
-id = 0x8872B000  # DF/FW · mountain
+id = "c02028630"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 212, technique = 186, pressure = 213, physical = 204, intelligence = 231, agility = 184, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bloqueio do cume[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]頂のブロック[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山顶拦截[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山頂攔截[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028630"
+head = "_face/02_IE2/c02028630/c02028630.g4tx"
+hair = "#6F6A50"
+face = "#F1B67B"
+iris = "#9B3598"
+skin = "#F1B67A"

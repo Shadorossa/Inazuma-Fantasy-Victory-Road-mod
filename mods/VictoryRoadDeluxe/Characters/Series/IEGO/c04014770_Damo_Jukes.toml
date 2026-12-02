@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014770"  # Damo Jukes
-moves = [
-  { move = 0x928B9BED, level = 5 },                         # Optimal Trajectory
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0x0BFD4D80, level = 24 },                        # Grand Slam
-  { move = 0x5739C70C, level = 24 },                        # Guided Collide
-]
+id = "damo_jukes"  # Damo Jukes
+
+[edit.moves]
+whs01560 = 5  # Optimal Trajectory
+whs01520 = 19  # Headbanger
+who00700 = 24  # Grand Slam
+who00960 = 24  # Guided Collide
 
 [[edit.cards]]
-id = 0x837AEF61  # FW/MF · fire
+id = "c04014770"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 259, technique = 234, pressure = 177, physical = 178, intelligence = 176, agility = 182, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrategista de Fogo[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]火の策士[C]\\n火属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之策士[C]\\n所有火属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之策士[C]\\n所有火屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014770"
+head = "_face/04_GO1/c04014770/c04014770.g4tx"
+hair = "#5A1F3B"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100140"  # Jakob Serveraw
-moves = [
-  { move = 0x8FBCFC3C, level = 13 },                        # Blazing Knuckle
-  { move = 0xC636A810, level = 20 },                        # Combustion Catch
-  { move = 0xA7157B91, level = 30 },                        # Power Shield
-  { move = 0xED1BFBD3, level = 38 },                        # Fingers of Gaia
-]
+id = "jakob_serveraw"  # Jakob Serveraw
+
+[edit.moves]
+whk00210 = 13  # Blazing Knuckle
+whk00760 = 20  # Combustion Catch
+whk00020 = 30  # Power Shield
+whk00750 = 38  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x4B16826B  # GK/DF · mountain
+id = "c11100140"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 204, technique = 193, pressure = 181, physical = 288, intelligence = 184, agility = 238, freedom = 242 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Dedos da Terra[C]\\nCom um colega defesa de Montan
 description.ja = "[CPASSIVE01]大地の指[C]\\n山属性のDFの同じチームの味方がピッチにいる間：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]大地之指[C]\\n场上有山属性的后卫的同队的队友时：[CPASSIVE01]击球[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]大地之指[C]\\n場上有山屬性的後衛的同隊的隊友時：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100140"
+head = "_face/11_VICTORY/c11100140/c11100140.g4tx"
+hair = "#A99789"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

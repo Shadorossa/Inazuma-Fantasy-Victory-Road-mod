@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 3C07DA31 きこうしグローブ, Chrono Stone/Galaxy
+id = "noble_gloves"
+base = "eq_mi0102001"
+category = "gloves"
+icon_key = "eq_mi9092031"
+icon_png = "eq_mi9092031_Noble_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes nobles"
+name.en = "Noble gloves"
+name.fr = "Gants de noble"
+name.de = "Edelmannhandschuhe"
+name.it = "Guanti nobile"
+name.pt = "Luvas Nobres"
+name.ja = "きこうしグローブ"
+name.zh_hans = "贵公子手套"
+name.zh_hant = "貴公子手套"
+description.es = "Estos guantes quedan siempre perfectos\ny son ideales para porteros heroicos."
+description.en = "These gloves look good on any occasion,\nfor the most heroic goalies."
+description.fr = "Des gants raffinés, à porter en toute\noccasion, qui rendront tout arrêt épique."
+description.de = "Gut angezogen ist man mit Handschuhen,\ndie aus Torhütern Helden machen."
+description.it = "Guanti che fanno sempre un figurone.\nQuello che ci vuole per un eroico portiere."
+description.pt = "Estas luvas ficam bem em qualquer ocasião,\npara os guarda-redes mais heroicos."
+description.ja = "どんな場面にも似合う、\nもっとも勇敢なキーパーのグローブ。"
+description.zh_hans = "任何场合都合适，\n献给最英勇的守门员。"
+description.zh_hant = "任何場合都合適，\n獻給最英勇的守門員。"
+[add.scale_stats]
+kick = 0.2571
+control = 0
+technique = 0.5286
+pressure = 0
+physical = 0.2143
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0102001
+item = "VictoryRoadDeluxe.noble_gloves"
+costs = [{ currency = "tk_hr000005", count = 3 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102001
+item = "VictoryRoadDeluxe.noble_gloves"
+price = 6
+currency = "tk_bb000001"

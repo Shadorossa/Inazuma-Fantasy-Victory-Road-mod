@@ -84,10 +84,21 @@ function VictoryRoadDeluxe.battle_bay_tournament_card_start(card, retail)
       if running then
         VictoryRoadDeluxe.battle_bay_tournament_card_drop_run(info)
       end
-      return VictoryRoadDeluxe.battle_bay_tournament_new_run(card.format)
+      return VictoryRoadDeluxe.battle_bay_tournament_new_run(card.format, VictoryRoadDeluxe.battle_bay_tournament_card_new_screen)
     end)
   end)
   return 1
+end
+
+-- A new run a card started is running: its screen (the League hub, the bracket or table page) opens inside this menu as
+-- the card's own screen, so the grid's close does not send the player back to the hub (battle_bay_tournament_card_step
+-- goes on once that screen closed).
+function VictoryRoadDeluxe.battle_bay_tournament_card_new_screen()
+  local S = VictoryRoadDeluxe.battle_bay_tournament_state
+  if type(VRFW.direct_row) == "table" then
+    VRFW.direct_row.inside(true, "the new Battle Bay run's screen")
+  end
+  S.card_inside, S.card_steps = "opening", 0
 end
 
 -- The running run's own screen, without the panel the stadium's row asks first (the card asked it): the League hub of
@@ -209,8 +220,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_info_no_ended()
   return info
 end
 
--- Starts a new run of format `fmt` in its own mode's saved run (a saved Campaign stays as it is).
-function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt)
+-- Starts a new run of format `fmt` in its own mode's saved run (a saved Campaign stays as it is); `on_started`
+-- (optional) runs once the grid closed with the run running, before its screen opens.
+function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt, on_started)
   local armed, why = VictoryRoadDeluxe.battle_bay_tournament_call(VictoryRoadDeluxe.battle_bay_tournament.ARM, fmt or -1, 0, 0)
   if armed ~= true then
     VictoryRoadDeluxe.battle_bay_tournament_log("not armed", tostring(armed), tostring(why))
@@ -233,6 +245,9 @@ function VictoryRoadDeluxe.battle_bay_tournament_new_run(fmt)
   VictoryRoadDeluxe.battle_bay_tournament_log("new tournament: team grid closed")
   -- Handles going back from the grid.
   local i3 = VictoryRoadDeluxe.battle_bay_tournament_info()
+  if i3.active and on_started ~= nil then
+    on_started()
+  end
   if i3.active and i3.fmt == 2 then
     return VictoryRoadDeluxe.battle_bay_tournament_league_hub()
   elseif i3.active then

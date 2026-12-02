@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027510"  # Elsa Roamer
-moves = [
-  { move = 0x49529150, level = 10 },                        # Snake Shot
-  { move = 0x1F0836D6, level = 27 },                        # Comet Shot
-  { move = 0x259F08C6, level = 31 },                        # Whirlwind Twister
-  { move = 0xC19E2AEE, level = 37 },                        # Pegasus Shot
-]
+id = "elsa_roamer"  # Elsa Roamer
+
+[edit.moves]
+whs00120 = 10  # Snake Shot
+whs00140 = 27  # Comet Shot
+who00030 = 31  # Whirlwind Twister
+whs01200 = 37  # Pegasus Shot
 
 [[edit.cards]]
-id = 0xE0617C8D  # FW/DF · mountain
+id = "c02027510"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 216, technique = 240, pressure = 213, physical = 163, intelligence = 181, agility = 185, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa do glaciar[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]氷河の牙[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]冰川之牙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]冰川之牙[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027510"
+head = "_face/02_IE2/c02027510/c02027510.g4tx"
+hair = "#5E7D95"
+face = "#F1B67B"
+iris = "#456E76"
+skin = "#F1B67B"

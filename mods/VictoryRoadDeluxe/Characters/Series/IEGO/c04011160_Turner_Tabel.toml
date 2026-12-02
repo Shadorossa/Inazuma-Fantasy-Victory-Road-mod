@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011160"  # Turner Tabel
-moves = [
-  { move = 0xDF8CB373, level = 5 },                         # Sonic Shot
-  { move = 0xF6E75EE9, level = 15 },                        # Headbanger
-  { move = 0x332CCDC9, level = 21 },                        # Heel Kick
-  { move = 0xDDCA0D2A, level = 32 },                        # Bouncing Bomb
-]
+id = "turner_tabel"  # Turner Tabel
+
+[edit.moves]
+whs01610 = 5  # Sonic Shot
+whs01520 = 15  # Headbanger
+whs00570 = 21  # Heel Kick
+whs01510 = 32  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xA93252A0  # FW/MF · fire
+id = "c04011160"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 302, technique = 182, pressure = 182, physical = 196, intelligence = 235, agility = 215, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arranque de chute[C]\\nQuando um colega de [CPASSI
 description.ja = "[CPASSIVE01]シュートへの踏み込み[C]\\n[CPASSIVE01]無所属[C]の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]射门启动[C]\\n[CPASSIVE01]无所属[C]的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]射門啟動[C]\\n[CPASSIVE01]無所屬[C]的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011160"
+head = "_face/04_GO1/c04011160/c04011160.g4tx"
+hair = "#A27C73"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

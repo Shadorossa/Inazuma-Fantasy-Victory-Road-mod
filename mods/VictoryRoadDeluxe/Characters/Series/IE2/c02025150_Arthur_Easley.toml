@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025150"  # Arthur Easley
-moves = [
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x514A6198, level = 35 },                        # Asteroid Belt
-  { move = 0xB13A6C3D, level = 40 },                        # Zigzag Flame
-  { move = 0x3B8D915B, level = 44 },                        # Meteor Shower
-]
+id = "arthur_easley"  # Arthur Easley
+
+[edit.moves]
+whd00140 = 15  # Defence Scan
+whd00420 = 35  # Asteroid Belt
+whd00690 = 40  # Zigzag Flame
+who00420 = 44  # Meteor Shower
 
 [[edit.cards]]
-id = 0x290DD9DE  # DF/MF · mountain
+id = "c02025150"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barricada da cordilheira[C]\\nAo ganhar um bloquei
 description.ja = "[CPASSIVE01]山脈のバリケード[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]山脉路障[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]山脈路障[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025150"
+head = "_face/02_IE2/c02025150/c02025150.g4tx"
+hair = "#517A75"
+face = "#F1B67B"
+iris = "#C8636D"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803020"  # Eliza Mannan
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
+id = "eliza_mannan"  # Eliza Mannan
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+whs01140 = 20  # Paladin Strike
+who00560 = 38  # Super Elastico
+whs00910 = 38  # Megaton Head
 
 [[edit.cards]]
-id = 0x2934B1FC  # MF/FW · mountain
+id = "c11803020"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 243, technique = 242, pressure = 190, physical = 186, intelligence = 221, agility = 194, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leveza de gazela[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]ガゼルの軽やかさ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]羚羊的轻盈[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]羚羊的輕盈[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803020"
+head = "_face/11_VICTORY/c11803020/c11803020.g4tx"
+hair = "#A8ACD9"
+face = "#D6A05A"
+iris = "#4290A6"
+skin = "#D6A05A"

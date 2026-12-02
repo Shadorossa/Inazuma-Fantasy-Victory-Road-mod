@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026490"  # Cale Sticklin
-moves = [
-  { move = 0xB5B7108F, level = 16 },                        # Shadow Stitch
-  { move = 0x3EC287DE, level = 25 },                        # Bubble Gum
-  { move = 0x0455B9CE, level = 34 },                        # Run Ball Run
-  { move = 0xB37CD264, level = 47 },                        # Am-Bush
-]
+id = "cale_sticklin"  # Cale Sticklin
 VRFW.MoveGrades = [
   { Move = 0xB5B7108F, Grade = 1 },                         # Shadow Stitch
 ]
 
+[edit.moves]
+whd00090 = 16  # Shadow Stitch
+who00320 = 25  # Bubble Gum
+whs00250 = 34  # Run Ball Run
+whd00590 = 47  # Am-Bush
+
 [[edit.cards]]
-id = 0x91C6FBD7  # FW/DF · mountain
+id = "c02026490"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sintonia do capitão[C]\\nTempo de recarga [CPASSI
 description.ja = "[CPASSIVE01]キャプテンの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]队长的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026490"
+head = "_face/02_IE2/c02026490/c02026490.g4tx"
+hair = "#D79A0B"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

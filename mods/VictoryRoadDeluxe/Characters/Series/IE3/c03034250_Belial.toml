@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034250"  # Belial
-moves = [
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0x8A52C09B, level = 4 },                         # Doomsword Slash
-  { move = 0xBD2BB49C, level = 42 },                        # Dark Matter
-  { move = 0x28B0E96F, level = 72 },                        # Heavy Mettle
-]
+id = "belial"  # Belial
+
+[edit.moves]
+whd00710 = 1  # Duskfall
+whs01470 = 4  # Doomsword Slash
+whs01350 = 42  # Dark Matter
+whd00270 = 72  # Heavy Mettle
 
 [[edit.cards]]
-id = 0x08E022E6  # DF/MF · wind
+id = "c03034250"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 173, technique = 159, pressure = 173, physical = 255, intelligence = 197, agility = 204, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Matéria escura[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]ダークマター[C]\\nビハインド中：[CR]ダークマター[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]暗物质[C]\\n落后时：[CR]暗物质[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]暗物質[C]\\n落後時：[CR]黑暗物質[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034250"
+head = "_face/03_IE3/c03034250/c03034250.g4tx"
+hair = "#43665F"
+face = "#F0CFB0"
+iris = "#919BD1"
+skin = "#EFCFB0"

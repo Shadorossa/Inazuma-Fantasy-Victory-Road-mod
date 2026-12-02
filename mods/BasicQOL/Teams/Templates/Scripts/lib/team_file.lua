@@ -72,6 +72,12 @@ local function character_name(param)
   return string.format("%08X", param)
 end
 
+-- True when `handle` is a shadow record (a card's second appearance in a team, VRFW memory only): a file never carries
+-- one (docs/framework/shadow-records.md §3.1); its place is written empty.
+local function is_shadow(handle)
+  return VRFW.shadows ~= nil and VRFW.shadows.is_shadow(handle) == true
+end
+
 -- The team `team` of the set `words` as a file table; nil when it has no member and no name.
 local function team_to_file(needed, words, team, loadouts, member_of)
   local out = { index = team, member = {} }
@@ -79,7 +85,7 @@ local function team_to_file(needed, words, team, loadouts, member_of)
   for slot = 0, S.MEMBERS - 1 do
     local at = S.wi(0, S.member_off(team, slot))
     local handle = words[at]
-    if handle ~= 0 then
+    if handle ~= 0 and not is_shadow(handle) then
       local param, order = identity(handle)
       if param then
         local detail = words[at + NUMBER_WORD]
@@ -90,7 +96,7 @@ local function team_to_file(needed, words, team, loadouts, member_of)
           -- what the player carries in this team (VRFW.team_loadout fields)
           loadout = loadouts[handle],
           -- how the player plays and what he has reached ([[VRFW.Share.MemberInfo]]): the card's progress, moves, partners,
-          -- passives, Spirit / Mix, look ...; information only, an import never writes it into the importer's save
+          -- passives, Spirit / Mix, look ...; an import writes back only what a provider's `apply` takes (the look)
           info = Files.member_info(FILE_KIND, handle, { needed = needed, member_of = member_of }),
         }
         slot_of_handle[handle] = slot
@@ -162,7 +168,7 @@ local function members_by_card(words)
   for team = 0, S.TEAMS - 1 do
     for slot = 0, S.MEMBERS - 1 do
       local handle = words[S.wi(0, S.member_off(team, slot))]
-      local card_id = handle ~= 0 and VRFW.save.card_keys.of(handle) or nil
+      local card_id = handle ~= 0 and not is_shadow(handle) and VRFW.save.card_keys.of(handle) or nil
       if card_id and not places[card_id] then places[card_id] = { team = team, member = slot } end
     end
   end
@@ -280,11 +286,12 @@ local function values_in_use()
   return in_use
 end
 
--- Writes file team `source` over team `team` of `words`: members placed, the members the save does not own, fields kept.
--- Only the places are taken: each placed card plays as the importer has him (a member's loadout and information in the
--- file describe the exporter's card and are never written into this save).
+-- Writes file team `source` over team `team` of `words`: the members placed ({ handle, info, card, name }: the importer's
+-- card and the file member's information), the members the save does not own, fields kept. Only the places are taken:
+-- each placed card plays as the importer has him (a member's loadout and information describe the exporter's card; only
+-- what a provider's `apply` takes is written back, after the dock: apply_member_info).
 local function file_to_team(read, source, words, team, owned, in_use)
-  local placed, skipped, kept = 0, {}, 0
+  local placed, skipped, kept = {}, {}, 0
   local function put(offset, value) words[word_at(team, offset)] = value end
   for slot = 0, S.MEMBERS - 1 do
     S.clear_member(words, 0, team, slot)
@@ -300,6 +307,7 @@ local function file_to_team(read, source, words, team, owned, in_use)
     local slot = int(type(member) == "table" and member.slot, -1)
     if slot >= 0 and slot < S.MEMBERS and handle_of_slot[slot] == nil then
       local param = read.resolve("chara", member.chara)
+      local name = type(member.chara) == "table" and type(member.chara.name) == "string" and member.chara.name or "?"
       local chosen
       for _, player in ipairs(owned[param] or {}) do
         if not taken[player.handle] and (chosen == nil or player.order == member.order) then chosen = player end
@@ -310,13 +318,12 @@ local function file_to_team(read, source, words, team, owned, in_use)
         local at = S.wi(0, S.member_off(team, slot))
         words[at] = chosen.handle
         words[at + NUMBER_WORD] = bor(band(int(member.number, 0), 0xFFFF), lshift(band(int(source.positions[slot + 1], 0), 0xFF), 16))
-        placed = placed + 1
+        placed[#placed + 1] = { handle = chosen.handle, info = member.info, card = param, name = name }
         if slot == int(source.captain, -1) then
           put(FIELD.captain_character, param)
           put(FIELD.captain_handle, chosen.handle)
         end
       else
-        local name = type(member.chara) == "table" and type(member.chara.name) == "string" and member.chara.name or "?"
         skipped[#skipped + 1] = { card = param, name = name }
       end
     end
@@ -354,10 +361,10 @@ local function file_to_team(read, source, words, team, owned, in_use)
   return placed, skipped, kept
 end
 
--- The names the game shows for the skipped members, each character once, in the order of the file.
-local function shown_names(skipped)
+-- The names the game shows for file members `members` ({ card, name }), each character once, in the order of the file.
+local function shown_names(members)
   local cards, seen = {}, {}
-  for _, member in ipairs(skipped) do
+  for _, member in ipairs(members) do
     local key = member.card ~= 0 and member.card or member.name
     if not seen[key] then
       seen[key] = true
@@ -371,7 +378,7 @@ local function shown_names(skipped)
   local okl, lang = pcall(VRFW.files.game_language)
   if not okl or type(lang) ~= "string" or lang == "" then lang = VRFW.names.language(nil) end
   local okn, by_card = pcall(VRFW.names.shown_card_names, list, lang)
-  if not okn then info("skipped members' names not read: " .. tostring(by_card)) end
+  if not okn then info("members' names not read: " .. tostring(by_card)) end
   by_card = okn and type(by_card) == "table" and by_card or {}
   local out = {}
   for _, member in ipairs(cards) do
@@ -379,6 +386,30 @@ local function shown_names(skipped)
     out[#out + 1] = (type(name) == "string" and name ~= "") and name or member.name
   end
   return out
+end
+
+-- Writes back into the importer's placed cards what the [[VRFW.Share.MemberInfo]] providers' `apply` takes from each
+-- member's information (the card look): the notices of the answers not applied, { { text = text key, names } } in the
+-- order of the file, and how many answers were not applied.
+local function apply_member_info(placed)
+  local by_text, order, count = {}, {}, 0
+  for _, member in ipairs(placed) do
+    for _, refused in ipairs(Files.member_apply(FILE_KIND, member.handle, member.info)) do
+      count = count + 1
+      info(string.format("%s of %s not applied: %s", refused.field, member.name, refused.why))
+      if refused.notice then
+        if by_text[refused.notice] == nil then
+          by_text[refused.notice] = {}
+          order[#order + 1] = refused.notice
+        end
+        local list = by_text[refused.notice]
+        list[#list + 1] = member
+      end
+    end
+  end
+  local notices = {}
+  for _, text in ipairs(order) do notices[#notices + 1] = { text = text, names = shown_names(by_text[text]) } end
+  return notices, count
 end
 
 -- Why the file body cannot be imported into this game's teams; nil when it can.
@@ -395,7 +426,8 @@ local function layout_problem(body)
 end
 
 --- CMND_BASICQOL_TEAM_FILE_APPLY (index, team set[, open ticket]): true, members placed, members skipped, their shown names
---- (each once) and fields kept; false and why. No member data of the file is applied: the importer's cards keep theirs.
+--- (each once), fields kept and the notices of member information not applied ({ { text = text key, names } }); false
+--- and why. Of a member's data only what a provider's `apply` takes is written (the card look, when his card has it).
 function TeamFile.Apply(index, set, ticket)
   local read, why = read_file(index, ticket)
   if not read then return false, tostring(why) end
@@ -405,19 +437,21 @@ function TeamFile.Apply(index, set, ticket)
   if not current then return false, "the shown team cannot be read" end
   local words = S.copy_words(current)
   local owned, in_use = owned_players(), values_in_use()
-  local placed, skipped, kept = 0, {}, 0
+  local placed, skipped, kept = {}, {}, 0
   for _, source in ipairs(read.body.teams) do
     local team = int(source.index, -1)
     if team >= 0 and team < S.TEAMS then
       local team_placed, team_skipped, team_kept = file_to_team(read, source, words, team, owned, in_use)
-      placed, kept = placed + team_placed, kept + team_kept
+      kept = kept + team_kept
+      for _, member in ipairs(team_placed) do placed[#placed + 1] = member end
       for _, member in ipairs(team_skipped) do skipped[#skipped + 1] = member end
     end
   end
   S.recount(words, 0)
   local ok, write_why = Templates.WriteDock(set, words)
   if not ok then return false, tostring(write_why) end
-  info(string.format("import %s into team set %s: %d member(s) placed, %d not owned, %d field(s) kept", read.file, tostring(set),
-    placed, #skipped, kept))
-  return true, placed, #skipped, shown_names(skipped), kept
+  local not_applied, refused = apply_member_info(placed)
+  info(string.format("import %s into team set %s: %d member(s) placed, %d not owned, %d field(s) kept, %d member answer(s) not applied",
+    read.file, tostring(set), #placed, #skipped, kept, refused))
+  return true, #placed, #skipped, shown_names(skipped), kept, not_applied
 end

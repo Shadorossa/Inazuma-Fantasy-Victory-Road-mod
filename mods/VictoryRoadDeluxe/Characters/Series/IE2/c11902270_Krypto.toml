@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902270"  # Krypto
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0x105C91A7, level = 42 },                        # Slingshot
-  { move = 0x2296A01A, level = 53 },                        # Southern Cross
-]
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs01290 = 42  # Slingshot
+who00430 = 53  # Southern Cross
 
 [[edit.cards]]
-id = 0x24272517  # MF/DF · wind
+id = "c11902270"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 244, technique = 266, pressure = 196, physical = 193, intelligence = 236, agility = 184, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cometa sem travão[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]止まらぬ彗星[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无阻彗星[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無阻彗星[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902270"
+head = "_face/11_VICTORY/c11902270/c11902270.g4tx"
+hair = "#B9B88B"
+face = "#FFE1B2"
+iris = "#FF0000"
+skin = "#FFE1B2"

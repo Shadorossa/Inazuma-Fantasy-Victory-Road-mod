@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021840"  # Aspen Blewit
-moves = [
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x2B343D01, level = 25 },                        # Cyclone
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0x38094535, level = 60 },                        # Sub-Terfuge
-]
+id = "aspen_blewit"  # Aspen Blewit
+
+[edit.moves]
+whd00060 = 1  # Spider Web
+whd00070 = 25  # Cyclone
+whd00590 = 50  # Am-Bush
+who00620 = 60  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0xB0A54447  # DF/MF · forest
+id = "c02021840"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 204, technique = 204, pressure = 248, physical = 219, intelligence = 288, agility = 198, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rede do abeto[C]\\nQuando alguém da sua equipa ga
 description.ja = "[CPASSIVE01]モミの網[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]冷杉之网[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]冷杉之網[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021840"
+head = "_face/02_IE2/c02021840/c02021840.g4tx"
+hair = "#C3BDA6"
+face = "#F1B67B"
+iris = "#6F8386"
+skin = "#F1B67A"

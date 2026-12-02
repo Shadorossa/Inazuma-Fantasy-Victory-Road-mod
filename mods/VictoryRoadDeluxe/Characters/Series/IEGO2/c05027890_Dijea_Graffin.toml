@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027890"  # Dijea Graffin
-moves = [
-  { move = 0x3EC287DE, level = 6 },                         # Bubble Gum
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0xDCC9CCA3, level = 32 },                        # Tesla Coil
-  { move = 0xB8A509A7, level = 47 },                        # Asterocks
-]
+id = "dijea_graffin"  # Dijea Graffin
+
+[edit.moves]
+who00320 = 6  # Bubble Gum
+whd00020 = 13  # Killer Slide
+whd01000 = 32  # Tesla Coil
+whd01040 = 47  # Asterocks
 
 [[edit.cards]]
-id = 0xE5C75B58  # DF/MF · fire
+id = "c05027890"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 117, control = 208, technique = 135, pressure = 224, physical = 201, intelligence = 262, agility = 228, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso de fera[C]\\nQuando um colega «Muralha» 
 description.ja = "[CPASSIVE01]野獣の勢い[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]野兽冲劲[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]野獸衝勁[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027890"
+head = "_face/05_GO2/c05027890/c05027890.g4tx"
+hair = "#9E606D"
+face = "#F8C89A"
+iris = "#F29EC2"
+skin = "#F8C89A"

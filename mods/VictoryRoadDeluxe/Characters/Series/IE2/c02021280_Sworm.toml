@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021280"  # Sworm
-moves = [
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0xB633C4E1, level = 39 },                        # Photon Crash
-  { move = 0x7FE98F60, level = 51 },                        # Ganymede Ray
-  { move = 0x1B854A64, level = 63 },                        # Cosmic Blast
-]
+
+[edit.moves]
+who00420 = 1  # Meteor Shower
+whd00290 = 39  # Photon Crash
+whs00700 = 51  # Ganymede Ray
+whs00740 = 63  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x11878E9D  # MF/FW · forest
+id = "c02021280"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 247, technique = 274, pressure = 205, physical = 182, intelligence = 247, agility = 181, freedom = 217 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pirilampo[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]ツチボタル[C]\\n各ハーフの最後の3分の1：\\n[CR]フォトンフラッシュ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]萤火虫[C]\\n每个半场的最后三分之一：[CR]光子闪耀[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]螢火蟲[C]\\n每個半場的最後三分之一：[CR]光子散射[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021280"
+head = "_face/02_IE2/c02021280/c02021280.g4tx"
+hair = "#27513A"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023850"  # Maurice Badgame
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x74CC079C, level = 1 },                         # Big Fan
-  { move = 0x52CEB5F6, level = 33 },                        # Iron Wall
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "maurice_badgame"  # Maurice Badgame
+
+[edit.moves]
+whd00010 = 1  # The Wall
+who00450 = 1  # Big Fan
+whd00620 = 33  # Iron Wall
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x03B7BD8D  # DF/MF · mountain
+id = "c02023850"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Muralha de cartas[C]\\nNa segunda parte: poder de 
 description.ja = "[CPASSIVE01]カードの城壁[C]\\n後半：[CR]ザ・ウォール[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]纸牌城墙[C]\\n下半场：[CR]大岩壁[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]紙牌城牆[C]\\n下半場：[CR]大岩壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023850"
+head = "_face/02_IE2/c02023850/c02023850.g4tx"
+hair = "#776C65"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

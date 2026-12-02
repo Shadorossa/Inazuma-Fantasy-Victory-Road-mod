@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # D209BB1D はおりはかまグローブ, Chrono Stone/Galaxy
+id = "warrior_gloves"
+base = "eq_mi0104701"
+category = "gloves"
+icon_key = "eq_mi9477116"
+icon_png = "eq_mi9477116_Warrior_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes de guerrero"
+name.en = "Warrior gloves"
+name.fr = "Gants de soldat"
+name.de = "Kriegerhandschuhe"
+name.it = "Guanti guerriero"
+name.pt = "Luvas de Guerreiro"
+name.ja = "はおりはかまグローブ"
+name.zh_hans = "羽织袴手套"
+name.zh_hant = "羽織袴手套"
+description.es = "Guantes perfectos para empuñar\nespadas. Ah, y para parar balones."
+description.en = "These gloves have a grip that's perfect\nfor drawing a sword. And saving goals."
+description.fr = "Des gants étudiés pour tenir une épée\net arrêter des tirs."
+description.de = "Mit diesem Handschutz wird das Schwert\ngeschwungen – und das Tor behütet!"
+description.it = "La presa di questi guanti li rende perfetti\nper maneggiare una spada e parare i tiri."
+description.pt = "Estas luvas têm uma pega perfeita para\ndesembainhar uma espada. E defender golos."
+description.ja = "刀を抜くのにぴったりの握り心地。\nゴールを守るのにも。"
+description.zh_hans = "握感很适合拔刀，\n也适合守住球门。"
+description.zh_hant = "握感很適合拔刀，\n也適合守住球門。"
+[add.scale_stats]
+kick = 0
+control = -0.1429
+technique = 0
+pressure = 0.5857
+physical = 0
+intelligence = 0
+agility = 0.2714
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.warrior_gloves"
+costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.warrior_gloves"
+price = 11
+currency = "tk_bb000001"

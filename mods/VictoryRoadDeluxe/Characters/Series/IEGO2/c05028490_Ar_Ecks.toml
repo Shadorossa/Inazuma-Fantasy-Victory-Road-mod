@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028490"  # Ar Ecks
 moves = [
-  { move = 0xCB79C825, level = 3 },                         # In-Line Stampede
-  { move = 0xE35B59DB, level = 22 },                        # Twin Sun Smash
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-  { move = 0x1755397B, level = 57 },                        # Dark Energy Star
+  { move = "who01050", level = 3 },                         # In-Line Stampede
+  { move = "whs02120", level = 22 },                        # Twin Sun Smash
+  { move = "whs01970", level = 30 },                        # Plasma Ball
+  { move = "whs01690", level = 57 },                        # Dark Energy Star
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0ABB2633, level = 43 },                        # wkk00723
+  { move = "wkk00723", level = 43 },                        # wkk00723
 ]
 growth_pattern = 1
 rank = 3
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Faísca da estrela sombria[C]\\nQuando um aliado d
 description.ja = "[CPASSIVE01]暗黒星の火花[C]\\n[CPASSIVE01]パーフェクト・カスケイド[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]暗星火花[C]\\n[CPASSIVE01]完美病毒[C]的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]暗星火花[C]\\n[CPASSIVE01]完美病毒[C]的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028490"
+head = "_face/05_GO2/c05028490/c05028490.g4tx"
+hair = "#B2A4A4"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F5E4CA"

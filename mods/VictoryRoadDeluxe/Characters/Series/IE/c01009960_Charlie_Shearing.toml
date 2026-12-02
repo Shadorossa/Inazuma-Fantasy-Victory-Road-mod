@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009960"  # Charlie Shearing
-moves = [
-  { move = 0x166B0073, level = 12 },                        # Super Armadillo
-  { move = 0x65B7C1F1, level = 15 },                        # Sumo Stomp
-  { move = 0x7D6E9A87, level = 30 },                        # The Wall
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+id = "charlie_shearing"  # Charlie Shearing
+
+[edit.moves]
+who00110 = 12  # Super Armadillo
+whd00100 = 15  # Sumo Stomp
+whd00010 = 30  # The Wall
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0x0DCD2DE0  # DF/MF · forest
+id = "c01009960"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca incansável[C]\\nPor cada colega de [CPASSIV
 description.ja = "[CPASSIVE01]疲れ知らずの柵[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]不倦栅栏[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]不倦柵欄[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009960"
+head = "_face/01_IE1/c01009960/c01009960.g4tx"
+hair = "#E09F8D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808080"  # Lucy Wongfu
-moves = [
-  { move = 0x1F0836D6, level = 13 },                        # Comet Shot
-  { move = 0x0E394D56, level = 20 },                        # Avenging Eagle
-  { move = 0x2296A01A, level = 30 },                        # Southern Cross
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "lucy_wongfu"  # Lucy Wongfu
+
+[edit.moves]
+whs00140 = 13  # Comet Shot
+whs03340 = 20  # Avenging Eagle
+who00430 = 30  # Southern Cross
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x04DADE77  # MF/DF · forest
+id = "c11808080"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 230, technique = 207, pressure = 188, physical = 157, intelligence = 198, agility = 188, freedom = 293 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Voo da irmã[C]\\nCom um aliado de [CPASSIVE01]Acr
 description.ja = "[CPASSIVE01]妹の飛翔[C]\\n[CPASSIVE01]足球雑技団[C]の味方がピッチにいる間：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]妹妹的飞翔[C]\\n场上有[CPASSIVE01]足球杂技团[C]的队友时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]妹妹的飛翔[C]\\n場上有[CPASSIVE01]足球雜技團[C]的隊友時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808080"
+head = "_face/11_VICTORY/c11808080/c11808080.g4tx"
+hair = "#706286"
+face = "#FFC9A3"
+iris = "#EBEE9D"
+skin = "#FFC9A3"

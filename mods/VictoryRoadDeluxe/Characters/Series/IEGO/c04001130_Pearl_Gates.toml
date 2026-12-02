@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001130"  # Pearl Gates
-moves = [
-  { move = 0x592A96B4, level = 20 },                        # Afterimage
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x457EB170, level = 27 },                        # Pyrokinetic
-]
+id = "pearl_gates"  # Pearl Gates
+
+[edit.moves]
+who00160 = 20  # Afterimage
+whs01510 = 22  # Bouncing Bomb
+whs00570 = 22  # Heel Kick
+who00670 = 27  # Pyrokinetic
 
 [[edit.cards]]
-id = 0xE9258F55  # FW/MF · wind
+id = "c04001130"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 130, control = 238, technique = 269, pressure = 242, physical = 205, intelligence = 207, agility = 136, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Portões de pérola[C]\\nQuando um colega «Céreb
 description.ja = "[CPASSIVE01]真珠の門[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]珍珠之门[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]珍珠之門[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001130"
+head = "_face/04_GO1/c04001130/c04001130.g4tx"
+hair = "#384053"
+face = "#FFE1B2"
+iris = "#F98303"
+skin = "#FFE1B2"

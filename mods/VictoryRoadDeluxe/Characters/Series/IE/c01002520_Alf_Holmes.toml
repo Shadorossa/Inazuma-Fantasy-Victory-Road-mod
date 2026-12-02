@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002520"  # Alf Holmes
-moves = [
-  { move = 0xBFCC20E7, level = 1 },                         # Wood Chopper
-  { move = 0x73C5AF40, level = 14 },                        # Dash Accelerator
-  { move = 0xC0FD6AFB, level = 35 },                        # Fireball Head
-  { move = 0x5E7E4775, level = 35 },                        # Table-Turner
-]
+id = "alf_holmes"  # Alf Holmes
+
+[edit.moves]
+whk00130 = 1  # Wood Chopper
+who00050 = 14  # Dash Accelerator
+whk00260 = 35  # Fireball Head
+whk00280 = 35  # Table-Turner
 
 [[edit.cards]]
-id = 0xB7BA9681  # GK/MF · forest
+id = "c01002520"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 81, control = 225, technique = 227, pressure = 288, physical = 149, intelligence = 282, agility = 217, freedom = 217 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Goleiro de plantão[C]\\nNo prolongamento e nos pe
 description.ja = "[CPASSIVE01]当番のGK[C]\\n延長戦とPK戦、女性の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]值班门将[C]\\n加时赛和点球大战、场上有女性队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]值班門將[C]\\n加時賽和點球大戰、場上有女性隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002520"
+head = "_face/01_IE1/c01002520/c01002520.g4tx"
+hair = "#89715F"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

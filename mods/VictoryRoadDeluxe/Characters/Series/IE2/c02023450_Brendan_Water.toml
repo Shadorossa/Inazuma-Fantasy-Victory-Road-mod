@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023450"  # Brendan Water
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0x79E3E635, level = 35 },                        # Racing Flame
-  { move = 0x4031A7F5, level = 37 },                        # Mole Fake
-]
+id = "brendan_water"  # Brendan Water
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00360 = 1  # Super Sumo Stomp
+whd00610 = 35  # Racing Flame
+who00170 = 37  # Mole Fake
 
 [[edit.cards]]
-id = 0x0AAD44E9  # DF/MF · fire
+id = "c02023450"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 220, technique = 238, pressure = 209, physical = 247, intelligence = 296, agility = 193, freedom = 247 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lutador do templo[C]\\nCom um colega de Fogo em ca
 description.ja = "[CPASSIVE01]寺の格闘家[C]\\n火属性の味方がピッチにいる間：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]寺院斗士[C]\\n场上有火属性的队友时：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]寺院鬥士[C]\\n場上有火屬性的隊友時：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023450"
+head = "_face/02_IE2/c02023450/c02023450.g4tx"
+hair = "#CFC6A4"
+face = "#FABC70"
+iris = "#000000"
+skin = "#F9BC70"

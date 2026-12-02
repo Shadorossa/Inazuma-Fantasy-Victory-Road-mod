@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003350"  # Folke Fem
-moves = [
-  { move = 0x3297683F, level = 1 },                         # Warp Step
-  { move = 0x19BA3BFC, level = 8 },                         # Dance on Air
-  { move = 0x8A52C09B, level = 22 },                        # Doomsword Slash
-  { move = 0x44BCDB47, level = 54 },                        # Pyroclastic
-]
+id = "folke_fem"  # Folke Fem
+
+[edit.moves]
+who00820 = 1  # Warp Step
+who00810 = 8  # Dance on Air
+whs01470 = 22  # Doomsword Slash
+who00770 = 54  # Pyroclastic
 
 [[edit.cards]]
-id = 0x16F23436  # MF/FW · mountain
+id = "c04003350"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003350"
+head = "_face/04_GO1/c04003350/c04003350.g4tx"
+hair = "#C8D2D4"
+face = "#F1B67C"
+iris = "#8F6A34"
+skin = "#F1B67C"

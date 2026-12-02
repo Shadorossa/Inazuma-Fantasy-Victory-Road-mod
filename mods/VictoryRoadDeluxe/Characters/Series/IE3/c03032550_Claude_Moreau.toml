@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032550"  # Claude Moreau
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x261BDCA8, level = 12 },                        # Moonsault
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x0D368F6B, level = 34 },                        # Heaven's Time
-]
+id = "claude_moreau"  # Claude Moreau
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+who00230 = 12  # Moonsault
+who00290 = 13  # Aurora Dribble
+who00200 = 34  # Heaven's Time
 
 [[edit.cards]]
-id = 0x28C46BBF  # MF/DF · wind
+id = "c03032550"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 270, technique = 301, pressure = 186, physical = 171, intelligence = 257, agility = 198, freedom = 225 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Hora do céu[C]\\nAo ganhar com [CR]Tempo Celestia
 description.ja = "[CPASSIVE01]天の刻[C]\\n[CR]ヘブンズタイム[C]の成功時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]天空之时[C]\\n[CR]天堂之时[C]成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]天空之時[C]\\n[CR]天堂之時[C]成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032550"
+head = "_face/03_IE3/c03032550/c03032550.g4tx"
+hair = "#80753B"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

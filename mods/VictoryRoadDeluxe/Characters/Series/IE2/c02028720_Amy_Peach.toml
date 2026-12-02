@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028720"  # Amy Peach
-moves = [
-  { move = 0x70417B2E, level = 27 },                        # Deceptor Dribble
-  { move = 0x2C3D95DD, level = 27 },                        # Sleeping Dust
-  { move = 0xDCF43422, level = 34 },                        # Aurora Dribble
-  { move = 0xB7F1AED6, level = 47 },                        # Double Cyclone
-]
+id = "amy_peach"  # Amy Peach
+
+[edit.moves]
+who00250 = 27  # Deceptor Dribble
+whd00470 = 27  # Sleeping Dust
+who00290 = 34  # Aurora Dribble
+whd00390 = 47  # Double Cyclone
 
 [[edit.cards]]
-id = 0x90ABEB76  # MF/DF · wind
+id = "c02028720"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 247, technique = 251, pressure = 193, physical = 178, intelligence = 224, agility = 182, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ponte vaporosa[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]湯気の橋[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]蒸汽之桥[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]蒸汽之橋[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028720"
+head = "_face/02_IE2/c02028720/c02028720.g4tx"
+hair = "#AC8000"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

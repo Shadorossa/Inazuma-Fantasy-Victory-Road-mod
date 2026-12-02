@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034070"  # Wenel
-moves = [
-  { move = 0x6E53E2B3, level = 1 },                         # Angel Ball
-  { move = 0x1FC99D68, level = 50 },                        # Snow Angel
-  { move = 0x3A4FFB6C, level = 61 },                        # The Ikaros
-  { move = 0x0D368F6B, level = 75 },                        # Heaven's Time
-]
+id = "wenel"  # Wenel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00550 = 50  # Snow Angel
+who00520 = 61  # The Ikaros
+who00200 = 75  # Heaven's Time
 
 [[edit.cards]]
-id = 0x3952940A  # MF/DF · fire
+id = "c03034070"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Queda de Ícaro[C]\\nPoder de [CR]Asas de Ícaro[C
 description.ja = "[CPASSIVE01]イカロスの墜落[C]\\nチーム全員の[CR]ジ・イカロス[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]伊卡洛斯之坠[C]\\n全队[CR]伊卡洛斯之翼[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]伊卡洛斯之墜[C]\\n全隊[CR]伊卡羅斯之翼[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034070"
+head = "_face/03_IE3/c03034070/c03034070.g4tx"
+hair = "#ECDA92"
+face = "#FFD6BA"
+iris = "#7B3A72"
+skin = "#FFD6BA"

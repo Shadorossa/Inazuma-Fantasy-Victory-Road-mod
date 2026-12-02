@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724080"  # Neve Paisley
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "neve_paisley"  # Neve Paisley
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who00790 = 20  # Criss-Cross
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xC59A807A  # MF/DF · fire
+id = "c11724080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Bola de fogo[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]火の玉[C]\\n[CPASSIVE01]テニス部[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火球[C]\\n[CPASSIVE01]网球社[C]的队友进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火球[C]\\n[CPASSIVE01]網球社[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724080"
+head = "_face/11_VICTORY/c11724080/c11724080.g4tx"
+hair = "#D29E91"
+face = "#FEE0D6"
+iris = "#62495E"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010480"  # Leon Griffin
-moves = [
-  { move = 0x5739C70C, level = 14 },                        # Guided Collide
-  { move = 0xAC91D94F, level = 21 },                        # Major Miner
-  { move = 0xD6649385, level = 48 },                        # Tusk Force
-  { move = 0x9B916289, level = 55 },                        # Jurassic Jaws
-]
+id = "leon_griffin"  # Leon Griffin
+
+[edit.moves]
+who00960 = 14  # Guided Collide
+who01210 = 21  # Major Miner
+whs02500 = 48  # Tusk Force
+whs01960 = 55  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0x89C6DAA0  # FW/MF · fire
+id = "c04010480"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 251, technique = 143, pressure = 248, physical = 147, intelligence = 234, agility = 161, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalizador de Fogo[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]火のストライカー[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火之射手[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火之射手[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010480"
+head = "_face/04_GO1/c04010480/c04010480.g4tx"
+hair = "#EAD668"
+face = "#E4A363"
+iris = "#977D39"
+skin = "#E4A363"

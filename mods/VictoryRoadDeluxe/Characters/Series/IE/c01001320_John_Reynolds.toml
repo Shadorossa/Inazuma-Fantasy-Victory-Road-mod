@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001320"  # John Reynolds
-moves = [
-  { move = 0x2D3E5454, level = 1 },                         # Clone Shot
-  { move = 0x3C843987, level = 33 },                        # Flurry Dash
-  { move = 0xC42D6F54, level = 42 },                        # Aikido
-  { move = 0x592A96B4, level = 58 },                        # Afterimage
-]
+id = "john_reynolds"  # John Reynolds
+
+[edit.moves]
+whs00160 = 1  # Clone Shot
+who00020 = 33  # Flurry Dash
+who00380 = 42  # Aikido
+who00160 = 58  # Afterimage
 
 [[edit.cards]]
-id = 0xA18245DD  # FW/MF · wind
+id = "c01001320"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 304, control = 250, technique = 232, pressure = 173, physical = 174, intelligence = 193, agility = 173, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Golpe surpresa[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]奇襲[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]奇袭[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]奇襲[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001320"
+head = "_face/01_IE1/c01001320/c01001320.g4tx"
+hair = "#8B6852"
+face = "#BD7339"
+iris = "#000000"
+skin = "#BD7339"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013450"  # Eartha Toughlove
-moves = [
-  { move = 0xB01D1B68, level = 26 },                        # Power Spike
-  { move = 0x2D9F7E76, level = 29 },                        # Breath Taker
-  { move = 0xC13F00CC, level = 50 },                        # Flower Power
-  { move = 0xA7157B91, level = 59 },                        # Power Shield
-]
+id = "eartha_toughlove"  # Eartha Toughlove
+
+[edit.moves]
+whk00830 = 26  # Power Spike
+whk01000 = 29  # Breath Taker
+whk00360 = 50  # Flower Power
+whk00020 = 59  # Power Shield
 
 [[edit.cards]]
-id = 0x2EDD0B03  # GK/MF · mountain
+id = "c04013450"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 192, technique = 180, pressure = 247, physical = 259, intelligence = 230, agility = 285, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013450"
+head = "_face/04_GO1/c04013450/c04013450.g4tx"
+hair = "#6E2E70"
+face = "#AC8864"
+iris = "#72C1C7"
+skin = "#AC8864"

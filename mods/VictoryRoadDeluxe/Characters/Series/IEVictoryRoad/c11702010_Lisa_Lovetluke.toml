@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702010"  # Lisa Lovetluke
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "lisa_lovetluke"  # Lisa Lovetluke
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whs00430 = 20  # Dark Tornado
+whs01190 = 30  # Mirage Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x4BF3378F  # FW/MF · forest
+id = "c11702010"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra Dupla[C]\\nPor cada colega «Místico» em 
 description.ja = "[CPASSIVE01]ダブルシャドウ[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重暗影[C]\\n场上每有1名「神秘」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重暗影[C]\\n場上每有1名「神秘」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702010"
+head = "_face/11_VICTORY/c11702010/c11702010.g4tx"
+hair = "#EA7470"
+face = "#F6C6A2"
+iris = "#8FDBDB"
+skin = "#F6C6A2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010170"  # Alex Gottlieb
-moves = [
-  { move = 0xE196F1D1, level = 12 },                        # Burning Bomb
-  { move = 0xD0A1DBC3, level = 21 },                        # Bungee Ball Burst
-  { move = 0x13D845C9, level = 41 },                        # Samba Strike
-  { move = 0xC8FD1C4B, level = 42 },                        # Holograb
-]
+id = "alex_gottlieb"  # Alex Gottlieb
+
+[edit.moves]
+who01160 = 12  # Burning Bomb
+who00990 = 21  # Bungee Ball Burst
+whs01090 = 41  # Samba Strike
+who01250 = 42  # Holograb
 
 [[edit.cards]]
-id = 0x08950484  # MF/FW · fire
+id = "c04010170"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 262, technique = 247, pressure = 262, physical = 135, intelligence = 266, agility = 140, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Domínio do ar[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010170"
+head = "_face/04_GO1/c04010170/c04010170.g4tx"
+hair = "#B3471A"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

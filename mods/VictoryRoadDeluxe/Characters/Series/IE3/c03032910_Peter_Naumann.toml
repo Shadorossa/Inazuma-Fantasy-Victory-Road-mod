@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032910"  # Peter Naumann
-moves = [
-  { move = 0x38094535, level = 4 },                         # Sub-Terfuge
-  { move = 0x61FB16FD, level = 28 },                        # Divine Arrows
-  { move = 0x60397CCA, level = 34 },                        # Cross Drive
-  { move = 0xA5777314, level = 49 },                        # Assault Shot
-]
+id = "peter_naumann"  # Peter Naumann
+
+[edit.moves]
+who00620 = 4  # Sub-Terfuge
+whs00310 = 28  # Divine Arrows
+whs00210 = 34  # Cross Drive
+whs00890 = 49  # Assault Shot
 
 [[edit.cards]]
-id = 0x45B257DF  # FW/MF · fire
+id = "c03032910"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cruz de ferro[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]鉄十字[C]\\n[CPASSIVE01]ブロッケンボーグ[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]铁十字[C]\\n[CPASSIVE01]布罗肯堡[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]鐵十字[C]\\n[CPASSIVE01]布洛肯要塞[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032910"
+head = "_face/03_IE3/c03032910/c03032910.g4tx"
+hair = "#BAB2A6"
+face = "#F1B67B"
+iris = "#637085"
+skin = "#F1B67B"

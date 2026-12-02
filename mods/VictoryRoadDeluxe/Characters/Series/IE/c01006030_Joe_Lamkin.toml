@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006030"  # Joe Lamkin
-moves = [
-  { move = 0x695A4A6F, level = 9 },                         # Magic
-  { move = 0x025FD09B, level = 21 },                        # Volcano Cut
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0xB4757AB8, level = 45 },                        # Divine Stamp
-]
+id = "joe_lamkin"  # Joe Lamkin
+
+[edit.moves]
+who00240 = 9  # Magic
+whd00340 = 21  # Volcano Cut
+who00290 = 30  # Aurora Dribble
+whd00190 = 45  # Divine Stamp
 
 [[edit.cards]]
-id = 0x2708F27C  # MF/DF · forest
+id = "c01006030"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 255, technique = 251, pressure = 174, physical = 189, intelligence = 208, agility = 180, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo sereno[C]\\nCusto de tensão [CPASSIVE01]-2%
 description.ja = "[CPASSIVE01]穏やかなリズム[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]平静节奏[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]平靜節奏[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006030"
+head = "_face/01_IE1/c01006030/c01006030.g4tx"
+hair = "#F9DCB4"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

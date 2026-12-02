@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037980"  # Amir Rika
-moves = [
-  { move = 0x3EC287DE, level = 5 },                         # Bubble Gum
-  { move = 0x13D845C9, level = 19 },                        # Samba Strike
-  { move = 0xA23AEC88, level = 33 },                        # Copy Cut
-  { move = 0x4FE09C7A, level = 41 },                        # Acrobatic Keep
-]
+id = "amir_rika"  # Amir Rika
+
+[edit.moves]
+who00320 = 5  # Bubble Gum
+whs01090 = 19  # Samba Strike
+whd01250 = 33  # Copy Cut
+who00870 = 41  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0xA3AE1CA4  # FW/MF · wind
+id = "c03037980"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 246, technique = 219, pressure = 186, physical = 167, intelligence = 192, agility = 193, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Domínio de bola do vento[C]\\nControlo [CPASSIVE0
 description.ja = "[CPASSIVE01]風のボールコントロール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037980"
+head = "_face/03_IE3/c03037980/c03037980.g4tx"
+hair = "#A38757"
+face = "#F8C89A"
+iris = "#738E11"
+skin = "#F8C89A"

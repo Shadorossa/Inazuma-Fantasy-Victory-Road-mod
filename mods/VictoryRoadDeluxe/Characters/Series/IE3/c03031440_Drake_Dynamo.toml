@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031440"  # Drake Dynamo
-moves = [
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0x67F17FA8, level = 36 },                        # Mega Quake
-]
+
+[edit.moves]
+whd00630 = 1  # Power Charge
+whd00210 = 13  # Blade Attack
+whd00690 = 30  # Zigzag Flame
+whd00200 = 36  # Mega Quake
 
 [[edit.cards]]
-id = 0x22A89F27  # DF/GK · wind
+id = "c03031440"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão do capitão[C]\\nSe estiver a ganhar:\\np
 description.ja = "[CPASSIVE01]キャプテンの重圧[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长压迫[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長壓迫[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031440"
+head = "_face/03_IE3/c03031440/c03031440.g4tx"
+hair = "#5D5651"
+face = "#835138"
+iris = "#000000"
+skin = "#835138"

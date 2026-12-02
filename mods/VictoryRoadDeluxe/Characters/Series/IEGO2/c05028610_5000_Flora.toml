@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028610_5000"  # Flora
-moves = [
-  { move = 0xAC1ACF1C, level = 1 },                         # Flower Plower
-  { move = 0xD262F964, level = 1 },                         # Format Disk
-  { move = 0x0D0B77EA, level = 30 },                        # Floral Fiesta
-  { move = 0xB0F8060A, level = 49 },                        # Ozone Flayer
-]
+
+[edit.moves]
+whs02150 = 1  # Flower Plower
+who01040 = 1  # Format Disk
+whd01090 = 30  # Floral Fiesta
+whd00790 = 49  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x3C3A5C1A  # FW/MF · wind
+id = "c05028610_5000"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 234, technique = 263, pressure = 204, physical = 143, intelligence = 204, agility = 177, freedom = 225 }
 cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028610_5000"
+head = "_face/05_GO2/c05028610/c05028610.g4tx"
+hair = "#6C7288"
+face = "#F0CFB0"
+iris = "#1A5D87"
+skin = "#EFCFB0"

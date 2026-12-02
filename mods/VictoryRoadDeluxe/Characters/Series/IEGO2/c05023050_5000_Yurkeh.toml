@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023050_5000"  # Yurkeh
-moves = [
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0x0CF4E55C, level = 6 },                         # Double Touch
-  { move = 0x8D5B6847, level = 21 },                        # Odin Sword
-  { move = 0xF4A1E0B0, level = 65 },                        # Entropic Arrows
-]
+
+[edit.moves]
+who00740 = 1  # Easy Breezy
+who00300 = 6  # Double Touch
+whs01070 = 21  # Odin Sword
+whs01620 = 65  # Entropic Arrows
 
 [[edit.cards]]
-id = 0x8C4FEF53  # MF/FW · forest
+id = "c05023050_5000"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 247, technique = 279, pressure = 216, physical = 181, intelligence = 254, agility = 208, freedom = 293 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023050_5000"
+head = "_face/05_GO2/c05023050/c05023050.g4tx"
+hair = "#8698DA"
+face = "#ECB890"
+iris = "#5C658E"
+skin = "#ECB890"

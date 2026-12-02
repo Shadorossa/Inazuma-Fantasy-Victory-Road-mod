@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032150"  # Ali Caiman
-moves = [
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x568262FA, level = 25 },                        # Dark Tornado
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-  { move = 0x71831119, level = 42 },                        # Foul Offence 2
-]
+id = "ali_caiman"  # Ali Caiman
+
+[edit.moves]
+who00410 = 1  # Warp Drive
+whs00430 = 25  # Dark Tornado
+whd00580 = 38  # Desert Blast
+who00350 = 42  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x2FCDC363  # FW/MF · wind
+id = "c03032150"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 331, control = 239, technique = 221, pressure = 198, physical = 178, intelligence = 207, agility = 198, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Jacaré veloz[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]俊足のカイマン[C]\\n「スピードスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]迅捷凯门鳄[C]\\n「速度型」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]迅捷凱門鱷[C]\\n「速度型」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032150"
+head = "_face/03_IE3/c03032150/c03032150.g4tx"
+hair = "#4D5957"
+face = "#AC8C75"
+iris = "#A7A841"
+skin = "#AC8C75"

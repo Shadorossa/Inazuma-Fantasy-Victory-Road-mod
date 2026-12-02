@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714100"  # Beatrice Estiletto
-moves = [
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "beatrice_estiletto"  # Beatrice Estiletto
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00200 = 20  # Heaven's Time
+who01060 = 30  # Easy Breezy Kid
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0x4B211A95  # MF/FW · wind
+id = "c11714100"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe do Céu Limpo[C]\\nQuando um colega de Vento
 description.ja = "[CPASSIVE01]青空のパス[C]\\n風属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]晴空传球[C]\\n风属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]晴空傳球[C]\\n風屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714100"
+head = "_face/11_VICTORY/c11714100/c11714100.g4tx"
+hair = "#3D6B8F"
+face = "#FFDCC9"
+iris = "#E9885D"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024080"  # Dora Delight
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x7A67325B, level = 44 },                        # Flame Dance
-  { move = 0xB2BEB853, level = 44 },                        # Whale Guard
-  { move = 0xF1EEF635, level = 56 },                        # The Hurricane
-]
+id = "dora_delight"  # Dora Delight
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00410 = 44  # Flame Dance
+whd00490 = 44  # Whale Guard
+whs01120 = 56  # The Hurricane
 
 [[edit.cards]]
-id = 0x25DDAAC1  # MF/FW · fire
+id = "c02024080"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brisa de verão[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]夏のそよ風[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]夏日微风[C]\\n场上每有1名火属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]夏日微風[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024080"
+head = "_face/02_IE2/c02024080/c02024080.g4tx"
+hair = "#ABDEDB"
+face = "#F8C89A"
+iris = "#599795"
+skin = "#F8C89A"

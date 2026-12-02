@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010680"  # Ron Flappibal
-moves = [
-  { move = 0x12E67CC1, level = 8 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0xA23AEC88, level = 16 },                        # Copy Cut
-  { move = 0xBAE3B7FE, level = 58 },                        # Stealth Step
-]
+id = "ron_flappibal"  # Ron Flappibal
+
+[edit.moves]
+who00710 = 8  # Future Eye
+whd00770 = 13  # Thief's Eye
+whd01250 = 16  # Copy Cut
+whd01340 = 58  # Stealth Step
 
 [[edit.cards]]
-id = 0x8A420ECE  # DF/MF · forest
+id = "c04010680"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010680"
+head = "_face/04_GO1/c04010680/c04010680.g4tx"
+hair = "#94B090"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050080"  # Hawke Al-Bazzar
-moves = [
-  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
-  { move = 0x10A0C298, level = 20 },                        # Warp Drive
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x28B0E96F, level = 38 },                        # Heavy Mettle
-]
+id = "hawke_al_bazzar"  # Hawke Al-Bazzar
+
+[edit.moves]
+whd01580 = 13  # Red Hot Shower
+who00410 = 20  # Warp Drive
+who00800 = 30  # Ball Lightning
+whd00270 = 38  # Heavy Mettle
 
 [[edit.cards]]
-id = 0xBCEFBEC8  # MF/GK · forest
+id = "c08050080"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Passe de falcão[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]鷹のパス[C]\\n[CPASSIVE01]アラブの火の鳥軍団[C]の味方がボール保持中：\\nコントロール[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]猎鹰传球[C]\\n[CPASSIVE01]阿拉伯火鸟军团[C]的队友持球时：控球[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]獵鷹傳球[C]\\n[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友持球時：控球[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050080"
+head = "_face/08_ORION/c08050080/c08050080.g4tx"
+hair = "#697078"
+face = "#8D6E5C"
+iris = "#5C3A2E"
+skin = "#8D6E5C"

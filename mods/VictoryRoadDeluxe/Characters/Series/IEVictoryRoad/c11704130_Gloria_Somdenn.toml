@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704130"  # Gloria Somdenn
-moves = [
-  { move = 0x50880BAF, level = 13 },                        # Frozen Steal
-  { move = 0x9349F1DA, level = 20 },                        # Zephyr Shot
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "gloria_somdenn"  # Gloria Somdenn
+
+[edit.moves]
+whd00520 = 13  # Frozen Steal
+whs01460 = 20  # Zephyr Shot
+whs01130 = 30  # Megalodon
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x5D6C60E6  # FW/DF · wind
+id = "c11704130"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute do Zéfiro[C]\\nQuando um adversário «Mura
 description.ja = "[CPASSIVE01]そよ風のシュート[C]\\n「壁」の相手がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]西风射门[C]\\n「铁壁」的对手持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]西風射門[C]\\n「鐵壁」的對手持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704130"
+head = "_face/11_VICTORY/c11704130/c11704130.g4tx"
+hair = "#616E9B"
+face = "#FECBB8"
+iris = "#539BB3"
+skin = "#FDCBB8"

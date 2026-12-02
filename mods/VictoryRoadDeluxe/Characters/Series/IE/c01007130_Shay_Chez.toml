@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007130"  # Shay Chez
-moves = [
-  { move = 0x6B1CF436, level = 10 },                        # Bewildered
-  { move = 0x166B0073, level = 17 },                        # Super Armadillo
-  { move = 0x322F0C40, level = 21 },                        # Spider Web
-  { move = 0x427719AC, level = 39 },                        # Gale Dash
-]
+id = "shay_chez"  # Shay Chez
+
+[edit.moves]
+who00140 = 10  # Bewildered
+who00110 = 17  # Super Armadillo
+whd00060 = 21  # Spider Web
+who00270 = 39  # Gale Dash
 
 [[edit.cards]]
-id = 0x9E76FF2E  # MF/DF · mountain
+id = "c01007130"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 247, technique = 248, pressure = 197, physical = 174, intelligence = 227, agility = 193, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha equilibrada[C]\\nPor cada colega «Cére
 description.ja = "[CPASSIVE01]均衡の小細工[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]均衡诡计[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]均衡詭計[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007130"
+head = "_face/01_IE1/c01007130/c01007130.g4tx"
+hair = "#F8D8AF"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

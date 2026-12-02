@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02020820"  # Baller
-moves = [
-  { move = 0xABA58912, level = 1 },                         # Ignited Steal
-  { move = 0xB13A6C3D, level = 38 },                        # Zigzag Flame
-  { move = 0x3B8D915B, level = 44 },                        # Meteor Shower
-  { move = 0x01DB04F5, level = 52 },                        # Defence Scan
-]
+id = "baller"  # Baller
+
+[edit.moves]
+whd00480 = 1  # Ignited Steal
+whd00690 = 38  # Zigzag Flame
+who00420 = 44  # Meteor Shower
+whd00140 = 52  # Defence Scan
 
 [[edit.cards]]
-id = 0x5E4384A4  # DF/MF · forest
+id = "c02020820"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 198, technique = 212, pressure = 238, physical = 238, intelligence = 292, agility = 197, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corta-fogo da equipa[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]チームの防火壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队防火墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊防火牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020820"
+head = "_face/02_IE2/c02020820/c02020820.g4tx"
+hair = "#73517F"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

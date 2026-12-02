@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080120"  # Switch
-moves = [
-  { move = 0xA0CABC03, level = 13 },                        # Cannonball
-  { move = 0xC6978232, level = 20 },                        # Dinosaur Roar
-  { move = 0x7EEA4EE9, level = 30 },                        # Blade Attack
-  { move = 0xACAC21CE, level = 30 },                        # Fake Ball
-]
+id = "switch"  # Switch
+
+[edit.moves]
+whs03080 = 13  # Cannonball
+whs01600 = 20  # Dinosaur Roar
+whd00210 = 30  # Blade Attack
+whd00080 = 30  # Fake Ball
 
 [[edit.cards]]
-id = 0xBF52F8C4  # FW/MF · mountain
+id = "c08080120"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 304, control = 224, technique = 181, pressure = 176, physical = 180, intelligence = 165, agility = 188, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rugido do dinossauro[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]恐竜の咆哮[C]\\n[CPASSIVE01]ネイビー・インベーダー[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]恐龙咆哮[C]\\n[CPASSIVE01]藏青入侵者[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]恐龍咆哮[C]\\n[CPASSIVE01]藏青入侵者[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080120"
+head = "_face/08_ORION/c08080120/c08080120.g4tx"
+hair = "#4F372A"
+face = "#FEDCB7"
+iris = "#E3432D"
+skin = "#FEDCB7"

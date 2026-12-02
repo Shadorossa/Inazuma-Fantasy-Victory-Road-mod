@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130020"  # Joan Asensi
+id = "joan_asensi"  # Joan Asensi
 birthday = { month = 1, day = 14 }
-moves = [
-  { move = 0x3F8BFBBA, level = 13 },                        # Double-Trouble
-  { move = 0xEE3E059F, level = 20 },                        # Celestial Smash
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0xBDAE2862, level = 38 },                        # Hellfire
-]
+
+[edit.moves]
+whs03160 = 13  # Double-Trouble
+whs01430 = 20  # Celestial Smash
+who00070 = 30  # Scorching Tackle
+whs00980 = 38  # Hellfire
 
 [[edit.cards]]
-id = 0xF45400AE  # FW/MF · fire
+id = "c07130020"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Golpe celestial[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]天の一撃[C]\\n[CPASSIVE01]無敵のジャイアント[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]天界一击[C]\\n[CPASSIVE01]无敌巨人[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]天界一擊[C]\\n[CPASSIVE01]無敵巨人[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130020"
+head = "_face/07_ARES/c07130020/c07130020.g4tx"
+hair = "#FFB9A0"
+face = "#BA835A"
+iris = "#9BB3EF"
+skin = "#BA835A"

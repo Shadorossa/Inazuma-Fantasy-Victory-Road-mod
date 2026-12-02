@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011260"  # Faulk Dansa
-moves = [
-  { move = 0xA23AEC88, level = 10 },                        # Copy Cut
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0xC324C788, level = 43 },                        # Blast Mine
-  { move = 0xD4222DDC, level = 46 },                        # Kabuki Break
-]
+id = "faulk_dansa"  # Faulk Dansa
+
+[edit.moves]
+whd01250 = 10  # Copy Cut
+whd00720 = 19  # Mystifying Mist
+who00780 = 43  # Blast Mine
+whs02600 = 46  # Kabuki Break
 
 [[edit.cards]]
-id = 0xAB74ECF9  # DF/MF · wind
+id = "c04011260"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011260"
+head = "_face/04_GO1/c04011260/c04011260.g4tx"
+hair = "#D3D1CF"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

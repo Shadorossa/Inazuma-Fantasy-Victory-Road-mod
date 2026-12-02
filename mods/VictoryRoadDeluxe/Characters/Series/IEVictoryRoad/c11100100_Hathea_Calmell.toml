@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100100"  # Hathea Calmell
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x46FA651E, level = 20 },                        # Water Veil
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x79224D8B, level = 38 },                        # Freeze Shot
-]
+id = "hathea_calmell"  # Hathea Calmell
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00470 = 20  # Water Veil
+who00290 = 30  # Aurora Dribble
+whs00200 = 38  # Freeze Shot
 
 [[edit.cards]]
-id = 0x2F7A476F  # MF/GK · forest
+id = "c11100100"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 230, technique = 234, pressure = 208, physical = 207, intelligence = 221, agility = 188, freedom = 232 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma Submersa para Todas[C]\\nTécnica [CPASSIVE0
 description.ja = "[CPASSIVE01]水底の静けさをみんなに[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]水下的宁静，人人共享[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]水下的寧靜，人人共享[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100100"
+head = "_face/11_VICTORY/c11100100/c11100100.g4tx"
+hair = "#3E5962"
+face = "#FEDACA"
+iris = "#D9A99E"
+skin = "#FFDBCB"

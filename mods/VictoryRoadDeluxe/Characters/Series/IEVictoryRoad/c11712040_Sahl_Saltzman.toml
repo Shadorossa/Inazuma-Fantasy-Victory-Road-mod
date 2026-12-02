@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712040"  # Sahl Saltzman
-moves = [
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "sahl_saltzman"  # Sahl Saltzman
+
+[edit.moves]
+who01000 = 20  # Plasma Cut
+who00790 = 30  # Criss-Cross
+whs02320 = 38  # No Future
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x0BE4EA7A  # MF/FW · fire
+id = "c11712040"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cintura de equipa[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]チームの腰[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队腰力[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊腰力[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712040"
+head = "_face/11_VICTORY/c11712040/c11712040.g4tx"
+hair = "#643351"
+face = "#FDC0A1"
+iris = "#4897B8"
+skin = "#FDC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010110"  # Buddy Arnolds
-moves = [
-  { move = 0xEBD03938, level = 7 },                         # Utter Gutsiness Catch
-  { move = 0x822B79EA, level = 14 },                        # Somersault Stamp
-  { move = 0xDBA0E5E3, level = 29 },                        # Gigant Wall
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "buddy_arnolds"  # Buddy Arnolds
+
+[edit.moves]
+whk00250 = 7  # Utter Gutsiness Catch
+whk00810 = 14  # Somersault Stamp
+whk00170 = 29  # Gigant Wall
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x5ECFA302  # GK/MF · forest
+id = "c04010110"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010110"
+head = "_face/04_GO1/c04010110/c04010110.g4tx"
+hair = "#675653"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

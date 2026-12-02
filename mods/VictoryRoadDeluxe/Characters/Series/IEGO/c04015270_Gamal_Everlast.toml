@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015270"  # Gamal Everlast
-moves = [
-  { move = 0x2A4E3349, level = 21 },                        # Heart Beat
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0xAF150D21, level = 49 },                        # Swallow Counter
-  { move = 0x7E2BE557, level = 70 },                        # Legendary Wolf
-]
+id = "gamal_everlast"  # Gamal Everlast
+
+[edit.moves]
+who00930 = 21  # Heart Beat
+who00780 = 39  # Blast Mine
+who01010 = 49  # Swallow Counter
+whs00600 = 70  # Legendary Wolf
 
 [[edit.cards]]
-id = 0x3D0D4AEF  # MF/FW · fire
+id = "c04015270"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Uivo noturno[C]\\nAo ganhar um duelo: remate [CPAS
 description.ja = "[CPASSIVE01]夜の遠吠え[C]\\nデュエル勝利時：キック[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]夜之嚎叫[C]\\n赢得对决时：踢力[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]夜之嚎叫[C]\\n贏得對決時：踢力[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015270"
+head = "_face/04_GO1/c04015270/c04015270.g4tx"
+hair = "#90574E"
+face = "#F6E5CB"
+iris = "#5B5593"
+skin = "#F6E5CB"

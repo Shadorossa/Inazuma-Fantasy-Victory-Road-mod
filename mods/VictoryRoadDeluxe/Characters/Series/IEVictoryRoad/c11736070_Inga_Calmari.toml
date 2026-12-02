@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736070"  # Inga Calmari
-moves = [
-  { move = 0xC324C788, level = 13 },                        # Blast Mine
-  { move = 0xC41097D5, level = 20 },                        # Acrobotics
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "inga_calmari"  # Inga Calmari
+
+[edit.moves]
+who00780 = 13  # Blast Mine
+whd01110 = 20  # Acrobotics
+who01030 = 38  # Sword of the King
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xD56B7D8E  # DF/MF · mountain
+id = "c11736070"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Massa do Penhasco[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]断崖の巨体[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖巨躯[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖巨軀[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736070"
+head = "_face/11_VICTORY/c11736070/c11736070.g4tx"
+hair = "#77BCC3"
+face = "#FEDACA"
+iris = "#CC293A"
+skin = "#FFDACA"

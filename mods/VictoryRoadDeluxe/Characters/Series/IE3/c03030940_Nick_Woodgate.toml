@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030940"  # Nick Woodgate
-moves = [
-  { move = 0x43B5739B, level = 1 },                         # Lightning Bolt
-  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
-  { move = 0x695A4A6F, level = 28 },                        # Magic
-  { move = 0x7FE98F60, level = 41 },                        # Ganymede Ray
-]
+id = "nick_woodgate"  # Nick Woodgate
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whs01140 = 20  # Paladin Strike
+who00240 = 28  # Magic
+whs00700 = 41  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x92CC6B11  # FW/MF · wind
+id = "c03030940"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Flecha da floresta de Sherwood[C]\\nPor cada coleg
 description.ja = "[CPASSIVE01]シャーウッドの矢[C]\\nピッチ上の林属性の味方1人につき：\\n[CR]パラディンストライク[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]舍伍德森林之箭[C]\\n场上每有1名林属性的队友：[CR]圣骑士强袭[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]舍伍德森林之箭[C]\\n場上每有1名林屬性的隊友：[CR]聖騎士強襲[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030940"
+head = "_face/03_IE3/c03030940/c03030940.g4tx"
+hair = "#897647"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

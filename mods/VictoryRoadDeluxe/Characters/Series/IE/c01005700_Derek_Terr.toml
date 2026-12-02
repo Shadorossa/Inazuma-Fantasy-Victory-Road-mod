@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005700"  # Derek Terr
-moves = [
-  { move = 0xAC6D8A70, level = 20 },                        # Rainbow Arc
-  { move = 0x10A0C298, level = 31 },                        # Warp Drive
-  { move = 0x5FE1545F, level = 47 },                        # Flame Veil
-  { move = 0x65766A4F, level = 55 },                        # Meteor Blade
-]
+id = "derek_terr"  # Derek Terr
+
+[edit.moves]
+whs00490 = 20  # Rainbow Arc
+who00410 = 31  # Warp Drive
+who00460 = 47  # Flame Veil
+whs00510 = 55  # Meteor Blade
 
 [[edit.cards]]
-id = 0x1BDF18D4  # FW/MF · fire
+id = "c01005700"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 223, technique = 161, pressure = 239, physical = 155, intelligence = 169, agility = 171, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada ardente[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]燃える爪撃[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]炽热爪击[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱爪擊[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005700"
+head = "_face/01_IE1/c01005700/c01005700.g4tx"
+hair = "#9AC1BE"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721050"  # Damian Stonewell
-moves = [
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "damian_stonewell"  # Damian Stonewell
+
+[edit.moves]
+whs01560 = 13  # Optimal Trajectory
+who00010 = 20  # Clone Faker
+who00630 = 30  # Ultra Moon
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x47EA0E05  # MF/FW · forest
+id = "c11721050"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Linha de passe limpa[C]\\nControlo [CPASSIVE01]+3%
 description.ja = "[CPASSIVE01]きれいなパスライン[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]干净的传球线[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]乾淨的傳球線[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721050"
+head = "_face/11_VICTORY/c11721050/c11721050.g4tx"
+hair = "#2EB3A2"
+face = "#F2C5A6"
+iris = "#CAD964"
+skin = "#EFC5A5"

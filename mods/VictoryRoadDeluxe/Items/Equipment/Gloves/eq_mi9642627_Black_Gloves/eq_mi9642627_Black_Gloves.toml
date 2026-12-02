@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 329E0E95 ブラックグローブ, GO/Chrono Stone/Galaxy
+id = "black_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9642627"
+icon_png = "eq_mi9642627_Black_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes templarios"
+name.en = "Black gloves"
+name.fr = "Gants Chevaliers"
+name.de = "Templer-Handschuhe"
+name.it = "Guanti Cavalieri"
+name.pt = "Luvas Templárias"
+name.ja = "ブラックグローブ"
+name.zh_hans = "黑暗骑士手套"
+name.zh_hant = "黑暗騎士手套"
+description.es = "Los guantes de los Templarios irradian\nun aura oscura."
+description.en = "Though not actually black, the Order of\nBlack Templars' gloves have a dark aura."
+description.fr = "Les gants des Chevaliers noirs n'ont de\nnoir que l'aura qui en émane."
+description.de = "Tiefdunkelnachtschwarz... sind sie nicht,\naber dafür auf die Templer zugeschnitten."
+description.it = "Guanti dell'Ordine dei Cavalieri Oscuri.\nDi oscuro sembrano avere solo l'aura."
+description.pt = "Apesar de não serem realmente pretas, as luvas\ndos Templários Negros têm uma aura sombria."
+description.ja = "黒くはないが、黒き騎士団の\nグローブは暗いオーラを放つ。"
+description.zh_hans = "虽然并不是黑色，\n黑暗骑士团的手套却散发着暗黑气息。"
+description.zh_hant = "雖然並不是黑色，\n黑暗騎士團的手套卻散發著暗黑氣息。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 1.0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.black_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.black_gloves"
+price = 1
+currency = "tk_bb000001"

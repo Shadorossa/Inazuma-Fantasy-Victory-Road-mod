@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050130"  # Aysen DeMacon
-moves = [
-  { move = 0x57BEB7B1, level = 13 },                        # Endeavor Rush
-  { move = 0x8F1F3A5D, level = 20 },                        # Sniper Shot
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0xDBFD9CFE, level = 38 },                        # Big Ball Trick
-]
+id = "aysen_demacon"  # Aysen DeMacon
+
+[edit.moves]
+who10040 = 13  # Endeavor Rush
+whs10080 = 20  # Sniper Shot
+whs00270 = 30  # Utter Gutsiness Bat
+who00690 = 38  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x07EB4879  # FW/GK · mountain
+id = "c11050130"  # FW/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 224, technique = 193, pressure = 197, physical = 231, intelligence = 182, agility = 194, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Orgulho da casa[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]屋敷の誇り[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]家族之傲[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]家族之傲[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050130"
+head = "_face/11_VICTORY/c11050130/c11050130.g4tx"
+hair = "#C7C88F"
+face = "#F6C6A2"
+iris = "#6D6C4D"
+skin = "#F5C6A2"

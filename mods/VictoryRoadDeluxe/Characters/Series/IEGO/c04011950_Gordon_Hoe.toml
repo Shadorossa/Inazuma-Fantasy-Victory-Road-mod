@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011950"  # Gordon Hoe
-moves = [
-  { move = 0x62BE692D, level = 20 },                        # Whirlwind Force
-  { move = 0xBBA44137, level = 22 },                        # Great Wall
-  { move = 0x322F0C40, level = 38 },                        # Spider Web
-  { move = 0xDD0BA694, level = 48 },                        # Okehazama Ravine
-]
+id = "gordon_hoe"  # Gordon Hoe
+
+[edit.moves]
+whd00500 = 20  # Whirlwind Force
+whd00890 = 22  # Great Wall
+whd00060 = 38  # Spider Web
+whd01100 = 48  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x8C0C50DB  # DF/MF · mountain
+id = "c04011950"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Drenagem[C]\\nAo ganhar um duelo: tensão da equip
 description.ja = "[CPASSIVE01]吸い取り[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]汲取[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]汲取[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011950"
+head = "_face/04_GO1/c04011950/c04011950.g4tx"
+hair = "#625545"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

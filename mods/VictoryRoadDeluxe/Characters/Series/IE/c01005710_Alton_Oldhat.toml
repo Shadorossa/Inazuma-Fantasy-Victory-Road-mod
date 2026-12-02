@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005710"  # Alton Oldhat
-moves = [
-  { move = 0x3D4653B0, level = 10 },                        # Poison Fog
-  { move = 0x592A96B4, level = 27 },                        # Afterimage
-  { move = 0x2D3E5454, level = 45 },                        # Clone Shot
-  { move = 0x70417B2E, level = 57 },                        # Deceptor Dribble
-]
+id = "alton_oldhat"  # Alton Oldhat
+
+[edit.moves]
+who00120 = 10  # Poison Fog
+who00160 = 27  # Afterimage
+whs00160 = 45  # Clone Shot
+who00250 = 57  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x02C42995  # MF/FW · mountain
+id = "c01005710"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 239, technique = 217, pressure = 135, physical = 208, intelligence = 157, agility = 169, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pontaria certeira[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]的確な狙い[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]精确准星[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]精確準星[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005710"
+head = "_face/01_IE1/c01005710/c01005710.g4tx"
+hair = "#B89D9D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

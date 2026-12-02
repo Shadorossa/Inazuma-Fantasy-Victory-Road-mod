@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000020"  # Subaru Honda
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0xF6E75EE9, level = 14 },                        # Headbanger
-  { move = 0x3663DB4C, level = 14 },                        # Utter Gutsiness Bat
-  { move = 0x414BA9BD, level = 37 },                        # Pincer Pinch
-]
+id = "subaru_honda"  # Subaru Honda
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whs01520 = 14  # Headbanger
+whs00270 = 14  # Utter Gutsiness Bat
+whd00830 = 37  # Pincer Pinch
 
 [[edit.cards]]
-id = 0x4940B346  # DF/FW · fire
+id = "c04000020"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 213, technique = 176, pressure = 190, physical = 243, intelligence = 240, agility = 200, freedom = 293 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Trem a todo vapor[C]\\nQuando um adversário de [C
 description.ja = "[CPASSIVE01]全速力の機関車[C]\\n[CPASSIVE01]帝国学園[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]全速列车[C]\\n[CPASSIVE01]帝国[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]全速列車[C]\\n[CPASSIVE01]帝國[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000020"
+head = "_face/04_GO1/c04000020/c04000020.g4tx"
+hair = "#2A3843"
+face = "#D89659"
+iris = "#000000"
+skin = "#D79558"

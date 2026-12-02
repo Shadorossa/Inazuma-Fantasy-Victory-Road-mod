@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032810"  # Phobos Quasar
+id = "phobos_quasar"  # Phobos Quasar
 moves = [
-  { move = 0xFFD91151, level = 8 },                         # Goal Gobbler
-  { move = 0xF5C2A0A5, level = 30 },                        # Capoeira Grab
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-  { move = 0x9AF2229C, level = 56 },                        # Gravity Point
+  { move = "whk01290", level = 8 },                         # Goal Gobbler
+  { move = "whk00640", level = 30 },                        # Capoeira Grab
+  { move = "whk00230", level = 38 },                        # Infinite Wall
+  { move = "whk00900", level = 56 },                        # Gravity Point
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x53672EC2, level = 20 },                        # wsk000300
+  { move = "wsk000300", level = 20 },                        # wsk000300
 ]
 
 [[edit.cards]]
-id = 0x1648124F  # GK/DF · mountain
+id = "c06032810"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 225, technique = 177, pressure = 232, physical = 267, intelligence = 258, agility = 279, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ponto de gravidade[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]重力ポイント[C]\\nピッチ上の[CPASSIVE01]イクサルフリート[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]引力点[C]\\n场上每有1名[CPASSIVE01]伊库萨尔方舟[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]引力點[C]\\n場上每有1名[CPASSIVE01]伊庫薩爾方舟[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032810"
+head = "_face/06_GO3/c06032810/c06032810.g4tx"
+hair = "#D8E8FE"
+face = "#E7E7E7"
+iris = "#B81E1E"
+skin = "#E7E7E7"

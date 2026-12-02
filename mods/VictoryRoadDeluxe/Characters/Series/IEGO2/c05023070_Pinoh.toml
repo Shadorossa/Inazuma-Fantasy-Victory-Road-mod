@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023070"  # Pinoh
-moves = [
-  { move = 0xF94FAAA7, level = 11 },                        # Decoy Deploy
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x44BCDB47, level = 59 },                        # Pyroclastic
-]
+id = "pinoh"  # Pinoh
+
+[edit.moves]
+who01070 = 11  # Decoy Deploy
+whs01530 = 20  # Warhead
+who00810 = 30  # Dance on Air
+who00770 = 59  # Pyroclastic
 
 [[edit.cards]]
-id = 0xFA35B039  # MF/FW · fire
+id = "c05023070"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Isca ardente[C]\\nCom um colega «Ilusionista» em
 description.ja = "[CPASSIVE01]燃えるおとり[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]炽热诱饵[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱誘餌[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023070"
+head = "_face/05_GO2/c05023070/c05023070.g4tx"
+hair = "#F17470"
+face = "#FFE1B2"
+iris = "#826073"
+skin = "#FFE1B2"

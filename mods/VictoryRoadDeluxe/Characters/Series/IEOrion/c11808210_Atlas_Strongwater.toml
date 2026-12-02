@@ -1,15 +1,27 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11808210"
 birthday = { month = 11, day = 30 }
 
 [[edit.cards]]
-id = 0xD69CB150
-moves = [
-    { move = 0xC0A013E6, level = 13 },                      # Liar Shot
-    { move = 0x3EC287DE, level = 20 },                      # Bubble Gum
-    { move = 0xBA221C40, level = 30 },                      # Dragon's Tail
-    { move = 0x62BE692D, level = 38 },                      # Whirlwind Force
-  ]
+id = "c11808210"
+
+[edit.cards.moves]
+who00580 = 13  # Liar Shot
+who00320 = 20  # Bubble Gum
+whs01750 = 30  # Dragon's Tail
+whd00500 = 38  # Whirlwind Force
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808210"
+head = "_face/11_VICTORY/c11808210/c11808210.g4tx"
+hair = "#4B766D"
+face = "#FDC7A1"
+iris = "#6694AC"
+skin = "#FCC7A1"

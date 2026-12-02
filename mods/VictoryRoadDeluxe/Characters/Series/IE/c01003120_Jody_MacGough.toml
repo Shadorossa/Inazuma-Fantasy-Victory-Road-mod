@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003120"  # Jody MacGough
-moves = [
-  { move = 0x55C71D2A, level = 13 },                        # About Face
-  { move = 0x3663DB4C, level = 25 },                        # Utter Gutsiness Bat
-  { move = 0x36A270F2, level = 43 },                        # Rolling Slide
-  { move = 0x5506B694, level = 50 },                        # Utter Gutsiness Club
-]
+id = "jody_macgough"  # Jody MacGough
+
+[edit.moves]
+whd00220 = 13  # About Face
+whs00270 = 25  # Utter Gutsiness Bat
+whd00660 = 43  # Rolling Slide
+whs00630 = 50  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0x080F5938  # DF/FW · mountain
+id = "c01003120"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Presa teimosa[C]\\nPor cada colega «Fera» em cam
 description.ja = "[CPASSIVE01]頑固な牙[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]固执獠牙[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]固執獠牙[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003120"
+head = "_face/01_IE1/c01003120/c01003120.g4tx"
+hair = "#A58684"
+face = "#E7B06F"
+iris = "#4A3A2A"
+skin = "#E7B06F"

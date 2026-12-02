@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732100"  # Rondo Harmond
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "rondo_harmond"  # Rondo Harmond
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+whk00470 = 20  # Majin the Hand
+whk01030 = 30  # Gyro-Blocker
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x148A1629  # GK/DF · forest
+id = "c11732100"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão do Maestro[C]\\nPor cada colega «Místico» 
 description.ja = "[CPASSIVE01]指揮者の手[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]指挥之手[C]\\n场上每有1名「神秘」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]指揮之手[C]\\n場上每有1名「神秘」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732100"
+head = "_face/11_VICTORY/c11732100/c11732100.g4tx"
+hair = "#C5BB76"
+face = "#F6C6A2"
+iris = "#CA7979"
+skin = "#F6C6A2"

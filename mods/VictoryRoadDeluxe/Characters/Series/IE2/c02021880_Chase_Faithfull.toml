@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021880"  # Chase Faithfull
-moves = [
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x316A7390, level = 25 },                        # Land Dragon
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0x5B6C28ED, level = 60 },                        # Invisible Fake
-]
+id = "chase_faithfull"  # Chase Faithfull
+
+[edit.moves]
+who00140 = 1  # Bewildered
+whs00670 = 25  # Land Dragon
+whd00590 = 50  # Am-Bush
+who00260 = 60  # Invisible Fake
 
 [[edit.cards]]
-id = 0x1C100B4B  # MF/DF · mountain
+id = "c02021880"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fé partilhada[C]\\nTécnica [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]分かち合う信念[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共同的信念[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共同的信念[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021880"
+head = "_face/02_IE2/c02021880/c02021880.g4tx"
+hair = "#81739C"
+face = "#C9956B"
+iris = "#BFAF91"
+skin = "#C9956B"

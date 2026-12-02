@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737040"  # Calix Virtus
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0xF5C2A0A5, level = 20 },                        # Capoeira Grab
-  { move = 0x62DEE8B1, level = 30 },                        # Jumping Whack
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-]
+id = "calix_virtus"  # Calix Virtus
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+whk00640 = 20  # Capoeira Grab
+whk01070 = 30  # Jumping Whack
+whk00870 = 38  # Snakebite
 
 [[edit.cards]]
-id = 0x46FA4928  # GK/DF · mountain
+id = "c11737040"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Grande Muralha Virtual[C]\\nPor cada colega «Fera
 description.ja = "[CPASSIVE01]巨大バーチャルウォール[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CR]ビバ！万里の長城[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]虚拟长城[C]\\n场上每有1名「野兽」的队友：\\n[CR]万岁！万里长城[C]的威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]虛擬長城[C]\\n場上每有1名「野獸」的隊友：\\n[CR]萬里長城萬里長[C]的威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737040"
+head = "_face/11_VICTORY/c11737040/c11737040.g4tx"
+hair = "#3F4B3F"
+face = "#FED7AC"
+iris = "#AC3A78"
+skin = "#FED7AC"

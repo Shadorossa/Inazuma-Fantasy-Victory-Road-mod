@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025210"  # Callie Graffy
-moves = [
-  { move = 0x695A4A6F, level = 18 },                        # Magic
-  { move = 0x2FB941B3, level = 32 },                        # Stone Prison
-  { move = 0x6DD736DD, level = 45 },                        # Ribbon Shower
-  { move = 0xBDAE2862, level = 59 },                        # Hellfire
-]
+id = "callie_graffy"  # Callie Graffy
+
+[edit.moves]
+who00240 = 18  # Magic
+whd00670 = 32  # Stone Prison
+who00440 = 45  # Ribbon Shower
+whs00980 = 59  # Hellfire
 
 [[edit.cards]]
-id = 0x4F27A283  # DF/MF · fire
+id = "c02025210"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 173, technique = 155, pressure = 258, physical = 251, intelligence = 252, agility = 217, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro aceso[C]\\nPor cada colega de Fogo em campo:\
 description.ja = "[CPASSIVE01]燃え立つ壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]燃起之墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]燃起之牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025210"
+head = "_face/02_IE2/c02025210/c02025210.g4tx"
+hair = "#CD677E"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

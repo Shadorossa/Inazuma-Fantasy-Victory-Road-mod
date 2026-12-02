@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11801010"  # David Evans
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
-  { move = 0xF2CB0879, level = 36 },                        # Mugen the Hand
-  { move = 0xB8C5883B, level = 62 },                        # God Hand X
-]
+
+[edit.moves]
+whk00010 = 1  # God Hand
+whk00510 = 30  # Hammer of Fury
+whk00240 = 36  # Mugen the Hand
+whk00530 = 62  # God Hand X
 
 [[edit.cards]]
-id = 0xA8102AB4  # GK/DF · mountain
+id = "c11801010"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 211, technique = 208, pressure = 198, physical = 255, intelligence = 207, agility = 240, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Herança do guarda-redes[C]\\nPor cada colega com 
 description.ja = "[CPASSIVE01]ゴールキーパーの遺産[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]门将的传承[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]击球[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]門將的傳承[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801010"
+head = "_face/11_VICTORY/c11801010/c11801010.g4tx"
+hair = "#5D4135"
+face = "#CE9754"
+iris = "#946232"
+skin = "#CE9754"

@@ -3,7 +3,7 @@
 -- button guide (the guide this screen writes, as the bank does), the bank's tab bar, sort bar, list base with a grid of
 -- the bank's own list cards, its scroll bar and its bottom row. The pictures are the screen art roles of screen
 -- `card_box` (Interface/Menus/ScreenArt/card_box: the bank's own sprites). A opens the sheet of one card, read from its stored
--- record. Only the commands of Framework/Scripts/card_box.lua: no rule lives here; layout, tabs, sorts and sounds are VRFW's options.toml [config.card_box.menu].
+-- record. Only the commands of Characters/Bank/Scripts/card_box.lua: no rule lives here; layout, tabs, sorts and sounds are VRFW's options.toml [config.card_box.menu].
 INCLUDE("LUA_PROG_BASE")
 INCLUDE("LUA_SAVEDATA_MANAGEMENT_MENU_INC")
 
@@ -25,7 +25,7 @@ local FALLBACK = {
 }
 local FALLBACK_ANY = {"square", {1, 1, 1}}
 
--- The text rows the screen reads (mods/VRFW/Framework/Texts/card_box.toml).
+-- The text rows the screen reads (mods/VRFW/Characters/Bank/Texts/card_box.toml).
 local T = {
   TITLE = "vrfw_card_box_title", HIDDEN = "vrfw_card_box_hidden", CARD = "vrfw_card_box_card",
   POSITION = "vrfw_card_box_position", NO_MATCH = "vrfw_card_box_no_match", SEARCH = "vrfw_card_box_search",

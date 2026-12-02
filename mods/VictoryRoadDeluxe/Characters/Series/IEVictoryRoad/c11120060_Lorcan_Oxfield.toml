@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120060"  # Lorcan Oxfield
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-]
+id = "lorcan_oxfield"  # Lorcan Oxfield
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who00110 = 20  # Super Armadillo
+whd00850 = 30  # Jumbo Sandwich
+whs01070 = 38  # Odin Sword
 
 [[edit.cards]]
-id = 0x0222D9BE  # MF/FW · mountain
+id = "c11120060"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Força de boi[C]\\nFísico [CPASSIVE01]+3%[C] para
 description.ja = "[CPASSIVE01]牛の力[C]\\n山属性のMFの味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]蛮牛之力[C]\\n所有山属性的中场的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]蠻牛之力[C]\\n所有山屬性的中場的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120060"
+head = "_face/11_VICTORY/c11120060/c11120060.g4tx"
+hair = "#625161"
+face = "#DCA28A"
+iris = "#36252F"
+skin = "#DCA28A"

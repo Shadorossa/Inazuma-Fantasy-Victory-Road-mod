@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037410_5100"  # Millie Moonlight
-moves = [
-  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x2296A01A, level = 21 },                        # Southern Cross
-  { move = 0x4683AADF, level = 60 },                        # Space Penguin
-]
+
+[edit.moves]
+whs00140 = 1  # Comet Shot
+who00090 = 7  # Rodeo Clown
+who00430 = 21  # Southern Cross
+whs00820 = 60  # Space Penguin
 
 [[edit.cards]]
-id = 0x3838474F  # FW/MF · forest
+id = "c06037410_5100"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 360, control = 220, technique = 261, pressure = 181, physical = 153, intelligence = 182, agility = 184, freedom = 225 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037410_5100"
+head = "_face/06_GO3/c06037410/c06037410.g4tx"
+hair = "#BA9A85"
+face = "#F8C89A"
+iris = "#86645B"
+skin = "#F8C89A"

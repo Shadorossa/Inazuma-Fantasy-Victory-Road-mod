@@ -1,71 +1,55 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Lord Ananta (Kaira, Shadowside form of Yo-kai Watch 4: y01690000): forward, wind, on the retail tall c000301 skeleton,
 # wearing his own outfit (Characters/Series/IEYokaiWatch/c90780000_Lord_Ananta/Kits/lord_ananta_outfit.toml; force_kit 1: no team kit replaces it). Stats: Suzaku's card total, kick-led.
 [[add]]
 id = "lord_ananta"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 216
-name.ja = "蛇王カイラ"
-name.en = "Lord Ananta"
-name.es = "Lord Ananta"
-name.fr = "Lord Ananta"
-name.de = "Lord Ananta"
-name.it = "Lord Ananta"
-name.pt = "Lord Ananta"
-name.zh_hans = "蛇王凯拉"
-name.zh_hant = "蛇王凱拉"
-short.ja = "カイラ"
-short.en = "Ananta"
-short.es = "Ananta"
-short.fr = "Ananta"
-short.de = "Ananta"
-short.it = "Ananta"
-short.pt = "Ananta"
-short.zh_hans = "凯拉"
-short.zh_hant = "凱拉"
+name = { all = "Lord Ananta", ja = "蛇王カイラ", zh_hans = "蛇王凯拉", zh_hant = "蛇王凱拉" }
+short = { all = "Ananta", ja = "カイラ", zh_hans = "凯拉", zh_hant = "凱拉" }
 upper = "LORD ANANTA"
-description.ja = "[妖魔界/ようまかい]を[狙/ねら]う[蛇王/じゃおう]の\nシャドウサイドの[姿/すがた]。"
-description.en = "The Shadowside form of the serpent\nking who covets the Yo-kai world."
-description.es = "La forma Shadowside del rey serpiente\nque codicia el mundo yo-kai."
-description.fr = "La forme Shadowside du roi serpent\nqui convoite le monde yo-kai."
-description.de = "Die Shadowside-Form des Schlangenkönigs,\nder die Yo-kai-Welt begehrt."
-description.it = "La forma Shadowside del re serpente\nche brama il mondo yo-kai."
-description.pt = "A forma Shadowside do rei serpente\nque cobiça o mundo yo-kai."
-description.zh_hans = "觊觎妖魔界的蛇王\n的影之姿态。"
-description.zh_hant = "覬覦妖魔界的蛇王\n的影之姿態。"
+description = { all = """
+The Shadowside form of the serpent
+king who covets the Yo-kai world.""", es = """
+La forma Shadowside del rey serpiente
+que codicia el mundo yo-kai.""", fr = """
+La forme Shadowside du roi serpent
+qui convoite le monde yo-kai.""", de = """
+Die Shadowside-Form des Schlangenkönigs,
+der die Yo-kai-Welt begehrt.""", it = """
+La forma Shadowside del re serpente
+che brama il mondo yo-kai.""", pt = """
+A forma Shadowside do rei serpente
+que cobiça o mundo yo-kai.""", ja = """
+[妖魔界/ようまかい]を[狙/ねら]う[蛇王/じゃおう]の
+シャドウサイドの[姿/すがた]。""", zh_hans = """
+觊觎妖魔界的蛇王
+的影之姿态。""", zh_hant = """
+覬覦妖魔界的蛇王
+的影之姿態。""" }
+team = 0
 
 [add.base_row]
-id = 0x14F79BF7  # crc32("c90780000")
-name = "c90780000"
-name_text = 0x0D7656F5  # crc32("c90780000_name")
-short_name_text = 0xABCF662C  # crc32("c90780000_short")
-upper_name_text = 0x4AB82912  # crc32("c90780000_upper")
-description_text = 0xFAC607CE  # crc32("c90780000_description")
-model = 0xF3728457
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 sort_order = 152  # Yo-kai Watch 4 Ukiukipedia No. 152 (Yo-kai list): the album lists the Yo-kai Watch tab by it
 
 [add.new_model]
-id = 0xF3728457  # crc32("c90780000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0x88FD2341  # crc32("c90780000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+body = "c90780000_body"  # crc32("c90780000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90780000/c90780000.g4md"
-clothes = 0x9AE79EB2  # crc32("u90780000_10"), his outfit, Characters/Series/IEYokaiWatch/c90780000_Lord_Ananta/Kits/lord_ananta_outfit.toml
-skin_color = 0xF4E1CBFF  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+clothes = "u90780000_10"  # crc32("u90780000_10"), his outfit, Characters/Series/IEYokaiWatch/c90780000_Lord_Ananta/Kits/lord_ananta_outfit.toml
+skin_color = "#F4E1CB"  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0x4541B020  # crc32("c90780000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 216
 element = "wind"
 position = "fw"
@@ -78,3 +62,20 @@ moves = [
     { move = "whs02810", level = 38 },                    # Polar Pike (shot, wind, 540)
     { move = "whs02590", level = 60 },                    # Stargazer (shot, wind, 640)
   ]
+
+# Lord Ananta's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them
+# (measured by the rip_humanoid build): his blue hair is the hair colour (its most common texel), his pale skin the face and
+# body skin, and his blue eyes the iris.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90780000"
+head = "_face/90_FANTASY/c90780000/c90780000.g4tx"
+hair = "#546B99"
+face = "#F4E1CB"
+iris = "#4492FF"
+skin = "#F4E1CB"
+zones = { face = "c90780000_face.png", hair = "c90780000_hair.png" }

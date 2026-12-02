@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039110"  # Schemer Guile
-moves = [
-  { move = 0xC4D13C6B, level = 1 },                         # Katana Kick
-  { move = 0x62BE692D, level = 8 },                         # Whirlwind Force
-  { move = 0xE35B59DB, level = 45 },                        # Twin Sun Smash
-  { move = 0xCB79C825, level = 59 },                        # In-Line Stampede
-]
+id = "schemer_guile"  # Schemer Guile
+
+[edit.moves]
+whs01500 = 1  # Katana Kick
+whd00500 = 8  # Whirlwind Force
+whs02120 = 45  # Twin Sun Smash
+who01050 = 59  # In-Line Stampede
 
 [[edit.cards]]
-id = 0xCE98AEC1  # FW/MF · forest
+id = "c06039110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 290, technique = 215, pressure = 174, physical = 204, intelligence = 230, agility = 216, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Intriga de bastidores[C]\\nQuando um colega «Ilus
 description.ja = "[CPASSIVE01]舞台裏の陰謀[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nテクニック[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]幕后阴谋[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：技术[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]幕後陰謀[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：技術[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039110"
+head = "_face/06_GO3/c06039110/c06039110.g4tx"
+hair = "#9590A6"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

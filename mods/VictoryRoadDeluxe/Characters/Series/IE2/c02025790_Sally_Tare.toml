@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025790"  # Sally Tare
-moves = [
-  { move = 0x4B142F09, level = 14 },                        # Teleport Shot
-  { move = 0x55C71D2A, level = 22 },                        # About Face
-  { move = 0x6C6C932B, level = 35 },                        # Megaton Head
-  { move = 0x5B6C28ED, level = 48 },                        # Invisible Fake
-]
+id = "sally_tare"  # Sally Tare
+
+[edit.moves]
+whs00220 = 14  # Teleport Shot
+whd00220 = 22  # About Face
+whs00910 = 35  # Megaton Head
+who00260 = 48  # Invisible Fake
 
 [[edit.cards]]
-id = 0x8135EA60  # MF/DF · wind
+id = "c02025790"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso do cata-vento[C]\\nQuando um colega da sua p
 description.ja = "[CPASSIVE01]風見鶏の鼓動[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]风向标脉动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]風向標脈動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025790"
+head = "_face/02_IE2/c02025790/c02025790.g4tx"
+hair = "#548073"
+face = "#F8C89A"
+iris = "#B93A74"
+skin = "#F8C89A"

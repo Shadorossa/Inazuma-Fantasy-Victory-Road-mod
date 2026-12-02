@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004160"  # Tarquin Orchards
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0xE8F5C774, level = 7 },                         # Megalodon
-  { move = 0xA2FB4736, level = 19 },                        # Flying Fish
-  { move = 0x6A66FA7E, level = 38 },                        # Killer Whale
-]
+id = "tarquin_orchards"  # Tarquin Orchards
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01130 = 7  # Megalodon
+whs01640 = 19  # Flying Fish
+whd00800 = 38  # Killer Whale
 
 [[edit.cards]]
-id = 0xA38C8B22  # FW/DF · wind
+id = "c04004160"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tubarão-de-areia[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]砂ザメ[C]\\nピッチ上の[CPASSIVE01]青葉学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙鲨[C]\\n场上每有1名[CPASSIVE01]青叶学园[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙鯊[C]\\n場上每有1名[CPASSIVE01]青葉學園[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004160"
+head = "_face/04_GO1/c04004160/c04004160.g4tx"
+hair = "#195476"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#E7AE6A"

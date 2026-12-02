@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070010"  # Joseph King
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0xBD8A9EBE, level = 1 },                         # Infinite Wall
-  { move = 0xA6D711A6, level = 13 },                        # Full Power Shield
-  { move = 0xE24F5CA2, level = 20 },                        # Savage Beast Fang
-  { move = 0xA7157B91, level = 30 },                        # Power Shield
-]
 VRFW.MoveGrades = [
   { Move = 0xBD8A9EBE, Grade = 2 },                         # Infinite Wall
 ]
 
+[edit.moves]
+whk00230 = 1  # Infinite Wall
+whk00120 = 13  # Full Power Shield
+whk01480 = 20  # Savage Beast Fang
+whk00020 = 30  # Power Shield
+
 [[edit.cards]]
-id = 0xE1A52608  # GK/MF · fire
+id = "c07070010"  # GK/MF · fire
 growth = "normal"
 stats = { kick = 177, control = 194, technique = 193, pressure = 239, physical = 252, intelligence = 212, agility = 261, freedom = 305 }
 cells = { rogue_rarity = 5 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Orgulho de guarda-redes[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]キーパーの誇り[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]门将的骄傲[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]門將的驕傲[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070010"
+head = "_face/07_ARES/c07070010/c07070010.g4tx"
+hair = "#823C08"
+face = "#FDC7A1"
+iris = "#45575B"
+skin = "#FCC7A1"

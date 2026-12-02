@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001940"  # Harry Closs
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x00196EC2, level = 45 },                        # Earthquake
-  { move = 0x750E6DAB, level = 53 },                        # Matador Feint
-  { move = 0x67F17FA8, level = 58 },                        # Mega Quake
-]
+id = "harry_closs"  # Harry Closs
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00040 = 45  # Earthquake
+who00550 = 53  # Matador Feint
+whd00200 = 58  # Mega Quake
 
 [[edit.cards]]
-id = 0xFA4F678D  # DF/MF · fire
+id = "c01001940"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 203, technique = 219, pressure = 251, physical = 212, intelligence = 312, agility = 208, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força de Héracles[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]ヘラクレスの怪力[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]赫拉克勒斯之力[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]赫拉克勒斯之力[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001940"
+head = "_face/01_IE1/c01001940/c01001940.g4tx"
+hair = "#403850"
+face = "#B2804F"
+iris = "#000000"
+skin = "#B2804F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023480"  # Lee Dinglite
-moves = [
-  { move = 0xA8E0F6C2, level = 1 },                         # Kung Fu Header
-  { move = 0x2D3E5454, level = 1 },                         # Clone Shot
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0xC7A9BB3A, level = 39 },                        # Whirlwind Cut
-]
+id = "lee_dinglite"  # Lee Dinglite
+
+[edit.moves]
+whs00290 = 1  # Kung Fu Header
+whs00160 = 1  # Clone Shot
+whd00160 = 18  # Doppelganger
+who00180 = 39  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0xBF033AA4  # MF/FW · forest
+id = "c02023480"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 266, technique = 296, pressure = 208, physical = 151, intelligence = 269, agility = 169, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dupla sombra monástica[C]\\nAo ganhar com uma sup
 description.ja = "[CPASSIVE01]修行僧の二重影[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]修行僧的双影[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]修行僧的雙影[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023480"
+head = "_face/02_IE2/c02023480/c02023480.g4tx"
+hair = "#41412C"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030730"  # Dong-Hyun Seul
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x5643C944, level = 25 },                        # Killer Slide
-  { move = 0x514A6198, level = 31 },                        # Asteroid Belt
-  { move = 0x4BD584B7, level = 67 },                        # Power Charge
-]
+id = "dong_hyun_seul"  # Dong-Hyun Seul
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00020 = 25  # Killer Slide
+whd00420 = 31  # Asteroid Belt
+whd00630 = 67  # Power Charge
 
 [[edit.cards]]
-id = 0xD713D0DC  # DF/MF · fire
+id = "c03030730"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 184, technique = 178, pressure = 189, physical = 227, intelligence = 225, agility = 201, freedom = 221 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Meteoro em mergulho[C]\\nQuando um adversário «G
 description.ja = "[CPASSIVE01]急降下メテオ[C]\\n「ストライカー」の相手がボール保持中：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]俯冲流星[C]\\n「射手」的对手持球时：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]俯衝流星[C]\\n「射手」的對手持球時：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030730"
+head = "_face/03_IE3/c03030730/c03030730.g4tx"
+hair = "#594E41"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

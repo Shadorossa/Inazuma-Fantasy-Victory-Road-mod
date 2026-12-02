@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024480"  # Hillary Bush
-moves = [
-  { move = 0x6DD736DD, level = 1 },                         # Ribbon Shower
-  { move = 0xAC6D8A70, level = 1 },                         # Rainbow Arc
-  { move = 0x4F58F805, level = 25 },                        # Coil Turn
-  { move = 0xC42D6F54, level = 55 },                        # Aikido
-]
+id = "hillary_bush"  # Hillary Bush
+
+[edit.moves]
+who00440 = 1  # Ribbon Shower
+whs00490 = 1  # Rainbow Arc
+whd00030 = 25  # Coil Turn
+who00380 = 55  # Aikido
 
 [[edit.cards]]
-id = 0x22D4021D  # MF/DF · wind
+id = "c02024480"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 251, technique = 263, pressure = 180, physical = 194, intelligence = 227, agility = 180, freedom = 263 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Aikido arco-íris[C]\\nAo ganhar um duelo: control
 description.ja = "[CPASSIVE01]虹の合気道[C]\\nデュエル勝利時：コントロール[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]彩虹合气道[C]\\n赢得对决时：控球[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]彩虹合氣道[C]\\n贏得對決時：控球[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024480"
+head = "_face/02_IE2/c02024480/c02024480.g4tx"
+hair = "#8083A4"
+face = "#D6A05A"
+iris = "#45722F"
+skin = "#D6A05A"

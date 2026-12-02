@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035630"  # Bo Lourdash
-moves = [
-  { move = 0x8917BF4B, level = 6 },                         # Willy-Willy
-  { move = 0x79E3E635, level = 23 },                        # Racing Flame
-  { move = 0xB37CD264, level = 37 },                        # Am-Bush
-  { move = 0xB0F8060A, level = 48 },                        # Ozone Flayer
-]
+id = "bo_lourdash"  # Bo Lourdash
+
+[edit.moves]
+whd01260 = 6  # Willy-Willy
+whd00610 = 23  # Racing Flame
+whd00590 = 37  # Am-Bush
+whd00790 = 48  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xB337657E  # DF/MF · fire
+id = "c06035630"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pernas de ferro[C]\\nFísico [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]鉄の脚[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035630"
+head = "_face/06_GO3/c06035630/c06035630.g4tx"
+hair = "#E8DEA9"
+face = "#E8DEA9"
+iris = "#000000"
+skin = "#9DA2A7"

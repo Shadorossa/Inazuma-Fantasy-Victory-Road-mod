@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030450"  # Musa Sylla
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0x7D6E9A87, level = 16 },                        # The Wall
-  { move = 0x6B1CF436, level = 31 },                        # Bewildered
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "musa_sylla"  # Musa Sylla
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00010 = 16  # The Wall
+who00140 = 31  # Bewildered
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x830FC903  # DF/MF · forest
+id = "c03030450"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Duna inabalável[C]\\nNo seu meio-campo: físico [
 description.ja = "[CPASSIVE01]不動の砂丘[C]\\n自陣：フィジカル[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不动沙丘[C]\\n在己方半场：体格[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不動沙丘[C]\\n在己方半場：體格[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030450"
+head = "_face/03_IE3/c03030450/c03030450.g4tx"
+hair = "#6B322F"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

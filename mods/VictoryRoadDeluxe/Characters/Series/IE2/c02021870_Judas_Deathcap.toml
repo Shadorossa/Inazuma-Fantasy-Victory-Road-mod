@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021870"  # Judas Deathcap
-moves = [
-  { move = 0x3D4653B0, level = 1 },                         # Poison Fog
-  { move = 0x09BBF3D9, level = 25 },                        # Dark Whirlwind
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0x31ABD82E, level = 60 },                        # Circus Block
-]
+id = "judas_deathcap"  # Judas Deathcap
+
+[edit.moves]
+who00120 = 1  # Poison Fog
+who00400 = 25  # Dark Whirlwind
+whd00590 = 50  # Am-Bush
+whd00260 = 60  # Circus Block
 
 [[edit.cards]]
-id = 0x9B881784  # MF/DF · forest
+id = "c02021870"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cogumelo mortal[C]\\nAo bloquear um remate:\\ntens
 description.ja = "[CPASSIVE01]死の茸[C]\\nシュートブロック時：相手チームのテンション[CPASSIVE01]-2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]致命蘑菇[C]\\n封堵射门时：对方的气势[CPASSIVE01]-2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]致命蘑菇[C]\\n封堵射門時：對方的氣勢[CPASSIVE01]-2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021870"
+head = "_face/02_IE2/c02021870/c02021870.g4tx"
+hair = "#C3BDA6"
+face = "#C3BDA6"
+iris = "#76983D"
+skin = "#F1B67A"

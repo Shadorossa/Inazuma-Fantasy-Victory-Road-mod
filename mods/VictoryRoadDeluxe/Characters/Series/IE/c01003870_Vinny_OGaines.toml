@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003870"  # Vinny O'Gaines
-moves = [
-  { move = 0x3D4653B0, level = 10 },                        # Poison Fog
-  { move = 0x29B328E6, level = 20 },                        # Spectacle Crash
-  { move = 0x09BBF3D9, level = 30 },                        # Dark Whirlwind
-  { move = 0x0D368F6B, level = 55 },                        # Heaven's Time
-]
+id = "vinny_o_gaines"  # Vinny O'Gaines
+
+[edit.moves]
+who00120 = 10  # Poison Fog
+whs00760 = 20  # Spectacle Crash
+who00400 = 30  # Dark Whirlwind
+who00200 = 55  # Heaven's Time
 
 [[edit.cards]]
-id = 0x7AA996F2  # MF/FW · forest
+id = "c01003870"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 275, technique = 288, pressure = 171, physical = 174, intelligence = 228, agility = 176, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha desperta[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]冴えた小細工[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]机敏诡计[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]機敏詭計[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003870"
+head = "_face/01_IE1/c01003870/c01003870.g4tx"
+hair = "#747239"
+face = "#E7AE6B"
+iris = "#000000"
+skin = "#E7AE6B"

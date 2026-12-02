@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030150"  # Sentry Scarborough
-moves = [
-  { move = 0x67F17FA8, level = 13 },                        # Mega Quake
-  { move = 0x72BFA108, level = 30 },                        # Wall of Atlantis
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x52CEB5F6, level = 38 },                        # Iron Wall
-]
+id = "sentry_scarborough"  # Sentry Scarborough
+
+[edit.moves]
+whd00200 = 13  # Mega Quake
+whd00910 = 30  # Wall of Atlantis
+who00500 = 30  # Heel Drop
+whd00620 = 38  # Iron Wall
 
 [[edit.cards]]
-id = 0xDEF11A5F  # DF/MF · mountain
+id = "c11030150"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha da fronteira[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]国境の岩[C]\\n山属性のDFの味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]边境之岩[C]\\n所有山属性的后卫的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]邊境之岩[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030150"
+head = "_face/11_VICTORY/c11030150/c11030150.g4tx"
+hair = "#271E19"
+face = "#B3705D"
+iris = "#AFB06C"
+skin = "#B3705D"

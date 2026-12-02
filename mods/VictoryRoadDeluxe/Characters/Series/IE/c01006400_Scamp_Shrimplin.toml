@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006400"  # Scamp Shrimplin
-moves = [
-  { move = 0x44E1A25A, level = 7 },                         # Pressure Punch
-  { move = 0xD824318D, level = 11 },                        # Swan Dive
-  { move = 0xE9968761, level = 23 },                        # Rocket Kobushi
-  { move = 0x422A60B1, level = 40 },                        # Barrier Reef
-]
+id = "scamp_shrimplin"  # Scamp Shrimplin
+
+[edit.moves]
+whk00090 = 7  # Pressure Punch
+whk00370 = 11  # Swan Dive
+whk00150 = 23  # Rocket Kobushi
+whk00590 = 40  # Barrier Reef
 
 [[edit.cards]]
-id = 0x0B2C0963  # GK/DF · forest
+id = "c01006400"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira inamovível[C]\\nAo ganhar um duelo: po
 description.ja = "[CPASSIVE01]不動の塹壕[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不动战壕[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不動戰壕[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006400"
+head = "_face/01_IE1/c01006400/c01006400.g4tx"
+hair = "#D1B868"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070050"  # Alistar Montero
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x31ABD82E, level = 30 },                        # Circus Block
-  { move = 0xF7E49F60, level = 38 },                        # Magnetism
-]
+id = "alistar_montero"  # Alistar Montero
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+who00870 = 20  # Acrobatic Keep
+whd00260 = 30  # Circus Block
+whd01030 = 38  # Magnetism
 
 [[edit.cards]]
-id = 0x2AB3D6A8  # MF/FW · mountain
+id = "c11070050"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 239, technique = 259, pressure = 196, physical = 220, intelligence = 231, agility = 176, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Número de magia[C]\\nQuando um colega «Acrobata�
 description.ja = "[CPASSIVE01]マジックショー[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n移動速度[CPASSIVE01]+4％[C]（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]魔术表演[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]魔術表演[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070050"
+head = "_face/11_VICTORY/c11070050/c11070050.g4tx"
+hair = "#72444D"
+face = "#E3B09D"
+iris = "#512E70"
+skin = "#E3B09D"

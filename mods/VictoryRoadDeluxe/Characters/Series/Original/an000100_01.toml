@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "an000100_01"  # an000100_01
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x21127474, level = 1 },                         # Ultra Moon
-  { move = 0xC19E2AEE, level = 1 },                         # Pegasus Shot
-]
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whd00140 = 1  # Defence Scan
+who00630 = 1  # Ultra Moon
+whs01200 = 1  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x742C57A4  # DF/MF · forest
+id = "an000100_01"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

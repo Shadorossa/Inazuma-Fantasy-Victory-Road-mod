@@ -3,10 +3,20 @@ read_order = "Spirit"
 # The miximax pair store and the match fusion queries (Scripts/miximax.lua).
 schema = 2
 
-# (base, partner, move1, move2) -> code (0 = stored and put in the Mix slot; else Scripts/miximax.lua refusal words)
+# (base, partner, move1, move2[, partner set]) -> code (0 = stored and put in the Mix slot; else Scripts/miximax.lua refusal words)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_MIXIMAX_SET"
 handler = "VictoryRoadDeluxe.Miximax.Set"
+
+# () -> base, partner, ... of every fusion that names no partner set (its lock is moved onto a new set of the partner)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_UNSET"
+handler = "VictoryRoadDeluxe.Miximax.Unset"
+
+# (base, set slot) -> true when kept: the fusion names that set of its partner (the set the pair locks)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_MIXIMAX_PARTNER_SET"
+handler = "VictoryRoadDeluxe.Miximax.PartnerSetPut"
 
 # (base[, partner]) -> code (0 = that pair, or some saved card when partner is 0, may be stored)
 [[VRFW.Command]]

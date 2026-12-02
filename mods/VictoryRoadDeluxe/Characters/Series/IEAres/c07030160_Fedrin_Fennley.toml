@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030160"  # Fedrin Fennley
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "fedrin_fennley"  # Fedrin Fennley
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd00150 = 20  # Ghost Pull
+whd00840 = 30  # Spatial Portal
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x5AA67C38  # DF/MF · forest
+id = "c07030160"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Portal fantasma[C]\\nAo recuperar a bola:\\ntensã
 description.ja = "[CPASSIVE01]幻のポータル[C]\\nボール奪取時：相手チームのテンション[CPASSIVE01]-1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]幻影之门[C]\\n抢断成功时：对方的气势[CPASSIVE01]-1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]幻影之門[C]\\n搶斷成功時：對方的氣勢[CPASSIVE01]-1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030160"
+head = "_face/07_ARES/c07030160/c07030160.g4tx"
+hair = "#7F7D82"
+face = "#FEDAB8"
+iris = "#000000"
+skin = "#FEDAB8"

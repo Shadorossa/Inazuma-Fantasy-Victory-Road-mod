@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027880"  # Zato Memmor
-moves = [
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x232D05EC, level = 15 },                        # Tiger Drive
-  { move = 0x5DA7EA06, level = 42 },                        # Boomerang Bluff
-  { move = 0x00AF8010, level = 54 },                        # Splitting Hares
-]
+id = "zato_memmor"  # Zato Memmor
+
+[edit.moves]
+whs01940 = 13  # Bouncing Bunny
+whs00960 = 15  # Tiger Drive
+who00760 = 42  # Boomerang Bluff
+whs02190 = 54  # Splitting Hares
 
 [[edit.cards]]
-id = 0xFCDC6A19  # FW/MF · mountain
+id = "c05027880"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 340, control = 246, technique = 227, pressure = 228, physical = 227, intelligence = 236, agility = 158, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerrar fileiras II[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]結束 II[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧密阵线 II[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊密陣線 II[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027880"
+head = "_face/05_GO2/c05027880/c05027880.g4tx"
+hair = "#5E6D68"
+face = "#F1B67C"
+iris = "#ADD597"
+skin = "#F1B67C"

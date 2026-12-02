@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020050"  # Zander Warmington
-moves = [
-  { move = 0xE702A664, level = 13 },                        # Tiger God Hand
-  { move = 0xBE0E4AD0, level = 20 },                        # Fireball Knuckle
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-]
+id = "zander_warmington"  # Zander Warmington
+
+[edit.moves]
+whk10070 = 13  # Tiger God Hand
+whk00030 = 20  # Fireball Knuckle
+whk00210 = 30  # Blazing Knuckle
+whk00630 = 38  # Million Hands
 
 [[edit.cards]]
-id = 0xE25359D8  # GK/DF · fire
+id = "c11020050"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Linha bem organizada[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]整った守備ライン[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]井然防线[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]井然防線[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020050"
+head = "_face/11_VICTORY/c11020050/c11020050.g4tx"
+hair = "#E2C1C1"
+face = "#C38C77"
+iris = "#E75C61"
+skin = "#C38C77"

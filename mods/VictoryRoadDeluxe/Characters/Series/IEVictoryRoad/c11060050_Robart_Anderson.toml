@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060050"  # Robart Anderson
-moves = [
-  { move = 0x6588D533, level = 13 },                        # Niagara Falls
-  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-]
+id = "robart_anderson"  # Robart Anderson
+
+[edit.moves]
+who10060 = 13  # Niagara Falls
+whd00660 = 20  # Rolling Slide
+who00630 = 30  # Ultra Moon
+whd00410 = 30  # Flame Dance
 
 [[edit.cards]]
-id = 0x17D3FF18  # MF/DF · mountain
+id = "c11060050"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Correnteza Calma do Centro[C]\\nControlo [CPASSIVE
 description.ja = "[CPASSIVE01]中央の静かな流れ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中路的静水流深[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中路的靜水流深[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060050"
+head = "_face/11_VICTORY/c11060050/c11060050.g4tx"
+hair = "#2B3F48"
+face = "#B3775D"
+iris = "#9D967B"
+skin = "#B2765C"

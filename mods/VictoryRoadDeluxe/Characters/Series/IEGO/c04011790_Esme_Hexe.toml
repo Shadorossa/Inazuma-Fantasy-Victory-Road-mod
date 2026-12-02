@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011790"  # Esme Hexe
-moves = [
-  { move = 0x6ADE9E01, level = 4 },                         # Illusory Ball
-  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
-  { move = 0xEDBAD1F1, level = 37 },                        # Brimstone Rain
-  { move = 0xFACB7EC9, level = 59 },                        # Shiny Feathers
-]
+id = "esme_hexe"  # Esme Hexe
+
+[edit.moves]
+who00040 = 4  # Illusory Ball
+whd01090 = 20  # Floral Fiesta
+whs01630 = 37  # Brimstone Rain
+who01270 = 59  # Shiny Feathers
 
 [[edit.cards]]
-id = 0x2A2732DD  # MF/DF · forest
+id = "c04011790"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 232, technique = 212, pressure = 243, physical = 197, intelligence = 238, agility = 154, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011790"
+head = "_face/04_GO1/c04011790/c04011790.g4tx"
+hair = "#761E33"
+face = "#DAC6A8"
+iris = "#C86540"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040040"  # Merengue Muratov
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0xA2BF7076, level = 20 },                        # Side Swipe
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-]
+id = "merengue_muratov"  # Merengue Muratov
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+whd00880 = 20  # Side Swipe
+who00510 = 30  # Bewilder Blast
+whs00310 = 38  # Divine Arrows
 
 [[edit.cards]]
-id = 0x2D3AD874  # DF/MF · wind
+id = "c08040040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passos rápidos[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]クイックステップ[C]\\n[CPASSIVE01]エターナルダンサーズ[C]の味方のダッシュ時：\\n移動速度[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]快步[C]\\n[CPASSIVE01]永恒舞者[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]快步[C]\\n[CPASSIVE01]永恆舞者[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040040"
+head = "_face/08_ORION/c08040040/c08040040.g4tx"
+hair = "#A29956"
+face = "#FFC9A3"
+iris = ""
+skin = "#FFC9A3"

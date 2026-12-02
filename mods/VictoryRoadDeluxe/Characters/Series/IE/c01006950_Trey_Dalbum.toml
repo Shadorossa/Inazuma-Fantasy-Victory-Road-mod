@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006950"  # Trey Dalbum
-moves = [
-  { move = 0xAB6422AC, level = 9 },                         # Phantom Shot
-  { move = 0xA8E0F6C2, level = 17 },                        # Kung Fu Header
-  { move = 0xADAFE047, level = 38 },                        # Dual Strike
-  { move = 0x5781A373, level = 41 },                        # Hurricane Arrows
-]
+id = "trey_dalbum"  # Trey Dalbum
+
+[edit.moves]
+whs00090 = 9  # Phantom Shot
+whs00290 = 17  # Kung Fu Header
+whs00590 = 38  # Dual Strike
+whd00120 = 41  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x7E836E75  # FW/DF · forest
+id = "c01006950"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 234, technique = 184, pressure = 178, physical = 201, intelligence = 161, agility = 176, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização audaz[C]\\nPor cada colega de [CPASS
 description.ja = "[CPASSIVE01]果敢なフィニッシュ[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]果敢终结[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]果敢終結[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006950"
+head = "_face/01_IE1/c01006950/c01006950.g4tx"
+hair = "#734E55"
+face = "#E7B06F"
+iris = "#509B60"
+skin = "#E7B06F"

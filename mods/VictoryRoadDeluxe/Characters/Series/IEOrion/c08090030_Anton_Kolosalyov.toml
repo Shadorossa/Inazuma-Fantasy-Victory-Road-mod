@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090030"  # Anton Kolosalyov
-moves = [
-  { move = 0x316A7390, level = 13 },                        # Land Dragon
-  { move = 0xA5F2EFEA, level = 20 },                        # Brave Shot
-  { move = 0xDEB28A7B, level = 30 },                        # Monkey Turn
-  { move = 0x38094535, level = 30 },                        # Sub-Terfuge
-]
+id = "anton_kolosalyov"  # Anton Kolosalyov
+
+[edit.moves]
+whs00670 = 13  # Land Dragon
+whs01240 = 20  # Brave Shot
+who00190 = 30  # Monkey Turn
+who00620 = 30  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x9AEB8A02  # FW/MF · mountain
+id = "c08090030"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 329, control = 227, technique = 178, pressure = 166, physical = 182, intelligence = 162, agility = 176, freedom = 288 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Dragão da estepe[C]\\nPoder de [CR]Dragão da Ter
 description.ja = "[CPASSIVE01]草原の龍[C]\\nチーム全員の[CR]ドラゴングランド[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]草原之龙[C]\\n全队[CR]地龙咆哮[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]草原之龍[C]\\n全隊[CR]地龍咆嘯[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090030"
+head = "_face/08_ORION/c08090030/c08090030.g4tx"
+hair = "#FFF3E5"
+face = "#FEDCB7"
+iris = "#5D4E4B"
+skin = "#FEDCB7"

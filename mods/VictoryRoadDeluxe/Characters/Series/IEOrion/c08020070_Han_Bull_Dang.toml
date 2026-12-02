@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020070"  # Han Bull-dang
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x2DFFFFEA, level = 20 },                        # Ground Quake
-  { move = 0x7CACF0B0, level = 30 },                        # Horn Train
-  { move = 0x585098FC, level = 38 },                        # Slice and Dice
-]
+id = "han_bull_dang"  # Han Bull-dang
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+whd00570 = 20  # Ground Quake
+whd00110 = 30  # Horn Train
+whd00820 = 38  # Slice and Dice
 
 [[edit.cards]]
-id = 0x89577E17  # DF/MF · mountain
+id = "c08020070"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 170, technique = 130, pressure = 225, physical = 240, intelligence = 223, agility = 208, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Terreno firme[C]\\nFísico [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]固い大地[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚实大地[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅實大地[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020070"
+head = "_face/08_ORION/c08020070/c08020070.g4tx"
+hair = "#B2B2B2"
+face = "#E4A77B"
+iris = "#6F292B"
+skin = "#E4A77B"

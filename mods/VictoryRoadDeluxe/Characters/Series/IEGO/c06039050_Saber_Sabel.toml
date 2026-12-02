@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039050"  # Saber Sabel
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x8A52C09B, level = 10 },                        # Doomsword Slash
-  { move = 0x44BCDB47, level = 26 },                        # Pyroclastic
-  { move = 0x90CD25B4, level = 38 },                        # Supernatural Strike
-]
+id = "saber_sabel"  # Saber Sabel
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whs01470 = 10  # Doomsword Slash
+who00770 = 26  # Pyroclastic
+whs01660 = 38  # Supernatural Strike
 
 [[edit.cards]]
-id = 0xAB3601F2  # DF/FW · fire
+id = "c06039050"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 223, technique = 203, pressure = 234, physical = 216, intelligence = 328, agility = 194, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Braçadeira de capitão[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]キャプテンマーク[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]队长袖标[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]隊長袖標[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039050"
+head = "_face/06_GO3/c06039050/c06039050.g4tx"
+hair = "#790123"
+face = "#F1B67C"
+iris = "#628BAB"
+skin = "#F1B67C"

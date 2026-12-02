@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Ignición L (go_04, 3DS team 707A383C; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 81
+series = "GO1"
+kit = { home = "IE2_yokato", flip = true }  # Fauxshore Kit worn with its away model: the closest Victory Road kit to the original Kaen no Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Team Ignition L", es = "Ignición L", ja = "イグナイツＳ" }
+short = { all = "Team Ignition L", es = "Ignición L", ja = "イグナイツＳ" }
+emblem = "VictoryRoadDeluxe.go_gus_m09"
+
+[[add.member]]
+player = "c04000010"  # Samguk Han
+number = 1
+moves = { whk00760 = 1, whk00750 = 1, whk00880 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04000020"  # Subaru Honda
+number = 2
+moves = { whd00740 = 1, whs01520 = 1, whd00830 = 1 }
+
+[[add.member]]
+player = "c04012480"  # Garreth Nett
+number = 3
+moves = { whd00740 = 1, whd00890 = 1, whd00810 = 1 }
+
+[[add.member]]
+player = "c03034020"  # Nenel
+number = 4
+moves = { whd00730 = 1, who00040 = 1, whd00870 = 1 }
+
+[[add.member]]
+player = "c04011840"  # Kit Cymbal
+number = 5
+moves = { whk00760 = 1, whd00770 = 1, whk00780 = 1, who00830 = 1 }
+
+[[add.member]]
+player = "c04001530"  # Marley Hookson
+number = 6
+moves = { whs01640 = 1, whs01520 = 1, who00530 = 1 }
+
+[[add.member]]
+player = "c04014180"  # Montana Fleetfoot
+number = 7
+moves = { who00730 = 1, who00720 = 1, whs01530 = 1 }
+
+[[add.member]]
+player = "c04013400"  # Oz Rater
+number = 8
+moves = { whs01640 = 1, whs01530 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c04014090"  # Cynthia Electra
+number = 9
+moves = { whs01640 = 1, whd00780 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c04004310"  # Elizabeth Buble
+number = 10
+moves = { whs01560 = 1, whs01510 = 1, whs01580 = 1 }
+
+[[add.member]]
+player = "c04011750"  # Sam Arritan
+number = 11
+moves = { who00790 = 1, who00750 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c04013340"  # Snapper Krabbie
+number = 12
+moves = { whk00760 = 1, whk00780 = 1, whd00850 = 1, whk00820 = 1 }
+
+[[add.member]]
+player = "c02022470"  # Lean
+number = 13
+moves = { whs01510 = 1, who00790 = 1 }
+
+[[add.member]]
+player = "c04002890"  # Deimos Mars
+number = 14
+moves = { whs00510 = 1, who00770 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c04002500"  # Hocus Sesame
+number = 15
+moves = { who00690 = 1, whs01530 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c04012800"  # Jon Himmel
+number = 16
+moves = { who00800 = 1, whs01660 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_gus_m09"
+card_moves = 4

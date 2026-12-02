@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011280"  # Cain Cavalier
-moves = [
-  { move = 0x13D845C9, level = 6 },                         # Samba Strike
-  { move = 0x14D1ED15, level = 19 },                        # Jumping Jack
-  { move = 0xEFFC6FA8, level = 44 },                        # Warhead
-  { move = 0xBD2BB49C, level = 48 },                        # Dark Matter
-]
+id = "cain_cavalier"  # Cain Cavalier
+
+[edit.moves]
+whs01090 = 6  # Samba Strike
+whs01490 = 19  # Jumping Jack
+whs01530 = 44  # Warhead
+whs01350 = 48  # Dark Matter
 
 [[edit.cards]]
-id = 0x35F7C177  # FW/MF · fire
+id = "c04011280"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 225, technique = 219, pressure = 155, physical = 224, intelligence = 142, agility = 192, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011280"
+head = "_face/04_GO1/c04011280/c04011280.g4tx"
+hair = "#BA3D3B"
+face = "#F0CFB0"
+iris = "#D3A8D2"
+skin = "#EFCFB0"

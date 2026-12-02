@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010850"  # Louisa Borde
-moves = [
-  { move = 0x58B5859E, level = 11 },                        # Whip Crack
-  { move = 0x9B3048AB, level = 20 },                        # Shadow Catch
-  { move = 0xA9062A29, level = 22 },                        # Ultrasonic
-  { move = 0x78410D9E, level = 32 },                        # Venus Balltrap
-]
+id = "louisa_borde"  # Louisa Borde
+
+[edit.moves]
+whk00780 = 11  # Whip Crack
+whk00800 = 20  # Shadow Catch
+whk00820 = 22  # Ultrasonic
+whk01260 = 32  # Venus Balltrap
 
 [[edit.cards]]
-id = 0x35725D89  # GK/MF · fire
+id = "c04010850"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 254, technique = 194, pressure = 142, physical = 235, intelligence = 189, agility = 219, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010850"
+head = "_face/04_GO1/c04010850/c04010850.g4tx"
+hair = "#4C5068"
+face = "#DAC6A8"
+iris = "#883A48"
+skin = "#DAC6A8"

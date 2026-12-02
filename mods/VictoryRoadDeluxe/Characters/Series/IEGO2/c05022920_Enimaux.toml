@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022920"  # Enimaux
-moves = [
-  { move = 0x07704782, level = 11 },                        # Rejection
-  { move = 0xC13F00CC, level = 21 },                        # Flower Power
-  { move = 0xB01D1B68, level = 26 },                        # Power Spike
-  { move = 0xB907E20C, level = 38 },                        # Procyon Net
-]
+id = "enimaux"  # Enimaux
+
+[edit.moves]
+whk01130 = 11  # Rejection
+whk00360 = 21  # Flower Power
+whk00830 = 26  # Power Spike
+whk00430 = 38  # Procyon Net
 
 [[edit.cards]]
-id = 0x302F1896  # GK/MF · fire
+id = "c05022920"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 201, technique = 203, pressure = 242, physical = 198, intelligence = 220, agility = 248, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pausa no intervalo[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]ハーフタイムの一息[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]中场小憩[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]中場小憩[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022920"
+head = "_face/05_GO2/c05022920/c05022920.g4tx"
+hair = "#B9B9DF"
+face = "#FFE1B1"
+iris = "#E27D23"
+skin = "#FFE1B1"

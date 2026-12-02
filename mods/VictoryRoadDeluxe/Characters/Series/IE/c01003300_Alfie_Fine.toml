@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003300"  # Alfie Fine
-moves = [
-  { move = 0x5E7E4775, level = 1 },                         # Table-Turner
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0xF14FDC17, level = 16 },                        # Shot Pocket
-  { move = 0xF64674CB, level = 45 },                        # Fist of Justice
-]
+id = "alfie_fine"  # Alfie Fine
+
+[edit.moves]
+whk00280 = 1  # Table-Turner
+whk00090 = 9  # Pressure Punch
+whk00040 = 16  # Shot Pocket
+whk00440 = 45  # Fist of Justice
 
 [[edit.cards]]
-id = 0x39BDEFD4  # GK/MF · forest
+id = "c01003300"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 224, technique = 124, pressure = 217, physical = 290, intelligence = 228, agility = 266, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira firme[C]\\nQuando a sua equipa marca:\\
 description.ja = "[CPASSIVE01]堅固な塹壕[C]\\n自チームのゴール時：獲得テンション[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]稳固战壕[C]\\n己方进球时：获得的气势[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]穩固戰壕[C]\\n己方進球時：獲得的氣勢[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003300"
+head = "_face/01_IE1/c01003300/c01003300.g4tx"
+hair = "#403850"
+face = "#E4A363"
+iris = "#817384"
+skin = "#E4A363"

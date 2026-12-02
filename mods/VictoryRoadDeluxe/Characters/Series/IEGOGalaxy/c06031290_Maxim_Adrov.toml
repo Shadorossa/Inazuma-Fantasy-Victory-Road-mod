@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031290"  # Maxim Adrov
-moves = [
-  { move = 0xCF7FA2C4, level = 1 },                         # Gold Rush
-  { move = 0x81FC5E34, level = 20 },                        # Driving Header
-  { move = 0xDDCA0D2A, level = 33 },                        # Bouncing Bomb
-  { move = 0xEDBAD1F1, level = 47 },                        # Brimstone Rain
-]
+id = "maxim_adrov"  # Maxim Adrov
+
+[edit.moves]
+whs02510 = 1  # Gold Rush
+whs02460 = 20  # Driving Header
+whs01510 = 33  # Bouncing Bomb
+whs01630 = 47  # Brimstone Rain
 
 [[edit.cards]]
-id = 0xC1B3B27F  # FW/MF · forest
+id = "c06031290"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 257, technique = 242, pressure = 186, physical = 197, intelligence = 207, agility = 182, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tempestade de enxofre[C]\\nNo meio-campo adversár
 description.ja = "[CPASSIVE01]硫黄の嵐[C]\\n敵陣、味方がボール保持中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]硫磺风暴[C]\\n在对方半场、队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]硫磺風暴[C]\\n在對方半場、隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031290"
+head = "_face/06_GO3/c06031290/c06031290.g4tx"
+hair = "#C9C192"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

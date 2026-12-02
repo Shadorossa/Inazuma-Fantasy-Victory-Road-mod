@@ -319,7 +319,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
   end
 
   -- the model component caches the first model's base scale: it is dropped before each new model object
-  -- (Characters/PlayerPage/menu_chara_model_comp/victoryroaddeluxe_model_scale.lua), so the next model is built on the same layer. VictoryRoadDeluxe.PAGE_MODEL_SWAP_IN_PLACE = false
+  -- (Characters/PlayerPage/menu_chara_model_comp/950_victoryroaddeluxe_model_scale.lua), so the next model is built on the same layer. VictoryRoadDeluxe.PAGE_MODEL_SWAP_IN_PLACE = false
   -- closes and reopens the layer instead.
   M.fresh = false
   function M.mark_fresh()
@@ -540,10 +540,17 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return M.forms[M.fidx or 1] or 0
   end
 
-  -- True while BasicQOL's «Cambiar forma» entry declares this menu (it calls VictoryRoadDeluxe.page_model_view_forms_press).
+  -- The entry of a key host (VRFW.key_hosts) this graft's form press is plugged into (Characters/PlayerPage/view_forms.toml).
+  M.FORM_PRESS = "VictoryRoadDeluxe.page_model_view_forms_press"
+
+  -- The glyph of the key that runs the form press on this menu (a key host entry); nil when none does.
+  function M.form_key_glyph()
+    return VRFW.key_hosts.glyph_for(M.FORM_PRESS)
+  end
+
+  -- True while a key host runs the form press on this menu.
   function M.declared_key()
-    local V = type(BasicQOL) == "table" and BasicQOL.view_forms or nil
-    return type(V) == "table" and type(V.declared) == "function" and V.declared("personal_plate_menu") == true
+    return M.form_key_glyph() ~= nil
   end
 
   -- The next form of the shown player (the key or a badge click); refused with the cannot sound while only level-locked
@@ -628,7 +635,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     return true
   end
 
-  -- BasicQOL's «Cambiar forma» press on this menu (Characters/PlayerPage/view_forms.toml, if_mod = "BasicQOL"): the next form.
+  -- The form press of a key host entry on this menu (Characters/PlayerPage/view_forms.toml, VRFW.key_hosts): the next form.
   function VictoryRoadDeluxe.page_model_view_forms_press()
     return M.form_press("key")
   end
@@ -947,7 +954,7 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       M.fresh = false
       if VictoryRoadDeluxe.PAGE_MODEL_SWAP_IN_PLACE ~= false then
         -- the new model is built on the same component (the scale cache is dropped per build by the component patch
-        -- menu_chara_model_comp/victoryroaddeluxe_model_scale.lua): no layer close / reopen between players
+        -- menu_chara_model_comp/950_victoryroaddeluxe_model_scale.lua): no layer close / reopen between players
         Vis(false)
         Lc(FORM_CLEAR)
         M.built, M.phase, M.n = nil, nil, 0
@@ -1085,10 +1092,12 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     Cmd(4073274559, M.LAYER, 0, d, 0, M.MENU)
   end
 
-  -- On PERFIL the right stick's vertical axis (CMND_GET_ANALOG_VALUE index 3, above 0 = up) moves the menu camera along
-  -- the camera-to-head line: up = closer, down = farther, the way the retail visual check's __UpdateMenuCharaCamera does.
-  -- The menu camera offset (CMND 284729675) is subtracted from the eye: retail zooms in by adding minus the
-  -- camera-to-model direction and clamps the offset's z to -1 .. 6.5, so the offset path is the negated world move.
+  -- On PERFIL the right stick's vertical axis (CMND_GET_ANALOG_VALUE index 3, above 0 = up) moves the menu camera:
+  -- up = closer, down = farther. The camera only slides (the offset never turns it), so the point it is aimed at keeps
+  -- its place on screen: zooming in, that point slides from the body's centre (the page framing) up to the head while
+  -- the eye closes in, and at the closest zoom the head sits where the body's centre was, zoom_near metres away;
+  -- zooming out backs away from the body's centre. The offset (CMND 284729675) takes the world move through
+  -- MV.OFFSET_AXES, as the retail visual check's __UpdateMenuCharaCamera writes it.
   -- M.zoom is the metres moved toward the head from the page framing (below 0 = back); it is kept while the same player
   -- / form stays built. Limits and speed: options.toml [config.player_page] zoom_near, zoom_far, zoom_speed, zoom_head.
   -- VictoryRoadDeluxe.PAGE_MODEL_STICK_ZOOM = false turns the zoom off. loader.log "PageModel zoom <metres>".
@@ -1105,18 +1114,21 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
     end
     return M.zoomCfg
   end
-  -- The camera offset the page wants now: the page framing's offset plus the zoom metres along the offset path.
+  -- The camera offset the page wants now: the page framing's offset plus the eye's world move for the zoom metres
+  -- (the path's step in or out), through MV.OFFSET_AXES.
   function M.zoom_cam()
     local c = MV.RETAIL.cam
     local p, z = M.zoomPath, M.zoom or 0
     if p == nil or z == 0 then
       return c
     end
-    return {(c[1] or 0) + p[1] * z, (c[2] or 0) + p[2] * z, (c[3] or 0) + p[3] * z}
+    local v, a = z > 0 and p.step_in or p.step_out, MV.OFFSET_AXES
+    return {(c[1] or 0) + a[1] * v[1] * z, (c[2] or 0) + a[2] * v[2] * z, (c[3] or 0) + a[3] * v[3] * z}
   end
-  -- The zoom path from the page framing: the unit offset step that moves the eye toward the head (camera eye 2225733338
-  -- and model place 798245126, as the retail visual check reads them) and the zoom range in metres; nil while the
-  -- model or the camera does not answer.
+  -- The zoom path from the page framing (camera eye 2225733338 and model place 798245126, as the retail visual check
+  -- reads them; the head at zoom_head of the shown height, the body's centre at half of it): the eye's world move per
+  -- zoom metre in (along the eye-to-centre line plus the centre-to-head rise spread over the range) and out (back along
+  -- that line), and the zoom range in metres; nil while the model or the camera does not answer.
   function M.zoom_path()
     local mh = Cmd(VRFW.commands.MODEL_HANDLE, M.LAYER, 0, 0)
     if type(mh) ~= "number" or mh == 0 then
@@ -1132,15 +1144,21 @@ VictoryRoadDeluxe.page_model = VictoryRoadDeluxe.page_model or {}
       return nil
     end
     local h = type(M.fit) == "table" and M.fit.shown or M.height()
-    local fx, fy, fz = mx, (my or 0) + h * cfg.head, mz or 0
-    local dx, dy, dz = fx - ex, fy - (ey or 0), fz - (ez or 0)
+    if type(h) ~= "number" or h <= 0 then
+      return nil
+    end
+    local base = (my or 0)
+    local centre, head = base + h * 0.5, base + h * cfg.head
+    local dx, dy, dz = mx - ex, centre - (ey or 0), (mz or 0) - (ez or 0)
     local len = math.sqrt(dx * dx + dy * dy + dz * dz)
     if len <= 0 then
       return nil
     end
+    local ux, uy, uz = dx / len, dy / len, dz / len
     local closer, far = math.max(0, len - cfg.near), cfg.far
-    M.line("PageModel zoom path", M.chara, "eye", ex, ey, ez, "head", fx, fy, fz, "in", closer, "out", far)
-    return {-dx / len, -dy / len, -dz / len, closer = closer, far = far, speed = cfg.speed}
+    local rise = closer > 0 and (head - centre) / closer or 0
+    M.line("PageModel zoom path", M.chara, "eye", ex, ey, ez, "centre", centre, "head", head, "in", closer, "out", far)
+    return {step_in = {ux, uy + rise, uz}, step_out = {ux, uy, uz}, closer = closer, far = far, speed = cfg.speed}
   end
   -- Writes the zoomed camera offset and keeps it as this script's last write.
   function M.zoom_write()

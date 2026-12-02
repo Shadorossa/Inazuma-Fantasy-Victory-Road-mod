@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # F718FB01 がくしゅうペンダント, Galaxy
+id = "study_pendant"
+base = "eq_ac0106201"
+category = "pendant"
+icon_key = "eq_ac9445718"
+icon_png = "eq_ac9445718_Study_Pendant.png"
+key_id = true
+affinity_position = "none"
+name.es = "Colgante Estudio"
+name.en = "Study Pendant"
+name.fr = "Pendentif Étude"
+name.de = "Lern-Anhänger"
+name.it = "Collanina Studio"
+name.pt = "Pingente Estudo"
+name.ja = "がくしゅうペンダント"
+name.zh_hans = "学习吊坠"
+name.zh_hant = "學習吊墜"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.4143
+physical = 0.4143
+intelligence = 0
+agility = 0.1714
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_ac0106201
+item = "VictoryRoadDeluxe.study_pendant"
+costs = [{ currency = "tk_vi000003", count = 5 }, { currency = "tk_hr000009", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_ac0106201
+item = "VictoryRoadDeluxe.study_pendant"
+price = 7
+currency = "tk_bb000001"

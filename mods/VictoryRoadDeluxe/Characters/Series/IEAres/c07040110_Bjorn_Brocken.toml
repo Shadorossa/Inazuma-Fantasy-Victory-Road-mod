@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040110"  # Björn Brocken
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x1B44E1DA, level = 20 },                        # Stone Wall
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0xDD365E15, level = 30 },                        # Mole Shuffle
-]
+id = "bj_rn_brocken"  # Björn Brocken
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00350 = 20  # Stone Wall
+whd00850 = 30  # Jumbo Sandwich
+who00390 = 30  # Mole Shuffle
 
 [[edit.cards]]
-id = 0xA7C736EF  # DF/MF · mountain
+id = "c07040110"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 188, technique = 171, pressure = 244, physical = 255, intelligence = 270, agility = 216, freedom = 294 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro de pedra[C]\\nPor cada jogador «Fera» em ca
 description.ja = "[CPASSIVE01]石の壁[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]石墙[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]石牆[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040110"
+head = "_face/07_ARES/c07040110/c07040110.g4tx"
+hair = "#453768"
+face = "#DC9263"
+iris = "#000000"
+skin = "#DC9263"

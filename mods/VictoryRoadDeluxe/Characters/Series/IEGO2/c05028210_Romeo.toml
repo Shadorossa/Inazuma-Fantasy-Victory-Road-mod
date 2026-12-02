@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028210"  # Romeo
-moves = [
-  { move = 0x06B22DB5, level = 1 },                         # Gyro-Blocker
-  { move = 0x8B31808E, level = 12 },                        # Wormhole
-  { move = 0xE4849E49, level = 16 },                        # Wild Dunk
-  { move = 0x4AF2F3E2, level = 57 },                        # Bridge to Nowhere
-]
+
+[edit.moves]
+whk01030 = 1  # Gyro-Blocker
+whk00410 = 12  # Wormhole
+whk01180 = 16  # Wild Dunk
+whk00890 = 57  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x78EA44D0  # GK/MF · wind
+id = "c05028210"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 209, technique = 188, pressure = 274, physical = 184, intelligence = 261, agility = 236, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento blindado[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]装甲リレー[C]\\nピッチ上の[CPASSIVE01]プロトコル・オメガ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]装甲接力[C]\\n场上每有1名[CPASSIVE01]欧米伽协议[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]裝甲接力[C]\\n場上每有1名[CPASSIVE01]歐米伽協議[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028210"
+head = "_face/05_GO2/c05028210/c05028210.g4tx"
+hair = "#2AA4B3"
+face = "#C77454"
+iris = "#A70036"
+skin = "#C77354"

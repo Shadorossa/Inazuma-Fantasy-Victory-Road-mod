@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010390"  # Beatrix Hunny
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0x43B5739B, level = 23 },                        # Lightning Bolt
-  { move = 0x0BFD4D80, level = 24 },                        # Grand Slam
-  { move = 0xA1BE38E6, level = 47 },                        # La Flamme
-]
+id = "beatrix_hunny"  # Beatrix Hunny
+
+[edit.moves]
+who00710 = 6  # Future Eye
+who00370 = 23  # Lightning Bolt
+who00700 = 24  # Grand Slam
+whd01050 = 47  # La Flamme
 
 [[edit.cards]]
-id = 0x9592FD64  # DF/MF · fire
+id = "c04010390"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010390"
+head = "_face/04_GO1/c04010390/c04010390.g4tx"
+hair = "#CFA802"
+face = "#F0CFB0"
+iris = ""
+skin = "#F0CFB0"

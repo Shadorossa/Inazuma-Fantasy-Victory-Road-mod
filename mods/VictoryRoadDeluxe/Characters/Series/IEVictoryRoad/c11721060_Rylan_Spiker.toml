@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721060"  # Rylan Spiker
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x232D05EC, level = 20 },                        # Tiger Drive
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-]
+id = "rylan_spiker"  # Rylan Spiker
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whs00960 = 20  # Tiger Drive
+who00870 = 30  # Acrobatic Keep
+whs01070 = 38  # Odin Sword
 
 [[edit.cards]]
-id = 0x6CC75DC6  # FW/MF · mountain
+id = "c11721060"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Remate do tigre[C]\\nNas bolas paradas da sua equi
 description.ja = "[CPASSIVE01]虎のスパイク[C]\\n自チームのセットプレー：\\n[CR]タイガードライブ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]猛虎扣杀[C]\\n己方定位球时：[CR]猛虎驱动[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]猛虎扣殺[C]\\n己方定位球時：[CR]猛虎勁馳[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721060"
+head = "_face/11_VICTORY/c11721060/c11721060.g4tx"
+hair = "#C0304B"
+face = "#FDC0A1"
+iris = "#24A19B"
+skin = "#FDC0A1"

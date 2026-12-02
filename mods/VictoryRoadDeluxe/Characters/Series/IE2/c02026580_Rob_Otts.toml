@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026580"  # Rob Otts
-moves = [
-  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
-  { move = 0xE9968761, level = 21 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 29 },                        # Double Rocket
-  { move = 0xDA628FD4, level = 38 },                        # Sliding Goal
-]
+id = "rob_otts"  # Rob Otts
+
+[edit.moves]
+whk00110 = 11  # Toughness Block
+whk00150 = 21  # Rocket Kobushi
+whk00350 = 29  # Double Rocket
+whk00070 = 38  # Sliding Goal
 
 [[edit.cards]]
-id = 0x891FA0A1  # GK/MF · mountain
+id = "c02026580"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 236, technique = 201, pressure = 194, physical = 200, intelligence = 184, agility = 219, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo do penhasco[C]\\nPor cada colega com uma su
 description.ja = "[CPASSIVE01]崖の盾[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]悬崖之盾[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]懸崖之盾[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026580"
+head = "_face/02_IE2/c02026580/c02026580.g4tx"
+hair = "#81858E"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

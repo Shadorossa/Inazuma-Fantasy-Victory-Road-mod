@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120010"  # Love Stirling
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0x27D9B69F, level = 20 },                        # Prima Donna
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0x7DAF3139, level = 38 },                        # Emperor Penguin No. 2
-]
+id = "love_stirling"  # Love Stirling
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00330 = 20  # Prima Donna
+whd00620 = 30  # Iron Wall
+whs00400 = 38  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x4D634F79  # FW/DF · mountain
+id = "c11120010"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 239, technique = 200, pressure = 166, physical = 236, intelligence = 173, agility = 184, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Coração do bairro[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]下町の心[C]\\nピッチ上の[CPASSIVE01]南雲原ショップキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]街坊之心[C]\\n场上每有1名[CPASSIVE01]南云原看店人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]街坊之心[C]\\n場上每有1名[CPASSIVE01]南雲原商家隊[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120010"
+head = "_face/11_VICTORY/c11120010/c11120010.g4tx"
+hair = "#AE6B8C"
+face = "#FEDACA"
+iris = "#774C5F"
+skin = "#FFDACA"

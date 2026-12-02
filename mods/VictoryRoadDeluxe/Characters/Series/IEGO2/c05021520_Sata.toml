@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021520"  # Sata
-moves = [
-  { move = 0x7BC5D9F0, level = 5 },                         # Rotary Sander
-  { move = 0xA9062A29, level = 6 },                         # Ultrasonic
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x9B3048AB, level = 58 },                        # Shadow Catch
-]
+id = "sata"  # Sata
+
+[edit.moves]
+whk01060 = 5  # Rotary Sander
+whk00820 = 6  # Ultrasonic
+whk00890 = 38  # Bridge to Nowhere
+whk00800 = 58  # Shadow Catch
 
 [[edit.cards]]
-id = 0x2B804E1C  # GK/MF · forest
+id = "c05021520"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 201, technique = 207, pressure = 243, physical = 186, intelligence = 225, agility = 250, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cem mãos, um só ritmo[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]百の手、ひとつのリズム[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]百手一律[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]百手一律[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021520"
+head = "_face/05_GO2/c05021520/c05021520.g4tx"
+hair = "#67764D"
+face = "#FECA88"
+iris = "#C12401"
+skin = "#FFCA88"

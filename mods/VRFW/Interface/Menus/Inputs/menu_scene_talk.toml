@@ -15,3 +15,21 @@ label = "vrfw_menu_scene_talk_action"
 pad = "A"
 keyboard = "E"
 screens = ["rpg_info_window"]
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the talk input facing a person of a walkable scene; crc32("vrfw_menu_scene_talk_action")
+[[VRFW.Menu.InputAction.embed.add]]
+id = "vrfw_menu_scene_talk_action"
+text.en = "Talk to the person in front of you"
+text.es = "Hablar con la persona de delante"
+text.fr = "Parler à la personne en face"
+text.de = "Mit der Person vor dir sprechen"
+text.it = "Parla con la persona davanti a te"
+text.pt = "Falar com a pessoa à tua frente"
+text.ja = "目の前の人と話す"
+text.zh_hans = "与面前的人交谈"
+text.zh_hant = "與面前的人交談"

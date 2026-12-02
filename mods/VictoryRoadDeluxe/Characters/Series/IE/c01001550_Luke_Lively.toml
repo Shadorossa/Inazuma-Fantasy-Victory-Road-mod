@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001550"  # Luke Lively
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x7CACF0B0, level = 33 },                        # Horn Train
-  { move = 0x3663DB4C, level = 48 },                        # Utter Gutsiness Bat
-  { move = 0xAD6E4BF9, level = 76 },                        # Harvest
-]
+id = "luke_lively"  # Luke Lively
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00110 = 33  # Horn Train
+whs00270 = 48  # Utter Gutsiness Bat
+whd00180 = 76  # Harvest
 
 [[edit.cards]]
-id = 0xEA4EAFA8  # DF/FW · forest
+id = "c01001550"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pisada de boi[C]\\nPoder de [CR]Pisada de Sumô[C]
 description.ja = "[CPASSIVE01]牛の足取り[C]\\nチーム全員の[CR]四股踏み[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]牛步[C]\\n全队[CR]四股踏[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]牛步[C]\\n全隊[CR]力士踏地[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001550"
+head = "_face/01_IE1/c01001550/c01001550.g4tx"
+hair = "#C87028"
+face = "#EEAC6A"
+iris = ""
+skin = "#EEAC6A"

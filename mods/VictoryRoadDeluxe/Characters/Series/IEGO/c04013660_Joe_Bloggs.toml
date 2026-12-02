@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013660"  # Joe Bloggs
-moves = [
-  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
-  { move = 0x2354CA2D, level = 31 },                        # Wind God's Dance
-  { move = 0x6F918884, level = 41 },                        # Easy Breezy
-  { move = 0xCB79C825, level = 64 },                        # In-Line Stampede
-]
+id = "joe_bloggs"  # Joe Bloggs
+
+[edit.moves]
+who00790 = 26  # Criss-Cross
+who00530 = 31  # Wind God's Dance
+who00740 = 41  # Easy Breezy
+who01050 = 64  # In-Line Stampede
 
 [[edit.cards]]
-id = 0x06748CAE  # MF/DF · wind
+id = "c04013660"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 251, technique = 247, pressure = 190, physical = 180, intelligence = 209, agility = 166, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo do Vento[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]風のリズム[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之节奏[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之節奏[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013660"
+head = "_face/04_GO1/c04013660/c04013660.g4tx"
+hair = "#A3C8E9"
+face = "#F8C89A"
+iris = "#5F52A0"
+skin = "#FFC792"

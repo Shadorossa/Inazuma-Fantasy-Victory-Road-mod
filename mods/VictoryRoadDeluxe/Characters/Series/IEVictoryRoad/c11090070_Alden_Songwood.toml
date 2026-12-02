@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090070"  # Alden Songwood
-moves = [
-  { move = 0xBFCC20E7, level = 13 },                        # Wood Chopper
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0xF08DB620, level = 30 },                        # Whirlwind
-  { move = 0xC636A810, level = 38 },                        # Combustion Catch
-]
+id = "alden_songwood"  # Alden Songwood
+
+[edit.moves]
+whk00130 = 13  # Wood Chopper
+whk00210 = 20  # Blazing Knuckle
+whk00140 = 30  # Whirlwind
+whk00760 = 38  # Combustion Catch
 
 [[edit.cards]]
-id = 0xA7B50A4B  # GK/FW · fire
+id = "c11090070"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aguentar com calma[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]静かに耐える[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]沉着坚守[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]沉著堅守[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090070"
+head = "_face/11_VICTORY/c11090070/c11090070.g4tx"
+hair = "#7A8D93"
+face = "#FFCFAF"
+iris = "#6B4248"
+skin = "#FFCFAF"

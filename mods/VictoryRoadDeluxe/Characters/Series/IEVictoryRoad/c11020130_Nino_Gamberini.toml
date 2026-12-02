@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020130"  # Nino Gamberini
-moves = [
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0xF26A225B, level = 30 },                        # RC Shot
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "nino_gamberini"  # Nino Gamberini
+
+[edit.moves]
+whd00410 = 20  # Flame Dance
+whs01320 = 30  # RC Shot
+whs01550 = 38  # Triangle ZZ
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xB5CB9469  # FW/DF · fire
+id = "c11020130"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Triângulo de fogo[C]\\nPor cada colega com uma su
 description.ja = "[CPASSIVE01]炎のトライアングル[C]\\nピッチ上の[CPASSIVE01]トライアングルＺ[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰三角[C]\\n场上每有1名持有[CPASSIVE01]三角Z[C]系技能的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰三角[C]\\n場上每有1名持有[CPASSIVE01]死亡三角洲Z[C]系技能的隊友：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020130"
+head = "_face/11_VICTORY/c11020130/c11020130.g4tx"
+hair = "#A53E3C"
+face = "#FEC6AD"
+iris = "#EC8634"
+skin = "#FEC6AD"

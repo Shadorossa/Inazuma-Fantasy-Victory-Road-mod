@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009040"  # Nick Washing
-moves = [
-  { move = 0x4F58F805, level = 16 },                        # Coil Turn
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0xB633C4E1, level = 34 },                        # Photon Crash
-  { move = 0xB7F1AED6, level = 46 },                        # Double Cyclone
-]
+id = "nick_washing"  # Nick Washing
+
+[edit.moves]
+whd00030 = 16  # Coil Turn
+who00140 = 26  # Bewildered
+whd00290 = 34  # Photon Crash
+whd00390 = 46  # Double Cyclone
 
 [[edit.cards]]
-id = 0x302A74ED  # DF/MF · forest
+id = "c01009040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte robusto[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]屈強な砦[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]强韧堡垒[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]強韌堡壘[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009040"
+head = "_face/01_IE1/c01009040/c01009040.g4tx"
+hair = "#CAC5A5"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

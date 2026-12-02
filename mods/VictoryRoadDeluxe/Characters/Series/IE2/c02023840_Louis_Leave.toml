@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023840"  # Louis Leave
-moves = [
-  { move = 0x5506B694, level = 1 },                         # Utter Gutsiness Club
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0x41F3CDC2, level = 35 },                        # Scorching Tackle
-  { move = 0x7BA5586C, level = 61 },                        # Mad Express
-]
+id = "louis_leave"  # Louis Leave
+
+[edit.moves]
+whs00630 = 1  # Utter Gutsiness Club
+whd00110 = 1  # Horn Train
+who00070 = 35  # Scorching Tackle
+whd00510 = 61  # Mad Express
 
 [[edit.cards]]
-id = 0x1AAC8CCC  # DF/MF · fire
+id = "c02023840"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 188, technique = 192, pressure = 257, physical = 267, intelligence = 292, agility = 221, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Falsa partida[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]フライング[C]\\nピッチ上の火属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]抢跑[C]\\n场上每有1名火属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]搶跑[C]\\n場上每有1名火屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023840"
+head = "_face/02_IE2/c02023840/c02023840.g4tx"
+hair = "#104215"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

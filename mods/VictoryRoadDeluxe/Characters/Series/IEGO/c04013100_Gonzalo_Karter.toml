@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013100"  # Gonzalo Karter
-moves = [
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0x06B22DB5, level = 51 },                        # Gyro-Blocker
-  { move = 0xDF2D9951, level = 52 },                        # Close Counter
-]
+id = "gonzalo_karter"  # Gonzalo Karter
+
+[edit.moves]
+whk00800 = 30  # Shadow Catch
+whk00900 = 38  # Gravity Point
+whk01030 = 51  # Gyro-Blocker
+whk00770 = 52  # Close Counter
 
 [[edit.cards]]
-id = 0x55613DAD  # GK/MF · forest
+id = "c04013100"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013100"
+head = "_face/04_GO1/c04013100/c04013100.g4tx"
+hair = "#4EB7A2"
+face = "#DBC6A9"
+iris = "#DA6C51"
+skin = "#DAC6A8"

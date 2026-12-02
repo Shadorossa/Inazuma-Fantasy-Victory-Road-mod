@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000510"  # Burt Wolf
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x3D4653B0, level = 17 },                        # Poison Fog
-  { move = 0x695A4A6F, level = 22 },                        # Magic
-  { move = 0x34E4CEAB, level = 52 },                        # Barbarian Shield
-]
+id = "burt_wolf"  # Burt Wolf
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+who00120 = 17  # Poison Fog
+who00240 = 22  # Magic
+whd00560 = 52  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x369E0DC9  # MF/DF · mountain
+id = "c01000510"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 342, control = 235, technique = 228, pressure = 165, physical = 140, intelligence = 190, agility = 155, freedom = 351 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sede de sangue[C]\\nAo ganhar um duelo, com um col
 description.ja = "[CPASSIVE01]血への渇き[C]\\nデュエル勝利時、「野獣」の味方がピッチにいる間：\\n相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]嗜血[C]\\n赢得对决时、场上有「野兽」的队友时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]嗜血[C]\\n贏得對決時、場上有「野獸」的隊友時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000510"
+head = "_face/01_IE1/c01000510/c01000510.g4tx"
+hair = "#AA9A71"
+face = "#EAD6BE"
+iris = "#A32400"
+skin = "#EAD6BE"

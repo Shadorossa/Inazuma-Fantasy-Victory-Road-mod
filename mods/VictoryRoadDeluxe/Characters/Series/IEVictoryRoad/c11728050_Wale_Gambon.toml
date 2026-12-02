@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728050"  # Wale Gambon
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "wale_gambon"  # Wale Gambon
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd00670 = 20  # Stone Prison
+whd01110 = 30  # Acrobotics
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x3AE2418F  # DF/GK · mountain
+id = "c11728050"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mergulho sem rede[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]命綱なしのダイブ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]无网之跃[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]無網之躍[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728050"
+head = "_face/11_VICTORY/c11728050/c11728050.g4tx"
+hair = "#4698A4"
+face = "#D3A898"
+iris = "#000000"
+skin = "#D3A898"

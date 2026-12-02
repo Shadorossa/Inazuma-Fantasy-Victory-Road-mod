@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030290"  # Dolph Hensen
-moves = [
-  { move = 0xE8F5C774, level = 1 },                         # Megalodon
-  { move = 0x2BF596BF, level = 5 },                         # Tsunami Boost
-  { move = 0x0DCADC54, level = 26 },                        # Emperor Penguin 7
-  { move = 0x121A2FFE, level = 63 },                        # Mirage Shot
-]
+id = "dolph_hensen"  # Dolph Hensen
+
+[edit.moves]
+whs01130 = 1  # Megalodon
+whs00460 = 5  # Tsunami Boost
+whs01480 = 26  # Emperor Penguin 7
+whs01190 = 63  # Mirage Shot
 
 [[edit.cards]]
-id = 0x2B37FABD  # MF/DF · wind
+id = "c03030290"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto de matilha[C]\\nSe estiver a ganhar:\\npr
 description.ja = "[CPASSIVE01]群れの本能[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]群体本能[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]群體本能[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030290"
+head = "_face/03_IE3/c03030290/c03030290.g4tx"
+hair = "#ECCF97"
+face = "#C9966B"
+iris = "#4A6961"
+skin = "#C9966B"

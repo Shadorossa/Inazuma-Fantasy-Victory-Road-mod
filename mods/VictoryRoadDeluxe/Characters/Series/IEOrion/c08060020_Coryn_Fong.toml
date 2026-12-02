@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060020"  # Coryn Fong
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
-  { move = 0x17227C17, level = 30 },                        # Crack Shot
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-]
+id = "coryn_fong"  # Coryn Fong
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whd01090 = 20  # Floral Fiesta
+whs03350 = 30  # Crack Shot
+whd00660 = 30  # Rolling Slide
 
 [[edit.cards]]
-id = 0x01A02C92  # DF/FW · fire
+id = "c08060020"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 185, technique = 171, pressure = 236, physical = 209, intelligence = 269, agility = 197, freedom = 255 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Flor de lótus[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]蓮の花[C]\\n[CPASSIVE01]足球雑技団[C]の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+5％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]莲花[C]\\n[CPASSIVE01]足球杂技团[C]的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]蓮花[C]\\n[CPASSIVE01]足球雜技團[C]的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060020"
+head = "_face/08_ORION/c08060020/c08060020.g4tx"
+hair = "#E26F50"
+face = "#FDC7A1"
+iris = "#906694"
+skin = "#FDC7A1"

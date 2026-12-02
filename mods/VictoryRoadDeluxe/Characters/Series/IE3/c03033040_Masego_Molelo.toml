@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033040"  # Masego Molelo
-moves = [
-  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x427719AC, level = 21 },                        # Gale Dash
-  { move = 0xC0A013E6, level = 46 },                        # Liar Shot
-]
+id = "masego_molelo"  # Masego Molelo
+
+[edit.moves]
+whd00270 = 1  # Heavy Mettle
+who00250 = 13  # Deceptor Dribble
+who00270 = 21  # Gale Dash
+who00580 = 46  # Liar Shot
 
 [[edit.cards]]
-id = 0x8FA8FF70  # DF/MF · forest
+id = "c03033040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Nervos de aço[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]鋼の精神[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁意志[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵意志[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033040"
+head = "_face/03_IE3/c03033040/c03033040.g4tx"
+hair = "#EAC440"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

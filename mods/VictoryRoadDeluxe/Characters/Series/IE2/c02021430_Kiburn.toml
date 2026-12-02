@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021430"  # Kiburn
-moves = [
-  { move = 0x43B5739B, level = 1 },                         # Lightning Bolt
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x7C6D5B0E, level = 38 },                        # Astro Break
-  { move = 0x8C990270, level = 62 },                        # Gunshot
-]
+id = "kiburn"  # Kiburn
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 181, technique = 201, pressure = 265, physical = 239, intelligence = 290, agility = 198, freedom = 221 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whd00300 = 1  # Gravitation
+whs00500 = 38  # Astro Break
+whs01170 = 62  # Gunshot
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -64,3 +64,15 @@ description.pt = "[CPASSIVE01]Raio disfarçado[C]\\nAo fazer um sprint:\\npoder 
 description.ja = "[CPASSIVE01]隠れた稲妻[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]隐秘闪电[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]隱祕閃電[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021430"
+head = "_face/02_IE2/c02021430/c02021430.g4tx"
+hair = "#A93E56"
+face = "#E4A363"
+iris = "#7289B3"
+skin = "#E4A363"

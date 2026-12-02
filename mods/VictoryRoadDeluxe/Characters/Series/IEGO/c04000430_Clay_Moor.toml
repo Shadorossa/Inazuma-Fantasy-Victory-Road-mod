@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000430"  # Clay Moor
-moves = [
-  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
-  { move = 0x05567847, level = 22 },                        # Runaway Train
-  { move = 0x79E3E635, level = 22 },                        # Racing Flame
-  { move = 0x24E5068E, level = 35 },                        # Fractal Repeller
-]
+id = "clay_moor"  # Clay Moor
+
+[edit.moves]
+whs01520 = 12  # Headbanger
+whd00740 = 22  # Runaway Train
+whd00610 = 22  # Racing Flame
+whd00970 = 35  # Fractal Repeller
 
 [[edit.cards]]
-id = 0x57522ADB  # DF/FW · forest
+id = "c04000430"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maça do cavaleiro[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]騎士の鎚矛[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]骑士之锤[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]騎士之錘[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000430"
+head = "_face/04_GO1/c04000430/c04000430.g4tx"
+hair = "#474747"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

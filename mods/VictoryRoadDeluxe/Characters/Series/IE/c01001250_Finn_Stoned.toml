@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001250"  # Finn Stoned
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x4031A7F5, level = 34 },                        # Mole Fake
-]
+id = "finn_stoned"  # Finn Stoned
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00360 = 1  # Super Sumo Stomp
+whd00090 = 1  # Shadow Stitch
+who00170 = 34  # Mole Fake
 
 [[edit.cards]]
-id = 0xEF01B92D  # DF/MF · fire
+id = "c01001250"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 200, technique = 203, pressure = 216, physical = 228, intelligence = 266, agility = 180, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Caldeirão de ânimo[C]\\nSe estiver a perder:\\nt
 description.ja = "[CPASSIVE01]士気の大釜[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]士气大锅[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]士氣大鍋[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001250"
+head = "_face/01_IE1/c01001250/c01001250.g4tx"
+hair = "#415969"
+face = "#BD944A"
+iris = ""
+skin = "#BD944A"

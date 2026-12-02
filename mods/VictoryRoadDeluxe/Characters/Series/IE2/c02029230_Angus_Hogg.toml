@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029230"  # Angus Hogg
-moves = [
-  { move = 0x2EBA803A, level = 16 },                        # Dirt Ball
-  { move = 0x332CCDC9, level = 21 },                        # Heel Kick
-  { move = 0x518BCA26, level = 38 },                        # Fire Tornado
-  { move = 0x025FD09B, level = 46 },                        # Volcano Cut
-]
+id = "angus_hogg"  # Angus Hogg
+
+[edit.moves]
+whs00360 = 16  # Dirt Ball
+whs00570 = 21  # Heel Kick
+whs00030 = 38  # Fire Tornado
+whd00340 = 46  # Volcano Cut
 
 [[edit.cards]]
-id = 0x37C77FB9  # FW/DF · forest
+id = "c02029230"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 261, technique = 205, pressure = 180, physical = 162, intelligence = 166, agility = 165, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pólvora do sub-bosque[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]下草の火薬[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]灌木火药[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]灌木火藥[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029230"
+head = "_face/02_IE2/c02029230/c02029230.g4tx"
+hair = "#867F6B"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

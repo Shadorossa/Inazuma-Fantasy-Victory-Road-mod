@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711060"  # Clarissa Gimmich
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "clarissa_gimmich"  # Clarissa Gimmich
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+who00200 = 20  # Heaven's Time
+who01060 = 30  # Easy Breezy Kid
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0x2B672716  # MF/GK · wind
+id = "c11711060"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rede de Estrelas[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]星の網[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CR]プロキオンネット[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星之网[C]\\n场上每有1名「神秘」的队友：[CR]冬三角之网[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]星之網[C]\\n場上每有1名「神秘」的隊友：[CR]冬季三角之網[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711060"
+head = "_face/11_VICTORY/c11711060/c11711060.g4tx"
+hair = "#C9CDD9"
+face = "#FFDCC9"
+iris = "#98D2B9"
+skin = "#FFDCC9"

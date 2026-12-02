@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003470"  # Dawntavius Spectrum
 moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x332CCDC9, level = 1 },                         # Heel Kick
-  { move = 0x2B8C597E, level = 41 },                        # Fugue Wave
-  { move = 0x3297683F, level = 62 },                        # Warp Step
+  { move = "whs01510", level = 1 },                         # Bouncing Bomb
+  { move = "whs00570", level = 1 },                         # Heel Kick
+  { move = "who00830", level = 41 },                        # Fugue Wave
+  { move = "who00820", level = 62 },                        # Warp Step
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x218B4031  # MF/FW · fire
+id = "c04003470"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003470"
+head = "_face/04_GO1/c04003470/c04003470.g4tx"
+hair = "#AE2118"
+face = "#F1B67C"
+iris = "#B15347"
+skin = "#F1B67A"

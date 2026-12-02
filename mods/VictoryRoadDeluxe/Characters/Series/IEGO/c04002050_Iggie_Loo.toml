@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002050"  # Iggie Loo
 moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-  { move = 0x7DAF3139, level = 62 },                        # Emperor Penguin No. 2
-  { move = 0x19C3F43D, level = 67 },                        # Eternal Blizzard
+  { move = "whd00240", level = 1 },                         # Land of Ice
+  { move = "who00040", level = 47 },                        # Illusory Ball
+  { move = "whs00400", level = 62 },                        # Emperor Penguin No. 2
+  { move = "whs00440", level = 67 },                        # Eternal Blizzard
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x60A27B05, level = 1 },                         # wkd00420
+  { move = "wkd00420", level = 1 },                         # wkd00420
 ]
 
 [[edit.cards]]
-id = 0xAC08ED0A  # DF/MF · wind
+id = "c04002050"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fúria glacial[C]\\nAo ganhar um duelo: físico [C
 description.ja = "[CPASSIVE01]氷河の怒り[C]\\nデュエル勝利時：フィジカル[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冰川之怒[C]\\n赢得对决时：体格[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冰川之怒[C]\\n贏得對決時：體格[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002050"
+head = "_face/04_GO1/c04002050/c04002050.g4tx"
+hair = "#2A7E7E"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#EFCFB0"

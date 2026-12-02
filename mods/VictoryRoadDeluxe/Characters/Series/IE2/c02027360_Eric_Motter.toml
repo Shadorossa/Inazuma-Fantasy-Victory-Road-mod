@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027360"  # Eric Motter
-moves = [
-  { move = 0xD824318D, level = 14 },                        # Swan Dive
-  { move = 0xE9968761, level = 34 },                        # Rocket Kobushi
-  { move = 0xDA628FD4, level = 38 },                        # Sliding Goal
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-]
+id = "eric_motter"  # Eric Motter
+
+[edit.moves]
+whk00370 = 14  # Swan Dive
+whk00150 = 34  # Rocket Kobushi
+whk00070 = 38  # Sliding Goal
+whk00230 = 38  # Infinite Wall
 
 [[edit.cards]]
-id = 0xABAD96F8  # GK/DF · mountain
+id = "c02027360"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado da falésia[C]\\nPoder dos remates que sof
 description.ja = "[CPASSIVE01]崖の錠前[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖之锁[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖之鎖[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027360"
+head = "_face/02_IE2/c02027360/c02027360.g4tx"
+hair = "#53652C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004640"  # Healey Proctor
-moves = [
-  { move = 0x261BDCA8, level = 10 },                        # Moonsault
-  { move = 0xACAC21CE, level = 22 },                        # Fake Ball
-  { move = 0x4890FB67, level = 31 },                        # Twin Boost
-  { move = 0x7A67325B, level = 40 },                        # Flame Dance
-]
+id = "healey_proctor"  # Healey Proctor
+
+[edit.moves]
+who00230 = 10  # Moonsault
+whd00080 = 22  # Fake Ball
+whs00020 = 31  # Twin Boost
+whd00410 = 40  # Flame Dance
 
 [[edit.cards]]
-id = 0xC6CDD082  # MF/DF · mountain
+id = "c01004640"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Têmpera da equipe[C]\\nTécnica [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]チームの気骨[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队气魄[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊氣魄[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004640"
+head = "_face/01_IE1/c01004640/c01004640.g4tx"
+hair = "#DAD7A0"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

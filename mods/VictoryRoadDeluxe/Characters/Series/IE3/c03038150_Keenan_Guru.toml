@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038150"  # Keenan Guru
-moves = [
-  { move = 0x025FD09B, level = 19 },                        # Volcano Cut
-  { move = 0xB13A6C3D, level = 20 },                        # Zigzag Flame
-  { move = 0x34256515, level = 24 },                        # Dynamite Shot
-  { move = 0xB633C4E1, level = 40 },                        # Photon Crash
-]
+id = "keenan_guru"  # Keenan Guru
+
+[edit.moves]
+whd00340 = 19  # Volcano Cut
+whd00690 = 20  # Zigzag Flame
+whs00170 = 24  # Dynamite Shot
+whd00290 = 40  # Photon Crash
 
 [[edit.cards]]
-id = 0x40702307  # DF/FW · fire
+id = "c03038150"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião do fogo[C]\\nQuando um colega «Capitão�
 description.ja = "[CPASSIVE01]炎の砦[C]\\n「キャプテン」の味方がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之堡垒[C]\\n「队长」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之堡壘[C]\\n「隊長」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038150"
+head = "_face/03_IE3/c03038150/c03038150.g4tx"
+hair = "#AF6149"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFDEAD"

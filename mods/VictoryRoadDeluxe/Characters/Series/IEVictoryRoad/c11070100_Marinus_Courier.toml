@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070100"  # Marinus Courier
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0x43B5739B, level = 30 },                        # Lightning Bolt
-  { move = 0x18019E0A, level = 38 },                        # Double Grenade
-]
+id = "marinus_courier"  # Marinus Courier
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs01530 = 20  # Warhead
+who00370 = 30  # Lightning Bolt
+whs00540 = 38  # Double Grenade
 
 [[edit.cards]]
-id = 0x560648DA  # FW/MF · fire
+id = "c11070100"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 244, technique = 231, pressure = 190, physical = 211, intelligence = 205, agility = 176, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raio do mensageiro[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]使者の稲妻[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]信使之雷[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]信使之雷[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070100"
+head = "_face/11_VICTORY/c11070100/c11070100.g4tx"
+hair = "#7E1701"
+face = "#A07153"
+iris = "#1A1E2A"
+skin = "#A07153"

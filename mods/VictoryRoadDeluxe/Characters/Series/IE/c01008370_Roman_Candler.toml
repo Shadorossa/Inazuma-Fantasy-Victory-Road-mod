@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008370"  # Roman Candler
-moves = [
-  { move = 0x0CF4E55C, level = 14 },                        # Double Touch
-  { move = 0x7CACF0B0, level = 22 },                        # Horn Train
-  { move = 0x74CC079C, level = 26 },                        # Big Fan
-  { move = 0x71831119, level = 34 },                        # Foul Offence 2
-]
+id = "roman_candler"  # Roman Candler
+
+[edit.moves]
+who00300 = 14  # Double Touch
+whd00110 = 22  # Horn Train
+who00450 = 26  # Big Fan
+who00350 = 34  # Foul Offence 2
 
 [[edit.cards]]
-id = 0xA1FDFE12  # MF/DF · fire
+id = "c01008370"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 298, technique = 323, pressure = 146, physical = 161, intelligence = 228, agility = 151, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Véu desperto[C]\\nCom um colega da sua própria e
 description.ja = "[CPASSIVE01]目覚めたベール[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]清醒面纱[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]清醒面紗[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008370"
+head = "_face/01_IE1/c01008370/c01008370.g4tx"
+hair = "#D1B223"
+face = "#E7B06F"
+iris = "#5F5D34"
+skin = "#E7B06F"

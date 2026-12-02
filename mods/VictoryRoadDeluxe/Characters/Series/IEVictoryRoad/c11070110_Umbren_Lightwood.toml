@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070110"  # Umbren Lightwood
-moves = [
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-]
+id = "umbren_lightwood"  # Umbren Lightwood
+
+[edit.moves]
+whs01950 = 13  # Spin Meister
+who00730 = 20  # Hey Presto
+whd00880 = 30  # Side Swipe
+who00800 = 38  # Ball Lightning
 
 [[edit.cards]]
-id = 0x4F1D799B  # FW/MF · wind
+id = "c11070110"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 247, technique = 236, pressure = 196, physical = 204, intelligence = 211, agility = 174, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Giro do vendaval[C]\\nCom a bola: poder de [CPASSI
 description.ja = "[CPASSIVE01]疾風の旋回[C]\\nボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]狂风回旋[C]\\n持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]狂風迴旋[C]\\n持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070110"
+head = "_face/11_VICTORY/c11070110/c11070110.g4tx"
+hair = "#566096"
+face = "#FFDBCB"
+iris = "#0D1939"
+skin = "#FFDBCB"

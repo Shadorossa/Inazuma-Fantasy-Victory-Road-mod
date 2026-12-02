@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734040"  # Tito De Core
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0x0C08B663, level = 38 },                        # Doom Dive Drive
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "tito_de_core"  # Tito De Core
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whs00270 = 20  # Utter Gutsiness Bat
+whs01580 = 38  # Doom Dive Drive
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x544FE6C6  # FW/MF · fire
+id = "c11734040"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Reportagem de campo[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]現地取材[C]\\n「ストライカー」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]实地报道[C]\\n「射手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]實地報導[C]\\n「射手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734040"
+head = "_face/11_VICTORY/c11734040/c11734040.g4tx"
+hair = "#E03B73"
+face = "#FDC0A1"
+iris = "#484558"
+skin = "#FDC0A1"

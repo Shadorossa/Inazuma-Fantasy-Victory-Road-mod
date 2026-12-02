@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025400"  # Olivia Baker
-moves = [
-  { move = 0x568262FA, level = 27 },                        # Dark Tornado
-  { move = 0xB4757AB8, level = 34 },                        # Divine Stamp
-  { move = 0x2C3D95DD, level = 34 },                        # Sleeping Dust
-  { move = 0xC16279D1, level = 60 },                        # Field of Force
-]
+id = "olivia_baker"  # Olivia Baker
+
+[edit.moves]
+whs00430 = 27  # Dark Tornado
+whd00190 = 34  # Divine Stamp
+whd00470 = 34  # Sleeping Dust
+who00480 = 60  # Field of Force
 
 [[edit.cards]]
-id = 0x52B1EF70  # MF/FW · forest
+id = "c02025400"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 269, technique = 293, pressure = 180, physical = 185, intelligence = 243, agility = 171, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ritmo do trilho[C]\\nQuando um colega «Fera» tem
 description.ja = "[CPASSIVE01]小道のリズム[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]小径节奏[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]小徑節奏[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025400"
+head = "_face/02_IE2/c02025400/c02025400.g4tx"
+hair = "#629491"
+face = "#F1B67C"
+iris = "#328299"
+skin = "#F1B67C"

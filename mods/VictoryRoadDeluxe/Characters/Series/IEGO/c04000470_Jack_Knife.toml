@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000470"  # Jack Knife
-moves = [
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0x4031A7F5, level = 18 },                        # Mole Fake
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0xBBE07677, level = 35 },                        # Sidewinder
-]
+id = "jack_knife"  # Jack Knife
+
+[edit.moves]
+who00670 = 15  # Pyrokinetic
+who00170 = 18  # Mole Fake
+who00730 = 26  # Hey Presto
+whs01650 = 35  # Sidewinder
 
 [[edit.cards]]
-id = 0x333EEFDF  # MF/FW · mountain
+id = "c04000470"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 301, technique = 219, pressure = 189, physical = 208, intelligence = 265, agility = 146, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canivete suíço[C]\\nPor cada adversário «Mural
 description.ja = "[CPASSIVE01]十徳ナイフ[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]瑞士军刀[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]瑞士軍刀[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000470"
+head = "_face/04_GO1/c04000470/c04000470.g4tx"
+hair = "#FCDF9D"
+face = "#E4A363"
+iris = "#359033"
+skin = "#E4A363"

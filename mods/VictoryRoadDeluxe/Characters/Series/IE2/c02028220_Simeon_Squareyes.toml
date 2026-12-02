@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028220"  # Simeon Squareyes
-moves = [
-  { move = 0x520F1E48, level = 18 },                        # Psycho Shot
-  { move = 0x2CFC3E63, level = 23 },                        # Dragon Crash
-  { move = 0xB4B4D106, level = 42 },                        # Dragon Cannon
-  { move = 0x427719AC, level = 55 },                        # Gale Dash
-]
+id = "simeon_squareyes"  # Simeon Squareyes
+
+[edit.moves]
+whs00230 = 18  # Psycho Shot
+whs00060 = 23  # Dragon Crash
+whs00580 = 42  # Dragon Cannon
+who00270 = 55  # Gale Dash
 
 [[edit.cards]]
-id = 0x9660299D  # FW/MF · fire
+id = "c02028220"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Lampejo de forja[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]鍛冶場の輝き[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]熔炉光芒[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熔爐光芒[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028220"
+head = "_face/02_IE2/c02028220/c02028220.g4tx"
+hair = "#C1B935"
+face = "#ECB990"
+iris = "#8896A7"
+skin = "#ECB990"

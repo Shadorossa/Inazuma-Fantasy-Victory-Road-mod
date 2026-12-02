@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031480"  # Shane Pierce
-moves = [
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x79224D8B, level = 10 },                        # Freeze Shot
-  { move = 0x0D368F6B, level = 38 },                        # Heaven's Time
-  { move = 0xC19E2AEE, level = 65 },                        # Pegasus Shot
-]
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00200 = 10  # Freeze Shot
+who00200 = 38  # Heaven's Time
+whs01200 = 65  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x8E1DD02B  # MF/FW · mountain
+id = "c03031480"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 298, technique = 335, pressure = 109, physical = 151, intelligence = 212, agility = 154, freedom = 389 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pégaso acorrentado[C]\\nPor cada colega «Divino�
 description.ja = "[CPASSIVE01]鎖につながれたペガサス[C]\\nピッチ上の「神」の味方1人につき：\\n[CR]ペガサスショット[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锁链飞马[C]\\n场上每有1名「神圣」的队友：[CR]天马飞射[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鎖鏈飛馬[C]\\n場上每有1名「神聖」的隊友：[CR]飛馬抽射[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031480"
+head = "_face/03_IE3/c03031480/c03031480.g4tx"
+hair = "#CABA6E"
+face = "#FECAA5"
+iris = "#518178"
+skin = "#FECAA5"

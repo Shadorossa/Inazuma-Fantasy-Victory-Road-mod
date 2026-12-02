@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005990"  # Harry Harper
-moves = [
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xDA628FD4, level = 15 },                        # Sliding Goal
-  { move = 0xBFCC20E7, level = 26 },                        # Wood Chopper
-  { move = 0xF5C2A0A5, level = 61 },                        # Capoeira Grab
-]
+id = "harry_harper"  # Harry Harper
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00070 = 15  # Sliding Goal
+whk00130 = 26  # Wood Chopper
+whk00640 = 61  # Capoeira Grab
 
 [[edit.cards]]
-id = 0xC0838E97  # GK/DF · wind
+id = "c01005990"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha vigilante[C]\\nPor cada colega de [CPASSIV
 description.ja = "[CPASSIVE01]警戒の城壁[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]警戒城墙[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]警戒城牆[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005990"
+head = "_face/01_IE1/c01005990/c01005990.g4tx"
+hair = "#6C9398"
+face = "#E7B070"
+iris = "#000000"
+skin = "#E7B070"

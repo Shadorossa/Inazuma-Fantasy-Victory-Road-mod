@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026110"  # Lacey Threader
-moves = [
-  { move = 0xDCF43422, level = 27 },                        # Aurora Dribble
-  { move = 0x18019E0A, level = 35 },                        # Double Grenade
-  { move = 0x105C91A7, level = 48 },                        # Slingshot
-  { move = 0x3A3634AD, level = 51 },                        # Excalibur
-]
+id = "lacey_threader"  # Lacey Threader
+
+[edit.moves]
+who00290 = 27  # Aurora Dribble
+whs00540 = 35  # Double Grenade
+whs01290 = 48  # Slingshot
+whs00970 = 51  # Excalibur
 
 [[edit.cards]]
-id = 0x5FD4B334  # MF/FW · wind
+id = "c02026110"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 228, technique = 211, pressure = 223, physical = 182, intelligence = 221, agility = 174, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bússola de turbilhão[C]\\nQuando um colega da su
 description.ja = "[CPASSIVE01]つむじ風の羅針盤[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋风罗盘[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋風羅盤[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026110"
+head = "_face/02_IE2/c02026110/c02026110.g4tx"
+hair = "#6D4B01"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

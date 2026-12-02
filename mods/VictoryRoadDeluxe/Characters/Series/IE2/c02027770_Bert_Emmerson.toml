@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027770"  # Bert Emmerson
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x011AAF4B, level = 22 },                        # Gyro Head
-  { move = 0x34256515, level = 28 },                        # Dynamite Shot
-  { move = 0x29B328E6, level = 36 },                        # Spectacle Crash
-]
+id = "bert_emmerson"  # Bert Emmerson
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whs00550 = 22  # Gyro Head
+whs00170 = 28  # Dynamite Shot
+whs00760 = 36  # Spectacle Crash
 
 [[edit.cards]]
-id = 0xB5BF0F65  # FW/MF · fire
+id = "c02027770"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 300, technique = 294, pressure = 154, physical = 190, intelligence = 213, agility = 176, freedom = 350 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada escaldante[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]灼熱の暴走[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]炽热狂奔[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱狂奔[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027770"
+head = "_face/02_IE2/c02027770/c02027770.g4tx"
+hair = "#D8960C"
+face = "#FFE1B1"
+iris = "#1F89C0"
+skin = "#FFE1B1"

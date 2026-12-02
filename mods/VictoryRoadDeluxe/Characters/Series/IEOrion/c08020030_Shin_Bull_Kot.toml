@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020030"  # Shin Bull-kot
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x457EB170, level = 20 },                        # Pyrokinetic
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x44BCDB47, level = 38 },                        # Pyroclastic
-]
+id = "shin_bull_kot"  # Shin Bull-kot
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+who00670 = 20  # Pyrokinetic
+whd00340 = 30  # Volcano Cut
+who00770 = 38  # Pyroclastic
 
 [[edit.cards]]
-id = 0xED3BBB13  # MF/DF · fire
+id = "c08020030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Pele de touro[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]雄牛の皮[C]\\n[CPASSIVE01]レッドバイソン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]公牛之皮[C]\\n所有[CPASSIVE01]赤红野牛[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]公牛之皮[C]\\n所有[CPASSIVE01]赤紅野牛[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020030"
+head = "_face/08_ORION/c08020030/c08020030.g4tx"
+hair = "#FF006A"
+face = "#FED4B4"
+iris = "#000000"
+skin = "#FFD7A6"

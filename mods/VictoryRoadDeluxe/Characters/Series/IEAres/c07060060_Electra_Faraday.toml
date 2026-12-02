@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07060060"  # Electra Faraday
-moves = [
-  { move = 0x520F1E48, level = 13 },                        # Psycho Shot
-  { move = 0xB1FBC783, level = 30 },                        # Reflect Buster
-  { move = 0xDCC9CCA3, level = 30 },                        # Tesla Coil
-  { move = 0x245D62F1, level = 38 },                        # Attack Scan
-]
+id = "electra_faraday"  # Electra Faraday
+
+[edit.moves]
+whs00230 = 13  # Psycho Shot
+whs00280 = 30  # Reflect Buster
+whd01000 = 30  # Tesla Coil
+who00130 = 38  # Attack Scan
 
 [[edit.cards]]
-id = 0x9384997F  # MF/DF · wind
+id = "c07060060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 248, technique = 257, pressure = 205, physical = 181, intelligence = 240, agility = 193, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Descarga de Faraday[C]\\nPor cada colega «Cérebr
 description.ja = "[CPASSIVE01]ファラデーの放電[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]法拉第放电[C]\\n场上每有1名「智将」的队友：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]法拉第放電[C]\\n場上每有1名「智將」的隊友：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060060"
+head = "_face/07_ARES/c07060060/c07060060.g4tx"
+hair = "#505F72"
+face = "#FDC7A1"
+iris = "#65927B"
+skin = "#FDC7A1"

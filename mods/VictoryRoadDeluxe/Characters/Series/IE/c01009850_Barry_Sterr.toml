@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009850"  # Barry Sterr
-moves = [
-  { move = 0x5643C944, level = 15 },                        # Killer Slide
-  { move = 0x01DB04F5, level = 23 },                        # Defence Scan
-  { move = 0xB4B4D106, level = 29 },                        # Dragon Cannon
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-]
+id = "barry_sterr"  # Barry Sterr
+
+[edit.moves]
+whd00020 = 15  # Killer Slide
+whd00140 = 23  # Defence Scan
+whs00580 = 29  # Dragon Cannon
+whd00340 = 38  # Volcano Cut
 
 [[edit.cards]]
-id = 0x27221414  # MF/DF · wind
+id = "c01009850"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 120, control = 271, technique = 277, pressure = 157, physical = 207, intelligence = 209, agility = 176, freedom = 366 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Farsa calada[C]\\nAo ganhar um duelo: tempo de rec
 description.ja = "[CPASSIVE01]静かなる芝居[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]静默假戏[C]\\n赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]靜默假戲[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009850"
+head = "_face/01_IE1/c01009850/c01009850.g4tx"
+hair = "#5D887F"
+face = "#E7B070"
+iris = ""
+skin = "#E7B070"

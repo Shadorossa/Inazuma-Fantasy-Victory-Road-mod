@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024300"  # Nathan Swift
 birthday = { month = 2, day = 1 }
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x2354CA2D, level = 15 },                        # Wind God's Dance
-  { move = 0xC21AFE80, level = 40 },                        # Whirlwind Drop
-  { move = 0xF1EEF635, level = 45 },                        # The Hurricane
-]
 VRFW.MoveGrades = [
   { Move = 0x3C843987, Grade = 1 },                         # Flurry Dash
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kazemaru"]
 celebration_auto = "VictoryRoadDeluxe.cross_kazemaru"
 
+[edit.moves]
+who00020 = 1  # Flurry Dash
+who00530 = 15  # Wind God's Dance
+whs01000 = 40  # Whirlwind Drop
+whs01120 = 45  # The Hurricane
+
 [[edit.cards]]
-id = 0xEF429E90  # FW/MF · wind
+id = "c02024300"  # FW/MF · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 344, control = 277, technique = 281, pressure = 178, physical = 186, intelligence = 228, agility = 178, freedom = 389 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Fénix negra[C]\\nPoder das supertécnicas [CPASSI
 description.ja = "[CPASSIVE01]黒きフェニックス[C]\\n[CPASSIVE01]ダークエンペラーズ[C]の味方全員の[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]黑色凤凰[C]\\n所有[CPASSIVE01]暗黑帝王[C]的队友的[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]黑色鳳凰[C]\\n所有[CPASSIVE01]暗黑帝王[C]的隊友的[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024300"
+head = "_face/02_IE2/c02024300/c02024300.g4tx"
+hair = "#6C9398"
+face = "#EFC096"
+iris = "#9E5230"
+skin = "#EFC096"

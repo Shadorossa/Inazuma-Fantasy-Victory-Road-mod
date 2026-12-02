@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008170"  # Barry Lugh
-moves = [
-  { move = 0x5049A011, level = 10 },                        # Spinning Shot
-  { move = 0xB633C4E1, level = 27 },                        # Photon Crash
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0x4890FB67, level = 38 },                        # Twin Boost
-]
+id = "barry_lugh"  # Barry Lugh
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+whd00290 = 27  # Photon Crash
+whs00300 = 30  # Shine Drive
+whs00020 = 38  # Twin Boost
 
 [[edit.cards]]
-id = 0xA2792A7C  # FW/DF · wind
+id = "c01008170"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 261, technique = 239, pressure = 185, physical = 201, intelligence = 201, agility = 178, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço ousado[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]大胆な呪文[C]\\n味方のデュエル勝利時：移動速度[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]大胆咒语[C]\\n队友赢得对决时：移动速度[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]大膽咒語[C]\\n隊友贏得對決時：移動速度[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008170"
+head = "_face/01_IE1/c01008170/c01008170.g4tx"
+hair = "#D17920"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

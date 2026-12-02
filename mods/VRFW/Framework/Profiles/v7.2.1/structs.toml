@@ -284,6 +284,20 @@ TeamSet = { at = 0xC0, type = "u8" }
 # the match info's stadium (Match.StartRequestInfo + 0x20)
 Stadium = { at = 0x88, type = "u32" }
 
+# The retry snapshot (Match.RetryBuffer, size of the object; the game clears its first Match.RetrySnapshotClearSize bytes):
+# a copy of the match's request and team blocks so the match can be restarted (Match.RetryStartFromExit / FromResult).
+[struct.MatchRetrySnapshot]
+size = 0x6770
+[struct.MatchRetrySnapshot.fields]
+# the request of the saved match ([struct.MatchStartRequest] layout)
+Request = { at = 0x0, type = "u8" }
+# 1 once the snapshot holds a match (set by 0x1632CD0)
+Saved = { at = 0x3B0A, type = "u8" }
+# with Saved: the match setup copies the snapshot's team blocks (0x16AE8C0)
+Kept = { at = 0x671D, type = "u8" }
+# the snapshot is taken at all for this match kind (0x1632CD0 does nothing while it is 0)
+Enabled = { at = 0x6721, type = "u8" }
+
 [struct.MatchTeam]
 size = 0x1130
 [struct.MatchTeam.fields]
@@ -526,6 +540,14 @@ Tactics = { at = 0x2A8, type = "u32" }
 TacticItems = { at = 0x2B8, type = "u32" }
 # Member counts by place (all, then four position groups) and the team index; the game recount writes them.
 Counters = { at = 0x2C8, type = "u32" }
+
+# A team aura slot (TeamInfo.AuraSlots + slot * size): the member that carries the aura and the aura move (the save's
+# auraSkillSlotInfoList element: charaStHdl, skillId).
+[struct.TeamAuraSlot]
+size = 0x8
+[struct.TeamAuraSlot.fields]
+Handle = { at = 0x0, type = "u32" }
+Skill = { at = 0x4, type = "u32" }
 
 # A member record of a team of a team set (TeamInfo.Members + slot * size).
 [struct.TeamSetMember]

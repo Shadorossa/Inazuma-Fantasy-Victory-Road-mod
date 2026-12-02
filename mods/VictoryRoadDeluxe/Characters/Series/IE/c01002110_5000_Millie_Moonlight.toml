@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002110_5000"  # Millie Moonlight
-moves = [
-  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x2296A01A, level = 21 },                        # Southern Cross
-  { move = 0x4683AADF, level = 60 },                        # Space Penguin
-]
+
+[edit.moves]
+whs00140 = 1  # Comet Shot
+who00090 = 7  # Rodeo Clown
+who00430 = 21  # Southern Cross
+whs00820 = 60  # Space Penguin
 
 [[edit.cards]]
-id = 0xA42234DF  # FW/MF · forest
+id = "c01002110_5000"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 325, technique = 313, pressure = 140, physical = 138, intelligence = 208, agility = 142, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cometa da virada[C]\\nSe estiver a perder:\\ntécn
 description.ja = "[CPASSIVE01]逆転の彗星[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转彗星[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉彗星[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002110_5000"
+head = "_face/01_IE1/c01002110/c01002110.g4tx"
+hair = "#A27677"
+face = "#FDC7A1"
+iris = "#685D5B"
+skin = "#FDC7A1"

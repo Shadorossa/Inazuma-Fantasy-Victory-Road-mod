@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031410"  # Billy Dash
-moves = [
-  { move = 0xDCA94D3F, level = 1 },                         # Flash Upper
-  { move = 0xE9968761, level = 32 },                        # Rocket Kobushi
-  { move = 0xF08DB620, level = 38 },                        # Whirlwind
-  { move = 0x8C990270, level = 75 },                        # Gunshot
-]
+
+[edit.moves]
+whk00570 = 1  # Flash Upper
+whk00150 = 32  # Rocket Kobushi
+whk00140 = 38  # Whirlwind
+whs01170 = 75  # Gunshot
 
 [[edit.cards]]
-id = 0x5FDF6B62  # GK/FW · forest
+id = "c03031410"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 167, technique = 135, pressure = 274, physical = 142, intelligence = 205, agility = 223, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos compartilhados[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]分かち合う反射神経[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享反应[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享反應[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031410"
+head = "_face/03_IE3/c03031410/c03031410.g4tx"
+hair = "#C6492D"
+face = "#F6BF96"
+iris = "#636A74"
+skin = "#F6BF96"

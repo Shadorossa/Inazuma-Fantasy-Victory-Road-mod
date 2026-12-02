@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733050"  # Marius Harlow
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x06B22DB5, level = 20 },                        # Gyro-Blocker
-  { move = 0xF309624E, level = 30 },                        # Dual Smash
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "marius_harlow"  # Marius Harlow
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whk01030 = 20  # Gyro-Blocker
+whk00340 = 30  # Dual Smash
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0xD083EF3E  # GK/DF · forest
+id = "c11733050"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa que incendeia[C]\\nAo fazer uma defesa: ten
 description.ja = "[CPASSIVE01]火をつけるセーブ[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]点燃斗志的扑救[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]點燃鬥志的撲救[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733050"
+head = "_face/11_VICTORY/c11733050/c11733050.g4tx"
+hair = "#2F534F"
+face = "#C38C77"
+iris = "#C99D20"
+skin = "#C38C77"

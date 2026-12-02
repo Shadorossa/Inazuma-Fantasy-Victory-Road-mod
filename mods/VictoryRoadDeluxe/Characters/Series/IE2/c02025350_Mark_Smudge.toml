@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025350"  # Mark Smudge
-moves = [
-  { move = 0x94E17324, level = 17 },                        # Tornado Catch
-  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
-  { move = 0xEBD03938, level = 37 },                        # Utter Gutsiness Catch
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "mark_smudge"  # Mark Smudge
+
+[edit.moves]
+whk00100 = 17  # Tornado Catch
+whk00470 = 20  # Majin the Hand
+whk00250 = 37  # Utter Gutsiness Catch
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x2A890DB0  # GK/DF · forest
+id = "c02025350"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rede da folhagem[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]茂みの網[C]\\n「アクロバット」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶之网[C]\\n所受「杂技型」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉之網[C]\\n所受「雜技型」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025350"
+head = "_face/02_IE2/c02025350/c02025350.g4tx"
+hair = "#36645B"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

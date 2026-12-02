@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010110"  # Nino Nango
+id = "nino_nango"  # Nino Nango
 birthday = { month = 12, day = 4 }
-moves = [
-  { move = 0x9481F2B8, level = 13 },                        # Gravity Cage
-  { move = 0x0422FCA2, level = 20 },                        # Ninja Toad
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x592A96B4, level = 38 },                        # Afterimage
-]
+
+[edit.moves]
+whd01470 = 13  # Gravity Cage
+whs02790 = 20  # Ninja Toad
+who00040 = 30  # Illusory Ball
+who00160 = 38  # Afterimage
 
 [[edit.cards]]
-id = 0x6F27B99F  # MF/DF · forest
+id = "c07010110"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 255, technique = 284, pressure = 212, physical = 173, intelligence = 262, agility = 186, freedom = 293 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira[C]\\nNo último terço de cada parte:\\
 description.ja = "[CPASSIVE01]塹壕[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]战壕[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]戰壕[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010110"
+head = "_face/07_ARES/c07010110/c07010110.g4tx"
+hair = "#4E4E4E"
+face = "#F6C99F"
+iris = "#363636"
+skin = "#F5C99F"

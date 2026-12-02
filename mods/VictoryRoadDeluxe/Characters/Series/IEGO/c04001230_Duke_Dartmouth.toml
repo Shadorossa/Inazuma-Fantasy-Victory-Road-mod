@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001230"  # Duke Dartmouth
-moves = [
-  { move = 0x1C4D4906, level = 1 },                         # Whirlpool
-  { move = 0x7D6E9A87, level = 15 },                        # The Wall
-  { move = 0x585098FC, level = 39 },                        # Slice and Dice
-  { move = 0x179492C5, level = 62 },                        # Center Scythe Slice
-]
+id = "duke_dartmouth"  # Duke Dartmouth
+
+[edit.moves]
+whd00750 = 1  # Whirlpool
+whd00010 = 15  # The Wall
+whd00820 = 39  # Slice and Dice
+whd01280 = 62  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0xEB63310C  # DF/MF · mountain
+id = "c04001230"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Duque inabalável[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]不動の公爵[C]\\nDFの[CPASSIVE01]帝国学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]不动公爵[C]\\n所有后卫的[CPASSIVE01]帝国[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]不動公爵[C]\\n所有後衛的[CPASSIVE01]帝國[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001230"
+head = "_face/04_GO1/c04001230/c04001230.g4tx"
+hair = "#705252"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

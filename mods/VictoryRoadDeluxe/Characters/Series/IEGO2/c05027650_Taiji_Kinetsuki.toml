@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027650"  # Taiji Kinetsuki
-moves = [
-  { move = 0x4B3099D5, level = 3 },                         # Stomper Stopper
-  { move = 0xF400CA92, level = 13 },                        # Anchors Aweigh
-  { move = 0xB01D1B68, level = 16 },                        # Power Spike
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "taiji_kinetsuki"  # Taiji Kinetsuki
+
+[edit.moves]
+whk00990 = 3  # Stomper Stopper
+whk00740 = 13  # Anchors Aweigh
+whk00830 = 16  # Power Spike
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x43EC395E  # GK/DF · wind
+id = "c05027650"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 228, technique = 176, pressure = 204, physical = 231, intelligence = 211, agility = 231, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pressão asfixiante do vento[C]\\nPor cada colega 
 description.ja = "[CPASSIVE01]風の息詰まる圧力[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之窒息压迫[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之窒息壓迫[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027650"
+head = "_face/05_GO2/c05027650/c05027650.g4tx"
+hair = "#4D5363"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

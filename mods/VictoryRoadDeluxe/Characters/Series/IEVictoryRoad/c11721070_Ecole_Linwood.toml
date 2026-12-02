@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721070"  # Ecole Linwood
-moves = [
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x568262FA, level = 30 },                        # Dark Tornado
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "ecole_linwood"  # Ecole Linwood
+
+[edit.moves]
+whs01560 = 13  # Optimal Trajectory
+who00630 = 20  # Ultra Moon
+whs00430 = 30  # Dark Tornado
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x75DC6C87  # MF/FW · forest
+id = "c11721070"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão final[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]最後のひと押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721070"
+head = "_face/11_VICTORY/c11721070/c11721070.g4tx"
+hair = "#5F8F77"
+face = "#FEDACA"
+iris = "#F9B89C"
+skin = "#F4D0C4"

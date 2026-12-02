@@ -125,27 +125,59 @@ function Pairing.Card(hdl)
   return { hdl = hdl, param = param, chara = chara_of(param), rarity = tonumber(r.rarity) or 0 }
 end
 
---- May card `p` pair with card `b` (Pairing.Card shapes, nil = no such card) under the rules `r` (Pairing.Rules),
---- beside the stored `pairs` ({ base, partner } each): code, the base in the way. No game read.
-function Pairing.CheckCards(r, b, p, pairs)
-  if not b then return CHECK.no_base, 0 end
-  if not p then return CHECK.no_partner, 0 end
-  local base, partner = b.hdl, p.hdl
-  if base == partner then return CHECK.same_card, 0 end
-  if r.same_character ~= true and b.chara ~= 0 and b.chara == p.chara then return CHECK.same_character, 0 end
-  if listed(r.base_rarities_denied, b.rarity) then return CHECK.base_rarity, 0 end
-  if listed(r.partner_rarities_denied, p.rarity) then return CHECK.partner_rarity, 0 end
-  for _, o in ipairs(type(pairs) == "table" and pairs or {}) do
+-- the u32 values of `list` as a set
+local function set_of(list)
+  local out = {}
+  for _, x in ipairs(type(list) == "table" and list or {}) do out[u32(x)] = true end
+  return out
+end
+
+--- The pair check of base card `b` (a Pairing.Card shape, nil = no such card) under the rules `r` (Pairing.Rules),
+--- beside the stored `pairs` ({ base, partner } each), as a function of the partner card `p` (a Pairing.Card shape, nil =
+--- no such card) answering code, the base in the way. The rules and the stored pairs are read once here, so a partner
+--- costs a few table reads (a candidate list asks thousands); no game read. A partner stopped by several stored pairs
+--- gets the first one in store order and, within one pair, the first of: partner taken, partner is a base, base is a
+--- partner.
+function Pairing.Checker(r, b, pairs)
+  if not b then return function() return CHECK.no_base, 0 end end
+  local base, base_chara = b.hdl, b.chara
+  local same_character = r.same_character == true
+  local base_rarity_denied = set_of(r.base_rarities_denied)[b.rarity] == true
+  local partner_rarity_denied = set_of(r.partner_rarities_denied)
+  local one_partner, base_may_be_partner = r.one_partner_per_base ~= false, r.base_may_be_partner == true
+  -- [partner] = { store index, base } of the first stored pair that stops him; the same for the base himself
+  local taken, is_base, base_taken = {}, {}, nil
+  for i, o in ipairs(type(pairs) == "table" and pairs or {}) do
     local ob, op = u32(o.base), u32(o.partner)
     if ob ~= base then
-      if r.one_partner_per_base ~= false and op == partner then return CHECK.partner_taken, ob end
-      if r.base_may_be_partner ~= true then
-        if ob == partner then return CHECK.partner_is_base, ob end
-        if op == base then return CHECK.base_is_partner, ob end
+      if one_partner and taken[op] == nil then taken[op] = { i, ob } end
+      if not base_may_be_partner then
+        if is_base[ob] == nil then is_base[ob] = { i, ob } end
+        if op == base and base_taken == nil then base_taken = { i, ob } end
       end
     end
   end
-  return CHECK.ok, 0
+  return function(p)
+    if not p then return CHECK.no_partner, 0 end
+    local partner = p.hdl
+    if base == partner then return CHECK.same_card, 0 end
+    if not same_character and base_chara ~= 0 and base_chara == p.chara then return CHECK.same_character, 0 end
+    if base_rarity_denied then return CHECK.base_rarity, 0 end
+    if partner_rarity_denied[p.rarity] then return CHECK.partner_rarity, 0 end
+    local code, first = CHECK.ok, nil
+    local t, s = taken[partner], is_base[partner]
+    if t then code, first = CHECK.partner_taken, t end
+    if s and (not first or s[1] < first[1]) then code, first = CHECK.partner_is_base, s end
+    if base_taken and (not first or base_taken[1] < first[1]) then code, first = CHECK.base_is_partner, base_taken end
+    return code, first and first[2] or 0
+  end
+end
+
+--- May card `p` pair with card `b` (Pairing.Card shapes, nil = no such card) under the rules `r` (Pairing.Rules),
+--- beside the stored `pairs` ({ base, partner } each): code, the base in the way. No game read. A walk over many
+--- partners makes one Pairing.Checker instead.
+function Pairing.CheckCards(r, b, p, pairs)
+  return Pairing.Checker(r, b, pairs)(p)
 end
 
 --- May `partner` pair with `base` under `system`, beside the stored `pairs` ({ base, partner } each): code, the base in the way.
@@ -290,6 +322,12 @@ local function view_rows(view)
   return out
 end
 
+--- The rows of the candidate list `view` (Pairing.CandidateRows), in its order: { handle, param, character, element,
+--- position, rarity } each, the handle already a u32.
+function Pairing.Rows(view)
+  return view_rows(view)
+end
+
 --- The handles of the candidate list `view` (Pairing.CandidateRows), in its order.
 function Pairing.Handles(view)
   local out = {}
@@ -309,8 +347,10 @@ function Pairing.Characters(view)
   return out
 end
 
+local PACKED_FORMAT = "%0" .. PACKED_DIGITS .. "X"
+-- `v` (a u32 already: an index handle or a text id) as PACKED_DIGITS hex digits
 local function packed(v)
-  return string.format("%0" .. PACKED_DIGITS .. "X", u32(v))
+  return string.format(PACKED_FORMAT, v)
 end
 
 --- The bank pick's answer for the candidate list `view`, in ONE command answer (a bank holds thousands of cards and a
@@ -325,7 +365,7 @@ function Pairing.Pick(view)
       n = n + 1
       allowed[n] = packed(h)
     elseif refusal then
-      refused[#refused + 1] = packed(refusal) .. packed(h)
+      refused[#refused + 1] = packed(u32(refusal)) .. packed(h)
     end
   end
   return n, table.concat(allowed), table.concat(refused)

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000620"  # Hugo Tallgeese
-moves = [
-  { move = 0x7B64F3D2, level = 1 },                         # Hawk Shot
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x37A1B17B, level = 1 },                         # Fire Rooster
-  { move = 0xC7A9BB3A, level = 34 },                        # Whirlwind Cut
-]
+id = "hugo_tallgeese"  # Hugo Tallgeese
+
+[edit.moves]
+whs00100 = 1  # Hawk Shot
+who00050 = 1  # Dash Accelerator
+whs00370 = 1  # Fire Rooster
+who00180 = 34  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x1FF5E053  # MF/FW · fire
+id = "c01000620"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canto do galo[C]\\nNo início de cada parte: tens�
 description.ja = "[CPASSIVE01]雄鶏の鳴き声[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]雄鸡啼鸣[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]雄雞啼鳴[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000620"
+head = "_face/01_IE1/c01000620/c01000620.g4tx"
+hair = "#733009"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

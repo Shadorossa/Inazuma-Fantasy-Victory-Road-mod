@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027830"  # Hilda Bronski
-moves = [
-  { move = 0x332CCDC9, level = 14 },                        # Heel Kick
-  { move = 0x1D4E888F, level = 25 },                        # Condor Dive
-  { move = 0x039DBAAC, level = 35 },                        # Land of Ice
-  { move = 0x3A4FFB6C, level = 48 },                        # The Ikaros
-]
+id = "hilda_bronski"  # Hilda Bronski
+
+[edit.moves]
+whs00570 = 14  # Heel Kick
+whs00240 = 25  # Condor Dive
+whd00240 = 35  # Land of Ice
+who00520 = 48  # The Ikaros
 
 [[edit.cards]]
-id = 0xDA8F8D5C  # FW/MF · fire
+id = "c02027830"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Lampejo ardente[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]燃える輝き[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热光芒[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱光芒[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027830"
+head = "_face/02_IE2/c02027830/c02027830.g4tx"
+hair = "#A56601"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

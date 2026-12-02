@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021890_5000"  # Ar Ecks
-moves = [
-  { move = 0xCB79C825, level = 3 },                         # In-Line Stampede
-  { move = 0xE35B59DB, level = 22 },                        # Twin Sun Smash
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-  { move = 0x1755397B, level = 57 },                        # Dark Energy Star
-]
+
+[edit.moves]
+who01050 = 3  # In-Line Stampede
+whs02120 = 22  # Twin Sun Smash
+whs01970 = 30  # Plasma Ball
+whs01690 = 57  # Dark Energy Star
 
 [[edit.cards]]
-id = 0xB6FCB614  # MF/FW · mountain
+id = "c05021890_5000"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 261, technique = 254, pressure = 184, physical = 213, intelligence = 239, agility = 174, freedom = 293 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021890_5000"
+head = "_face/05_GO2/c05021890/c05021890.g4tx"
+hair = "#B2A4A4"
+face = "#F6E5CB"
+iris = "#00A997"
+skin = "#F4E4CD"

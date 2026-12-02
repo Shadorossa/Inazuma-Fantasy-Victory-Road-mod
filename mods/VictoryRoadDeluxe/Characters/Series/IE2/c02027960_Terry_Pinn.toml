@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027960"  # Terry Pinn
-moves = [
-  { move = 0xE854ED56, level = 1 },                         # Warp Space
-  { move = 0x46A71C03, level = 1 },                         # Black Hole
-  { move = 0xDD6B2708, level = 25 },                        # Majin the Hand
-  { move = 0xDBA0E5E3, level = 55 },                        # Gigant Wall
-]
+id = "terry_pinn"  # Terry Pinn
+
+[edit.moves]
+whk00050 = 1  # Warp Space
+whk00390 = 1  # Black Hole
+whk00470 = 25  # Majin the Hand
+whk00170 = 55  # Gigant Wall
 
 [[edit.cards]]
-id = 0xA63A132E  # GK/MF · forest
+id = "c02027960"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 209, technique = 198, pressure = 216, physical = 219, intelligence = 212, agility = 248, freedom = 338 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Atalaia de raiz[C]\\nPoder dos remates que sofre d
 description.ja = "[CPASSIVE01]根の物見櫓[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]树根瞭望塔[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]樹根瞭望塔[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027960"
+head = "_face/02_IE2/c02027960/c02027960.g4tx"
+hair = "#5A493F"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036450"  # Tanky Hanson
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x98E76F75, level = 21 },                        # Rapid Fire
-  { move = 0x066442FB, level = 34 },                        # Gusher Crusher
-  { move = 0xE452F107, level = 49 },                        # Dust Javelin
-]
+id = "tanky_hanson"  # Tanky Hanson
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whs02470 = 21  # Rapid Fire
+whs02490 = 34  # Gusher Crusher
+whs02520 = 49  # Dust Javelin
 
 [[edit.cards]]
-id = 0xF45CB978  # FW/MF · fire
+id = "c06036450"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 242, technique = 274, pressure = 162, physical = 201, intelligence = 182, agility = 239, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última bala[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]最後の弾丸[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后一颗子弹[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後一顆子彈[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036450"
+head = "_face/06_GO3/c06036450/c06036450.g4tx"
+hair = "#E7E7E7"
+face = "#E7E7E7"
+iris = "#8DE89B"
+skin = "#ECECEA"

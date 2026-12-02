@@ -1,5 +1,6 @@
 type = "VRFW.Image"
 schema = 1
+atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
 # The kit and emblem pickers' own atlas (Teams/Kits/Pickers), drawn at boot from the player's game files: the grey hex
 # of the items the team does not wear, and the white fade bands over the grid's top and bottom edges (built masks).
 
@@ -11,31 +12,21 @@ sprite = "enjoy_list_p1_base01"
 ops = [{ op = "saturate", factor = 0.0 }, { op = "affine", mul = [1.35, 1.35, 1.35], add = [0.0, 0.0, 0.0] }]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
 id = "basicqol_picker_art"
 size = [204, 148]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_picker_hex_grey"
-texture = "basicqol_picker_art"
-x = 0
-y = 0
 recipe = "hex_grey"
 
 # white over the mask's alpha (opaque at the grid's edge); the graft tints it with the theme's background
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_picker_fade_top"
-texture = "basicqol_picker_art"
 x = 140
-y = 0
 png = "fade_top.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/basicqol_picker_art/basicqol_picker_art.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_picker_fade_bottom"
-texture = "basicqol_picker_art"
 x = 140
 y = 76
 png = "fade_bottom.png"

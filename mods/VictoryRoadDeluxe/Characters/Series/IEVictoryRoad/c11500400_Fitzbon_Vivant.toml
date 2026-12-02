@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500400"  # Fitzbon Vivant
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "fitzbon_vivant"  # Fitzbon Vivant
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+who00630 = 20  # Ultra Moon
+whs00740 = 30  # Cosmic Blast
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xB220C792  # MF/FW · forest
+id = "c11500400"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Controle Compartilhado II II[C]\\nControlo [CPASSI
 description.ja = "[CPASSIVE01]分かち合うコントロールII II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享控球II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享控球II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500400"
+head = "_face/11_VICTORY/c11500400/c11500400.g4tx"
+hair = "#716E6D"
+face = "#E6C399"
+iris = "#000000"
+skin = "#E6C399"

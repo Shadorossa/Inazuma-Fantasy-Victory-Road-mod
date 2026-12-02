@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005440"  # Hal Mullet
-moves = [
-  { move = 0xDEB28A7B, level = 8 },                         # Monkey Turn
-  { move = 0x592A96B4, level = 18 },                        # Afterimage
-  { move = 0xC7A9BB3A, level = 29 },                        # Whirlwind Cut
-  { move = 0x68982058, level = 47 },                        # Armadillo Circus
-]
+id = "hal_mullet"  # Hal Mullet
+
+[edit.moves]
+who00190 = 8  # Monkey Turn
+who00160 = 18  # Afterimage
+who00180 = 29  # Whirlwind Cut
+who00340 = 47  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x7DF56389  # MF/DF · wind
+id = "c01005440"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 128, control = 246, technique = 242, pressure = 203, physical = 227, intelligence = 225, agility = 215, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Antecipação certeira[C]\\nPor cada colega «Cér
 description.ja = "[CPASSIVE01]的確な先読み[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准预判[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準預判[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005440"
+head = "_face/01_IE1/c01005440/c01005440.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

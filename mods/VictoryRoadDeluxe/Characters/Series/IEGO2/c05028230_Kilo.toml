@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028230"  # Kilo
-moves = [
-  { move = 0xDCC9CCA3, level = 3 },                         # Tesla Coil
-  { move = 0x457EB170, level = 20 },                        # Pyrokinetic
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xF7E49F60, level = 47 },                        # Magnetism
-]
+
+[edit.moves]
+whd01000 = 3  # Tesla Coil
+who00670 = 20  # Pyrokinetic
+who00630 = 30  # Ultra Moon
+whd01030 = 47  # Magnetism
 
 [[edit.cards]]
-id = 0x4ADC2652  # DF/MF · forest
+id = "c05028230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Guardião das brasas[C]\\nPoder de [CR]Broca de Fo
 description.ja = "[CPASSIVE01]残り火の守護者[C]\\n[CR]スクリュードライバー[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]余烬守护者[C]\\n[CR]火焰回旋踢[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼守護者[C]\\n[CR]火焰迴旋踢[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028230"
+head = "_face/05_GO2/c05028230/c05028230.g4tx"
+hair = "#0C333A"
+face = "#C77454"
+iris = "#A30035"
+skin = "#C77454"

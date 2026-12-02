@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027620"  # Samey Kondo
-moves = [
-  { move = 0x14D1ED15, level = 5 },                         # Jumping Jack
-  { move = 0xC66BD10D, level = 16 },                        # Zigzag Spark
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0xD0AF516E, level = 33 },                        # Asteride
-]
+id = "samey_kondo"  # Samey Kondo
+
+[edit.moves]
+whs01490 = 5  # Jumping Jack
+who00080 = 16  # Zigzag Spark
+who00840 = 20  # Rising Dragon
+whs02000 = 33  # Asteride
 
 [[edit.cards]]
-id = 0x0CADAF99  # FW/MF · mountain
+id = "c05027620"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 266, technique = 198, pressure = 170, physical = 165, intelligence = 184, agility = 217, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Onda de acrobata[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]軽業師の波[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]杂技师之浪[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雜技師之浪[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027620"
+head = "_face/05_GO2/c05027620/c05027620.g4tx"
+hair = "#3F4E75"
+face = "#F1B67C"
+iris = "#2A6C8C"
+skin = "#F1B67C"

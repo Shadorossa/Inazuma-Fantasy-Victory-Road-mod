@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220010"  # Keines Elvain
-moves = [
-  { move = 0xE29933EC, level = 13 },                        # Dimensional Deluge
-  { move = 0xC8760A18, level = 20 },                        # Falling Planet
-  { move = 0xD262F964, level = 30 },                        # Format Disk
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-]
+
+[edit.moves]
+whs02020 = 13  # Dimensional Deluge
+whs02110 = 20  # Falling Planet
+who01040 = 30  # Format Disk
+whs02080 = 38  # Disaster Strike
 
 [[edit.cards]]
-id = 0xCBF73DD7  # FW/MF · forest
+id = "c11220010"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 348, control = 254, technique = 254, pressure = 188, physical = 198, intelligence = 225, agility = 170, freedom = 247 }
 cells = { rogue_rarity = 4 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Avalanche de Dados[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]データの雪崩[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]数据雪崩[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]數據雪崩[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220010"
+head = "_face/11_VICTORY/c11220010/c11220010.g4tx"
+hair = "#D6D6D7"
+face = "#BC8E76"
+iris = "#9A1447"
+skin = "#BC8E76"

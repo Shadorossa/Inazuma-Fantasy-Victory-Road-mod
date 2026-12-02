@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027130"  # Joe Chugger
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0xB633C4E1, level = 28 },                        # Photon Crash
-  { move = 0x31ABD82E, level = 48 },                        # Circus Block
-  { move = 0x5E233E68, level = 55 },                        # Super Elastico
-]
+id = "joe_chugger"  # Joe Chugger
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whd00290 = 28  # Photon Crash
+whd00260 = 48  # Circus Block
+who00560 = 55  # Super Elastico
 
 [[edit.cards]]
-id = 0xD55EB6D3  # DF/MF · fire
+id = "c02027130"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 190, technique = 196, pressure = 238, physical = 261, intelligence = 281, agility = 220, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barricada da fogueira[C]\\nAo ganhar um bloqueio: 
 description.ja = "[CPASSIVE01]焚き火のバリケード[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]篝火路障[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]篝火路障[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027130"
+head = "_face/02_IE2/c02027130/c02027130.g4tx"
+hair = "#ECBBB9"
+face = "#FFE1B1"
+iris = "#A55350"
+skin = "#FFE1B1"

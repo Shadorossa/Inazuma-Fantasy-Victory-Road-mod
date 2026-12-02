@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080070"  # Artie Mishman
 birthday = { month = 3, day = 17 }
-moves = [
-  { move = 0x0D368F6B, level = 13 },                        # Heaven's Time
-  { move = 0x61FB16FD, level = 20 },                        # Divine Arrows
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+
+[edit.moves]
+who00200 = 13  # Heaven's Time
+whs00310 = 20  # Divine Arrows
+who00040 = 30  # Illusory Ball
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x35AF165F  # MF/DF · wind
+id = "c07080070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Seta de Ártemis[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]アルテミスの矢[C]\\n[CPASSIVE01]世宇子中[C]の味方のシュート時：テクニック[CPASSIVE01]+3％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]阿耳忒弥斯之矢[C]\\n[CPASSIVE01]世宇子[C]的队友射门时：技术[CPASSIVE01]+3%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]阿耳忒彌斯之矢[C]\\n[CPASSIVE01]世宇子[C]的隊友射門時：技術[CPASSIVE01]+3%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080070"
+head = "_face/01_IE1/c01001860/c01001860.g4tx"
+hair = "#607868"
+face = "#E4DAD0"
+iris = "#161514"
+skin = "#FDC7A1"

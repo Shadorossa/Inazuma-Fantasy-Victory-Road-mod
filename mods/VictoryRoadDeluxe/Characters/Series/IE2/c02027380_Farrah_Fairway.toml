@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027380"  # Farrah Fairway
-moves = [
-  { move = 0x18019E0A, level = 23 },                        # Double Grenade
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-  { move = 0x5506B694, level = 40 },                        # Utter Gutsiness Club
-  { move = 0x74CC079C, level = 52 },                        # Big Fan
-]
+id = "farrah_fairway"  # Farrah Fairway
+
+[edit.moves]
+whs00540 = 23  # Double Grenade
+whd00660 = 38  # Rolling Slide
+whs00630 = 40  # Utter Gutsiness Club
+who00450 = 52  # Big Fan
 
 [[edit.cards]]
-id = 0x352EBB76  # FW/MF · fire
+id = "c02027380"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 240, technique = 208, pressure = 203, physical = 178, intelligence = 196, agility = 197, freedom = 304 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão escaldante[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]灼熱の閃光[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热闪光[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱閃光[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027380"
+head = "_face/02_IE2/c02027380/c02027380.g4tx"
+hair = "#887634"
+face = "#F1B67B"
+iris = "#826F8E"
+skin = "#F1B67B"

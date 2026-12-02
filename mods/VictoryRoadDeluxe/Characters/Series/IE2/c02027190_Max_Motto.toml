@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027190"  # Max Motto
-moves = [
-  { move = 0x06130797, level = 10 },                        # Rolling Kick
-  { move = 0x79224D8B, level = 20 },                        # Freeze Shot
-  { move = 0x261BDCA8, level = 32 },                        # Moonsault
-  { move = 0x4E9A9232, level = 39 },                        # Spinning Cut
-]
+id = "max_motto"  # Max Motto
+
+[edit.moves]
+whs00150 = 10  # Rolling Kick
+whs00200 = 20  # Freeze Shot
+who00230 = 32  # Moonsault
+whd00130 = 39  # Spinning Cut
 
 [[edit.cards]]
-id = 0x2FB15E59  # MF/FW · forest
+id = "c02027190"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso do banco[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]ベンチの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027190"
+head = "_face/02_IE2/c02027190/c02027190.g4tx"
+hair = "#287B72"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

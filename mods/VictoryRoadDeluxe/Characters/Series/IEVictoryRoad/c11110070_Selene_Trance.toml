@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110070"  # Selene Trance
-moves = [
-  { move = 0x27D9B69F, level = 13 },                        # Prima Donna
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0xA4B51923, level = 38 },                        # The Typhoon
-]
+id = "selene_trance"  # Selene Trance
+
+[edit.moves]
+who00330 = 13  # Prima Donna
+whd00750 = 20  # Whirlpool
+who00530 = 30  # Wind God's Dance
+whs00990 = 38  # The Typhoon
 
 [[edit.cards]]
-id = 0x5C99922F  # MF/GK · wind
+id = "c11110070"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 228, technique = 228, pressure = 207, physical = 212, intelligence = 219, agility = 185, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança em transe[C]\\nNo meio-campo adversário: a
 description.ja = "[CPASSIVE01]トランスダンス[C]\\n敵陣：アジリティ[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]恍惚之舞[C]\\n在对方半场：敏捷[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]恍惚之舞[C]\\n在對方半場：敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110070"
+head = "_face/11_VICTORY/c11110070/c11110070.g4tx"
+hair = "#4EA0AB"
+face = "#FEE0D6"
+iris = "#0D244D"
+skin = "#FEE0D6"

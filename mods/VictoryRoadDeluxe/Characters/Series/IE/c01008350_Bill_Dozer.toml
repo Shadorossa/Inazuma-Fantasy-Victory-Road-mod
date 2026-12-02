@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008350"  # Bill Dozer
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
-  { move = 0xC379BE95, level = 35 },                        # Counter Strike
-  { move = 0xECD991E4, level = 47 },                        # The Stinger
-]
+id = "bill_dozer"  # Bill Dozer
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00040 = 21  # Shot Pocket
+whk00060 = 35  # Counter Strike
+whk00650 = 47  # The Stinger
 
 [[edit.cards]]
-id = 0x93CB9C90  # GK/MF · mountain
+id = "c01008350"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rocha imperturbável[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]動じない岩[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳岩石[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩岩石[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008350"
+head = "_face/01_IE1/c01008350/c01008350.g4tx"
+hair = "#C1706C"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

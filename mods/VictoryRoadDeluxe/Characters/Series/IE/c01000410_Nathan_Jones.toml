@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000410"  # Nathan Jones
-moves = [
-  { move = 0x4523C86D, level = 1 },                         # Killer Blade
-  { move = 0xE854ED56, level = 1 },                         # Warp Space
-  { move = 0x88B554E0, level = 50 },                        # Galatyn
-  { move = 0xF08DB620, level = 55 },                        # Whirlwind
-]
+id = "nathan_jones"  # Nathan Jones
+
+[edit.moves]
+whk00190 = 1  # Killer Blade
+whk00050 = 1  # Warp Space
+whk00610 = 50  # Galatyn
+whk00140 = 55  # Whirlwind
 
 [[edit.cards]]
-id = 0x375C67FE  # GK/MF · wind
+id = "c01000410"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 225, technique = 231, pressure = 252, physical = 207, intelligence = 262, agility = 259, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Goleiro do além[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]あの世の守護神[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]来自彼岸的守门员[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]來自彼岸的守門員[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000410"
+head = "_face/01_IE1/c01000410/c01000410.g4tx"
+hair = "#83503F"
+face = "#D5C5B5"
+iris = "#000000"
+skin = "#FFC792"

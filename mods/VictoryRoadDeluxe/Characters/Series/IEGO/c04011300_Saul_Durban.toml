@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011300"  # Saul Durban
-moves = [
-  { move = 0x79E3E635, level = 8 },                         # Racing Flame
-  { move = 0xBBA44137, level = 23 },                        # Great Wall
-  { move = 0x4E9A9232, level = 32 },                        # Spinning Cut
-  { move = 0x179492C5, level = 54 },                        # Center Scythe Slice
-]
+id = "saul_durban"  # Saul Durban
+
+[edit.moves]
+whd00610 = 8  # Racing Flame
+whd00890 = 23  # Great Wall
+whd00130 = 32  # Spinning Cut
+whd01280 = 54  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0xFCEC2148  # DF/MF · wind
+id = "c04011300"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 167, technique = 139, pressure = 221, physical = 329, intelligence = 205, agility = 194, freedom = 255 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Especialista em Fogo[C]\\nPoder de [CR]Corte em Ch
 description.ja = "[CPASSIVE01]火のスペシャリスト[C]\\nチーム全員の[CR]地走り火炎[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火之专家[C]\\n全队[CR]地走烈火[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火之專家[C]\\n全隊[CR]傍地火焰[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011300"
+head = "_face/04_GO1/c04011300/c04011300.g4tx"
+hair = "#748B9A"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

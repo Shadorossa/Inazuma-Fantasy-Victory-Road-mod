@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050020"  # Marvin Murdock
 birthday = { month = 6, day = 3 }
-moves = [
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x2F78EA0D, level = 20 },                        # Triangle Z
-  { move = 0x7207C577, level = 38 },                        # Boost Glider
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+whs00260 = 20  # Triangle Z
+who00150 = 38  # Boost Glider
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xB04826AB  # FW/MF · fire
+id = "c07050020"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 238, technique = 258, pressure = 205, physical = 155, intelligence = 211, agility = 173, freedom = 231 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Irmão mais velho[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]兄貴分[C]\\nピッチ上の[CPASSIVE01]木戸川清修中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大哥[C]\\n场上每有1名[CPASSIVE01]木户川清修[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大哥[C]\\n場上每有1名[CPASSIVE01]木戶川清修[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050020"
+head = "_face/01_IE1/c01001690/c01001690.g4tx"
+hair = "#695C6E"
+face = "#DDA159"
+iris = ""
+skin = "#DDA159"

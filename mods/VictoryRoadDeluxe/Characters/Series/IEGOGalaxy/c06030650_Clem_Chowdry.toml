@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030650"  # Clem Chowdry
-moves = [
-  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
-  { move = 0x20D01E43, level = 14 },                        # Hey Presto
-  { move = 0xE3D04F88, level = 30 },                        # Jackknife
-  { move = 0x13D845C9, level = 42 },                        # Samba Strike
-]
+id = "clem_chowdry"  # Clem Chowdry
+
+[edit.moves]
+whd01260 = 1  # Willy-Willy
+who00730 = 14  # Hey Presto
+who01260 = 30  # Jackknife
+whs01090 = 42  # Samba Strike
 
 [[edit.cards]]
-id = 0xD2B332CA  # DF/MF · fire
+id = "c06030650"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Festejo contagiante[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]伝染する歓喜[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]感染全场的庆祝[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]感染全場的慶祝[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030650"
+head = "_face/06_GO3/c06030650/c06030650.g4tx"
+hair = "#F2DDBE"
+face = "#FFE1B2"
+iris = "#C88DC3"
+skin = "#FFE1B2"

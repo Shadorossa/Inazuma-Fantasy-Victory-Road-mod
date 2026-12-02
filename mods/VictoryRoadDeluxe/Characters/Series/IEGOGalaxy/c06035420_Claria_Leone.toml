@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035420"  # Claria Leone
-moves = [
-  { move = 0x54C4DCA3, level = 12 },                        # Butterfly Trance
-  { move = 0xB0BC314A, level = 19 },                        # Spin Meister
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x6DD736DD, level = 43 },                        # Ribbon Shower
-]
+id = "claria_leone"  # Claria Leone
+
+[edit.moves]
+whs00730 = 12  # Butterfly Trance
+whs01950 = 19  # Spin Meister
+who00200 = 30  # Heaven's Time
+who00440 = 43  # Ribbon Shower
 
 [[edit.cards]]
-id = 0xA9A88051  # FW/MF · wind
+id = "c06035420"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 243, technique = 228, pressure = 201, physical = 139, intelligence = 205, agility = 194, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate do vento[C]\\nPoder de [CPASSIVE01]remate[C
 description.ja = "[CPASSIVE01]風のシュート[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射门[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射門[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035420"
+head = "_face/06_GO3/c06035420/c06035420.g4tx"
+hair = "#D37C9C"
+face = "#B7DCE5"
+iris = "#39ECAA"
+skin = "#B7DCE5"

@@ -1,13 +1,16 @@
 -- vrfw_card_skin_menu: the card skin screen (its [[VRFW.MenuScreen]] in Interface/Menus/card_skin/menu.toml;
 -- docs/framework/card-skins.md «The skin screen»). The looks of the owned card the opening menu names
--- (VRFW.card_skin_menu.open, Interface/MenuEngine/_all/94_card_skin_menu.lua), built from the game's own pieces so
+-- (VRFW.card_skin_menu.open, Characters/Bank/Patches/all/094_card_skin_menu.lua), built from the game's own pieces so
 -- it follows the interface theme: the game's black backdrop over the menu below, the header («Card look  n / total»),
 -- the player's big card in the look under the cursor on top, centred, with the worn line under it, then one game list
 -- row per look in a grid of [config.card_skin_menu] columns filled row by row (its rarity banner; the worn look's check
 -- mark; a locked look's lock, token item icon and count; the row under the cursor lit as the game lights a focused list
 -- row), the button guide (Equip; Back is the game's return arrow). Up / Down move a grid row, Left / Right one look,
--- Accept picks, Back leaves with no pick; the opening menu wears or unlocks the pick. Everything is drawn at open and at each cursor move or texture
--- arrival: nothing runs per frame. While it is up the parent menu's header and button guide are hidden (once at open,
+-- Accept picks, Back leaves with no pick; the opening menu wears or unlocks the pick. The mouse (VRFW.pointer, one box
+-- per look's cell): hovering a look selects it, a click selects and picks it as Accept does (a locked look too: the
+-- opening menu asks to unlock it), a click on Equip picks the selected look, the right click is Back. Everything is
+-- drawn at open and at each cursor move or texture arrival; the pointer is read only in frames with input news
+-- (VRFW.input_news). While it is up the parent menu's header and button guide are hidden (once at open,
 -- shown again once at close), so only the screen's own title and guide show. Layout, sounds and names: VRFW's
 -- options.toml [config.card_skin_menu]; marks: the screen art roles of screen `card_skin_menu`.
 INCLUDE("LUA_PROG_BASE")
@@ -26,7 +29,7 @@ local TEXT = {header = "vrfw_card_skin_header", worn = "vrfw_card_skin_worn", eq
 
 local S = {
   N = nil,                 -- the layer, node, command and key hashes, made in OnInit
-  rows = {},               -- the looks (VRFW.card_skin_menu.rows): { name, banner, frame, worn, locked, cost, act }
+  rows = {},               -- the looks (VRFW.card_skin_menu.rows): { name, banner, look, frame, worn, locked, cost, act }
   card = 0,                -- the owned card's status handle
   worn = 1,                -- the worn row
   sel = 1,                 -- the look under the cursor
@@ -34,9 +37,10 @@ local S = {
   closing = nil,           -- the pick to leave with, once decided (0 = Back)
   covered = nil,           -- the menus whose header and guide the screen hid while it is up (VRFW.menu_bars.hide)
   lost = false,            -- opened with no card or no layout: it closes at its first step
+  zones = {},              -- the pointer boxes of the looks, by look: { x, y, hw, hh } (screen px, centre and half sizes)
 }
 local L = nil              -- [config.card_skin_menu] (CMND_VRFW_CARD_SKIN_MENU)
-local Kit, Log = nil, nil
+local Kit, Ptr, Log = nil, nil, nil
 
 local function Menu(cmd, ...)
   return VRFW.host.menu_command(cmd, ...)
@@ -154,6 +158,17 @@ local function RowAt(i)
   return left + col * (L.cell_w + L.col_gap), L.grid_y + row * (L.plate_h * L.row_scale + L.row_gap)
 end
 
+-- The pointer box of every look: its cell's list row plate as Row draws it (cell_w wide, plate_h x row_scale tall,
+-- centred on the cell's middle line).
+local function Zones()
+  local zones = {}
+  for i = 1, #S.rows do
+    local left, y = RowAt(i)
+    zones[i] = {x = left + L.cell_w / 2, y = y, hw = L.cell_w / 2, hh = L.plate_h * L.row_scale / 2}
+  end
+  return zones
+end
+
 -- The across scale of a cell's list row plate: cell_w wide.
 local function PlateScaleX()
   return L.cell_w / L.plate_w
@@ -251,22 +266,21 @@ local function Row(i)
   Cost(i, right, y)
 end
 
--- Draws the big card in the look of the row under the cursor; nothing is sent before its layer opened (OnOpenLayer
--- draws it then).
+-- Draws the big card in the look of the row under the cursor (VRFW.card_style.in_look: the card commands draw that
+-- look's frame and its rarity frame effect, as on every other card of the player); nothing is sent before its layer
+-- opened (OnOpenLayer draws it then).
 local function Card()
   local N = S.N
   if Menu(VRFW.commands.IS_OPEN_LAYER, N.card, 0) ~= true then
     return
   end
-  local frame = tonumber(S.rows[S.sel].frame) or 0
+  local row = S.rows[S.sel]
   Kit.show(N.card, 0)
   -- at card_scale (no size): the size of the player page's own big card
-  local drawn = frame ~= 0 and VRFW.player_card.draw_owned(N.card, 0, S.card, L.card_x, L.card_y, nil,
-    {level = 0, name = true, priority = L.priority_card, scale = L.card_scale})
+  local drawn = (tonumber(row.frame) or 0) ~= 0 and VRFW.card_style.in_look(row.look, VRFW.player_card.draw_owned,
+    N.card, 0, S.card, L.card_x, L.card_y, nil, {level = 0, name = true, priority = L.priority_card, scale = L.card_scale})
   Kit.forget(N.card, 0, "pos")    -- the card module placed it: the kit's off-screen place is no longer current
-  if drawn then
-    VRFW.card_style.paint_frame(N.card, 0, frame)
-  else
+  if not drawn then
     Kit.hide_off_screen(N.card, 0)
   end
 end
@@ -396,9 +410,12 @@ local function CloseLost()
   end
 end
 
--- A row of the row or text layer: no text, no row look; only the row layer keeps its plates (Row turns them on).
+-- A row of the row or text layer: no text, no row look; only the row layer keeps its plates (Row turns them on). The
+-- game's own hover focus is off on these list items (retail touch areas): the screen's pointer boxes decide what the
+-- mouse is over, so the game neither moves its focus nor plays its own move sound (docs/framework/pointer.md).
 local function BlankListItem(layer, idx)
   local N = S.N
+  Menu(VRFW.commands.SET_ON_CHANGE_FOCUS_MOUSE, layer, idx or 0, false)
   Menu(VRFW.commands.SET_MENU_TEXT_STRING, layer, N.text_on, "", idx)
   Menu(VRFW.commands.SET_MENU_TEXT_STRING, layer, N.text_off, "", idx)
   Menu(VRFW.commands.SET_MENU_TEXT_VISIBLE, layer, N.text_on, false, idx)
@@ -433,10 +450,12 @@ function OnInit()
     Kit.reset()           -- an earlier opening's item icon paints go with its kit
   end
   Kit = VRFW.screen_kit.new({log = Log, art = VRFW.screen_art.get(ART), fallback = FALLBACK, redraw = DrawWhenOpen})
+  Ptr = Kit.pointer()
   if not Load() then
-    S.N, S.lost = nil, true
+    S.N, S.lost, S.zones = nil, true, {}
     return
   end
+  S.zones = Zones()
   for _, path in ipairs(VRFW.screen_art.atlases(ART)) do
     Kit.texture(path)
   end
@@ -480,11 +499,15 @@ function OnOpenLayer(layer, idx)
     return
   end
   Kit.forget()
+  if layer == N.anchor or layer == N.row or layer == N.text then
+    Menu(VRFW.commands.SET_ON_CHANGE_FOCUS_MOUSE, layer, idx or 0, false)
+  end
   if layer == N.anchor and idx == 0 then
     Kit.open_list_anchor(layer, N.cursor, VRFW.screen_kit.CURSOR_LOCATOR)
     Cover()
     ButtonGuide()
     Draw()
+    Ptr.reset()                   -- the press that opened the screen is no click on a look
     S.ready = true
   elseif layer == N.card and S.ready then
     Card()
@@ -509,8 +532,30 @@ local function Accept()
   end
 end
 
+-- Accept from the keys, the pad or the game's click: a click the pointer makes over a look is the pointer's (PollPointer
+-- picks it once); a click off every look (the Equip guide entry) picks the selected look, as the key does.
+local function KeyAccept()
+  if not (Ptr.owns() and Ptr.at() ~= nil) then
+    Accept()
+  end
+end
+
+-- One frame of the pointer over the looks: hovering a look selects it (the move sound once, when the selection
+-- changes), a click selects it and picks it as Accept does. The grid never scrolls, so the wheel does nothing.
+local function PollPointer()
+  local ev = Kit.poll_pointer(S.zones)
+  if type(ev.hover) == "number" then
+    Select(ev.hover)
+  end
+  if type(ev.click) == "number" then
+    Log("pointer pick", ev.click)
+    Select(ev.click)
+    Accept()
+  end
+end
+
 function OnDecideFocus()
-  Accept()
+  KeyAccept()
 end
 
 function OnEnter(layer)
@@ -518,7 +563,7 @@ function OnEnter(layer)
   if N ~= nil and (layer == N.button or layer == N.back_arrow) then
     return 1
   end
-  Accept()
+  KeyAccept()
 end
 
 function OnFunction(a1, a2)
@@ -527,6 +572,7 @@ function OnFunction(a1, a2)
     return 1
   end
   local id = (a1 == N.up or a1 == N.down or a1 == N.left or a1 == N.right) and a1 or a2
+  Ptr.key_step()
   if id == N.up then
     Select(S.sel - L.columns)
   elseif id == N.down then
@@ -546,11 +592,14 @@ function OnBack()
   return 1
 end
 
--- Only the close the input decided runs here: the drawing follows events (open, a move, a texture in).
+-- The close the input decided, and the pointer while the screen is up (read only in frames with input news): the
+-- drawing follows events (open, a move, a texture in).
 function Step()
   if S.lost then
     CloseLost()
   elseif S.closing ~= nil then
     CloseNow()
+  elseif S.ready then
+    PollPointer()
   end
 end

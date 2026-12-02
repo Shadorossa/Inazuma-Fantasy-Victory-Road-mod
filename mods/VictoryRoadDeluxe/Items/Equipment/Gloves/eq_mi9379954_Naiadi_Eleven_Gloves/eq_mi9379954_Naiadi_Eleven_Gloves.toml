@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # A70A6944 サザナーラグローブ, Galaxy
+id = "naiadi_eleven_gloves"
+base = "eq_mi0102101"
+category = "gloves"
+icon_key = "eq_mi9379954"
+icon_png = "eq_mi9379954_Naiadi_Eleven_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Naiadi"
+name.en = "Naiadi Eleven Gloves"
+name.fr = "Gants Onze de Naiadi"
+name.de = "Naiadi-Eleven-Handschuhe"
+name.it = "Guanti Naiadi"
+name.pt = "Luvas Onze de Naiadi"
+name.ja = "サザナーラグローブ"
+name.zh_hans = "萨扎纳拉手套"
+name.zh_hant = "薩扎納拉手套"
+[add.scale_stats]
+kick = 0.1429
+control = 0.2429
+technique = 0
+pressure = 0.6143
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.naiadi_eleven_gloves"
+costs = [{ currency = "tk_vi000002", count = 3 }, { currency = "tk_vi000003", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.naiadi_eleven_gloves"
+price = 3
+currency = "tk_bb000001"

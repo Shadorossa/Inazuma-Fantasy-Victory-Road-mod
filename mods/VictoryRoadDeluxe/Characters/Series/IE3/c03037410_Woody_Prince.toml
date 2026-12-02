@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037410"  # Woody Prince
-moves = [
-  { move = 0x4F58F805, level = 12 },                        # Coil Turn
-  { move = 0x520F1E48, level = 48 },                        # Psycho Shot
-  { move = 0x33ED6677, level = 51 },                        # Doppelganger
-  { move = 0x7DAF3139, level = 54 },                        # Emperor Penguin No. 2
-]
+id = "woody_prince"  # Woody Prince
+
+[edit.moves]
+whd00030 = 12  # Coil Turn
+whs00230 = 48  # Psycho Shot
+whd00160 = 51  # Doppelganger
+whs00400 = 54  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x7AB434BE  # DF/FW · wind
+id = "c03037410"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 188, technique = 171, pressure = 257, physical = 238, intelligence = 262, agility = 219, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Máscara do vento[C]\\nPor cada colega «Ilusionis
 description.ja = "[CPASSIVE01]風の仮面[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之面具[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之面具[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037410"
+head = "_face/03_IE3/c03037410/c03037410.g4tx"
+hair = "#86C4C4"
+face = "#F1B67B"
+iris = "#103E5A"
+skin = "#F1B67C"

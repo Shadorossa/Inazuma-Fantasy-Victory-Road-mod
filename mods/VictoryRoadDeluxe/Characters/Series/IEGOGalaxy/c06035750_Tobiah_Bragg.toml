@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035750"  # Tobiah Bragg
-moves = [
-  { move = 0xC636A810, level = 7 },                         # Combustion Catch
-  { move = 0xDF2D9951, level = 23 },                        # Close Counter
-  { move = 0x7BC5D9F0, level = 38 },                        # Rotary Sander
-  { move = 0x0536F9DB, level = 53 },                        # Sand Blaster
-]
+id = "tobiah_bragg"  # Tobiah Bragg
+
+[edit.moves]
+whk00760 = 7  # Combustion Catch
+whk00770 = 23  # Close Counter
+whk01060 = 38  # Rotary Sander
+whk01230 = 53  # Sand Blaster
 
 [[edit.cards]]
-id = 0xE4AFA8CF  # GK/MF · fire
+id = "c06035750"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 182, technique = 225, pressure = 219, physical = 243, intelligence = 196, agility = 251, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Liberdade de movimentos[C]\\nAgilidade [CPASSIVE01
 description.ja = "[CPASSIVE01]動きの自由[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]行动自如[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]行動自如[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035750"
+head = "_face/06_GO3/c06035750/c06035750.g4tx"
+hair = "#885953"
+face = "#DFD87D"
+iris = "#4E343F"
+skin = "#9DA2A7"

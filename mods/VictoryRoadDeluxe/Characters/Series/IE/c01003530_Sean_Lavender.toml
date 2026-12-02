@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003530"  # Sean Lavender
-moves = [
-  { move = 0xAAA6489B, level = 11 },                        # Spiral Shot
-  { move = 0x4F9953BB, level = 21 },                        # Baby Corodragon
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "sean_lavender"  # Sean Lavender
+
+[edit.moves]
+whs00190 = 11  # Spiral Shot
+whs00420 = 21  # Baby Corodragon
+who00320 = 28  # Bubble Gum
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0x161DC0A5  # FW/MF · forest
+id = "c01003530"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Retomada firme[C]\\nSe estiver a perder:\\ntécnic
 description.ja = "[CPASSIVE01]堅固な巻き返し[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固回升[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固回升[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003530"
+head = "_face/01_IE1/c01003530/c01003530.g4tx"
+hair = "#A63A0B"
+face = "#EFA77E"
+iris = ""
+skin = "#EFA77E"

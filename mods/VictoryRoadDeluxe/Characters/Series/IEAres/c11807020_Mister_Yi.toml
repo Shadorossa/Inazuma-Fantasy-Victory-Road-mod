@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807020"  # Mister Yi
 birthday = { month = 7, day = 20 }
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0xDF70E04C, level = 20 },                        # Rodeo Clown
-  { move = 0x63BDA8A4, level = 30 },                        # Inazuma Drop
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-]
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00090 = 20  # Rodeo Clown
+whs00010 = 30  # Inazuma Drop
+whs00310 = 38  # Divine Arrows
 
 [[edit.cards]]
-id = 0xA65626AB  # FW/MF · wind
+id = "c11807020"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 255, technique = 216, pressure = 200, physical = 176, intelligence = 211, agility = 193, freedom = 335 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Flecha divina de Yi[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]金雲の神矢[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：\\n[CR]ディバインアロー[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]金云的神箭[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CR]神圣飞箭[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]金雲的神箭[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CR]神聖飛箭[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807020"
+head = "_face/11_VICTORY/c11807020/c11807020.g4tx"
+hair = "#484349"
+face = "#E0C3A1"
+iris = "#C68437"
+skin = "#E0C3A1"

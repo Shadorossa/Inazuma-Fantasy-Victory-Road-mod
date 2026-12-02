@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038610"  # Martha Hubbard
-moves = [
-  { move = 0x627FC293, level = 19 },                        # Meteor Attack
-  { move = 0xD8794890, level = 44 },                        # Kangaroo Kick
-  { move = 0x2EBA803A, level = 52 },                        # Dirt Ball
-  { move = 0x7A67325B, level = 54 },                        # Flame Dance
-]
+id = "martha_hubbard"  # Martha Hubbard
+
+[edit.moves]
+whs00110 = 19  # Meteor Attack
+who00490 = 44  # Kangaroo Kick
+whs00360 = 52  # Dirt Ball
+whd00410 = 54  # Flame Dance
 
 [[edit.cards]]
-id = 0x2153F086  # FW/MF · fire
+id = "c03038610"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Acrobacia da brasa[C]\\nPoder de [CR]Sai da Frente
 description.ja = "[CPASSIVE01]熾火のアクロバット[C]\\nチーム全員の[CR]ジャッジスルー３[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之杂技[C]\\n全队[CR]破禁突进3[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之雜技[C]\\n全隊[CR]破禁突進3[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038610"
+head = "_face/03_IE3/c03038610/c03038610.g4tx"
+hair = "#B25701"
+face = "#ECB990"
+iris = "#A69E60"
+skin = "#ECB990"

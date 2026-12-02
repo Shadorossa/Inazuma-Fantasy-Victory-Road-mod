@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031480"  # K'al
-moves = [
-  { move = 0xE452F107, level = 6 },                         # Dust Javelin
-  { move = 0xAC91D94F, level = 10 },                        # Major Miner
-  { move = 0xBA221C40, level = 27 },                        # Dragon's Tail
-  { move = 0x232D05EC, level = 46 },                        # Tiger Drive
-]
+id = "k_al"  # K'al
+
+[edit.moves]
+whs02520 = 6  # Dust Javelin
+who01210 = 10  # Major Miner
+whs01750 = 27  # Dragon's Tail
+whs00960 = 46  # Tiger Drive
 
 [[edit.cards]]
-id = 0xDC25FF8C  # FW/MF · mountain
+id = "c06031480"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 277, technique = 255, pressure = 154, physical = 228, intelligence = 204, agility = 169, freedom = 231 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cauda de dragão[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]竜の尾[C]\\nピッチ上の[CPASSIVE01]サンドリアスイレブン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]龙尾[C]\\n场上每有1名[CPASSIVE01]沙德利亚斯十一人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]龍尾[C]\\n場上每有1名[CPASSIVE01]沙德利亞斯十一人[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031480"
+head = "_face/06_GO3/c06031480/c06031480.g4tx"
+hair = "#BB8652"
+face = "#BB8652"
+iris = "#0F0F0F"
+skin = "#BB8652"

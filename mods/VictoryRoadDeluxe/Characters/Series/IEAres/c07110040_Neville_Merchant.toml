@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110040"  # Neville Merchant
+id = "neville_merchant"  # Neville Merchant
 birthday = { month = 2, day = 3 }
-moves = [
-  { move = 0x0EBCD1A8, level = 13 },                        # Heavenly Tianlong
-  { move = 0x60397CCA, level = 20 },                        # Cross Drive
-  { move = 0x0CF4E55C, level = 30 },                        # Double Touch
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+
+[edit.moves]
+whs02990 = 13  # Heavenly Tianlong
+whs00210 = 20  # Cross Drive
+who00300 = 30  # Double Touch
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xD8CEF448  # FW/MF · wind
+id = "c07110040"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 251, technique = 230, pressure = 196, physical = 185, intelligence = 208, agility = 189, freedom = 263 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Tianlong voador[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]天翔ける天龍[C]\\nピッチ上の[CPASSIVE01]利根川東泉中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]飞翔天龙[C]\\n场上每有1名[CPASSIVE01]利根川东泉[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飛翔天龍[C]\\n場上每有1名[CPASSIVE01]利根川東泉[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110040"
+head = "_face/07_ARES/c07110040/c07110040.g4tx"
+hair = "#878787"
+face = "#FFDECD"
+iris = "#565B83"
+skin = "#FFDECD"

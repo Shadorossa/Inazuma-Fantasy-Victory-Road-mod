@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003500"  # Dom Ittory
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
-  { move = 0xC0FD6AFB, level = 18 },                        # Fireball Head
-  { move = 0x8FBCFC3C, level = 34 },                        # Blazing Knuckle
-]
+id = "dom_ittory"  # Dom Ittory
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00110 = 11  # Toughness Block
+whk00260 = 18  # Fireball Head
+whk00210 = 34  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x3D309366  # GK/DF · mountain
+id = "c01003500"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião inamovível[C]\\nQuando a sua equipa marc
 description.ja = "[CPASSIVE01]不動の要塞[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]不动堡垒[C]\\n己方进球时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]不動堡壘[C]\\n己方進球時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003500"
+head = "_face/01_IE1/c01003500/c01003500.g4tx"
+hair = "#52412F"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

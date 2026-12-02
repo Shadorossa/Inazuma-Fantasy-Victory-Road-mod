@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090160"  # Calvin Sixwood
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x35E70F22, level = 30 },                        # Grenade Shot
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "calvin_sixwood"  # Calvin Sixwood
+
+[edit.moves]
+who00140 = 13  # Bewildered
+who00870 = 20  # Acrobatic Keep
+whs00070 = 30  # Grenade Shot
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0xBF6C513D  # MF/GK · mountain
+id = "c11090160"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Seis madeiros[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]六本の丸太[C]\\nピッチ上の[CPASSIVE01]二戸川中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]六根原木[C]\\n场上每有1名[CPASSIVE01]二户川中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]六根原木[C]\\n場上每有1名[CPASSIVE01]二戶川中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090160"
+head = "_face/11_VICTORY/c11090160/c11090160.g4tx"
+hair = "#49464F"
+face = "#EAB7A2"
+iris = "#322D29"
+skin = "#EAB7A2"

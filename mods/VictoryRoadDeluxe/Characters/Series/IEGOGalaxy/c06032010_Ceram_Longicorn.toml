@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032010"  # Ceram Longicorn
+id = "ceram_longicorn"  # Ceram Longicorn
 moves = [
-  { move = 0x78410D9E, level = 1 },                         # Venus Balltrap
-  { move = 0xF5A22139, level = 25 },                        # Bindweed
-  { move = 0xF309624E, level = 30 },                        # Dual Smash
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
+  { move = "whk01260", level = 1 },                         # Venus Balltrap
+  { move = "whd01330", level = 25 },                        # Bindweed
+  { move = "whk00340", level = 30 },                        # Dual Smash
+  { move = "whk00900", level = 38 },                        # Gravity Point
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x79881736, level = 20 },                        # wsk000230
+  { move = "wsk000230", level = 20 },                        # wsk000230
 ]
 
 [[edit.cards]]
-id = 0x185B43F7  # GK/DF · forest
+id = "c06032010"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 225, technique = 167, pressure = 205, physical = 200, intelligence = 231, agility = 251, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Armadilha carnívora[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]食虫植物の罠[C]\\nピッチ上の[CPASSIVE01]ラトニークイレブン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]食人花陷阱[C]\\n场上每有1名[CPASSIVE01]拉托尼克十一人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]食人花陷阱[C]\\n場上每有1名[CPASSIVE01]拉托尼克十一人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032010"
+head = "_face/06_GO3/c06032010/c06032010.g4tx"
+hair = "#4C797C"
+face = "#C0DBD2"
+iris = "#AF79BE"
+skin = "#C0DBD2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150500"  # Malik Keos
-moves = [
-  { move = 0xB907E20C, level = 13 },                        # Procyon Net
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x922AB1CF, level = 30 },                        # Safety First
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "malik_keos"  # Malik Keos
+
+[edit.moves]
+whk00430 = 13  # Procyon Net
+who00380 = 20  # Aikido
+whk00400 = 30  # Safety First
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0xE09360C3  # GK/MF · wind
+id = "c11150500"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 212, technique = 207, pressure = 205, physical = 251, intelligence = 217, agility = 239, freedom = 242 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rede de Procyon[C]\\nPoder dos remates que sofre d
 description.ja = "[CPASSIVE01]プロキオンの網[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]南河三之网[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]南河三之網[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150500"
+head = "_face/11_VICTORY/c11150500/c11150500.g4tx"
+hair = "#CABAA0"
+face = "#F2C5A6"
+iris = "#EF8B4F"
+skin = "#F2C5A6"

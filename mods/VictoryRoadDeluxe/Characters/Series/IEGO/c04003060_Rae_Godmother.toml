@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003060"  # Rae Godmother
 moves = [
-  { move = 0x00A10ABD, level = 12 },                        # Ball Lightning
-  { move = 0xB9A6C82E, level = 18 },                        # Triangle ZZ
-  { move = 0xAF150D21, level = 55 },                        # Swallow Counter
-  { move = 0x9EA7BBCD, level = 67 },                        # Magmire
+  { move = "who00800", level = 12 },                        # Ball Lightning
+  { move = "whs01550", level = 18 },                        # Triangle ZZ
+  { move = "who01010", level = 55 },                        # Swallow Counter
+  { move = "who01230", level = 67 },                        # Magmire
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x77127F83, level = 1 },                         # wko00470
+  { move = "wko00470", level = 1 },                         # wko00470
 ]
 
 [[edit.cards]]
-id = 0x3F99D9AC  # MF/FW · fire
+id = "c04003060"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 221, technique = 274, pressure = 228, physical = 189, intelligence = 227, agility = 158, freedom = 289 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Mãe dos deuses[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]神々の母[C]\\n[CPASSIVE01]聖堂山中[C]の味方全員の必殺技の威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]众神之母[C]\\n所有[CPASSIVE01]圣堂山[C]的队友的必杀技威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]眾神之母[C]\\n所有[CPASSIVE01]聖堂山[C]的隊友的必殺技威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003060"
+head = "_face/04_GO1/c04003060/c04003060.g4tx"
+hair = "#D8D399"
+face = "#FFE1B2"
+iris = "#A68A6A"
+skin = "#FFE1B2"

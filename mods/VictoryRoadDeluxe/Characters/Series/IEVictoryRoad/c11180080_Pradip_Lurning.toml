@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180080"  # Pradip Lurning
-moves = [
-  { move = 0x0710C61E, level = 13 },                        # Perimeter Zone
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x132416F6, level = 38 },                        # Dog Run
-]
+id = "pradip_lurning"  # Pradip Lurning
+
+[edit.moves]
+whd00440 = 13  # Perimeter Zone
+who00300 = 20  # Double Touch
+whd00840 = 30  # Spatial Portal
+who00610 = 38  # Dog Run
 
 [[edit.cards]]
-id = 0xD611EC91  # DF/GK · fire
+id = "c11180080"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Perímetro Vigiado[C]\\nPor cada adversário de [C
 description.ja = "[CPASSIVE01]監視された境界[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の相手1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]戒备周界[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]戒備周界[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180080"
+head = "_face/11_VICTORY/c11180080/c11180080.g4tx"
+hair = "#4C5E76"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

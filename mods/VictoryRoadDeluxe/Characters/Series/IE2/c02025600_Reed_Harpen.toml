@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025600"  # Reed Harpen
-moves = [
-  { move = 0xACAC21CE, level = 26 },                        # Fake Ball
-  { move = 0xAB6422AC, level = 32 },                        # Phantom Shot
-  { move = 0x74B5C85D, level = 48 },                        # Security Shot
-  { move = 0x06D2AC29, level = 55 },                        # Diabolical Cut
-]
+id = "reed_harpen"  # Reed Harpen
+
+[edit.moves]
+whd00080 = 26  # Fake Ball
+whs00090 = 32  # Phantom Shot
+whs00800 = 48  # Security Shot
+whd00540 = 55  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x51353B1E  # MF/DF · forest
+id = "c02025600"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 238, technique = 234, pressure = 217, physical = 185, intelligence = 234, agility = 185, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engrenagem de raiz[C]\\nQuando um colega «Goleado
 description.ja = "[CPASSIVE01]根の歯車[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]树根齿轮[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]樹根齒輪[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025600"
+head = "_face/02_IE2/c02025600/c02025600.g4tx"
+hair = "#7E8C53"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

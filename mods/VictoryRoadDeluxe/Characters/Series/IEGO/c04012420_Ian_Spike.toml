@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012420"  # Ian Spike
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xEBD03938, level = 4 },                         # Utter Gutsiness Catch
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0x536C5E5D, level = 49 },                        # Volcano Head
-]
+id = "ian_spike"  # Ian Spike
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00250 = 4  # Utter Gutsiness Catch
+whk00780 = 19  # Whip Crack
+whk01250 = 49  # Volcano Head
 
 [[edit.cards]]
-id = 0xD920FAA1  # GK/MF · mountain
+id = "c04012420"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 205, technique = 178, pressure = 165, physical = 262, intelligence = 151, agility = 213, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012420"
+head = "_face/04_GO1/c04012420/c04012420.g4tx"
+hair = "#615D5B"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709130"  # Adele Lettante
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "adele_lettante"  # Adele Lettante
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00750 = 30  # Whirlpool
+whd00700 = 38  # Dawnrise
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xAF06B83B  # DF/MF · wind
+id = "c11709130"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ecrã de seda[C]\\nQuando um adversário «Goleado
 description.ja = "[CPASSIVE01]絹の屏風[C]\\n「ストライカー」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]丝绸屏风[C]\\n「射手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]絲綢屏風[C]\\n「射手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709130"
+head = "_face/11_VICTORY/c11709130/c11709130.g4tx"
+hair = "#BBB3C2"
+face = "#FAD7A9"
+iris = "#273D6E"
+skin = "#FAD7A9"

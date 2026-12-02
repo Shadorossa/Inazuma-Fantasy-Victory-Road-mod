@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035610"  # Hashi Bilocco
-moves = [
-  { move = 0xC7F4C227, level = 9 },                         # Shot Trap
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x47657634, level = 38 },                        # Flame Breath
-  { move = 0xB2085681, level = 40 },                        # Volcanic Rock
-]
+id = "hashi_bilocco"  # Hashi Bilocco
+
+[edit.moves]
+whk00660 = 9  # Shot Trap
+whk00020 = 13  # Power Shield
+whk00290 = 38  # Flame Breath
+whs02540 = 40  # Volcanic Rock
 
 [[edit.cards]]
-id = 0x810107FC  # GK/DF · fire
+id = "c06035610"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 224, technique = 220, pressure = 215, physical = 234, intelligence = 236, agility = 212, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do fogo[C]\\nPor cada colega de Fogo em 
 description.ja = "[CPASSIVE01]炎の守護者[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之守护者[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之守護者[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035610"
+head = "_face/06_GO3/c06035610/c06035610.g4tx"
+hair = "#9CB2B0"
+face = "#9CB2B0"
+iris = "#000000"
+skin = "#9DA2A7"

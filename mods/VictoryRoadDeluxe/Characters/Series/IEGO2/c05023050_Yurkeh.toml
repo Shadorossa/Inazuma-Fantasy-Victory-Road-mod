@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023050"  # Yurkeh
 moves = [
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0x0CF4E55C, level = 6 },                         # Double Touch
-  { move = 0x8D5B6847, level = 21 },                        # Odin Sword
-  { move = 0xF4A1E0B0, level = 65 },                        # Entropic Arrows
+  { move = "who00740", level = 1 },                         # Easy Breezy
+  { move = "who00300", level = 6 },                         # Double Touch
+  { move = "whs01070", level = 21 },                        # Odin Sword
+  { move = "whs01620", level = 65 },                        # Entropic Arrows
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x60A27B05, level = 43 },                        # wkd00420
+  { move = "wkd00420", level = 43 },                        # wkd00420
 ]
 
 [[edit.cards]]
-id = 0xC803D2BB  # MF/FW · forest
+id = "c05023050"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Odin dita o ritmo[C]\\nNo meio-campo adversário:\
 description.ja = "[CPASSIVE01]オーディンの歩調[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]奥丁定调[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]奧丁定調[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023050"
+head = "_face/05_GO2/c05023050/c05023050.g4tx"
+hair = "#8698DA"
+face = "#ECB890"
+iris = "#5C658E"
+skin = "#ECB890"

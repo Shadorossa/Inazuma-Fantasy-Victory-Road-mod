@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011550"  # Janice Queen
-moves = [
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x039DBAAC, level = 36 },                        # Land of Ice
-  { move = 0xE3D04F88, level = 45 },                        # Jackknife
-]
+id = "janice_queen"  # Janice Queen
+
+[edit.moves]
+whs00440 = 1  # Eternal Blizzard
+who01060 = 30  # Easy Breezy Kid
+whd00240 = 36  # Land of Ice
+who01260 = 45  # Jackknife
 
 [[edit.cards]]
-id = 0x8516A9BF  # MF/DF · wind
+id = "c04011550"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 228, technique = 263, pressure = 242, physical = 151, intelligence = 239, agility = 163, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocis
 description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011550"
+head = "_face/04_GO1/c04011550/c04011550.g4tx"
+hair = "#AFD6DB"
+face = "#F7E5CB"
+iris = "#A9151B"
+skin = "#F7E5CB"

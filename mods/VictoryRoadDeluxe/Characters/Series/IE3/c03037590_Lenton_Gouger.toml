@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037590"  # Lenton Gouger
-moves = [
-  { move = 0x2B343D01, level = 27 },                        # Cyclone
-  { move = 0x10A0C298, level = 32 },                        # Warp Drive
-  { move = 0x33ED6677, level = 37 },                        # Doppelganger
-  { move = 0x06D2AC29, level = 58 },                        # Diabolical Cut
-]
+id = "lenton_gouger"  # Lenton Gouger
+
+[edit.moves]
+whd00070 = 27  # Cyclone
+who00410 = 32  # Warp Drive
+whd00160 = 37  # Doppelganger
+whd00540 = 58  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xB3AFD481  # DF/MF · fire
+id = "c03037590"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 198, technique = 186, pressure = 220, physical = 204, intelligence = 247, agility = 180, freedom = 385 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Presságio do fogo[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]炎の予兆[C]\\n各ハーフの最後の3分の1：\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之预兆[C]\\n每个半场的最后三分之一：对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之預兆[C]\\n每個半場的最後三分之一：對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037590"
+head = "_face/03_IE3/c03037590/c03037590.g4tx"
+hair = "#D18800"
+face = "#ECB990"
+iris = "#2C241F"
+skin = "#ECB990"

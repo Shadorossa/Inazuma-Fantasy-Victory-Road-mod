@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040060"  # Sebastian Fortwright
+id = "sebastian_fortwright"  # Sebastian Fortwright
 birthday = { month = 9, day = 7 }
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0xBBE07677, level = 38 },                        # Sidewinder
-]
+
+[edit.moves]
+whd00010 = 13  # The Wall
+who00110 = 20  # Super Armadillo
+who00170 = 30  # Mole Fake
+whs01650 = 38  # Sidewinder
 
 [[edit.cards]]
-id = 0xE944CA1F  # MF/GK · forest
+id = "c07040060"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 243, technique = 252, pressure = 204, physical = 181, intelligence = 235, agility = 190, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cuidar da bola[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]ボールを大事に[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]护好皮球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]護好皮球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040060"
+head = "_face/07_ARES/c07040060/c07040060.g4tx"
+hair = "#27242F"
+face = "#FDC7A1"
+iris = "#C65E4F"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026150"  # Flora Summars
-moves = [
-  { move = 0x79224D8B, level = 12 },                        # Freeze Shot
-  { move = 0x53CD747F, level = 18 },                        # Tarzan Kick
-  { move = 0x27D9B69F, level = 23 },                        # Prima Donna
-  { move = 0xC19E2AEE, level = 50 },                        # Pegasus Shot
-]
+id = "flora_summars"  # Flora Summars
+
+[edit.moves]
+whs00200 = 12  # Freeze Shot
+whs00330 = 18  # Tarzan Kick
+who00330 = 23  # Prima Donna
+whs01200 = 50  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x3BB87630  # FW/MF · forest
+id = "c02026150"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 247, technique = 266, pressure = 153, physical = 171, intelligence = 171, agility = 190, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chicotada verde[C]\\nQuando um colega «Canhoneiro
 description.ja = "[CPASSIVE01]緑の鞭打ち[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]绿色鞭击[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]綠色鞭擊[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026150"
+head = "_face/02_IE2/c02026150/c02026150.g4tx"
+hair = "#DE7184"
+face = "#FFE1B2"
+iris = "#8D4C15"
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021430"  # Tyrah
-moves = [
-  { move = 0x93885A64, level = 3 },                         # Fire Drill
-  { move = 0xAE2B3429, level = 26 },                        # Atomic Flare
-  { move = 0xABA58912, level = 38 },                        # Ignited Steal
-  { move = 0x25276CB9, level = 50 },                        # Solar Surprise
-]
+id = "tyrah"  # Tyrah
+
+[edit.moves]
+whd01070 = 3  # Fire Drill
+whs00790 = 26  # Atomic Flare
+whd00480 = 38  # Ignited Steal
+whd00870 = 50  # Solar Surprise
 
 [[edit.cards]]
-id = 0x3359156A  # DF/FW · fire
+id = "c05021430"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Três vezes ardente[C]\\nPoder de [CR]Brilho Atôm
 description.ja = "[CPASSIVE01]三度燃える[C]\\n[CR]アトミックフレア[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]三度燃烧[C]\\n[CR]原子风暴[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]三度燃燒[C]\\n[CR]原子風暴[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021430"
+head = "_face/05_GO2/c05021430/c05021430.g4tx"
+hair = "#35384E"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

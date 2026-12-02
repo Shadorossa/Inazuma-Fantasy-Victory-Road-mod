@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006820"  # Ernest Byer
-moves = [
-  { move = 0x011AAF4B, level = 13 },                        # Gyro Head
-  { move = 0x4890FB67, level = 24 },                        # Twin Boost
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0x7A67325B, level = 36 },                        # Flame Dance
-]
+id = "ernest_byer"  # Ernest Byer
+
+[edit.moves]
+whs00550 = 13  # Gyro Head
+whs00020 = 24  # Twin Boost
+who00320 = 30  # Bubble Gum
+whd00410 = 36  # Flame Dance
 
 [[edit.cards]]
-id = 0x30009285  # FW/MF · fire
+id = "c01006820"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 238, technique = 207, pressure = 196, physical = 213, intelligence = 192, agility = 182, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Recuperação valente[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]勇敢な巻き返し[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]勇敢反弹[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]勇敢反彈[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006820"
+head = "_face/01_IE1/c01006820/c01006820.g4tx"
+hair = "#EBDDBA"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

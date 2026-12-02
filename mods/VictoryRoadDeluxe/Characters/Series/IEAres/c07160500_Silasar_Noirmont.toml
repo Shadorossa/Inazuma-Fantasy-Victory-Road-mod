@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160500"  # Silasar Noirmont
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x78E027BC, level = 20 },                        # Shine Drive
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
+id = "silasar_noirmont"  # Silasar Noirmont
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+whs00300 = 20  # Shine Drive
+whd00170 = 30  # Bamboo Pattern
+whs00910 = 38  # Megaton Head
 
 [[edit.cards]]
-id = 0x08492FB7  # FW/DF · mountain
+id = "c07160500"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brilho de bambu[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]竹の輝き[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大2人）"
 description.zh_hans = "[CPASSIVE01]竹之光辉[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]竹之光輝[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160500"
+head = "_face/07_ARES/c07160500/c07160500.g4tx"
+hair = "#EFEDEE"
+face = "#E4A77B"
+iris = "#7C5653"
+skin = "#E4A77B"

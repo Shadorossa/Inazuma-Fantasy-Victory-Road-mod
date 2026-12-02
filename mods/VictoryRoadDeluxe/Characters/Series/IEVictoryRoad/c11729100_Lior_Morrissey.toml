@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729100"  # Lior Morrissey
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x4741C0E8, level = 20 },                        # Steeple Shot
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "lior_morrissey"  # Lior Morrissey
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00920 = 20  # Steeple Shot
+whs00180 = 30  # Patriot Shot
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xFEEBB898  # FW/MF · fire
+id = "c11729100"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torpedo[C]\\nPor cada aliado de [CPASSIVE01]Clube 
 description.ja = "[CPASSIVE01]魚雷[C]\\nピッチ上の[CPASSIVE01]水球部[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]鱼雷[C]\\n场上每有1名[CPASSIVE01]水球社[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]魚雷[C]\\n場上每有1名[CPASSIVE01]水球社[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729100"
+head = "_face/11_VICTORY/c11729100/c11729100.g4tx"
+hair = "#D6A725"
+face = "#B3705D"
+iris = "#1F1C15"
+skin = "#B3705D"

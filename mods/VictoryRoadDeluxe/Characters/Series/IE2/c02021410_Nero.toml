@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021410"  # Nero
-moves = [
-  { move = 0xB907E20C, level = 1 },                         # Procyon Net
-  { move = 0xA01CD34D, level = 35 },                        # Temporal Wall
-  { move = 0x9B3048AB, level = 51 },                        # Shadow Catch
-  { move = 0xE854ED56, level = 53 },                        # Warp Space
-]
+id = "nero"  # Nero
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 208, technique = 219, pressure = 244, physical = 227, intelligence = 246, agility = 238, freedom = 217 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+whk00430 = 1  # Procyon Net
+whk00420 = 35  # Temporal Wall
+whk00800 = 51  # Shadow Catch
+whk00050 = 53  # Warp Space
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Muro dimensional[C]\\nPoder de [CR]Muro do Tempo[C
 description.ja = "[CPASSIVE01]次元の壁[C]\\n[CR]時空の壁[C]と[CR]ゆがむ空間[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]次元之墙[C]\\n[CR]时空之壁[C]和[CR]歪曲空间[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]次元之牆[C]\\n[CR]時空障壁[C]和[CR]歪曲空間[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021410"
+head = "_face/02_IE2/c02021410/c02021410.g4tx"
+hair = "#5C8C3E"
+face = "#F7E5CB"
+iris = "#D2303D"
+skin = "#F7E5CB"

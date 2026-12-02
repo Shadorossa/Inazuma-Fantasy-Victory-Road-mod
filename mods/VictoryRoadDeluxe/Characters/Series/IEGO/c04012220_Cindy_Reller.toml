@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012220"  # Cindy Reller
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0xAAD10DF7, level = 31 },                        # Mermaid Smash
-  { move = 0x8D5B6847, level = 53 },                        # Odin Sword
-  { move = 0x518BCA26, level = 55 },                        # Fire Tornado
-]
+id = "cindy_reller"  # Cindy Reller
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whs02450 = 31  # Mermaid Smash
+whs01070 = 53  # Odin Sword
+whs00030 = 55  # Fire Tornado
 
 [[edit.cards]]
-id = 0xDDAD8613  # FW/MF · wind
+id = "c04012220"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 267, technique = 227, pressure = 225, physical = 149, intelligence = 246, agility = 173, freedom = 251 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Herança do Tornado de Fogo[C]\\nPoder das supert�
 description.ja = "[CPASSIVE01]ファイアトルネードの継承[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰龙卷风之传承[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰龍捲風之傳承[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012220"
+head = "_face/04_GO1/c04012220/c04012220.g4tx"
+hair = "#D8BC72"
+face = "#FFE1B1"
+iris = "#72C1C7"
+skin = "#FFE1B1"

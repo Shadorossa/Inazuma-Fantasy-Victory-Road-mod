@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021060"  # Denbee Asama
-moves = [
-  { move = 0xAF150D21, level = 2 },                         # Swallow Counter
-  { move = 0x62BE692D, level = 8 },                         # Whirlwind Force
-  { move = 0x3C843987, level = 29 },                        # Flurry Dash
-  { move = 0x2354CA2D, level = 47 },                        # Wind God's Dance
-]
+id = "denbee_asama"  # Denbee Asama
+
+[edit.moves]
+who01010 = 2  # Swallow Counter
+whd00500 = 8  # Whirlwind Force
+who00020 = 29  # Flurry Dash
+who00530 = 47  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x492749F3  # MF/DF · wind
+id = "c05021060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 277, technique = 212, pressure = 204, physical = 143, intelligence = 258, agility = 190, freedom = 213 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mensageiro do vento[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]風の使者[C]\\n[CPASSIVE01]白鹿組[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]风之信使[C]\\n所有[CPASSIVE01]白鹿组[C]的队友的移动速度[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]風之信使[C]\\n所有[CPASSIVE01]白鹿組[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021060"
+head = "_face/05_GO2/c05021060/c05021060.g4tx"
+hair = "#47336E"
+face = "#DAC5A8"
+iris = "#D1576E"
+skin = "#DAC5A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027390"  # Jess Winkles
-moves = [
-  { move = 0xB3BD79DA, level = 21 },                        # Patriot Shot
-  { move = 0x142DBE2A, level = 36 },                        # Foul Offence
-  { move = 0x58E8FC83, level = 51 },                        # Rolling Hell
-  { move = 0xADAFE047, level = 60 },                        # Dual Strike
-]
+id = "jess_winkles"  # Jess Winkles
+
+[edit.moves]
+whs00180 = 21  # Patriot Shot
+who00210 = 36  # Foul Offence
+who00060 = 51  # Rolling Hell
+whs00590 = 60  # Dual Strike
 
 [[edit.cards]]
-id = 0x2C358A37  # FW/MF · mountain
+id = "c02027390"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 254, technique = 248, pressure = 213, physical = 193, intelligence = 234, agility = 200, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança da bancada[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]スタンドの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]看台的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]看台的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027390"
+head = "_face/02_IE2/c02027390/c02027390.g4tx"
+hair = "#D66867"
+face = "#EDB991"
+iris = "#000000"
+skin = "#EDB991"

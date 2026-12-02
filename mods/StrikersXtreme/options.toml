@@ -19,9 +19,8 @@ help.zh_hans = "开：用本模组必杀技的进球显示特殊进球演出。�
 help.zh_hant = "開：用本模組必殺技的進球顯示特殊進球演出。關：顯示普通進球演出。"
 default = true
 order = 300
-
-# Mod options row: every Strikers banner (each move's Techniques/Hissatsu/<Section>/<move>/Telops/ lists and Telops/, read only while this row is on).
-# They show in the language of «Rótulos personalizados» like every telop; read at the start.
+# Mod options row: every Strikers banner (each move's Techniques/Hissatsu/<Section>/<move>/Telops/ lists, `switch = "strikers_telops"`).
+# They show in the language of «Rótulos personalizados» like every telop; a live switch: a change applies from the next telop, no restart.
 [[add]]
 id = "strikers_telops"
 category_key = "mod_options.category_match"
@@ -38,8 +37,27 @@ help.ja = "オン：必殺技と化身にストライカーズのテロップを
 help.zh_hans = "开：必杀技和化身显示 Strikers 的字幕，语言为「自定义必杀技字幕」所选。关：游戏原有字幕。"
 help.zh_hant = "開：必殺技和化身顯示 Strikers 的字幕，語言為「自訂必殺技字幕」所選。關：遊戲原有字幕。"
 default = true
-restart = true
+live_switch = true
 order = 301
+# Mod options row: the touchline shot camera (Match/Cameras/shot_view.toml, read only while this row is on; read at the start).
+[[add]]
+id = "shot_camera"
+category_key = "mod_options.category_match"
+visual = true
+kind = "toggle"
+label = "shot_camera"
+help.en = "On: your team's shots at goal switch to the Strikers touchline camera. Off: the camera stays as you set it."
+help.es = "Activado: los tiros a puerta de tu equipo cambian a la cámara de banda de Strikers. Desactivado: la cámara se queda como la tengas."
+help.fr = "Activé : les tirs au but de ton équipe passent à la caméra de bord de terrain de Strikers. Désactivé : la caméra reste comme tu l'as réglée."
+help.de = "An: Torschüsse deines Teams wechseln zur Seitenlinien-Kamera von Strikers. Aus: Die Kamera bleibt, wie du sie eingestellt hast."
+help.it = "Attivato: i tiri in porta della tua squadra passano alla telecamera a bordo campo di Strikers. Disattivato: la telecamera resta come l'hai impostata."
+help.pt = "Ativado: os remates à baliza da tua equipa mudam para a câmara de linha lateral de Strikers. Desativado: a câmara fica como a tiveres."
+help.ja = "オン：自チームのシュート時にストライカーズのサイドラインカメラに切り替わります。オフ：設定したカメラのままです。"
+help.zh_hans = "开：本队射门时切换到 Strikers 的边线镜头。关：镜头保持你的设置。"
+help.zh_hant = "開：本隊射門時切換到 Strikers 的邊線鏡頭。關：鏡頭保持你的設定。"
+default = true
+restart = true
+order = 302
 # Tunables of this mod (docs/plans/mods/open-owner-decisions.md section 2), file-only.
 # Scale of this mod's shot auras on the ball of the keeper / block cut-in the shot meets.
 [defaults.cutin_aura.rules]

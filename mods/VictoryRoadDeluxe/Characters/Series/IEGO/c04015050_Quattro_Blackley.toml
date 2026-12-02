@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015050"  # Quattro Blackley
-moves = [
-  { move = 0x3663DB4C, level = 14 },                        # Utter Gutsiness Bat
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0x0CF4E55C, level = 53 },                        # Double Touch
-  { move = 0x3EC287DE, level = 57 },                        # Bubble Gum
-]
+id = "quattro_blackley"  # Quattro Blackley
+
+[edit.moves]
+whs00270 = 14  # Utter Gutsiness Bat
+whs01530 = 34  # Warhead
+who00300 = 53  # Double Touch
+who00320 = 57  # Bubble Gum
 
 [[edit.cards]]
-id = 0x0CBFFC03  # FW/MF · fire
+id = "c04015050"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 254, technique = 224, pressure = 184, physical = 181, intelligence = 185, agility = 170, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015050"
+head = "_face/04_GO1/c04015050/c04015050.g4tx"
+hair = "#3E3B3E"
+face = "#F0CFB0"
+iris = ""
+skin = "#F0CFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020150"  # Konrad Hardin
-moves = [
-  { move = 0x025FD09B, level = 13 },                        # Volcano Cut
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
-  { move = 0x05567847, level = 30 },                        # Runaway Train
-]
+id = "konrad_hardin"  # Konrad Hardin
+
+[edit.moves]
+whd00340 = 13  # Volcano Cut
+whd00830 = 20  # Pincer Pinch
+whd00540 = 30  # Diabolical Cut
+whd00740 = 30  # Runaway Train
 
 [[edit.cards]]
-id = 0x4CEB064B  # GK/DF · fire
+id = "c07020150"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 213, technique = 189, pressure = 217, physical = 227, intelligence = 220, agility = 251, freedom = 271 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Ajuste de contas[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]決着の時[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]清算[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]清算[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020150"
+head = "_face/07_ARES/c07020150/c07020150.g4tx"
+hair = "#E66869"
+face = "#FDC7A1"
+iris = "#656975"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010850"  # Carey Bean
-moves = [
-  { move = 0x06130797, level = 8 },                         # Rolling Kick
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0xB4757AB8, level = 44 },                        # Divine Stamp
-  { move = 0x13D845C9, level = 53 },                        # Samba Strike
-]
+id = "carey_bean"  # Carey Bean
+
+[edit.moves]
+whs00150 = 8  # Rolling Kick
+whs00030 = 20  # Fire Tornado
+whd00190 = 44  # Divine Stamp
+whs01090 = 53  # Samba Strike
 
 [[edit.cards]]
-id = 0x674A722E  # MF/FW · fire
+id = "c01010850"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 209, technique = 178, pressure = 243, physical = 165, intelligence = 217, agility = 186, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização fluida[C]\\nPor cada colega «Golead
 description.ja = "[CPASSIVE01]流れるフィニッシュ[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]流畅终结[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]流暢終結[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010850"
+head = "_face/01_IE1/c01010850/c01010850.g4tx"
+hair = "#402720"
+face = "#AD7C5C"
+iris = "#000000"
+skin = "#AD7C5C"

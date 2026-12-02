@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027170"  # Carol Chanter
-moves = [
-  { move = 0x33ED6677, level = 16 },                        # Doppelganger
-  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
-  { move = 0x27D9B69F, level = 37 },                        # Prima Donna
-  { move = 0x47380F29, level = 42 },                        # Echo Ball
-]
+id = "carol_chanter"  # Carol Chanter
+
+[edit.moves]
+whd00160 = 16  # Doppelganger
+whd00140 = 25  # Defence Scan
+who00330 = 37  # Prima Donna
+who00570 = 42  # Echo Ball
 
 [[edit.cards]]
-id = 0xB13273D7  # DF/MF · fire
+id = "c02027170"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 201, technique = 192, pressure = 211, physical = 257, intelligence = 246, agility = 200, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia do lume[C]\\nAo ganhar um bloqueio: tensão
 description.ja = "[CPASSIVE01]炉火の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]炉火连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]爐火連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027170"
+head = "_face/02_IE2/c02027170/c02027170.g4tx"
+hair = "#D15A52"
+face = "#FFE1B1"
+iris = "#9D7E08"
+skin = "#FFDEAD"

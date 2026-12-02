@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220510"  # Wolter Kruzsk
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0xF7E49F60, level = 20 },                        # Magnetism
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
-]
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+whd01030 = 20  # Magnetism
+whd01110 = 30  # Acrobotics
+whs01590 = 38  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0xCD3CFF3C  # MF/DF · mountain
+id = "c11220510"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 235, technique = 223, pressure = 178, physical = 228, intelligence = 200, agility = 193, freedom = 297 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Luz que Dá Fôlego[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]息吹を与える光[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]赐予气息的光[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]賜予氣息的光[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220510"
+head = "_face/11_VICTORY/c11220510/c11220510.g4tx"
+hair = "#5A8780"
+face = "#F2C5A6"
+iris = "#2A4340"
+skin = "#F2C5A6"

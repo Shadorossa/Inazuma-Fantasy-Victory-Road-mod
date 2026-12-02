@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11708090"  # Vivienne Starling
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "vivienne_starling"  # Vivienne Starling
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00900 = 20  # Mystic Mist
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xEC975DE3  # DF/MF · forest
+id = "c11708090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Xeque na Névoa[C]\\nPor cada colega de Floresta e
 description.ja = "[CPASSIVE01]霧中のチェック[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]雾中将军[C]\\n场上每有1名林属性的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]霧中將軍[C]\\n場上每有1名林屬性的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708090"
+head = "_face/11_VICTORY/c11708090/c11708090.g4tx"
+hair = "#7D607C"
+face = "#FEDACA"
+iris = "#D9A99E"
+skin = "#FFDACA"

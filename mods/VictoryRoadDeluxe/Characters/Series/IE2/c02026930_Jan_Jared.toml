@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026930"  # Jan Jared
-moves = [
-  { move = 0x332CCDC9, level = 1 },                         # Heel Kick
-  { move = 0x5643C944, level = 14 },                        # Killer Slide
-  { move = 0x4D1E465C, level = 28 },                        # Fake Bomber
-  { move = 0xBDAE2862, level = 40 },                        # Hellfire
-]
+id = "jan_jared"  # Jan Jared
+
+[edit.moves]
+whs00570 = 1  # Heel Kick
+whd00020 = 14  # Killer Slide
+whd00330 = 28  # Fake Bomber
+whs00980 = 40  # Hellfire
 
 [[edit.cards]]
-id = 0x63F1800E  # DF/MF · fire
+id = "c02026930"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 196, technique = 184, pressure = 230, physical = 212, intelligence = 252, agility = 190, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça de faúlha[C]\\nAo ganhar um bloqueio: te
 description.ja = "[CPASSIVE01]火の粉の鎧[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]余烬铠甲[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]餘燼鎧甲[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026930"
+head = "_face/02_IE2/c02026930/c02026930.g4tx"
+hair = "#86A74E"
+face = "#FFE1B2"
+iris = "#BA4943"
+skin = "#FFE1B2"

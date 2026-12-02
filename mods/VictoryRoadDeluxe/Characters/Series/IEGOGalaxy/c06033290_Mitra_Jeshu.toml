@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033290"  # Mitra Jeshu
+id = "mitra_jeshu"  # Mitra Jeshu
 moves = [
-  { move = 0x64485347, level = 15 },                        # Psi Arrow
-  { move = 0xE6144F5E, level = 38 },                        # Orbital Drive
-  { move = 0x7FE98F60, level = 40 },                        # Ganymede Ray
-  { move = 0xC9BAEA82, level = 53 },                        # Eye of the Storm
+  { move = "who01290", level = 15 },                        # Psi Arrow
+  { move = "whs02620", level = 38 },                        # Orbital Drive
+  { move = "whs00700", level = 40 },                        # Ganymede Ray
+  { move = "who00980", level = 53 },                        # Eye of the Storm
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x302F886C, level = 20 },                        # wss000420
+  { move = "wss000420", level = 20 },                        # wss000420
 ]
 
 [[edit.cards]]
-id = 0x6BBA7AF4  # MF/FW · forest
+id = "c06033290"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Muro do final[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]終盤の壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]终局之墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]終局之牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033290"
+head = "_face/06_GO3/c06033290/c06033290.g4tx"
+hair = "#4EA4A5"
+face = "#F6E5CB"
+iris = "#FEC461"
+skin = "#F6E5CB"

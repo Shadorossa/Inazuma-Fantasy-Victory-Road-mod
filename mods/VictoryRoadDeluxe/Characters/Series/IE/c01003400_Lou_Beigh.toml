@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003400"  # Lou Beigh
-moves = [
-  { move = 0xBE0E4AD0, level = 9 },                         # Fireball Knuckle
-  { move = 0x4523C86D, level = 9 },                         # Killer Blade
-  { move = 0xE9968761, level = 24 },                        # Rocket Kobushi
-  { move = 0x8AF3EAB9, level = 50 },                        # Hammer of Fury
-]
+id = "lou_beigh"  # Lou Beigh
+
+[edit.moves]
+whk00030 = 9  # Fireball Knuckle
+whk00190 = 9  # Killer Blade
+whk00150 = 24  # Rocket Kobushi
+whk00510 = 50  # Hammer of Fury
 
 [[edit.cards]]
-id = 0x3CF2F951  # GK/DF · forest
+id = "c01003400"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 217, technique = 144, pressure = 205, physical = 223, intelligence = 213, agility = 267, freedom = 393 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guarda sólida[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]堅牢な守り[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]坚实守卫[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]堅實守衛[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003400"
+head = "_face/01_IE1/c01003400/c01003400.g4tx"
+hair = "#C1706C"
+face = "#F1B67C"
+iris = "#A63A0B"
+skin = "#F1B67C"

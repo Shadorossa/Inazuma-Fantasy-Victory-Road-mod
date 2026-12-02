@@ -1,10 +1,10 @@
 -- Duplicate players into points (owner 2026-11-29, docs/mods/victoryroaddeluxe-duplicate-points.md): the loose
 -- duplicate copies of the club leave the save at the slot's next read (VRFW's card box release rule,
 -- docs/framework/card-box.md §2c) and pay Passion and Friendship Points by their look rarity and level
--- ([config.duplicate_points]). The rule is on while «Jugadores duplicados» is off (Items/no_duplicates.toml
--- OneCardPerPlayer). This script publishes at each save the players the team stores hold (no copy they hold is ever
+-- ([config.duplicate_points]). The rule is always on (Items/Removed/duplicates.toml OneCardPerPlayer; the row «Jugadores
+-- duplicados» is gone, owner 2026-12-01). This script publishes at each save the players the team stores hold (no copy they hold is ever
 -- released, and no copy at all is released before the first publish) and answers what the released copies pay; «Plantilla de equipo» pays and tells
--- it (Items/DuplicatePoints/soccer_team_dock_menu/duplicates_converted.lua).
+-- it (Items/DuplicatePoints/Patches/soccer_team_dock_menu/950_duplicates_converted.lua).
 
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.DuplicatePoints = VictoryRoadDeluxe.DuplicatePoints or {}

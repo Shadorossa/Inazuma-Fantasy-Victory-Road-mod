@@ -1,0 +1,45 @@
+type = "VRFW.Game.Code"
+read_order = "Spirit"
+# The totem levels and the totem reel (Scripts/souls.lua): the game records they read, the release button, the commands
+# of the reel screen and of the level-up pop.
+schema = 2
+
+# The game's match actor, match unit and match player control records, as the game profile lays them out.
+[[VRFW.Struct]]
+name = "TotemActor"
+game = "MatchActor"
+
+[[VRFW.Struct]]
+name = "TotemUnit"
+game = "MatchUnit"
+
+[[VRFW.Struct]]
+name = "TotemReleaseControl"
+game = "CharaControl"
+
+# The aura release button (args[2] = the player's control): refused while the player has a totem out.
+[[VRFW.Hook]]
+name = "TotemRelease"
+game = "Stamina.AuraRelease"
+kind = "function"
+order = 12
+
+# () -> seq, slot, look, cards, rival label: the roll the reel screen shows (0 = none), asked once when it opens
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TOTEM_REEL"
+handler = "VictoryRoadDeluxe.Totems.Reel"
+
+# (seq) -> true: the reel screen stopped on that roll's result
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TOTEM_REEL_LANDED"
+handler = "VictoryRoadDeluxe.Totems.ReelLanded"
+
+# (seen) -> seq, scene, hdl, text, bubbles, timing and sizes: the next level-up pop (seq 0 = none; scene 1 while a cut-in plays)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TOTEM_LEVEL_POP"
+handler = "VictoryRoadDeluxe.Totems.LevelPop"
+
+# (hdl) -> ok, level, level text, progress to the next level (0..1), top: the totem the player has out now
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_TOTEM_LEVEL"
+handler = "VictoryRoadDeluxe.Totems.TotemLevel"

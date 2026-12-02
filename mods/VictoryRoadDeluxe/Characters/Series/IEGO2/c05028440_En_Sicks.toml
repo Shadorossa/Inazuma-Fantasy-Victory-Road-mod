@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028440"  # En Sicks
 moves = [
-  { move = 0xC41097D5, level = 7 },                         # Acrobotics
-  { move = 0xCB79C825, level = 13 },                        # In-Line Stampede
-  { move = 0x530CDFC1, level = 29 },                        # Mystifying Mist
-  { move = 0xC2E6ADBF, level = 47 },                        # Log Roll
+  { move = "whd01110", level = 7 },                         # Acrobotics
+  { move = "who01050", level = 13 },                        # In-Line Stampede
+  { move = "whd00720", level = 29 },                        # Mystifying Mist
+  { move = "who00680", level = 47 },                        # Log Roll
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8CEAA470, level = 43 },                        # wkd00722
+  { move = "wkd00722", level = 43 },                        # wkd00722
 ]
 
 [[edit.cards]]
-id = 0x0110CC27  # DF/MF · forest
+id = "c05028440"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Pisão mecânico[C]\\nPressão [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]機械の踏み込み[C]\\n「壁」の味方全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]机械重踏[C]\\n所有「铁壁」的队友的压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]機械重踏[C]\\n所有「鐵壁」的隊友的壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028440"
+head = "_face/05_GO2/c05028440/c05028440.g4tx"
+hair = "#B57F65"
+face = "#F6E5CB"
+iris = ""
+skin = "#F5E5CA"

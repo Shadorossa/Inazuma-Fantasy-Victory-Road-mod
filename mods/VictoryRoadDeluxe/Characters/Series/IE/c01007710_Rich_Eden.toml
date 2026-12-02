@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007710"  # Rich Eden
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0x44E1A25A, level = 15 },                        # Pressure Punch
-  { move = 0xE9968761, level = 29 },                        # Rocket Kobushi
-  { move = 0x422A60B1, level = 40 },                        # Barrier Reef
-]
+id = "rich_eden"  # Rich Eden
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00090 = 15  # Pressure Punch
+whk00150 = 29  # Rocket Kobushi
+whk00590 = 40  # Barrier Reef
 
 [[edit.cards]]
-id = 0xA8CDE11E  # GK/MF · forest
+id = "c01007710"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Abertura enérgica[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]力強い切り出し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]强劲开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]強勁開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007710"
+head = "_face/01_IE1/c01007710/c01007710.g4tx"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = "#997D71"
+skin = "#E7B06F"

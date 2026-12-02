@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010550"  # Pete Pang
-moves = [
-  { move = 0x44E1A25A, level = 13 },                        # Pressure Punch
-  { move = 0xBE0E4AD0, level = 15 },                        # Fireball Knuckle
-  { move = 0xBFCC20E7, level = 26 },                        # Wood Chopper
-  { move = 0x5C38F92C, level = 36 },                        # Mistral
-]
+id = "pete_pang"  # Pete Pang
+
+[edit.moves]
+whk00090 = 13  # Pressure Punch
+whk00030 = 15  # Fireball Knuckle
+whk00130 = 26  # Wood Chopper
+whk00180 = 36  # Mistral
 
 [[edit.cards]]
-id = 0x6F92E17D  # GK/DF · fire
+id = "c01010550"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça sólida de fogo[C]\\nSe estiver a perder:
 description.ja = "[CPASSIVE01]炎の堅固な鎧[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]火之坚实铠甲[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]火之堅實鎧甲[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010550"
+head = "_face/01_IE1/c01010550/c01010550.g4tx"
+hair = "#DAD7A0"
+face = "#E9AF6F"
+iris = ""
+skin = "#E9AF6F"

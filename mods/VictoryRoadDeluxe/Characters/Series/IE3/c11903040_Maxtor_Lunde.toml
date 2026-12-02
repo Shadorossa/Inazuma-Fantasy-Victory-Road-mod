@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11903040"  # Maxtor Lunde
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0xA8215D7C, level = 20 },                        # The Mountain
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-]
+id = "maxtor_lunde"  # Maxtor Lunde
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whd00680 = 20  # The Mountain
+whd00670 = 30  # Stone Prison
+whs01070 = 38  # Odin Sword
 
 [[edit.cards]]
-id = 0xB432C5DF  # DF/MF · wind
+id = "c11903040"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 192, technique = 177, pressure = 252, physical = 208, intelligence = 282, agility = 207, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cume imóvel[C]\\nSe estiver a ganhar: pressão [C
 description.ja = "[CPASSIVE01]不動の頂[C]\\nリード中：プレッシャー[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不动之巅[C]\\n领先时：压迫[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不動之巔[C]\\n領先時：壓迫[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11903040"
+head = "_face/11_VICTORY/c11903040/c11903040.g4tx"
+hair = "#CB8025"
+face = "#EDB991"
+iris = "#000000"
+skin = "#EDB991"

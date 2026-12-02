@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038070"  # Arthur Crabbe
-moves = [
-  { move = 0x4E9A9232, level = 14 },                        # Spinning Cut
-  { move = 0x61FB16FD, level = 24 },                        # Divine Arrows
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x04941270, level = 60 },                        # Vac Attack
-]
+id = "arthur_crabbe"  # Arthur Crabbe
+
+[edit.moves]
+whd00130 = 14  # Spinning Cut
+whs00310 = 24  # Divine Arrows
+whd00530 = 38  # Perfect Tower
+whd00640 = 60  # Vac Attack
 
 [[edit.cards]]
-id = 0x73842BB2  # DF/FW · wind
+id = "c03038070"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rastro da brisa[C]\\nCom um colega defesa em campo
 description.ja = "[CPASSIVE01]微風の軌跡[C]\\nDFの味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]微风之轨迹[C]\\n场上有后卫的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]微風之軌跡[C]\\n場上有後衛的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038070"
+head = "_face/03_IE3/c03038070/c03038070.g4tx"
+hair = "#A2CCC1"
+face = "#D6A05A"
+iris = "#C06781"
+skin = "#D6A05A"

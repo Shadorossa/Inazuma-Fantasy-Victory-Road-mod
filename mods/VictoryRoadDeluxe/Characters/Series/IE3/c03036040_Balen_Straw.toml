@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036040"  # Balen Straw
-moves = [
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x8DFA4265, level = 19 },                        # Toughness Block
-  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
-  { move = 0xF5C2A0A5, level = 45 },                        # Capoeira Grab
-]
+id = "balen_straw"  # Balen Straw
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00110 = 19  # Toughness Block
+whk00510 = 30  # Hammer of Fury
+whk00640 = 45  # Capoeira Grab
 
 [[edit.cards]]
-id = 0xB8760F42  # GK/MF · mountain
+id = "c03036040"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 215, technique = 201, pressure = 219, physical = 177, intelligence = 215, agility = 243, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nCom um colega «Fera» em
 description.ja = "[CPASSIVE01]山の城壁[C]\\n「野獣」の味方がピッチにいる間：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山岳城墙[C]\\n场上有「野兽」的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山嶽城牆[C]\\n場上有「野獸」的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036040"
+head = "_face/03_IE3/c03036040/c03036040.g4tx"
+hair = "#70A19D"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

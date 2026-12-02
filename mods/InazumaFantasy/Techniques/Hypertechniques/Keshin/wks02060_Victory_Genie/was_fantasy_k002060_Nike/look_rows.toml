@@ -1,25 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 # The armed form of the keshin Niké (k002060), every body group through its look rows.
 language = "en"
 
 [[add]]
 id = "nike_armour"
-base = "c11600010"
+template = "c11600010"
 battle = false
-
-[add.base_row]
-id = 0xFB76D6A7
-name = "evt_knik02"
+row = "evt_knik02"
 
 [add.new_model]
-id = 0xB4C541E9
+id = "evt_knik02_model"
 from = "c11600010"
 [add.new_model.cells]
-clothes = 0xE0CE6C2D  # knik02
+clothes = "knik02"  # knik02
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0x404B71CE
+id = "nike_armour_card"

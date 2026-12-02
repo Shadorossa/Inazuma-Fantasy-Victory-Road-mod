@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021090"  # Rihm
-moves = [
-  { move = 0x1B854A64, level = 1 },                         # Cosmic Blast
-  { move = 0x10A0C298, level = 19 },                        # Warp Drive
-  { move = 0x4CDC2C6B, level = 37 },                        # Shooting Star
-  { move = 0x4683AADF, level = 75 },                        # Space Penguin
-]
+id = "rihm"  # Rihm
+
+[edit.moves]
+whs00740 = 1  # Cosmic Blast
+who00410 = 19  # Warp Drive
+whd00230 = 37  # Shooting Star
+whs00820 = 75  # Space Penguin
 
 [[edit.cards]]
-id = 0x0B186BB2  # FW/MF · forest
+id = "c02021090"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 248, technique = 236, pressure = 204, physical = 189, intelligence = 219, agility = 188, freedom = 282 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Rasto do pinguim[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ペンギンの航跡[C]\\n[CPASSIVE01]ジェミニストーム[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]企鹅的尾迹[C]\\n[CPASSIVE01]双子星风暴[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]企鵝的尾跡[C]\\n[CPASSIVE01]雙子星風暴[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021090"
+head = "_face/02_IE2/c02021090/c02021090.g4tx"
+hair = "#FC857A"
+face = "#BA8D6C"
+iris = "#000202"
+skin = "#BA8D6C"

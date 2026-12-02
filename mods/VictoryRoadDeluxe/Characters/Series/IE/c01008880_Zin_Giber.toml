@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008880"  # Zin Giber
-moves = [
-  { move = 0x259F08C6, level = 12 },                        # Whirlwind Twister
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x592A96B4, level = 29 },                        # Afterimage
-  { move = 0x7A67325B, level = 36 },                        # Flame Dance
-]
+id = "zin_giber"  # Zin Giber
+
+[edit.moves]
+who00030 = 12  # Whirlwind Twister
+who00320 = 21  # Bubble Gum
+who00160 = 29  # Afterimage
+whd00410 = 36  # Flame Dance
 
 [[edit.cards]]
-id = 0x2A300D3C  # MF/DF · forest
+id = "c01008880"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 123, control = 255, technique = 247, pressure = 204, physical = 192, intelligence = 225, agility = 192, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Antecipação versátil[C]\\nCom um colega médio 
 description.ja = "[CPASSIVE01]万能の先読み[C]\\n林属性のMFの味方がピッチにいる間：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]万能预判[C]\\n场上有林属性的中场的队友时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]萬能預判[C]\\n場上有林屬性的中場的隊友時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008880"
+head = "_face/01_IE1/c01008880/c01008880.g4tx"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -60,6 +60,14 @@ set = [
     { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 747 } },
 ]
 
+# the «where to get him» window's crest: basicqol_alb_crest above the window's plate
+[[VRFW.MenuObject]]
+name = "basicqol_alb_fw_crest"
+from = "team06_02_emblem_list_item"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+priority = 748
+add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/102_team/team06/team06_02/team06_02.g4tx"] }]
+
 # page background in the BACKGROUND pass (m_drawType 1), so the plate's 3D model draws over it.
 [[VRFW.MenuObject]]
 name = "basicqol_alb_backdrop"
@@ -82,11 +90,12 @@ layer = [
     { layer = "basicqol_alb_icon", object = "basicqol_alb_icon", count = 136, scale = 0.01 },
     { layer = "basicqol_alb_face", object = "basicqol_alb_face", count = 20, scale = 0.01 },
     { layer = "basicqol_alb_text", object = "basicqol_alb_text", count = 68, scale = 0.01 },
-    { layer = "basicqol_alb_crest", object = "basicqol_alb_crest", count = 2, scale = 0.01 },
+    { layer = "basicqol_alb_crest", object = "basicqol_alb_crest", count = 22, scale = 0.01 },
     { layer = "basicqol_alb_backdrop", object = "basicqol_alb_backdrop", count = 1 },
     { layer = "basicqol_alb_fw_plate", object = "basicqol_alb_fw_plate", count = 16, scale = 0.01 },
     { layer = "basicqol_alb_fw_icon", object = "basicqol_alb_fw_icon", count = 72, scale = 0.01 },
     { layer = "basicqol_alb_fw_text", object = "basicqol_alb_fw_text", count = 40, scale = 0.01 },
+    { layer = "basicqol_alb_fw_crest", object = "basicqol_alb_fw_crest", count = 1, scale = 0.01 },
 ]
 commands = [
     { layer = "save01_02_list_item", input = "CMD_BACK", command = "CMD_BACK", flag = 1 },
@@ -136,9 +145,10 @@ group_base = [
     { layer = "basicqol_alb_fw_plate", flags = [0, 1, 0, 0, 1, 0] },
     { layer = "basicqol_alb_fw_icon", flags = [0, 1, 0, 0, 1, 0] },
     { layer = "basicqol_alb_fw_text", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "basicqol_alb_fw_crest", flags = [0, 1, 0, 0, 1, 0] },
 ]
 group = [
-    { group = "basicqol_album_menu", flags = [1], slice = [0, 11] },
+    { group = "basicqol_album_menu", flags = [1], slice = [0, 12] },
 ]
 focus_base = [[0x3A06AC3D, 0, 0]]
 focus_group = [

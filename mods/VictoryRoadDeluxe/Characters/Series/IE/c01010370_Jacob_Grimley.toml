@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010370"  # Jacob Grimley
-moves = [
-  { move = 0x5049A011, level = 14 },                        # Spinning Shot
-  { move = 0x1ECA5CE1, level = 20 },                        # Wrath Shot
-  { move = 0x6ADE9E01, level = 28 },                        # Illusory Ball
-  { move = 0x568262FA, level = 43 },                        # Dark Tornado
-]
+id = "jacob_grimley"  # Jacob Grimley
+
+[edit.moves]
+whs00130 = 14  # Spinning Shot
+whs00040 = 20  # Wrath Shot
+who00040 = 28  # Illusory Ball
+whs00430 = 43  # Dark Tornado
 
 [[edit.cards]]
-id = 0x5929FF4D  # FW/MF · wind
+id = "c01010370"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso medido[C]\\nCusto de tensão [CPASSIVE01]-2%
 description.ja = "[CPASSIVE01]計算された脈動[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]从容脉搏[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]從容脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010370"
+head = "_face/01_IE1/c01010370/c01010370.g4tx"
+hair = "#7F501A"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140090"  # Peridot Runehart
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-]
+id = "peridot_runehart"  # Peridot Runehart
+
+[edit.moves]
+who00160 = 13  # Afterimage
+who00730 = 20  # Hey Presto
+whd00170 = 38  # Bamboo Pattern
+whs01690 = 38  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x0AFA30D1  # MF/FW · forest
+id = "c11140090"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 243, technique = 250, pressure = 189, physical = 205, intelligence = 219, agility = 177, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Imagem na água[C]\\nPor cada colega «Ilusionista
 description.ja = "[CPASSIVE01]水面の影[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]水中倒影[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]水中倒影[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140090"
+head = "_face/11_VICTORY/c11140090/c11140090.g4tx"
+hair = "#868873"
+face = "#FEC6AD"
+iris = "#31424C"
+skin = "#FEC6AD"

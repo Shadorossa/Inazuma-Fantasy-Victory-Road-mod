@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500240"  # Huxley Tagg
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "huxley_tagg"  # Huxley Tagg
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+who00810 = 20  # Dance on Air
+whd01110 = 30  # Acrobotics
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xD2C17E24  # DF/MF · mountain
+id = "c11500240"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 182, technique = 171, pressure = 212, physical = 285, intelligence = 228, agility = 197, freedom = 317 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Lobo solitário[C]\\nPor cada colega da saga IE3 e
 description.ja = "[CPASSIVE01]一匹狼[C]\\nピッチ上のIE3シリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]独狼[C]\\n场上每有1名IE3系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]獨狼[C]\\n場上每有1名IE3系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500240"
+head = "_face/11_VICTORY/c11500240/c11500240.g4tx"
+hair = "#76832D"
+face = "#FEDACA"
+iris = "#A18CAB"
+skin = "#FFDACA"

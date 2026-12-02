@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902330"  # Scott Banyan
-moves = [
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x427719AC, level = 22 },                        # Gale Dash
-  { move = 0xAD6E4BF9, level = 42 },                        # Harvest
-]
 VRFW.MoveGrades = [
   { Move = 0x62BE692D, Grade = 1 },                         # Whirlwind Force
 ]
 
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+whd00220 = 1  # About Face
+who00270 = 22  # Gale Dash
+whd00180 = 42  # Harvest
+
 [[edit.cards]]
-id = 0x41898A24  # DF/MF · forest
+id = "c11902330"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Salvação no último terço[C]\\nNo último terç
 description.ja = "[CPASSIVE01]終盤の救い[C]\\n各ハーフの最後の3分の1：\\n自チームのDFの[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]最后阶段的救赎[C]\\n每个半场的最后三分之一：己方后卫的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]最後階段的救贖[C]\\n每個半場的最後三分之一：己方後衛的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902330"
+head = "_face/11_VICTORY/c11902330/c11902330.g4tx"
+hair = "#435176"
+face = "#F1B67C"
+iris = "#D4790F"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120500"  # Joon Kim
-moves = [
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0xEF5D458A, level = 20 },                        # Burnout
-  { move = 0x35462500, level = 38 },                        # Crescent Cross
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "joon_kim"  # Joon Kim
+
+[edit.moves]
+whk00760 = 13  # Combustion Catch
+whk00450 = 20  # Burnout
+whk01110 = 38  # Crescent Cross
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x52B3BCD3  # GK/FW · fire
+id = "c11120500"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Prato principal[C]\\nSe estiver a ganhar: poder de
 description.ja = "[CPASSIVE01]メインディッシュ[C]\\nリード中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]主菜[C]\\n领先时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]主菜[C]\\n領先時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120500"
+head = "_face/11_VICTORY/c11120500/c11120500.g4tx"
+hair = "#C75A4F"
+face = "#FDC0A1"
+iris = "#E3B861"
+skin = "#FDC0A1"

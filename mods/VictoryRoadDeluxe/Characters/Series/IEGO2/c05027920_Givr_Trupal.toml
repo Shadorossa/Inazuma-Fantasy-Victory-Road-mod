@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027920"  # Giv'r Trupal
-moves = [
-  { move = 0x58B5859E, level = 1 },                         # Whip Crack
-  { move = 0x4B3099D5, level = 20 },                        # Stomper Stopper
-  { move = 0x06B22DB5, level = 51 },                        # Gyro-Blocker
-  { move = 0xFF5C8DAF, level = 57 },                        # Shot Stopper
-]
+id = "giv_r_trupal"  # Giv'r Trupal
+
+[edit.moves]
+whk00780 = 1  # Whip Crack
+whk00990 = 20  # Stomper Stopper
+whk01030 = 51  # Gyro-Blocker
+whk00840 = 57  # Shot Stopper
 
 [[edit.cards]]
-id = 0x07F1E8A4  # GK/MF · wind
+id = "c05027920"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 243, technique = 150, pressure = 227, physical = 213, intelligence = 278, agility = 278, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra opressiva de rajada[C]\\nPor cada colega «
 description.ja = "[CPASSIVE01]疾風の重苦しい影[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]疾风的压迫之影[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]疾風的壓迫之影[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027920"
+head = "_face/05_GO2/c05027920/c05027920.g4tx"
+hair = "#CFC9CD"
+face = "#F6E5CB"
+iris = "#F6D56C"
+skin = "#F6E5CB"

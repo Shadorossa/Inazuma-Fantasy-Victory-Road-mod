@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002490"  # Harrold Houdini
 moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x0E0A3F7A, level = 51 },                        # Spatial Portal
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
+  { move = "whs01590", level = 1 },                         # Will-o'-the-Wisp Shot
+  { move = "who00040", level = 20 },                        # Illusory Ball
+  { move = "whd00840", level = 51 },                        # Spatial Portal
+  { move = "whs01690", level = 82 },                        # Dark Energy Star
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x43EFDFEA, level = 20 },                        # wko00150
+  { move = "wko00150", level = 20 },                        # wko00150
 ]
 
 [[edit.cards]]
-id = 0x07B40ADA  # MF/FW · forest
+id = "c04002490"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Teia mágica[C]\\nPor cada aliado de [CPASSIVE01]I
 description.ja = "[CPASSIVE01]魔法の蜘蛛の巣[C]\\nピッチ上の[CPASSIVE01]幻影学園[C]の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]魔法蛛网[C]\\n场上每有1名[CPASSIVE01]幻影[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]魔法蛛網[C]\\n場上每有1名[CPASSIVE01]幻影[C]的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002490"
+head = "_face/04_GO1/c04002490/c04002490.g4tx"
+hair = "#A52B36"
+face = "#F7C79A"
+iris = "#885E48"
+skin = "#F6C79A"

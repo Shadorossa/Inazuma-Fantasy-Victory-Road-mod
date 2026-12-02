@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024710"  # Axel Blaze
 moves = [
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x00D8C57C, level = 1 },                         # Fireball Storm
-  { move = 0xEAB3792D, level = 1 },                         # Grand Fire
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
+  { move = "whs00030", level = 1 },                         # Fire Tornado
+  { move = "whs00450", level = 1 },                         # Fireball Storm
+  { move = "whs01230", level = 1 },                         # Grand Fire
+  { move = "whs01180", level = 38 },                        # Fireball Screw
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7978E1FA, level = 1 },                         # wks00020
+  { move = "wks00020", level = 1 },                         # wks00020
 ]
 VRFW.MoveGrades = [
   { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
@@ -21,7 +21,7 @@ celebrations = ["VictoryRoadDeluxe.cross_goenji"]
 celebration_auto = "VictoryRoadDeluxe.cross_goenji"
 
 [[edit.cards]]
-id = 0x34F73983  # FW/MF · fire
+id = "c05024710"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 209 }
 cells = { rogue_rarity = 5 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Tornado de fogo eterno[C]\\nPoder de [CPASSIVE01]r
 description.ja = "[CPASSIVE01]永遠のファイアトルネード[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]永恒火焰龙卷[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]永恆火焰龍捲[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024710"
+head = "_face/05_GO2/c05024710/c05024710.g4tx"
+hair = "#ECD5B3"
+face = "#E4A363"
+iris = "#030303"
+skin = "#E4A363"

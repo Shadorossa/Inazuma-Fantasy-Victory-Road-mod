@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005080"  # Pascal Blaise
-moves = [
-  { move = 0x5643C944, level = 12 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 27 },                        # Foul Offence
-  { move = 0x322F0C40, level = 33 },                        # Spider Web
-  { move = 0x29B328E6, level = 40 },                        # Spectacle Crash
-]
+id = "pascal_blaise"  # Pascal Blaise
+
+[edit.moves]
+whd00020 = 12  # Killer Slide
+who00210 = 27  # Foul Offence
+whd00060 = 33  # Spider Web
+whs00760 = 40  # Spectacle Crash
 
 [[edit.cards]]
-id = 0xD6498459  # DF/MF · forest
+id = "c01005080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo férreo[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]鉄の盾[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁盾牌[C]\\n每个半场的最后三分之一：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵盾牌[C]\\n每個半場的最後三分之一：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005080"
+head = "_face/01_IE1/c01005080/c01005080.g4tx"
+hair = "#607667"
+face = "#EFCC97"
+iris = "#000000"
+skin = "#EFCC97"

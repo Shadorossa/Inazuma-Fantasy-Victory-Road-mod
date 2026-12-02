@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037460"  # Neville Boyle
-moves = [
-  { move = 0x1ECA5CE1, level = 5 },                         # Wrath Shot
-  { move = 0x0CF4E55C, level = 7 },                         # Double Touch
-  { move = 0xA5777314, level = 35 },                        # Assault Shot
-  { move = 0xAFE95E1E, level = 60 },                        # Inazuma-1 Drop
-]
+id = "neville_boyle"  # Neville Boyle
 VRFW.MoveGrades = [
   { Move = 0x1ECA5CE1, Grade = 2 },                         # Wrath Shot
 ]
 
+[edit.moves]
+whs00040 = 5  # Wrath Shot
+who00300 = 7  # Double Touch
+whs00890 = 35  # Assault Shot
+whs00690 = 60  # Inazuma-1 Drop
+
 [[edit.cards]]
-id = 0x35F5A279  # FW/MF · forest
+id = "c03037460"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Trovão da floresta[C]\\nPor cada colega «Goleado
 description.ja = "[CPASSIVE01]森の雷鳴[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林之雷鸣[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林之雷鳴[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037460"
+head = "_face/03_IE3/c03037460/c03037460.g4tx"
+hair = "#32AD5F"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

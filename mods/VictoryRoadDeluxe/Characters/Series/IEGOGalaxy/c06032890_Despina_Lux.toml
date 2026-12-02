@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032890"  # Despina Lux
-moves = [
-  { move = 0x1EBD198D, level = 13 },                        # Magic Amp
-  { move = 0x88D5D57C, level = 38 },                        # Judgment Ray
-  { move = 0x2354CA2D, level = 43 },                        # Wind God's Dance
-  { move = 0x0AC37488, level = 52 },                        # Heavenly Drive
-]
+id = "despina_lux"  # Despina Lux
+
+[edit.moves]
+whs02580 = 13  # Magic Amp
+whd01360 = 38  # Judgment Ray
+who00530 = 43  # Wind God's Dance
+whs01080 = 52  # Heavenly Drive
 
 [[edit.cards]]
-id = 0xDE919847  # FW/MF · mountain
+id = "c06032890"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 240, technique = 240, pressure = 209, physical = 190, intelligence = 221, agility = 198, freedom = 231 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Dança do deus do vento[C]\\nCom a bola, no meio-c
 description.ja = "[CPASSIVE01]風神の舞[C]\\nボール保持中、敵陣：[CR]風神の舞[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]风神之舞[C]\\n持球时、在对方半场：[CR]风神凌舞[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]風神之舞[C]\\n持球時、在對方半場：[CR]風神凌舞[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032890"
+head = "_face/06_GO3/c06032890/c06032890.g4tx"
+hair = "#90A1BD"
+face = "#E8E6E7"
+iris = "#AF8F94"
+skin = "#E8E6E7"

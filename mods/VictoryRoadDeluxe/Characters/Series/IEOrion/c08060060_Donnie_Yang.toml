@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060060"  # Donnie Yang
-moves = [
-  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
-  { move = 0x592A96B4, level = 20 },                        # Afterimage
-  { move = 0x17227C17, level = 30 },                        # Crack Shot
-  { move = 0x1A472053, level = 38 },                        # Double Wrath Shot
-]
+id = "donnie_yang"  # Donnie Yang
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+who00160 = 20  # Afterimage
+whs03350 = 30  # Crack Shot
+whs00640 = 38  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0x65CCE996  # MF/FW · fire
+id = "c08060060"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Andorinha vingadora[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]復讐の燕[C]\\n[CPASSIVE01]足球雑技団[C]の味方のボール奪取時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]复仇之燕[C]\\n[CPASSIVE01]足球杂技团[C]的队友抢断成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]復仇之燕[C]\\n[CPASSIVE01]足球雜技團[C]的隊友搶斷成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060060"
+head = "_face/08_ORION/c08060060/c08060060.g4tx"
+hair = "#55729C"
+face = "#FFC9A3"
+iris = "#D7BF3A"
+skin = "#FFC9A3"

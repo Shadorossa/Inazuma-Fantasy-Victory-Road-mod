@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03033400"  # Karl Kappa
-moves = [
-  { move = 0xF400CA92, level = 6 },                         # Anchors Aweigh
-  { move = 0x422A60B1, level = 20 },                        # Barrier Reef
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x9B3048AB, level = 56 },                        # Shadow Catch
-]
+
+[edit.moves]
+whk00740 = 6  # Anchors Aweigh
+whk00590 = 20  # Barrier Reef
+whk00790 = 43  # Crystal Barrier
+whk00800 = 56  # Shadow Catch
 
 [[edit.cards]]
-id = 0xECCD92A8  # GK/FW · wind
+id = "c03033400"  # GK/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 188, technique = 196, pressure = 196, physical = 270, intelligence = 170, agility = 255, freedom = 309 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Domínio do kappa[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]河童の支配[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]河童掌控[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]河童掌控[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033400"
+head = "_face/03_IE3/c03033400/c03033400.g4tx"
+hair = "#285395"
+face = "#FFC88D"
+iris = "#D99B6E"
+skin = "#FFC88D"

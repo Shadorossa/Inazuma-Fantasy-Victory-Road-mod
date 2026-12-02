@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030110"  # Bud Bloome
+id = "bud_bloome"  # Bud Bloome
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00810 = 20  # Dance on Air
+whd00180 = 30  # Harvest
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x15E7EAFF  # DF/MF · forest
+id = "c07030110"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 196, technique = 193, pressure = 247, physical = 231, intelligence = 290, agility = 213, freedom = 335 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corpo a corpo[C]\\nFísico [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]肉弾戦[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]近身肉搏[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]近身肉搏[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030110"
+head = "_face/07_ARES/c07030110/c07030110.g4tx"
+hair = "#5E5E5E"
+face = "#AE8066"
+iris = "#131F1F"
+skin = "#AE8066"

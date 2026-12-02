@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023320"  # Trent Peggs
-moves = [
-  { move = 0xBFCC20E7, level = 9 },                         # Wood Chopper
-  { move = 0xD9E65BBA, level = 24 },                        # Aurora Curtain
-  { move = 0xF08DB620, level = 39 },                        # Whirlwind
-  { move = 0xC5B27C7E, level = 58 },                        # Storm Rider
-]
+id = "trent_peggs"  # Trent Peggs
+
+[edit.moves]
+whk00130 = 9  # Wood Chopper
+whk00270 = 24  # Aurora Curtain
+whk00140 = 39  # Whirlwind
+whk00560 = 58  # Storm Rider
 
 [[edit.cards]]
-id = 0x40A3C4AB  # GK/MF · mountain
+id = "c02023320"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lenhador da última defesa[C]\\nNo último terço 
 description.ja = "[CPASSIVE01]最終ラインの木こり[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线的樵夫[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線的樵夫[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023320"
+head = "_face/02_IE2/c02023320/c02023320.g4tx"
+hair = "#692F3F"
+face = "#FFB75E"
+iris = "#000000"
+skin = "#FFB75E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738010"  # Romain Romanze
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "romain_romanze"  # Romain Romanze
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd00610 = 20  # Racing Flame
+whd00230 = 30  # Shooting Star
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x63EEAD3B  # DF/MF · fire
+id = "c11738010"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Romance da Meia-Noite[C]\\nQuando um colega de Fog
 description.ja = "[CPASSIVE01]真夜中のロマンス[C]\\n火属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]午夜罗曼史[C]\\n火属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]午夜羅曼史[C]\\n火屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738010"
+head = "_face/11_VICTORY/c11738010/c11738010.g4tx"
+hair = "#EFC7C8"
+face = "#FEE0D6"
+iris = "#876175"
+skin = "#FEE0D6"

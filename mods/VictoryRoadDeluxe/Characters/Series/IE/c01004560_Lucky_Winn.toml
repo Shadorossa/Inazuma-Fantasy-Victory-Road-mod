@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004560"  # Lucky Winn
-moves = [
-  { move = 0x33ED6677, level = 11 },                        # Doppelganger
-  { move = 0xA8E0F6C2, level = 28 },                        # Kung Fu Header
-  { move = 0xC42D6F54, level = 33 },                        # Aikido
-  { move = 0x4CDC2C6B, level = 59 },                        # Shooting Star
-]
+id = "lucky_winn"  # Lucky Winn
+
+[edit.moves]
+whd00160 = 11  # Doppelganger
+whs00290 = 28  # Kung Fu Header
+who00380 = 33  # Aikido
+whd00230 = 59  # Shooting Star
 
 [[edit.cards]]
-id = 0xF6BD0C59  # MF/DF · wind
+id = "c01004560"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 227, technique = 207, pressure = 208, physical = 213, intelligence = 208, agility = 204, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passada certeira[C]\\nAo ganhar um duelo: velocida
 description.ja = "[CPASSIVE01]的確な歩幅[C]\\nデュエル勝利時：移動速度[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精准步幅[C]\\n赢得对决时：移动速度[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精準步幅[C]\\n贏得對決時：移動速度[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004560"
+head = "_face/01_IE1/c01004560/c01004560.g4tx"
+hair = "#246386"
+face = "#FFDDAD"
+iris = "#000000"
+skin = "#FFDDAD"

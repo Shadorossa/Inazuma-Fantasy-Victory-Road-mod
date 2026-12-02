@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020550"  # X-Ray
-moves = [
-  { move = 0xB0BC314A, level = 1 },                         # Spin Meister
-  { move = 0xDCC9CCA3, level = 12 },                        # Tesla Coil
-  { move = 0x650FA58E, level = 32 },                        # Spin Out
-  { move = 0x7C6D5B0E, level = 49 },                        # Astro Break
-]
+id = "x_ray"  # X-Ray
+
+[edit.moves]
+whs01950 = 1  # Spin Meister
+whd01000 = 12  # Tesla Coil
+who00940 = 32  # Spin Out
+whs00500 = 49  # Astro Break
 
 [[edit.cards]]
-id = 0xDC7DBFBE  # FW/MF · forest
+id = "c05020550"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 251, technique = 227, pressure = 198, physical = 205, intelligence = 205, agility = 196, freedom = 417 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Rotação de fogo cruzado[C]\\nQuando um aliado de
 description.ja = "[CPASSIVE01]十字砲火ローテーション[C]\\n[CPASSIVE01]プロトコル・オメガ[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]交叉火力轮转[C]\\n[CPASSIVE01]欧米伽协议[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]交叉火力輪轉[C]\\n[CPASSIVE01]歐米伽協議[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020550"
+head = "_face/05_GO2/c05020550/c05020550.g4tx"
+hair = "#793E44"
+face = "#FFE1B2"
+iris = "#AD9356"
+skin = "#FFE1B2"

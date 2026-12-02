@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003970"  # Lloyd Tabb
-moves = [
-  { move = 0x4F58F805, level = 10 },                        # Coil Turn
-  { move = 0xDF70E04C, level = 12 },                        # Rodeo Clown
-  { move = 0x4E9A9232, level = 26 },                        # Spinning Cut
-  { move = 0x592A96B4, level = 33 },                        # Afterimage
-]
+id = "lloyd_tabb"  # Lloyd Tabb
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+who00090 = 12  # Rodeo Clown
+whd00130 = 26  # Spinning Cut
+who00160 = 33  # Afterimage
 
 [[edit.cards]]
-id = 0x7B6BFCC5  # DF/MF · wind
+id = "c01003970"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte duro[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]硬質な砦[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]坚硬堡垒[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]堅硬堡壘[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003970"
+head = "_face/01_IE1/c01003970/c01003970.g4tx"
+hair = "#365C5F"
+face = "#E7B06F"
+iris = "#4C4E39"
+skin = "#E7B06F"

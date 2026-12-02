@@ -19,3 +19,14 @@ rows = [
   { key = [8], value = 0 },
   { key = [11], value = 0 },
 ]
+
+# Basic QOL's team planner follows from the same removal: no copy of a player is better than another by its rarity, so
+# any owned copy of a planned player fills his slot, whatever its rarity (docs/mods/basicqol.md, «Rarity rule»).
+[[VRFW.Table.embed]]
+type = "BasicQOL.TeamPlanner"
+if_mod = "BasicQOL"
+read_order = "4BasicQOL"
+schema = 1
+
+[[VRFW.Table.embed.BasicQOL.TeamPlanner]]
+owned_rarities = "any"

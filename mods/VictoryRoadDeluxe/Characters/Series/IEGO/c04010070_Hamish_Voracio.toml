@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010070"  # Hamish Voracio
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0xCABBA212, level = 12 },                        # Menacing Glare
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-]
+id = "hamish_voracio"  # Hamish Voracio
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+who01150 = 12  # Menacing Glare
+who00670 = 22  # Pyrokinetic
+who00680 = 27  # Log Roll
 
 [[edit.cards]]
-id = 0x09576EB3  # MF/GK · fire
+id = "c04010070"  # MF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 112, control = 223, technique = 273, pressure = 238, physical = 138, intelligence = 204, agility = 142, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de Fogo[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]火のリズム[C]\\n火属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之节奏[C]\\n所有火属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之節奏[C]\\n所有火屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010070"
+head = "_face/04_GO1/c04010070/c04010070.g4tx"
+hair = "#E1C262"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

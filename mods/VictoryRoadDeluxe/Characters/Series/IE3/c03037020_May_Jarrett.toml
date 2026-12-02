@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037020"  # May Jarrett
-moves = [
-  { move = 0x520F1E48, level = 41 },                        # Psycho Shot
-  { move = 0x6ADE9E01, level = 42 },                        # Illusory Ball
-  { move = 0x2EBA803A, level = 49 },                        # Dirt Ball
-  { move = 0x22EF6FDB, level = 54 },                        # Dark Phoenix
-]
+id = "may_jarrett"  # May Jarrett
 VRFW.MoveGrades = [
   { Move = 0x2EBA803A, Grade = 1 },                         # Dirt Ball
 ]
 
+[edit.moves]
+whs00230 = 41  # Psycho Shot
+who00040 = 42  # Illusory Ball
+whs00360 = 49  # Dirt Ball
+whs00860 = 54  # Dark Phoenix
+
 [[edit.cards]]
-id = 0x5690CFA1  # FW/MF · forest
+id = "c03037020"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 238, technique = 234, pressure = 235, physical = 169, intelligence = 231, agility = 207, freedom = 284 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Rajada da floresta[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]森のラッシュ[C]\\n[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]森林之爆发[C]\\n[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]森林之爆發[C]\\n[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037020"
+head = "_face/03_IE3/c03037020/c03037020.g4tx"
+hair = "#F6B551"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

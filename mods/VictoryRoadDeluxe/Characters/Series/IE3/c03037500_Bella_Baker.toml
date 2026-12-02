@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037500"  # Bella Baker
-moves = [
-  { move = 0x10A0C298, level = 12 },                        # Warp Drive
-  { move = 0x35E70F22, level = 22 },                        # Grenade Shot
-  { move = 0xAA67E325, level = 34 },                        # Desert Blast
-  { move = 0x5FE1545F, level = 49 },                        # Flame Veil
-]
+id = "bella_baker"  # Bella Baker
+
+[edit.moves]
+who00410 = 12  # Warp Drive
+whs00070 = 22  # Grenade Shot
+whd00580 = 34  # Desert Blast
+who00460 = 49  # Flame Veil
 
 [[edit.cards]]
-id = 0x626D6FC8  # FW/MF · fire
+id = "c03037500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 270, technique = 193, pressure = 154, physical = 203, intelligence = 190, agility = 186, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pés leves do fogo[C]\\nAgilidade [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]炎の軽やかな足[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之轻盈步伐[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之輕盈步伐[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037500"
+head = "_face/03_IE3/c03037500/c03037500.g4tx"
+hair = "#D3988A"
+face = "#F0CFB0"
+iris = "#84A7A3"
+skin = "#F0CFB0"

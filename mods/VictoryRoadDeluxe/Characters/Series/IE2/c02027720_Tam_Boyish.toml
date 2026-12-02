@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027720"  # Tam Boyish
-moves = [
-  { move = 0xAAA6489B, level = 17 },                        # Spiral Shot
-  { move = 0xC66BD10D, level = 29 },                        # Zigzag Spark
-  { move = 0x2C3D95DD, level = 40 },                        # Sleeping Dust
-  { move = 0x3F00EDE9, level = 47 },                        # Dash Storm
-]
+id = "tam_boyish"  # Tam Boyish
+
+[edit.moves]
+whs00190 = 17  # Spiral Shot
+who00080 = 29  # Zigzag Spark
+whd00470 = 40  # Sleeping Dust
+who00220 = 47  # Dash Storm
 
 [[edit.cards]]
-id = 0xC8C8FB20  # MF/DF · wind
+id = "c02027720"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia ligeira[C]\\nQuando um colega da sua pró
 description.ja = "[CPASSIVE01]軽やかな同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]轻盈共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]輕盈共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027720"
+head = "_face/02_IE2/c02027720/c02027720.g4tx"
+hair = "#3C5E88"
+face = "#FFE1B1"
+iris = "#D44FBD"
+skin = "#FFE1B1"

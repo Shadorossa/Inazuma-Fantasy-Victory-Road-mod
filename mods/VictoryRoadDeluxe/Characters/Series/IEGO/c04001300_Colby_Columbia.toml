@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001300"  # Colby Columbia
-moves = [
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x79E3E635, level = 13 },                        # Racing Flame
-  { move = 0x457EB170, level = 27 },                        # Pyrokinetic
-  { move = 0xBF6D0AC5, level = 50 },                        # Emperor Penguin No. 3
-]
+id = "colby_columbia"  # Colby Columbia
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+whd00610 = 13  # Racing Flame
+who00670 = 27  # Pyrokinetic
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0xC18C08F8  # FW/MF · fire
+id = "c04001300"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 267, technique = 184, pressure = 215, physical = 174, intelligence = 232, agility = 147, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinguim aprendiz[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]見習いペンギン[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]见习企鹅[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]見習企鵝[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001300"
+head = "_face/04_GO1/c04001300/c04001300.g4tx"
+hair = "#741A36"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

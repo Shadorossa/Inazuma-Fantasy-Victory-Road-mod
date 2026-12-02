@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039120"  # Clark von Wunderbar
-moves = [
-  { move = 0xA9A7000B, level = 15 },                        # Bouncing Bunny
-  { move = 0x07D16DA0, level = 20 },                        # Inazuma-1
-  { move = 0xDB01CFC1, level = 30 },                        # Thunder Beast
-  { move = 0xE29933EC, level = 77 },                        # Dimensional Deluge
-]
+
+[edit.moves]
+whs01940 = 15  # Bouncing Bunny
+whs00050 = 20  # Inazuma-1
+whs01010 = 30  # Thunder Beast
+whs02020 = 77  # Dimensional Deluge
 
 [[edit.cards]]
-id = 0xE5B5FD02  # FW/MF · wind
+id = "c06039120"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe de cavalheiro[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]紳士のパス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]绅士传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]紳士傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039120"
+head = "_face/06_GO3/c06039120/c06039120.g4tx"
+hair = "#4CC0D7"
+face = "#4CC0D7"
+iris = "#000000"
+skin = "#4CC0D7"

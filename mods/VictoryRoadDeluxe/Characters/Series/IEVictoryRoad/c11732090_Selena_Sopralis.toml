@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732090"  # Selena Sopralis
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "selena_sopralis"  # Selena Sopralis
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd00340 = 20  # Volcano Cut
+who00790 = 30  # Criss-Cross
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xC48AC757  # DF/MF · fire
+id = "c11732090"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chuva de Meteoros[C]\\nQuando um colega de Fogo re
 description.ja = "[CPASSIVE01]流星群[C]\\n火属性の味方のシュート時：キック[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]流星雨[C]\\n火属性的队友射门时：踢力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]流星雨[C]\\n火屬性的隊友射門時：踢力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732090"
+head = "_face/11_VICTORY/c11732090/c11732090.g4tx"
+hair = "#E7EBEC"
+face = "#FEDACA"
+iris = "#1A1A2C"
+skin = "#FFDACA"

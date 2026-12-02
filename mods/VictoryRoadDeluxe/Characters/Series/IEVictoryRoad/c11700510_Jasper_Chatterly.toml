@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700510"  # Jasper Chatterly
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "jasper_chatterly"  # Jasper Chatterly
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whd00830 = 20  # Pincer Pinch
+whd00820 = 30  # Slice and Dice
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xE7313DEF  # DF/FW · fire
+id = "c11700510"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Superfã Fervoroso[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]熱狂の大ファン[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]狂热超级粉丝[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]狂熱超級粉絲[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700510"
+head = "_face/11_VICTORY/c11700510/c11700510.g4tx"
+hair = "#4E4244"
+face = "#FFDCC9"
+iris = "#626C8F"
+skin = "#FFDCC9"

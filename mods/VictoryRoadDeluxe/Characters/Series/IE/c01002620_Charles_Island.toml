@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002620"  # Charles Island
-moves = [
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x38094535, level = 55 },                        # Sub-Terfuge
-  { move = 0x63BDA8A4, level = 60 },                        # Inazuma Drop
-]
+
+[edit.moves]
+whd00070 = 1  # Cyclone
+who00230 = 1  # Moonsault
+who00620 = 55  # Sub-Terfuge
+whs00010 = 60  # Inazuma Drop
 
 [[edit.cards]]
-id = 0xB5FC28D8  # DF/MF · forest
+id = "c01002620"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 192, technique = 203, pressure = 251, physical = 223, intelligence = 300, agility = 216, freedom = 209 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Trampolim[C]\\nCom um colega com [CR]Gol Relâmpag
 description.ja = "[CPASSIVE01]踏み台[C]\\n[CR]イナズマ落とし[C]を持つの味方がピッチにいる間：\\nアジリティ[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]跳板[C]\\n场上有持有[CR]闪电坠落[C]的队友时：敏捷[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]跳板[C]\\n場上有持有[CR]高空落雷[C]的隊友時：敏捷[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002620"
+head = "_face/01_IE1/c01002620/c01002620.g4tx"
+hair = "#A59C72"
+face = "#FFDEAD"
+iris = ""
+skin = "#FFDEAD"

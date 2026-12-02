@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035950"  # Hanam Gurry
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0x737DCB3F, level = 19 },                        # Pancake Defence
-  { move = 0x8917BF4B, level = 34 },                        # Willy-Willy
-  { move = 0x0D0B77EA, level = 45 },                        # Floral Fiesta
-]
+id = "hanam_gurry"  # Hanam Gurry
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+whd00810 = 19  # Pancake Defence
+whd01260 = 34  # Willy-Willy
+whd01090 = 45  # Floral Fiesta
 
 [[edit.cards]]
-id = 0xEE3185C5  # DF/MF · mountain
+id = "c06035950"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Defesa reforçada[C]\\nPor cada colega «Muralha»
 description.ja = "[CPASSIVE01]強化ディフェンス[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]强化防守[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]強化防守[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035950"
+head = "_face/06_GO3/c06035950/c06035950.g4tx"
+hair = "#B9A175"
+face = "#F7E2F5"
+iris = "#89B8B0"
+skin = "#F7E2F5"

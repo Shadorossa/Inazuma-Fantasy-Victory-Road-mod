@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037960"  # Dee Tarrant
-moves = [
-  { move = 0xDCA94D3F, level = 14 },                        # Flash Upper
-  { move = 0x94E17324, level = 23 },                        # Tornado Catch
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xDBA0E5E3, level = 60 },                        # Gigant Wall
-]
+id = "dee_tarrant"  # Dee Tarrant
+
+[edit.moves]
+whk00570 = 14  # Flash Upper
+whk00100 = 23  # Tornado Catch
+whk00530 = 30  # God Hand X
+whk00170 = 60  # Gigant Wall
 
 [[edit.cards]]
-id = 0x3D2D312A  # GK/DF · fire
+id = "c03037960"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garrada do fogo[C]\\nQuando um colega «Fera» gan
 description.ja = "[CPASSIVE01]炎の爪撃[C]\\n「野獣」の味方のデュエル勝利時：フィジカル[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之爪击[C]\\n「野兽」的队友赢得对决时：体格[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]火焰之爪擊[C]\\n「野獸」的隊友贏得對決時：體格[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037960"
+head = "_face/03_IE3/c03037960/c03037960.g4tx"
+hair = "#33508E"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

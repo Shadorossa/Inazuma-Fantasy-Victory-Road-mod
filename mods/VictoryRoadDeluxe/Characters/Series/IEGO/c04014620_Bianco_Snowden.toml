@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014620"  # Bianco Snowden
-moves = [
-  { move = 0x17110E3B, level = 11 },                        # Jumbo Sandwich
-  { move = 0x530CDFC1, level = 20 },                        # Mystifying Mist
-  { move = 0x6A66FA7E, level = 33 },                        # Killer Whale
-  { move = 0xB58AE80E, level = 42 },                        # Silk Road
-]
+id = "bianco_snowden"  # Bianco Snowden
+
+[edit.moves]
+whd00850 = 11  # Jumbo Sandwich
+whd00720 = 20  # Mystifying Mist
+whd00800 = 33  # Killer Whale
+who01200 = 42  # Silk Road
 
 [[edit.cards]]
-id = 0xFFCF7113  # DF/MF · forest
+id = "c04014620"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014620"
+head = "_face/04_GO1/c04014620/c04014620.g4tx"
+hair = "#DFE1D2"
+face = "#F2B47F"
+iris = "#C79037"
+skin = "#F2B47F"

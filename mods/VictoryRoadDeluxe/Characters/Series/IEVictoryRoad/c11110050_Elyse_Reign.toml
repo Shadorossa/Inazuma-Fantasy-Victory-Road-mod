@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110050"  # Elyse Reign
-moves = [
-  { move = 0x54C4DCA3, level = 13 },                        # Butterfly Trance
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "elyse_reign"  # Elyse Reign
+
+[edit.moves]
+whs00730 = 13  # Butterfly Trance
+who00550 = 20  # Matador Feint
+who00630 = 38  # Ultra Moon
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x6EAFF0AD  # MF/FW · fire
+id = "c11110050"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 246, technique = 234, pressure = 171, physical = 215, intelligence = 213, agility = 177, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reinado efémero[C]\\nPor cada colega da saga Chro
 description.ja = "[CPASSIVE01]束の間の治世[C]\\nピッチ上のChrono Stoneシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]短暂的统治[C]\\n场上每有1名Chrono Stone系列的队友：\\n技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]短暫的統治[C]\\n場上每有1名Chrono Stone系列的隊友：\\n技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110050"
+head = "_face/11_VICTORY/c11110050/c11110050.g4tx"
+hair = "#97677F"
+face = "#FFDAC7"
+iris = "#6F3F57"
+skin = "#FFDAC7"

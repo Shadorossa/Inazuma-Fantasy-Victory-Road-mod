@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005470"  # Spike Pitt
-moves = [
-  { move = 0x2EBA803A, level = 14 },                        # Dirt Ball
-  { move = 0x518BCA26, level = 40 },                        # Fire Tornado
-  { move = 0x316A7390, level = 44 },                        # Land Dragon
-  { move = 0x4AD6453E, level = 55 },                        # Back Tornado
-]
+id = "spike_pitt"  # Spike Pitt
+
+[edit.moves]
+whs00360 = 14  # Dirt Ball
+whs00030 = 40  # Fire Tornado
+whs00670 = 44  # Land Dragon
+whs00320 = 55  # Back Tornado
 
 [[edit.cards]]
-id = 0x56D8304A  # FW/MF · mountain
+id = "c01005470"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 247, technique = 221, pressure = 196, physical = 157, intelligence = 200, agility = 170, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência voraz[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]貪欲な連続[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]贪婪连击[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]貪婪連擊[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005470"
+head = "_face/01_IE1/c01005470/c01005470.g4tx"
+hair = "#C97129"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

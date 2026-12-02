@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021860"  # Zed Kyu
 moves = [
-  { move = 0xCB79C825, level = 9 },                         # In-Line Stampede
-  { move = 0x4A17EE80, level = 14 },                        # Hunter's Net
-  { move = 0xA37D1A41, level = 34 },                        # Hyper-Swiper
-  { move = 0x0BFD4D80, level = 46 },                        # Grand Slam
+  { move = "who01050", level = 9 },                         # In-Line Stampede
+  { move = "whd00730", level = 14 },                        # Hunter's Net
+  { move = "whd00980", level = 34 },                        # Hyper-Swiper
+  { move = "who00700", level = 46 },                        # Grand Slam
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 20 },                        # wko00721
+  { move = "wko00721", level = 20 },                        # wko00721
 ]
 
 [[edit.cards]]
-id = 0x4734184B  # MF/DF · wind
+id = "c05021860"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Rede de calma[C]\\nSe não estiver a perder:\\npod
 description.ja = "[CPASSIVE01]静けさの網[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]宁静之网[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]寧靜之網[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021860"
+head = "_face/05_GO2/c05021860/c05021860.g4tx"
+hair = "#B5AF65"
+face = "#F7E6CC"
+iris = "#7A7D90"
+skin = "#F7E6CC"

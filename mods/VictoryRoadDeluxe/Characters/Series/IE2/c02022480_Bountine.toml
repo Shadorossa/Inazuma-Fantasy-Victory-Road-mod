@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022480"  # Bountine
-moves = [
-  { move = 0x5FE1545F, level = 1 },                         # Flame Veil
-  { move = 0x27D9B69F, level = 1 },                         # Prima Donna
-  { move = 0x035C1112, level = 50 },                        # Gungnir
-  { move = 0xABA58912, level = 55 },                        # Ignited Steal
-]
+id = "bountine"  # Bountine
+
+[edit.moves]
+who00460 = 1  # Flame Veil
+who00330 = 1  # Prima Donna
+whs00650 = 50  # Gungnir
+whd00480 = 55  # Ignited Steal
 
 [[edit.cards]]
-id = 0x07BF5DC1  # MF/FW · forest
+id = "c02022480"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 248, technique = 278, pressure = 208, physical = 178, intelligence = 250, agility = 181, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gala ardente[C]\\nNo início de cada parte: tensã
 description.ja = "[CPASSIVE01]燃える祭典[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]炽热盛会[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]熾熱盛會[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022480"
+head = "_face/02_IE2/c02022480/c02022480.g4tx"
+hair = "#268486"
+face = "#F1B67C"
+iris = "#6B5480"
+skin = "#F1B67C"

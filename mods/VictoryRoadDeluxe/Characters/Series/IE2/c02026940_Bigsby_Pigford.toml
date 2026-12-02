@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026940"  # Bigsby Pigford
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x3663DB4C, level = 38 },                        # Utter Gutsiness Bat
-  { move = 0x4E5B398C, level = 44 },                        # Acrobat Bomber
-  { move = 0x3F00EDE9, level = 57 },                        # Dash Storm
-]
+id = "bigsby_pigford"  # Bigsby Pigford
+
+[edit.moves]
+who00380 = 20  # Aikido
+whs00270 = 38  # Utter Gutsiness Bat
+whs00520 = 44  # Acrobat Bomber
+who00220 = 57  # Dash Storm
 
 [[edit.cards]]
-id = 0x2CB016C9  # FW/MF · wind
+id = "c02026940"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 230, technique = 196, pressure = 223, physical = 169, intelligence = 204, agility = 184, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Discurso a uma voz[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]声を揃えた檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]齐声的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026940"
+head = "_face/02_IE2/c02026940/c02026940.g4tx"
+hair = "#FAD4BA"
+face = "#F1B67B"
+iris = "#7D3E28"
+skin = "#F1B67B"

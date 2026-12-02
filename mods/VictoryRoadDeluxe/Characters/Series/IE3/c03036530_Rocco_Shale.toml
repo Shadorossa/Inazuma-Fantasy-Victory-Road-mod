@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036530"  # Rocco Shale
-moves = [
-  { move = 0x2FB941B3, level = 37 },                        # Stone Prison
-  { move = 0x4031A7F5, level = 37 },                        # Mole Fake
-  { move = 0x19025F83, level = 38 },                        # Quick Draw
-  { move = 0xB3BD79DA, level = 57 },                        # Patriot Shot
-]
+id = "rocco_shale"  # Rocco Shale
+
+[edit.moves]
+whd00670 = 37  # Stone Prison
+who00170 = 37  # Mole Fake
+whd00050 = 38  # Quick Draw
+whs00180 = 57  # Patriot Shot
 
 [[edit.cards]]
-id = 0xF1FC5B6E  # MF/DF · fire
+id = "c03036530"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmões de reserva do ardor[C]\\nRecuperação de
 description.ja = "[CPASSIVE01]灼熱の予備の肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]灼热之肺活量储备[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱之肺活量儲備[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036530"
+head = "_face/03_IE3/c03036530/c03036530.g4tx"
+hair = "#205644"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

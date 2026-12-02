@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028500"  # Wally Waymire
-moves = [
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
-  { move = 0x261BDCA8, level = 36 },                        # Moonsault
-  { move = 0x2F78EA0D, level = 55 },                        # Triangle Z
-]
+id = "wally_waymire"  # Wally Waymire
+
+[edit.moves]
+whd00030 = 11  # Coil Turn
+whd00140 = 25  # Defence Scan
+who00230 = 36  # Moonsault
+whs00260 = 55  # Triangle Z
 
 [[edit.cards]]
-id = 0xA1195D9A  # DF/MF · wind
+id = "c02028500"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Couraça ligeira[C]\\nPor cada colega com uma supe
 description.ja = "[CPASSIVE01]軽やかな鎧[C]\\nピッチ上の[CPASSIVE01]トライアングルＺ[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]轻盈铠甲[C]\\n场上每有1名持有[CPASSIVE01]三角Z[C]系技能的队友：\\n[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]輕盈鎧甲[C]\\n場上每有1名持有[CPASSIVE01]死亡三角洲Z[C]系技能的隊友：\\n[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028500"
+head = "_face/02_IE2/c02028500/c02028500.g4tx"
+hair = "#5B6D77"
+face = "#F1B67C"
+iris = "#A28838"
+skin = "#F1B67C"

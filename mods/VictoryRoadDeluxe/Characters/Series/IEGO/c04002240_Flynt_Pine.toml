@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002240"  # Flynt Pine
-moves = [
-  { move = 0x414BA9BD, level = 1 },                         # Pincer Pinch
-  { move = 0x0C08B663, level = 28 },                        # Doom Dive Drive
-  { move = 0x3297683F, level = 60 },                        # Warp Step
-  { move = 0xB60E3C60, level = 63 },                        # Plasma Cut
-]
+id = "flynt_pine"  # Flynt Pine
+
+[edit.moves]
+whd00830 = 1  # Pincer Pinch
+whs01580 = 28  # Doom Dive Drive
+who00820 = 60  # Warp Step
+who01000 = 63  # Plasma Cut
 
 [[edit.cards]]
-id = 0xB6970825  # DF/MF · fire
+id = "c04002240"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 201, technique = 270, pressure = 230, physical = 205, intelligence = 261, agility = 163, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinheiro jovem[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]若い松[C]\\nピッチ上の[CPASSIVE01]木戸川清修中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]幼松[C]\\n场上每有1名[CPASSIVE01]木户川清修[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]幼松[C]\\n場上每有1名[CPASSIVE01]木戶川清修[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002240"
+head = "_face/04_GO1/c04002240/c04002240.g4tx"
+hair = "#F1B67C"
+face = "#F1B67C"
+iris = "#97868C"
+skin = "#F1B67A"

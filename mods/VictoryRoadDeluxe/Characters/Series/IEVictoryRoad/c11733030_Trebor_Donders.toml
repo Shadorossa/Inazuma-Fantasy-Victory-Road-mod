@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733030"  # Trebor Donders
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "trebor_donders"  # Trebor Donders
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+who00070 = 20  # Scorching Tackle
+who00520 = 38  # The Ikaros
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x86D948B8  # MF/DF · fire
+id = "c11733030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Luta que conta[C]\\nQuando alguém da sua equipa g
 description.ja = "[CPASSIVE01]価値ある競り合い[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]有意义的拼抢[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]有意義的拼搶[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733030"
+head = "_face/11_VICTORY/c11733030/c11733030.g4tx"
+hair = "#FEB0D0"
+face = "#FED7AC"
+iris = "#853C29"
+skin = "#FED7AC"

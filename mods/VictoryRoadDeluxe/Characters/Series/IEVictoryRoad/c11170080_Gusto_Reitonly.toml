@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170080"  # Gusto Reitonly
-moves = [
-  { move = 0x57BEB7B1, level = 13 },                        # Endeavor Rush
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-]
+id = "gusto_reitonly"  # Gusto Reitonly
+
+[edit.moves]
+who10040 = 13  # Endeavor Rush
+whd00340 = 20  # Volcano Cut
+who00790 = 30  # Criss-Cross
+whd00230 = 30  # Shooting Star
 
 [[edit.cards]]
-id = 0x54417B40  # DF/MF · fire
+id = "c11170080"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrela do Júri[C]\\nQuando um colega de Fogo faz
 description.ja = "[CPASSIVE01]陪審員の星[C]\\n火属性の味方のダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]陪审团之星[C]\\n火属性的队友冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]陪審團之星[C]\\n火屬性的隊友衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170080"
+head = "_face/11_VICTORY/c11170080/c11170080.g4tx"
+hair = "#4D5234"
+face = "#FFDCC9"
+iris = "#636469"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013960"  # Orel Knighter
-moves = [
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x7F15DC5F, level = 19 },                        # Desert Drift
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-]
+id = "orel_knighter"  # Orel Knighter
+
+[edit.moves]
+who00700 = 19  # Grand Slam
+who01180 = 19  # Desert Drift
+who00680 = 22  # Log Roll
+whd01010 = 30  # Oglitteration
 
 [[edit.cards]]
-id = 0x0D28CB93  # MF/DF · forest
+id = "c04013960"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Matilha de Floresta[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]林の群れ[C]\\n林属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]林之群[C]\\n所有林属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]林之群[C]\\n所有林屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013960"
+head = "_face/04_GO1/c04013960/c04013960.g4tx"
+hair = "#3C5F6C"
+face = "#DBC6A9"
+iris = "#7D91AA"
+skin = "#DBC6A9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130110"  # Billy Dash
-moves = [
-  { move = 0xDCA94D3F, level = 13 },                        # Flash Upper
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xBE0E4AD0, level = 30 },                        # Fireball Knuckle
-  { move = 0x8FBCFC3C, level = 38 },                        # Blazing Knuckle
-]
+
+[edit.moves]
+whk00570 = 13  # Flash Upper
+whk00150 = 20  # Rocket Kobushi
+whk00030 = 30  # Fireball Knuckle
+whk00210 = 38  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x28F349B3  # GK/FW · forest
+id = "c08130110"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 167, technique = 135, pressure = 274, physical = 142, intelligence = 205, agility = 223, freedom = 225 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Soco foguete[C]\\nQuando um colega «Goleador» te
 description.ja = "[CPASSIVE01]ロケットパンチ[C]\\n「ストライカー」の味方がボール保持中：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火箭拳[C]\\n「射手」的队友持球时：[CPASSIVE01]击球[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火箭拳[C]\\n「射手」的隊友持球時：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130110"
+head = "_face/03_IE3/c03031410/c03031410.g4tx"
+hair = "#C6492D"
+face = "#F6BF96"
+iris = "#636A74"
+skin = "#F6BF96"

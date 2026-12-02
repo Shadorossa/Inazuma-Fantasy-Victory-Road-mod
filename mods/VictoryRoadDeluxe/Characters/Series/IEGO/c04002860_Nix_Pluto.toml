@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002860"  # Nix Pluto
-moves = [
-  { move = 0x2B8C597E, level = 1 },                         # Fugue Wave
-  { move = 0x39CB2F02, level = 20 },                        # Dragster
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x2CFC3E63, level = 46 },                        # Dragon Crash
-]
+id = "nix_pluto"  # Nix Pluto
+
+[edit.moves]
+who00830 = 1  # Fugue Wave
+who00720 = 20  # Dragster
+who00320 = 21  # Bubble Gum
+whs00060 = 46  # Dragon Crash
 
 [[edit.cards]]
-id = 0x8936EF71  # MF/FW · fire
+id = "c04002860"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Planeta anão[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]準惑星[C]\\nピッチ上の[CPASSIVE01]新雲学園[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]矮行星[C]\\n场上每有1名[CPASSIVE01]新云[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]矮行星[C]\\n場上每有1名[CPASSIVE01]新雲[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002860"
+head = "_face/04_GO1/c04002860/c04002860.g4tx"
+hair = "#575151"
+face = "#F2B77C"
+iris = "#000000"
+skin = "#F2B77C"

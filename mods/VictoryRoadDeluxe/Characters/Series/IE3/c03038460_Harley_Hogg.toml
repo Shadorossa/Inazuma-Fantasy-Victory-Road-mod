@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038460"  # Harley Hogg
-moves = [
-  { move = 0x94E17324, level = 30 },                        # Tornado Catch
-  { move = 0x5C38F92C, level = 30 },                        # Mistral
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-  { move = 0x46A71C03, level = 40 },                        # Black Hole
-]
+id = "harley_hogg"  # Harley Hogg
+
+[edit.moves]
+whk00100 = 30  # Tornado Catch
+whk00180 = 30  # Mistral
+whk00240 = 38  # Mugen the Hand
+whk00390 = 40  # Black Hole
 
 [[edit.cards]]
-id = 0x6D96B22F  # GK/DF · forest
+id = "c03038460"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferocidade da serapilheira[C]\\nQuando um colega �
 description.ja = "[CPASSIVE01]落ち葉の猛々しさ[C]\\n「壁」の味方のデュエル勝利時：フィジカル[CPASSIVE01]+2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]落叶之凶猛[C]\\n「铁壁」的队友赢得对决时：体格[CPASSIVE01]+2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]落葉之兇猛[C]\\n「鐵壁」的隊友贏得對決時：體格[CPASSIVE01]+2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038460"
+head = "_face/03_IE3/c03038460/c03038460.g4tx"
+hair = "#6A681D"
+face = "#ECB990"
+iris = "#E0B84D"
+skin = "#ECB990"

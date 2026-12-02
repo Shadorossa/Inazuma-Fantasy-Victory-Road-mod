@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700080"  # Didar Valmont
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "didar_valmont"  # Didar Valmont
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00090 = 20  # Shadow Stitch
+whd00540 = 38  # Diabolical Cut
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x3038444D  # DF/MF · forest
+id = "c11700080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fio de Sombra[C]\\nPor cada colega de Floresta em 
 description.ja = "[CPASSIVE01]影の糸[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影之线[C]\\n场上每有1名林属性的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影之線[C]\\n場上每有1名林屬性的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700080"
+head = "_face/11_VICTORY/c11700080/c11700080.g4tx"
+hair = "#ADA38D"
+face = "#6F443E"
+iris = "#9360CF"
+skin = "#6F443E"

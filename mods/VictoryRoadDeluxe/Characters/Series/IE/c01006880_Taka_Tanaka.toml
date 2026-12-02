@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006880"  # Taka Tanaka
-moves = [
-  { move = 0x74CC079C, level = 18 },                        # Big Fan
-  { move = 0x3663DB4C, level = 26 },                        # Utter Gutsiness Bat
-  { move = 0x2B343D01, level = 34 },                        # Cyclone
-  { move = 0x37A1B17B, level = 52 },                        # Fire Rooster
-]
+id = "taka_tanaka"  # Taka Tanaka
+
+[edit.moves]
+who00450 = 18  # Big Fan
+whs00270 = 26  # Utter Gutsiness Bat
+whd00070 = 34  # Cyclone
+whs00370 = 52  # Fire Rooster
 
 [[edit.cards]]
-id = 0xCAEF7A0F  # MF/FW · wind
+id = "c01006880"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 238, technique = 234, pressure = 205, physical = 189, intelligence = 225, agility = 182, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto fluido[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]流れる本能[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]流畅本能[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]流暢本能[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006880"
+head = "_face/01_IE1/c01006880/c01006880.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#C48857"
+skin = "#E7B06F"

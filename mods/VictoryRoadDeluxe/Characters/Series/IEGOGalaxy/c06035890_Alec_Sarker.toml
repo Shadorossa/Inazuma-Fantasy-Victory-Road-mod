@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035890"  # Alec Sarker
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0xD8794890, level = 16 },                        # Kangaroo Kick
-  { move = 0x650FA58E, level = 25 },                        # Spin Out
-  { move = 0xF7E49F60, level = 34 },                        # Magnetism
-]
+id = "alec_sarker"  # Alec Sarker
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+who00490 = 16  # Kangaroo Kick
+who00940 = 25  # Spin Out
+whd01030 = 34  # Magnetism
 
 [[edit.cards]]
-id = 0x4346A0FE  # MF/DF · mountain
+id = "c06035890"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 135, control = 193, technique = 265, pressure = 193, physical = 246, intelligence = 159, agility = 204, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reviravolta[C]\\nNo último terço de cada parte:\
 description.ja = "[CPASSIVE01]逆転劇[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035890"
+head = "_face/06_GO3/c06035890/c06035890.g4tx"
+hair = "#BB8F94"
+face = "#9DA1A7"
+iris = "#000000"
+skin = "#9DA1A7"

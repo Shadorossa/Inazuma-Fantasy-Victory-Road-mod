@@ -1,6 +1,6 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 # Magito (マギト): the coach of Shin Zeus in Inazuma Eleven Cross, who calls the reborn Aphrodi his work of art (Cross
@@ -13,47 +13,44 @@ language = "en"
 # «Magito», as the Cross story port does.
 [[add]]
 id = "magito"  # Magito
-base = "c11801020"  # template: Ray Dark (the Zeus coach)
+template = "c11801020"  # template: Ray Dark (the Zeus coach)
 order = 93
 gender = "male"
-name.ja = "マギト"
-name.en = "Magito"
-name.zh_hans = "马吉托"
-name.zh_hant = "馬吉托"
-name.es = "Magito"
-name.fr = "Magito"
-name.de = "Magito"
-name.it = "Magito"
-name.pt = "Magito"
-short.ja = "マギト"
-short.en = "Magito"
-short.zh_hans = "马吉托"
-short.zh_hant = "馬吉托"
-short.es = "Magito"
-short.fr = "Magito"
-short.de = "Magito"
-short.it = "Magito"
-short.pt = "Magito"
+name = { all = "Magito", ja = "マギト", zh_hans = "马吉托", zh_hant = "馬吉托" }
+short = { all = "Magito", ja = "マギト", zh_hans = "马吉托", zh_hant = "馬吉托" }
 upper = "MAGITO"
-description.ja = "シン・ゼウスの[監督/かんとく]。\n[生/う]まれ[変/か]わったアフロディを\n[自/みずか]らの[芸術/げいじゅつ][作品/さくひん]と[呼/よ]ぶ。"
-description.en = "The coach of Shin Zeus.\nHe calls the reborn Aphrodi\nhis own work of art."
-description.es = "El entrenador de Shin Zeus.\nLlama al renacido Aphrodi\nsu propia obra de arte."
-description.fr = "L'entraîneur de Shin Zeus.\nIl appelle Aphrodi, ressuscité,\nsa propre œuvre d'art."
-description.de = "Der Trainer von Shin Zeus.\nDen wiedergeborenen Aphrodi\nnennt er sein eigenes Kunstwerk."
-description.it = "L'allenatore della Shin Zeus.\nChiama il rinato Aphrodi\nla sua opera d'arte."
-description.pt = "O treinador do Shin Zeus.\nChama ao renascido Aphrodi\na sua própria obra de arte."
-description.zh_hans = "新·宙斯的教练。\n把重生的亚风炉称为\n自己的艺术作品。"
-description.zh_hant = "新·宙斯的教練。\n把重生的亞風爐稱為\n自己的藝術作品。"
+description = { all = """
+The coach of Shin Zeus.
+He calls the reborn Aphrodi
+his own work of art.""", es = """
+El entrenador de Shin Zeus.
+Llama al renacido Aphrodi
+su propia obra de arte.""", fr = """
+L'entraîneur de Shin Zeus.
+Il appelle Aphrodi, ressuscité,
+sa propre œuvre d'art.""", de = """
+Der Trainer von Shin Zeus.
+Den wiedergeborenen Aphrodi
+nennt er sein eigenes Kunstwerk.""", it = """
+L'allenatore della Shin Zeus.
+Chiama il rinato Aphrodi
+la sua opera d'arte.""", pt = """
+O treinador do Shin Zeus.
+Chama ao renascido Aphrodi
+a sua própria obra de arte.""", ja = """
+シン・ゼウスの[監督/かんとく]。
+[生/う]まれ[変/か]わったアフロディを
+[自/みずか]らの[芸術/げいじゅつ][作品/さくひん]と[呼/よ]ぶ。""", zh_hans = """
+新·宙斯的教练。
+把重生的亚风炉称为
+自己的艺术作品。""", zh_hant = """
+新·宙斯的教練。
+把重生的亞風爐稱為
+自己的藝術作品。""" }
+team = "cross_belong_team"  # crc32("cross_belong_team")
+voice = "none"
 
 [add.base_row]
-id = 0x215BBBF8  # crc32("c90000110")
-name = "c90000110"
-name_text = 0x5D4708A8  # crc32("c90000110_name")
-short_name_text = 0xBE457A3B  # crc32("c90000110_short")
-upper_name_text = 0x5F323505  # crc32("c90000110_upper")
-description_text = 0xD90C78AA  # crc32("c90000110_description")
-voice_bank = 0  # no voice: no recording of his own (none of the Cross voice banks at hand is his): the row's own bank, which the game does not have
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
 team_2 = 0  # no team of origin: the template's teams are cleared
 team_3 = 0
 
@@ -61,34 +58,32 @@ team_3 = 0
 # skeleton both are bound to; Cross draws him on it). His clothes are the model's own clothes, as Ray Dark's suit: the
 # game shows them where it shows a character's own clothes, and a team kit replaces them in a match (ForceKit 0).
 [add.new_model]
-id = 0xE6F89840  # crc32("c90000110_model")
-from = 0xB3EE1144  # model of c11801020 (Ray Dark)
+from = "c11807230"  # model of c11801020 (Ray Dark)
 order = 101
 [add.new_model.cells]
-body = 0x00095CCB  # the retail c000101 body (profile 0), not Ray Dark's adult c000301
+body = "the_retail_c000101_body"  # the retail c000101 body (profile 0), not Ray Dark's adult c000301
 head_mesh_path = "_face/90_CROSS/c90000110/c90000110.g4md"
-clothes = 0xDB5F12DB  # crc32("u90000110_10"), his own clothes, Looks/clothes.toml
+clothes = "u90000110_10"  # crc32("u90000110_10"), his own clothes, Looks/clothes.toml
 shoes = 0  # his boots are part of his own clothes
 gloves = 0
 
 # Ray Dark's first card (MF / FW) with the Shin Zeus element and moves of the Shin Zeus loadouts (Characters/zeus,
 # Teams/0001_shin_zeus.toml), God Knows Machina being the Cross move of his «work», Shin Aphrodi.
 [[add.cards]]
-id = 0x1570EE7D  # crc32("c90000110_card")
-from = 0x833D7977  # Ray Dark's first card (c11801020)
+from = "c11801020"  # Ray Dark's first card (c11801020)
 order = 98
 element = "forest"
 position = "mf"
 sub_position = "fw"
-moves = [
-    { move = 0x0D368F6B, level = 1 },                     # Heaven's Time
-    { move = 0x12E67CC1, level = 13 },                    # Future Eye
-    { move = 0xB4757AB8, level = 20 },                    # Divine Stamp
-    { move = 0x7DD6FEF8, level = 30 },                    # Athena's Anthem
-    { move = 0x725E6924, level = 38 },                    # God Knows Machina
-    { move = 0x7577A26A, level = 43 },                    # God Break
-  ]
 offpitch_kit = "victoryroaddeluxe_uni_magito_own"  # his own clothes (his Cross coat u90000110_10, Looks/clothes.toml), his face icons only
+
+[add.cards.moves]
+who00200 = 1  # Heaven's Time
+who00710 = 13  # Future Eye
+whd00190 = 20  # Divine Stamp
+who00850 = 30  # Athena's Anthem
+whs95020 = 38  # God Knows Machina
+whs00900 = 43  # God Break
 
 # A coach card (chara_param flag_37 = 1, his template's): coaches keep their retail look, so without a rule his face
 # icons drew the game's staff tracksuit. The rule below (staff = true) gives his face icons his own clothes' bust
@@ -128,53 +123,23 @@ priority = 20
 id = "VictoryRoadDeluxe.magito"
 
 [[edit.cards]]
-id = 0x1570EE7D
+id = "c90000110_card"
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 238, control = 302, technique = 305, pressure = 214, physical = 132, intelligence = 296, agility = 176, freedom = 205 }  # own design, total 1868 (Cross cards 1824-1915): a mastermind coach, control / technique / intelligence first, a frail body
 
-[[edit.embed]]
-type = "VRFW.Passive"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.add]]
-id = "c90000110_work_of_art"
-blocks = ["cross_half_2", "cross_techniquepower_self_shoot_6", "cross_card_c90000110"]
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "work_of_art"
+name.en = "Work of Art"
+name.es = "Obra de arte"
+name.fr = "Œuvre d'art"
+name.de = "Kunstwerk"
+name.it = "Opera d'arte"
+name.pt = "Obra de arte"
+name.ja = "芸術作品"
+name.zh_hans = "艺术作品"
+name.zh_hant = "藝術作品"
 icon = "VictoryRoadDeluxe.passive_shoot_self_half"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
-character = "VictoryRoadDeluxe.magito"
-passive = "c90000110_work_of_art"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cross_card_c90000110"
-passive = "own_c90000110"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "own_c90000110"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Work of Art[C]\\nIn the second half:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
-description.es = "[CPASSIVE01]Obra de arte[C]\\nEn la segunda parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
-description.fr = "[CPASSIVE01]Œuvre d'art[C]\\nEn seconde mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
-description.de = "[CPASSIVE01]Kunstwerk[C]\\nIn der zweiten Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
-description.it = "[CPASSIVE01]Opera d'arte[C]\\nNel secondo tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
-description.pt = "[CPASSIVE01]Obra de arte[C]\\nNa segunda parte:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
-description.ja = "[CPASSIVE01]芸術作品[C]\\n後半：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
-description.zh_hans = "[CPASSIVE01]艺术作品[C]\\n下半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
-description.zh_hant = "[CPASSIVE01]藝術作品[C]\\n下半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+when = "second_half"
+shot_power = "+6%"

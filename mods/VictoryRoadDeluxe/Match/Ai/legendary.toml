@@ -101,8 +101,9 @@ StrategyLevel = "${config.legendary_ai.strategy_level}"
 # the level's errors: every lever asks them before it acts; none at Destin Must Lose
 LevelError = { misread = "${config.legendary_level.misread}", bad_decision = "${config.legendary_level.bad_decision}", bad_resource = "${config.legendary_level.bad_resource}", gap_m = "${config.legendary_level.gap_m}", late_s = "${config.legendary_level.late_s}" }
 # element and power: both sides' powers of every option (keeper, shot block, shot, duel), the element counted, the
-# cheapest move that wins; your moves learned per element; line duels by stats
-PowerAware = { save_tension = "${config.legendary_ai.save_tension}" }
+# cheapest move that wins; with tension its shots are moves and it counters your shots; your moves learned per element;
+# line duels by stats
+PowerAware = { save_tension = "${config.legendary_ai.save_tension}", shot_move_with_tension = "${config.legendary_ai.shot_move_with_tension}", counter_with_tension = "${config.legendary_ai.counter_with_tension}" }
 ElementCounter = true
 LearnUserMoves = true
 LineDuelByStats = "${config.legendary_ai.line_duel_by_stats}"
@@ -110,19 +111,21 @@ LineDuelByStats = "${config.legendary_ai.line_duel_by_stats}"
 DuelAvoid = { real_power_only = 1, react_s = "${config.legendary_level.duel_read_s}", look_m = "${config.legendary_ai.duel_look_m}", look_s = "${config.legendary_ai.duel_look_s}", pass_rate = "${config.legendary_ai.duel_pass_rate}", dodge_m = "${config.legendary_ai.duel_dodge_m}", dodge_run_m = "${config.legendary_ai.duel_dodge_run_m}", dodge_s = "${config.legendary_ai.duel_dodge_s}", open = "${config.legendary_ai.duel_open}" }
 DuelSeek = { real_power_only = 1, react_s = "${config.legendary_level.duel_read_s}", look_m = "${config.legendary_ai.duel_seek_look_m}", stand_off_m = "${config.legendary_level.duel_stand_off_m}", seekers = "${config.legendary_ai.duel_seekers}", open = "${config.legendary_ai.duel_open}" }
 # suffocating pressure: every role chases the carrier, aimed where he runs; the press restarts at once after a kick-off
-PressCarrier = { forwards = 1, midfielders = 1, defenders = 1, range_m = "${config.legendary_ai.press_range_m}", max = "${config.legendary_level.chasers}", keep_m = "${config.legendary_ai.press_keep_m}", lead_s = "${config.legendary_ai.press_lead_s}", stick_lead = 1 }
+PressCarrier = { forwards = 1, midfielders = 1, defenders = 1, range_m = "${config.legendary_ai.press_range_m}", max = "${config.legendary_level.chasers}", keep_m = "${config.legendary_ai.press_keep_m}", lead_s = "${config.legendary_ai.press_lead_s}", stick_lead = 1, sprint_lead_s = "${config.legendary_ai.press_sprint_lead_s}", sprint_mps = "${config.legendary_ai.press_sprint_mps}" }
 KickoffPress = true
-# attack: it acts at once in its shot zone, picks the chain partner that scores and attacks your weak link
+# attack: it acts at once in its shot zone, chains with a move whenever its tension covers one (else the partner that
+# scores) and attacks your weak link
 ZoneShootNow = { replan_s = "${config.legendary_level.zone_replan_s}", elapsed_s = "${config.legendary_ai.zone_shoot_elapsed_s}", direct = "${config.legendary_ai.zone_shoot_direct}" }
 ZoneAct = { limit_s = "${config.legendary_level.zone_act_limit_s}", retry_s = "${config.legendary_ai.zone_act_retry_s}" }
-ChainPartner = { lane_m = "${config.legendary_ai.chain_partner_lane_m}" }
+ChainPartner = { lane_m = "${config.legendary_ai.chain_partner_lane_m}", with_tension = "${config.legendary_ai.chain_with_tension}" }
 WeakLink = { react_s = "${config.legendary_level.weak_link_read_s}", every_s = "${config.legendary_ai.weak_link_every_s}", tired_below = "${config.legendary_ai.weak_link_tired_below}", element_m = "${config.legendary_ai.weak_link_element_m}" }
 # fouls: 5 % per foul situation (a sure goal, a chance, a counter); never in its own penalty area
 TacticalFoul = { sure_goal = "${config.legendary_ai.foul_chance}", chance = "${config.legendary_ai.foul_chance}", counter = "${config.legendary_ai.foul_chance}" }
 # the score: ahead it runs the clock
 TimeWaste = { lead = "${config.legendary_ai.lead_goals}" }
 # your pad and stick (only a side facing a human reads them: never your own pad for your AI teammates): your stick as
-# it moves (at once at the top level), your buttons, your habits; its chasers aim where your stick goes, its defender in
+# it moves (at once at the top level), every button and the move you choose in your zone (all after the level's button
+# delay: switch, sprint, pass target, press order, auras), your habits; its chasers aim where your stick goes, its defender in
 # a duel covers the side you leave by, its keeper reads your shot press, it waits for your duel commit and answers it
 StickRead = { react_s = "${config.legendary_level.stick_react_s}", noise_deg = "${config.legendary_level.stick_noise_deg}", decide_s = "${config.legendary_level.stick_decide_s}" }
 PadRead = { delay_s = "${config.legendary_level.pad_read_delay_s}" }

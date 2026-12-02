@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030740"  # Jung-Hoon Yi
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0x322F0C40, level = 24 },                        # Spider Web
-  { move = 0x58E8FC83, level = 25 },                        # Rolling Hell
-  { move = 0x71831119, level = 61 },                        # Foul Offence 2
-]
+id = "jung_hoon_yi"  # Jung-Hoon Yi
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+whd00060 = 24  # Spider Web
+who00060 = 25  # Rolling Hell
+who00350 = 61  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x9852461B  # MF/DF · forest
+id = "c03030740"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 144, control = 257, technique = 282, pressure = 227, physical = 171, intelligence = 275, agility = 213, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Armadilha da aranha[C]\\nPor cada adversário de [
 description.ja = "[CPASSIVE01]蜘蛛の罠[C]\\nピッチ上の[CPASSIVE01]ナイツオブクィーン[C]の相手1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]蜘蛛陷阱[C]\\n场上每有1名[CPASSIVE01]女王骑士[C]的对手：对方全队压迫[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]蜘蛛陷阱[C]\\n場上每有1名[CPASSIVE01]女王騎士[C]的對手：對方全隊壓迫[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030740"
+head = "_face/03_IE3/c03030740/c03030740.g4tx"
+hair = "#2C586A"
+face = "#EEB891"
+iris = "#759254"
+skin = "#EEB891"

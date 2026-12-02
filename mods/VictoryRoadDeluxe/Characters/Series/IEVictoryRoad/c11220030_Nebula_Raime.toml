@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220030"  # Nebula Raime
-moves = [
-  { move = 0x1876DB66, level = 13 },                        # Disaster Strike
-  { move = 0xC9BAEA82, level = 20 },                        # Eye of the Storm
-  { move = 0xB8A509A7, level = 30 },                        # Asterocks
-  { move = 0xE29933EC, level = 38 },                        # Dimensional Deluge
-]
+
+[edit.moves]
+whs02080 = 13  # Disaster Strike
+who00980 = 20  # Eye of the Storm
+whd01040 = 30  # Asterocks
+whs02020 = 38  # Dimensional Deluge
 
 [[edit.cards]]
-id = 0xF9C15F55  # FW/DF · forest
+id = "c11220030"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 248, technique = 250, pressure = 196, physical = 204, intelligence = 217, agility = 184, freedom = 234 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Filho das Estrelas[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]星の子[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n[CR]ディメンションストーム[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星辰之子[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：[CR]次元风暴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]星辰之子[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：[CR]次元風暴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220030"
+head = "_face/11_VICTORY/c11220030/c11220030.g4tx"
+hair = "#1B3035"
+face = "#FFDECD"
+iris = "#862066"
+skin = "#FFDECD"

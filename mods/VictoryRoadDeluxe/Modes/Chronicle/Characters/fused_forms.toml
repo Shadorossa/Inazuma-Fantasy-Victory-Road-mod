@@ -1,6 +1,6 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # `cells.rogue_rarity` of each fused form card: its INAROGUE tier (5); the cards a fused form is made of have tier 0,
@@ -8,13 +8,12 @@ language = "en"
 
 [[add]]
 id = "victarion"
-base = "c05029410"
+template = "c05029410"
 icon = "c05029410"
+row = "c90529410"
 
 [add.base_row]
-id = 0x7095F44A
-name = "c90529410"
-model = 0xF4083734
+model = "c05029410"
 name_text = 0x11EBCFBB
 short_name_text = 0x11EBCFBB
 upper_name_text = 0x226C7130
@@ -22,21 +21,32 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x89AF6C09
-from = 0xC4DB5F07
+id = "fused_forms_victarion_card"
+from = "c05029410"
 position = "mf"
 sub_position = "fw"
 cells = { rogue_rarity = 5 }
 
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529410"
+head = "_face/05_GO2/c05029410/c05029410.g4tx"
+hair = "#928467"
+face = "#F0CFB0"
+iris = "#9A4C76"
+skin = "#EFCFB0"
+
 [[add]]
 id = "ribriel"
-base = "c05029420"
+template = "c05029420"
 icon = "c05029420"
+row = "c90529420"
 
 [add.base_row]
-id = 0x5BB8A789
-name = "c90529420"
-model = 0xDF2564F7
+model = "c05029420"
 name_text = 0x3AC69C78
 short_name_text = 0x3AC69C78
 upper_name_text = 0x094122F3
@@ -44,19 +54,30 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x7FAECAFA
-from = 0xEFF60CC4
+id = "fused_forms_ribriel_card"
+from = "c05029420"
 cells = { rogue_rarity = 5 }
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529420"
+head = "_face/05_GO2/c05029420/c05029420.g4tx"
+hair = "#8F5C5B"
+face = "#F8C89A"
+iris = "#61BFA4"
+skin = "#F8C89A"
 
 [[add]]
 id = "aitriel"
-base = "c05029430"
+template = "c05029430"
 icon = "c05029430"
+row = "c90529430"
 
 [add.base_row]
-id = 0x42A396C8
-name = "c90529430"
-model = 0xC63E55B6
+model = "c05029430"
 name_text = 0x23DDAD39
 short_name_text = 0x23DDAD39
 upper_name_text = 0x105A13B2
@@ -64,19 +85,30 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x2E980459
-from = 0xF6ED3D85
+id = "fused_forms_aitriel_card"
+from = "c05029430"
 cells = { rogue_rarity = 5 }
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529430"
+head = "_face/05_GO2/c05029430/c05029430.g4tx"
+hair = "#AC98B3"
+face = "#F1B67C"
+iris = "#70C0C6"
+skin = "#F1B67C"
 
 [[add]]
 id = "baictor"
-base = "c05029440"
+template = "c05029440"
 icon = "c05029440"
+row = "c90529440"
 
 [add.base_row]
-id = 0x0DE2000F
-name = "c90529440"
-model = 0x897FC371
+model = "c05029440"
 name_text = 0x6C9C3BFE
 short_name_text = 0x6C9C3BFE
 upper_name_text = 0x5F1B8575
@@ -84,20 +116,31 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0xF03C73D9
-from = 0xB9ACAB42
+id = "fused_forms_baictor_card"
+from = "c05029440"
 element = "wind"
 cells = { rogue_rarity = 5 }
 
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529440"
+head = "_face/05_GO2/c05029440/c05029440.g4tx"
+hair = "#6197A3"
+face = "#F0CFB0"
+iris = "#A1601C"
+skin = "#F0CFB0"
+
 [[add]]
 id = "baizcat"
-base = "c05029450"
+template = "c05029450"
 icon = "c05029450"
+row = "c90529450"
 
 [add.base_row]
-id = 0x14F9314E
-name = "c90529450"
-model = 0x9064F230
+model = "c05029450"
 name_text = 0x75870ABF
 short_name_text = 0x75870ABF
 upper_name_text = 0x4600B434
@@ -105,20 +148,31 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x00472781
-from = 0xA0B79A03
+id = "fused_forms_baizcat_card"
+from = "c05029450"
 element = "forest"
 cells = { rogue_rarity = 5 }
 
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529450"
+head = "_face/05_GO2/c05029450/c05029450.g4tx"
+hair = "#C4E0E4"
+face = "#E4A363"
+iris = "#8A6E6C"
+skin = "#E4A363"
+
 [[add]]
 id = "markion"
-base = "c05029460"
+template = "c05029460"
 icon = "c05029460"
+row = "c90529460"
 
 [add.base_row]
-id = 0x3FD4628D
-name = "c90529460"
-model = 0xBB49A1F3
+model = "c05029460"
 name_text = 0x5EAA597C
 short_name_text = 0x5EAA597C
 upper_name_text = 0x6D2DE7F7
@@ -126,32 +180,43 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x7594D2B5
-from = 0x8B9AC9C0
+id = "fused_forms_markion_card"
+from = "c05029460"
 position = "mf"
 sub_position = "df"
-moves = [
-    { move = 0x501F2F12, level = 1 },
-    { move = 0x9FEEC7A9, level = 13 },
-    { move = 0x62256EE2, level = 20 },
-    { move = 0x9349F1DA, level = 30 },
-    { move = 0xA9E3374B, level = 38 },
-    { move = 0xD67B0DE4, level = 43 },
-    { move = 0xC755E805, level = 30 },
-    { move = 0xAF9E1B72, level = 38 },
-    { move = 0xA611F96B, level = 43 },
-  ]
 cells = { rogue_rarity = 5 }
+
+[add.cards.moves]
+rho10030 = 1  # Heel Flick
+whs02070 = 13  # Gigaton Head
+wks00330 = 20  # Arch Pegasus
+whs01460 = 30  # Zephyr Shot
+whd00780 = 38  # Cyclone Sprint
+wap01004 = 43  # Elemental Catalyst
+whs01700 = 30  # Triple Threat
+whs02350 = 38  # Ultimate Eleven Assault
+wap01001 = 43  # Burning Overdrive
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529460"
+head = "_face/05_GO2/c05029460/c05029460.g4tx"
+hair = "#5A4033"
+face = "#F1B67C"
+iris = "#615A6C"
+skin = "#F0B57B"
 
 [[add]]
 id = "shaxel"
-base = "c05029470"
+template = "c05029470"
 icon = "c05029470"
+row = "c90529470"
 
 [add.base_row]
-id = 0x26CF53CC
-name = "c90529470"
-model = 0xA25290B2
+model = "c05029470"
 name_text = 0x47B1683D
 short_name_text = 0x47B1683D
 upper_name_text = 0x7436D6B6
@@ -159,20 +224,31 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0x7A0B2949
-from = 0x9281F881
+id = "fused_forms_shaxel_card"
+from = "c05029470"
 element = "wind"
 cells = { rogue_rarity = 5 }
 
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529470"
+head = "_face/05_GO2/c05029470/c05029470.g4tx"
+hair = "#B8B4CF"
+face = "#FFE1B2"
+iris = "#546666"
+skin = "#FFE1B2"
+
 [[add]]
 id = "juleb"
-base = "c05029480"
+template = "c05029480"
 icon = "c05029480"
+row = "c90529480"
 
 [add.base_row]
-id = 0xA1574F03
-name = "c90529480"
-model = 0x25CA8C7D
+model = "c05029480"
 name_text = 0xC02974F2
 short_name_text = 0xC02974F2
 upper_name_text = 0xF3AECA79
@@ -180,9 +256,21 @@ flag_31 = 0
 flag_32 = 0
 
 [[add.cards]]
-id = 0xBF2CF1A2
-from = 0x1519E44E
+id = "fused_forms_juleb_card"
+from = "c05029480"
 cells = { rogue_rarity = 5 }
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90529480"
+head = "_face/05_GO2/c05029480/c05029480.g4tx"
+hair = "#1D514F"
+face = "#F1B67C"
+iris = "#B37A4E"
+skin = "#F1B67C"
 
 # the form cards: out of every list, kept as the forms of their wmm rows
 [[edit]]
@@ -254,20 +342,20 @@ hidden = true
 id = "VictoryRoadDeluxe.victarion"
 
 [[edit.cards]]
-id = 0x89AF6C09
+id = "fused_forms_victarion_card"
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
 moves = [
-    { move = 0x8A52C09B, level = 1 },
-    { move = 0x0C08B663, level = 1 },
-    { move = 0x1F7F73BA, level = 13 },
-    { move = 0x90CD25B4, level = 20 },
+    { move = "whs01470", level = 1 },
+    { move = "whs01580", level = 1 },
+    { move = "whs02480", level = 13 },
+    { move = "whs01660", level = 20 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x7978E1FA, level = 20 },
+    { move = "wks00020", level = 20 },
   ]
 
 [[edit.embed]]
@@ -288,20 +376,20 @@ tags = ["cannon", "noble"]
 id = "VictoryRoadDeluxe.ribriel"
 
 [[edit.cards]]
-id = 0x7FAECAFA
+id = "fused_forms_ribriel_card"
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 355 }
 moves = [
-    { move = 0x530CDFC1, level = 1 },
-    { move = 0x6BA49049, level = 21 },
-    { move = 0x2296A01A, level = 31 },
-    { move = 0x2B8C597E, level = 41 },
+    { move = "whd00720", level = 1 },
+    { move = "whd00900", level = 21 },
+    { move = "who00430", level = 31 },
+    { move = "who00830", level = 41 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x2C6739AC, level = 20 },
+    { move = "wkd00650", level = 20 },
   ]
 
 [[edit.embed]]
@@ -322,21 +410,21 @@ tags = ["trickster", "mystic"]
 id = "VictoryRoadDeluxe.aitriel"
 
 [[edit.cards]]
-id = 0x2E980459
+id = "fused_forms_aitriel_card"
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 355 }
 moves = [
-    { move = 0x530CDFC1, level = 1 },
-    { move = 0x6BA49049, level = 21 },
-    { move = 0x2296A01A, level = 31 },
-    { move = 0x2B8C597E, level = 41 },
+    { move = "whd00720", level = 1 },
+    { move = "whd00900", level = 21 },
+    { move = "who00430", level = 31 },
+    { move = "who00830", level = 41 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x2C6739AC, level = 20 },
+    { move = "wkd00650", level = 20 },
   ]
 
 [[edit.embed]]
@@ -357,20 +445,20 @@ tags = ["trickster", "mystic"]
 id = "VictoryRoadDeluxe.baictor"
 
 [[edit.cards]]
-id = 0xF03C73D9
+id = "fused_forms_baictor_card"
 rank = 3
 growth = "normal"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
 moves = [
-    { move = 0x8A52C09B, level = 1 },
-    { move = 0x0C08B663, level = 1 },
-    { move = 0x1F7F73BA, level = 13 },
-    { move = 0x90CD25B4, level = 20 },
+    { move = "whs01470", level = 1 },
+    { move = "whs01580", level = 1 },
+    { move = "whs02480", level = 13 },
+    { move = "whs01660", level = 20 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x7978E1FA, level = 20 },
+    { move = "wks00020", level = 20 },
   ]
 
 [[edit.embed]]
@@ -391,19 +479,19 @@ tags = ["cannon", "noble"]
 id = "VictoryRoadDeluxe.baizcat"
 
 [[edit.cards]]
-id = 0x00472781
+id = "fused_forms_baizcat_card"
 growth = "normal"
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 209 }
 moves = [
-    { move = 0x89D614F5, level = 12 },
-    { move = 0x3297683F, level = 26 },
-    { move = 0x1C097E46, level = 45 },
-    { move = 0x0E4E083A, level = 67 },
+    { move = "whs01670", level = 12 },
+    { move = "who00820", level = 26 },
+    { move = "whs01990", level = 45 },
+    { move = "whs01680", level = 67 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x9908EC5F, level = 20 },
+    { move = "wks00290", level = 20 },
   ]
 
 [[edit.embed]]
@@ -424,20 +512,20 @@ tags = ["beast", "striker"]
 id = "VictoryRoadDeluxe.markion"
 
 [[edit.cards]]
-id = 0x7594D2B5
+id = "fused_forms_markion_card"
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 247, control = 269, technique = 213, pressure = 235, physical = 184, intelligence = 278, agility = 215, freedom = 225 }
 moves = [
-    { move = 0x9349F1DA, level = 1 },
-    { move = 0x6F918884, level = 1 },
-    { move = 0xA37D1A41, level = 1 },
-    { move = 0x7C1494CF, level = 40 },
+    { move = "whs01460", level = 1 },
+    { move = "who00740", level = 1 },
+    { move = "whd00980", level = 1 },
+    { move = "who00950", level = 40 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
     { move = 0x00000000, level = 0 },
-    { move = 0x62256EE2, level = 20 },
+    { move = "wks00330", level = 20 },
   ]
 
 [[edit.embed]]
@@ -458,16 +546,16 @@ tags = ["captain", "wall"]
 id = "VictoryRoadDeluxe.shaxel"
 
 [[edit.cards]]
-id = 0x7A0B2949
+id = "fused_forms_shaxel_card"
 rank = 3
 growth = "normal"
 stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 209 }
-moves = [
-    { move = 0x518BCA26, level = 1 },
-    { move = 0x00D8C57C, level = 1 },
-    { move = 0xEAB3792D, level = 1 },
-    { move = 0x0B011EBF, level = 38 },
-  ]
+
+[edit.cards.moves]
+whs00030 = 1  # Fire Tornado
+whs00450 = 1  # Fireball Storm
+whs01230 = 1  # Grand Fire
+whs01180 = 38  # Fireball Screw
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -487,17 +575,17 @@ tags = ["striker", "cannon"]
 id = "VictoryRoadDeluxe.juleb"
 
 [[edit.cards]]
-id = 0xBF2CF1A2
+id = "fused_forms_juleb_card"
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 282, technique = 259, pressure = 208, physical = 173, intelligence = 282, agility = 170, freedom = 217 }
-moves = [
-    { move = 0x5643C944, level = 1 },
-    { move = 0x71831119, level = 1 },
-    { move = 0xC16279D1, level = 1 },
-    { move = 0xBF6D0AC5, level = 50 },
-  ]
+
+[edit.cards.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.embed]]
 type = "VRFW.Passive"

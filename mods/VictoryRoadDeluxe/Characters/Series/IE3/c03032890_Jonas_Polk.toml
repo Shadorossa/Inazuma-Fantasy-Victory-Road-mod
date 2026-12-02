@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032890"  # Jonas Polk
-moves = [
-  { move = 0x8C990270, level = 4 },                         # Gunshot
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x6633159F, level = 16 },                        # Gravitation
-  { move = 0xA9229CF5, level = 47 },                        # The Galaxy
-]
+id = "jonas_polk"  # Jonas Polk
+
+[edit.moves]
+whs01170 = 4  # Gunshot
+who00290 = 13  # Aurora Dribble
+whd00300 = 16  # Gravitation
+whs00390 = 47  # The Galaxy
 
 [[edit.cards]]
-id = 0x8CA9B7E0  # MF/FW · wind
+id = "c03032890"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 252, technique = 274, pressure = 176, physical = 205, intelligence = 234, agility = 184, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Galáxia de aço[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]鋼の銀河[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CR]ザ・ギャラクシー[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁银河[C]\\n每个半场的最后三分之一：全队[CR]银河坠击[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵銀河[C]\\n每個半場的最後三分之一：全隊[CR]銀河墜擊[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032890"
+head = "_face/03_IE3/c03032890/c03032890.g4tx"
+hair = "#14333C"
+face = "#F1B67B"
+iris = "#454109"
+skin = "#F1B67A"

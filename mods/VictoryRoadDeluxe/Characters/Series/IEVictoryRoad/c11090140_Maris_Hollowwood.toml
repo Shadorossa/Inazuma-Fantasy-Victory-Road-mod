@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090140"  # Maris Hollowwood
-moves = [
-  { move = 0x025FD09B, level = 13 },                        # Volcano Cut
-  { move = 0xACAC21CE, level = 20 },                        # Fake Ball
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-]
+id = "maris_hollowwood"  # Maris Hollowwood
+
+[edit.moves]
+whd00340 = 13  # Volcano Cut
+whd00080 = 20  # Fake Ball
+whs02240 = 38  # Dough Ray Me
+whs00300 = 38  # Shine Drive
 
 [[edit.cards]]
-id = 0x8D5A33BF  # MF/FW · fire
+id = "c11090140"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Equipa ágil[C]\\nAgilidade [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]身軽なチーム[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]灵巧之队[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]靈巧之隊[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090140"
+head = "_face/11_VICTORY/c11090140/c11090140.g4tx"
+hair = "#8B6570"
+face = "#FEE0D6"
+iris = "#555378"
+skin = "#FEE0D6"

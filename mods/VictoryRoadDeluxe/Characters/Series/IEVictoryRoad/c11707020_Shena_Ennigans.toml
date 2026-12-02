@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707020"  # Shena Ennigans
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "shena_ennigans"  # Shena Ennigans
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+who00690 = 20  # Big Ball Trick
+whd01010 = 30  # Oglitteration
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x5700947E  # MF/DF · forest
+id = "c11707020"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Eco da Recitadora[C]\\nAo ganhar com [CR]Hino do O
 description.ja = "[CPASSIVE01]朗詠者の木霊[C]\\n[CR]オリンポスハーモニー[C]の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]吟诵者的回响[C]\\n[CR]奥林匹斯协奏曲[C]成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]吟誦者的回響[C]\\n[CR]奧林帕斯合奏[C]成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707020"
+head = "_face/11_VICTORY/c11707020/c11707020.g4tx"
+hair = "#335165"
+face = "#FECBB8"
+iris = "#96AEF8"
+skin = "#FECBB8"

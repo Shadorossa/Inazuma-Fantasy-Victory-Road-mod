@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023010"  # Ken Ironwall
-moves = [
-  { move = 0x922AB1CF, level = 1 },                         # Safety First
-  { move = 0x8DFA4265, level = 19 },                        # Toughness Block
-  { move = 0xE9968761, level = 19 },                        # Rocket Kobushi
-  { move = 0xDBA0E5E3, level = 49 },                        # Gigant Wall
-]
+id = "ken_ironwall"  # Ken Ironwall
+
+[edit.moves]
+whk00400 = 1  # Safety First
+whk00110 = 19  # Toughness Block
+whk00150 = 19  # Rocket Kobushi
+whk00170 = 49  # Gigant Wall
 
 [[edit.cards]]
-id = 0x69C82931  # GK/DF · mountain
+id = "c02023010"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 178, technique = 161, pressure = 246, physical = 285, intelligence = 209, agility = 296, freedom = 209 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Escudo de Estado[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]国家の盾[C]\\nピッチ上の[CPASSIVE01]ＳＰフィクサーズ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]国家之盾[C]\\n场上每有1名[CPASSIVE01]SP护卫队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]國家之盾[C]\\n場上每有1名[CPASSIVE01]SP護衛隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023010"
+head = "_face/02_IE2/c02023010/c02023010.g4tx"
+hair = "#677090"
+face = "#FFB45A"
+iris = ""
+skin = "#FFB45A"

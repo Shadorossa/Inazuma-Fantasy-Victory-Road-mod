@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033140"  # Kennedy McCarthy
-moves = [
-  { move = 0xC0A013E6, level = 8 },                         # Liar Shot
-  { move = 0x166B0073, level = 9 },                         # Super Armadillo
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0xB37CD264, level = 60 },                        # Am-Bush
-]
+id = "kennedy_mccarthy"  # Kennedy McCarthy
+
+[edit.moves]
+who00580 = 8  # Liar Shot
+who00110 = 9  # Super Armadillo
+whd00690 = 30  # Zigzag Flame
+whd00590 = 60  # Am-Bush
 
 [[edit.cards]]
-id = 0x8E6A9547  # DF/MF · forest
+id = "c03033140"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Mentiroso nato[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]生まれつきの嘘つき[C]\\n「トリックスター」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]天生骗子[C]\\n所有「幻术师」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]天生騙子[C]\\n所有「幻術師」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033140"
+head = "_face/03_IE3/c03033140/c03033140.g4tx"
+hair = "#5E4717"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

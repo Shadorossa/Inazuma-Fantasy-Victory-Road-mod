@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034280"  # Jezebeth
-moves = [
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0x71831119, level = 26 },                        # Foul Offence 2
-  { move = 0x0A3F27B7, level = 38 },                        # Foul Offence 3
-  { move = 0x2C3D95DD, level = 72 },                        # Sleeping Dust
-]
+id = "jezebeth"  # Jezebeth
+
+[edit.moves]
+whd00710 = 1  # Duskfall
+who00350 = 26  # Foul Offence 2
+who00600 = 38  # Foul Offence 3
+whd00470 = 72  # Sleeping Dust
 
 [[edit.cards]]
-id = 0xBD4E5CAB  # MF/DF · fire
+id = "c03034280"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 239, technique = 254, pressure = 174, physical = 182, intelligence = 220, agility = 188, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sonho que adormece[C]\\nPoder de [CPASSIVE01]defes
 description.ja = "[CPASSIVE01]まどろみの夢[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]催眠之梦[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]催眠之夢[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034280"
+head = "_face/03_IE3/c03034280/c03034280.g4tx"
+hair = "#834E00"
+face = "#DAC6A8"
+iris = "#02004C"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724060"  # Dyne Amic
-moves = [
-  { move = 0x60397CCA, level = 13 },                        # Cross Drive
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "dyne_amic"  # Dyne Amic
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+who00200 = 20  # Heaven's Time
+who00380 = 30  # Aikido
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0x5B19ADF4  # MF/FW · wind
+id = "c11724060"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bom passe, bom jogo[C]\\nControlo [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]良いパス、良い試合[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]好传球好比赛[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]好傳球好比賽[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724060"
+head = "_face/11_VICTORY/c11724060/c11724060.g4tx"
+hair = "#9CDDE3"
+face = "#FEDACA"
+iris = "#314660"
+skin = "#FFDACA"

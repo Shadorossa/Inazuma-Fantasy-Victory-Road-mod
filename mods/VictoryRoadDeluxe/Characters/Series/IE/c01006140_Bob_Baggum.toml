@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006140"  # Bob Baggum
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0xF14FDC17, level = 25 },                        # Shot Pocket
-  { move = 0x922AB1CF, level = 50 },                        # Safety First
-]
+id = "bob_baggum"  # Bob Baggum
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00090 = 12  # Pressure Punch
+whk00040 = 25  # Shot Pocket
+whk00400 = 50  # Safety First
 
 [[edit.cards]]
-id = 0x698B0E8C  # GK/DF · mountain
+id = "c01006140"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 232, technique = 234, pressure = 211, physical = 188, intelligence = 234, agility = 220, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda segura[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]確かな守り[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳固守卫[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩固守衛[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006140"
+head = "_face/01_IE1/c01006140/c01006140.g4tx"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

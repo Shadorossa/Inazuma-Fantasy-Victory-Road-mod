@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037670"  # Indy Ferrante
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0xED7B7A4F, level = 6 },                         # Defence Equation
-  { move = 0x1F7F73BA, level = 12 },                        # Bicycle Slash
-]
+id = "indy_ferrante"  # Indy Ferrante
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whd00770 = 6  # Thief's Eye
+whd01220 = 6  # Defence Equation
+whs02480 = 12  # Bicycle Slash
 
 [[edit.cards]]
-id = 0x2F6A4756  # MF/DF · wind
+id = "c03037670"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 246, technique = 238, pressure = 193, physical = 166, intelligence = 219, agility = 192, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mente da brisa[C]\\nQuando um colega de Vento ganh
 description.ja = "[CPASSIVE01]微風の精神[C]\\n風属性の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]微风之心智[C]\\n风属性的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]微風之心智[C]\\n風屬性的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037670"
+head = "_face/03_IE3/c03037670/c03037670.g4tx"
+hair = "#954D3F"
+face = "#F1B67C"
+iris = "#A45C07"
+skin = "#F1B67C"

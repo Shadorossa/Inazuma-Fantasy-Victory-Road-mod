@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500290"  # Matilde Pendlebury
-moves = [
-  { move = 0xDD0BA694, level = 1 },                         # Okehazama Ravine
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "matilde_pendlebury"  # Matilde Pendlebury
+
+[edit.moves]
+whd01100 = 1  # Okehazama Ravine
+who00810 = 20  # Dance on Air
+who00840 = 30  # Rising Dragon
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x676F0069  # MF/GK · mountain
+id = "c11500290"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Espada da Mestra[C]\\nPor cada colega «Novato» e
 description.ja = "[CPASSIVE01]師範の剣[C]\\nピッチ上の「ルーキー」の味方1人につき：\\n[CR]王の剣[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]女师之剑[C]\\n场上每有1名「新人」的队友：[CR]王之剑[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]女師之劍[C]\\n場上每有1名「新人」的隊友：[CR]王之劍[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500290"
+head = "_face/11_VICTORY/c11500290/c11500290.g4tx"
+hair = "#523244"
+face = "#FFDBC5"
+iris = "#D9AA9A"
+skin = "#FFDBC5"

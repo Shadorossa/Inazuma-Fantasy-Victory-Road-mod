@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040110"  # Tango Ahmedov
-moves = [
-  { move = 0x6A558852, level = 13 },                        # Hollow Blare
-  { move = 0x3297683F, level = 20 },                        # Warp Step
-  { move = 0xAD53B378, level = 30 },                        # Diffusal Chord
-  { move = 0x035C1112, level = 38 },                        # Gungnir
-]
+id = "tango_ahmedov"  # Tango Ahmedov
+
+[edit.moves]
+whs03300 = 13  # Hollow Blare
+who00820 = 20  # Warp Step
+who01310 = 30  # Diffusal Chord
+whs00650 = 38  # Gungnir
 
 [[edit.cards]]
-id = 0x518F4606  # FW/DF · wind
+id = "c08040110"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tango a dois[C]\\nPor cada aliado de [CPASSIVE01]M
 description.ja = "[CPASSIVE01]二人のタンゴ[C]\\nピッチ上の[CPASSIVE01]オリオンの刻印[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双人探戈[C]\\n场上每有1名[CPASSIVE01]猎户座的刻印[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙人探戈[C]\\n場上每有1名[CPASSIVE01]獵戶座的刻印[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040110"
+head = "_face/08_ORION/c08040110/c08040110.g4tx"
+hair = "#493F57"
+face = "#FFC9A3"
+iris = "#818F1D"
+skin = "#FFC8A4"

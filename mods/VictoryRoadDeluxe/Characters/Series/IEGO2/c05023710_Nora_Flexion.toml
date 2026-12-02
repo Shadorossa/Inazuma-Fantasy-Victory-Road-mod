@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023710"  # Nora Flexion
 moves = [
-  { move = 0x0DCADC54, level = 12 },                        # Emperor Penguin 7
-  { move = 0xCB79C825, level = 25 },                        # In-Line Stampede
-  { move = 0xD32B8500, level = 47 },                        # Atomic Spin
-  { move = 0x1876DB66, level = 65 },                        # Disaster Strike
+  { move = "whs01480", level = 12 },                        # Emperor Penguin 7
+  { move = "who01050", level = 25 },                        # In-Line Stampede
+  { move = "whs02200", level = 47 },                        # Atomic Spin
+  { move = "whs02080", level = 65 },                        # Disaster Strike
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8D8458C8, level = 43 },                        # wks00880
+  { move = "wks00880", level = 43 },                        # wks00880
 ]
 
 [[edit.cards]]
-id = 0xA920013A  # FW/MF · forest
+id = "c05023710"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 324, control = 242, technique = 284, pressure = 194, physical = 155, intelligence = 203, agility = 161, freedom = 209 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Estouro da noite[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]夜の暴走[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]暗夜狂奔[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]暗夜狂奔[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023710"
+head = "_face/05_GO2/c05023710/c05023710.g4tx"
+hair = "#F3EFCA"
+face = "#F8C89A"
+iris = "#6DAE7F"
+skin = "#F8C89A"

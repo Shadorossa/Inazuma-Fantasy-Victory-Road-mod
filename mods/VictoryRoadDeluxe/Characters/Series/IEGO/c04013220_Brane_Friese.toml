@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013220"  # Brane Friese
-moves = [
-  { move = 0x6B1CF436, level = 22 },                        # Bewildered
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0xE8F5C774, level = 27 },                        # Megalodon
-  { move = 0x1C4D4906, level = 36 },                        # Whirlpool
-]
+id = "brane_friese"  # Brane Friese
+
+[edit.moves]
+who00140 = 22  # Bewildered
+who00730 = 26  # Hey Presto
+whs01130 = 27  # Megalodon
+whd00750 = 36  # Whirlpool
 
 [[edit.cards]]
-id = 0x6511E176  # FW/MF · wind
+id = "c04013220"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 234, technique = 162, pressure = 208, physical = 198, intelligence = 182, agility = 209, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalizador do Vento[C]\\nPoder de [CPASSIVE01]rem
 description.ja = "[CPASSIVE01]風のストライカー[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射手[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射手[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013220"
+head = "_face/04_GO1/c04013220/c04013220.g4tx"
+hair = "#F9EAD6"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032420"  # Kevin Pinot
-moves = [
-  { move = 0x43B5739B, level = 1 },                         # Lightning Bolt
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0x232D05EC, level = 18 },                        # Tiger Drive
-  { move = 0xB13A6C3D, level = 33 },                        # Zigzag Flame
-]
+id = "kevin_pinot"  # Kevin Pinot
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whd00290 = 13  # Photon Crash
+whs00960 = 18  # Tiger Drive
+whd00690 = 33  # Zigzag Flame
 
 [[edit.cards]]
-id = 0x6647974F  # DF/MF · fire
+id = "c03032420"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 217, technique = 235, pressure = 208, physical = 274, intelligence = 293, agility = 212, freedom = 213 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Garra de grifo[C]\\nQuando um adversário «Nobre�
 description.ja = "[CPASSIVE01]グリフォンの爪[C]\\n「貴族」の相手がボール保持中：\\n[CR]ジグザグフレイム[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]狮鹫之爪[C]\\n「贵族」的对手持球时：[CR]迷走烈焰[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]獅鷲之爪[C]\\n「貴族」的對手持球時：[CR]Z字形火焰[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032420"
+head = "_face/03_IE3/c03032420/c03032420.g4tx"
+hair = "#663940"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

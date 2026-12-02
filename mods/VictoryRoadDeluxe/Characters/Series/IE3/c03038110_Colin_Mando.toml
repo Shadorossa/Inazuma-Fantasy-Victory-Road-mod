@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038110"  # Colin Mando
-moves = [
-  { move = 0x34256515, level = 16 },                        # Dynamite Shot
-  { move = 0x78E027BC, level = 28 },                        # Shine Drive
-  { move = 0x55C71D2A, level = 29 },                        # About Face
-  { move = 0xB37CD264, level = 37 },                        # Am-Bush
-]
+id = "colin_mando"  # Colin Mando
+
+[edit.moves]
+whs00170 = 16  # Dynamite Shot
+whs00300 = 28  # Shine Drive
+whd00220 = 29  # About Face
+whd00590 = 37  # Am-Bush
 
 [[edit.cards]]
-id = 0x241CE603  # MF/DF · wind
+id = "c03038110"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 243, technique = 239, pressure = 197, physical = 169, intelligence = 220, agility = 189, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mãos seguras da brisa[C]\\nPoder de [CPASSIVE01]d
 description.ja = "[CPASSIVE01]そよ風の堅実な手[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]微风之稳健双手[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]微風之穩健雙手[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038110"
+head = "_face/03_IE3/c03038110/c03038110.g4tx"
+hair = "#2A3F65"
+face = "#ECB990"
+iris = "#82340C"
+skin = "#ECB990"

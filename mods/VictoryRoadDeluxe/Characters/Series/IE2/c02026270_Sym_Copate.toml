@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026270"  # Sym Copate
-moves = [
-  { move = 0x1ECA5CE1, level = 18 },                        # Wrath Shot
-  { move = 0x1A472053, level = 41 },                        # Double Wrath Shot
-  { move = 0x2A37FC88, level = 41 },                        # Revolution V
-  { move = 0x4CDC2C6B, level = 59 },                        # Shooting Star
-]
+id = "sym_copate"  # Sym Copate
+
+[edit.moves]
+whs00040 = 18  # Wrath Shot
+whs00640 = 41  # Double Wrath Shot
+whs00560 = 41  # Revolution V
+whd00230 = 59  # Shooting Star
 
 [[edit.cards]]
-id = 0x0BC8AAEB  # MF/FW · forest
+id = "c02026270"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 230, technique = 238, pressure = 224, physical = 204, intelligence = 247, agility = 209, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fio da folhagem[C]\\nPor cada colega de Floresta e
 description.ja = "[CPASSIVE01]茂みの糸[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]枝叶之丝[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]枝葉之絲[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026270"
+head = "_face/02_IE2/c02026270/c02026270.g4tx"
+hair = "#AC456C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

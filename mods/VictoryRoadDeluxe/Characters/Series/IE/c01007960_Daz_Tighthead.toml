@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007960"  # Daz Tighthead
-moves = [
-  { move = 0xA6D711A6, level = 18 },                        # Full Power Shield
-  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0x5DFA931B, level = 40 },                        # Triple Defence
-]
+id = "daz_tighthead"  # Daz Tighthead
+
+[edit.moves]
+whk00120 = 18  # Full Power Shield
+whk00470 = 20  # Majin the Hand
+whk00500 = 38  # Dimensional Hand
+whk00080 = 40  # Triple Defence
 
 [[edit.cards]]
-id = 0xED125AD3  # GK/DF · forest
+id = "c01007960"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça inamovível[C]\\nSe estiver a perder: pod
 description.ja = "[CPASSIVE01]不動の鎧[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]不动铠甲[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]不動鎧甲[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007960"
+head = "_face/01_IE1/c01007960/c01007960.g4tx"
+hair = "#977E49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

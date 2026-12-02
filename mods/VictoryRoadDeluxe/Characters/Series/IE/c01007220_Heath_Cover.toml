@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007220"  # Heath Cover
-moves = [
-  { move = 0x4F58F805, level = 12 },                        # Coil Turn
-  { move = 0x33ED6677, level = 13 },                        # Doppelganger
-  { move = 0x7C6D5B0E, level = 35 },                        # Astro Break
-  { move = 0x6633159F, level = 39 },                        # Gravitation
-]
+id = "heath_cover"  # Heath Cover
+
+[edit.moves]
+whd00030 = 12  # Coil Turn
+whd00160 = 13  # Doppelganger
+whs00500 = 35  # Astro Break
+whd00300 = 39  # Gravitation
 
 [[edit.cards]]
-id = 0x852B7036  # DF/FW · wind
+id = "c01007220"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 208, technique = 190, pressure = 203, physical = 192, intelligence = 234, agility = 173, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cerca férrea[C]\\nSe estiver a perder: poder de [
 description.ja = "[CPASSIVE01]鉄の柵[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁栅栏[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵柵欄[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007220"
+head = "_face/01_IE1/c01007220/c01007220.g4tx"
+hair = "#6C6A2D"
+face = "#E7AF76"
+iris = "#000000"
+skin = "#E7AF76"

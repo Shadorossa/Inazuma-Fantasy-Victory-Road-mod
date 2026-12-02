@@ -10,7 +10,7 @@ schema = 2
 language = "en"
 
 [[add]]
-id = "cs_pass_starter_1"  # the CS card «Tarjeta Inicial 1» (3DS item 28F3AEBF); opens cs_inferno l14
+id = "cs_pass_starter_1"  # the CS card «Tarjeta Inicial 1» (3DS item 28F3AEBF); opens cs_main_routes in_l14
 base = "ke000008"
 category = "key"
 icon_key = "ke000901"
@@ -36,7 +36,7 @@ description.zh_hans = "可解锁开幕对战路线的\n一部分。\n获得：�
 description.zh_hant = "可解鎖開幕對戰路線的\n一部分。\n獲得：戰勝今川軍"
 
 [[add]]
-id = "cs_pass_inferno_1"  # the CS card «Tarjeta Averno 1» (3DS item C6FDCF93); opens cs_inferno s2l19
+id = "cs_pass_inferno_1"  # the CS card «Tarjeta Averno 1» (3DS item C6FDCF93); opens cs_main_routes in_s2l19
 base = "ke000008"
 category = "key"
 icon_key = "ke000902"
@@ -62,7 +62,7 @@ description.zh_hans = "可解锁白热对战路线的\n一部分。\n获得：�
 description.zh_hant = "可解鎖白熱對戰路線的\n一部分。\n獲得：戰勝扎納克領域"
 
 [[add]]
-id = "cs_pass_inferno_2"  # the CS card «Tarjeta Averno 2» (3DS item 58995A30); opens cs_inferno s2l17
+id = "cs_pass_inferno_2"  # the CS card «Tarjeta Averno 2» (3DS item 58995A30); opens cs_main_routes in_s2l17
 base = "ke000008"
 category = "key"
 icon_key = "ke000903"
@@ -88,7 +88,7 @@ description.zh_hans = "可解锁白热对战路线的\n一部分。\n获得：�
 description.zh_hant = "可解鎖白熱對戰路線的\n一部分。\n獲得：戰勝扎納克領域"
 
 [[add]]
-id = "cs_pass_brawl_1"  # the CS card «Tarjeta Refriega 1» (3DS item 2F9E6AA6); opens cs_brawl l15
+id = "cs_pass_brawl_1"  # the CS card «Tarjeta Refriega 1» (3DS item 2F9E6AA6); opens cs_main_routes br_l15
 base = "ke000008"
 category = "key"
 icon_key = "ke000904"
@@ -114,12 +114,12 @@ description.zh_hans = "可解锁激斗对战路线的\n一部分。\n获得：�
 description.zh_hant = "可解鎖激鬥對戰路線的\n一部分。\n獲得：戰勝完美病毒"
 
 [[add]]
-id = "cs_pass_brawl_2"  # the CS card «Tarjeta Refriega 2» (3DS item B6973B1C); opens cs_brawl l19
+id = "cs_pass_brawl_2"  # the CS card «Tarjeta Refriega 2» (3DS item B6973B1C); opens cs_main_routes br_l19
 base = "ke000008"
 category = "key"
 icon_key = "ke000905"
 key_id = true
-owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_inferno.m05" }]
+owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_main_routes.in_m05" }]
 name.es = "Tarjeta Refriega 2"
 name.en = "Brawl ticket 2"
 name.fr = "Ticket extrême 2"
@@ -140,12 +140,12 @@ description.zh_hans = "可解锁激斗对战路线的\n一部分。\n获得：�
 description.zh_hant = "可解鎖激鬥對戰路線的\n一部分。\n獲得：戰勝Spiritless"
 
 [[add]]
-id = "cs_pass_showdown_1"  # the CS card «Tarjeta Decisiva 1» (3DS item C1900B8A); opens cs_main_routes l17
+id = "cs_pass_showdown_1"  # the CS card «Tarjeta Decisiva 1» (3DS item C1900B8A); opens cs_main_routes l17 and l06
 base = "ke000008"
 category = "key"
 icon_key = "ke000906"
 key_id = true
-owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_brawl.m05" }]
+owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_main_routes.br_m05" }]
 name.es = "Tarjeta Decisiva 1"
 name.en = "Showdown ticket 1"
 name.fr = "Ticket décisif 1"
@@ -171,7 +171,7 @@ base = "ke000008"
 category = "key"
 icon_key = "ke000907"
 key_id = true
-owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_brawl.m05" }]
+owned_when = [{ flag = "VictoryRoadDeluxe.ChainWin.cs_main_routes.br_m05" }]
 name.es = "Tarjeta Decisiva 2"
 name.en = "Showdown ticket 2"
 name.fr = "Ticket décisif 2"
@@ -504,7 +504,7 @@ description.zh_hans = "可解锁地球与宇宙对战路线的\n一部分。\n�
 description.zh_hant = "可解鎖地球與宇宙對戰路線的\n一部分。\n獲得：戰勝Inazuma Chou Chounaikai"
 
 [[add]]
-id = "gx_pass_limited"  # the Galaxy ticket «限定の対戦チケット»; opens gx_earth_space s7l19, s8l14
+id = "gx_pass_limited"  # the Galaxy ticket «限定の対戦チケット»; opens gx_earth_space s7l19 (s8l14, its second lock, left on 2026-12-01)
 base = "ke000008"
 category = "key"
 icon_key = "ke000920"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036770"  # Consy Gin
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0xB4488239, level = 37 },                        # Look! UFO
-  { move = 0xF94FAAA7, level = 53 },                        # Decoy Deploy
-]
+id = "consy_gin"  # Consy Gin
+
+[edit.moves]
+who00710 = 1  # Future Eye
+who00500 = 20  # Heel Drop
+who01300 = 37  # Look! UFO
+who01070 = 53  # Decoy Deploy
 
 [[edit.cards]]
-id = 0xC42C65A3  # MF/DF · fire
+id = "c06036770"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036770"
+head = "_face/06_GO3/c06036800/c06036800.g4tx"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

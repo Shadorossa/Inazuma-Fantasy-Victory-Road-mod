@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Saranarja soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000380.g4pk) on its model.
+
+[[add]]
+id = "wsk000380"  # Saranarja
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [120, 130, 150, 180, 200]
+level_costs = "fast"
+roulette = ["catch_up:2", "miss", "miss", "sp_saving:2", "numbness_minus:2", "numbness_minus:1"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000380"
+model = "a000380"
+auras = ["wsk000380"]

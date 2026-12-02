@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036010"  # Luka Aril
-moves = [
-  { move = 0xB0BC314A, level = 18 },                        # Spin Meister
-  { move = 0xB3CA3CB6, level = 30 },                        # Parkour Power
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-  { move = 0xD0AF516E, level = 46 },                        # Asteride
-]
+id = "luka_aril"  # Luka Aril
+
+[edit.moves]
+whs01950 = 18  # Spin Meister
+whs02440 = 30  # Parkour Power
+whd01340 = 38  # Stealth Step
+whs02000 = 46  # Asteride
 
 [[edit.cards]]
-id = 0x9739D4A0  # FW/MF · wind
+id = "c06036010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 382, control = 261, technique = 171, pressure = 193, physical = 146, intelligence = 221, agility = 192, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Perna dura[C]\\nRemate [CPASSIVE01]+2%[C] para tod
 description.ja = "[CPASSIVE01]鋼の脚[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036010"
+head = "_face/06_GO3/c06036010/c06036010.g4tx"
+hair = "#6FACC1"
+face = "#F1B67C"
+iris = "#825B56"
+skin = "#F1B67C"

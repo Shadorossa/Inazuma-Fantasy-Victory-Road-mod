@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032060"  # Cecil Crowley
-moves = [
-  { move = 0x7B64F3D2, level = 1 },                         # Hawk Shot
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0x3B8D915B, level = 45 },                        # Meteor Shower
-  { move = 0x4CDC2C6B, level = 55 },                        # Shooting Star
-]
+id = "cecil_crowley"  # Cecil Crowley
+
+[edit.moves]
+whs00100 = 1  # Hawk Shot
+who00600 = 20  # Foul Offence 3
+who00420 = 45  # Meteor Shower
+whd00230 = 55  # Shooting Star
 
 [[edit.cards]]
-id = 0x0522FA97  # MF/DF · wind
+id = "c03032060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 238, technique = 236, pressure = 225, physical = 186, intelligence = 243, agility = 205, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pacto de bloqueio[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]守備の契約[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守契约[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守契約[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032060"
+head = "_face/03_IE3/c03032060/c03032060.g4tx"
+hair = "#902C44"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

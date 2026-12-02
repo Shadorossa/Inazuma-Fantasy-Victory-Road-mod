@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025280"  # Conn Fuchus
-moves = [
-  { move = 0xA7157B91, level = 14 },                        # Power Shield
-  { move = 0xEA12530F, level = 30 },                        # Double Rocket
-  { move = 0x8FBCFC3C, level = 33 },                        # Blazing Knuckle
-  { move = 0x96A7CD7D, level = 45 },                        # Tsunami Wall
-]
+id = "conn_fuchus"  # Conn Fuchus
+
+[edit.moves]
+whk00020 = 14  # Power Shield
+whk00350 = 30  # Double Rocket
+whk00210 = 33  # Blazing Knuckle
+whk00200 = 45  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x9EE519CA  # GK/FW · fire
+id = "c02025280"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Atalaia da fogueira[C]\\nPoder dos remates que sof
 description.ja = "[CPASSIVE01]焚き火の物見櫓[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]篝火瞭望塔[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]篝火瞭望塔[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025280"
+head = "_face/02_IE2/c02025280/c02025280.g4tx"
+hair = "#5AA898"
+face = "#FABC71"
+iris = "#356C88"
+skin = "#FABC71"

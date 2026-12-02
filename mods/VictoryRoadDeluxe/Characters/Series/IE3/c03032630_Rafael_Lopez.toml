@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032630"
-moves = [
-  { move = 0x1D8F2331, level = 10 },                        # Yo-Yo Ball
-  { move = 0x7A67325B, level = 16 },                        # Flame Dance
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-  { move = 0x5E233E68, level = 50 },                        # Super Elastico
-]
+id = "rafael_l_pez"
+
+[edit.moves]
+whd00650 = 10  # Yo-Yo Ball
+whd00410 = 16  # Flame Dance
+whd00090 = 38  # Shadow Stitch
+who00560 = 50  # Super Elastico
 
 [[edit.cards]]
-id = 0x7CD87260  # DF/MF · forest
+id = "c03032630"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 111, control = 180, technique = 178, pressure = 288, physical = 278, intelligence = 301, agility = 225, freedom = 238 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Ioiô da arena[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]闘牛場のヨーヨー[C]\\n[CPASSIVE01]レッドマタドール[C]の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]斗牛场悠悠球[C]\\n[CPASSIVE01]红色斗牛士[C]的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鬥牛場溜溜球[C]\\n[CPASSIVE01]紅色鬥牛士[C]的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032630"
+head = "_face/03_IE3/c03032630/c03032630.g4tx"
+hair = "#3D4D5F"
+face = "#DAC6A8"
+iris = "#8D301E"
+skin = "#D8C6A7"

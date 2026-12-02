@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024420"  # Alexia Sand
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0x4D1E465C, level = 1 },                         # Fake Bomber
-  { move = 0x6B1CF436, level = 32 },                        # Bewildered
-  { move = 0x31ABD82E, level = 42 },                        # Circus Block
-]
+id = "alexia_sand"  # Alexia Sand
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whd00330 = 1  # Fake Bomber
+who00140 = 32  # Bewildered
+whd00260 = 42  # Circus Block
 
 [[edit.cards]]
-id = 0xD83BEA97  # DF/MF · forest
+id = "c02024420"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 201, technique = 209, pressure = 252, physical = 207, intelligence = 301, agility = 204, freedom = 265 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso de ballet[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]バレエの拍子[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]芭蕾节拍[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]芭蕾節拍[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024420"
+head = "_face/02_IE2/c02024420/c02024420.g4tx"
+hair = "#48451F"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

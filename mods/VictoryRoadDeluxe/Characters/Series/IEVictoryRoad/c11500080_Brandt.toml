@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500080"  # Brandt
-moves = [
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x8C990270, level = 20 },                        # Gunshot
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0xDF8CB373, level = 38 },                        # Sonic Shot
-]
+id = "brandt"  # Brandt
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+whs01170 = 20  # Gunshot
+whd00700 = 38  # Dawnrise
+whs01610 = 38  # Sonic Shot
 
 [[edit.cards]]
-id = 0x7DF0E546  # FW/DF · wind
+id = "c11500080"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 246, technique = 217, pressure = 181, physical = 212, intelligence = 192, agility = 188, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pele Dura, Pés Leves[C]\\nPor cada colega «Veloc
 description.ja = "[CPASSIVE01]鋼の肌、軽い足[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]皮糙脚轻[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]皮糙腳輕[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500080"
+head = "_face/11_VICTORY/c11500080/c11500080.g4tx"
+hair = "#F2D989"
+face = "#F2C5A6"
+iris = "#633C3E"
+skin = "#F1C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027820"  # Sloan Hinge
-moves = [
-  { move = 0x928B9BED, level = 9 },                         # Optimal Trajectory
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0xBBE07677, level = 19 },                        # Sidewinder
-  { move = 0xB0BC314A, level = 42 },                        # Spin Meister
-]
+id = "sloan_hinge"  # Sloan Hinge
+
+[edit.moves]
+whs01560 = 9  # Optimal Trajectory
+whs01940 = 13  # Bouncing Bunny
+whs01650 = 19  # Sidewinder
+whs01950 = 42  # Spin Meister
 
 [[edit.cards]]
-id = 0x06338293  # FW/MF · mountain
+id = "c05027820"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 248, technique = 205, pressure = 190, physical = 193, intelligence = 194, agility = 204, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faísca[C]\\nQuando um colega «Cérebro» ganha u
 description.ja = "[CPASSIVE01]火花[C]\\n「頭脳派」の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]火花[C]\\n「智将」的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]火花[C]\\n「智將」的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027820"
+head = "_face/05_GO2/c05027820/c05027820.g4tx"
+hair = "#989380"
+face = "#F8C89A"
+iris = "#1CA4BE"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713070"  # Bridget Steepen
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xB13A6C3D, level = 20 },                        # Zigzag Flame
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "bridget_steepen"  # Bridget Steepen
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whd00690 = 20  # Zigzag Flame
+whd00910 = 38  # Wall of Atlantis
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x9875DEDC  # DF/MF · fire
+id = "c11713070"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Resposta certa[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]正解[C]\\n[CPASSIVE01]クイズ研究会[C]の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]回答正确[C]\\n[CPASSIVE01]谜题研究会[C]的队友拦截成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]回答正確[C]\\n[CPASSIVE01]益智問答研究會[C]的隊友攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713070"
+head = "_face/11_VICTORY/c11713070/c11713070.g4tx"
+hair = "#CC6F77"
+face = "#73473C"
+iris = "#4B1F20"
+skin = "#73473C"

@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028130"  # Arion Sherwind
 moves = [
-  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0x7C1494CF, level = 40 },                        # Tornado Tunnel
+  { move = "whs01460", level = 1 },                         # Zephyr Shot
+  { move = "who00740", level = 1 },                         # Easy Breezy
+  { move = "whd00980", level = 1 },                         # Hyper-Swiper
+  { move = "who00950", level = 40 },                        # Tornado Tunnel
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x62256EE2, level = 20 },                        # wks00330
+  { move = "wks00330", level = 20 },                        # wks00330
 ]
 celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
 celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
 
 [[edit.cards]]
-id = 0x489A980B  # MF/FW · wind
+id = "c05028130"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 230 }
 cells = { rogue_rarity = 5 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Capitão dos ventos[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]風のキャプテン[C]\\nピッチ上の[CPASSIVE01]クロノストーム[C]の味方1人につき：\\nチーム全員のAT・DF[CPASSIVE01]+3％[C]（最大10人）"
 description.zh_hans = "[CPASSIVE01]风之队长[C]\\n场上每有1名[CPASSIVE01]时空风暴[C]的队友：全队AT和DF[CPASSIVE01]+3%[C]\\n（最多10名）"
 description.zh_hant = "[CPASSIVE01]風之隊長[C]\\n場上每有1名[CPASSIVE01]時空風暴[C]的隊友：全隊AT和DF[CPASSIVE01]+3%[C]\\n（最多10名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028130"
+head = "_face/05_GO2/c05028130/c05028130.g4tx"
+hair = "#DFD194"
+face = "#F7B583"
+iris = "#6C7991"
+skin = "#F7B583"

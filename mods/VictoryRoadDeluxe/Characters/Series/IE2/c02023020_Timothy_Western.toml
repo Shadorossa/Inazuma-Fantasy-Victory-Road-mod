@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023020"  # Timothy Western
-moves = [
-  { move = 0x01DB04F5, level = 8 },                         # Defence Scan
-  { move = 0x0710C61E, level = 29 },                        # Perimeter Zone
-  { move = 0xB4757AB8, level = 43 },                        # Divine Stamp
-  { move = 0xAEEA9F97, level = 43 },                        # Sigma Zone
-]
+id = "timothy_western"  # Timothy Western
+
+[edit.moves]
+whd00140 = 8  # Defence Scan
+whd00440 = 29  # Perimeter Zone
+whd00190 = 43  # Divine Stamp
+whd00380 = 43  # Sigma Zone
 
 [[edit.cards]]
-id = 0x42E57AF2  # DF/MF · wind
+id = "c02023020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 217, technique = 240, pressure = 225, physical = 216, intelligence = 312, agility = 198, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sangue-frio de agente[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]エージェントの冷静さ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]特工的冷静[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]特工的冷靜[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023020"
+head = "_face/02_IE2/c02023020/c02023020.g4tx"
+hair = "#5A604D"
+face = "#D6A05A"
+iris = "#643404"
+skin = "#D6A05A"

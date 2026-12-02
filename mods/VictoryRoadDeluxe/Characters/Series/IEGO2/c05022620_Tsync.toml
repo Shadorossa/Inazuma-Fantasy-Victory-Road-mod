@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022620"  # Tsync
 moves = [
-  { move = 0x585098FC, level = 6 },                         # Slice and Dice
-  { move = 0xE196F1D1, level = 19 },                        # Burning Bomb
-  { move = 0x457EB170, level = 21 },                        # Pyrokinetic
-  { move = 0x25276CB9, level = 57 },                        # Solar Surprise
+  { move = "whd00820", level = 6 },                         # Slice and Dice
+  { move = "who01160", level = 19 },                        # Burning Bomb
+  { move = "who00670", level = 21 },                        # Pyrokinetic
+  { move = "whd00870", level = 57 },                        # Solar Surprise
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8A4C5BAA, level = 43 },                        # wkd00890
+  { move = "wkd00890", level = 43 },                        # wkd00890
 ]
 
 [[edit.cards]]
-id = 0x3B735FAB  # DF/MF · fire
+id = "c05022620"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lar em chamas[C]\\nPor cada colega do grupo [CPASS
 description.ja = "[CPASSIVE01]燃える炉[C]\\nピッチ上の[CPASSIVE01]ザ・ラグーン[C]か[CPASSIVE01]ザン[C]系の味方1人につき：\\nテクニック[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]炉火正旺[C]\\n场上每有1名[CPASSIVE01]拉古那尔队[C]或[CPASSIVE01]扎队[C]系的队友：技术[CPASSIVE01]+2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]爐火正旺[C]\\n場上每有1名[CPASSIVE01]拉古那爾隊[C]或[CPASSIVE01]扎隊[C]系的隊友：技術[CPASSIVE01]+2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022620"
+head = "_face/05_GO2/c05022620/c05022620.g4tx"
+hair = "#FF6A46"
+face = "#F1B67C"
+iris = "#DF3207"
+skin = "#F1B67A"

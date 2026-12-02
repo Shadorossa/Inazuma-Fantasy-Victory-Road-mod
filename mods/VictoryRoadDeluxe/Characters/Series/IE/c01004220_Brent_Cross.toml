@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004220"  # Brent Cross
-moves = [
-  { move = 0x7CACF0B0, level = 5 },                         # Horn Train
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x4031A7F5, level = 37 },                        # Mole Fake
-  { move = 0x7BA5586C, level = 66 },                        # Mad Express
-]
+id = "brent_cross"  # Brent Cross
+
+[edit.moves]
+whd00110 = 5  # Horn Train
+who00070 = 20  # Scorching Tackle
+who00170 = 37  # Mole Fake
+whd00510 = 66  # Mad Express
 
 [[edit.cards]]
-id = 0x979EDFD8  # MF/DF · fire
+id = "c01004220"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 228, technique = 194, pressure = 173, physical = 181, intelligence = 170, agility = 165, freedom = 386 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização silenciosa[C]\\nPor cada colega «Ve
 description.ja = "[CPASSIVE01]無言のフィニッシュ[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无声终结[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無聲終結[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004220"
+head = "_face/01_IE1/c01004220/c01004220.g4tx"
+hair = "#645631"
+face = "#E6AF71"
+iris = "#BE9F98"
+skin = "#E6AF71"

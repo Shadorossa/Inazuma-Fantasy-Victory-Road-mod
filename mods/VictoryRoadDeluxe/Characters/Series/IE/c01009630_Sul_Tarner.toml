@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009630"  # Sul Tarner
-moves = [
-  { move = 0x259F08C6, level = 11 },                        # Whirlwind Twister
-  { move = 0x06130797, level = 16 },                        # Rolling Kick
-  { move = 0x011AAF4B, level = 25 },                        # Gyro Head
-  { move = 0x15EFD41D, level = 58 },                        # Dual Pass
-]
+id = "sul_tarner"  # Sul Tarner
+
+[edit.moves]
+who00030 = 11  # Whirlwind Twister
+whs00150 = 16  # Rolling Kick
+whs00550 = 25  # Gyro Head
+who00310 = 58  # Dual Pass
 
 [[edit.cards]]
-id = 0x7BE69E98  # MF/FW · forest
+id = "c01009630"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 243, technique = 242, pressure = 217, physical = 169, intelligence = 239, agility = 194, freedom = 312 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Jogada versátil[C]\\nQuando a sua equipa marca:\\
 description.ja = "[CPASSIVE01]万能のプレー[C]\\n自チームのゴール時：獲得テンション[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]万能打法[C]\\n己方进球时：获得的气势[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]萬能打法[C]\\n己方進球時：獲得的氣勢[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009630"
+head = "_face/01_IE1/c01009630/c01009630.g4tx"
+hair = "#43576F"
+face = "#E6B169"
+iris = "#000000"
+skin = "#E6B169"

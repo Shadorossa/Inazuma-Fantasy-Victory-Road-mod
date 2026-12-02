@@ -30,9 +30,12 @@
     end
     local f = R.fusion[hdl]
     if f == nil then
-      f = R.gains(hdl) ~= nil and not G.slot_form_locked(hdl, "mix")
+      local gains = R.gains(hdl) ~= nil
+      local locked = G.slot_form_locked(hdl, "mix")
+      f = gains and not locked
       R.fusion[hdl] = f
-      Log("PlayerPage miximax chart available", tostring(hdl), tostring(f))
+      Log("PlayerPage miximax chart available", tostring(hdl), tostring(f), "gains", tostring(gains), "mix locked",
+        tostring(locked))
     end
     return f
   end

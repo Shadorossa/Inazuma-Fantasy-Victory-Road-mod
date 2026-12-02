@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007150"  # Glen Adeer
-moves = [
-  { move = 0x5049A011, level = 9 },                         # Spinning Shot
-  { move = 0x7EEA4EE9, level = 16 },                        # Blade Attack
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0x7B64F3D2, level = 37 },                        # Hawk Shot
-]
+id = "glen_adeer"  # Glen Adeer
+
+[edit.moves]
+whs00130 = 9  # Spinning Shot
+whd00210 = 16  # Blade Attack
+who00230 = 20  # Moonsault
+whs00100 = 37  # Hawk Shot
 
 [[edit.cards]]
-id = 0xC82C58A8  # FW/MF · wind
+id = "c01007150"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 247, technique = 230, pressure = 221, physical = 169, intelligence = 224, agility = 196, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Disparo afiado[C]\\nCom um colega da sua própria 
 description.ja = "[CPASSIVE01]鋭いシュート[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「ストライカー」の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]锋利射门[C]\\n场上有同队的同属性的队友时：\\n所有「射手」的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]鋒利射門[C]\\n場上有同隊的同屬性的隊友時：\\n所有「射手」的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007150"
+head = "_face/01_IE1/c01007150/c01007150.g4tx"
+hair = "#C97129"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036390"  # Maneuver Gibbs
-moves = [
-  { move = 0xB0BC314A, level = 1 },                         # Spin Meister
-  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xD9BB22A7, level = 43 },                        # Air Ride
-]
+id = "maneuver_gibbs"  # Maneuver Gibbs
+
+[edit.moves]
+whs01950 = 1  # Spin Meister
+whs01710 = 30  # Snowstorm Leopard
+who00220 = 30  # Dash Storm
+who00590 = 43  # Air Ride
 
 [[edit.cards]]
-id = 0x5DA6E0F1  # FW/MF · wind
+id = "c06036390"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 247, technique = 236, pressure = 193, physical = 188, intelligence = 213, agility = 198, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate do vento[C]\\nPoder de [CPASSIVE01]remate[C
 description.ja = "[CPASSIVE01]風のシュート[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射门[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射門[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036390"
+head = "_face/06_GO3/c06036390/c06036390.g4tx"
+hair = "#636F7D"
+face = "#B7DCE5"
+iris = "#C22A3F"
+skin = "#B7DCE5"

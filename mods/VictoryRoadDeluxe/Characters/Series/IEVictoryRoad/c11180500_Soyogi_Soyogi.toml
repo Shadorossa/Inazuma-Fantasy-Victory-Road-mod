@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180500"  # Soyogi Soyogi
-moves = [
-  { move = 0x7238D1B5, level = 13 },                        # Foil Formula
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0xF1EEF635, level = 38 },                        # The Hurricane
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "soyogi_soyogi"  # Soyogi Soyogi
+
+[edit.moves]
+whd10030 = 13  # Foil Formula
+who00530 = 30  # Wind God's Dance
+whs01120 = 38  # The Hurricane
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x1803A472  # MF/DF · wind
+id = "c11180500"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vendaval da Academia[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]学園の疾風[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]学院烈风[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]學院烈風[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180500"
+head = "_face/11_VICTORY/c11180500/c11180500.g4tx"
+hair = "#43405D"
+face = "#FFDCC9"
+iris = "#7673CC"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003490"  # Laban Lux
-moves = [
-  { move = 0x2354CA2D, level = 6 },                         # Wind God's Dance
-  { move = 0x768AB9C5, level = 21 },                        # Frosticle
-  { move = 0x25276CB9, level = 53 },                        # Solar Surprise
-  { move = 0xB7474004, level = 58 },                        # Dough Ray Me
-]
+id = "laban_lux"  # Laban Lux
+
+[edit.moves]
+who00530 = 6  # Wind God's Dance
+who00750 = 21  # Frosticle
+whd00870 = 53  # Solar Surprise
+whs02240 = 58  # Dough Ray Me
 
 [[edit.cards]]
-id = 0xBF086DBF  # MF/DF · wind
+id = "c04003490"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança do amanhecer[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]夜明けの舞[C]\\nピッチ上の[CPASSIVE01]アンリミテッドシャイニング[C]の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黎明之舞[C]\\n场上每有1名[CPASSIVE01]究极闪光[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]黎明之舞[C]\\n場上每有1名[CPASSIVE01]究極閃光[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003490"
+head = "_face/04_GO1/c04003490/c04003490.g4tx"
+hair = "#A3DAE1"
+face = "#F8C89A"
+iris = "#8F732C"
+skin = "#F8C89A"

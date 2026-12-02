@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003710_5000"  # Yang
-moves = [
-  { move = 0x0C08B663, level = 7 },                         # Doom Dive Drive
-  { move = 0xDA3FF6C9, level = 27 },                        # Criss-Cross
-  { move = 0x19C3F43D, level = 55 },                        # Eternal Blizzard
-  { move = 0x3297683F, level = 56 },                        # Warp Step
-]
+
+[edit.moves]
+whs01580 = 7  # Doom Dive Drive
+who00790 = 27  # Criss-Cross
+whs00440 = 55  # Eternal Blizzard
+who00820 = 56  # Warp Step
 
 [[edit.cards]]
-id = 0xED955E0B  # FW/MF · mountain
+id = "c04003710_5000"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 267, technique = 227, pressure = 204, physical = 196, intelligence = 239, agility = 200, freedom = 267 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003710_5000"
+head = "_face/04_GO1/c04003710/c04003710.g4tx"
+hair = "#599095"
+face = "#F1B67C"
+iris = "#030303"
+skin = "#F1B67C"

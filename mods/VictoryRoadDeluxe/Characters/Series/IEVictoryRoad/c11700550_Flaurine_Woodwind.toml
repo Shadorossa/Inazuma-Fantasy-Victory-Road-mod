@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700550"  # Flaurine Woodwind
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "flaurine_woodwind"  # Flaurine Woodwind
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs01140 = 30  # Paladin Strike
+whs02080 = 38  # Disaster Strike
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x835DF8EB  # FW/MF · mountain
+id = "c11700550"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Flauta transversal[C]\\nNa segunda parte: controlo
 description.ja = "[CPASSIVE01]フルート[C]\\n後半：チーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]长笛[C]\\n下半场：全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]長笛[C]\\n下半場：全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700550"
+head = "_face/11_VICTORY/c11700550/c11700550.g4tx"
+hair = "#3572A1"
+face = "#FEDACA"
+iris = "#9E4D49"
+skin = "#FFDACA"

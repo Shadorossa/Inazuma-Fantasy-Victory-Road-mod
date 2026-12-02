@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028430"  # Flo Nighting
-moves = [
-  { move = 0xDF70E04C, level = 10 },                        # Rodeo Clown
-  { move = 0x33ED6677, level = 16 },                        # Doppelganger
-  { move = 0x039DBAAC, level = 16 },                        # Land of Ice
-  { move = 0x0455B9CE, level = 26 },                        # Run Ball Run
-]
+id = "flo_nighting"  # Flo Nighting
+
+[edit.moves]
+who00090 = 10  # Rodeo Clown
+whd00160 = 16  # Doppelganger
+whd00240 = 16  # Land of Ice
+whs00250 = 26  # Run Ball Run
 
 [[edit.cards]]
-id = 0x8BF6646E  # DF/MF · wind
+id = "c02028430"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 197, technique = 177, pressure = 232, physical = 213, intelligence = 243, agility = 197, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia de altitude[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]高地の連鎖[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]高地连锁[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]高地連鎖[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028430"
+head = "_face/02_IE2/c02028430/c02028430.g4tx"
+hair = "#025632"
+face = "#ECB990"
+iris = "#583E04"
+skin = "#ECB990"

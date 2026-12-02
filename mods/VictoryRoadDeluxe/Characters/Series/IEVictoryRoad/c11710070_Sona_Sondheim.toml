@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710070"  # Sona Sondheim
-moves = [
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0xB7F1AED6, level = 20 },                        # Double Cyclone
-  { move = 0x1FC99D68, level = 30 },                        # Snow Angel
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "sona_sondheim"  # Sona Sondheim
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whd00390 = 20  # Double Cyclone
+whd00550 = 30  # Snow Angel
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x8AC07132  # DF/MF · wind
+id = "c11710070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canção de Ninar do Vento[C]\\nPor cada colega de
 description.ja = "[CPASSIVE01]風の子守唄[C]\\nピッチ上の風属性の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之摇篮曲[C]\\n场上每有1名风属性的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之搖籃曲[C]\\n場上每有1名風屬性的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710070"
+head = "_face/11_VICTORY/c11710070/c11710070.g4tx"
+hair = "#BFB7AA"
+face = "#F4D0C4"
+iris = "#3466A1"
+skin = "#F4D0C4"

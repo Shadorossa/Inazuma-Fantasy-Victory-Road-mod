@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039230"  # Buzz Scrambler
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x2296A01A, level = 25 },                        # Southern Cross
-  { move = 0x60397CCA, level = 29 },                        # Cross Drive
-  { move = 0x5643C944, level = 32 },                        # Killer Slide
-]
+id = "buzz_scrambler"  # Buzz Scrambler
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00430 = 25  # Southern Cross
+whs00210 = 29  # Cross Drive
+whd00020 = 32  # Killer Slide
 
 [[edit.cards]]
-id = 0xACD05DBD  # FW/MF · forest
+id = "c03039230"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 243, technique = 221, pressure = 198, physical = 169, intelligence = 198, agility = 193, freedom = 328 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vendaval da floresta[C]\\nCom um colega «Muralha�
 description.ja = "[CPASSIVE01]森の突風[C]\\n「壁」の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]森林之狂风[C]\\n场上有「铁壁」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]森林之狂風[C]\\n場上有「鐵壁」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039230"
+head = "_face/03_IE3/c03039230/c03039230.g4tx"
+hair = "#90B35D"
+face = "#000000"
+iris = ""
+skin = "#F1B67C"

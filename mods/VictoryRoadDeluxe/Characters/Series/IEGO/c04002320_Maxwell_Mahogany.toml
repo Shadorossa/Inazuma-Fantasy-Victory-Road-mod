@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002320"  # Maxwell Mahogany
-moves = [
-  { move = 0xC636A810, level = 8 },                         # Combustion Catch
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0x37009B59, level = 35 },                        # Burnout Burst
-  { move = 0xDF2D9951, level = 53 },                        # Close Counter
-]
+id = "maxwell_mahogany"  # Maxwell Mahogany
+
+[edit.moves]
+whk00760 = 8  # Combustion Catch
+whk00040 = 20  # Shot Pocket
+whk01210 = 35  # Burnout Burst
+whk00770 = 53  # Close Counter
 
 [[edit.cards]]
-id = 0xE10FC594  # GK/MF · fire
+id = "c04002320"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 212, technique = 174, pressure = 244, physical = 285, intelligence = 228, agility = 174, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fôlego da arquibancada[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]スタンドの声援[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的助威[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的助威[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002320"
+head = "_face/04_GO1/c04002320/c04002320.g4tx"
+hair = "#804863"
+face = "#F1B67C"
+iris = "#120B08"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002430"  # Daffyd Blayne
-moves = [
-  { move = 0x0E0A3F7A, level = 1 },                         # Spatial Portal
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0xCABBA212, level = 26 },                        # Menacing Glare
-  { move = 0x7D6E9A87, level = 65 },                        # The Wall
-]
+id = "daffyd_blayne"  # Daffyd Blayne
+
+[edit.moves]
+whd00840 = 1  # Spatial Portal
+who00760 = 22  # Boomerang Bluff
+who01150 = 26  # Menacing Glare
+whd00010 = 65  # The Wall
 
 [[edit.cards]]
-id = 0xFD5BE250  # DF/MF · fire
+id = "c04002430"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cenho franzido[C]\\nPor cada adversário «Goleado
 description.ja = "[CPASSIVE01]しかめっ面[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]紧锁眉头[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]緊鎖眉頭[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002430"
+head = "_face/04_GO1/c04002430/c04002430.g4tx"
+hair = "#6B4159"
+face = "#F0CFB0"
+iris = "#BA8C51"
+skin = "#F0CFB0"

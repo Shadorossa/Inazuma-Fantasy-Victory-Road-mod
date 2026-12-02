@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001530"  # Marley Hookson
-moves = [
-  { move = 0xA2FB4736, level = 5 },                         # Flying Fish
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0x332CCDC9, level = 19 },                        # Heel Kick
-  { move = 0x2354CA2D, level = 35 },                        # Wind God's Dance
-]
+id = "marley_hookson"  # Marley Hookson
+
+[edit.moves]
+whs01640 = 5  # Flying Fish
+whs01520 = 19  # Headbanger
+whs00570 = 19  # Heel Kick
+who00530 = 35  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xEE2C2789  # MF/FW · fire
+id = "c04001530"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 258, technique = 236, pressure = 173, physical = 197, intelligence = 203, agility = 144, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Anzol certeiro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]狙いの釣り針[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准鱼钩[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準魚鉤[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001530"
+head = "_face/04_GO1/c04001530/c04001530.g4tx"
+hair = "#DDD8D2"
+face = "#FFC988"
+iris = "#786518"
+skin = "#FFC988"

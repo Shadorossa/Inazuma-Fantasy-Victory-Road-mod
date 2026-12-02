@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807230"  # Ray Dark
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0x7DAF3139, level = 38 },                        # Emperor Penguin No. 2
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00040 = 20  # Illusory Ball
+whs00080 = 30  # Death Zone
+whs00400 = 38  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0xBCC9C384  # MF/FW · wind
+id = "c11807230"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pinguim sombrio[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]ダークペンギン[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑暗企鹅[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑暗企鵝[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807230"
+head = "_face/11_VICTORY/c11801020/c11801020.g4tx"
+hair = "#796658"
+face = "#D2A06B"
+iris = "#000000"
+skin = "#D2A06B"

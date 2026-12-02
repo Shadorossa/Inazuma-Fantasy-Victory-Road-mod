@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003310"  # Erik Pentona
 moves = [
-  { move = 0xF4A1E0B0, level = 6 },                         # Entropic Arrows
-  { move = 0xC6978232, level = 46 },                        # Dinosaur Roar
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0xB8A509A7, level = 65 },                        # Asterocks
+  { move = "whs01620", level = 6 },                         # Entropic Arrows
+  { move = "whs01600", level = 46 },                        # Dinosaur Roar
+  { move = "whs01540", level = 50 },                        # Ballista Barrage
+  { move = "whd01040", level = 65 },                        # Asterocks
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x729EF132  # FW/DF · mountain
+id = "c04003310"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 216, technique = 220, pressure = 178, physical = 174, intelligence = 166, agility = 200, freedom = 351 }
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Estrela de raios[C]\\nCom a bola, no meio-campo ad
 description.ja = "[CPASSIVE01]稲妻の星[C]\\nボール保持中、敵陣：[CR]サウザンドアロー[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]雷光之星[C]\\n持球时、在对方半场：[CR]箭雨千发[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]雷光之星[C]\\n持球時、在對方半場：[CR]千發箭雨[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003310"
+head = "_face/04_GO1/c04003310/c04003310.g4tx"
+hair = "#C8D2D4"
+face = "#AC8864"
+iris = "#825540"
+skin = "#AC8864"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011560"  # Serena Halcyon
-moves = [
-  { move = 0x3EC287DE, level = 3 },                         # Bubble Gum
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x6F918884, level = 20 },                        # Easy Breezy
-  { move = 0x7C1494CF, level = 55 },                        # Tornado Tunnel
-]
+id = "serena_halcyon"  # Serena Halcyon
+
+[edit.moves]
+who00320 = 3  # Bubble Gum
+whs01610 = 4  # Sonic Shot
+who00740 = 20  # Easy Breezy
+who00950 = 55  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xAE3BFA7C  # MF/DF · fire
+id = "c04011560"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 232, technique = 252, pressure = 243, physical = 140, intelligence = 215, agility = 204, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de Fogo[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]火のリズム[C]\\n火属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之节奏[C]\\n所有火属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之節奏[C]\\n所有火屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011560"
+head = "_face/04_GO1/c04011560/c04011560.g4tx"
+hair = "#4B4741"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

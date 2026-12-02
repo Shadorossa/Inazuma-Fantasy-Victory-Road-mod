@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007350"  # Mo Hawkes
-moves = [
-  { move = 0x65B7C1F1, level = 8 },                         # Sumo Stomp
-  { move = 0x5405771D, level = 18 },                        # Supreme Spin
-  { move = 0x166B0073, level = 29 },                        # Super Armadillo
-  { move = 0x4E5B398C, level = 39 },                        # Acrobat Bomber
-]
+id = "mo_hawkes"  # Mo Hawkes
+
+[edit.moves]
+whd00100 = 8  # Sumo Stomp
+whd00320 = 18  # Supreme Spin
+who00110 = 29  # Super Armadillo
+whs00520 = 39  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0xCBA88CC6  # FW/MF · fire
+id = "c01007350"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 220, technique = 184, pressure = 212, physical = 208, intelligence = 190, agility = 211, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reação rebelde[C]\\nSe estiver a perder:\\ntécn
 description.ja = "[CPASSIVE01]反骨の反応[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]叛逆反应[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]叛逆反應[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007350"
+head = "_face/01_IE1/c01007350/c01007350.g4tx"
+hair = "#355F49"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

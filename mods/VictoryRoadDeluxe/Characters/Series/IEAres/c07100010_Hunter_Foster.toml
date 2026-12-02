@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100010"  # Hunter Foster
 birthday = { month = 9, day = 16 }
-moves = [
-  { move = 0x65766A4F, level = 13 },                        # Meteor Blade
-  { move = 0xB633C4E1, level = 20 },                        # Photon Crash
-  { move = 0x6DAEF91C, level = 30 },                        # Supernova
-  { move = 0x2296A01A, level = 38 },                        # Southern Cross
-]
 VRFW.MoveGrades = [
   { Move = 0x65766A4F, Grade = 1 },                         # Meteor Blade
 ]
 
+[edit.moves]
+whs00510 = 13  # Meteor Blade
+whd00290 = 20  # Photon Crash
+whs00810 = 30  # Supernova
+who00430 = 38  # Southern Cross
+
 [[edit.cards]]
-id = 0x98D929BD  # FW/MF · fire
+id = "c07100010"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 342, control = 258, technique = 257, pressure = 198, physical = 176, intelligence = 238, agility = 169, freedom = 297 }
 cells = { rogue_rarity = 4 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Amanhecer de Hunter[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]タツヤの夜明け[C]\\n[CPASSIVE01]永世学園[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]达也的黎明[C]\\n所有[CPASSIVE01]永世[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]達也的黎明[C]\\n所有[CPASSIVE01]永世[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100010"
+head = "_face/07_ARES/c07100010/c07100010.g4tx"
+hair = "#B8493E"
+face = "#FEDAB8"
+iris = "#47A98F"
+skin = "#FDDAB8"

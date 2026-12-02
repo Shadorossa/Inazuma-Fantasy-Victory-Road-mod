@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039110"  # Gruff Dorman
-moves = [
-  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
-  { move = 0x74B5C85D, level = 33 },                        # Security Shot
-  { move = 0x695A4A6F, level = 44 },                        # Magic
-  { move = 0x332CCDC9, level = 51 },                        # Heel Kick
-]
+id = "gruff_dorman"  # Gruff Dorman
+
+[edit.moves]
+whs00360 = 12  # Dirt Ball
+whs00800 = 33  # Security Shot
+who00240 = 44  # Magic
+whs00570 = 51  # Heel Kick
 
 [[edit.cards]]
-id = 0x9CA08166  # FW/MF · fire
+id = "c03039110"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Máscara da brasa[C]\\nPor cada colega avançado e
 description.ja = "[CPASSIVE01]熾火の仮面[C]\\nピッチ上のFWの味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]余烬之面具[C]\\n场上每有1名前锋的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]餘燼之面具[C]\\n場上每有1名前鋒的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039110"
+head = "_face/03_IE3/c03039110/c03039110.g4tx"
+hair = "#3A4A7B"
+face = "#ECB990"
+iris = ""
+skin = "#EDB991"

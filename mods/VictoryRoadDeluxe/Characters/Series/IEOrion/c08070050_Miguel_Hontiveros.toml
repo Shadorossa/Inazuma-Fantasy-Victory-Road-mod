@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070050"  # Miguel Hontiveros
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x5405771D, level = 30 },                        # Supreme Spin
-  { move = 0x105C91A7, level = 38 },                        # Slingshot
-]
+id = "miguel_hontiveros"  # Miguel Hontiveros
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whd00340 = 20  # Volcano Cut
+whd00320 = 30  # Supreme Spin
+whs01290 = 38  # Slingshot
 
 [[edit.cards]]
-id = 0x738193E5  # DF/MF · fire
+id = "c08070050"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Capa e espada[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]マントと剣[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]斗篷与剑[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]斗篷與劍[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070050"
+head = "_face/08_ORION/c08070050/c08070050.g4tx"
+hair = "#5D1835"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

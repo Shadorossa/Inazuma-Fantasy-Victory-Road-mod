@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808150"  # Li Kobun
+id = "li_kobun"  # Li Kobun
 birthday = { month = 11, day = 30 }
-moves = [
-  { move = 0xBA221C40, level = 13 },                        # Dragon's Tail
-  { move = 0x259F08C6, level = 20 },                        # Whirlwind Twister
-  { move = 0xC0A013E6, level = 30 },                        # Liar Shot
-  { move = 0x62BE692D, level = 38 },                        # Whirlwind Force
-]
+
+[edit.moves]
+whs01750 = 13  # Dragon's Tail
+who00030 = 20  # Whirlwind Twister
+who00580 = 30  # Liar Shot
+whd00500 = 38  # Whirlwind Force
 
 [[edit.cards]]
-id = 0xB0B6CA0D  # MF/DF · wind
+id = "c11808150"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cauda de dragão de Kobun[C]\\nPor cada colega de 
 description.ja = "[CPASSIVE01]子文の竜の尾[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]子文的龙尾[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]子文的龍尾[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808150"
+head = "_face/11_VICTORY/c11808150/c11808150.g4tx"
+hair = "#454D50"
+face = "#FEE5BD"
+iris = "#000000"
+skin = "#FCC7A1"

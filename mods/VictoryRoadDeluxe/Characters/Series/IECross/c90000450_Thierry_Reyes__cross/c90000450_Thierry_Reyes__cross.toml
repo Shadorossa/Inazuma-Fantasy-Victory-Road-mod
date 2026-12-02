@@ -1,29 +1,25 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "thierry_reyes_cross"  # Thierry Reyes (Cross)
-base = "c11010040"
+template = "c11010040"
 order = 89
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x43FCBC17  # crc32("c90000450")
-name = "c90000450"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010040 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010040 (the team of origin)
 
 [add.new_model]
-id = 0x2825D3F5  # crc32("c90000450_model")
-from = 0x8C3B7A7A  # model of c11010040
+from = "c11010040"  # model of c11010040
 order = 97
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000450/c90000450.g4md"
 
 [[add.cards]]
-id = 0xA9DFC40A  # crc32("c90000450_card")
-from = 0xBCE81249  # Thierry Reyes's first card (c11010040)
+from = "c11010040"  # Thierry Reyes's first card (c11010040)
 order = 94
 element = "mountain"
 position = "mf"
@@ -32,3 +28,17 @@ growth_pattern = 0
 
 [add.recruit]
 beside = "c11010040"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000450"  # thierry_reyes_cross
+id = "0x43FCBC17"
+head = "_face/90_CROSS/c90000450/c90000450.g4tx"
+hair = "#EDB177"
+face = "#DC9F80"
+iris = "#4E5062"
+skin = "#DC9F80"
+zones = { face = "c90000450_face.png", hair = "c90000450_hair.png" }

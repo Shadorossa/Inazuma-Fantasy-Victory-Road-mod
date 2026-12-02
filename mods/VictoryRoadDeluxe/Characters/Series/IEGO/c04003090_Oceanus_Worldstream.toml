@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003090"  # Oceanus Worldstream
-moves = [
-  { move = 0x8A52C09B, level = 4 },                         # Doomsword Slash
-  { move = 0x2A4E3349, level = 17 },                        # Heart Beat
-  { move = 0xC66BD10D, level = 54 },                        # Zigzag Spark
-  { move = 0xECB91078, level = 57 },                        # Volcanic Flight
-]
+id = "oceanus_worldstream"  # Oceanus Worldstream
+
+[edit.moves]
+whs01470 = 4  # Doomsword Slash
+who00930 = 17  # Heart Beat
+who00080 = 54  # Zigzag Spark
+whd01320 = 57  # Volcanic Flight
 
 [[edit.cards]]
-id = 0xB801C563  # MF/DF · fire
+id = "c04003090"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corrente oceânica[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]海流[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]洋流[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]洋流[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003090"
+head = "_face/04_GO1/c04003090/c04003090.g4tx"
+hair = "#884C4C"
+face = "#F1B67C"
+iris = "#A33819"
+skin = "#F1B67C"

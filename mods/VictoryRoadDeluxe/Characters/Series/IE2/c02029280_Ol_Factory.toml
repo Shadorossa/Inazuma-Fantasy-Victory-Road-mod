@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029280"  # Ol Factory
-moves = [
-  { move = 0xBFCC20E7, level = 11 },                        # Wood Chopper
-  { move = 0xC2BBD4A2, level = 23 },                        # Wild Claw
-  { move = 0x8FBCFC3C, level = 39 },                        # Blazing Knuckle
-  { move = 0xDCA94D3F, level = 39 },                        # Flash Upper
-]
+id = "ol_factory"  # Ol Factory
+
+[edit.moves]
+whk00130 = 11  # Wood Chopper
+whk00160 = 23  # Wild Claw
+whk00210 = 39  # Blazing Knuckle
+whk00570 = 39  # Flash Upper
 
 [[edit.cards]]
-id = 0xD433A672  # GK/DF · mountain
+id = "c02029280"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rede da encosta[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]山腹の網[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山坡之网[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山坡之網[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029280"
+head = "_face/02_IE2/c02029280/c02029280.g4tx"
+hair = "#5A8853"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016180"  # Deliah Azel
-moves = [
-  { move = 0x928B9BED, level = 9 },                         # Optimal Trajectory
-  { move = 0xC324C788, level = 13 },                        # Blast Mine
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-  { move = 0x585098FC, level = 44 },                        # Slice and Dice
-]
+id = "deliah_azel"  # Deliah Azel
+
+[edit.moves]
+whs01560 = 9  # Optimal Trajectory
+who00780 = 13  # Blast Mine
+who00370 = 38  # Lightning Bolt
+whd00820 = 44  # Slice and Dice
 
 [[edit.cards]]
-id = 0xAA664797  # MF/FW · fire
+id = "c04016180"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 250, technique = 247, pressure = 186, physical = 176, intelligence = 211, agility = 163, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mente fria[C]\\nPor cada colega «Cérebro» em ca
 description.ja = "[CPASSIVE01]冷徹な頭脳[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷静心智[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷靜心智[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016180"
+head = "_face/04_GO1/c04016180/c04016180.g4tx"
+hair = "#4C2514"
+face = "#FFE1B1"
+iris = "#DC2625"
+skin = "#FFE1B1"

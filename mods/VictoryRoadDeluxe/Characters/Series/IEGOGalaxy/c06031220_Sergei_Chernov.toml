@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031220"  # Sergei Chernov
-moves = [
-  { move = 0x0E8FA384, level = 1 },                         # Warsaw
-  { move = 0x5049A011, level = 1 },                         # Spinning Shot
-  { move = 0x04941270, level = 38 },                        # Vac Attack
-  { move = 0x4E9A9232, level = 46 },                        # Spinning Cut
-]
+id = "sergei_chernov"  # Sergei Chernov
+
+[edit.moves]
+whd01290 = 1  # Warsaw
+whs00130 = 1  # Spinning Shot
+whd00640 = 38  # Vac Attack
+whd00130 = 46  # Spinning Cut
 
 [[edit.cards]]
-id = 0x22476BB4  # DF/GK · wind
+id = "c06031220"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 220, technique = 203, pressure = 230, physical = 165, intelligence = 305, agility = 166, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bola segura[C]\\nControlo [CPASSIVE01]+2%[C] para 
 description.ja = "[CPASSIVE01]確実なボール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031220"
+head = "_face/06_GO3/c06031220/c06031220.g4tx"
+hair = "#5E5325"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

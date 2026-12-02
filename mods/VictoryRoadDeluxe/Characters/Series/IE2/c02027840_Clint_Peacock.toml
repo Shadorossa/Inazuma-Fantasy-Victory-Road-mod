@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027840"  # Clint Peacock
-moves = [
-  { move = 0x73C5AF40, level = 11 },                        # Dash Accelerator
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0x79224D8B, level = 29 },                        # Freeze Shot
-  { move = 0xEE3E059F, level = 58 },                        # Celestial Smash
-]
+id = "clint_peacock"  # Clint Peacock
+
+[edit.moves]
+who00050 = 11  # Dash Accelerator
+whd00140 = 20  # Defence Scan
+whs00200 = 29  # Freeze Shot
+whs01430 = 58  # Celestial Smash
 
 [[edit.cards]]
-id = 0x95CE1B9B  # MF/FW · mountain
+id = "c02027840"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 261, technique = 269, pressure = 181, physical = 155, intelligence = 227, agility = 159, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração de treino[C]\\nTécnica [CPASSIVE01]+
 description.ja = "[CPASSIVE01]練習の閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]训练的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]訓練的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027840"
+head = "_face/02_IE2/c02027840/c02027840.g4tx"
+hair = "#76504D"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730080"  # Ouijane Boarden
-moves = [
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0xF02C9C02, level = 38 },                        # Tiger Storm
-]
+id = "ouijane_boarden"  # Ouijane Boarden
+
+[edit.moves]
+whd00340 = 20  # Volcano Cut
+whs00020 = 30  # Twin Boost
+whd00680 = 38  # The Mountain
+whs01020 = 38  # Tiger Storm
 
 [[edit.cards]]
-id = 0x77983E9D  # DF/FW · fire
+id = "c11730080"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maldição vulcânica[C]\\nPor cada colega «Míst
 description.ja = "[CPASSIVE01]火山の呪い[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火山诅咒[C]\\n场上每有1名「神秘」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火山詛咒[C]\\n場上每有1名「神秘」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730080"
+head = "_face/11_VICTORY/c11730080/c11730080.g4tx"
+hair = "#3A3A3A"
+face = "#FEDACA"
+iris = "#8440A3"
+skin = "#FFDACA"

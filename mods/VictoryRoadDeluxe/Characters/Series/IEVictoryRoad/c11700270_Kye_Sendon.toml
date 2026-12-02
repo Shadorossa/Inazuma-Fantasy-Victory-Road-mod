@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700270"  # Kye Sendon
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x86F5F6E8, level = 38 },                        # Cupid's Arrow
-]
+id = "kye_sendon"  # Kye Sendon
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs00030 = 20  # Fire Tornado
+who00520 = 38  # The Ikaros
+whs02060 = 38  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0xB4248CEC  # FW/MF · fire
+id = "c11700270"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força de Encerramento II[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]ラストフォース II[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]收官之力 II[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]收官之力 II[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700270"
+head = "_face/11_VICTORY/c11700270/c11700270.g4tx"
+hair = "#6D5D4D"
+face = "#C38C77"
+iris = "#633137"
+skin = "#C38C77"

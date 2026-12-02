@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036240"  # Lucien Brightside
-moves = [
-  { move = 0xA01CD34D, level = 13 },                        # Temporal Wall
-  { move = 0xD824318D, level = 24 },                        # Swan Dive
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-  { move = 0xA3980723, level = 41 },                        # Colosseum Guard
-]
+id = "lucien_brightside"  # Lucien Brightside
+
+[edit.moves]
+whk00420 = 13  # Temporal Wall
+whk00370 = 24  # Swan Dive
+whk00200 = 38  # Tsunami Wall
+whk00620 = 41  # Colosseum Guard
 
 [[edit.cards]]
-id = 0xBBF2DB2C  # GK/DF · wind
+id = "c03036240"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 205, technique = 169, pressure = 161, physical = 252, intelligence = 149, agility = 227, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cadeado da brisa[C]\\nQuando um colega «Muralha»
 description.ja = "[CPASSIVE01]そよ風の錠前[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]微风之锁[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]微風之鎖[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036240"
+head = "_face/03_IE3/c03036240/c03036240.g4tx"
+hair = "#D89F33"
+face = "#FFE1B1"
+iris = "#5F94A5"
+skin = "#FFE1B1"

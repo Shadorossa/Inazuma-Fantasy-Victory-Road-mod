@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170150"  # Kieran Knavenly
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "kieran_knavenly"  # Kieran Knavenly
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who01010 = 20  # Swallow Counter
+who01020 = 30  # Black Tide Ride
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xE02D6F3A  # DF/GK · forest
+id = "c11170150"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa das Testemunhas[C]\\nPor cada colega de Flo
 description.ja = "[CPASSIVE01]証人の霧[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]证人迷雾[C]\\n场上每有1名林属性的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]證人迷霧[C]\\n場上每有1名林屬性的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170150"
+head = "_face/11_VICTORY/c11170150/c11170150.g4tx"
+hair = "#725863"
+face = "#FECBB8"
+iris = "#1F3984"
+skin = "#FDCBB8"

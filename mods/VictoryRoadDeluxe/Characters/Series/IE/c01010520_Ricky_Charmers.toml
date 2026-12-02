@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010520"  # Ricky Charmers
-moves = [
-  { move = 0x06130797, level = 9 },                         # Rolling Kick
-  { move = 0x5049A011, level = 14 },                        # Spinning Shot
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-]
+id = "ricky_charmers"  # Ricky Charmers
+
+[edit.moves]
+whs00150 = 9  # Rolling Kick
+whs00130 = 14  # Spinning Shot
+who00160 = 30  # Afterimage
+whs00320 = 38  # Back Tornado
 
 [[edit.cards]]
-id = 0x20D377BA  # FW/MF · forest
+id = "c01010520"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada ambiciosa da floresta[C]\\nAo ganhar um 
 description.ja = "[CPASSIVE01]森の野心的な暴走[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森之野心狂奔[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森之野心狂奔[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010520"
+head = "_face/01_IE1/c01010520/c01010520.g4tx"
+hair = "#345B49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

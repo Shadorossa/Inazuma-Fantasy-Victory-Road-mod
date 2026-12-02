@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090120"  # Rowland Brightwood
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x1A868BED, level = 30 },                        # Clone Defence
-  { move = 0x0710C61E, level = 38 },                        # Perimeter Zone
-]
+id = "rowland_brightwood"  # Rowland Brightwood
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00090 = 20  # Shadow Stitch
+whd00250 = 30  # Clone Defence
+whd00440 = 38  # Perimeter Zone
 
 [[edit.cards]]
-id = 0xDB009439  # DF/FW · forest
+id = "c11090120"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Floresta de clones[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]分身の森[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]分身之森[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]分身之森[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090120"
+head = "_face/11_VICTORY/c11090120/c11090120.g4tx"
+hair = "#524B45"
+face = "#FDC0A1"
+iris = "#292B28"
+skin = "#FCC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005350"  # Madison Cabinet
-moves = [
-  { move = 0xC0FD6AFB, level = 15 },                        # Fireball Head
-  { move = 0xA6D711A6, level = 42 },                        # Full Power Shield
-  { move = 0x47657634, level = 52 },                        # Flame Breath
-  { move = 0x8FBCFC3C, level = 56 },                        # Blazing Knuckle
-]
+id = "madison_cabinet"  # Madison Cabinet
+
+[edit.moves]
+whk00260 = 15  # Fireball Head
+whk00120 = 42  # Full Power Shield
+whk00290 = 52  # Flame Breath
+whk00210 = 56  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x61A1444D  # GK/DF · fire
+id = "c01005350"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira serena[C]\\nAo ganhar um duelo: tensão g
 description.ja = "[CPASSIVE01]静かな防壁[C]\\nデュエル勝利時：獲得テンション[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]沉静屏障[C]\\n赢得对决时：获得的气势[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]沉靜屏障[C]\\n贏得對決時：獲得的氣勢[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005350"
+head = "_face/01_IE1/c01005350/c01005350.g4tx"
+hair = "#A7310B"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

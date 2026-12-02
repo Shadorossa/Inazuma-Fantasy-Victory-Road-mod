@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014390"  # Turner Newleaf
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0xBBA44137, level = 19 },                        # Great Wall
-  { move = 0x62BE692D, level = 39 },                        # Whirlwind Force
-  { move = 0x3C843987, level = 56 },                        # Flurry Dash
-]
+id = "turner_newleaf"  # Turner Newleaf
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whd00890 = 19  # Great Wall
+whd00500 = 39  # Whirlwind Force
+who00020 = 56  # Flurry Dash
 
 [[edit.cards]]
-id = 0x1AF06A33  # DF/MF · wind
+id = "c04014390"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014390"
+head = "_face/04_GO1/c04014390/c04014390.g4tx"
+hair = "#6C7F79"
+face = "#C9966B"
+iris = "#2C2D31"
+skin = "#C9966B"

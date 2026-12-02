@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031450"  # A'kra
-moves = [
-  { move = 0xDE8F72FA, level = 8 },                         # Under Miner
-  { move = 0xCABBA212, level = 30 },                        # Menacing Glare
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-  { move = 0x0E8FA384, level = 51 },                        # Warsaw
-]
+id = "a_kra"  # A'kra
+
+[edit.moves]
+whd01300 = 8  # Under Miner
+who01150 = 30  # Menacing Glare
+whd00660 = 38  # Rolling Slide
+whd01290 = 51  # Warsaw
 
 [[edit.cards]]
-id = 0x698B81C1  # DF/MF · fire
+id = "c06031450"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olhar ameaçador[C]\\nPoder de [CPASSIVE01]drible[
 description.ja = "[CPASSIVE01]威圧の眼差し[C]\\n3m以内の相手の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]威胁的目光[C]\\n3米内对手的[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]威脅的目光[C]\\n3米內對手的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031450"
+head = "_face/06_GO3/c06031450/c06031450.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = "#0F0F0F"
+skin = "#C77454"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002120"  # Karl Blue
-moves = [
-  { move = 0x427719AC, level = 9 },                         # Gale Dash
-  { move = 0x0F703132, level = 20 },                        # Black Magic
-  { move = 0xACAC21CE, level = 37 },                        # Fake Ball
-  { move = 0x55C71D2A, level = 53 },                        # About Face
-]
+id = "karl_blue"  # Karl Blue
+
+[edit.moves]
+who00270 = 9  # Gale Dash
+who00100 = 20  # Black Magic
+whd00080 = 37  # Fake Ball
+whd00220 = 53  # About Face
 
 [[edit.cards]]
-id = 0xB0B33E5D  # MF/DF · mountain
+id = "c01002120"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Passe da capitã[C]\\nQuando um colega «Capitão�
 description.ja = "[CPASSIVE01]主将のパス[C]\\n「キャプテン」の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]队长传球[C]\\n「队长」的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]隊長傳球[C]\\n「隊長」的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002120"
+head = "_face/01_IE1/c01002120/c01002120.g4tx"
+hair = "#805022"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

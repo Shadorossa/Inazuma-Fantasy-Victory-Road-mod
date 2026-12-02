@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014680"  # Wyther Longfeys
-moves = [
-  { move = 0x5DA7EA06, level = 16 },                        # Boomerang Bluff
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x17110E3B, level = 37 },                        # Jumbo Sandwich
-  { move = 0xA9E3374B, level = 46 },                        # Cyclone Sprint
-]
+id = "wyther_longfeys"  # Wyther Longfeys
+
+[edit.moves]
+who00760 = 16  # Boomerang Bluff
+whd00900 = 30  # Mystic Mist
+whd00850 = 37  # Jumbo Sandwich
+whd00780 = 46  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x05209999  # DF/MF · forest
+id = "c04014680"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014680"
+head = "_face/04_GO1/c04014680/c04014680.g4tx"
+hair = "#677390"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

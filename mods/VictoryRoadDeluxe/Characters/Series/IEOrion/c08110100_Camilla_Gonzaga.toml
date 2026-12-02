@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110100"  # Camilla Gonzaga
-moves = [
-  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-]
+id = "camilla_gonzaga"  # Camilla Gonzaga
+
+[edit.moves]
+whs00190 = 1  # Spiral Shot
+whs03030 = 13  # Off-Balance Pisa Kick
+whd00660 = 20  # Rolling Slide
+whd00790 = 30  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x4B282B92  # DF/GK · wind
+id = "c08110100"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Juramento da guarda[C]\\nPoder de [CPASSIVE01]bloq
 description.ja = "[CPASSIVE01]近衛の誓い[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]卫队誓言[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]衛隊誓言[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110100"
+head = "_face/08_ORION/c08110100/c08110100.g4tx"
+hair = "#386FA7"
+face = "#FDC7A1"
+iris = "#2D5F76"
+skin = "#FDC7A1"

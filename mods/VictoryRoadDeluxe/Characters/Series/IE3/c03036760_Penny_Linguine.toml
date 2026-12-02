@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036760"  # Penny Linguine
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x132416F6, level = 30 },                        # Dog Run
-  { move = 0x166B0073, level = 33 },                        # Super Armadillo
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "penny_linguine"  # Penny Linguine
+
+[edit.moves]
+who00300 = 13  # Double Touch
+who00610 = 30  # Dog Run
+who00110 = 33  # Super Armadillo
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x8F0F7B45  # MF/GK · fire
+id = "c03036760"  # MF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 248, technique = 248, pressure = 230, physical = 167, intelligence = 250, agility = 193, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tática da brasa[C]\\nQuando um colega «Cérebro�
 description.ja = "[CPASSIVE01]熾火の戦術[C]\\n「頭脳派」の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之战术[C]\\n「智将」的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之戰術[C]\\n「智將」的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036760"
+head = "_face/03_IE3/c03036760/c03036760.g4tx"
+hair = "#82684D"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007950"  # Zane Laughead
-moves = [
-  { move = 0x41F3CDC2, level = 22 },                        # Scorching Tackle
-  { move = 0x7A67325B, level = 35 },                        # Flame Dance
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-  { move = 0x316A7390, level = 49 },                        # Land Dragon
-]
+id = "zane_laughead"  # Zane Laughead
+
+[edit.moves]
+who00070 = 22  # Scorching Tackle
+whd00410 = 35  # Flame Dance
+whs01180 = 38  # Fireball Screw
+whs00670 = 49  # Land Dragon
 
 [[edit.cards]]
-id = 0xC63F0910  # MF/FW · wind
+id = "c01007950"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 213, technique = 188, pressure = 244, physical = 207, intelligence = 225, agility = 215, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça certeira[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]的確な鎧[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精确铠甲[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精確鎧甲[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007950"
+head = "_face/01_IE1/c01007950/c01007950.g4tx"
+hair = "#B89B9D"
+face = "#EFCE9B"
+iris = "#4C5E72"
+skin = "#EFCE9B"

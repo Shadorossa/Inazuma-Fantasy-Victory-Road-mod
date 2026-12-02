@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015370"  # Reggie Alldark
-moves = [
-  { move = 0x79E3E635, level = 19 },                        # Racing Flame
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0x585098FC, level = 44 },                        # Slice and Dice
-]
+id = "reggie_alldark"  # Reggie Alldark
+
+[edit.moves]
+whd00610 = 19  # Racing Flame
+who00530 = 30  # Wind God's Dance
+who00780 = 39  # Blast Mine
+whd00820 = 44  # Slice and Dice
 
 [[edit.cards]]
-id = 0x3CCF20D8  # MF/DF · fire
+id = "c04015370"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra da presa[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]牙の影[C]\\nピッチ上の[CPASSIVE01]デモンズホーン[C]の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]獠牙之影[C]\\n场上每有1名[CPASSIVE01]恶魔之角[C]的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獠牙之影[C]\\n場上每有1名[CPASSIVE01]惡魔之角[C]的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015370"
+head = "_face/04_GO1/c04015370/c04015370.g4tx"
+hair = "#A42D41"
+face = "#DBC6A9"
+iris = ""
+skin = "#DAC6A8"

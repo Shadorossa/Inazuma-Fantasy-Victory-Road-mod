@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014580"  # Perpetua Naim
-moves = [
-  { move = 0x2E7B2B84, level = 5 },                         # Thief's Eye
-  { move = 0x0BFD4D80, level = 24 },                        # Grand Slam
-  { move = 0xD3A09353, level = 24 },                        # Hoopsie-Daisy
-  { move = 0xE3D04F88, level = 56 },                        # Jackknife
-]
+id = "perpetua_naim"  # Perpetua Naim
+
+[edit.moves]
+whd00770 = 5  # Thief's Eye
+who00700 = 24  # Grand Slam
+who01140 = 24  # Hoopsie-Daisy
+who01260 = 56  # Jackknife
 
 [[edit.cards]]
-id = 0x076627C0  # MF/DF · wind
+id = "c04014580"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014580"
+head = "_face/04_GO1/c04014580/c04014580.g4tx"
+hair = "#674F73"
+face = "#F8C89A"
+iris = "#641E15"
+skin = "#F8C89A"

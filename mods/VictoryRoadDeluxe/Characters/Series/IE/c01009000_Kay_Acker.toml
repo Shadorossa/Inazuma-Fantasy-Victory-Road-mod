@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009000"  # Kay Acker
-moves = [
-  { move = 0x332CCDC9, level = 18 },                        # Heel Kick
-  { move = 0x3EC287DE, level = 29 },                        # Bubble Gum
-  { move = 0x132416F6, level = 43 },                        # Dog Run
-  { move = 0x3A4FFB6C, level = 53 },                        # The Ikaros
-]
+id = "kay_acker"  # Kay Acker
+
+[edit.moves]
+whs00570 = 18  # Heel Kick
+who00320 = 29  # Bubble Gum
+who00610 = 43  # Dog Run
+who00520 = 53  # The Ikaros
 
 [[edit.cards]]
-id = 0x5446B1E9  # FW/MF · wind
+id = "c01009000"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 221, technique = 185, pressure = 204, physical = 234, intelligence = 185, agility = 209, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Unhada faminta[C]\\nCom um colega da sua própria 
 description.ja = "[CPASSIVE01]飢えた爪撃[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]饥渴爪击[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]飢渴爪擊[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009000"
+head = "_face/01_IE1/c01009000/c01009000.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

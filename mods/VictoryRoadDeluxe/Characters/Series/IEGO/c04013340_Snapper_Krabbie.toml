@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013340"  # Snapper Krabbie
-moves = [
-  { move = 0xC636A810, level = 8 },                         # Combustion Catch
-  { move = 0x58B5859E, level = 16 },                        # Whip Crack
-  { move = 0xFD9FAF08, level = 26 },                        # Twist 'n' Clout
-  { move = 0x536C5E5D, level = 34 },                        # Volcano Head
-]
+id = "snapper_krabbie"  # Snapper Krabbie
+
+[edit.moves]
+whk00760 = 8  # Combustion Catch
+whk00780 = 16  # Whip Crack
+whk01190 = 26  # Twist 'n' Clout
+whk01250 = 34  # Volcano Head
 
 [[edit.cards]]
-id = 0x32892CC7  # GK/MF · fire
+id = "c04013340"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 203, technique = 194, pressure = 158, physical = 281, intelligence = 163, agility = 235, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013340"
+head = "_face/04_GO1/c04013340/c04013340.g4tx"
+hair = "#EC7F87"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

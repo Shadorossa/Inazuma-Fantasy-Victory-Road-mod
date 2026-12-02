@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001740"  # Jean Darc
-moves = [
-  { move = 0x141046AB, level = 25 },                        # Overnight Fortress
-  { move = 0x737DCB3F, level = 35 },                        # Pancake Defence
-  { move = 0x0E8FA384, level = 35 },                        # Warsaw
-  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
-]
+id = "jean_darc"  # Jean Darc
+
+[edit.moves]
+whd01080 = 25  # Overnight Fortress
+whd00810 = 35  # Pancake Defence
+whd01290 = 35  # Warsaw
+whd00830 = 52  # Pincer Pinch
 
 [[edit.cards]]
-id = 0xA2E96520  # DF/MF · forest
+id = "c04001740"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 177, technique = 158, pressure = 255, physical = 207, intelligence = 243, agility = 198, freedom = 230 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Donzela de ferro[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]鉄の乙女[C]\\nDFの[CPASSIVE01]月山国光中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]铁处女[C]\\n所有后卫的[CPASSIVE01]月山国光[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]鐵處女[C]\\n所有後衛的[CPASSIVE01]月山國光[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001740"
+head = "_face/04_GO1/c04001740/c04001740.g4tx"
+hair = "#B16452"
+face = "#F8C89A"
+iris = "#E7E97B"
+skin = "#F8C89A"

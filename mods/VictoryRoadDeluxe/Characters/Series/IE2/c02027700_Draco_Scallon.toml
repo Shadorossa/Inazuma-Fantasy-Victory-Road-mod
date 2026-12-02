@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027700"  # Draco Scallon
-moves = [
-  { move = 0x49529150, level = 16 },                        # Snake Shot
-  { move = 0x2CFC3E63, level = 24 },                        # Dragon Crash
-  { move = 0x166B0073, level = 29 },                        # Super Armadillo
-  { move = 0x1E0BF75F, level = 41 },                        # Mega Wall
-]
+id = "draco_scallon"  # Draco Scallon
+
+[edit.moves]
+whs00120 = 16  # Snake Shot
+whs00060 = 24  # Dragon Crash
+who00110 = 29  # Super Armadillo
+whd00450 = 41  # Mega Wall
 
 [[edit.cards]]
-id = 0xFAFE99A2  # FW/MF · wind
+id = "c02027700"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 262, technique = 238, pressure = 180, physical = 166, intelligence = 197, agility = 165, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chicotada de rajada[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]突風の鞭打ち[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]阵风鞭击[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]陣風鞭擊[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027700"
+head = "_face/02_IE2/c02027700/c02027700.g4tx"
+hair = "#6A3905"
+face = "#88B4A5"
+iris = "#362E2B"
+skin = "#88B4A5"

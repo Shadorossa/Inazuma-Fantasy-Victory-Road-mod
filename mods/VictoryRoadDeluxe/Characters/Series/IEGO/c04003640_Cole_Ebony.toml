@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003640"  # Cole Ebony
-moves = [
-  { move = 0xA2BF7076, level = 11 },                        # Side Swipe
-  { move = 0x0C08B663, level = 21 },                        # Doom Dive Drive
-  { move = 0x93885A64, level = 48 },                        # Fire Drill
-  { move = 0xD0A1DBC3, level = 56 },                        # Bungee Ball Burst
-]
+id = "cole_ebony"  # Cole Ebony
+
+[edit.moves]
+whd00880 = 11  # Side Swipe
+whs01580 = 21  # Doom Dive Drive
+whd01070 = 48  # Fire Drill
+who00990 = 56  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x0922C79C  # DF/MF · fire
+id = "c04003640"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 180, technique = 240, pressure = 267, physical = 213, intelligence = 271, agility = 181, freedom = 351 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento sereno[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]落ち着いた中継[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沉着接力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沉著接力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003640"
+head = "_face/04_GO1/c04003640/c04003640.g4tx"
+hair = "#BA5042"
+face = "#ECB990"
+iris = "#2B201C"
+skin = "#ECB990"

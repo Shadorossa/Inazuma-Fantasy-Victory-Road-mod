@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002150"  # Fritz Brisk
-moves = [
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0xF626F557, level = 19 },                        # Electric Impedance
-  { move = 0x4E9A9232, level = 23 },                        # Spinning Cut
-  { move = 0x768AB9C5, level = 46 },                        # Frosticle
-]
+id = "fritz_brisk"  # Fritz Brisk
+
+[edit.moves]
+whd00720 = 19  # Mystifying Mist
+whd01130 = 19  # Electric Impedance
+whd00130 = 23  # Spinning Cut
+who00750 = 46  # Frosticle
 
 [[edit.cards]]
-id = 0xADCA873D  # MF/DF · wind
+id = "c04002150"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 304, technique = 182, pressure = 196, physical = 177, intelligence = 279, agility = 155, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vento polar[C]\\nQuando alguém da sua equipa recu
 description.ja = "[CPASSIVE01]極地の風[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]极地之风[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]極地之風[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002150"
+head = "_face/04_GO1/c04002150/c04002150.g4tx"
+hair = "#FFE17E"
+face = "#F8C89A"
+iris = "#384E2A"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020270"  # Nobunaga Oda
-moves = [
-  { move = 0xB4C3946A, level = 11 },                        # Ephemeral Boost
-  { move = 0xADD8A52B, level = 30 },                        # Matchlock Bullet
-  { move = 0x64CDCFB9, level = 47 },                        # Rising Dragon
-  { move = 0xF5638A87, level = 77 },                        # Elemental Destroyer
-]
+id = "nobunaga_oda"  # Nobunaga Oda
+
+[edit.moves]
+whs02040 = 11  # Ephemeral Boost
+whs02050 = 30  # Matchlock Bullet
+who00840 = 47  # Rising Dragon
+whs01720 = 77  # Elemental Destroyer
 
 [[edit.cards]]
-id = 0xEB04CBB9  # FW/MF · forest
+id = "c05020270"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 319, control = 259, technique = 265, pressure = 188, physical = 151, intelligence = 224, agility = 201, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ambição compartilhada[C]\\nRemate [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]分かち合う野望[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共同野望[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共同野望[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020270"
+head = "_face/05_GO2/c05020270/c05020270.g4tx"
+hair = "#494039"
+face = "#FFE1B2"
+iris = "#E22A29"
+skin = "#FFE1B2"

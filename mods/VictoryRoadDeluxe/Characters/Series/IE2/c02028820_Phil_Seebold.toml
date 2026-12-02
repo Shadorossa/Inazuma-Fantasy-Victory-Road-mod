@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028820"  # Phil Seebold
-moves = [
-  { move = 0x33ED6677, level = 15 },                        # Doppelganger
-  { move = 0x592A96B4, level = 25 },                        # Afterimage
-  { move = 0x79224D8B, level = 32 },                        # Freeze Shot
-  { move = 0x121A2FFE, level = 43 },                        # Mirage Shot
-]
+id = "phil_seebold"  # Phil Seebold
 VRFW.MoveGrades = [
   { Move = 0x33ED6677, Grade = 1 },                         # Doppelganger
 ]
 
+[edit.moves]
+whd00160 = 15  # Doppelganger
+who00160 = 25  # Afterimage
+whs00200 = 32  # Freeze Shot
+whs01190 = 43  # Mirage Shot
+
 [[edit.cards]]
-id = 0x9BF7AC4B  # FW/MF · wind
+id = "c02028820"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 259, technique = 240, pressure = 186, physical = 163, intelligence = 205, agility = 173, freedom = 279 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Lampejo do cata-vento[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]風見鶏の輝き[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]风向标光芒[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]風向標光芒[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028820"
+head = "_face/02_IE2/c02028820/c02028820.g4tx"
+hair = "#7F6574"
+face = "#FABC71"
+iris = "#923E44"
+skin = "#FABC71"

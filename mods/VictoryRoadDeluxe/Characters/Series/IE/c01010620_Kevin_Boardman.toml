@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010620"  # Kevin Boardman
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xE9968761, level = 18 },                        # Rocket Kobushi
-  { move = 0xDBA0E5E3, level = 45 },                        # Gigant Wall
-  { move = 0xDA628FD4, level = 48 },                        # Sliding Goal
-]
+id = "kevin_boardman"  # Kevin Boardman
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00150 = 18  # Rocket Kobushi
+whk00170 = 45  # Gigant Wall
+whk00070 = 48  # Sliding Goal
 
 [[edit.cards]]
-id = 0x2295C9E3  # GK/MF · wind
+id = "c01010620"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 112, control = 262, technique = 277, pressure = 139, physical = 236, intelligence = 217, agility = 205, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último trecho[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後の局面[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后阶段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後階段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010620"
+head = "_face/01_IE1/c01010620/c01010620.g4tx"
+hair = "#947D49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

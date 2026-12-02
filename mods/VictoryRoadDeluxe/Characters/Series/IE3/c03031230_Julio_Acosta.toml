@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031230"  # Julio Acosta
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0xB13A6C3D, level = 15 },                        # Zigzag Flame
-  { move = 0x41F3CDC2, level = 37 },                        # Scorching Tackle
-  { move = 0xAD6E4BF9, level = 55 },                        # Harvest
-]
+id = "julio_acosta"  # Julio Acosta
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+whd00690 = 15  # Zigzag Flame
+who00070 = 37  # Scorching Tackle
+whd00180 = 55  # Harvest
 
 [[edit.cards]]
-id = 0x69647552  # DF/MF · forest
+id = "c03031230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Colheita do pampa[C]\\nCom um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]パンパの収穫[C]\\n[CPASSIVE01]ジ・エンパイア[C]の味方がピッチにいる間：\\nプレッシャー[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]潘帕斯的收获[C]\\n场上有[CPASSIVE01]南美王者[C]的队友时：压迫[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]潘帕斯的收穫[C]\\n場上有[CPASSIVE01]南美王者[C]的隊友時：壓迫[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031230"
+head = "_face/03_IE3/c03031230/c03031230.g4tx"
+hair = "#DB7A2B"
+face = "#F0B77D"
+iris = "#CC8E61"
+skin = "#F0B77D"

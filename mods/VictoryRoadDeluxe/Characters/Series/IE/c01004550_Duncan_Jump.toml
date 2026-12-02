@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004550"  # Duncan Jump
-moves = [
-  { move = 0x3069B219, level = 12 },                        # Super Sumo Stomp
-  { move = 0x6B1CF436, level = 20 },                        # Bewildered
-  { move = 0xAC6D8A70, level = 30 },                        # Rainbow Arc
-  { move = 0x2296A01A, level = 40 },                        # Southern Cross
-]
+id = "duncan_jump"  # Duncan Jump
+
+[edit.moves]
+whd00360 = 12  # Super Sumo Stomp
+who00140 = 20  # Bewildered
+whs00490 = 30  # Rainbow Arc
+who00430 = 40  # Southern Cross
 
 [[edit.cards]]
-id = 0xDD905F9A  # DF/MF · fire
+id = "c01004550"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Investida sólida[C]\\nSe estiver a perder: poder 
 description.ja = "[CPASSIVE01]堅牢な突進[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]坚实冲锋[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]堅實衝鋒[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004550"
+head = "_face/01_IE1/c01004550/c01004550.g4tx"
+hair = "#605168"
+face = "#E7B06F"
+iris = "#D3C10F"
+skin = "#E7B06F"

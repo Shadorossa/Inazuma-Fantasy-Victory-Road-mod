@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031150"  # Amaranto Rubino
-moves = [
-  { move = 0x18019E0A, level = 1 },                         # Double Grenade
-  { move = 0x71831119, level = 15 },                        # Foul Offence 2
-  { move = 0x06130797, level = 33 },                        # Rolling Kick
-  { move = 0x30A819A7, level = 50 },                        # Twin Boost F
-]
+id = "amaranto_rubino"  # Amaranto Rubino
+
+[edit.moves]
+whs00540 = 1  # Double Grenade
+who00350 = 15  # Foul Offence 2
+whs00150 = 33  # Rolling Kick
+whs00770 = 50  # Twin Boost F
 
 [[edit.cards]]
-id = 0x3D786C8D  # MF/FW · fire
+id = "c03031150"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 188, technique = 150, pressure = 238, physical = 163, intelligence = 197, agility = 224, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rubi amaranto[C]\\nRemate [CPASSIVE01]+8%[C] para 
 description.ja = "[CPASSIVE01]アマランスのルビー[C]\\n[CPASSIVE01]チームＫ[C]の味方全員のキック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]苋紫红宝石[C]\\n所有[CPASSIVE01]K小队[C]的队友的踢力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]莧紫紅寶石[C]\\n所有[CPASSIVE01]K小隊[C]的隊友的踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031150"
+head = "_face/03_IE3/c03031150/c03031150.g4tx"
+hair = "#A02C2C"
+face = "#F1B67B"
+iris = "#575F66"
+skin = "#F1B67A"

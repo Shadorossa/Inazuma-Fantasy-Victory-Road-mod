@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033220"  # Hastar Savitar
+id = "hastar_savitar"  # Hastar Savitar
 moves = [
-  { move = 0x1656F8F2, level = 10 },                        # Psychic Lift
-  { move = 0x39CB2F02, level = 28 },                        # Dragster
-  { move = 0x64485347, level = 30 },                        # Psi Arrow
-  { move = 0xAA67E325, level = 39 },                        # Desert Blast
+  { move = "whd01380", level = 10 },                        # Psychic Lift
+  { move = "who00720", level = 28 },                        # Dragster
+  { move = "who01290", level = 30 },                        # Psi Arrow
+  { move = "whd00580", level = 39 },                        # Desert Blast
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEA6EC8EC, level = 20 },                        # wsd000370
+  { move = "wsd000370", level = 20 },                        # wsd000370
 ]
 
 [[edit.cards]]
-id = 0x884EA33F  # DF/MF · wind
+id = "c06033220"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Levitação[C]\\nPor cada colega de Vento em campo
 description.ja = "[CPASSIVE01]浮遊[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]悬浮[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]懸浮[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033220"
+head = "_face/06_GO3/c06033220/c06033220.g4tx"
+hair = "#88B4A5"
+face = "#88B4A5"
+iris = "#4D3436"
+skin = "#88B4A5"

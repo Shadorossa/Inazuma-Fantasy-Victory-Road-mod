@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036370"  # Thor Nado
-moves = [
-  { move = 0x5B3151F0, level = 7 },                         # Nitro Slap
-  { move = 0x8917BF4B, level = 37 },                        # Willy-Willy
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x7C1494CF, level = 53 },                        # Tornado Tunnel
-]
+id = "thor_nado"  # Thor Nado
+
+[edit.moves]
+whk00580 = 7  # Nitro Slap
+whd01260 = 37  # Willy-Willy
+whk00890 = 38  # Bridge to Nowhere
+who00950 = 53  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xC325CD7F  # GK/MF · wind
+id = "c06036370"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 196, technique = 201, pressure = 215, physical = 213, intelligence = 209, agility = 266, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pés leves[C]\\nVelocidade de movimento [CPASSIVE0
 description.ja = "[CPASSIVE01]軽やかな足[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈步伐[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈步伐[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036370"
+head = "_face/06_GO3/c06036370/c06036370.g4tx"
+hair = "#8388CA"
+face = "#B7DCE5"
+iris = ""
+skin = "#B7DCE5"

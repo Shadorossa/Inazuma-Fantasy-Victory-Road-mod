@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010360"  # Harriet Bunne
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x6B1CF436, level = 12 },                        # Bewildered
-  { move = 0x54C4DCA3, level = 27 },                        # Butterfly Trance
-  { move = 0x0D0B77EA, level = 53 },                        # Floral Fiesta
-]
+id = "harriet_bunne"  # Harriet Bunne
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+who00140 = 12  # Bewildered
+whs00730 = 27  # Butterfly Trance
+whd01090 = 53  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x120AE1AB  # FW/MF · forest
+id = "c04010360"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010360"
+head = "_face/04_GO1/c04010360/c04010360.g4tx"
+hair = "#B8AB72"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

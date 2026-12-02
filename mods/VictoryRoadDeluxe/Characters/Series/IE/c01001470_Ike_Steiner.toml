@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001470"  # Ike Steiner
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0xDD365E15, level = 1 },                         # Mole Shuffle
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-]
+id = "ike_steiner"  # Ike Steiner
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+who00390 = 1  # Mole Shuffle
+whs00300 = 1  # Shine Drive
+whd00070 = 1  # Cyclone
 
 [[edit.cards]]
-id = 0xD9BAA71D  # MF/DF · forest
+id = "c01001470"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 95, control = 261, technique = 279, pressure = 254, physical = 180, intelligence = 301, agility = 211, freedom = 213 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sulco duplo[C]\\nCom um colega com [CR]Finta Toupe
 description.ja = "[CPASSIVE01]二重の畝[C]\\n[CR]モグラフェイント[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]双重垄沟[C]\\n场上有持有[CR]鼹鼠遁地[C]的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]雙重壟溝[C]\\n場上有持有[CR]鼴鼠遁地[C]的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001470"
+head = "_face/01_IE1/c01001470/c01001470.g4tx"
+hair = "#826859"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

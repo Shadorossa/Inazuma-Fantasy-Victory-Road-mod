@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030460"  # Yusuf Massoud
-moves = [
-  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
-  { move = 0x695A4A6F, level = 7 },                         # Magic
-  { move = 0x7B64F3D2, level = 28 },                        # Hawk Shot
-  { move = 0x43B5739B, level = 48 },                        # Lightning Bolt
-]
+id = "yusuf_massoud"  # Yusuf Massoud
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+who00240 = 7  # Magic
+whs00100 = 28  # Hawk Shot
+who00370 = 48  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xA8229AC0  # MF/FW · wind
+id = "c03030460"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 247, technique = 266, pressure = 184, physical = 224, intelligence = 235, agility = 193, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Voo do falcão[C]\\nAo fazer um sprint:\\npoder de
 description.ja = "[CPASSIVE01]ハヤブサの飛翔[C]\\nダッシュ時：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猎鹰飞翔[C]\\n冲刺时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獵鷹飛翔[C]\\n衝刺時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030460"
+head = "_face/03_IE3/c03030460/c03030460.g4tx"
+hair = "#657188"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

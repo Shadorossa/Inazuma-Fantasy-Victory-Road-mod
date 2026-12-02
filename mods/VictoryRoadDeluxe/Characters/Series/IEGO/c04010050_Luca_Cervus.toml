@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010050"  # Luca Cervus
-moves = [
-  { move = 0x457EB170, level = 5 },                         # Pyrokinetic
-  { move = 0xCABBA212, level = 18 },                        # Menacing Glare
-  { move = 0x414BA9BD, level = 36 },                        # Pincer Pinch
-  { move = 0xC6978232, level = 44 },                        # Dinosaur Roar
-]
+id = "luca_cervus"  # Luca Cervus
+
+[edit.moves]
+who00670 = 5  # Pyrokinetic
+who01150 = 18  # Menacing Glare
+whd00830 = 36  # Pincer Pinch
+whs01600 = 44  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0x3B610C31  # FW/MF · mountain
+id = "c04010050"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 248, technique = 221, pressure = 188, physical = 197, intelligence = 184, agility = 171, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010050"
+head = "_face/04_GO1/c04010050/c04010050.g4tx"
+hair = "#A7B0BD"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

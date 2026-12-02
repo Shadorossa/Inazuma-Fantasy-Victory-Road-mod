@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004310"  # Turner Fortune
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 20 },                        # Foul Offence
-  { move = 0x71831119, level = 30 },                        # Foul Offence 2
-  { move = 0x0A3F27B7, level = 45 },                        # Foul Offence 3
-]
+id = "turner_fortune"  # Turner Fortune
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+who00210 = 20  # Foul Offence
+who00350 = 30  # Foul Offence 2
+who00600 = 45  # Foul Offence 3
 
 [[edit.cards]]
-id = 0xBD71E62C  # DF/MF · forest
+id = "c01004310"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fortaleza implacável[C]\\nPor cada colega «Mural
 description.ja = "[CPASSIVE01]容赦なき要害[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]无情要塞[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無情要塞[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004310"
+head = "_face/01_IE1/c01004310/c01004310.g4tx"
+hair = "#5F5A32"
+face = "#EFCE9B"
+iris = "#919175"
+skin = "#EFCE9B"

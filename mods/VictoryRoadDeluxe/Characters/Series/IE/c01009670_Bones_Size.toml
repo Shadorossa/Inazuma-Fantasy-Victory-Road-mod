@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009670"  # Bones Size
-moves = [
-  { move = 0x7CACF0B0, level = 16 },                        # Horn Train
-  { move = 0x0CF4E55C, level = 24 },                        # Double Touch
-  { move = 0x322F0C40, level = 37 },                        # Spider Web
-  { move = 0x1A868BED, level = 47 },                        # Clone Defence
-]
+id = "bones_size"  # Bones Size
+
+[edit.moves]
+whd00110 = 16  # Horn Train
+who00300 = 24  # Double Touch
+whd00060 = 37  # Spider Web
+whd00250 = 47  # Clone Defence
 
 [[edit.cards]]
-id = 0x1F8A5B9C  # DF/MF · forest
+id = "c01009670"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira robusta[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]屈強な防壁[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]强韧屏障[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]強韌屏障[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009670"
+head = "_face/01_IE1/c01009670/c01009670.g4tx"
+hair = "#355F49"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

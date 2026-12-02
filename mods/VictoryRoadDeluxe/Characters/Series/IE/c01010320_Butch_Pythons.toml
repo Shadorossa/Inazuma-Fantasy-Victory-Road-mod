@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010320"  # Butch Pythons
-moves = [
-  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
-  { move = 0x5E7E4775, level = 37 },                        # Table-Turner
-  { move = 0xA6D711A6, level = 40 },                        # Full Power Shield
-  { move = 0xDBA0E5E3, level = 56 },                        # Gigant Wall
-]
+id = "butch_pythons"  # Butch Pythons
+
+[edit.moves]
+whk00110 = 11  # Toughness Block
+whk00280 = 37  # Table-Turner
+whk00120 = 40  # Full Power Shield
+whk00170 = 56  # Gigant Wall
 
 [[edit.cards]]
-id = 0x245E0B08  # GK/DF · wind
+id = "c01010320"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça segura do ar[C]\\nAo ganhar um duelo: pod
 description.ja = "[CPASSIVE01]空の確かな鎧[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空之稳固铠甲[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空之穩固鎧甲[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010320"
+head = "_face/01_IE1/c01010320/c01010320.g4tx"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = "#497366"
+skin = "#E7B06F"

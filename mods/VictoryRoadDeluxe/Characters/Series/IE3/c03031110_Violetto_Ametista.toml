@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031110"  # Violetto Ametista
-moves = [
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0xB27F13ED, level = 20 },                        # Death Zone
-  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
-  { move = 0x1A472053, level = 42 },                        # Double Wrath Shot
-]
+id = "violetto_ametista"  # Violetto Ametista
+
+[edit.moves]
+who00420 = 1  # Meteor Shower
+whs00080 = 20  # Death Zone
+whs00770 = 30  # Twin Boost F
+whs00640 = 42  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0x5914A989  # FW/MF · wind
+id = "c03031110"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 282, technique = 273, pressure = 174, physical = 155, intelligence = 215, agility = 167, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ametista da chuva[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]雨のアメジスト[C]\\n[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]雨之紫水晶[C]\\n[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]雨之紫水晶[C]\\n[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031110"
+head = "_face/03_IE3/c03031110/c03031110.g4tx"
+hair = "#BEC9D3"
+face = "#FFE1B1"
+iris = "#267FA9"
+skin = "#FFE1B1"

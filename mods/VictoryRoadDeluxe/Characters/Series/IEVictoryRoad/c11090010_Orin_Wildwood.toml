@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090010"  # Orin Wildwood
-moves = [
-  { move = 0x4031A7F5, level = 13 },                        # Mole Fake
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "orin_wildwood"  # Orin Wildwood
+
+[edit.moves]
+who00170 = 13  # Mole Fake
+who00010 = 20  # Clone Faker
+whd00810 = 30  # Pancake Defence
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0xF1EFADCD  # MF/DF · mountain
+id = "c11090010"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raiz e copa[C]\\nPor cada aliado de [CPASSIVE01]Ni
 description.ja = "[CPASSIVE01]根と梢[C]\\nピッチ上の[CPASSIVE01]二戸川中[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]根与冠[C]\\n场上每有1名[CPASSIVE01]二户川中学[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]根與冠[C]\\n場上每有1名[CPASSIVE01]二戶川中學[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090010"
+head = "_face/11_VICTORY/c11090010/c11090010.g4tx"
+hair = "#2E6162"
+face = "#C38C77"
+iris = "#5A92B3"
+skin = "#C38C77"

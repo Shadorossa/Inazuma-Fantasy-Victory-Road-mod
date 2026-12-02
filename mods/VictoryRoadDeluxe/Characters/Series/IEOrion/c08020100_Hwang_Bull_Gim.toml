@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020100"  # Hwang Bull-gim
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x15EFD41D, level = 38 },                        # Dual Pass
-]
+id = "hwang_bull_gim"  # Hwang Bull-gim
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+who00220 = 20  # Dash Storm
+whd00610 = 30  # Racing Flame
+who00310 = 38  # Dual Pass
 
 [[edit.cards]]
-id = 0xC7D482E7  # DF/MF · wind
+id = "c08020100"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Redemoinho de chifres[C]\\nAo fazer um sprint:\\np
 description.ja = "[CPASSIVE01]角の旋風[C]\\nダッシュ時：[CR]サイクロン[C]の威力[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]犄角旋风[C]\\n冲刺时：[CR]龙卷封锁[C]的威力[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]犄角旋風[C]\\n衝刺時：[CR]龍捲封鎖[C]的威力[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020100"
+head = "_face/08_ORION/c08020100/c08020100.g4tx"
+hair = "#6E546F"
+face = "#FED4B4"
+iris = "#79663B"
+skin = "#FFD4B4"

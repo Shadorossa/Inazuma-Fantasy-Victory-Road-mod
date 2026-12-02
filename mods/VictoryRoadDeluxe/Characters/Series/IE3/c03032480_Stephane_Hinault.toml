@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032480"
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x4C1D87D5, level = 10 },                        # Bed of Roses
-  { move = 0x121A2FFE, level = 22 },                        # Mirage Shot
-  { move = 0x47380F29, level = 58 },                        # Echo Ball
-]
+id = "st_phane_hinault"
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whs00620 = 10  # Bed of Roses
+whs01190 = 22  # Mirage Shot
+who00570 = 58  # Echo Ball
 
 [[edit.cards]]
-id = 0x9CA87FC5  # MF/FW · fire
+id = "c03032480"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 277, technique = 300, pressure = 194, physical = 151, intelligence = 255, agility = 177, freedom = 386 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Miragem de salão[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]サロンの蜃気楼[C]\\n[CPASSIVE01]ローズグリフォン[C]の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]沙龙幻影[C]\\n[CPASSIVE01]玫瑰狮鹫[C]的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]沙龍幻影[C]\\n[CPASSIVE01]玫瑰葛利芬[C]的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032480"
+head = "_face/03_IE3/c03032480/c03032480.g4tx"
+hair = "#4D4441"
+face = "#FFE1B1"
+iris = "#3E6600"
+skin = "#FFE1B1"

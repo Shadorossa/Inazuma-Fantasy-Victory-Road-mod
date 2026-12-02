@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028510"  # Ough Cee
 moves = [
-  { move = 0xE35B59DB, level = 13 },                        # Twin Sun Smash
-  { move = 0x8A52C09B, level = 21 },                        # Doomsword Slash
-  { move = 0x98E76F75, level = 36 },                        # Rapid Fire
-  { move = 0x0B011EBF, level = 53 },                        # Fireball Screw
+  { move = "whs02120", level = 13 },                        # Twin Sun Smash
+  { move = "whs01470", level = 21 },                        # Doomsword Slash
+  { move = "whs02470", level = 36 },                        # Rapid Fire
+  { move = "whs01180", level = 53 },                        # Fireball Screw
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 43 },                        # wko00721
+  { move = "wko00721", level = 43 },                        # wko00721
 ]
 
 [[edit.cards]]
-id = 0x7DA55255  # FW/MF · fire
+id = "c05028510"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 274, technique = 208, pressure = 153, physical = 163, intelligence = 203, agility = 186, freedom = 355 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Espada da perdição[C]\\nCom um colega com mixima
 description.ja = "[CPASSIVE01]破滅の剣[C]\\nミキシマックスを持つの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]毁灭之剑[C]\\n场上有拥有混合最大化的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]毀滅之劍[C]\\n場上有擁有混合最大化的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028510"
+head = "_face/05_GO2/c05028510/c05028510.g4tx"
+hair = "#C0A4A0"
+face = "#F8E8CE"
+iris = ""
+skin = "#F6E5CB"

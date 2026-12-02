@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11801100"  # Sammy Igajima
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "sammy_igajima"  # Sammy Igajima
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+who00500 = 20  # Heel Drop
+who00600 = 30  # Foul Offence 3
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xB0C971C2  # MF/DF · fire
+id = "c11801100"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Dança ninja[C]\\nPor cada aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]忍者の舞[C]\\nピッチ上の[CPASSIVE01]戦国伊賀島中[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]忍者之舞[C]\\n场上每有1名[CPASSIVE01]战国伊贺岛[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]忍者之舞[C]\\n場上每有1名[CPASSIVE01]戰國伊賀島[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801100"
+head = "_face/11_VICTORY/c11801100/c11801100.g4tx"
+hair = "#888770"
+face = "#C19C72"
+iris = "#000000"
+skin = "#C19C72"

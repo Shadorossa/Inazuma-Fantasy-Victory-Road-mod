@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027790"  # Phil English
-moves = [
-  { move = 0x9349F1DA, level = 7 },                         # Zephyr Shot
-  { move = 0x8B90AAAC, level = 26 },                        # Fortissimo
-  { move = 0x016DEA27, level = 42 },                        # Accelerator Gears
-  { move = 0x8D5B6847, level = 55 },                        # Odin Sword
-]
+id = "phil_english"  # Phil English
+
+[edit.moves]
+whs01460 = 7  # Zephyr Shot
+whs01570 = 26  # Fortissimo
+whs02090 = 42  # Accelerator Gears
+whs01070 = 55  # Odin Sword
 
 [[edit.cards]]
-id = 0xEE9B1C65  # FW/MF · mountain
+id = "c05027790"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 247, technique = 239, pressure = 225, physical = 166, intelligence = 235, agility = 184, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Foco da montanha[C]\\nCom um colega «Velocista» 
 description.ja = "[CPASSIVE01]山の集中[C]\\n「スピードスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]山之专注[C]\\n场上有「速度型」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]山之專注[C]\\n場上有「速度型」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027790"
+head = "_face/05_GO2/c05027790/c05027790.g4tx"
+hair = "#B0AA88"
+face = "#F1B67C"
+iris = "#5A493F"
+skin = "#F1B67C"

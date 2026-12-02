@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030500"  # Zack Abdulla
-moves = [
-  { move = 0x121A2FFE, level = 1 },                         # Mirage Shot
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0x34256515, level = 20 },                        # Dynamite Shot
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-]
+id = "zack_abdulla"  # Zack Abdulla
 VRFW.MoveGrades = [
   { Move = 0x121A2FFE, Grade = 1 },                         # Mirage Shot
 ]
 
+[edit.moves]
+whs01190 = 1  # Mirage Shot
+whd00580 = 1  # Desert Blast
+whs00170 = 20  # Dynamite Shot
+who00220 = 20  # Dash Storm
+
 [[edit.cards]]
-id = 0xFFBA5771  # FW/DF · fire
+id = "c03030500"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 421, control = 231, technique = 197, pressure = 144, physical = 208, intelligence = 151, agility = 138, freedom = 251 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Dinamite do souk[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]スークのダイナマイト[C]\\n[CPASSIVE01]デザートライオン[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]集市炸药[C]\\n[CPASSIVE01]沙漠之狮[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]市集炸藥[C]\\n[CPASSIVE01]沙漠之獅[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030500"
+head = "_face/03_IE3/c03030500/c03030500.g4tx"
+hair = "#654D40"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

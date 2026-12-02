@@ -3,8 +3,8 @@ read_order = "Chronicle"
 # The Deluxe battle (difficulty row 10, options.toml [defaults.match_difficulty] HeroicaPlus): the rival of every
 # Chronicle game's row plays at Lv 100, and the row's own level sync (col 39) is Lv 100 too, so the command menu's
 # level ball shows 100; the rival's members have no level offset, so the difficulty list (the rounded-up average of
-# their levels) shows 100 too. The user's squad plays at Lv 100 by Framework/LevelSync/deluxe_battle.toml.
-schema = 2
+# their levels) shows 100 too. The user's squad plays at Lv 100 by the level sync embedded at the end of this file.
+schema = 3
 
 [[VRFW.LevelMap]]
 Name = "deluxe_battle"
@@ -20,3 +20,17 @@ LevelOffsets = false  # every rival player at exactly Lv 100 (the members' level
 RivalStats = "normal"
 Sync = 0
 Clones = true
+
+[[VRFW.LevelMap.embed]]
+type = "VRFW.Framework.LevelSync"
+read_order = "Chronicle"
+# The Deluxe battle: every player of the user's squad plays at Lv 100 (raised or lowered), with every move and the board
+# of his saved card (moves = "saved": no move is locked, the player plays however he wants). It covers every row
+# declared at Level 100 ([defaults.match_difficulty] HeroicaPlus in options.toml).
+schema = 1
+
+[[VRFW.LevelMap.embed.add]]
+id = "deluxe_battle_lv100"
+difficulty_level = 100
+level = 100
+moves = "saved"

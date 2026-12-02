@@ -1,25 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 # The armed form of the keshin Victoria (k002010), every body group through its look rows.
 language = "en"
 
 [[add]]
 id = "victoria_normal_armour"
-base = "c11600010"
+template = "c11600010"
 battle = false
-
-[add.base_row]
-id = 0xD3210ECD
-name = "evt_kvct02"
+row = "evt_kvct02"
 
 [add.new_model]
-id = 0xF5436393
+id = "evt_kvct02_model"
 from = "c11600010"
 [add.new_model.cells]
-clothes = 0xC899B447  # kvct02
+clothes = "kvct02"  # kvct02
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0xC2136B65
+id = "victoria_normal_armour_card"

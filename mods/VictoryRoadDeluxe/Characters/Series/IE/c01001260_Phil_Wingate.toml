@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001260"  # Phil Wingate
-moves = [
-  { move = 0x592A96B4, level = 1 },                         # Afterimage
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x5781A373, level = 37 },                        # Hurricane Arrows
-  { move = 0xC21AFE80, level = 75 },                        # Whirlwind Drop
-]
+id = "phil_wingate"  # Phil Wingate
+
+[edit.moves]
+who00160 = 1  # Afterimage
+whd00060 = 1  # Spider Web
+whd00120 = 37  # Hurricane Arrows
+whs01000 = 75  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0xC42CEAEE  # MF/DF · mountain
+id = "c01001260"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Clã Fuuma[C]\\nPor cada colega da sua saga em cam
 description.ja = "[CPASSIVE01]風魔の一族[C]\\nピッチ上の同じシリーズの味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风魔一族[C]\\n场上每有1名同系列的队友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風魔一族[C]\\n場上每有1名同系列的隊友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001260"
+head = "_face/01_IE1/c01001260/c01001260.g4tx"
+hair = "#484830"
+face = "#E5B577"
+iris = ""
+skin = "#E5B577"

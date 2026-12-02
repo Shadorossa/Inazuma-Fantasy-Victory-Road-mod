@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009030"  # Sage Wisdom
-moves = [
-  { move = 0x2EBA803A, level = 13 },                        # Dirt Ball
-  { move = 0x53CD747F, level = 24 },                        # Tarzan Kick
-  { move = 0xC7A9BB3A, level = 37 },                        # Whirlwind Cut
-  { move = 0xC21AFE80, level = 43 },                        # Whirlwind Drop
-]
+id = "sage_wisdom"  # Sage Wisdom
+
+[edit.moves]
+whs00360 = 13  # Dirt Ball
+whs00330 = 24  # Tarzan Kick
+who00180 = 37  # Whirlwind Cut
+whs01000 = 43  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0x7F6BE22A  # MF/FW · mountain
+id = "c01009030"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 259, technique = 265, pressure = 185, physical = 176, intelligence = 225, agility = 186, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Finta versátil[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]万能のフェイント[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]万能假动作[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]萬能假動作[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009030"
+head = "_face/01_IE1/c01009030/c01009030.g4tx"
+hair = "#7D5219"
+face = "#E9AF72"
+iris = ""
+skin = "#E9AF72"

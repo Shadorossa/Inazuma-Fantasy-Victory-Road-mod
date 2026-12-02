@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040150"  # Dane Upchurch
-moves = [
-  { move = 0x5506B694, level = 13 },                        # Utter Gutsiness Club
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0xC6978232, level = 30 },                        # Dinosaur Roar
-]
+id = "dane_upchurch"  # Dane Upchurch
+
+[edit.moves]
+whs00630 = 13  # Utter Gutsiness Club
+whd00260 = 20  # Circus Block
+whd00620 = 30  # Iron Wall
+whs01600 = 30  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0xC3ABF3EB  # FW/DF · mountain
+id = "c07040150"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 244, technique = 228, pressure = 193, physical = 197, intelligence = 201, agility = 197, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Caçador de dinossauros[C]\\nAo ganhar um duelo: p
 description.ja = "[CPASSIVE01]恐竜ハンター[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]恐龙猎人[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]恐龍獵人[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040150"
+head = "_face/07_ARES/c07040150/c07040150.g4tx"
+hair = "#EDEDE1"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

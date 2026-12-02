@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003490"  # Art Pendragon
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xF14FDC17, level = 12 },                        # Shot Pocket
-  { move = 0xC0FD6AFB, level = 18 },                        # Fireball Head
-  { move = 0x5B3151F0, level = 38 },                        # Nitro Slap
-]
+id = "art_pendragon"  # Art Pendragon
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00040 = 12  # Shot Pocket
+whk00260 = 18  # Fireball Head
+whk00580 = 38  # Nitro Slap
 
 [[edit.cards]]
-id = 0xED304218  # GK/FW · wind
+id = "c01003490"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerca intransponível[C]\\nQuando um colega ganha 
 description.ja = "[CPASSIVE01]越えられぬ柵[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]难越栅栏[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]難越柵欄[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003490"
+head = "_face/01_IE1/c01003490/c01003490.g4tx"
+hair = "#947D47"
+face = "#C1975D"
+iris = "#DC8737"
+skin = "#C1975D"

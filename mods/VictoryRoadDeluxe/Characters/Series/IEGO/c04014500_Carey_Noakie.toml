@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014500"  # Carey Noakie
-moves = [
-  { move = 0x5DA7EA06, level = 6 },                         # Boomerang Bluff
-  { move = 0x7F15DC5F, level = 20 },                        # Desert Drift
-  { move = 0x035C1112, level = 29 },                        # Gungnir
-  { move = 0xAC91D94F, level = 40 },                        # Major Miner
-]
+id = "carey_noakie"  # Carey Noakie
+
+[edit.moves]
+who00760 = 6  # Boomerang Bluff
+who01180 = 20  # Desert Drift
+whs00650 = 29  # Gungnir
+who01210 = 40  # Major Miner
 
 [[edit.cards]]
-id = 0xCFBFADC8  # FW/MF · mountain
+id = "c04014500"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 248, technique = 201, pressure = 157, physical = 201, intelligence = 171, agility = 234, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Névoa de Montanha[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]山の霧[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之雾[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之霧[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014500"
+head = "_face/04_GO1/c04014500/c04014500.g4tx"
+hair = "#E4E1D6"
+face = "#F7E5CB"
+iris = "#447CA9"
+skin = "#F7E5CB"

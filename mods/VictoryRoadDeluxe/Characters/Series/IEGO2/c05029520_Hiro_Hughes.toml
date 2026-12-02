@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029520"  # Hiro Hughes
-moves = [
-  { move = 0x9C6A13C7, level = 1 },                         # Big Bang Slash
-  { move = 0x828A53C8, level = 22 },                        # Plasma Ball
-  { move = 0xCB79C825, level = 31 },                        # In-Line Stampede
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "hiro_hughes"  # Hiro Hughes
+
+[edit.moves]
+whs02270 = 1  # Big Bang Slash
+whs01970 = 22  # Plasma Ball
+who01050 = 31  # In-Line Stampede
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xEE3466F3  # FW/MF · wind
+id = "c05029520"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 346, control = 235, technique = 242, pressure = 204, physical = 158, intelligence = 212, agility = 188, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Posição-chave de fera[C]\\nNo meio-campo advers�
 description.ja = "[CPASSIVE01]野獣の要所[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]野兽的关键位置[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]野獸的關鍵位置[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029520"
+head = "_face/05_GO2/c05029520/c05029520.g4tx"
+hair = "#3F4158"
+face = "#F7E6CC"
+iris = "#A6615A"
+skin = "#F7E6CC"

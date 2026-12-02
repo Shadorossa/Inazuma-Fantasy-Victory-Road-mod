@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_429"  # index number 429, retail row c11500850
+template = "stan_proud"
+icon = "c11500850"
+row = "c91500850"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_54"
+short_name_text = "VictoryRoadDeluxe.chara_face_54"
+upper_name_text = "VictoryRoadDeluxe.chara_face_54"
+model = "c11500850"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_429_card"
+from = "c06030010"
+rank = 3
+element = "wind"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91500850"  # npc_face_429
+head = "_face/11_VICTORY/c11500850/c11500850.g4tx"
+hair = "#B3D0D6"
+face = "#FEC6AD"
+iris = "#697581"
+skin = "#FEC6AD"
+zones = { face = "c11500850_face.png" }

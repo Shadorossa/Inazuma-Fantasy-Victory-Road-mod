@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736030"  # Ezra Bachmann
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "ezra_bachmann"  # Ezra Bachmann
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00550 = 20  # Matador Feint
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xB107B88A  # MF/DF · forest
+id = "c11736030"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa do Recife[C]\\nPor cada colega «Ilusionist
 description.ja = "[CPASSIVE01]暗礁の霧[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]礁岩迷雾[C]\\n场上每有1名「幻术师」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]礁岩迷霧[C]\\n場上每有1名「幻術師」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736030"
+head = "_face/11_VICTORY/c11736030/c11736030.g4tx"
+hair = "#DCC196"
+face = "#FCCEB6"
+iris = "#444444"
+skin = "#FCCEB6"

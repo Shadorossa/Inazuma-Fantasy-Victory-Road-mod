@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001010_5000"  # Aum Nirvana
-moves = [
-  { move = 0xA9062A29, level = 1 },                         # Ultrasonic
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x37009B59, level = 43 },                        # Burnout Burst
-  { move = 0x4AF2F3E2, level = 62 },                        # Bridge to Nowhere
-]
+
+[edit.moves]
+whk00820 = 1  # Ultrasonic
+whk00790 = 43  # Crystal Barrier
+whk01210 = 43  # Burnout Burst
+whk00890 = 62  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xC9A67F94  # GK/MF · wind
+id = "c04001010_5000"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 215, technique = 208, pressure = 220, physical = 196, intelligence = 219, agility = 255, freedom = 367 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001010_5000"
+head = "_face/04_GO1/c04001010/c04001010.g4tx"
+hair = "#61B795"
+face = "#AB8764"
+iris = "#000000"
+skin = "#AB8764"

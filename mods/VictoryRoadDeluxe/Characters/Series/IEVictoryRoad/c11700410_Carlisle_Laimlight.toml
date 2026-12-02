@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700410"  # Carlisle Laimlight
-moves = [
-  { move = 0x39CB2F02, level = 13 },                        # Dragster
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "carlisle_laimlight"  # Carlisle Laimlight
+
+[edit.moves]
+who00720 = 13  # Dragster
+whd00750 = 20  # Whirlpool
+whd00700 = 38  # Dawnrise
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xE6F357D8  # DF/MF · wind
+id = "c11700410"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passos de Ronda[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]見回りの足取り[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]巡逻步伐[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]巡邏步伐[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700410"
+head = "_face/11_VICTORY/c11700410/c11700410.g4tx"
+hair = "#D6CEB9"
+face = "#FEDBC8"
+iris = "#282D29"
+skin = "#FEDBC8"

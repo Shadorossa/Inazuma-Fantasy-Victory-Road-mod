@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005920"  # Ant Hophila
-moves = [
-  { move = 0x65B7C1F1, level = 3 },                         # Sumo Stomp
-  { move = 0x5405771D, level = 16 },                        # Supreme Spin
-  { move = 0x7D6E9A87, level = 30 },                        # The Wall
-  { move = 0x485150D9, level = 56 },                        # Body Shield
-]
+id = "ant_hophila"  # Ant Hophila
+
+[edit.moves]
+whd00100 = 3  # Sumo Stomp
+whd00320 = 16  # Supreme Spin
+whd00010 = 30  # The Wall
+whd00430 = 56  # Body Shield
 
 [[edit.cards]]
-id = 0x2377575C  # DF/MF · mountain
+id = "c01005920"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 203, technique = 196, pressure = 198, physical = 242, intelligence = 242, agility = 188, freedom = 265 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte implacável[C]\\nPor cada colega da sua s
 description.ja = "[CPASSIVE01]容赦なき砦[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无情堡垒[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無情堡壘[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005920"
+head = "_face/01_IE1/c01005920/c01005920.g4tx"
+hair = "#C7C6A5"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

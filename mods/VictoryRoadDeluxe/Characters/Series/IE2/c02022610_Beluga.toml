@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022610"  # Beluga
-moves = [
-  { move = 0xC4701649, level = 1 },                         # Ice Block
-  { move = 0x8B31808E, level = 32 },                        # Wormhole
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x94E17324, level = 60 },                        # Tornado Catch
-]
+id = "beluga"  # Beluga
+
+[edit.moves]
+whk00460 = 1  # Ice Block
+whk00410 = 32  # Wormhole
+whk00790 = 43  # Crystal Barrier
+whk00100 = 60  # Tornado Catch
 
 [[edit.cards]]
-id = 0xD5F932E6  # GK/DF · mountain
+id = "c02022610"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 197, technique = 184, pressure = 247, physical = 254, intelligence = 234, agility = 263, freedom = 251 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Bloco de gelo polar[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]極地の氷塊[C]\\nピッチ上の[CPASSIVE01]ダイヤモンドダスト[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]极地冰块[C]\\n场上每有1名[CPASSIVE01]钻石冰晶[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]極地冰塊[C]\\n場上每有1名[CPASSIVE01]鑽石冰晶[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022610"
+head = "_face/02_IE2/c02022610/c02022610.g4tx"
+hair = "#484745"
+face = "#88B4A5"
+iris = ""
+skin = "#88B4A5"

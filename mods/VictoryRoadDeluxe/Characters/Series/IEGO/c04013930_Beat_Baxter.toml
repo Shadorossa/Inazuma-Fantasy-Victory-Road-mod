@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013930"  # Beat Baxter
-moves = [
-  { move = 0x928B9BED, level = 6 },                         # Optimal Trajectory
-  { move = 0x2E7B2B84, level = 12 },                        # Thief's Eye
-  { move = 0x05567847, level = 26 },                        # Runaway Train
-  { move = 0x19B4B151, level = 57 },                        # Great Blaster
-]
+id = "beat_baxter"  # Beat Baxter
+
+[edit.moves]
+whs01560 = 6  # Optimal Trajectory
+whd00770 = 12  # Thief's Eye
+whd00740 = 26  # Runaway Train
+whs02180 = 57  # Great Blaster
 
 [[edit.cards]]
-id = 0x705F3FD6  # DF/FW · fire
+id = "c04013930"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013930"
+head = "_face/04_GO1/c04013930/c04013930.g4tx"
+hair = "#43352C"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

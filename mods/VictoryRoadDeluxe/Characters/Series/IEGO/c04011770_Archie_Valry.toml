@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011770"  # Archie Valry
-moves = [
-  { move = 0xF88DC090, level = 29 },                        # Z Slash
-  { move = 0x039DBAAC, level = 38 },                        # Land of Ice
-  { move = 0x4E9A9232, level = 47 },                        # Spinning Cut
-  { move = 0x7D536206, level = 64 },                        # Atlas Sword
-]
+id = "archie_valry"  # Archie Valry
+
+[edit.moves]
+who01170 = 29  # Z Slash
+whd00240 = 38  # Land of Ice
+whd00130 = 47  # Spinning Cut
+who01280 = 64  # Atlas Sword
 
 [[edit.cards]]
-id = 0xB4A41F53  # MF/DF · forest
+id = "c04011770"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Grito de guerra[C]\\nDurante a [CPASSIVE01]Fase de
 description.ja = "[CPASSIVE01]雄叫び[C]\\nチームの[CPASSIVE01]ヒーロータイム[C]中：\\nチーム全員の必殺技のテンション消費[CPASSIVE01]-20％[C]（重複しない）"
 description.zh_hans = "[CPASSIVE01]战吼[C]\\n队伍的[CPASSIVE01]怒火时刻[C]期间：\\n全队必杀技的气势消耗[CPASSIVE01]-20%[C]（不叠加）"
 description.zh_hant = "[CPASSIVE01]戰吼[C]\\n隊伍的[CPASSIVE01]怒火時刻[C]期間：\\n全隊必殺技的氣勢消耗[CPASSIVE01]-20%[C]（不疊加）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011770"
+head = "_face/04_GO1/c04011770/c04011770.g4tx"
+hair = "#CCCAC9"
+face = "#F8C89A"
+iris = ""
+skin = "#F8C89A"

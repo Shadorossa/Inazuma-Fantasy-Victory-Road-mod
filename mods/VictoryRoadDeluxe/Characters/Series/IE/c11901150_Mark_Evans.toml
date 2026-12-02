@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11901150"  # Mark Evans
 birthday = { month = 8, day = 22 }
-moves = [
-  { move = 0xF64674CB, level = 1 },                         # Fist of Justice
-  { move = 0x93E8DBF8, level = 40 },                        # Dimensional Hand
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-  { move = 0xEE9F2FBD, level = 60 },                        # God Catch
-]
 VRFW.MoveGrades = [
   { Move = 0xF64674CB, Grade = 1 },                         # Fist of Justice
 ]
 celebrations = ["VictoryRoadDeluxe.cross_endo"]
 celebration_auto = "VictoryRoadDeluxe.cross_endo"
 
+[edit.moves]
+whk00440 = 1  # Fist of Justice
+whk00500 = 40  # Dimensional Hand
+whk00510 = 42  # Hammer of Fury
+whk00550 = 60  # God Catch
+
 [[edit.cards]]
-id = 0x06E25622  # GK/FW · mountain
+id = "c11901150"  # GK/FW · mountain
 growth = "normal"
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, freedom = 209 }
 cells = { rogue_rarity = 5 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]De volta ao início[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]振り出しに戻る[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]重新开始[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]重新開始[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11901150"
+head = "_face/11_VICTORY/c11901150/c11901150.g4tx"
+hair = "#5D4135"
+face = "#F1B787"
+iris = "#2C1A10"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026700"  # Hannibal Whipp
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x7EEA4EE9, level = 18 },                        # Blade Attack
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0x750E6DAB, level = 40 },                        # Matador Feint
-]
+id = "hannibal_whipp"  # Hannibal Whipp
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00210 = 18  # Blade Attack
+who00320 = 30  # Bubble Gum
+who00550 = 40  # Matador Feint
 
 [[edit.cards]]
-id = 0x4242FEC7  # DF/MF · forest
+id = "c02026700"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Contenção de musgo[C]\\nNo seu meio-campo:\\npod
 description.ja = "[CPASSIVE01]苔の封じ込め[C]\\n自陣：チーム全員の[CR]ハーヴェスト[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]苔藓遏制[C]\\n在己方半场：全队[CR]收割滑铲[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]苔蘚遏制[C]\\n在己方半場：全隊[CR]收割鏟球[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026700"
+head = "_face/02_IE2/c02026700/c02026700.g4tx"
+hair = "#683E01"
+face = "#DAC6A8"
+iris = "#9D8A6C"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010410"  # Cam Lensman
-moves = [
-  { move = 0x0CF4E55C, level = 18 },                        # Double Touch
-  { move = 0x261BDCA8, level = 26 },                        # Moonsault
-  { move = 0xB13A6C3D, level = 47 },                        # Zigzag Flame
-  { move = 0x7FE98F60, level = 54 },                        # Ganymede Ray
-]
+id = "cam_lensman"  # Cam Lensman
+
+[edit.moves]
+who00300 = 18  # Double Touch
+who00230 = 26  # Moonsault
+whd00690 = 47  # Zigzag Flame
+whs00700 = 54  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x0A3C4E4E  # MF/DF · wind
+id = "c01010410"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 293, technique = 306, pressure = 154, physical = 181, intelligence = 223, agility = 162, freedom = 386 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra versátil[C]\\nCom a bola, no meio-campo ad
 description.ja = "[CPASSIVE01]万能の影[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]万能暗影[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]萬能暗影[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010410"
+head = "_face/01_IE1/c01010410/c01010410.g4tx"
+hair = "#6B949A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

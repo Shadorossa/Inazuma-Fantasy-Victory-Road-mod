@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036360"  # Elu Suay
-moves = [
-  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0xF626F557, level = 38 },                        # Electric Impedance
-  { move = 0xCB79C825, level = 50 },                        # In-Line Stampede
-]
+id = "elu_suay"  # Elu Suay
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+who00870 = 30  # Acrobatic Keep
+whd01130 = 38  # Electric Impedance
+who01050 = 50  # In-Line Stampede
 
 [[edit.cards]]
-id = 0xDA3EFC3E  # MF/DF · mountain
+id = "c06036360"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036360"
+head = "_face/06_GO3/c06036360/c06036360.g4tx"
+hair = "#E7E7E7"
+face = "#E06C7F"
+iris = "#000000"
+skin = "#E7E7E7"

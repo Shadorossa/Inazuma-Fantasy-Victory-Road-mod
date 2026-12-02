@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024920"  # Flora
 moves = [
-  { move = 0xAC1ACF1C, level = 1 },                         # Flower Plower
-  { move = 0xD262F964, level = 1 },                         # Format Disk
-  { move = 0x0D0B77EA, level = 30 },                        # Floral Fiesta
-  { move = 0xB0F8060A, level = 49 },                        # Ozone Flayer
+  { move = "whs02150", level = 1 },                         # Flower Plower
+  { move = "who01040", level = 1 },                         # Format Disk
+  { move = "whd01090", level = 30 },                        # Floral Fiesta
+  { move = "whd00790", level = 49 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3FE225E7, level = 20 },                        # wkd00840
+  { move = "wkd00840", level = 20 },                        # wkd00840
 ]
 
 [[edit.cards]]
-id = 0x1544474A  # FW/DF · wind
+id = "c05024920"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 234, technique = 263, pressure = 204, physical = 143, intelligence = 204, agility = 177, freedom = 225 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Rainha das flores[C]\\nTécnica [CPASSIVE01]+5%[C]
 description.ja = "[CPASSIVE01]花の女王[C]\\n[CPASSIVE01]デストラクチャーズ[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]百花女王[C]\\n所有[CPASSIVE01]破坏者[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]百花女王[C]\\n所有[CPASSIVE01]破壞者[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024920"
+head = "_face/05_GO2/c05024920/c05024920.g4tx"
+hair = "#91D5D8"
+face = "#EFCEAF"
+iris = "#1A608A"
+skin = "#EFCFB0"

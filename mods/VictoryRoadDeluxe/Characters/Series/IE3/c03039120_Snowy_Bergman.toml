@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039120"  # Snowy Bergman
-moves = [
-  { move = 0x1A472053, level = 18 },                        # Double Wrath Shot
-  { move = 0x039DBAAC, level = 35 },                        # Land of Ice
-  { move = 0x79224D8B, level = 36 },                        # Freeze Shot
-  { move = 0x2B343D01, level = 65 },                        # Cyclone
-]
+id = "snowy_bergman"  # Snowy Bergman
+
+[edit.moves]
+whs00640 = 18  # Double Wrath Shot
+whd00240 = 35  # Land of Ice
+whs00200 = 36  # Freeze Shot
+whd00070 = 65  # Cyclone
 
 [[edit.cards]]
-id = 0xB78DD2A5  # FW/DF · forest
+id = "c03039120"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sede da folhagem[C]\\nPoder de [CPASSIVE01]remate[
 description.ja = "[CPASSIVE01]木の葉の渇望[C]\\n自チームのDFの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶之渴望[C]\\n己方后卫的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉之渴望[C]\\n己方後衛的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039120"
+head = "_face/03_IE3/c03039120/c03039120.g4tx"
+hair = "#EAD668"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

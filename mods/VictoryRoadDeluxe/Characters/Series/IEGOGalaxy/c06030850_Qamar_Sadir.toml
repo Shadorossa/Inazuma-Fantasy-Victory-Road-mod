@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030850"  # Qamar Sadir
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
-  { move = 0x20D01E43, level = 38 },                        # Hey Presto
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "qamar_sadir"  # Qamar Sadir
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00500 = 25  # Whirlwind Force
+who00730 = 38  # Hey Presto
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xD82D1FC0  # DF/MF · forest
+id = "c06030850"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sopro do génio[C]\\nQuando um colega de Floresta 
 description.ja = "[CPASSIVE01]魔神の吐息[C]\\n林属性の味方がボール保持中：テクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精灵之息[C]\\n林属性的队友持球时：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精靈之息[C]\\n林屬性的隊友持球時：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030850"
+head = "_face/06_GO3/c06030850/c06030850.g4tx"
+hair = "#3A3903"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

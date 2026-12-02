@@ -158,15 +158,23 @@ function Board.move_detail_layer()
   return move_panel.shown and DETAIL.layers.panel or Board.MOVE_DETAIL_LAYER
 end
 
---- Where a part drawn after the learn level tab starts: the tab's right end and its vertical centre in the screen's
---- units (y up), one tab span further left when the tab is hidden (a row that opens at level 1), and whether it shows.
-function Board.level_tab_end()
-  local P = DETAIL.places
-  local place = P.level[move_panel.view] or P.level.move
-  local tab = DETAIL.layers.level_lock
-  local shown = funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, tab) == true
-    and funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, tab, 0) == true
-  return shown and place[1] or place[1] - P.level_span, place[2], shown
+--- Where the «IA activada» tag of move window `layer` (default the board's move window) instance `instance` (default
+--- 0) sits: its top-left corner in the screen's units (y up); nil while that window or its tag is hidden. Any technique
+--- detail window built on the retail move plate carries the tag, so parts drawn under it work on each of them.
+function Board.ai_tag_place(layer, instance)
+  layer, instance = layer or DETAIL.layers.detail, instance or 0
+  local tag = DETAIL.detail.ai_tag
+  if funcLuaMenuCommand(@crc:CMND_IS_EXIST_LAYER@, layer) ~= true
+      or funcLuaMenuCommand(@crc:CMND_IS_OPEN_LAYER@, layer, instance) ~= true
+      or funcLuaMenuCommand(@crc:CMND_IS_LAYER_VISIBLE@, layer, instance) ~= true
+      or funcLuaMenuCommand(VRFW.commands.IS_MESH_VISIBLE, layer, tag, instance) ~= true then
+    return nil
+  end
+  local x, y = funcLuaMenuCommand(VRFW.commands.GET_MESH_GLOBAL_POSITION, layer, instance, tag)
+  if type(x) ~= "number" or type(y) ~= "number" then
+    return nil
+  end
+  return x, y
 end
 
 --- Whether the training mode is on (parts/training_mode.lua answers it).

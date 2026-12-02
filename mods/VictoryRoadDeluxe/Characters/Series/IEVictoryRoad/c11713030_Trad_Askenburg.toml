@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713030"  # Trad Askenburg
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "trad_askenburg"  # Trad Askenburg
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+who00500 = 20  # Heel Drop
+who00520 = 38  # The Ikaros
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xFC191BD8  # MF/DF · fire
+id = "c11713030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pista do enigma[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]なぞなぞのヒント[C]\\nピッチ上の[CPASSIVE01]クイズ研究会[C]の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]谜题线索[C]\\n场上每有1名[CPASSIVE01]谜题研究会[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]謎題線索[C]\\n場上每有1名[CPASSIVE01]益智問答研究會[C]的隊友：技術[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713030"
+head = "_face/11_VICTORY/c11713030/c11713030.g4tx"
+hair = "#932639"
+face = "#D3A898"
+iris = "#B38277"
+skin = "#D3A898"

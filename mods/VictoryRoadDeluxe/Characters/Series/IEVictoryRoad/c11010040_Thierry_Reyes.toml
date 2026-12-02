@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010040"  # Thierry Reyes
@@ -10,64 +10,49 @@ stats = { kick = 267, control = 257, technique = 258, pressure = 180, physical =
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0x94431E1F  # normal card (the character's special cards keep their own set)
-moves = [
-    { move = 0x6D2989A1, level = 13 },                      # Heavenly Thunder
-    { move = 0x5E233E68, level = 20 },                      # Super Elastico
-    { move = 0x00A10ABD, level = 30 },                      # Ball Lightning
-    { move = 0x637C031A, level = 30 },                      # No Escape
-  ]
+id = "c11010040_2"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs10130 = 13  # Heavenly Thunder
+who00560 = 20  # Super Elastico
+who00800 = 30  # Ball Lightning
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0xBCE81249  # normal card (the character's special cards keep their own set)
-moves = [
-    { move = 0x6D2989A1, level = 13 },                      # Heavenly Thunder
-    { move = 0x5E233E68, level = 20 },                      # Super Elastico
-    { move = 0x00A10ABD, level = 30 },                      # Ball Lightning
-    { move = 0x637C031A, level = 30 },                      # No Escape
-  ]
+id = "c11010040"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs10130 = 13  # Heavenly Thunder
+who00560 = 20  # Super Elastico
+who00800 = 30  # Ball Lightning
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0x025029AD  # special card, list of card 0xBCE81249
-moves = [
-    { move = 0x6D2989A1, level = 13 },                      # Heavenly Thunder
-    { move = 0x5E233E68, level = 20 },                      # Super Elastico
-    { move = 0x00A10ABD, level = 30 },                      # Ball Lightning
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c11010040@hero5"  # special card, list of card 0xBCE81249
+
+[edit.cards.moves]
+whs10130 = 13  # Heavenly Thunder
+who00560 = 20  # Super Elastico
+who00800 = 30  # Ball Lightning
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0x85F00CCE  # special card, list of card 0xBCE81249
-moves = [
-    { move = 0x6D2989A1, level = 13 },                      # Heavenly Thunder
-    { move = 0x5E233E68, level = 20 },                      # Super Elastico
-    { move = 0x00A10ABD, level = 30 },                      # Ball Lightning
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c11010040@hero7"  # special card, list of card 0xBCE81249
+
+[edit.cards.moves]
+whs10130 = 13  # Heavenly Thunder
+who00560 = 20  # Super Elastico
+who00800 = 30  # Ball Lightning
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0x307CF6F4  # special card, list of card 0xBCE81249
-moves = [
-    { move = 0x6D2989A1, level = 13 },                      # Heavenly Thunder
-    { move = 0x5E233E68, level = 20 },                      # Super Elastico
-    { move = 0x00A10ABD, level = 30 },                      # Ball Lightning
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c11010040@fabled"  # special card, list of card 0xBCE81249
+
+[edit.cards.moves]
+whs10130 = 13  # Heavenly Thunder
+who00560 = 20  # Super Elastico
+who00800 = 30  # Ball Lightning
+whd00400 = 30  # No Escape
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -123,3 +108,15 @@ description.pt = "[CPASSIVE01]Relâmpago do Meio-Dia[C]\\nNa primeira parte: pod
 description.ja = "[CPASSIVE01]真昼の稲妻[C]\\n前半：[CR]天空サンダー[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]正午闪电[C]\\n上半场：[CR]天空霹雳闪[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]正午閃電[C]\\n上半場：[CR]天空雷霆[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010040"
+head = "_face/11_VICTORY/c11010040/c11010040.g4tx"
+hair = "#EDB177"
+face = "#DC9F80"
+iris = ""
+skin = "#DC9F80"

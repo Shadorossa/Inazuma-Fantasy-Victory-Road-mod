@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027290"  # Garry Planer
-moves = [
-  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
-  { move = 0x8AF3EAB9, level = 20 },                        # Hammer of Fury
-  { move = 0xF14FDC17, level = 46 },                        # Shot Pocket
-  { move = 0xDBA0E5E3, level = 46 },                        # Gigant Wall
-]
+id = "garry_planer"  # Garry Planer
+
+[edit.moves]
+whk00110 = 11  # Toughness Block
+whk00510 = 20  # Hammer of Fury
+whk00040 = 46  # Shot Pocket
+whk00170 = 46  # Gigant Wall
 
 [[edit.cards]]
-id = 0x2DF7E000  # GK/MF · mountain
+id = "c02027290"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia do banco[C]\\nTempo de recarga [CPASSIVE0
 description.ja = "[CPASSIVE01]ベンチの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027290"
+head = "_face/02_IE2/c02027290/c02027290.g4tx"
+hair = "#663B24"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

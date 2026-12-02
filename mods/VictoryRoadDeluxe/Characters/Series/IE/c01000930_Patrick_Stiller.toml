@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000930"  # Patrick Stiller
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x627FC293, level = 27 },                        # Meteor Attack
-  { move = 0x19025F83, level = 35 },                        # Quick Draw
-  { move = 0x29B328E6, level = 42 },                        # Spectacle Crash
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00110 = 27  # Meteor Attack
+whd00050 = 35  # Quick Draw
+whs00760 = 42  # Spectacle Crash
 
 [[edit.cards]]
-id = 0x0DB2962F  # MF/FW · wind
+id = "c01000930"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Conexão neural[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]神経リンク[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]神经链接[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]神經連結[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000930"
+head = "_face/01_IE1/c01000930/c01000930.g4tx"
+hair = "#5F5C31"
+face = "#FFB55A"
+iris = ""
+skin = "#FFB55A"

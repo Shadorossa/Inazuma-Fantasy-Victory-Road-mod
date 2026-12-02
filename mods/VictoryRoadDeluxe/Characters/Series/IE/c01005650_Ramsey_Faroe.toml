@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005650"  # Ramsey Faroe
-moves = [
-  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
-  { move = 0x31CB59B2, level = 18 },                        # God Hand
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xDBA0E5E3, level = 55 },                        # Gigant Wall
-]
+id = "ramsey_faroe"  # Ramsey Faroe
+
+[edit.moves]
+whk00310 = 13  # Drill Smasher
+whk01710 = 18  # God Hand
+whk00530 = 30  # God Hand X
+whk00170 = 55  # Gigant Wall
 
 [[edit.cards]]
-id = 0x676A86A6  # GK/MF · fire
+id = "c01005650"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 93, control = 173, technique = 128, pressure = 255, physical = 340, intelligence = 182, agility = 320, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo atento[C]\\nCom um colega guarda-redes de F
 description.ja = "[CPASSIVE01]油断なき盾[C]\\n火属性のGKの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]警觉盾牌[C]\\n场上有火属性的门将的队友时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]警覺盾牌[C]\\n場上有火屬性的門將的隊友時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005650"
+head = "_face/01_IE1/c01005650/c01005650.g4tx"
+hair = "#425870"
+face = "#E9AF70"
+iris = "#000000"
+skin = "#E9AF70"

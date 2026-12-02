@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036330"  # Matt Skerade
-moves = [
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0xEA12530F, level = 30 },                        # Double Rocket
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0x8E7E960B, level = 48 },                        # Drill Smasher
-]
+id = "matt_skerade"  # Matt Skerade
+
+[edit.moves]
+whk00530 = 20  # God Hand X
+whk00350 = 30  # Double Rocket
+whk00120 = 38  # Full Power Shield
+whk00310 = 48  # Drill Smasher
 
 [[edit.cards]]
-id = 0xF57127DC  # GK/DF · fire
+id = "c03036330"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego do fogo[C]\\nRecuperação de fôl
 description.ja = "[CPASSIVE01]炎の二度目の息吹[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]火焰的第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]火焰的第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036330"
+head = "_face/03_IE3/c03036330/c03036330.g4tx"
+hair = "#395672"
+face = "#EDB991"
+iris = "#E1D3B8"
+skin = "#E4B68E"

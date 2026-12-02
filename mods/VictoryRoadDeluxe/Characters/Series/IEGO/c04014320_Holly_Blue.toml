@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014320"  # Holly Blue
-moves = [
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x5DA7EA06, level = 26 },                        # Boomerang Bluff
-  { move = 0xBBE07677, level = 40 },                        # Sidewinder
-  { move = 0x54C4DCA3, level = 42 },                        # Butterfly Trance
-]
+id = "holly_blue"  # Holly Blue
+
+[edit.moves]
+who01060 = 20  # Easy Breezy Kid
+who00760 = 26  # Boomerang Bluff
+whs01650 = 40  # Sidewinder
+whs00730 = 42  # Butterfly Trance
 
 [[edit.cards]]
-id = 0xF904B3F8  # FW/MF · wind
+id = "c04014320"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 255, technique = 235, pressure = 180, physical = 185, intelligence = 190, agility = 173, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014320"
+head = "_face/04_GO1/c04014320/c04014320.g4tx"
+hair = "#D6E4E5"
+face = "#E4A363"
+iris = "#B81E30"
+skin = "#E4A363"

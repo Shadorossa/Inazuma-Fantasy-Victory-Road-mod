@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080030"  # Mop
-moves = [
-  { move = 0xA0CABC03, level = 13 },                        # Cannonball
-  { move = 0x695A4A6F, level = 20 },                        # Magic
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0xEEFFAE21, level = 38 },                        # Jungle Jam
-]
+id = "mop"  # Mop
+
+[edit.moves]
+whs03080 = 13  # Cannonball
+who00240 = 20  # Magic
+who00590 = 30  # Air Ride
+whd01020 = 38  # Jungle Jam
 
 [[edit.cards]]
-id = 0xA78BA3B2  # MF/DF · forest
+id = "c08080030"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Esfregão ao resgate[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]モップで救出[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]拖把救场[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]拖把救場[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080030"
+head = "_face/08_ORION/c08080030/c08080030.g4tx"
+hair = "#F7D782"
+face = "#FED6BD"
+iris = "#E18985"
+skin = "#FDD6BC"

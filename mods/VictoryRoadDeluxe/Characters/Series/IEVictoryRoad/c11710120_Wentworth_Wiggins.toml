@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710120"  # Wentworth Wiggins
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "wentworth_wiggins"  # Wentworth Wiggins
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+whd00230 = 20  # Shooting Star
+whd00820 = 30  # Slice and Dice
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xF675EF40  # DF/GK · fire
+id = "c11710120"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Entrada Triunfal[C]\\nAo ganhar um bloqueio:\\nten
 description.ja = "[CPASSIVE01]華麗なる登場[C]\\nブロック成功時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]凯旋登场[C]\\n拦截成功时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]凱旋登場[C]\\n攔截成功時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710120"
+head = "_face/11_VICTORY/c11710120/c11710120.g4tx"
+hair = "#FFE47D"
+face = "#F4D0C4"
+iris = "#8C8CC2"
+skin = "#F2CFC3"

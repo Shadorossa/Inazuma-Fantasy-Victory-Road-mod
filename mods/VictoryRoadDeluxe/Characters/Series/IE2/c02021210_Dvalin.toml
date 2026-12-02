@@ -1,67 +1,52 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021210"  # Dvalin
 
 [[edit.cards]]
-id = 0xC04535D4  # GK/FW · fire
-moves = [
-    { move = 0x8B31808E, level = 1 },                       # Wormhole
-    { move = 0x8E7E960B, level = 1 },                       # Drill Smasher
-    { move = 0xFF5C8DAF, level = 55 },                      # Shot Stopper
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
-  ]
+id = "c02021210"  # GK/FW · fire
 VRFW.MoveGrades = [
-  { Move = 0x8B31808E, Grade = 1 },                         # Wormhole
-  { Move = 0x8E7E960B, Grade = 1 },                         # Drill Smasher
+  { Move = "whk00410", Grade = 1 },                         # Wormhole
+  { Move = "whk00310", Grade = 1 },                         # Drill Smasher
 ]
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 209, technique = 215, pressure = 235, physical = 232, intelligence = 239, agility = 246, freedom = 242 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x7EFD0E30  # special card, list of card 0xC04535D4
-moves = [
-    { move = 0x8B31808E, level = 1 },                       # Wormhole
-    { move = 0x8E7E960B, level = 1 },                       # Drill Smasher
-    { move = 0xFF5C8DAF, level = 55 },                      # Shot Stopper
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whk00410 = 1  # Wormhole
+whk00310 = 1  # Drill Smasher
+whk00840 = 55  # Shot Stopper
+whk00900 = 62  # Gravity Point
 
 [[edit.cards]]
-id = 0x5735BAC2  # special card, list of card 0xC04535D4
-moves = [
-    { move = 0x8B31808E, level = 1 },                       # Wormhole
-    { move = 0x8E7E960B, level = 1 },                       # Drill Smasher
-    { move = 0xFF5C8DAF, level = 55 },                      # Shot Stopper
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c02021210@hero5"  # special card, list of card 0xC04535D4
+
+[edit.cards.moves]
+whk00410 = 1  # Wormhole
+whk00310 = 1  # Drill Smasher
+whk00840 = 55  # Shot Stopper
+whk00900 = 62  # Gravity Point
 
 [[edit.cards]]
-id = 0x4CD1D169  # special card, list of card 0xC04535D4
-moves = [
-    { move = 0x8B31808E, level = 1 },                       # Wormhole
-    { move = 0x8E7E960B, level = 1 },                       # Drill Smasher
-    { move = 0xFF5C8DAF, level = 55 },                      # Shot Stopper
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c02021210@hero7"  # special card, list of card 0xC04535D4
+
+[edit.cards.moves]
+whk00410 = 1  # Wormhole
+whk00310 = 1  # Drill Smasher
+whk00840 = 55  # Shot Stopper
+whk00900 = 62  # Gravity Point
+
+[[edit.cards]]
+id = "c02021210@fabled"  # special card, list of card 0xC04535D4
+
+[edit.cards.moves]
+whk00410 = 1  # Wormhole
+whk00310 = 1  # Drill Smasher
+whk00840 = 55  # Shot Stopper
+whk00900 = 62  # Gravity Point
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -117,3 +102,15 @@ description.pt = "[CPASSIVE01]Guarda do grande plano[C]\\nPoder das supertécnic
 description.ja = "[CPASSIVE01]大計画の守り[C]\\n[CPASSIVE01]イプシロン[C]の味方全員の[CPASSIVE01]トライアングルＺ[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]宏图守卫[C]\\n所有[CPASSIVE01]极限零度[C]的队友的[CPASSIVE01]三角Z[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]宏圖守衛[C]\\n所有[CPASSIVE01]極限零度[C]的隊友的[CPASSIVE01]死亡三角洲Z[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021210"
+head = "_face/02_IE2/c02021210/c02021210.g4tx"
+hair = "#3E4750"
+face = "#FFE1B2"
+iris = "#2B2B2B"
+skin = "#FFE1B1"

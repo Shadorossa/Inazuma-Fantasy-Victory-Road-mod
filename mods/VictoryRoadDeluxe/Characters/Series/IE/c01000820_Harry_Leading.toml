@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000820"  # Harry Leading
 birthday = { month = 8, day = 8 }
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x55C71D2A, level = 29 },                        # About Face
-  { move = 0xB3BD79DA, level = 29 },                        # Patriot Shot
-  { move = 0x5B6C28ED, level = 48 },                        # Invisible Fake
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whd00220 = 29  # About Face
+whs00180 = 29  # Patriot Shot
+who00260 = 48  # Invisible Fake
 
 [[edit.cards]]
-id = 0x156BCD59  # DF/MF · wind
+id = "c01000820"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 194, technique = 174, pressure = 184, physical = 290, intelligence = 207, agility = 204, freedom = 309 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Escudo de dados[C]\\nPoder de [CR]Escâner Defensi
 description.ja = "[CPASSIVE01]データシールド[C]\\nチーム全員の[CR]スーパースキャン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]数据护盾[C]\\n全队[CR]超级扫描[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]數據護盾[C]\\n全隊[CR]超級掃描[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000820"
+head = "_face/01_IE1/c01000820/c01000820.g4tx"
+hair = "#7F6858"
+face = "#F5C585"
+iris = "#313131"
+skin = "#F5C585"

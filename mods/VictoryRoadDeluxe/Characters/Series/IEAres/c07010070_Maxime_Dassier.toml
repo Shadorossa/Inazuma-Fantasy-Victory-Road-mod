@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010070"  # Maxime Dassier
+id = "maxime_dassier"  # Maxime Dassier
 birthday = { month = 6, day = 16 }
-moves = [
-  { move = 0xA81CA5FD, level = 13 },                        # Sparky Spin
-  { move = 0xDEBC00D6, level = 20 },                        # Flash Dance
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0xF5915315, level = 38 },                        # Flying Colours
-]
+
+[edit.moves]
+who01410 = 13  # Sparky Spin
+whs02800 = 20  # Flash Dance
+who00050 = 30  # Dash Accelerator
+whs02830 = 38  # Flying Colours
 
 [[edit.cards]]
-id = 0x38BF742E  # MF/DF · forest
+id = "c07010070"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 257, technique = 284, pressure = 213, physical = 173, intelligence = 269, agility = 185, freedom = 301 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dança de lampejos[C]\\nQuando um colega faz um sp
 description.ja = "[CPASSIVE01]きらめきの舞[C]\\n味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]闪光之舞[C]\\n队友冲刺时：敏捷[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]閃光之舞[C]\\n隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010070"
+head = "_face/07_ARES/c07010070/c07010070.g4tx"
+hair = "#413B2B"
+face = "#E4A77B"
+iris = "#9A744B"
+skin = "#E4A77B"

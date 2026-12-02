@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003140"  # Dan Dandy
-moves = [
-  { move = 0x7EEA4EE9, level = 14 },                        # Blade Attack
-  { move = 0x31ABD82E, level = 44 },                        # Circus Block
-  { move = 0x3A4FFB6C, level = 55 },                        # The Ikaros
-  { move = 0xEE3E059F, level = 64 },                        # Celestial Smash
-]
+id = "dan_dandy"  # Dan Dandy
+
+[edit.moves]
+whd00210 = 14  # Blade Attack
+whd00260 = 44  # Circus Block
+who00520 = 55  # The Ikaros
+whs01430 = 64  # Celestial Smash
 
 [[edit.cards]]
-id = 0x5E55FEBE  # DF/MF · wind
+id = "c01003140"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 173, technique = 150, pressure = 240, physical = 223, intelligence = 232, agility = 177, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fortaleza férrea[C]\\nPor cada colega da sua saga
 description.ja = "[CPASSIVE01]鉄の要害[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁要塞[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵要塞[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003140"
+head = "_face/01_IE1/c01003140/c01003140.g4tx"
+hair = "#403850"
+face = "#C1975D"
+iris = "#867691"
+skin = "#C1975D"

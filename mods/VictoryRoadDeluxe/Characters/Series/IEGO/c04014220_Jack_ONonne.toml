@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014220"  # Jack O'Nonne
-moves = [
-  { move = 0x9B916289, level = 23 },                        # Jurassic Jaws
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0x6F918884, level = 40 },                        # Easy Breezy
-  { move = 0x0B011EBF, level = 49 },                        # Fireball Screw
-]
+id = "jack_o_nonne"  # Jack O'Nonne
+
+[edit.moves]
+whs01960 = 23  # Jurassic Jaws
+whs01530 = 34  # Warhead
+who00740 = 40  # Easy Breezy
+whs01180 = 49  # Fireball Screw
 
 [[edit.cards]]
-id = 0xF8C6D9CF  # FW/MF · wind
+id = "c04014220"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 205, technique = 285, pressure = 147, physical = 203, intelligence = 131, agility = 223, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014220"
+head = "_face/04_GO1/c04014220/c04014220.g4tx"
+hair = "#F5FAE9"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

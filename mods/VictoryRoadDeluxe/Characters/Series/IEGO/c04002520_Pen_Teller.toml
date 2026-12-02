@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002520"  # Pen Teller
-moves = [
-  { move = 0xA9062A29, level = 19 },                        # Ultrasonic
-  { move = 0x4AF2F3E2, level = 20 },                        # Bridge to Nowhere
-  { move = 0xA01CD34D, level = 38 },                        # Temporal Wall
-  { move = 0x9B3048AB, level = 53 },                        # Shadow Catch
-]
+id = "pen_teller"  # Pen Teller
+
+[edit.moves]
+whk00820 = 19  # Ultrasonic
+whk00890 = 20  # Bridge to Nowhere
+whk00420 = 38  # Temporal Wall
+whk00800 = 53  # Shadow Catch
 
 [[edit.cards]]
-id = 0xE582B926  # GK/MF · wind
+id = "c04002520"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 208, technique = 227, pressure = 203, physical = 177, intelligence = 186, agility = 243, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002520"
+head = "_face/04_GO1/c04002520/c04002520.g4tx"
+hair = "#7E81AC"
+face = "#F8C89A"
+iris = "#A64E4C"
+skin = "#F8C89A"

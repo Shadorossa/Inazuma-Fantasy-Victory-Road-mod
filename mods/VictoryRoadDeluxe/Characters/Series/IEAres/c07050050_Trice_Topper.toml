@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07050050"  # Trice Topper
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0xC636A810, level = 38 },                        # Combustion Catch
-]
+id = "trice_topper"  # Trice Topper
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00150 = 20  # Rocket Kobushi
+whk00170 = 30  # Gigant Wall
+whk00760 = 38  # Combustion Catch
 
 [[edit.cards]]
-id = 0xFF09B06C  # GK/FW · fire
+id = "c07050050"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento de forças[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]力のリレー[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]力量接力[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]力量接力[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050050"
+head = "_face/07_ARES/c07050050/c07050050.g4tx"
+hair = "#D5BD73"
+face = "#AD7C42"
+iris = "#30395A"
+skin = "#AD7C42"

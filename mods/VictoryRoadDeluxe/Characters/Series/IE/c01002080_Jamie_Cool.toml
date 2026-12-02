@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002080"  # Jamie Cool
-moves = [
-  { move = 0x7B64F3D2, level = 13 },                        # Hawk Shot
-  { move = 0x3C843987, level = 19 },                        # Flurry Dash
-  { move = 0x3EC287DE, level = 25 },                        # Bubble Gum
-  { move = 0xD9BB22A7, level = 58 },                        # Air Ride
-]
+id = "jamie_cool"  # Jamie Cool
+
+[edit.moves]
+whs00100 = 13  # Hawk Shot
+who00020 = 19  # Flurry Dash
+who00320 = 25  # Bubble Gum
+who00590 = 58  # Air Ride
 
 [[edit.cards]]
-id = 0x4B9EBCE0  # MF/FW · wind
+id = "c01002080"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Caçador de velozes[C]\\nPor cada adversário «Ve
 description.ja = "[CPASSIVE01]俊足ハンター[C]\\nピッチ上の「スピードスター」の相手1人につき：\\nプレッシャー[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]猎速者[C]\\n场上每有1名「速度型」的对手：压迫[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獵速者[C]\\n場上每有1名「速度型」的對手：壓迫[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002080"
+head = "_face/01_IE1/c01002080/c01002080.g4tx"
+hair = "#614F67"
+face = "#FFB55A"
+iris = "#BB0511"
+skin = "#FFB55A"

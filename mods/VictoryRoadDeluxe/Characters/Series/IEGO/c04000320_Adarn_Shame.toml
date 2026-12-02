@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000320"  # Adarn Shame
-moves = [
-  { move = 0x8C382852, level = 4 },                         # God Hand
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0x8B31808E, level = 19 },                        # Wormhole
-  { move = 0x37009B59, level = 19 },                        # Burnout Burst
-]
+id = "adarn_shame"  # Adarn Shame
+
+[edit.moves]
+whk00010 = 4  # God Hand
+whk00780 = 19  # Whip Crack
+whk00410 = 19  # Wormhole
+whk01210 = 19  # Burnout Burst
 
 [[edit.cards]]
-id = 0x4B060D1F  # GK/MF · mountain
+id = "c04000320"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 116, control = 231, technique = 196, pressure = 169, physical = 263, intelligence = 163, agility = 247, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000320"
+head = "_face/04_GO1/c04000320/c04000320.g4tx"
+hair = "#8E805B"
+face = "#BB8652"
+iris = "#0E0A07"
+skin = "#BB8652"

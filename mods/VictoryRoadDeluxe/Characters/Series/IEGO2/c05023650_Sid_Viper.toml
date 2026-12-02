@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023650"  # Sid Viper
-moves = [
-  { move = 0x7DD6FEF8, level = 13 },                        # Athena's Anthem
-  { move = 0x0E0A3F7A, level = 22 },                        # Spatial Portal
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xA9A7000B, level = 43 },                        # Bouncing Bunny
-]
+id = "sid_viper"  # Sid Viper
+
+[edit.moves]
+who00850 = 13  # Athena's Anthem
+whd00840 = 22  # Spatial Portal
+who00480 = 38  # Field of Force
+whs01940 = 43  # Bouncing Bunny
 
 [[edit.cards]]
-id = 0xCC8EAE09  # MF/DF · forest
+id = "c05023650"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Víbora da meia-noite[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]真夜中の毒蛇[C]\\n[CPASSIVE01]ヴァンプティム[C]の味方の必殺技の成功時：\\nテクニック[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]午夜毒蛇[C]\\n[CPASSIVE01]血色夜影[C]的队友的必杀技成功时：技术[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]午夜毒蛇[C]\\n[CPASSIVE01]血色夜影[C]的隊友的必殺技成功時：技術[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023650"
+head = "_face/05_GO2/c05023650/c05023650.g4tx"
+hair = "#BDB382"
+face = "#DAC5A8"
+iris = "#A10000"
+skin = "#DAC5A8"

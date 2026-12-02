@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707100"  # Aura Tempesta
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "aura_tempesta"  # Aura Tempesta
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd00660 = 20  # Rolling Slide
+whd00610 = 30  # Racing Flame
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x64F49CCB  # DF/MF · fire
+id = "c11707100"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Capitã da Defesa[C]\\nPor cada colega de [CPASSIV
 description.ja = "[CPASSIVE01]守備の主将[C]\\nピッチ上の[CPASSIVE01]百人一首クラブ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]防线队长[C]\\n场上每有1名[CPASSIVE01]竞技歌牌社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]防線隊長[C]\\n場上每有1名[CPASSIVE01]競技歌牌社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707100"
+head = "_face/11_VICTORY/c11707100/c11707100.g4tx"
+hair = "#F19266"
+face = "#FFDCC9"
+iris = "#725857"
+skin = "#FFDCC9"

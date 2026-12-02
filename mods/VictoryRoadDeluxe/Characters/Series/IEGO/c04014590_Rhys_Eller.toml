@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014590"  # Rhys Eller
-moves = [
-  { move = 0xBBA44137, level = 23 },                        # Great Wall
-  { move = 0x20D01E43, level = 28 },                        # Hey Presto
-  { move = 0x82788A5A, level = 49 },                        # Straight Counter
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-]
+id = "rhys_eller"  # Rhys Eller
+
+[edit.moves]
+whd00890 = 23  # Great Wall
+who00730 = 28  # Hey Presto
+whs02660 = 49  # Straight Counter
+whs00510 = 58  # Meteor Blade
 
 [[edit.cards]]
-id = 0x1E7D1681  # DF/MF · wind
+id = "c04014590"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 165, technique = 250, pressure = 231, physical = 261, intelligence = 215, agility = 144, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014590"
+head = "_face/04_GO1/c04014590/c04014590.g4tx"
+hair = "#2D4165"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

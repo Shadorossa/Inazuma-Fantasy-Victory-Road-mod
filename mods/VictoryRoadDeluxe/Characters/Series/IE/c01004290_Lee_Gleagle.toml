@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004290"  # Lee Gleagle
-moves = [
-  { move = 0x01DB04F5, level = 9 },                         # Defence Scan
-  { move = 0x7EEA4EE9, level = 18 },                        # Blade Attack
-  { move = 0x025FD09B, level = 40 },                        # Volcano Cut
-  { move = 0x4CDC2C6B, level = 55 },                        # Shooting Star
-]
+id = "lee_gleagle"  # Lee Gleagle
+
+[edit.moves]
+whd00140 = 9  # Defence Scan
+whd00210 = 18  # Blade Attack
+whd00340 = 40  # Volcano Cut
+whd00230 = 55  # Shooting Star
 
 [[edit.cards]]
-id = 0x746A0613  # DF/MF · forest
+id = "c01004290"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho tenaz[C]\\nAo ganhar um duelo: poder de [
 description.ja = "[CPASSIVE01]粘り強い閂[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]顽强门闩[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]頑強門閂[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004290"
+head = "_face/01_IE1/c01004290/c01004290.g4tx"
+hair = "#645631"
+face = "#C1975D"
+iris = "#DF9F96"
+skin = "#C1975D"

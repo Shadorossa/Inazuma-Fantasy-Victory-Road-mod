@@ -1,0 +1,12 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Currante»: the carrier's special moves gain (power_mult - 1) per goal he scored in this match, up to max_goals goals:
+# power x (1 + 0.03 x goals). Without a goal the rule does not fire.
+[[add]]
+id = "talent_hard_worker_power"
+on = "match:move_power"
+scale = { by = "goals", max = "${config.talents.hard_worker.max_goals}" }
+when = { carries = ["VictoryRoadDeluxe.hard_worker"] }
+do = { power_mult = "${config.talents.hard_worker.power_mult}" }

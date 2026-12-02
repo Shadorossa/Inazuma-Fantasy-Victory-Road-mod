@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004730"  # Andrew Meikle
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x44E1A25A, level = 20 },                        # Pressure Punch
-  { move = 0x5B3151F0, level = 48 },                        # Nitro Slap
-  { move = 0xDBA0E5E3, level = 68 },                        # Gigant Wall
-]
+id = "andrew_meikle"  # Andrew Meikle
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00090 = 20  # Pressure Punch
+whk00580 = 48  # Nitro Slap
+whk00170 = 68  # Gigant Wall
 
 [[edit.cards]]
-id = 0x884E2C72  # GK/DF · fire
+id = "c01004730"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 230, technique = 221, pressure = 174, physical = 207, intelligence = 198, agility = 216, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião imperturbável[C]\\nPor cada colega «Vel
 description.ja = "[CPASSIVE01]動じない要塞[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]泰然堡垒[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]泰然堡壘[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004730"
+head = "_face/01_IE1/c01004730/c01004730.g4tx"
+hair = "#D1B223"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080010"  # Hellion
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0x4DDFEDE2, level = 20 },                        # Eagle Buster
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-  { move = 0xEEFFAE21, level = 38 },                        # Jungle Jam
-]
+id = "hellion"  # Hellion
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+whs00720 = 20  # Eagle Buster
+whs03080 = 30  # Cannonball
+whd01020 = 38  # Jungle Jam
 
 [[edit.cards]]
-id = 0x95BDC130  # FW/DF · mountain
+id = "c08080010"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido do Outback[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]アウトバックの咆哮[C]\\nピッチ上の[CPASSIVE01]ネイビー・インベーダー[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]内陆咆哮[C]\\n场上每有1名[CPASSIVE01]藏青入侵者[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]內陸咆哮[C]\\n場上每有1名[CPASSIVE01]藏青入侵者[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080010"
+head = "_face/08_ORION/c08080010/c08080010.g4tx"
+hair = "#FEE286"
+face = "#FDC7A1"
+iris = "#5B8289"
+skin = "#FDC7A1"

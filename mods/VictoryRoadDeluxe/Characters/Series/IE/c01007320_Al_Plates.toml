@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007320"  # Al Plates
-moves = [
-  { move = 0x49529150, level = 12 },                        # Snake Shot
-  { move = 0x261BDCA8, level = 27 },                        # Moonsault
-  { move = 0x4E9A9232, level = 36 },                        # Spinning Cut
-  { move = 0x316A7390, level = 50 },                        # Land Dragon
-]
+id = "al_plates"  # Al Plates
+
+[edit.moves]
+whs00120 = 12  # Snake Shot
+who00230 = 27  # Moonsault
+whd00130 = 36  # Spinning Cut
+whs00670 = 50  # Land Dragon
 
 [[edit.cards]]
-id = 0x84E91A01  # FW/MF · mountain
+id = "c01007320"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 279, technique = 266, pressure = 167, physical = 181, intelligence = 207, agility = 171, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquiva ardente[C]\\nPor cada colega «Cérebro» 
 description.ja = "[CPASSIVE01]燃える切り返し[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热变向[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱變向[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007320"
+head = "_face/01_IE1/c01007320/c01007320.g4tx"
+hair = "#77924B"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

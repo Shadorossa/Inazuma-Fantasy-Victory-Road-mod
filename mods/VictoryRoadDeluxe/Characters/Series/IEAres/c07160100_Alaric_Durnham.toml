@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160100"  # Alaric Durnham
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0xF26A225B, level = 20 },                        # RC Shot
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "alaric_durnham"  # Alaric Durnham
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whs01320 = 20  # RC Shot
+who00070 = 30  # Scorching Tackle
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x0F40876B  # MF/FW · fire
+id = "c07160100"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 248, technique = 252, pressure = 189, physical = 180, intelligence = 225, agility = 196, freedom = 298 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tackle abrasador[C]\\nAo recuperar a bola: poder d
 description.ja = "[CPASSIVE01]焼けつくタックル[C]\\nボール奪取時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炙热铲球[C]\\n抢断成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]炙熱鏟球[C]\\n搶斷成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160100"
+head = "_face/07_ARES/c07160100/c07160100.g4tx"
+hair = "#855761"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

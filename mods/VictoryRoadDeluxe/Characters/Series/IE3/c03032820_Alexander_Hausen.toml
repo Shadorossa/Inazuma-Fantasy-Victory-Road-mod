@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032820"  # Alexander Hausen
-moves = [
-  { move = 0xB37CD264, level = 1 },                         # Am-Bush
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x2FB941B3, level = 23 },                        # Stone Prison
-  { move = 0xD9477198, level = 51 },                        # Emperor Penguin X
-]
+id = "alexander_hausen"  # Alexander Hausen
+
+[edit.moves]
+whd00590 = 1  # Am-Bush
+whd00360 = 13  # Super Sumo Stomp
+whd00670 = 23  # Stone Prison
+whs01310 = 51  # Emperor Penguin X
 
 [[edit.cards]]
-id = 0x6F5D6E2B  # DF/FW · fire
+id = "c03032820"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 192, technique = 198, pressure = 240, physical = 247, intelligence = 286, agility = 212, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinguim de Brocken[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]ブロッケンのペンギン[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]布罗肯企鹅[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]布羅肯企鵝[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032820"
+head = "_face/03_IE3/c03032820/c03032820.g4tx"
+hair = "#A5A455"
+face = "#F1B67B"
+iris = "#5E80BF"
+skin = "#F1B67B"

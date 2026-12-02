@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090090"  # Boris Kaprichyov
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x72BFA108, level = 20 },                        # Wall of Atlantis
-  { move = 0x166B0073, level = 30 },                        # Super Armadillo
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "boris_kaprichyov"  # Boris Kaprichyov
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00910 = 20  # Wall of Atlantis
+who00110 = 30  # Super Armadillo
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x60046288  # DF/MF · forest
+id = "c08090090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Armadura de gelo[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]氷の鎧[C]\\nピッチ上の「壁」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰之铠甲[C]\\n场上每有1名「铁壁」的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰之鎧甲[C]\\n場上每有1名「鐵壁」的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090090"
+head = "_face/08_ORION/c08090090/c08090090.g4tx"
+hair = "#3A362A"
+face = "#FEDCB7"
+iris = "#3DAAC9"
+skin = "#FEDCB7"

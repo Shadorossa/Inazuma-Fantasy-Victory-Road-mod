@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120040"  # Sheila Threadwell
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x70417B2E, level = 20 },                        # Deceptor Dribble
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "sheila_threadwell"  # Sheila Threadwell
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00250 = 20  # Deceptor Dribble
+who00040 = 30  # Illusory Ball
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x3014BB3C  # FW/MF · forest
+id = "c11120040"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 247, technique = 216, pressure = 173, physical = 215, intelligence = 181, agility = 188, freedom = 234 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Fio invisível[C]\\nQuando um colega da sua própr
 description.ja = "[CPASSIVE01]見えない糸[C]\\n同じチームの味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无形之线[C]\\n同队的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無形之線[C]\\n同隊的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120040"
+head = "_face/11_VICTORY/c11120040/c11120040.g4tx"
+hair = "#BDA4C1"
+face = "#F1B7A1"
+iris = "#354F80"
+skin = "#F1B7A1"

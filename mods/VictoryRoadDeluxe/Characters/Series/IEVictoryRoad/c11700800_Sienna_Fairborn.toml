@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700800"  # Sienna Fairborn
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0x2EBA803A, level = 20 },                        # Dirt Ball
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "sienna_fairborn"  # Sienna Fairborn
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs00360 = 20  # Dirt Ball
+whs02080 = 38  # Disaster Strike
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xF6F29FFD  # FW/MF · mountain
+id = "c11700800"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bumerangue Digital[C]\\nPor cada colega «Ilusioni
 description.ja = "[CPASSIVE01]デジタルブーメラン[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]数码回旋镖[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]數位迴力鏢[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700800"
+head = "_face/11_VICTORY/c11700800/c11700800.g4tx"
+hair = "#937C8C"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

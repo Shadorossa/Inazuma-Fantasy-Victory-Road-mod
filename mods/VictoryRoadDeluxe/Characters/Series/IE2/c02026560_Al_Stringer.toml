@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026560"  # Al Stringer
-moves = [
-  { move = 0x5643C944, level = 14 },                        # Killer Slide
-  { move = 0xDEB28A7B, level = 19 },                        # Monkey Turn
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0xC0A013E6, level = 46 },                        # Liar Shot
-]
+id = "al_stringer"  # Al Stringer
 VRFW.MoveGrades = [
   { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
 ]
 
+[edit.moves]
+whd00020 = 14  # Killer Slide
+who00190 = 19  # Monkey Turn
+who00040 = 30  # Illusory Ball
+who00580 = 46  # Liar Shot
+
 [[edit.cards]]
-id = 0x179C8D2F  # DF/MF · fire
+id = "c02026560"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 196, technique = 184, pressure = 225, physical = 235, intelligence = 250, agility = 189, freedom = 385 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Contenção abrasadora[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]灼熱の封じ込め[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]灼热遏制[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱遏制[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026560"
+head = "_face/02_IE2/c02026560/c02026560.g4tx"
+hair = "#719AA4"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

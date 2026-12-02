@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038810"
-moves = [
-  { move = 0x4E5B398C, level = 20 },                        # Acrobat Bomber
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x592A96B4, level = 60 },                        # Afterimage
-]
+id = "s_phis_cheops"
+
+[edit.moves]
+whs00520 = 20  # Acrobat Bomber
+whs00800 = 30  # Security Shot
+who00650 = 38  # Devil Ball
+who00160 = 60  # Afterimage
 
 [[edit.cards]]
-id = 0x2BCDDD8C  # FW/MF · forest
+id = "c03038810"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Metralha da floresta[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]森の散弾[C]\\nピッチ上の林属性の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之霰弹[C]\\n场上每有1名林属性的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之霰彈[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038810"
+head = "_face/03_IE3/c03038810/c03038810.g4tx"
+hair = "#D7BF4D"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010260"  # Morgan Iser
-moves = [
-  { move = 0xDEB28A7B, level = 11 },                        # Monkey Turn
-  { move = 0x627FC293, level = 23 },                        # Meteor Attack
-  { move = 0x592A96B4, level = 35 },                        # Afterimage
-  { move = 0x514A6198, level = 44 },                        # Asteroid Belt
-]
+id = "morgan_iser"  # Morgan Iser
+
+[edit.moves]
+who00190 = 11  # Monkey Turn
+whs00110 = 23  # Meteor Attack
+who00160 = 35  # Afterimage
+whd00420 = 44  # Asteroid Belt
 
 [[edit.cards]]
-id = 0x41F0A43B  # MF/DF · forest
+id = "c01010260"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 258, technique = 261, pressure = 170, physical = 170, intelligence = 212, agility = 157, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque sutil[C]\\nQuando um colega ganha um duelo:
 description.ja = "[CPASSIVE01]巧妙な小技[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]微妙把戏[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]微妙把戲[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010260"
+head = "_face/01_IE1/c01010260/c01010260.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#566676"
+skin = "#E7B06F"

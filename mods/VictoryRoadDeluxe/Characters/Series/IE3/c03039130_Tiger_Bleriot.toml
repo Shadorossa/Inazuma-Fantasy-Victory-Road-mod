@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039130"  # Tiger Bleriot
-moves = [
-  { move = 0xBE0E4AD0, level = 1 },                         # Fireball Knuckle
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "tiger_bleriot"  # Tiger Bleriot
+
+[edit.moves]
+whk00030 = 1  # Fireball Knuckle
+whk00040 = 20  # Shot Pocket
+whk00470 = 30  # Majin the Hand
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0xAE96E3E4  # GK/MF · forest
+id = "c03039130"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corrida da floresta[C]\\nQuando um colega «Ilusio
 description.ja = "[CPASSIVE01]森の疾走[C]\\n「トリックスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之疾驰[C]\\n「幻术师」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之疾馳[C]\\n「幻術師」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039130"
+head = "_face/03_IE3/c03039130/c03039130.g4tx"
+hair = "#542B06"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

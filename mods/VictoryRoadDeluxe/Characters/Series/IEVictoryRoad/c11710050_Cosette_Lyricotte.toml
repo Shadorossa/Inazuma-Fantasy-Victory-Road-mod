@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710050"  # Cosette Lyricotte
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "cosette_lyricotte"  # Cosette Lyricotte
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+who00870 = 20  # Acrobatic Keep
+who00840 = 30  # Rising Dragon
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xB8F613B0  # MF/FW · mountain
+id = "c11710050"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Grande Salto do Palco[C]\\nPor cada colega «Acrob
 description.ja = "[CPASSIVE01]ステージ大跳躍[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]舞台大跳跃[C]\\n场上每有1名「杂技型」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]舞台大跳躍[C]\\n場上每有1名「雜技型」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710050"
+head = "_face/11_VICTORY/c11710050/c11710050.g4tx"
+hair = "#9F7150"
+face = "#F2C5A6"
+iris = "#5A9A9A"
+skin = "#F2C5A6"

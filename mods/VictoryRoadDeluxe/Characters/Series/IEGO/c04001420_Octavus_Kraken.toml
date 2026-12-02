@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001420"  # Octavus Kraken
 moves = [
-  { move = 0x6A66FA7E, level = 1 },                         # Killer Whale
-  { move = 0x1C4D4906, level = 16 },                        # Whirlpool
-  { move = 0x5643C944, level = 16 },                        # Killer Slide
-  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
+  { move = "whd00800", level = 1 },                         # Killer Whale
+  { move = "whd00750", level = 16 },                        # Whirlpool
+  { move = "whd00020", level = 16 },                        # Killer Slide
+  { move = "whd00830", level = 52 },                        # Pincer Pinch
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0xF6F57CFF  # DF/MF · fire
+id = "c04001420"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Kraken das profundezas[C]\\nAo ganhar um duelo: f�
 description.ja = "[CPASSIVE01]深海のクラーケン[C]\\nデュエル勝利時：フィジカル[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]深海克拉肯[C]\\n赢得对决时：体格[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]深海克拉肯[C]\\n贏得對決時：體格[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001420"
+head = "_face/04_GO1/c04001420/c04001420.g4tx"
+hair = "#416391"
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

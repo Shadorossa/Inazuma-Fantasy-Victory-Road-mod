@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180160"  # Randon Datta
-moves = [
-  { move = 0x0710C61E, level = 13 },                        # Perimeter Zone
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "randon_datta"  # Randon Datta
+
+[edit.moves]
+whd00440 = 13  # Perimeter Zone
+whd10030 = 20  # Foil Formula
+who00870 = 30  # Acrobatic Keep
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x4950AB28  # DF/MF · mountain
+id = "c11180160"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Elástico Poupador[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]節約のゴム[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]省力弹力带[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]省力彈力帶[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180160"
+head = "_face/11_VICTORY/c11180160/c11180160.g4tx"
+hair = "#C5D2FF"
+face = "#FDC7A1"
+iris = "#85DA87"
+skin = "#FDC7A1"

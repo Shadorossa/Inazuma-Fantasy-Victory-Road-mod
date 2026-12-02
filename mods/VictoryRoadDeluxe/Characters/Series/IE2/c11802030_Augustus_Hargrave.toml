@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11802030"  # Augustus Hargrave
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "augustus_hargrave"  # Augustus Hargrave
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00060 = 20  # Spider Web
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x8893E7D8  # MF/DF · forest
+id = "c11802030"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 248, technique = 244, pressure = 186, physical = 188, intelligence = 220, agility = 190, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ombro enganador[C]\\nPor cada colega «Ilusionista
 description.ja = "[CPASSIVE01]フェイントの肩[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nコントロール[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]欺骗的肩膀[C]\\n场上每有1名「幻术师」的队友：控球[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]欺騙的肩膀[C]\\n場上每有1名「幻術師」的隊友：控球[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11802030"
+head = "_face/11_VICTORY/c11802030/c11802030.g4tx"
+hair = "#666548"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

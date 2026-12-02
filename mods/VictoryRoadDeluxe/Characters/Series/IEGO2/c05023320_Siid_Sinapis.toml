@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023320"  # Siid Sinapis
-moves = [
-  { move = 0x1FA91CF4, level = 1 },                         # Negative Feedback
-  { move = 0x58B5859E, level = 21 },                        # Whip Crack
-  { move = 0x37009B59, level = 44 },                        # Burnout Burst
-  { move = 0xED1BFBD3, level = 61 },                        # Fingers of Gaia
-]
+id = "siid_sinapis"  # Siid Sinapis
+
+[edit.moves]
+whk01020 = 1  # Negative Feedback
+whk00780 = 21  # Whip Crack
+whk01210 = 44  # Burnout Burst
+whk00750 = 61  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x8504FA25  # GK/MF · wind
+id = "c05023320"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chicotada de ânimo[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]激励の一鞭[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]鼓舞之鞭[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鼓舞之鞭[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023320"
+head = "_face/05_GO2/c05023320/c05023320.g4tx"
+hair = "#BC8BCC"
+face = "#F7C89A"
+iris = "#715C63"
+skin = "#F7C89A"

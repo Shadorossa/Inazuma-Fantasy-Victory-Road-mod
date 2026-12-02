@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035210"  # Flint Heutch
-moves = [
-  { move = 0x585098FC, level = 7 },                         # Slice and Dice
-  { move = 0x457EB170, level = 21 },                        # Pyrokinetic
-  { move = 0x066442FB, level = 36 },                        # Gusher Crusher
-  { move = 0x0E8FA384, level = 51 },                        # Warsaw
-]
+id = "flint_heutch"  # Flint Heutch
+
+[edit.moves]
+whd00820 = 7  # Slice and Dice
+who00670 = 21  # Pyrokinetic
+whs02490 = 36  # Gusher Crusher
+whd01290 = 51  # Warsaw
 
 [[edit.cards]]
-id = 0x8608AF20  # DF/MF · fire
+id = "c06035210"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035210"
+head = "_face/06_GO3/c06035210/c06035210.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

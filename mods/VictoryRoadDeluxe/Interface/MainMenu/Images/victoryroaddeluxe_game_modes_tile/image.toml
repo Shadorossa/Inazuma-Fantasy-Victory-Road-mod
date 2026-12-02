@@ -1,36 +1,26 @@
 type = "VRFW.Image"
 # The own plate and icon of the main menu's «Game modes» button (docs/framework/title-row.md): its own sprites of the title atlas title00_07, so the retail plate and icon other buttons still use stay untouched. The scene and the icon are frozen assets (tools/VictoryRoadDeluxe/game_modes_title_frozen_assets.tsv).
 schema = 1
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
 id = "victoryroaddeluxe_game_modes_tile"
 size = [1084, 160]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_game_modes_btn_base_off"
-texture = "victoryroaddeluxe_game_modes_tile"
-x = 0
-y = 0
 size = [392, 160]
 recipe = "base_off"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_game_modes_btn_base_on"
-texture = "victoryroaddeluxe_game_modes_tile"
 x = 396
-y = 0
 size = [392, 160]
 recipe = "base_on"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_game_modes_icon_btn"
-texture = "victoryroaddeluxe_game_modes_tile"
 x = 792
-y = 0
 png = "icon.png"
 
 # the background: the retail gallery art cut to 392 x 160 (research/scripts/title_entry_art_build.py)

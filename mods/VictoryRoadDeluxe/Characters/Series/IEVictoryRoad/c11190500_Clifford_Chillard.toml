@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190500"  # Clifford Chillard
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x8A936B25, level = 30 },                        # Goopy Gloopy Goo
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "clifford_chillard"  # Clifford Chillard
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd00610 = 20  # Racing Flame
+whd01060 = 30  # Goopy Gloopy Goo
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x25638DC2  # DF/MF · fire
+id = "c11190500"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]A Montanha Cai[C]\\nPor cada adversário de [CPASS
 description.ja = "[CPASSIVE01]山、崩れる[C]\\nピッチ上の[CPASSIVE01]ダイヤモンドダスト[C]の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山岳崩塌[C]\\n场上每有1名[CPASSIVE01]钻石冰晶[C]的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山嶽崩塌[C]\\n場上每有1名[CPASSIVE01]鑽石冰晶[C]的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190500"
+head = "_face/11_VICTORY/c11190500/c11190500.g4tx"
+hair = "#93979A"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

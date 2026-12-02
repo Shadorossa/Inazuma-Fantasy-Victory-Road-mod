@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023720"  # Jimbo Cellar
-moves = [
-  { move = 0xF14FDC17, level = 1 },                         # Shot Pocket
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0x88B554E0, level = 50 },                        # Galatyn
-]
+id = "jimbo_cellar"  # Jimbo Cellar
+
+[edit.moves]
+whk00040 = 1  # Shot Pocket
+whk00020 = 20  # Power Shield
+whk00120 = 30  # Full Power Shield
+whk00610 = 50  # Galatyn
 
 [[edit.cards]]
-id = 0x47AA6C77  # GK/DF · forest
+id = "c02023720"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 203, technique = 196, pressure = 239, physical = 259, intelligence = 228, agility = 282, freedom = 221 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Guardião da espada[C]\\nCom um adversário guarda
 description.ja = "[CPASSIVE01]剣の守り手[C]\\nGKの[CPASSIVE01]闇の系譜[C]か[CPASSIVE01]帝国学園[C]系の相手がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]剑之守护者[C]\\n场上有门将的[CPASSIVE01]暗之血脉[C]或[CPASSIVE01]帝国[C]系的对手时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]劍之守護者[C]\\n場上有門將的[CPASSIVE01]暗之血脈[C]或[CPASSIVE01]帝國[C]系的對手時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023720"
+head = "_face/02_IE2/c02023720/c02023720.g4tx"
+hair = "#7B654E"
+face = "#FFDFAE"
+iris = "#8C4C85"
+skin = "#FFDFAE"

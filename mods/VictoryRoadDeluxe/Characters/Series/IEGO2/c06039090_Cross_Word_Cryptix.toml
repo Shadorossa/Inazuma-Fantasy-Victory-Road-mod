@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039090"  # Cross Word Cryptix
-moves = [
-  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
-  { move = 0x05124F07, level = 18 },                        # Fission and Fusion
-  { move = 0xF626F557, level = 34 },                        # Electric Impedance
-  { move = 0x00AF8010, level = 53 },                        # Splitting Hares
-]
+
+[edit.moves]
+whs01940 = 1  # Bouncing Bunny
+whs01980 = 18  # Fission and Fusion
+whd01130 = 34  # Electric Impedance
+whs02190 = 53  # Splitting Hares
 
 [[edit.cards]]
-id = 0x07834EFE  # FW/DF · wind
+id = "c06039090"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 262, technique = 232, pressure = 204, physical = 167, intelligence = 223, agility = 193, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Palavras cruzadas do enigma[C]\\nCom um colega «I
 description.ja = "[CPASSIVE01]謎のクロスワード[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]谜之填字[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]謎之填字[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039090"
+head = "_face/06_GO3/c06039090/c06039090.g4tx"
+hair = "#FBFBBD"
+face = "#F0CFB0"
+iris = "#9D9B31"
+skin = "#F0CFB0"

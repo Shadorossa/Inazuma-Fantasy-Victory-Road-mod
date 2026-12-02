@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032040"  # Formica Anz
-moves = [
-  { move = 0xD1E62D0A, level = 1 },                         # Mushroom Hop
-  { move = 0x5739C70C, level = 17 },                        # Guided Collide
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0xB37CD264, level = 48 },                        # Am-Bush
-]
+id = "formica_anz"  # Formica Anz
+
+[edit.moves]
+who01240 = 1  # Mushroom Hop
+who00960 = 17  # Guided Collide
+who00630 = 20  # Ultra Moon
+whd00590 = 48  # Am-Bush
 
 [[edit.cards]]
-id = 0x652CB7B2  # MF/DF · forest
+id = "c06032040"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ritmo de jogo[C]\\nTempo de recarga [CPASSIVE01]-3
 description.ja = "[CPASSIVE01]試合のリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]比赛节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]比賽節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032040"
+head = "_face/06_GO3/c06032040/c06032040.g4tx"
+hair = "#71B8A3"
+face = "#E7E7E7"
+iris = "#E7594D"
+skin = "#E7E7E7"

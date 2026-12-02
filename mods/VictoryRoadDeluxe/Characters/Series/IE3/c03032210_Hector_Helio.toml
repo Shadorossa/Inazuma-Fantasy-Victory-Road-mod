@@ -1,66 +1,51 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03032210"  # Hector Helio
 
 [[edit.cards]]
-id = 0x49E7B83E  # GK/MF · mountain
-moves = [
-    { move = 0x8C382852, level = 4 },                       # God Hand
-    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
-    { move = 0xB8C5883B, level = 15 },                      # God Hand X
-    { move = 0xE647BCEE, level = 62 },                      # God Hand V
-  ]
+id = "c03032210"  # GK/MF · mountain
 VRFW.MoveGrades = [
-  { Move = 0xA1DEB97A, Grade = 1 },                         # Soul Hand
+  { Move = "whk00520", Grade = 1 },                         # Soul Hand
 ]
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 225, technique = 205, pressure = 213, physical = 232, intelligence = 240, agility = 273, freedom = 279 }
 cells = { rogue_rarity = 4 }
 
-[[edit.cards]]
-id = 0xF75F83DA  # special card, list of card 0x49E7B83E
-moves = [
-    { move = 0x8C382852, level = 4 },                       # God Hand
-    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
-    { move = 0xB8C5883B, level = 15 },                      # God Hand X
-    { move = 0xE647BCEE, level = 62 },                      # God Hand V
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whk00010 = 4  # God Hand
+whk00520 = 10  # Soul Hand
+whk00530 = 15  # God Hand X
+whk00850 = 62  # God Hand V
 
 [[edit.cards]]
-id = 0xDE973728  # special card, list of card 0x49E7B83E
-moves = [
-    { move = 0x8C382852, level = 4 },                       # God Hand
-    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
-    { move = 0xB8C5883B, level = 15 },                      # God Hand X
-    { move = 0xE647BCEE, level = 62 },                      # God Hand V
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03032210@hero7"  # special card, list of card 0x49E7B83E
+
+[edit.cards.moves]
+whk00010 = 4  # God Hand
+whk00520 = 10  # Soul Hand
+whk00530 = 15  # God Hand X
+whk00850 = 62  # God Hand V
 
 [[edit.cards]]
-id = 0xC5735C83  # special card, list of card 0x49E7B83E
-moves = [
-    { move = 0x8C382852, level = 4 },                       # God Hand
-    { move = 0xA1DEB97A, level = 10 },                      # Soul Hand
-    { move = 0xB8C5883B, level = 15 },                      # God Hand X
-    { move = 0xE647BCEE, level = 62 },                      # God Hand V
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03032210@hero6"  # special card, list of card 0x49E7B83E
+
+[edit.cards.moves]
+whk00010 = 4  # God Hand
+whk00520 = 10  # Soul Hand
+whk00530 = 15  # God Hand X
+whk00850 = 62  # God Hand V
+
+[[edit.cards]]
+id = "c03032210@fabled"  # special card, list of card 0x49E7B83E
+
+[edit.cards.moves]
+whk00010 = 4  # God Hand
+whk00520 = 10  # Soul Hand
+whk00530 = 15  # God Hand X
+whk00850 = 62  # God Hand V
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -147,3 +132,15 @@ description.pt = "[CPASSIVE01]As lições de David Evans[C]\\nCada remate rival 
 description.ja = "[CPASSIVE01]円堂大介の教え[C]\\n相手のシュートをセーブするたびにレベル+1（最大3）、失点でレベル0\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（レベルごと）"
 description.zh_hans = "[CPASSIVE01]圆堂大介的教诲[C]\\n每扑出一次对方射门：等级+1（最多3级）；失球：等级归0\\n[CPASSIVE01]扑救[C]威力每级[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]圓堂大介的教誨[C]\\n每撲出一次對方射門：等級+1（最多3級）；失球：等級歸0\\n[CPASSIVE01]撲救[C]威力每級[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032210"
+head = "_face/03_IE3/c03032210/c03032210.g4tx"
+hair = "#0F5D79"
+face = "#B88E6A"
+iris = "#000000"
+skin = "#B88E6A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039140"  # Ugg LeMugg
-moves = [
-  { move = 0x5506B694, level = 17 },                        # Utter Gutsiness Club
-  { move = 0x06130797, level = 21 },                        # Rolling Kick
-  { move = 0x2B343D01, level = 41 },                        # Cyclone
-  { move = 0xB7F1AED6, level = 71 },                        # Double Cyclone
-]
+id = "ugg_lemugg"  # Ugg LeMugg
+
+[edit.moves]
+whs00630 = 17  # Utter Gutsiness Club
+whs00150 = 21  # Rolling Kick
+whd00070 = 41  # Cyclone
+whd00390 = 71  # Double Cyclone
 
 [[edit.cards]]
-id = 0xE1D77523  # FW/DF · fire
+id = "c03039140"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito do azarão das cinzas[C]\\nSe estiver a 
 description.ja = "[CPASSIVE01]残り火の敗者の気概[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]灰烬之落后者之魂[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]灰燼之落後者之魂[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039140"
+head = "_face/03_IE3/c03039140/c03039140.g4tx"
+hair = "#E9EBEA"
+face = "#88B4A5"
+iris = ""
+skin = "#88B4A5"

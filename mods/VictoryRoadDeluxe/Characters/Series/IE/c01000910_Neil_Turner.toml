@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000910"  # Neil Turner
 birthday = { month = 11, day = 20 }
-moves = [
-  { move = 0xB3BD79DA, level = 1 },                         # Patriot Shot
-  { move = 0x035C1112, level = 1 },                         # Gungnir
-  { move = 0x518BCA26, level = 10 },                        # Fire Tornado
-  { move = 0x00D8C57C, level = 55 },                        # Fireball Storm
-]
+
+[edit.moves]
+whs00180 = 1  # Patriot Shot
+whs00650 = 1  # Gungnir
+whs00030 = 10  # Fire Tornado
+whs00450 = 55  # Fireball Storm
 
 [[edit.cards]]
-id = 0x3F84F4AD  # FW/MF · fire
+id = "c01000910"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 286, technique = 293, pressure = 165, physical = 193, intelligence = 225, agility = 171, freedom = 230 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Segundo tornado[C]\\nQuando um colega com [CR]Fura
 description.ja = "[CPASSIVE01]二度目の竜巻[C]\\n[CR]ファイアトルネード[C]を持つの味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]第二道龙卷[C]\\n持有[CR]烈焰龙卷风[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]第二道龍捲[C]\\n持有[CR]烈焰龍捲風[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000910"
+head = "_face/01_IE1/c01000910/c01000910.g4tx"
+hair = "#C27366"
+face = "#FDC7A1"
+iris = "#5B594A"
+skin = "#FDC7A1"

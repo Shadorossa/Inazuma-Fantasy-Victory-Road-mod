@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035680"  # Men Pukk
-moves = [
-  { move = 0x98E76F75, level = 1 },                         # Rapid Fire
-  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-  { move = 0xE0DF8DB5, level = 43 },                        # No Future
-]
+id = "men_pukk"  # Men Pukk
+
+[edit.moves]
+whs02470 = 1  # Rapid Fire
+whs00960 = 30  # Tiger Drive
+whs01070 = 38  # Odin Sword
+whs02320 = 43  # No Future
 
 [[edit.cards]]
-id = 0x50C3BCB5  # FW/MF · mountain
+id = "c06035680"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 267, technique = 176, pressure = 150, physical = 230, intelligence = 189, agility = 192, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olho de águia[C]\\nInteligência [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]鷹の目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]鹰眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鷹眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035680"
+head = "_face/06_GO3/c06035680/c06035680.g4tx"
+hair = "#814137"
+face = "#F8F1EB"
+iris = "#000000"
+skin = "#9DA2A7"

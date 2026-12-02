@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037960"  # Haniwa Pawlo
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x13D845C9, level = 30 },                        # Samba Strike
-  { move = 0xB4488239, level = 54 },                        # Look! UFO
-  { move = 0xA1BE38E6, level = 70 },                        # La Flamme
-]
+id = "haniwa_pawlo"  # Haniwa Pawlo
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whs01090 = 30  # Samba Strike
+who01300 = 54  # Look! UFO
+whd01050 = 70  # La Flamme
 
 [[edit.cards]]
-id = 0x6F151E8D  # DF/MF · fire
+id = "c06037960"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Domínio partilhado[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]共有の支配[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享主宰[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享主宰[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037960"
+head = "_face/06_GO3/c06037960/c06037960.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#92694E"
+skin = "#AC8864"

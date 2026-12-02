@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026510"  # Tim Personator
-moves = [
-  { move = 0x520F1E48, level = 14 },                        # Psycho Shot
-  { move = 0x01DB04F5, level = 23 },                        # Defence Scan
-  { move = 0x55C71D2A, level = 31 },                        # About Face
-  { move = 0x2F78EA0D, level = 45 },                        # Triangle Z
-]
+id = "tim_personator"  # Tim Personator
+
+[edit.moves]
+whs00230 = 14  # Psycho Shot
+whd00140 = 23  # Defence Scan
+whd00220 = 31  # About Face
+whs00260 = 45  # Triangle Z
 
 [[edit.cards]]
-id = 0x58DD1BE8  # MF/DF · forest
+id = "c02026510"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 231, technique = 228, pressure = 217, physical = 186, intelligence = 232, agility = 182, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Leme do tronco[C]\\nPor cada colega de Floresta em
 description.ja = "[CPASSIVE01]幹の舵[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]树干之舵[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]樹幹之舵[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026510"
+head = "_face/02_IE2/c02026510/c02026510.g4tx"
+hair = "#2B3530"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

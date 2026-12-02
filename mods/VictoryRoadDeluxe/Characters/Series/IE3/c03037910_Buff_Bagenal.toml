@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037910"  # Buff Bagenal
-moves = [
-  { move = 0x695A4A6F, level = 15 },                        # Magic
-  { move = 0x5405771D, level = 17 },                        # Supreme Spin
-  { move = 0x6B1CF436, level = 30 },                        # Bewildered
-  { move = 0x1D8F2331, level = 50 },                        # Yo-Yo Ball
-]
+id = "buff_bagenal"  # Buff Bagenal
+
+[edit.moves]
+who00240 = 15  # Magic
+whd00320 = 17  # Supreme Spin
+who00140 = 30  # Bewildered
+whd00650 = 50  # Yo-Yo Ball
 
 [[edit.cards]]
-id = 0x726CA7ED  # DF/MF · fire
+id = "c03037910"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 217, technique = 232, pressure = 258, physical = 193, intelligence = 325, agility = 197, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bola dominada do fogo[C]\\nControlo [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]炎のボール支配[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之掌控球权[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之掌控球權[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037910"
+head = "_face/03_IE3/c03037910/c03037910.g4tx"
+hair = "#402801"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

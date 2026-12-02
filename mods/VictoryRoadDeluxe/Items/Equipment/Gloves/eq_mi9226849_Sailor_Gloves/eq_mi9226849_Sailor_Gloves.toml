@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C324F0D6 うみのグローブ, GO/Chrono Stone/Galaxy
+id = "sailor_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9226849"
+icon_png = "eq_mi9226849_Sailor_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes marinero"
+name.en = "Sailor gloves"
+name.fr = "Gants du large"
+name.de = "Matrosenhandschuhe"
+name.it = "Guanti marinaretto"
+name.pt = "Luvas Marinheiro"
+name.ja = "うみのグローブ"
+name.zh_hans = "海洋手套"
+name.zh_hant = "海洋手套"
+description.es = "Estos guantes te darán la fuerza y la\nserenidad del océano."
+description.en = "These gloves can turn aside the fiercest\nshot like the gentle, unstoppable sea."
+description.fr = "Ces gants qui abritent la force de l'océan\npeuvent arrêter le plus violent des tirs."
+description.de = "Mit ihnen stehst du im Tor wie ein Fels\nin der Brandung!"
+description.it = "Guanti in grado di resistere a qualunque\ntiro, forti come le maree."
+description.pt = "Estas luvas desviam o remate mais forte como\no mar, gentil e imparável."
+description.ja = "優しく止まらない海のように、\n激しいシュートも受け流す。"
+description.zh_hans = "像温柔而无法阻挡的大海，\n能化解最猛烈的射门。"
+description.zh_hant = "像溫柔而無法阻擋的大海，\n能化解最猛烈的射門。"
+[add.scale_stats]
+kick = 1.0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.sailor_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.sailor_gloves"
+price = 1
+currency = "tk_bb000001"

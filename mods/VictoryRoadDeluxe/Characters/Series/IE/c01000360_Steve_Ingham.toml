@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000360"  # Steve Ingham
-moves = [
-  { move = 0x4B142F09, level = 1 },                         # Teleport Shot
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x7B64F3D2, level = 35 },                        # Hawk Shot
-  { move = 0x1F0836D6, level = 39 },                        # Comet Shot
-]
+id = "steve_ingham"  # Steve Ingham
+
+[edit.moves]
+whs00220 = 1  # Teleport Shot
+who00500 = 30  # Heel Drop
+whs00100 = 35  # Hawk Shot
+whs00140 = 39  # Comet Shot
 
 [[edit.cards]]
-id = 0x7D52E7BC  # FW/MF · mountain
+id = "c01000360"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Força da rocha[C]\\nFísico [CPASSIVE01]+5%[C] pa
 description.ja = "[CPASSIVE01]岩の力[C]\\n[CPASSIVE01]帝国学園[C]の味方全員のフィジカル[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之力[C]\\n所有[CPASSIVE01]帝国[C]的队友的体格[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之力[C]\\n所有[CPASSIVE01]帝國[C]的隊友的體格[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000360"
+head = "_face/01_IE1/c01000360/c01000360.g4tx"
+hair = "#82653D"
+face = "#FEDAB8"
+iris = "#E67F80"
+skin = "#FEDAB8"

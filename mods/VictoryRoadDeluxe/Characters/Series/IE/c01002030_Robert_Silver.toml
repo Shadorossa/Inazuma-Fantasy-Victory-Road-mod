@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002030"  # Robert Silver
-moves = [
-  { move = 0x3C843987, level = 9 },                         # Flurry Dash
-  { move = 0xACAC21CE, level = 34 },                        # Fake Ball
-  { move = 0x4D1E465C, level = 37 },                        # Fake Bomber
-  { move = 0x55C71D2A, level = 44 },                        # About Face
-]
+id = "robert_silver"  # Robert Silver
+
+[edit.moves]
+who00020 = 9  # Flurry Dash
+whd00080 = 34  # Fake Ball
+whd00330 = 37  # Fake Bomber
+whd00220 = 44  # About Face
 
 [[edit.cards]]
-id = 0xA86A652B  # DF/MF · wind
+id = "c01002030"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 236, technique = 221, pressure = 180, physical = 207, intelligence = 234, agility = 166, freedom = 417 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Furacão infantil[C]\\nPoder de [CR]Deslize Veloz[
 description.ja = "[CPASSIVE01]小さなハリケーン[C]\\nチーム全員の[CR]疾風ダッシュ[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]孩童飓风[C]\\n全队[CR]疾风冲刺[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]孩童颶風[C]\\n全隊[CR]疾風衝刺[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002030"
+head = "_face/01_IE1/c01002030/c01002030.g4tx"
+hair = "#5C5461"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

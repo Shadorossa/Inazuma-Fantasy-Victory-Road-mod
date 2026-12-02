@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008930"  # Matt Tudor
-moves = [
-  { move = 0x19025F83, level = 14 },                        # Quick Draw
-  { move = 0xACAC21CE, level = 20 },                        # Fake Ball
-  { move = 0x17A96A44, level = 34 },                        # Clone Faker
-  { move = 0x750E6DAB, level = 55 },                        # Matador Feint
-]
+id = "matt_tudor"  # Matt Tudor
+
+[edit.moves]
+whd00050 = 14  # Quick Draw
+whd00080 = 20  # Fake Ball
+who00010 = 34  # Clone Faker
+who00550 = 55  # Matador Feint
 
 [[edit.cards]]
-id = 0xC806BEC0  # DF/MF · fire
+id = "c01008930"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca constante[C]\\nCom um colega da sua própria
 description.ja = "[CPASSIVE01]不変の柵[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不变栅栏[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不變柵欄[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008930"
+head = "_face/01_IE1/c01008930/c01008930.g4tx"
+hair = "#A74B18"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035030"  # Akram Alvayra
-moves = [
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-  { move = 0x457EB170, level = 19 },                        # Pyrokinetic
-  { move = 0xAA67E325, level = 32 },                        # Desert Blast
-  { move = 0x0E8FA384, level = 44 },                        # Warsaw
-]
+id = "akram_alvayra"  # Akram Alvayra
+
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+who00670 = 19  # Pyrokinetic
+whd00580 = 32  # Desert Blast
+whd01290 = 44  # Warsaw
 
 [[edit.cards]]
-id = 0xB7BA19CC  # DF/MF · fire
+id = "c06035030"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pico de euforia[C]\\nQuando a sua equipa marca: te
 description.ja = "[CPASSIVE01]高揚感[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]情绪高涨[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]情緒高漲[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035030"
+head = "_face/06_GO3/c06035030/c06035030.g4tx"
+hair = "#94668D"
+face = "#88B4A5"
+iris = "#C3B45A"
+skin = "#88B4A5"

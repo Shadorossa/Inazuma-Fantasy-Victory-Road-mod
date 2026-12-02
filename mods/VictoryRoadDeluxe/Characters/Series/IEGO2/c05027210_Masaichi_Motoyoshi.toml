@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027210"  # Masaichi Motoyoshi
-moves = [
-  { move = 0x9349F1DA, level = 4 },                         # Zephyr Shot
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0xA4B51923, level = 16 },                        # The Typhoon
-  { move = 0x3C843987, level = 31 },                        # Flurry Dash
-]
+id = "masaichi_motoyoshi"  # Masaichi Motoyoshi
+
+[edit.moves]
+whs01460 = 4  # Zephyr Shot
+whs01950 = 13  # Spin Meister
+whs00990 = 16  # The Typhoon
+who00020 = 31  # Flurry Dash
 
 [[edit.cards]]
-id = 0x20895486  # FW/MF · wind
+id = "c05027210"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 235, technique = 216, pressure = 181, physical = 205, intelligence = 178, agility = 219, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso[C]\\nQuando um colega «Goleador» marca:\
 description.ja = "[CPASSIVE01]勢い[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冲劲[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]衝勁[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027210"
+head = "_face/05_GO2/c05027210/c05027210.g4tx"
+hair = "#2F4461"
+face = "#F8C89A"
+iris = "#7A98B4"
+skin = "#F8C89A"

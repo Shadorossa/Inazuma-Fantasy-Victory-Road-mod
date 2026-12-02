@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036550"  # Lee Bei
-moves = [
-  { move = 0x31CB59B2, level = 11 },                        # God Hand
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0xA6D711A6, level = 54 },                        # Full Power Shield
-  { move = 0x9765A74A, level = 58 },                        # Beast Fang
-]
+id = "lee_bei"  # Lee Bei
+
+[edit.moves]
+whk01710 = 11  # God Hand
+whk00350 = 20  # Double Rocket
+whk00120 = 54  # Full Power Shield
+whk00300 = 58  # Beast Fang
 
 [[edit.cards]]
-id = 0xA7A6FCE8  # GK/FW · fire
+id = "c03036550"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo da brasa[C]\\nQuando um colega «Capitão»
 description.ja = "[CPASSIVE01]熾火の盾[C]\\n「キャプテン」の味方がボール保持中：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之盾[C]\\n「队长」的队友持球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之盾[C]\\n「隊長」的隊友持球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036550"
+head = "_face/03_IE3/c03036550/c03036550.g4tx"
+hair = "#B6A45E"
+face = "#FABC71"
+iris = "#B5490D"
+skin = "#FABC71"

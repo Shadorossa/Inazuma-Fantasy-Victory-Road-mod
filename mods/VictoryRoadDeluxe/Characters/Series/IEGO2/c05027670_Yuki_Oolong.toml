@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027670"  # Yuki Oolong
-moves = [
-  { move = 0x0CF4E55C, level = 8 },                         # Double Touch
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xAF150D21, level = 34 },                        # Swallow Counter
-  { move = 0x585098FC, level = 40 },                        # Slice and Dice
-]
+id = "yuki_oolong"  # Yuki Oolong
+
+[edit.moves]
+who00300 = 8  # Double Touch
+who00800 = 20  # Ball Lightning
+who01010 = 34  # Swallow Counter
+whd00820 = 40  # Slice and Dice
 
 [[edit.cards]]
-id = 0x71DA5BDC  # MF/DF · fire
+id = "c05027670"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré comum de brasas[C]\\nPoder de [CPASSIVE01]dr
 description.ja = "[CPASSIVE01]燠火の共通の潮[C]\\n「頭脳派」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]余烬的共同潮流[C]\\n所有「智将」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼的共同潮流[C]\\n所有「智將」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027670"
+head = "_face/05_GO2/c05027670/c05027670.g4tx"
+hair = "#3F5A6F"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

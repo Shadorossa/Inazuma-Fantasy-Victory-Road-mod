@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022760"  # Torhm
-moves = [
-  { move = 0xF9C4BCF4, level = 2 },                         # Double Helix
-  { move = 0x035C1112, level = 7 },                         # Gungnir
-  { move = 0xF88DC090, level = 26 },                        # Z Slash
-  { move = 0x65766A4F, level = 39 },                        # Meteor Blade
-]
+id = "torhm"  # Torhm
+
+[edit.moves]
+whs02330 = 2  # Double Helix
+whs00650 = 7  # Gungnir
+who01170 = 26  # Z Slash
+whs00510 = 39  # Meteor Blade
 
 [[edit.cards]]
-id = 0x5EDDF098  # FW/MF · forest
+id = "c05022760"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 247, technique = 230, pressure = 201, physical = 185, intelligence = 211, agility = 189, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Raiz do atacante[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]ストライカーの根[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]前锋之根[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]前鋒之根[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022760"
+head = "_face/05_GO2/c05022760/c05022760.g4tx"
+hair = "#B8CCC4"
+face = "#BB8652"
+iris = "#CCB950"
+skin = "#BB8652"

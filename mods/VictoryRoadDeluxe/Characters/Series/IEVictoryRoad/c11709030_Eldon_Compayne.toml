@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709030"  # Eldon Compayne
-moves = [
-  { move = 0x574008CD, level = 1 },                         # Kung Fu Fighting
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "eldon_compayne"  # Eldon Compayne
+
+[edit.moves]
+whs00530 = 1  # Kung Fu Fighting
+whd00620 = 20  # Iron Wall
+whd00810 = 30  # Pancake Defence
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0xAEC4D20C  # DF/GK · mountain
+id = "c11709030"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeira linha[C]\\nPoder de [CPASSIVE01]bloqueio 
 description.ja = "[CPASSIVE01]フロントロー[C]\\n山属性のDFの味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]前排[C]\\n所有山属性的后卫的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]前排[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709030"
+head = "_face/11_VICTORY/c11709030/c11709030.g4tx"
+hair = "#969696"
+face = "#BF8D76"
+iris = "#232845"
+skin = "#BF8D76"

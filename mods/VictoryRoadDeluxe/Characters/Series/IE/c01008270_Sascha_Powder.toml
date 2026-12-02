@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008270"  # Sascha Powder
-moves = [
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0xBE0E4AD0, level = 11 },                        # Fireball Knuckle
-  { move = 0xE9968761, level = 25 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 59 },                        # Double Rocket
-]
+id = "sascha_powder"  # Sascha Powder
+
+[edit.moves]
+whk00090 = 9  # Pressure Punch
+whk00030 = 11  # Fireball Knuckle
+whk00150 = 25  # Rocket Kobushi
+whk00350 = 59  # Double Rocket
 
 [[edit.cards]]
-id = 0xA03F9425  # GK/DF · fire
+id = "c01008270"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo firme[C]\\nCom um colega guarda-redes de Fo
 description.ja = "[CPASSIVE01]揺るぎない盾[C]\\n火属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]坚定盾牌[C]\\n场上有火属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]堅定盾牌[C]\\n場上有火屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008270"
+head = "_face/01_IE1/c01008270/c01008270.g4tx"
+hair = "#D1B224"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

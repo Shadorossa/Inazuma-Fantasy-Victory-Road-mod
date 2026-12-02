@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024240"  # Jim Wraith
-moves = [
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x55C71D2A, level = 22 },                        # About Face
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-]
+
+[edit.moves]
+who00410 = 1  # Warp Drive
+whd00030 = 8  # Coil Turn
+whd00220 = 22  # About Face
+whd00090 = 34  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x8AEC31A3  # DF/GK · forest
+id = "c02024240"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 215, technique = 236, pressure = 231, physical = 220, intelligence = 317, agility = 180, freedom = 238 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Fantasma do imperador[C]\\nAo ganhar um bloqueio, 
 description.ja = "[CPASSIVE01]皇帝の亡霊[C]\\nブロック成功時、[CPASSIVE01]雷門中[C]の相手がボール保持中：\\n相手チームのテンション[CPASSIVE01]-2[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]皇帝的幽灵[C]\\n拦截成功时、[CPASSIVE01]雷门中学[C]的对手持球时：对方的气势[CPASSIVE01]-2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]皇帝的幽靈[C]\\n攔截成功時、[CPASSIVE01]雷門中學[C]的對手持球時：對方的氣勢[CPASSIVE01]-2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024240"
+head = "_face/02_IE2/c02024240/c02024240.g4tx"
+hair = "#C6999C"
+face = "#F7BF8E"
+iris = ""
+skin = "#F6BF8E"

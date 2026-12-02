@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "kt000035"  # kt000035
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0x70417B2E, level = 1 },                         # Deceptor Dribble
-  { move = 0xA17F9358, level = 60 },                        # Clone Death Zone
-]
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+whd00710 = 1  # Duskfall
+who00250 = 1  # Deceptor Dribble
+whs01440 = 60  # Clone Death Zone
 
 [[edit.cards]]
-id = 0x93ED3E24  # DF/MF · forest
+id = "kt000035"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220040"  # Garruk Vynce
-moves = [
-  { move = 0x07704782, level = 13 },                        # Rejection
-  { move = 0x1FA91CF4, level = 20 },                        # Negative Feedback
-  { move = 0x49F3BB72, level = 30 },                        # Psychlone
-  { move = 0xB9676390, level = 30 },                        # Particle Accelerator
-]
+
+[edit.moves]
+whk01130 = 13  # Rejection
+whk01020 = 20  # Negative Feedback
+whk01040 = 30  # Psychlone
+whd01140 = 30  # Particle Accelerator
 
 [[edit.cards]]
-id = 0xB680C992  # GK/DF · mountain
+id = "c11220040"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 198, technique = 189, pressure = 238, physical = 267, intelligence = 235, agility = 254, freedom = 284 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Porta Fechada ao Atacante[C]\\nPoder dos remates q
 description.ja = "[CPASSIVE01]ストライカーに閉ざされた扉[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]对前锋关上的门[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]對前鋒關上的門[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220040"
+head = "_face/11_VICTORY/c11220040/c11220040.g4tx"
+hair = "#42392A"
+face = "#AE8066"
+iris = "#E4D234"
+skin = "#AE8066"

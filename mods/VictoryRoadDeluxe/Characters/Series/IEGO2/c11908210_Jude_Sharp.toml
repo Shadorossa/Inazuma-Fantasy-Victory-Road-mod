@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908210"  # Jude Sharp
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x4890FB67, level = 1 },                         # Twin Boost
-  { move = 0xB039ADB4, level = 1 },                         # Inazuma Break
-  { move = 0x32EEA7FE, level = 55 },                        # Death Zone 2
-]
 celebrations = ["VictoryRoadDeluxe.cross_kidou"]
 celebration_auto = "VictoryRoadDeluxe.cross_kidou"
 
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whs00020 = 1  # Twin Boost
+whs00380 = 1  # Inazuma Break
+whs00470 = 55  # Death Zone 2
+
 [[edit.cards]]
-id = 0x1DC062F5  # MF/FW · wind
+id = "c11908210"  # MF/FW · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 289, control = 265, technique = 286, pressure = 213, physical = 169, intelligence = 274, agility = 173, freedom = 221 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Mente do campo refletida[C]\\nTécnica [CPASSIVE01
 description.ja = "[CPASSIVE01]映し出すフィールドの頭脳[C]\\nOrionシリーズの味方全員のテクニック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]映照全场的头脑[C]\\n所有Orion系列的队友的技术[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]映照全場的頭腦[C]\\n所有Orion系列的隊友的技術[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908210"
+head = "_face/05_GO2/c05029480/c05029480.g4tx"
+hair = "#1D514F"
+face = "#F1B67C"
+iris = "#B37A4E"
+skin = "#F1B67C"

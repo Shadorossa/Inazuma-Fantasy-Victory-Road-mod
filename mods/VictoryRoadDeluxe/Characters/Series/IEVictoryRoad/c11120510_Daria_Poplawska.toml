@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120510"  # Daria Poplawska
-moves = [
-  { move = 0x78E027BC, level = 13 },                        # Shine Drive
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0xAC6D8A70, level = 30 },                        # Rainbow Arc
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "daria_poplawska"  # Daria Poplawska
+
+[edit.moves]
+whs00300 = 13  # Shine Drive
+who00630 = 20  # Ultra Moon
+whs00490 = 30  # Rainbow Arc
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x4BA88D92  # DF/MF · forest
+id = "c11120510"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mudança de geração[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]世代交代[C]\\n[CPASSIVE01]南雲原ショップキーパーズ[C]の味方がボール保持中：\\nテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]世代交替[C]\\n[CPASSIVE01]南云原看店人[C]的队友持球时：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]世代交替[C]\\n[CPASSIVE01]南雲原商家隊[C]的隊友持球時：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120510"
+head = "_face/11_VICTORY/c11120510/c11120510.g4tx"
+hair = "#955C62"
+face = "#F2C5A6"
+iris = "#653F4A"
+skin = "#F2C5A6"

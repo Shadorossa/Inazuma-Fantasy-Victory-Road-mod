@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027220"  # Dennosuke Tokuni
-moves = [
-  { move = 0x14D1ED15, level = 2 },                         # Jumping Jack
-  { move = 0xBA221C40, level = 15 },                        # Dragon's Tail
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x56FBAD3B, level = 21 },                        # Seal Matrix
-]
+id = "dennosuke_tokuni"  # Dennosuke Tokuni
+
+[edit.moves]
+whs01490 = 2  # Jumping Jack
+whs01750 = 15  # Dragon's Tail
+who00840 = 20  # Rising Dragon
+who00860 = 21  # Seal Matrix
 
 [[edit.cards]]
-id = 0x0BA40745  # FW/MF · mountain
+id = "c05027220"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 204, technique = 205, pressure = 223, physical = 217, intelligence = 176, agility = 176, freedom = 335 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Assinatura técnica da rocha[C]\\nPoder de [CR]Asc
 description.ja = "[CPASSIVE01]岩の技の署名[C]\\n[CR]昇り龍[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]岩石的技术签名[C]\\n[CR]升龙[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]岩石的技術簽名[C]\\n[CR]昇龍[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027220"
+head = "_face/05_GO2/c05027220/c05027220.g4tx"
+hair = "#FFFFFF"
+face = "#FECA88"
+iris = ""
+skin = "#FFC988"

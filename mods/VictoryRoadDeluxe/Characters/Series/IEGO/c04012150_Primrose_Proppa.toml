@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012150"  # Primrose Proppa
-moves = [
-  { move = 0xDF8CB373, level = 3 },                         # Sonic Shot
-  { move = 0x6B1CF436, level = 10 },                        # Bewildered
-  { move = 0x14D1ED15, level = 26 },                        # Jumping Jack
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-]
+id = "primrose_proppa"  # Primrose Proppa
+
+[edit.moves]
+whs01610 = 3  # Sonic Shot
+who00140 = 10  # Bewildered
+whs01490 = 26  # Jumping Jack
+whd00780 = 35  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x90AAAE8D  # FW/MF · fire
+id = "c04012150"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 292, technique = 181, pressure = 132, physical = 147, intelligence = 171, agility = 185, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012150"
+head = "_face/04_GO1/c04012150/c04012150.g4tx"
+hair = "#808C72"
+face = "#F0CFB0"
+iris = "#A66064"
+skin = "#F0CFB0"

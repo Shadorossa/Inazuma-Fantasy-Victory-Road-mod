@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 45154503 れんしゅうようシューズ, GO/Chrono Stone
+id = "practice_boots"
+base = "eq_sh042301"
+category = "shoes"
+icon_key = "eq_sh9633357"
+icon_png = "eq_sh9633357_Practice_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas de práctica"
+name.en = "Practice boots"
+name.fr = "Crampons d'exercice"
+name.de = "Trainingsschuhe"
+name.it = "Scarpini da allenamento"
+name.pt = "Chuteiras de Treino"
+name.ja = "れんしゅうようシューズ"
+name.zh_hans = "练习用球鞋"
+name.zh_hant = "練習用球鞋"
+description.es = "Las botas básicas que usa casi todo el\nmundo."
+description.en = "Basic practice boots - the kind you\nalways see people wearing!"
+description.fr = "Des crampons légers, utilisés par\nmonsieur Tout-le-monde au quotidien."
+description.de = "Übungstreter, wie sie fast jeder zu Hause\nhat – und das aus gutem Grund!"
+description.it = "Scarpini da allenamento comuni, molto\ndiffusi tra gli sportivi."
+description.pt = "Chuteiras de treino básicas, daquelas\nque toda a gente costuma usar!"
+description.ja = "基本の練習用シューズ。\nだれもが履いている定番の一足！"
+description.zh_hans = "基础的练习用球鞋，\n大家常穿的经典款！"
+description.zh_hant = "基礎的練習用球鞋，\n大家常穿的經典款！"
+[add.scale_stats]
+kick = 0
+control = 0.5
+technique = 0.5
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_sh042301
+item = "VictoryRoadDeluxe.practice_boots"
+costs = [{ currency = "tk_vi000003", count = 6 }, { currency = "tk_hr000009", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh042301
+item = "VictoryRoadDeluxe.practice_boots"
+price = 7
+currency = "tk_bb000001"

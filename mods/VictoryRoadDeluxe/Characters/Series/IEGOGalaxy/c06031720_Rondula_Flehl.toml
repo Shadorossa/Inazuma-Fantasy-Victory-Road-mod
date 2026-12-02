@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031720"  # Rondula Flehl
+id = "rondula_flehl"  # Rondula Flehl
 
 [[edit.cards]]
-id = 0x248CA95F  # MF/FW · wind
+id = "c06031720"  # MF/FW · wind
 moves = [
-    { move = 0xE3D04F88, level = 5 },                       # Jackknife
-    { move = 0x0D368F6B, level = 30 },                      # Heaven's Time
-    { move = 0xC42D6F54, level = 38 },                      # Aikido
-    { move = 0xB501FE5D, level = 39 },                      # Holy Roller
+    { move = "who01260", level = 5 },                       # Jackknife
+    { move = "who00200", level = 30 },                      # Heaven's Time
+    { move = "who00380", level = 38 },                      # Aikido
+    { move = "whs02140", level = 39 },                      # Holy Roller
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x6C7554B7, level = 20 },                      # wso000180
+    { move = "wso000180", level = 20 },                      # wso000180
   ]
 growth_pattern = 1
 rank = 3
@@ -24,45 +24,45 @@ stats = { kick = 285, control = 254, technique = 286, pressure = 184, physical =
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0x9A3492BB  # special card, list of card 0x248CA95F
+id = "c06031720@hero5"  # special card, list of card 0x248CA95F
 moves = [
-    { move = 0xE3D04F88, level = 5 },                       # Jackknife
-    { move = 0x0D368F6B, level = 30 },                      # Heaven's Time
-    { move = 0xC42D6F54, level = 38 },                      # Aikido
-    { move = 0xB501FE5D, level = 39 },                      # Holy Roller
+    { move = "who01260", level = 5 },                       # Jackknife
+    { move = "who00200", level = 30 },                      # Heaven's Time
+    { move = "who00380", level = 38 },                      # Aikido
+    { move = "whs02140", level = 39 },                      # Holy Roller
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x6C7554B7, level = 43 },                      # wso000180
+    { move = "wso000180", level = 43 },                      # wso000180
   ]
 
 [[edit.cards]]
-id = 0xB3FC2649  # special card, list of card 0x248CA95F
+id = "c06031720@hero7"  # special card, list of card 0x248CA95F
 moves = [
-    { move = 0xE3D04F88, level = 5 },                       # Jackknife
-    { move = 0x0D368F6B, level = 30 },                      # Heaven's Time
-    { move = 0xC42D6F54, level = 38 },                      # Aikido
-    { move = 0xB501FE5D, level = 39 },                      # Holy Roller
+    { move = "who01260", level = 5 },                       # Jackknife
+    { move = "who00200", level = 30 },                      # Heaven's Time
+    { move = "who00380", level = 38 },                      # Aikido
+    { move = "whs02140", level = 39 },                      # Holy Roller
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x6C7554B7, level = 43 },                      # wso000180
+    { move = "wso000180", level = 43 },                      # wso000180
   ]
 
 [[edit.cards]]
-id = 0xA8184DE2  # special card, list of card 0x248CA95F
+id = "c06031720@fabled"  # special card, list of card 0x248CA95F
 moves = [
-    { move = 0xE3D04F88, level = 5 },                       # Jackknife
-    { move = 0x0D368F6B, level = 30 },                      # Heaven's Time
-    { move = 0xC42D6F54, level = 38 },                      # Aikido
-    { move = 0xB501FE5D, level = 39 },                      # Holy Roller
+    { move = "who01260", level = 5 },                       # Jackknife
+    { move = "who00200", level = 30 },                      # Heaven's Time
+    { move = "who00380", level = 38 },                      # Aikido
+    { move = "whs02140", level = 39 },                      # Holy Roller
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x6C7554B7, level = 43 },                      # wso000180
+    { move = "wso000180", level = 43 },                      # wso000180
   ]
 
 [[edit.embed]]
@@ -114,3 +114,15 @@ description.pt = "[CPASSIVE01]Recarga rápida[C]\\nTempo de recarga [CPASSIVE01]
 description.ja = "[CPASSIVE01]クイックリチャージ[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]快速充能[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]快速充能[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031720"
+head = "_face/06_GO3/c06031720/c06031720.g4tx"
+hair = "#91D5D8"
+face = "#F6E5CB"
+iris = "#72B6C5"
+skin = "#F6E5CB"

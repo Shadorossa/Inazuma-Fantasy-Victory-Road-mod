@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028540_5000"  # Tu Eigh
-moves = [
-  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
-  { move = 0x14D1ED15, level = 44 },                        # Jumping Jack
-]
+
+[edit.moves]
+who01050 = 12  # In-Line Stampede
+whd00730 = 20  # Hunter's Net
+whd00720 = 30  # Mystifying Mist
+whs01490 = 44  # Jumping Jack
 
 [[edit.cards]]
-id = 0xE08D745E  # MF/DF · forest
+id = "c05028540_5000"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 252, technique = 205, pressure = 184, physical = 196, intelligence = 225, agility = 204, freedom = 417 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028540_5000"
+head = "_face/05_GO2/c05028540/c05028540.g4tx"
+hair = "#BBC39A"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F5E6CB"

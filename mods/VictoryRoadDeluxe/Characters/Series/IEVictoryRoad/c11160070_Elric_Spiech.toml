@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160070"  # Elric Spiech
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "elric_spiech"  # Elric Spiech
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00850 = 20  # Jumbo Sandwich
+whd00670 = 30  # Stone Prison
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0xEEB94E3F  # DF/GK · mountain
+id = "c11160070"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Armadura de gala[C]\\nSe estiver a ganhar: poder d
 description.ja = "[CPASSIVE01]礼装の鎧[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]礼装铠甲[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]禮裝鎧甲[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160070"
+head = "_face/11_VICTORY/c11160070/c11160070.g4tx"
+hair = "#331B1B"
+face = "#C38C77"
+iris = "#51737C"
+skin = "#C38C77"

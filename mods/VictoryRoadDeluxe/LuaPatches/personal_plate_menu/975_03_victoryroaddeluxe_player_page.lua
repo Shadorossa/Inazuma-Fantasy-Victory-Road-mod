@@ -3,7 +3,7 @@
 ;(function()
 -- The host of the paged player page (personal_plate_menu); its data: player_page_layout.toml [plate].
 VictoryRoadDeluxe = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe or {}
-VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, slot_glyphs = {[0] = {1558127238, 3981365625}, [1] = {1752923465, 1331678204}, [2] = {3551852690, 1227197834}, [3] = {1503903253, 1163009234}, [6] = {2017097843, 584548338}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}, cell = {left = -75, top = 43, height = 30}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}}
+VictoryRoadDeluxe.PLAYER_PAGE_HOST = {name = "personal_plate_menu", plate = 1844915256, status = 730911947, graph = 1572892955, radar = 3868632847, pages = true, universe = true, menu = 1427722143, luck_rows = {soccer = {4047450161, 3839308931}, rpg = {919387844, 1942683662}}, rpg_plate_type = 2, passives = {sub_pages = {{0, 1, 2}, {3, 4}}, rows_y = {{815}, {770, 862}, {742, 808, 874}}, scale = {1.0, 1.0, 0.7}, wide = {0, 0, 790}, centre_x = 1452, attach = {x0 = 1495, pitch = 140, y = 880}, key_glyph = "<CMD_FUNC6>", sound = 2500047763, dot_x = {1622, 1650}, key_rect = {1708, 893, 44, 54}}, forms = {pages = {0, 1, 3, 5, 6}, miximax_forms = {1, 3}, badge = 1981276868, badge_traces = {1755631210, 530841340, 2259332934}, key_plate_instance = 2, key_plate = 2948553194, key_glyph = 879225579, key_nodes = {glyph = 950238781, text = 378156699, plate = 3491851413}, key_text_x = 102, fallback_glyph = "<CMD_FUNC6>", glyphs = {[0] = {1738471359}, [1] = {3551852690}, [2] = {1752923465}, [3] = {1068206320, 3551852690}, [4] = {1752923465, 3551852690}}, slot_glyphs = {[0] = {1558127238, 3981365625}, [1] = {1752923465, 1331678204}, [2] = {3551852690, 1227197834}, [3] = {1503903253, 1163009234}, [6] = {2017097843, 584548338}}, at = {1700, 262}, tile = 40, gap = 6, key_scale = 0.7, key_offset = {0, 0}}, own_passive_card = {page_type = 3, origin = {1260, 922}, top_left = {-275, 210}, panel_off = -4000, face_at = {84, 104}, face_size = 182, elements = 4, default_frame = 1, crest_alpha = 1.0, min_priority = 322, over_page = 2, value_at = {257, 30}, value_cell_centre = {0, 30}, value_over_window = 1, value_colour = "[CWG]", lineup_slots = 29, last_starter = 10, fit = {width = 540, min_squeeze = 0.8, base_size = 32, unit_px = 16, style = "fs_28_b_cc_2d0_001_sclw", sizes = {{px = 28, style = "fs_28_b_cc_2d0_001_sclw"}, {px = 22, style = "fs_22_b_cc_2d0_001_sclw"}}}, levels = {left = 1175, right = 1905, max_rows = 3, over_window = 1, header = {icon = {1175, 714, 36}, icon_inset = 2, name = {1219, 732, 686}, underline = {1219, 752, 686, 4}}, bars = {top = 760, height = 34, gap = 18, icon = 24, icon_dx = -22, count_w = 70, count_dx = 16}, effect_y = 810, columns = {gap = 20, title_y = 836, row_y = 862, row_pitch = 22, result_w = 100, pad = 6}, styles = {name = "fs_28_b_lc_2d0_001", count = "fs_28_w_cc_2d0_001_sclw", effect = "fs_22_b_cc_2d0_001_sclw", title = "fs_22_b_cc_2d0_001_sclw", condition = "fs_22_k_lc_2d0_001_nr_sclw", result = "fs_22_b_cc_2d0_001_sclw"}, colours = {effect_on = "[CG]", effect_off = "[CWG]", count_off = "[CWG]", up = "[CG]", down = "[CR]"}, cell = {left = -75, top = 43, height = 30}}}, stat_radar = {styles = {2612831244, 45479350, 563832214, 1261127012}, compare_style = 45479350, arrow_nodes = {1597519943, 1233172029}, node_visible = 2158717427, number_anim_off = 551395392, hint_flag = 4269854526}, segments = {overlay = 8, base = 958588563, trained = 485930014, gain = 2053649693}}
 -- No engine call while the chunk loads.
 -- The page's loader.log lines (VRFW.logger, made at the first line).
 local common_logger = nil
@@ -1573,7 +1573,8 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
 -- Event-driven: every row instance is painted (VRFW.paint) at its setup and painted again when the page, the sub-page,
 -- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes. The sub-page key is the R3 row of
 -- the screen that shows the plate (retail CMD_FUNC6 -> CMD_FUNCTION, VictoryRoadDeluxe.PLATE_KEY_R3), relayed to this
--- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here.
+-- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here. While an editor focuses a row it
+-- owns the input: it asks VRFW.player_pages.next_row_page for the row of the next sub-page and focuses it.
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.PR = 811691761
   G.PR_PLATE, G.PR_OL = 3143733656 --[[_passive_base01]], {2061463723, 3822461201}   -- the strip plate and its outlines
@@ -1808,6 +1809,17 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return true
   end
 
+  -- For an editor that focuses a row (VRFW.player_pages.next_row_page): the first row of the sub-page after the one
+  -- that holds `row`, nil for a card with one sub-page. The editor focuses it and the page follows the focus.
+  function G.next_passive_page_row(row)
+    if not G.prShown or not G.passive_paged() then
+      return nil
+    end
+    local pages = G.passive_pages()
+    local n = G.passive_sub_page_of(row) or G.psub
+    return pages[(n + 1) % #pages + 1][1]
+  end
+
   -- The sub-page dots: instances 2 and up of the page dots copy, one per sub-page of the card, the shown one lit; none
   -- for a card with one sub-page.
   function G.passive_dots(on)
@@ -1889,6 +1901,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
       end)
       VictoryRoadDeluxe.on_plate_key(G.PR_OWNER, VictoryRoadDeluxe.PLATE_KEY_R3, G.passive_sub_page_key)
       VRFW.player_pages.on_row_focus(G.PASSIVES_TYPE, G.PR_OWNER, G.passive_refresh)
+      VRFW.player_pages.on_next_row_page(G.PASSIVES_TYPE, G.PR_OWNER, G.next_passive_page_row)
     end)
     -- The game's fill of a row puts its own boxes and build mark back: the row is painted again after it.
     VRFW.host.on(G.H.name, "UpdatePassiveLayer", { id = "VictoryRoadDeluxe.player_page_passive_rows", phase = "around",
@@ -2999,7 +3012,7 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     if not Exists(G.BAR) then
       return
     end
-    for k = 0, 7 do
+    for k = 0, 15 do
       if Cmd(C.IS_OPEN, G.BAR, k) == true then
         Cmd(C.VIS, G.BAR, k, on)
       end
@@ -3070,21 +3083,22 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return t ~= nil and (tonumber(t[G.STAT[g] + 1]) or 0) or 0
   end
 
+  -- Reads each row's gauge end (G.tops) and its committed trained points (G.trained, the segmented bar's trained part).
   function G.read_tops(hdl)
-    G.tops = nil
+    G.tops, G.trained = nil, nil
     local page = type(VictoryRoadDeluxe) == "table" and VictoryRoadDeluxe.page or nil
     if type(hdl) ~= "number" or type(page) ~= "table" or type(page.stat_top) ~= "function" then
       return
     end
-    local t = {}
+    local t, d = {}, {}
     for g = 1, 8 do
-      local top = page.stat_top(hdl, G.STAT[g])
+      local top, trained = page.stat_top(hdl, G.STAT[g])
       if top == nil then
         return
       end
-      t[g] = top
+      t[g], d[g] = top, trained or 0
     end
-    G.tops = t
+    G.tops, G.trained = t, d
   end
 
   -- The stat icon of bar instance k (group g) left of the row's name: the item card's icon of the stat
@@ -3133,6 +3147,106 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     Cmd(C.NODE_POS, G.BAR, k, GG.FILL_QUAD, 1, GG.TRACK_Y)
     Cmd(C.NODE_SCALE, G.BAR, k, GG.FILL_QUAD, math.max(fill_w, GG.MIN_W), GG.TRACK_H)
     Cmd(C.MESH, G.BAR, GG.FILL_QUAD, fill_w * sx >= GG.MIN_W, k)
+  end
+
+  -- Bar instance i at scale 1 with its bar node scaled to the row's track size, the track's top-left on the origin.
+  local function BarNode(i, sx, sy)
+    local GG = G.GG
+    Cmd(C.SCALE, G.BAR, 1, 1, 1, i)
+    Cmd(C.NODE_POS, G.BAR, i, GG.NODE, 0, -GG.TRACK_X * sx)
+    Cmd(C.NODE_POS, G.BAR, i, GG.NODE, 1, -GG.TRACK_Y * sy)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.NODE, sx, sy)
+  end
+
+  -- The segmented bar of this host ([<host>.segments]: base / trained / talent / form gain), nil on a host without.
+  G.SEGMENTS = G.H.segments
+
+  -- True when row instance k draws the segmented bar: the host has segments and its overlay instance is open.
+  local function Segmented(k)
+    local S = G.SEGMENTS
+    return S ~= nil and not G.hostShut and Cmd(C.IS_OPEN, G.BAR, k + S.overlay) == true
+  end
+
+  -- The fill quad of bar instance i over the track fraction [a, b] (bar node units).
+  local function FillSpan(i, a, b, sx)
+    local GG = G.GG
+    local w = GG.FILL_W * (b - a)
+    Cmd(C.NODE_POS, G.BAR, i, GG.FILL_QUAD, 0, GG.FILL_X + GG.FILL_W * a)
+    Cmd(C.NODE_POS, G.BAR, i, GG.FILL_QUAD, 1, GG.TRACK_Y)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.FILL_QUAD, math.max(w, GG.MIN_W), GG.TRACK_H)
+    Cmd(C.MESH, G.BAR, GG.FILL_QUAD, w * sx >= GG.MIN_W, i)
+  end
+
+  -- The gain quad of bar instance i over the track fraction [a, b] (layer units, the track's top-left on the origin).
+  local function GainSpan(i, a, b, sx, sy)
+    local GG = G.GG
+    local w = GG.FILL_W * (b - a) * sx
+    Cmd(C.NODE_POS, G.BAR, i, GG.GAIN_QUAD, 0, (GG.FILL_X - GG.TRACK_X + GG.FILL_W * a) * sx)
+    Cmd(C.NODE_POS, G.BAR, i, GG.GAIN_QUAD, 1, 0)
+    Cmd(C.NODE_SCALE, G.BAR, i, GG.GAIN_QUAD, math.max(w, GG.MIN_W), GG.TRACK_H * sy)
+    Cmd(C.MESH, G.BAR, GG.GAIN_QUAD, w >= GG.MIN_W, i)
+  end
+
+  -- Gives slot `slot` of bar instance i sprite `sprite` of the page atlas, once per change.
+  local function SegmentSprite(i, slot, sprite)
+    local key = i * 2 + (slot == G.GG.SLOT_FILL_QUAD and 0 or 1)
+    if G.segmentSprite[key] ~= sprite then
+      G.segmentSprite[key] = sprite
+      Cmd(VRFW.commands.SET_SPRITE, G.BAR, G.TX_OWN, sprite, slot, 0, i)
+    end
+  end
+  G.segmentSprite = G.segmentSprite or {}
+
+  -- Sets up overlay instance o of row instance k once: on the same locator, no track, icon, numbers or masked fill.
+  local function OverlaySetup(k, o, sx, sy)
+    if G.ready[G.BAR * 16 + o] then
+      return
+    end
+    G.ready[G.BAR * 16 + o] = true
+    G.segmentSprite[o * 2], G.segmentSprite[o * 2 + 1] = nil, nil
+    local GG = G.GG
+    Cmd(C.TRACE, G.GRAPH, 0, G.TRACE[k], true)
+    for _, m in ipairs(GG.HIDE) do
+      Cmd(C.MESH, G.BAR, m, false, o)
+    end
+    for _, p in ipairs(GG.PRIMS) do
+      Cmd(GG.PRIM_VIS, G.BAR, o, p, false)
+    end
+    Cmd(C.MESH, G.BAR, GG.TRACK_QUAD, false, o)
+    Cmd(C.MESH, G.BAR, ROWS.icon_mesh, false, o)
+    BarNode(o, sx, sy)
+  end
+
+  -- Draws row g on instance k as segments of the gauge end `top` (owner 2026-11-30, design A, like the training card):
+  -- base, trained (the committed trained points), talent (or a temporary boost) and the form gain `gain` (the running
+  -- miximax's, Miximax.Gains), each in its own colour ([<host>.segments]). Instance k holds base + trained, its overlay
+  -- instance talent + gain, so the talent stays shown in the Mix form.
+  function G.segment_bar(k, g, v, gain, top, sx, sy)
+    local S, o = G.SEGMENTS, k + G.SEGMENTS.overlay
+    OverlaySetup(k, o, sx, sy)
+    local own = G.vals == G.boostVals
+    local talent = own and G.talents ~= nil and (G.talents[g] or 0) or 0
+    local boost = own and G.boosts ~= nil and (G.boosts[g] or 0) or 0
+    local part = talent > 0 and talent or boost
+    local trained = math.max(G.trained ~= nil and G.trained[g] or 0, 0)
+    local base = math.max(v - part - trained, 0)
+    local function at(points)
+      return math.max(0, math.min(1, points / top))
+    end
+    local e1, e2, e3 = at(base), at(base + trained), at(base + trained + part)
+    local e4 = at(base + trained + part + math.max(gain, 0))
+    SegmentSprite(k, G.GG.SLOT_FILL_QUAD, S.base)
+    SegmentSprite(k, G.GG.SLOT_GAIN_QUAD, S.trained)
+    G.boostOn[k] = 0                         -- the plain bar's gain sprite is set again if it draws this row
+    SegmentSprite(o, G.GG.SLOT_FILL_QUAD, talent > 0 and G.TALENT.sprite or G.SP_BOOST)
+    SegmentSprite(o, G.GG.SLOT_GAIN_QUAD, S.gain)
+    FillSpan(k, 0, e1, sx)
+    GainSpan(k, e1, e2, sx, sy)
+    FillSpan(o, e2, e3, sx)
+    GainSpan(o, e3, e4, sx, sy)
+    Cmd(C.POS, G.BAR, G.ROW_X0[math.floor(k / 4)] + G.GAUGE.X, G.ROW_Y[k % 4] + G.GAUGE.H / 2, 0, o)
+    Cmd(C.VIS, G.BAR, k, true)
+    Cmd(C.VIS, G.BAR, o, true)
   end
 
   -- The equipment item preview hooks that a host sets on the page table (nil: no preview). row_state(g, value) answers
@@ -3208,62 +3322,63 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
         Cmd(VRFW.commands.SET_SPRITE, G.BAR, G.TX_OWN, CALC_CRC("victoryroaddeluxe_page_gauge_" .. G.STAT_FILL[g]), GG.SLOT_FILL_QUAD, 0, k)
         local gs, ga = G.gain_sprite(k)
         Cmd(VRFW.commands.SET_SPRITE, G.BAR, ga, gs, GG.SLOT_GAIN_QUAD, 0, k)
-        Cmd(C.SCALE, G.BAR, 1, 1, 1, k)
-        -- the bar node scaled to the row's track size, the track's top-left on the layer's origin
-        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 0, -GG.TRACK_X * sx)
-        Cmd(C.NODE_POS, G.BAR, k, GG.NODE, 1, -GG.TRACK_Y * sy)
-        Cmd(C.NODE_SCALE, G.BAR, k, GG.NODE, sx, sy)
+        BarNode(k, sx, sy)
         RowIcon(k, g)
+        G.segmentSprite[k * 2], G.segmentSprite[k * 2 + 1] = nil, nil   -- the game's sprites again
       end
       local col, row = math.floor(k / 4), k % 4
       Cmd(C.POS, G.BAR, G.ROW_X0[col] + Q.X, G.ROW_Y[row] + Q.H / 2, 0, k)
       local gain = G.gain(g)
       local top = math.max((G.tops ~= nil and G.tops[g] or scale) + gain, 1)
       local v = G.vals[g] or 0
-      local r = math.max(0, math.min(1, v / top))
-      local r2 = math.max(0, math.min(1, (v + gain) / top))
-      -- a row with Talent points: the fill ends at the value without them, the gain quad shows them up to the value in
-      -- the talents' colour and height (owner 2026-11-28); else a boosted row: the same with the boost's points
-      local talent, boost = G.talent(g, gain), G.boost(g, gain)
-      local part, sprite, gain_h = talent > 0 and talent or boost, nil, nil
-      if talent > 0 then
-        sprite, gain_h = G.TALENT.sprite, G.TALENT.height
-      elseif boost > 0 then
-        sprite = G.SP_BOOST
-      end
-      if part > 0 then
-        r = math.max(0, math.min(1, (v - part) / top))
-        r2 = math.max(0, math.min(1, v / top))
-      end
-      G.boost_sprite(k, sprite)
-      -- Handles a row with a change.
-      local lo, hi = nil, nil
-      if other[g] ~= nil and change ~= nil and change[g] ~= nil and G.delta_segment ~= nil then
-        local D = G.H.item_card.row_mark.delta
-        local ro = math.max(0, math.min(1, other[g] / top))
-        local width = D.min_width / (GG.FILL_W * sx)
-        lo, hi = math.min(r, ro), math.max(r, ro)
-        if hi - lo < width then
-          if change[g] > 0 then
-            hi = math.min(1, lo + width)
-            lo = math.max(0, hi - width)
-          else
-            lo = math.max(0, hi - width)
-            hi = math.min(1, lo + width)
-          end
+      if Segmented(k) then
+        G.segment_bar(k, g, v, gain, top, sx, sy)
+      else
+        local r = math.max(0, math.min(1, v / top))
+        local r2 = math.max(0, math.min(1, (v + gain) / top))
+        -- a row with Talent points: the fill ends at the value without them, the gain quad shows them up to the value in
+        -- the talents' colour and height (owner 2026-11-28); else a boosted row: the same with the boost's points
+        local talent, boost = G.talent(g, gain), G.boost(g, gain)
+        local part, sprite, gain_h = talent > 0 and talent or boost, nil, nil
+        if talent > 0 then
+          sprite, gain_h = G.TALENT.sprite, G.TALENT.height
+        elseif boost > 0 then
+          sprite = G.SP_BOOST
         end
-        r = math.max(0, lo - D.gap / (GG.FILL_W * sx))
-        r2 = r
-      end
-      G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
-      Cmd(C.VIS, G.BAR, k, true)
-      -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
-      if lo ~= nil then
-        -- The bars hang on the chart's base, placed at G.CHART_AT.
-        local fx = G.CHART_AT[1] + G.ROW_X0[col] + Q.X + (GG.FILL_X - GG.TRACK_X) * sx
-        local ty = G.CHART_AT[2] - (G.ROW_Y[row] + Q.H / 2)
-        segs = segs or {}
-        segs[#segs + 1] = {fx + GG.FILL_W * sx * lo, ty, GG.FILL_W * sx * (hi - lo), Q.H, change[g] > 0}
+        if part > 0 then
+          r = math.max(0, math.min(1, (v - part) / top))
+          r2 = math.max(0, math.min(1, v / top))
+        end
+        G.boost_sprite(k, sprite)
+        -- Handles a row with a change.
+        local lo, hi = nil, nil
+        if other[g] ~= nil and change ~= nil and change[g] ~= nil and G.delta_segment ~= nil then
+          local D = G.H.item_card.row_mark.delta
+          local ro = math.max(0, math.min(1, other[g] / top))
+          local width = D.min_width / (GG.FILL_W * sx)
+          lo, hi = math.min(r, ro), math.max(r, ro)
+          if hi - lo < width then
+            if change[g] > 0 then
+              hi = math.min(1, lo + width)
+              lo = math.max(0, hi - width)
+            else
+              lo = math.max(0, hi - width)
+              hi = math.min(1, lo + width)
+            end
+          end
+          r = math.max(0, lo - D.gap / (GG.FILL_W * sx))
+          r2 = r
+        end
+        G.bar_quads(k, r, r2, sx, sy, lo == nil and gain_h or nil)
+        Cmd(C.VIS, G.BAR, k, true)
+        -- Draws a host's delta segment (the focused equipment item's change, G.row_state) as a screen rect over the bar.
+        if lo ~= nil then
+          -- The bars hang on the chart's base, placed at G.CHART_AT.
+          local fx = G.CHART_AT[1] + G.ROW_X0[col] + Q.X + (GG.FILL_X - GG.TRACK_X) * sx
+          local ty = G.CHART_AT[2] - (G.ROW_Y[row] + Q.H / 2)
+          segs = segs or {}
+          segs[#segs + 1] = {fx + GG.FILL_W * sx * lo, ty, GG.FILL_W * sx * (hi - lo), Q.H, change[g] > 0}
+        end
       end
     end
     if G.delta_segment ~= nil then
@@ -3774,14 +3889,10 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     return g[lit and 1 or 2]
   end
 
-  -- The key's glyph: BasicQOL's «Cambiar forma» binding where it covers this menu, else R3.
+  -- The key's glyph: the key host key that runs the model's form press on this menu (VRFW.key_hosts), else R3.
   function G.form_glyph()
-    local V = type(BasicQOL) == "table" and BasicQOL.view_forms or nil
-    if type(V) == "table" and type(V.declared) == "function" and V.declared("personal_plate_menu") == true
-        and type(V.GLYPH) == "string" then
-      return V.GLYPH
-    end
-    return G.FORMS.fallback_glyph
+    local M = Model()
+    return M ~= nil and M.form_key_glyph() or G.FORMS.fallback_glyph
   end
 
   -- Hides the badge once: G.fbHidden stays set until the badge is shown or one of its layers opens (G.fb_opened), so
@@ -3949,9 +4060,12 @@ VictoryRoadDeluxe.player_page = VictoryRoadDeluxe.player_page or {}
     end
     local f = R.fusion[hdl]
     if f == nil then
-      f = R.gains(hdl) ~= nil and not G.slot_form_locked(hdl, "mix")
+      local gains = R.gains(hdl) ~= nil
+      local locked = G.slot_form_locked(hdl, "mix")
+      f = gains and not locked
       R.fusion[hdl] = f
-      Log("PlayerPage miximax chart available", tostring(hdl), tostring(f))
+      Log("PlayerPage miximax chart available", tostring(hdl), tostring(f), "gains", tostring(gains), "mix locked",
+        tostring(locked))
     end
     return f
   end

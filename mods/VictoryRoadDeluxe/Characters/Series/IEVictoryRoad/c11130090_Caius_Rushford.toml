@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130090"  # Caius Rushford
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "caius_rushford"  # Caius Rushford
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00850 = 20  # Jumbo Sandwich
+whd00820 = 30  # Slice and Dice
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0xB8DAECC1  # MF/FW · fire
+id = "c11130090"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 244, technique = 240, pressure = 184, physical = 208, intelligence = 219, agility = 178, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Galope pelo Terreno Baldio[C]\\nPor cada adversár
 description.ja = "[CPASSIVE01]空き地を駆ける[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の相手1人につき：キック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]驰骋空地[C]\\n场上每有1名[CPASSIVE01]帝国[C]的对手：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]馳騁空地[C]\\n場上每有1名[CPASSIVE01]帝國[C]的對手：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130090"
+head = "_face/11_VICTORY/c11130090/c11130090.g4tx"
+hair = "#635670"
+face = "#D3A898"
+iris = "#AD6571"
+skin = "#D3A898"

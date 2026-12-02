@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035720"  # Horton Giess
-moves = [
-  { move = 0xA9A7000B, level = 11 },                        # Bouncing Bunny
-  { move = 0x6ADE9E01, level = 22 },                        # Illusory Ball
-  { move = 0x568262FA, level = 35 },                        # Dark Tornado
-  { move = 0xEDBAD1F1, level = 54 },                        # Brimstone Rain
-]
+id = "horton_giess"  # Horton Giess
+
+[edit.moves]
+whs01940 = 11  # Bouncing Bunny
+who00040 = 22  # Illusory Ball
+whs00430 = 35  # Dark Tornado
+whs01630 = 54  # Brimstone Rain
 
 [[edit.cards]]
-id = 0xABEE3E08  # FW/MF · forest
+id = "c06035720"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 275, technique = 236, pressure = 190, physical = 131, intelligence = 232, agility = 221, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035720"
+head = "_face/06_GO3/c06035720/c06035720.g4tx"
+hair = "#798D48"
+face = "#C2C6AF"
+iris = "#030303"
+skin = "#9DA2A7"

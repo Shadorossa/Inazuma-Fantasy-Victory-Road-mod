@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Lion soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000050.g4pk) on its model.
+
+[[add]]
+id = "wss000050"  # Lion
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [80, 100, 140, 190, 250]
+level_costs = "slow"
+roulette = ["shoot_up:3", "miss", "shoot_up:2", "miss", "shoot_up:3", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000050"
+model = "a000050"
+auras = ["wss000050"]

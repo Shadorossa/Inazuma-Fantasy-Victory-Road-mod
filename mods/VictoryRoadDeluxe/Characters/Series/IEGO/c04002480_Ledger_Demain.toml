@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002480"  # Ledger Demain
-moves = [
-  { move = 0xDBFD9CFE, level = 5 },                         # Big Ball Trick
-  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
-  { move = 0x24E5068E, level = 34 },                        # Fractal Repeller
-  { move = 0x2296A01A, level = 45 },                        # Southern Cross
-]
+id = "ledger_demain"  # Ledger Demain
+
+[edit.moves]
+who00690 = 5  # Big Ball Trick
+whd00720 = 31  # Mystifying Mist
+whd00970 = 34  # Fractal Repeller
+who00430 = 45  # Southern Cross
 
 [[edit.cards]]
-id = 0x1EAF3B9B  # MF/DF · forest
+id = "c04002480"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 296, technique = 239, pressure = 190, physical = 178, intelligence = 271, agility = 142, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Amanhã você vai ver[C]\\nQuando alguém da sua e
 description.ja = "[CPASSIVE01]明日になればわかる[C]\\n自チームの選手のボール奪取時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]明天你就知道[C]\\n己方球员抢断成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]明天你就知道[C]\\n己方球員搶斷成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002480"
+head = "_face/04_GO1/c04002480/c04002480.g4tx"
+hair = "#EAE9E7"
+face = "#DBC6A9"
+iris = "#8A6B6E"
+skin = "#DAC6A8"

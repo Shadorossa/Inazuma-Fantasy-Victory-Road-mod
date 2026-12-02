@@ -2,49 +2,77 @@ type = "VRFW.Menu"
 # The card surfaces, card elements and card grids a mod's [[VRFW.MenuCardLayout]] names (docs/framework/card-layout.md).
 # A surface is a retail menu object that draws one kind of player card, and the menus where it does; the build redirects
 # it to the winning layout's object there. A surface of layers gets that object set on its layers instead. An element is
-# a part of a player card a layout may leave out; the menu Lua (Interface/MenuEngine/_all/89_card_layout.lua) holds the parts
+# a part of a player card a layout may leave out; the menu Lua (Interface/MenuEngine/Patches/all/089_card_layout.lua) holds the parts
 # of each element. A grid is a list object that lays cards out in rows, and the layers with one instance per card.
 schema = 2
 
-# The 11-a-side pitch cards of the formation screens.
+# The surfaces of an object are `everywhere`: every menu whose setting draws the object (read from the menu settings at
+# build time, so a screen nobody listed gets the card too), less `except` (each with its reason); `menus` adds the screens
+# a mod builds itself, which no game setting names.
+
+# The 11-a-side pitch cards: the formation screens, the team docks, the free match and Victory Road lists, the class
+# select, the Chronicle / Victory Road pre-match line-up, the contact map.
 [[VRFW.MenuCardSurface]]
 name = "formation_card"
 object = "team00_01_chara_card_for_soccer"
 card = true
-menus = ["enjoy_team_select_menu", "kizuna_town_avatar_menu", "players_universe_search_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_formation_menu_for_search", "team_dock_menu", "vrfw_contact_map_menu", "vs_route_town_class_select_menu", "vs_route_town_list_menu"]
+everywhere = true
+menus = ["vrfw_contact_map_menu"]
+except = [
+    { menu = "chara_bank_menu", why = "its team panel's cards are the surface bank_team_card (layers): one owner per layer" },
+    { menu = "equip_menu", why = "the player page's big card, hung on _atc_chr01 at scale 1" },
+    { menu = "general_window", why = "the big single card of the game's pop-ups (a trade's or a link's card)" },
+    { menu = "shop_menu_basara", why = "the big card preview of the basara shop" },
+    { menu = "soccer_spirit_menu", why = "the big card of the spirit screen" },
+    { menu = "soccer_summon_menu", why = "the big card of the player a summon gives" },
+    { menu = "soccer_passsive_inherit_menu", why = "the two big cards of the passive inheritance" },
+    { menu = "debug_bustup_view_menu", why = "the game's debug viewer" },
+]
 
-# The empty slot under a formation card.
+# The empty slot under a formation card (and under a card of the rival squad screen).
 [[VRFW.MenuCardSurface]]
 name = "formation_blank"
 object = "team00_01_p1_chara_card_blank"
-menus = ["kizuna_town_avatar_menu", "players_universe_search_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_formation_menu_for_search", "team_dock_menu", "vrfw_contact_map_menu", "vs_route_town_class_select_menu", "vs_route_town_list_menu", "vs_route_town_vs_team_menu", "vs_route_town_vs_enemy_formation_menu"]
+everywhere = true
+menus = ["vrfw_contact_map_menu"]
+except = [
+    { menu = "chara_bank_menu", why = "the bank's empty slots are the surfaces bank_blank and bank_team_blank (layers)" },
+    { menu = "chara_bank_menu_for_search", why = "the bank's empty slots are the surface bank_blank (layers)" },
+    { menu = "kizuna_menu", why = "the slot under the big cards of the link screen" },
+    { menu = "soccer_summon_menu", why = "the slot under the summon screen's big card" },
+]
 
 # The pitch frame the formation cards hang on (its bench and support locators place the cards).
 [[VRFW.MenuCardSurface]]
 name = "formation_frame"
 object = "soccer11_02_formation_frame"
-menus = ["opponent_team_menu", "select_first_team_menu", "select_myteam_formation_menu", "soccer_battle_setting_flow_vs_menu", "soccer_formation_menu", "soccer_team_dock_menu", "soccer_vs_cpu_list_menu", "soccer_vs_mydock_menu", "team_dock_menu", "vrfw_contact_map_menu"]
+everywhere = true
+menus = ["vrfw_contact_map_menu"]
 
 # Every card of the rival squad screen: pitch, bench, coach and managers, the 5 v 5 row.
 [[VRFW.MenuCardSurface]]
 name = "rival_card"
 object = "team00_01_chara_card_for_vsroute"
 card = true
-menus = ["vs_route_town_vs_enemy_formation_menu"]
+everywhere = true
 
 # The cards of the opponent team screen.
 [[VRFW.MenuCardSurface]]
 name = "opponent_card"
 object = "team00_01_chara_card_for_opponent"
 card = true
-menus = ["opponent_team_menu"]
+everywhere = true
 
 # The cards of the player bank's list, and of the hidden card box screen (its grid is the bank list's card layer).
 [[VRFW.MenuCardSurface]]
 name = "bank_card"
 object = "team00_01_chara_card_for_list"
 card = true
-menus = ["chara_bank_menu", "chara_bank_menu_for_search", "vrfw_card_box_menu"]
+everywhere = true
+menus = ["vrfw_card_box_menu"]
+except = [
+    { menu = "victory_road_seasonal_menu", why = "its own list places the game's list cards; the bank's grid layout is the bank list's" },
+]
 
 # The empty slot under a card of the player bank's list.
 [[VRFW.MenuCardSurface]]
@@ -102,3 +130,21 @@ doc = "the player's name line (text _text_chr01)"
 [[VRFW.MenuCardElement]]
 name = "level"
 doc = "the level: its label and anchor meshes (_gtxt_lv_*, _num_chr_dmy_*), its nodes and every number prim variant"
+
+# The effects a player card object hangs (its AttachEffect rows): every menu that shows such a card loads them, so a
+# card's rarity frame effect shows wherever the card does (the game loads them only in some menus).
+[[VRFW.MenuCardEffect]]
+name = "ega1400a_1"
+doc = "rarity frame effect of the large card"
+
+[[VRFW.MenuCardEffect]]
+name = "ega1400a_2"
+doc = "rarity frame effect of the small card"
+
+[[VRFW.MenuCardEffect]]
+name = "ega1450a_1"
+doc = "the Fabled (basara) frame effect of the large card"
+
+[[VRFW.MenuCardEffect]]
+name = "ega1450a_3"
+doc = "the Fabled (basara) frame effect of the small card"

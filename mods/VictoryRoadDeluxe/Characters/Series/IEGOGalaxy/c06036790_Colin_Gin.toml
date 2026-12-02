@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036790"  # Colin Gin
-moves = [
-  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
-  { move = 0x828A53C8, level = 15 },                        # Plasma Ball
-  { move = 0xF9C4BCF4, level = 32 },                        # Double Helix
-  { move = 0x9B63BB1B, level = 47 },                        # Black Dawn
-]
+id = "colin_gin"  # Colin Gin
+
+[edit.moves]
+whs01940 = 1  # Bouncing Bunny
+whs01970 = 15  # Plasma Ball
+whs02330 = 32  # Double Helix
+whs02670 = 47  # Black Dawn
 
 [[edit.cards]]
-id = 0x5AAF482D  # FW/MF · fire
+id = "c06036790"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 271, technique = 153, pressure = 251, physical = 201, intelligence = 266, agility = 161, freedom = 231 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Remate do fogo[C]\\nPoder de [CPASSIVE01]remate[C]
 description.ja = "[CPASSIVE01]炎のシュート[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火之射门[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火之射門[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036790"
+head = "_face/06_GO3/c06036800/c06036800.g4tx"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

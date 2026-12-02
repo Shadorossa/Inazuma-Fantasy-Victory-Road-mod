@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027750"  # Ian Watchen
-moves = [
-  { move = 0x0BFD4D80, level = 7 },                         # Grand Slam
-  { move = 0x3D4653B0, level = 10 },                        # Poison Fog
-  { move = 0x1D4E888F, level = 16 },                        # Condor Dive
-  { move = 0x7F2824DE, level = 45 },                        # Dual Storm
-]
+id = "ian_watchen"  # Ian Watchen
+
+[edit.moves]
+who00700 = 7  # Grand Slam
+who00120 = 10  # Poison Fog
+whs00240 = 16  # Condor Dive
+whd00310 = 45  # Dual Storm
 
 [[edit.cards]]
-id = 0x87896DE7  # MF/FW · forest
+id = "c02027750"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso de seiva[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]樹液の拍子[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]树液节拍[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]樹液節拍[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027750"
+head = "_face/02_IE2/c02027750/c02027750.g4tx"
+hair = "#712E13"
+face = "#FECA88"
+iris = "#609BDF"
+skin = "#FFCA88"

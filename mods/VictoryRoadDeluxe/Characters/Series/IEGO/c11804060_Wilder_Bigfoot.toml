@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11804060"  # Wilder Bigfoot
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "wilder_bigfoot"  # Wilder Bigfoot
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00870 = 20  # Acrobatic Keep
+whd01110 = 30  # Acrobotics
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xD08F4C41  # MF/DF · mountain
+id = "c11804060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Yeti da tundra[C]\\nCom um colega «Novato» em ca
 description.ja = "[CPASSIVE01]ツンドラのイエティ[C]\\n「ルーキー」の味方がピッチにいる間：\\n全パラメータ[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]冻原雪人[C]\\n场上有「新人」的队友时：全部参数[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]凍原雪人[C]\\n場上有「新人」的隊友時：全部參數[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804060"
+head = "_face/11_VICTORY/c11804060/c11804060.g4tx"
+hair = "#5F3E2D"
+face = "#E1AB7F"
+iris = "#000000"
+skin = "#E1AB7F"

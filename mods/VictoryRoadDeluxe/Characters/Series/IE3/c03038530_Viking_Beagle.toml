@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038530"  # Viking Beagle
-moves = [
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0x514A6198, level = 15 },                        # Asteroid Belt
-  { move = 0x6B1CF436, level = 23 },                        # Bewildered
-  { move = 0x29728358, level = 55 },                        # Planet Shield
-]
+id = "viking_beagle"  # Viking Beagle
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whd00420 = 15  # Asteroid Belt
+who00140 = 23  # Bewildered
+whd00370 = 55  # Planet Shield
 
 [[edit.cards]]
-id = 0x11232C5D  # DF/MF · forest
+id = "c03038530"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 209, technique = 209, pressure = 219, physical = 200, intelligence = 270, agility = 188, freedom = 346 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tática do matagal[C]\\nQuando um colega «Cérebr
 description.ja = "[CPASSIVE01]茂みの戦術[C]\\n「頭脳派」の味方のデュエル勝利時：テクニック[CPASSIVE01]+4％[C]\\n（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]密林之战术[C]\\n「智将」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]密林之戰術[C]\\n「智將」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038530"
+head = "_face/03_IE3/c03038530/c03038530.g4tx"
+hair = "#E1D3B8"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028530"  # Faiv Ess
 moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x3663DB4C, level = 8 },                         # Utter Gutsiness Bat
-  { move = 0x1F7F73BA, level = 8 },                         # Bicycle Slash
-  { move = 0x0BFD4D80, level = 42 },                        # Grand Slam
+  { move = "whd00820", level = 1 },                         # Slice and Dice
+  { move = "whs00270", level = 8 },                         # Utter Gutsiness Bat
+  { move = "whs02480", level = 8 },                         # Bicycle Slash
+  { move = "who00700", level = 42 },                        # Grand Slam
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0ABB2633, level = 43 },                        # wkk00723
+  { move = "wkk00723", level = 43 },                        # wkk00723
 ]
 
 [[edit.cards]]
-id = 0x4F9330D7  # DF/GK · fire
+id = "c05028530"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 205, technique = 182, pressure = 189, physical = 197, intelligence = 238, agility = 238, freedom = 417 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Lâmina blindada[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]装甲の刃[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]装甲之刃[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]裝甲之刃[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028530"
+head = "_face/05_GO2/c05028530/c05028530.g4tx"
+hair = "#ACA2BB"
+face = "#F8E7CD"
+iris = "#000000"
+skin = "#FAEAD1"

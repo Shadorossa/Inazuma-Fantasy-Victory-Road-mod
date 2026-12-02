@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701110"  # Jubilee Meriday
-moves = [
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "jubilee_meriday"  # Jubilee Meriday
+
+[edit.moves]
+whd01100 = 20  # Okehazama Ravine
+whd01110 = 30  # Acrobotics
+whd00680 = 38  # The Mountain
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x5884F256  # DF/MF · mountain
+id = "c11701110"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tatu de Salão[C]\\nFísico [CPASSIVE01]-3%[C] par
 description.ja = "[CPASSIVE01]サロンのアルマジロ[C]\\n相手チーム全員のフィジカル[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沙龙犰狳[C]\\n对方全队体格[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沙龍犰狳[C]\\n對方全隊體格[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701110"
+head = "_face/11_VICTORY/c11701110/c11701110.g4tx"
+hair = "#FFFFCD"
+face = "#FED7AC"
+iris = "#29AB6B"
+skin = "#FDD7AC"

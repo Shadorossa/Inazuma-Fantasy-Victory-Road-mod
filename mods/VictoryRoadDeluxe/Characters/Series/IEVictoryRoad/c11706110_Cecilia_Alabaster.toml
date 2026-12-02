@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706110"  # Cecilia Alabaster
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0xB01D1B68, level = 20 },                        # Power Spike
-  { move = 0xEA12530F, level = 30 },                        # Double Rocket
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-]
+id = "cecilia_alabaster"  # Cecilia Alabaster
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+whk00830 = 20  # Power Spike
+whk00350 = 30  # Double Rocket
+whk00630 = 38  # Million Hands
 
 [[edit.cards]]
-id = 0xC553CAEF  # GK/DF · fire
+id = "c11706110"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Nervos de aço[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]鋼の神経[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁神经[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵神經[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706110"
+head = "_face/11_VICTORY/c11706110/c11706110.g4tx"
+hair = "#AD9386"
+face = "#FDC0A1"
+iris = "#4AB4B4"
+skin = "#FCC0A1"

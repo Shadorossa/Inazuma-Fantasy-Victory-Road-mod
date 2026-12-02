@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005150"  # Eaton Rampage
-moves = [
-  { move = 0x65B7C1F1, level = 2 },                         # Sumo Stomp
-  { move = 0x2EBA803A, level = 18 },                        # Dirt Ball
-  { move = 0x7C6D5B0E, level = 30 },                        # Astro Break
-  { move = 0x7D6E9A87, level = 44 },                        # The Wall
-]
+id = "eaton_rampage"  # Eaton Rampage
+
+[edit.moves]
+whd00100 = 2  # Sumo Stomp
+whs00360 = 18  # Dirt Ball
+whs00500 = 30  # Astro Break
+whd00010 = 44  # The Wall
 
 [[edit.cards]]
-id = 0x62259023  # FW/DF · mountain
+id = "c01005150"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 266, technique = 223, pressure = 196, physical = 158, intelligence = 190, agility = 170, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência veloz[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]迅速な連続[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]迅捷连击[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]迅捷連擊[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005150"
+head = "_face/01_IE1/c01005150/c01005150.g4tx"
+hair = "#D08078"
+face = "#EFCE99"
+iris = "#261B16"
+skin = "#EFCE99"

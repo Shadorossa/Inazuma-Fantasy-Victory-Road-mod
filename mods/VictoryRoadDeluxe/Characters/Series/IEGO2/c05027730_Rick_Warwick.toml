@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027730"  # Rick Warwick
-moves = [
-  { move = 0x9B916289, level = 1 },                         # Jurassic Jaws
-  { move = 0xBA221C40, level = 18 },                        # Dragon's Tail
-  { move = 0xD0A1DBC3, level = 42 },                        # Bungee Ball Burst
-  { move = 0xC8760A18, level = 55 },                        # Falling Planet
-]
+id = "rick_warwick"  # Rick Warwick
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01750 = 18  # Dragon's Tail
+who00990 = 42  # Bungee Ball Burst
+whs02110 = 55  # Falling Planet
 
 [[edit.cards]]
-id = 0x1474F4EF  # FW/MF · mountain
+id = "c05027730"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 204, technique = 232, pressure = 177, physical = 223, intelligence = 147, agility = 171, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão para a frente II[C]\\nNo meio-campo adve
 description.ja = "[CPASSIVE01]前への後押し II[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]向前推进 II[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]向前推進 II[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027730"
+head = "_face/05_GO2/c05027730/c05027730.g4tx"
+hair = "#211D2E"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

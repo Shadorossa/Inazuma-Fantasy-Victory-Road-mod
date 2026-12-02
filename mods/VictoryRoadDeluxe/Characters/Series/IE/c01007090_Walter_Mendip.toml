@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007090"  # Walter Mendip
-moves = [
-  { move = 0x1F0836D6, level = 15 },                        # Comet Shot
-  { move = 0xB13A6C3D, level = 24 },                        # Zigzag Flame
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x74CC079C, level = 44 },                        # Big Fan
-]
+id = "walter_mendip"  # Walter Mendip
+
+[edit.moves]
+whs00140 = 15  # Comet Shot
+whd00690 = 24  # Zigzag Flame
+whs00020 = 30  # Twin Boost
+who00450 = 44  # Big Fan
 
 [[edit.cards]]
-id = 0x655B7D93  # FW/MF · wind
+id = "c01007090"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 225, technique = 177, pressure = 178, physical = 194, intelligence = 158, agility = 192, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto audaz[C]\\nCom a bola, no meio-campo adve
 description.ja = "[CPASSIVE01]果敢な本能[C]\\nボール保持中、敵陣：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]果敢本能[C]\\n持球时、在对方半场：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]果敢本能[C]\\n持球時、在對方半場：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007090"
+head = "_face/01_IE1/c01007090/c01007090.g4tx"
+hair = "#A7310B"
+face = "#E6AF6E"
+iris = "#000000"
+skin = "#E6AF6E"

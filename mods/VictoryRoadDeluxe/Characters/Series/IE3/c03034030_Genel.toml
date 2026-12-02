@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034030"  # Genel
-moves = [
-  { move = 0x613ABD43, level = 1 },                         # Dawnrise
-  { move = 0x5B6C28ED, level = 38 },                        # Invisible Fake
-  { move = 0x0D368F6B, level = 49 },                        # Heaven's Time
-  { move = 0x79E3E635, level = 75 },                        # Racing Flame
-]
+id = "genel"  # Genel
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+who00260 = 38  # Invisible Fake
+who00200 = 49  # Heaven's Time
+whd00610 = 75  # Racing Flame
 
 [[edit.cards]]
-id = 0x5D3E510E  # DF/MF · mountain
+id = "c03034030"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 207, technique = 225, pressure = 267, physical = 189, intelligence = 323, agility = 198, freedom = 217 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Fogo do serafim[C]\\nPoder de [CR]Clarão Solar[C]
 description.ja = "[CPASSIVE01]熾天使の炎[C]\\n[CR]クレイジーサンライト[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]炽天使之火[C]\\n[CR]烈日狂暴[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]熾天使之火[C]\\n[CR]烈日狂暴[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034030"
+head = "_face/03_IE3/c03034030/c03034030.g4tx"
+hair = "#FBDEBE"
+face = "#AC8C75"
+iris = "#4B5D2D"
+skin = "#AC8C75"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002080"  # Art Tundra
-moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x19C3F43D, level = 24 },                        # Eternal Blizzard
-  { move = 0x6F918884, level = 37 },                        # Easy Breezy
-  { move = 0x7E2BE557, level = 47 },                        # Legendary Wolf
-]
+id = "art_tundra"  # Art Tundra
+
+[edit.moves]
+who00750 = 1  # Frosticle
+whs00440 = 24  # Eternal Blizzard
+who00740 = 37  # Easy Breezy
+whs00600 = 47  # Legendary Wolf
 
 [[edit.cards]]
-id = 0x19A69347  # MF/FW · wind
+id = "c04002080"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 305, technique = 167, pressure = 189, physical = 190, intelligence = 269, agility = 146, freedom = 209 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cume gelado[C]\\nPor cada aliado de [CPASSIVE01]Es
 description.ja = "[CPASSIVE01]凍てつく頂[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：\\n[CR]エターナルブリザード[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰封山巅[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CR]永恒暴风雪[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰封山巔[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CR]永恆暴風雪[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002080"
+head = "_face/04_GO1/c04002080/c04002080.g4tx"
+hair = "#769295"
+face = "#FFE1B1"
+iris = "#0F0501"
+skin = "#FFE1B1"

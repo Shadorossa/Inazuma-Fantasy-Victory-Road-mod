@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023680"  # Sue Sparrow
-moves = [
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0x3B8D915B, level = 22 },                        # Meteor Shower
-  { move = 0x7F2824DE, level = 49 },                        # Dual Storm
-  { move = 0xC16279D1, level = 60 },                        # Field of Force
-]
+id = "sue_sparrow"  # Sue Sparrow
+
+[edit.moves]
+whs00320 = 1  # Back Tornado
+who00420 = 22  # Meteor Shower
+whd00310 = 49  # Dual Storm
+who00480 = 60  # Field of Force
 
 [[edit.cards]]
-id = 0xBC87EECA  # MF/DF · wind
+id = "c02023680"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dupla da chuva[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]雨のデュオ[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]雨之二重奏[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]雨之二重奏[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023680"
+head = "_face/02_IE2/c02023680/c02023680.g4tx"
+hair = "#EA8B6F"
+face = "#FFE1B1"
+iris = "#49475D"
+skin = "#FFE1B1"

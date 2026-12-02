@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160040"  # Corwin Lumen
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "corwin_lumen"  # Corwin Lumen
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00550 = 20  # Matador Feint
+whd01010 = 30  # Oglitteration
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x6AEE2858  # MF/DF · forest
+id = "c07160040"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força partilhada[C]\\nFísico [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]分かち合う力[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享之力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享之力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160040"
+head = "_face/07_ARES/c07160040/c07160040.g4tx"
+hair = "#689E6A"
+face = "#FDC7A1"
+iris = "#E07F23"
+skin = "#FDC7A1"

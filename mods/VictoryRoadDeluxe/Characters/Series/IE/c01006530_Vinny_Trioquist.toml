@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006530"  # Vinny Trioquist
-moves = [
-  { move = 0x06130797, level = 9 },                         # Rolling Kick
-  { move = 0xAC6D8A70, level = 18 },                        # Rainbow Arc
-  { move = 0x4CDC2C6B, level = 48 },                        # Shooting Star
-  { move = 0x47380F29, level = 56 },                        # Echo Ball
-]
+id = "vinny_trioquist"  # Vinny Trioquist
+
+[edit.moves]
+whs00150 = 9  # Rolling Kick
+whs00490 = 18  # Rainbow Arc
+whd00230 = 48  # Shooting Star
+who00570 = 56  # Echo Ball
 
 [[edit.cards]]
-id = 0x21C33097  # FW/MF · mountain
+id = "c01006530"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 289, control = 244, technique = 201, pressure = 166, physical = 181, intelligence = 163, agility = 163, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada audaz[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]果敢な爪撃[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]果敢爪击[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]果敢爪擊[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006530"
+head = "_face/01_IE1/c01006530/c01006530.g4tx"
+hair = "#AB3205"
+face = "#E7B06F"
+iris = "#4A5A68"
+skin = "#E7B06F"

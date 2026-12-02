@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034080"  # Ientel
-moves = [
-  { move = 0x613ABD43, level = 1 },                         # Dawnrise
-  { move = 0x6E53E2B3, level = 51 },                        # Angel Ball
-  { move = 0x8D5B6847, level = 68 },                        # Odin Sword
-  { move = 0x2C3D95DD, level = 75 },                        # Sleeping Dust
-]
+id = "ientel"  # Ientel
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+who00640 = 51  # Angel Ball
+whs01070 = 68  # Odin Sword
+whd00470 = 75  # Sleeping Dust
 
 [[edit.cards]]
-id = 0xBECA88C5  # MF/DF · forest
+id = "c03034080"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sonho sem despertar[C]\\nPor cada adversário de [
 description.ja = "[CPASSIVE01]覚めない夢[C]\\nピッチ上の[CPASSIVE01]魔界軍団Ｚ[C]の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]永不醒来的梦[C]\\n场上每有1名[CPASSIVE01]魔界军团Z[C]的对手：对方全队敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]永不醒來的夢[C]\\n場上每有1名[CPASSIVE01]魔界軍團Z[C]的對手：對方全隊敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034080"
+head = "_face/03_IE3/c03034080/c03034080.g4tx"
+hair = "#D1AA27"
+face = "#F1B67C"
+iris = "#379599"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000410"  # Lance Speares
-moves = [
-  { move = 0x5B3151F0, level = 7 },                         # Nitro Slap
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xB01D1B68, level = 31 },                        # Power Spike
-  { move = 0xA7157B91, level = 31 },                        # Power Shield
-]
+id = "lance_speares"  # Lance Speares
+
+[edit.moves]
+whk00580 = 7  # Nitro Slap
+whk00780 = 12  # Whip Crack
+whk00830 = 31  # Power Spike
+whk00020 = 31  # Power Shield
 
 [[edit.cards]]
-id = 0x65644859  # GK/MF · fire
+id = "c04000410"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 228, technique = 181, pressure = 216, physical = 188, intelligence = 236, agility = 236, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000410"
+head = "_face/04_GO1/c04000410/c04000410.g4tx"
+hair = "#ECE9D8"
+face = "#BB8652"
+iris = "#0B0704"
+skin = "#BB8652"

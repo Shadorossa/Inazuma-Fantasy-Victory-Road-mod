@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000740"  # Rocky Rackham
-moves = [
-  { move = 0x166B0073, level = 1 },                         # Super Armadillo
-  { move = 0x35E70F22, level = 18 },                        # Grenade Shot
-  { move = 0x68982058, level = 37 },                        # Armadillo Circus
-  { move = 0x55C71D2A, level = 40 },                        # About Face
-]
+id = "rocky_rackham"  # Rocky Rackham
+
+[edit.moves]
+who00110 = 1  # Super Armadillo
+whs00070 = 18  # Grenade Shot
+who00340 = 37  # Armadillo Circus
+whd00220 = 40  # About Face
 
 [[edit.cards]]
-id = 0x486D2DE2  # DF/MF · forest
+id = "c01000740"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Abraço de urso[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]熊の抱擁[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]熊抱[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]熊抱[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000740"
+head = "_face/01_IE1/c01000740/c01000740.g4tx"
+hair = "#424218"
+face = "#EEAC6A"
+iris = "#000000"
+skin = "#EFAD6B"

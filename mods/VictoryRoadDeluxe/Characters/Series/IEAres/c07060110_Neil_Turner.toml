@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060110"  # Neil Turner
 birthday = { month = 11, day = 20 }
-moves = [
-  { move = 0xB3BD79DA, level = 13 },                        # Patriot Shot
-  { move = 0x518BCA26, level = 30 },                        # Fire Tornado
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x245D62F1, level = 38 },                        # Attack Scan
-]
+
+[edit.moves]
+whs00180 = 13  # Patriot Shot
+whs00030 = 30  # Fire Tornado
+who00520 = 38  # The Ikaros
+who00130 = 38  # Attack Scan
 
 [[edit.cards]]
-id = 0xDD07658F  # FW/MF · fire
+id = "c07060110"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Raiva de equipa[C]\\nSe estiver a perder:\\nagilid
 description.ja = "[CPASSIVE01]チームの怒り[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队之怒[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊之怒[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060110"
+head = "_face/07_ARES/c07060110/c07060110.g4tx"
+hair = "#C27366"
+face = "#FDC7A1"
+iris = "#5B594A"
+skin = "#FDC7A1"

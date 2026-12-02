@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11805010"  # Bête Noire
-moves = [
-  { move = 0xE0549BE6, level = 1 },                         # Easy Breezy Kid
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+
+[edit.moves]
+who01060 = 1  # Easy Breezy Kid
+whs01950 = 13  # Spin Meister
+who00750 = 20  # Frosticle
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x2772BDE3  # FW/MF · wind
+id = "c11805010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 263, technique = 246, pressure = 193, physical = 171, intelligence = 225, agility = 190, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Noite de leopardo[C]\\nPor cada adversário «Rebe
 description.ja = "[CPASSIVE01]豹の夜[C]\\nピッチ上の「反逆者」の相手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]豹之夜[C]\\n场上每有1名「叛逆」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]豹之夜[C]\\n場上每有1名「叛逆」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11805010"
+head = "_face/11_VICTORY/c11805010/c11805010.g4tx"
+hair = "#88B4B5"
+face = "#F7E6CC"
+iris = "#92587E"
+skin = "#F7E6CC"

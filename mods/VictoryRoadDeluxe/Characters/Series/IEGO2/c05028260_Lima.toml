@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028260"  # Lima
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0x5739C70C, level = 20 },                        # Guided Collide
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-  { move = 0xBBE07677, level = 53 },                        # Sidewinder
-]
+
+[edit.moves]
+who00940 = 1  # Spin Out
+who00960 = 20  # Guided Collide
+whd00750 = 30  # Whirlpool
+whs01650 = 53  # Sidewinder
 
 [[edit.cards]]
-id = 0x37ABD217  # MF/FW · wind
+id = "c05028260"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Asas contra o tempo[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]時に抗う翼[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆时之翼[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆時之翼[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028260"
+head = "_face/05_GO2/c05028260/c05028260.g4tx"
+hair = "#37738D"
+face = "#C77454"
+iris = ""
+skin = "#C77354"

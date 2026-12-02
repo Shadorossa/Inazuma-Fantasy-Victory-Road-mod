@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220080"  # Simen Thorne
-moves = [
-  { move = 0xF626F557, level = 13 },                        # Electric Impedance
-  { move = 0xB8A509A7, level = 20 },                        # Asterocks
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01130 = 13  # Electric Impedance
+whd01040 = 20  # Asterocks
+who01000 = 30  # Plasma Cut
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x1A35869E  # DF/FW · mountain
+id = "c11220080"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 185, technique = 184, pressure = 225, physical = 286, intelligence = 261, agility = 208, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Alicerce de Rocha[C]\\nQuando um colega de Montanh
 description.ja = "[CPASSIVE01]岩の礎[C]\\n山属性の味方のブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石根基[C]\\n山属性的队友拦截成功时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石根基[C]\\n山屬性的隊友攔截成功時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220080"
+head = "_face/11_VICTORY/c11220080/c11220080.g4tx"
+hair = "#3A3846"
+face = "#D69C77"
+iris = "#716867"
+skin = "#D69C77"

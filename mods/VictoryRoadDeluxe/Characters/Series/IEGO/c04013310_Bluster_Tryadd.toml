@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013310"  # Bluster Tryadd
-moves = [
-  { move = 0x62BE692D, level = 24 },                        # Whirlwind Force
-  { move = 0x039DBAAC, level = 28 },                        # Land of Ice
-  { move = 0x87BC8A8C, level = 44 },                        # Hydro Flow
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-]
+id = "bluster_tryadd"  # Bluster Tryadd
+
+[edit.moves]
+whd00500 = 24  # Whirlwind Force
+whd00240 = 28  # Land of Ice
+who01220 = 44  # Hydro Flow
+who00040 = 47  # Illusory Ball
 
 [[edit.cards]]
-id = 0x4FFED882  # DF/MF · wind
+id = "c04013310"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Domínio do ar[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013310"
+head = "_face/04_GO1/c04013310/c04013310.g4tx"
+hair = "#5DB9D1"
+face = "#FFE1B1"
+iris = "#327368"
+skin = "#FFE1B1"

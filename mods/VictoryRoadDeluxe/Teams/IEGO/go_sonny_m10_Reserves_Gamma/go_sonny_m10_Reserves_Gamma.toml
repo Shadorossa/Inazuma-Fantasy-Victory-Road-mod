@@ -1,0 +1,100 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Reservas C (go_07, 3DS team 32C1161C; template tm_cro_go1_1620)
+[[add]]
+based_on = "tm_cro_go1_1620"
+level = 84
+series = "GO1"
+kit = { home = "IE2_shinteikoku", flip = true }  # Royal Academy Redux Kit worn with its away model: the closest Victory Road kit to the original unknown wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Reserves Gamma", es = "Reservas C", ja = "リザーブスγ" }
+short = { all = "Reserves Gamma", es = "Reservas C", ja = "リザーブスγ" }
+emblem = "VictoryRoadDeluxe.go_sonny_m10"
+
+[[add.member]]
+player = "c04002920"  # Astro Ceres
+number = 1
+moves = { whk00010 = 1, whk00860 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04003360"  # Naji Khamsa
+number = 2
+moves = { who00730 = 1, whs00510 = 1, whd00880 = 1 }
+
+[[add.member]]
+player = "c04003130"  # Pallas Brandish
+number = 3
+moves = { whd00870 = 1, who00840 = 1, whd00900 = 1 }
+
+[[add.member]]
+player = "c04002950"  # Namak Haumea
+number = 4
+moves = { whd00750 = 1, whd00500 = 1 }
+
+[[add.member]]
+player = "c04002960"  # Mac Emake
+number = 5
+moves = { whs01510 = 1, who00670 = 1, whd00740 = 1 }
+
+[[add.member]]
+player = "c04003330"  # George Wu
+number = 6
+moves = { who00840 = 1, whs01550 = 1, who00820 = 1 }
+
+[[add.member]]
+player = "c04002940"  # Xeno Eris
+number = 7
+moves = { whs01480 = 1, who00720 = 1, whd00870 = 1 }
+
+[[add.member]]
+player = "c04003140"  # Themis Law
+number = 8
+moves = { whs01560 = 1, whd00730 = 1, who00820 = 1 }
+
+[[add.member]]
+player = "c04003150"  # Atlas Carrier
+number = 9
+moves = { who00700 = 1, whd00500 = 1, whs01540 = 1 }
+
+[[add.member]]
+player = "c04002930"  # Chiron Vestal
+number = 10
+moves = { whs01650 = 1, who00760 = 1, whs01500 = 1 }
+
+[[add.member]]
+player = "c04003340"  # Geert Vandevijf
+number = 11
+moves = { whs00510 = 1, whs01620 = 1, who00800 = 1 }
+
+[[add.member]]
+player = "c04003120"  # Eos Dawn
+number = 12
+moves = { whk00010 = 1, whs01540 = 1, whk00840 = 1 }
+
+[[add.member]]
+player = "c04003320"  # Leonidas Epsilon
+number = 13
+moves = { whk00010 = 1, whs01620 = 1, whk00840 = 1 }
+
+[[add.member]]
+player = "c04003350"  # Folke Fem
+number = 14
+moves = { who00820 = 1, whs01540 = 1, who00840 = 1 }
+
+[[add.member]]
+player = "c04003160"  # Orion Hunter
+number = 15
+moves = { whd00780 = 1, who00800 = 1, who00820 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m10"
+card_moves = 4

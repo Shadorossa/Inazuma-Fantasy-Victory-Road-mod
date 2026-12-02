@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036340"  # Tippi & Tappa
+id = "tippi_tappa"  # Tippi & Tappa
 moves = [
-  { move = 0x54C4DCA3, level = 12 },                        # Butterfly Trance
-  { move = 0x5DA7EA06, level = 25 },                        # Boomerang Bluff
-  { move = 0x86F5F6E8, level = 34 },                        # Cupid's Arrow
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
+  { move = "whs00730", level = 12 },                        # Butterfly Trance
+  { move = "who00760", level = 25 },                        # Boomerang Bluff
+  { move = "whs02060", level = 34 },                        # Cupid's Arrow
+  { move = "whs02080", level = 38 },                        # Disaster Strike
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF43DBBD2, level = 20 },                        # wso000460
+  { move = "wso000460", level = 20 },                        # wso000460
 ]
 
 [[edit.cards]]
-id = 0xE8089EBC  # FW/MF · mountain
+id = "c06036340"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 243, technique = 219, pressure = 192, physical = 194, intelligence = 203, agility = 200, freedom = 263 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Corrida para a área[C]\\nAo fazer um sprint:\\npo
 description.ja = "[CPASSIVE01]エリアへの突進[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冲向禁区[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]衝向禁區[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036340"
+head = "_face/06_GO3/c06036340/c06036340.g4tx"
+hair = "#EFDDDB"
+face = "#F6E5CB"
+iris = "#46C2B8"
+skin = "#F6E5CB"

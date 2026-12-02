@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035100"  # Sad Sajord
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0x17110E3B, level = 19 },                        # Jumbo Sandwich
-  { move = 0x81FC5E34, level = 27 },                        # Driving Header
-  { move = 0x7F15DC5F, level = 38 },                        # Desert Drift
-]
+id = "sad_sajord"  # Sad Sajord
+
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+whd00850 = 19  # Jumbo Sandwich
+whs02460 = 27  # Driving Header
+who01180 = 38  # Desert Drift
 
 [[edit.cards]]
-id = 0x9D552038  # MF/DF · mountain
+id = "c06035100"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035100"
+head = "_face/06_GO3/c06035100/c06035100.g4tx"
+hair = "#9670A3"
+face = "#DBC6A9"
+iris = "#78BAC6"
+skin = "#DBC6A9"

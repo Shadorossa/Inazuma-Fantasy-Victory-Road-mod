@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006240"  # Bear Turnbull
-moves = [
-  { move = 0x01DB04F5, level = 8 },                         # Defence Scan
-  { move = 0x35E70F22, level = 10 },                        # Grenade Shot
-  { move = 0x3C843987, level = 15 },                        # Flurry Dash
-  { move = 0xC21AFE80, level = 43 },                        # Whirlwind Drop
-]
+id = "bear_turnbull"  # Bear Turnbull
+
+[edit.moves]
+whd00140 = 8  # Defence Scan
+whs00070 = 10  # Grenade Shot
+who00020 = 15  # Flurry Dash
+whs01000 = 43  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0x6BCDB0D5  # FW/MF · forest
+id = "c01006240"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 265, technique = 244, pressure = 203, physical = 177, intelligence = 217, agility = 180, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar faminto[C]\\nAo ganhar um duelo: custo de te
 description.ja = "[CPASSIVE01]飢えた眼差し[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]饥渴目光[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]飢渴目光[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006240"
+head = "_face/01_IE1/c01006240/c01006240.g4tx"
+hair = "#CFB522"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050030"  # Merlin Al-Yaman
-moves = [
-  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
-  { move = 0x72BFA108, level = 20 },                        # Wall of Atlantis
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0xAE2B3429, level = 38 },                        # Atomic Flare
-]
+id = "merlin_al_yaman"  # Merlin Al-Yaman
+
+[edit.moves]
+whd01580 = 13  # Red Hot Shower
+whd00910 = 20  # Wall of Atlantis
+whd00690 = 30  # Zigzag Flame
+whs00790 = 38  # Atomic Flare
 
 [[edit.cards]]
-id = 0x5F1B6703  # DF/FW · fire
+id = "c08050030"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cinza renascida[C]\\nQuando um colega marca: técn
 description.ja = "[CPASSIVE01]蘇る灰[C]\\n味方のゴール時：テクニック[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]重生之灰[C]\\n队友进球时：技术[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]重生之灰[C]\\n隊友進球時：技術[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050030"
+head = "_face/08_ORION/c08050030/c08050030.g4tx"
+hair = "#300010"
+face = "#AE8066"
+iris = "#A59E4D"
+skin = "#AE8066"

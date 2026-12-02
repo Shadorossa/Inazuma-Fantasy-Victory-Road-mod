@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748080"  # Ignacio Gerhardt
-moves = [
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
+id = "ignacio_gerhardt"  # Ignacio Gerhardt
+
+[edit.moves]
+whd00610 = 20  # Racing Flame
+whd00660 = 30  # Rolling Slide
+whd00530 = 38  # Perfect Tower
+whs01180 = 38  # Fireball Screw
 
 [[edit.cards]]
-id = 0x000CCA62  # DF/FW · fire
+id = "c11748080"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Carga de brasas[C]\\nNo seu meio-campo: poder de [
 description.ja = "[CPASSIVE01]残り火の突撃[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]余烬冲锋[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼衝鋒[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748080"
+head = "_face/11_VICTORY/c11748080/c11748080.g4tx"
+hair = "#D5585C"
+face = "#BE8768"
+iris = "#6AB2A4"
+skin = "#BE8768"

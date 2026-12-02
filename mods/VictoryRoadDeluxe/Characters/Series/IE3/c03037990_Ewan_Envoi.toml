@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037990"  # Ewan Envoi
-moves = [
-  { move = 0x627FC293, level = 7 },                         # Meteor Attack
-  { move = 0x79E3E635, level = 33 },                        # Racing Flame
-  { move = 0x4CDC2C6B, level = 48 },                        # Shooting Star
-  { move = 0x43B5739B, level = 68 },                        # Lightning Bolt
-]
+id = "ewan_envoi"  # Ewan Envoi
+
+[edit.moves]
+whs00110 = 7  # Meteor Attack
+whd00610 = 33  # Racing Flame
+whd00230 = 48  # Shooting Star
+who00370 = 68  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xBAB52DE5  # MF/DF · forest
+id = "c03037990"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 297, technique = 296, pressure = 135, physical = 170, intelligence = 189, agility = 146, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Domínio de bola da floresta[C]\\nControlo [CPASSI
 description.ja = "[CPASSIVE01]森のボールコントロール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037990"
+head = "_face/03_IE3/c03037990/c03037990.g4tx"
+hair = "#AC8C75"
+face = "#AC8C75"
+iris = "#354E6C"
+skin = "#AC8C75"

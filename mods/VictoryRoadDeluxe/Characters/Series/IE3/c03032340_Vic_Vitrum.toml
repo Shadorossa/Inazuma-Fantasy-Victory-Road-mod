@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032340"  # Vic Vitrum
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0x3B8D915B, level = 18 },                        # Meteor Shower
-  { move = 0x1C8CE2B8, level = 55 },                        # God Knows
-  { move = 0x29B328E6, level = 65 },                        # Spectacle Crash
-]
+id = "vic_vitrum"  # Vic Vitrum
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+who00420 = 18  # Meteor Shower
+whs00340 = 55  # God Knows
+whs00760 = 65  # Spectacle Crash
 
 [[edit.cards]]
-id = 0x3552264C  # MF/FW · mountain
+id = "c03032340"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 248, technique = 266, pressure = 204, physical = 197, intelligence = 247, agility = 192, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Chuva de cristal[C]\\nPoder de [CR]Chuva de Meteor
 description.ja = "[CPASSIVE01]クリスタルレイン[C]\\nチーム全員の[CR]メテオシャワー[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]水晶之雨[C]\\n全队[CR]陨石雨[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]水晶之雨[C]\\n全隊[CR]流星雨[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032340"
+head = "_face/03_IE3/c03032340/c03032340.g4tx"
+hair = "#FBC638"
+face = "#B47543"
+iris = "#010202"
+skin = "#B47543"

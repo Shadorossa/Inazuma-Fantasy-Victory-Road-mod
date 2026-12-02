@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005580"  # Sayer Lemon
-moves = [
-  { move = 0x7CACF0B0, level = 12 },                        # Horn Train
-  { move = 0x4D1E465C, level = 24 },                        # Fake Bomber
-  { move = 0x17A96A44, level = 33 },                        # Clone Faker
-  { move = 0x2D3E5454, level = 60 },                        # Clone Shot
-]
+id = "sayer_lemon"  # Sayer Lemon
+
+[edit.moves]
+whd00110 = 12  # Horn Train
+whd00330 = 24  # Fake Bomber
+who00010 = 33  # Clone Faker
+whs00160 = 60  # Clone Shot
 
 [[edit.cards]]
-id = 0xD08246B2  # DF/MF · fire
+id = "c01005580"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda aguerrida[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]歴戦の守り[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]百战守卫[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]百戰守衛[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005580"
+head = "_face/01_IE1/c01005580/c01005580.g4tx"
+hair = "#D9D79A"
+face = "#E6AF71"
+iris = "#000000"
+skin = "#E6AF71"

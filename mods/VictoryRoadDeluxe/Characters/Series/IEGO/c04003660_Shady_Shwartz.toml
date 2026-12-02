@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003660"  # Shady Shwartz
 moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0xC6978232, level = 2 },                         # Dinosaur Roar
-  { move = 0x2B8C597E, level = 53 },                        # Fugue Wave
-  { move = 0xA0BDF96F, level = 60 },                        # Ballista Barrage
+  { move = "whs01590", level = 1 },                         # Will-o'-the-Wisp Shot
+  { move = "whs01600", level = 2 },                         # Dinosaur Roar
+  { move = "who00830", level = 53 },                        # Fugue Wave
+  { move = "whs01540", level = 60 },                        # Ballista Barrage
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9B4E5206, level = 20 },                        # wks00190
+  { move = "wks00190", level = 20 },                        # wks00190
 ]
 
 [[edit.cards]]
-id = 0x3B14A51E  # MF/FW · mountain
+id = "c04003660"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 289, control = 208, technique = 305, pressure = 174, physical = 204, intelligence = 169, agility = 149, freedom = 297 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Cavalo branco[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]白のナイト[C]\\n[CPASSIVE01]エンシャントダーク[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]白骑士[C]\\n所有[CPASSIVE01]远古黑暗[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]白騎士[C]\\n所有[CPASSIVE01]遠古黑暗[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003660"
+head = "_face/04_GO1/c04003660/c04003660.g4tx"
+hair = "#D1CBCF"
+face = "#BA8D6C"
+iris = "#85DAFE"
+skin = "#BA8D6C"

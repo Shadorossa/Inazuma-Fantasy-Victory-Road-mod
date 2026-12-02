@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807100"  # Alexander Scrivener
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x62DEE8B1, level = 20 },                        # Jumping Whack
-  { move = 0xBFCC20E7, level = 30 },                        # Wood Chopper
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-]
+id = "alexander_scrivener"  # Alexander Scrivener
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whk01070 = 20  # Jumping Whack
+whk00130 = 30  # Wood Chopper
+whk00170 = 38  # Gigant Wall
 
 [[edit.cards]]
-id = 0x95A22E1E  # GK/MF · mountain
+id = "c11807100"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerrar fileiras[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]隊列を固めろ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧密阵线[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊密陣線[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807100"
+head = "_face/11_VICTORY/c11807100/c11807100.g4tx"
+hair = "#675C62"
+face = "#FDC7A1"
+iris = "#908859"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808130"  # Marsilio Magno
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x91CEE43D, level = 38 },                        # Phalanx
-  { move = 0xBA55592C, level = 38 },                        # Last Resort D
-]
+id = "marsilio_magno"  # Marsilio Magno
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+who00220 = 30  # Dash Storm
+whd01370 = 38  # Phalanx
+whs03290 = 38  # Last Resort D
 
 [[edit.cards]]
-id = 0xE6EC6D8B  # MF/FW · mountain
+id = "c11808130"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 227, technique = 207, pressure = 176, physical = 171, intelligence = 186, agility = 182, freedom = 267 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Último recurso do marechal[C]\\nNo último terço
 description.ja = "[CPASSIVE01]元帥の最後の手段[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]元帅的最后手段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]元帥的最後手段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808130"
+head = "_face/11_VICTORY/c11808130/c11808130.g4tx"
+hair = "#564702"
+face = "#DDA159"
+iris = "#71A89C"
+skin = "#DDA159"

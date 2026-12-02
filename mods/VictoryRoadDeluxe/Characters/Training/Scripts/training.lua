@@ -368,16 +368,18 @@ function Training.LuckDelta(handle)
 end
 
 --- The stats saved player `handle` shows ({ [0] kick … [8] luck }: base, bonuses, trained points and, while the training runs,
---- the trained luck), or nil when he can not be read. Read by the miximax stat transfer (the Spirit folders (`<kind>/Spirit/`)) for the partner's stats.
+--- the trained luck), or nil and the reason when he can not be read. Read by the miximax stat transfer (the Spirit folders
+--- (`<kind>/Spirit/`)) for the partner's stats.
 function Training.ShownStats(handle)
   handle = handle_arg(handle)
-  if handle == 0 or not Player.ready() then return nil end
-  local p = Player.read(handle)
-  if not p then return nil end
+  if handle == 0 then return nil, "no player" end
+  if not Player.ready() then return nil, "training player reader not ready" end
+  local p, why = Player.read(handle)
+  if not p then return nil, why end
   local base, shown = {}, {}
   for i = 0, Rules.GAME_STATS - 1 do
     local b, sum = Player.param_stat(p, i)
-    if b == nil then return nil end
+    if b == nil then return nil, "stat " .. i .. " not readable" end
     base[i], shown[i] = b, math.max(sum, 1)
   end
   shown[Rules.LUCK] = Rules.card_luck(p.card, p.level, base)

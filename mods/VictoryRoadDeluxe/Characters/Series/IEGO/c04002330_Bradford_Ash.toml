@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002330"  # Bradford Ash
-moves = [
-  { move = 0xB9A6C82E, level = 4 },                         # Triangle ZZ
-  { move = 0x14D1ED15, level = 24 },                        # Jumping Jack
-  { move = 0x64CDCFB9, level = 48 },                        # Rising Dragon
-  { move = 0xE452F107, level = 48 },                        # Dust Javelin
-]
+id = "bradford_ash"  # Bradford Ash
+
+[edit.moves]
+whs01550 = 4  # Triangle ZZ
+whs01490 = 24  # Jumping Jack
+who00840 = 48  # Rising Dragon
+whs02520 = 48  # Dust Javelin
 
 [[edit.cards]]
-id = 0xF814F4D5  # FW/MF · mountain
+id = "c04002330"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cunha de freixo[C]\\nQuando um colega «Cérebro»
 description.ja = "[CPASSIVE01]トネリコの楔[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]白蜡木楔[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]白蠟木楔[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002330"
+head = "_face/04_GO1/c04002330/c04002330.g4tx"
+hair = "#685841"
+face = "#F1B67C"
+iris = "#403C1F"
+skin = "#F1B67A"

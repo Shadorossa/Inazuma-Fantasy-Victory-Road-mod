@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026680"  # Tony Frogge
-moves = [
-  { move = 0xB4757AB8, level = 15 },                        # Divine Stamp
-  { move = 0xC66BD10D, level = 23 },                        # Zigzag Spark
-  { move = 0x4AD6453E, level = 33 },                        # Back Tornado
-  { move = 0x427719AC, level = 47 },                        # Gale Dash
-]
+id = "tony_frogge"  # Tony Frogge
+
+[edit.moves]
+whd00190 = 15  # Divine Stamp
+who00080 = 23  # Zigzag Spark
+whs00320 = 33  # Back Tornado
+who00270 = 47  # Gale Dash
 
 [[edit.cards]]
-id = 0x8B591EF8  # FW/MF · fire
+id = "c02026680"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 244, technique = 201, pressure = 166, physical = 197, intelligence = 163, agility = 182, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Clarão de brasa viva[C]\\nQuando um colega «Acro
 description.ja = "[CPASSIVE01]熾火の閃光[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炭火闪光[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]炭火閃光[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026680"
+head = "_face/02_IE2/c02026680/c02026680.g4tx"
+hair = "#3A504A"
+face = "#DAC6A8"
+iris = "#EC6841"
+skin = "#DAC6A8"

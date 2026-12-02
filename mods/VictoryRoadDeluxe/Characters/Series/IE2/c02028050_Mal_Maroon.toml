@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028050"  # Mal Maroon
-moves = [
-  { move = 0x4F58F805, level = 9 },                         # Coil Turn
-  { move = 0x6ADE9E01, level = 25 },                        # Illusory Ball
-  { move = 0xE8F5C774, level = 36 },                        # Megalodon
-  { move = 0x025FD09B, level = 54 },                        # Volcano Cut
-]
+id = "mal_maroon"  # Mal Maroon
+
+[edit.moves]
+whd00030 = 9  # Coil Turn
+who00040 = 25  # Illusory Ball
+whs01130 = 36  # Megalodon
+whd00340 = 54  # Volcano Cut
 
 [[edit.cards]]
-id = 0xDAA56B34  # DF/MF · wind
+id = "c02028050"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Marcação vaporosa[C]\\nAo ganhar um bloqueio: te
 description.ja = "[CPASSIVE01]湯気のマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]蒸汽盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]蒸汽盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028050"
+head = "_face/02_IE2/c02028050/c02028050.g4tx"
+hair = "#F0D99F"
+face = "#FABC71"
+iris = "#5F7578"
+skin = "#FABC71"

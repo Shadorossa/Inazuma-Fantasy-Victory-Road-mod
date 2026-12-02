@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036090"  # Cutter Shorten
-moves = [
-  { move = 0x10A0C298, level = 14 },                        # Warp Drive
-  { move = 0x65B7C1F1, level = 20 },                        # Sumo Stomp
-  { move = 0x7CACF0B0, level = 38 },                        # Horn Train
-  { move = 0x2296A01A, level = 40 },                        # Southern Cross
-]
+id = "cutter_shorten"  # Cutter Shorten
 VRFW.MoveGrades = [
   { Move = 0x65B7C1F1, Grade = 1 },                         # Sumo Stomp
 ]
 
+[edit.moves]
+who00410 = 14  # Warp Drive
+whd00100 = 20  # Sumo Stomp
+whd00110 = 38  # Horn Train
+who00430 = 40  # Southern Cross
+
 [[edit.cards]]
-id = 0x0DD8710F  # DF/MF · mountain
+id = "c03036090"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 161, technique = 134, pressure = 270, physical = 217, intelligence = 240, agility = 246, freedom = 339 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Garra de virada da montanha[C]\\nSe estiver a perd
 description.ja = "[CPASSIVE01]山の逆転の気迫[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之逆转气魄[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之逆轉氣魄[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036090"
+head = "_face/03_IE3/c03036090/c03036090.g4tx"
+hair = "#6E9AAE"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735050"  # Slater Verbenbaum
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xC21AFE80, level = 30 },                        # Whirlwind Drop
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+id = "slater_verbenbaum"  # Slater Verbenbaum
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whs01000 = 30  # Whirlwind Drop
+who00530 = 38  # Wind God's Dance
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0xF5E8B0E2  # FW/MF · wind
+id = "c11735050"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revolução de Aço[C]\\nQuando um colega de Vento
 description.ja = "[CPASSIVE01]鋼鉄の革命[C]\\n風属性の味方がボール保持中：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁革命[C]\\n风属性的队友持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵革命[C]\\n風屬性的隊友持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735050"
+head = "_face/11_VICTORY/c11735050/c11735050.g4tx"
+hair = "#E6E0BE"
+face = "#FEE0D6"
+iris = "#D4AD9E"
+skin = "#FDE0D6"

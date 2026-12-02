@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004570"  # Gene Bates
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0xB5B7108F, level = 19 },                        # Shadow Stitch
-  { move = 0x6B1CF436, level = 27 },                        # Bewildered
-  { move = 0x4031A7F5, level = 29 },                        # Mole Fake
-]
+id = "gene_bates"  # Gene Bates
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+whd00090 = 19  # Shadow Stitch
+who00140 = 27  # Bewildered
+who00170 = 29  # Mole Fake
 
 [[edit.cards]]
-id = 0xEFA63D18  # DF/MF · fire
+id = "c01004570"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira teimosa[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]頑固な防壁[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]固执屏障[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]固執屏障[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004570"
+head = "_face/01_IE1/c01004570/c01004570.g4tx"
+hair = "#355F49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

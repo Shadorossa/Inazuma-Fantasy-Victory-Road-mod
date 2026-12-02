@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005140"  # Sid Parting
-moves = [
-  { move = 0x4F58F805, level = 10 },                        # Coil Turn
-  { move = 0xC66BD10D, level = 21 },                        # Zigzag Spark
-  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
-  { move = 0x70417B2E, level = 38 },                        # Deceptor Dribble
-]
+id = "sid_parting"  # Sid Parting
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+who00080 = 21  # Zigzag Spark
+whd00090 = 30  # Shadow Stitch
+who00250 = 38  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x7B3EA162  # DF/MF · wind
+id = "c01005140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião férreo[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]鉄の要塞[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁堡垒[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵堡壘[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005140"
+head = "_face/01_IE1/c01005140/c01005140.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

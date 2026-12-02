@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037800"  # Buster Lungs
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x5643C944, level = 30 },                        # Killer Slide
-  { move = 0x2BF596BF, level = 35 },                        # Tsunami Boost
-  { move = 0x1ECA5CE1, level = 37 },                        # Wrath Shot
-]
+id = "buster_lungs"  # Buster Lungs
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+whd00020 = 30  # Killer Slide
+whs00460 = 35  # Tsunami Boost
+whs00040 = 37  # Wrath Shot
 
 [[edit.cards]]
-id = 0x6AB5FC9B  # FW/DF · fire
+id = "c03037800"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passada do fogo[C]\\nPor cada colega «Goleador» 
 description.ja = "[CPASSIVE01]炎の大股[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]火焰之大步[C]\\n场上每有1名「射手」的队友：敏捷[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]火焰之大步[C]\\n場上每有1名「射手」的隊友：敏捷[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037800"
+head = "_face/03_IE3/c03037800/c03037800.g4tx"
+hair = "#CEC7BA"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

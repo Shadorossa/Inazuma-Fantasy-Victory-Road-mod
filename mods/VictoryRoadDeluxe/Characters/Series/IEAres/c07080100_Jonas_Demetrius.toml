@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080100"  # Jonas Demetrius
 birthday = { month = 6, day = 26 }
-moves = [
-  { move = 0xB1FBC783, level = 13 },                        # Reflect Buster
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x6E53E2B3, level = 30 },                        # Angel Ball
-  { move = 0x61FB16FD, level = 30 },                        # Divine Arrows
-]
+
+[edit.moves]
+whs00280 = 13  # Reflect Buster
+who00220 = 20  # Dash Storm
+who00640 = 30  # Angel Ball
+whs00310 = 30  # Divine Arrows
 
 [[edit.cards]]
-id = 0x7B2CEAAF  # FW/MF · fire
+id = "c07080100"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 258, technique = 235, pressure = 167, physical = 159, intelligence = 190, agility = 196, freedom = 343 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Colheita divina[C]\\nQuando um colega «Divino» g
 description.ja = "[CPASSIVE01]神の収穫[C]\\n「神」の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]\\n（15秒間）"
 description.zh_hans = "[CPASSIVE01]神之收获[C]\\n「神圣」的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]\\n（持续15秒）"
 description.zh_hant = "[CPASSIVE01]神之收穫[C]\\n「神聖」的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]\\n（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080100"
+head = "_face/01_IE1/c01001890/c01001890.g4tx"
+hair = "#797272"
+face = "#FDC7A1"
+iris = "#624855"
+skin = "#FDC7A1"

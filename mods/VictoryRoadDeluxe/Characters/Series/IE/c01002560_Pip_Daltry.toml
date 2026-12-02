@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002560"  # Pip Daltry
-moves = [
-  { move = 0x4F58F805, level = 1 },                         # Coil Turn
-  { move = 0x6DD736DD, level = 19 },                        # Ribbon Shower
-  { move = 0xB7300568, level = 30 },                        # Double Tornado
-  { move = 0x2C3D95DD, level = 48 },                        # Sleeping Dust
-]
+id = "pip_daltry"  # Pip Daltry
+
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00440 = 19  # Ribbon Shower
+whs00780 = 30  # Double Tornado
+whd00470 = 48  # Sleeping Dust
 
 [[edit.cards]]
-id = 0xD3D65385  # DF/MF · forest
+id = "c01002560"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 174, technique = 158, pressure = 305, physical = 196, intelligence = 290, agility = 242, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Outono que levanta[C]\\nSe estiver a perder:\\nté
 description.ja = "[CPASSIVE01]奮い立つ秋[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]振奋之秋[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]振奮之秋[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002560"
+head = "_face/01_IE1/c01002560/c01002560.g4tx"
+hair = "#B89B9D"
+face = "#F1C183"
+iris = "#775746"
+skin = "#F1C183"

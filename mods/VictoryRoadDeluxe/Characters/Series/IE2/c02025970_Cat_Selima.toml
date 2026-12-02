@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025970"  # Cat Selima
-moves = [
-  { move = 0x7A67325B, level = 16 },                        # Flame Dance
-  { move = 0xACAC21CE, level = 22 },                        # Fake Ball
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x035C1112, level = 55 },                        # Gungnir
-]
+id = "cat_selima"  # Cat Selima
+
+[edit.moves]
+whd00410 = 16  # Flame Dance
+whd00080 = 22  # Fake Ball
+whd00070 = 33  # Cyclone
+whs00650 = 55  # Gungnir
 
 [[edit.cards]]
-id = 0x1528EAE4  # MF/DF · mountain
+id = "c02025970"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bússola do cume[C]\\nPoder de [CR]Dança das Cham
 description.ja = "[CPASSIVE01]山頂の羅針盤[C]\\nチーム全員の[CR]フレイムダンス[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山巅罗盘[C]\\n全队[CR]火焰之舞[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山巔羅盤[C]\\n全隊[CR]火焰之舞[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025970"
+head = "_face/02_IE2/c02025970/c02025970.g4tx"
+hair = "#EAA297"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

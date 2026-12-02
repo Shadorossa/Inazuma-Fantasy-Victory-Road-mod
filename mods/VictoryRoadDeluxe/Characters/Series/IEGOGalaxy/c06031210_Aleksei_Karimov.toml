@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031210"  # Aleksei Karimov
-moves = [
-  { move = 0xFD9FAF08, level = 1 },                         # Twist 'n' Clout
-  { move = 0xCD6AEF2D, level = 23 },                        # All-Star
-  { move = 0x06B22DB5, level = 38 },                        # Gyro-Blocker
-  { move = 0xF5C2A0A5, level = 49 },                        # Capoeira Grab
-]
+id = "aleksei_karimov"  # Aleksei Karimov
+
+[edit.moves]
+whk01190 = 1  # Twist 'n' Clout
+whk00860 = 23  # All-Star
+whk01030 = 38  # Gyro-Blocker
+whk00640 = 49  # Capoeira Grab
 
 [[edit.cards]]
-id = 0x096A3877  # GK/MF · forest
+id = "c06031210"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 231, technique = 209, pressure = 217, physical = 209, intelligence = 247, agility = 224, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Patada do lobo[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]狼の爪撃[C]\\nピッチ上の[CPASSIVE01]ストームウルフ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]狼爪一击[C]\\n场上每有1名[CPASSIVE01]风暴之狼[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]狼爪一擊[C]\\n場上每有1名[CPASSIVE01]風暴之狼[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031210"
+head = "_face/06_GO3/c06031210/c06031210.g4tx"
+hair = "#394724"
+face = "#FFE1B3"
+iris = "#000000"
+skin = "#FFE1B3"

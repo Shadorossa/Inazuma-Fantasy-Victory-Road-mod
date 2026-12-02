@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030030"  # Keenan Sharpe
 moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0xA23AEC88, level = 13 },                        # Copy Cut
-  { move = 0x0F4DC9B3, level = 30 },                        # Logicstical Sync
-  { move = 0xB4488239, level = 38 },                        # Look! UFO
+  { move = "who00760", level = 13 },                        # Boomerang Bluff
+  { move = "whd01250", level = 13 },                        # Copy Cut
+  { move = "whd01390", level = 30 },                        # Logicstical Sync
+  { move = "who01300", level = 38 },                        # Look! UFO
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEF21DE69, level = 20 },                        # wsd000470
+  { move = "wsd000470", level = 20 },                        # wsd000470
 ]
 
 [[edit.cards]]
-id = 0x8064E9FE  # DF/MF · mountain
+id = "c06030030"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 84, control = 235, technique = 165, pressure = 279, physical = 255, intelligence = 363, agility = 194, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Passe de confiança[C]\\nControlo [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]信頼のパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]信赖传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]信賴傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030030"
+head = "_face/06_GO3/c06030030/c06030030.g4tx"
+hair = "#E59023"
+face = "#FFE1B2"
+iris = "#3F8F6C"
+skin = "#FFE1B2"

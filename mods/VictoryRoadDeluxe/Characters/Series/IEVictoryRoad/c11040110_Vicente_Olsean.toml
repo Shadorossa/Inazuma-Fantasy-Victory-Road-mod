@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11040110"  # Vicente Olsean
-moves = [
-  { move = 0x0F4DC9B3, level = 1 },                         # Logicstical Sync
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "vicente_olsean"  # Vicente Olsean
+
+[edit.moves]
+whd01390 = 1  # Logicstical Sync
+who00080 = 13  # Zigzag Spark
+who01060 = 30  # Easy Breezy Kid
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x08BD034B  # MF/GK · wind
+id = "c11040110"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 234, technique = 201, pressure = 201, physical = 215, intelligence = 217, agility = 194, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro Fôlego II[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]最初の息吹 II[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]第一口气息 II[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]第一口氣息 II[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040110"
+head = "_face/11_VICTORY/c11040110/c11040110.g4tx"
+hair = "#404040"
+face = "#FDC0A1"
+iris = "#497278"
+skin = "#FDC0A0"

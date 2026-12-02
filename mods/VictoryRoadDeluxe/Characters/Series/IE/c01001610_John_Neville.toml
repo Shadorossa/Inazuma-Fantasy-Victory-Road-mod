@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001610"  # John Neville
-moves = [
-  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
-  { move = 0xC379BE95, level = 1 },                         # Counter Strike
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0xDBA0E5E3, level = 65 },                        # Gigant Wall
-]
+id = "john_neville"  # John Neville
+
+[edit.moves]
+whk00110 = 1  # Toughness Block
+whk00060 = 1  # Counter Strike
+whk00130 = 20  # Wood Chopper
+whk00170 = 65  # Gigant Wall
 
 [[edit.cards]]
-id = 0x8C64D4F5  # GK/DF · fire
+id = "c01001610"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 193, technique = 181, pressure = 270, physical = 213, intelligence = 238, agility = 289, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Três contra um[C]\\nPor cada colega com [CR]Triâ
 description.ja = "[CPASSIVE01]一対三[C]\\nピッチ上の[CR]トライアングルＺ[C]を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三对一[C]\\n场上每有1名持有[CR]三角Z[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三對一[C]\\n場上每有1名持有[CR]死亡三角洲Z[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001610"
+head = "_face/01_IE1/c01001610/c01001610.g4tx"
+hair = "#805022"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

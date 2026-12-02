@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700020"  # Leston Thoreau
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xE647BCEE, level = 38 },                        # God Hand V
-]
+id = "leston_thoreau"  # Leston Thoreau
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whk00110 = 20  # Toughness Block
+whk01100 = 30  # Song of the Three Kingdoms
+whk00850 = 38  # God Hand V
 
 [[edit.cards]]
-id = 0xCAD7ACC7  # GK/DF · mountain
+id = "c11700020"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Três Reinos, Uma Guarda[C]\\nPor cada colega com 
 description.ja = "[CPASSIVE01]三界ひとつの守り[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三界一守[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三界一守[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700020"
+head = "_face/11_VICTORY/c11700020/c11700020.g4tx"
+hair = "#B3C1C1"
+face = "#FFE0D5"
+iris = "#5A6868"
+skin = "#FFE0D5"

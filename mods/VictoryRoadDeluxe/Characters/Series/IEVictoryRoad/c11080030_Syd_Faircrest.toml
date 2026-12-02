@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080030"  # Syd Faircrest
-moves = [
-  { move = 0xFB0BF8BD, level = 13 },                        # Marshal's Light
-  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
-]
+id = "syd_faircrest"  # Syd Faircrest
+
+[edit.moves]
+who10080 = 13  # Marshal's Light
+whs00770 = 30  # Twin Boost F
+whs00080 = 30  # Death Zone
+who00790 = 38  # Criss-Cross
 
 [[edit.cards]]
-id = 0xFEB9E6FF  # MF/FW · fire
+id = "c11080030"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 248, technique = 267, pressure = 186, physical = 201, intelligence = 235, agility = 171, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bola com destino[C]\\nControlo [CPASSIVE01]+3%[C] 
 description.ja = "[CPASSIVE01]運命のボール[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]命定之球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]命定之球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080030"
+head = "_face/11_VICTORY/c11080030/c11080030.g4tx"
+hair = "#C1325E"
+face = "#B3775D"
+iris = "#C1AF99"
+skin = "#B3775D"

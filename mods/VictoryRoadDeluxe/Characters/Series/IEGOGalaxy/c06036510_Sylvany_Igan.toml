@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036510"  # Sylvany Igan
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x79E3E635, level = 18 },                        # Racing Flame
-  { move = 0x93885A64, level = 30 },                        # Fire Drill
-  { move = 0x0E8FA384, level = 42 },                        # Warsaw
-]
+id = "sylvany_igan"  # Sylvany Igan
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whd00610 = 18  # Racing Flame
+whd01070 = 30  # Fire Drill
+whd01290 = 42  # Warsaw
 
 [[edit.cards]]
-id = 0x91F2164B  # DF/MF · fire
+id = "c06036510"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036510"
+head = "_face/06_GO3/c06036510/c06036510.g4tx"
+hair = "#C77454"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

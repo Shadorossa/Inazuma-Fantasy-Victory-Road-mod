@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010240"  # Siarti Tivi
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0xBBA44137, level = 25 },                        # Great Wall
-  { move = 0x141046AB, level = 44 },                        # Overnight Fortress
-  { move = 0x039DBAAC, level = 48 },                        # Land of Ice
-]
+id = "siarti_tivi"  # Siarti Tivi
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whd00890 = 25  # Great Wall
+whd01080 = 44  # Overnight Fortress
+whd00240 = 48  # Land of Ice
 
 [[edit.cards]]
-id = 0x21FEE91E  # DF/MF · mountain
+id = "c04010240"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 180, technique = 274, pressure = 221, physical = 180, intelligence = 232, agility = 140, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Linhagem da Grande Muralha[C]\\nSe estiver a ganha
 description.ja = "[CPASSIVE01]グレートウォールの系譜[C]\\nリード中：[CR]ビバ！万里の長城[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]长城之系[C]\\n领先时：[CR]万岁！万里长城[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]長城之系[C]\\n領先時：[CR]萬里長城萬里長[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010240"
+head = "_face/04_GO1/c04010240/c04010240.g4tx"
+hair = "#4F6A7B"
+face = "#484848"
+iris = ""
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025220"  # Ant Anomy
-moves = [
-  { move = 0x2CFC3E63, level = 18 },                        # Dragon Crash
-  { move = 0xC66BD10D, level = 23 },                        # Zigzag Spark
-  { move = 0xC0A013E6, level = 48 },                        # Liar Shot
-  { move = 0x2F78EA0D, level = 55 },                        # Triangle Z
-]
+id = "ant_anomy"  # Ant Anomy
+
+[edit.moves]
+whs00060 = 18  # Dragon Crash
+who00080 = 23  # Zigzag Spark
+who00580 = 48  # Liar Shot
+whs00260 = 55  # Triangle Z
 
 [[edit.cards]]
-id = 0x640AF140  # MF/FW · wind
+id = "c02025220"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso de balneário[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]ロッカールームの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025220"
+head = "_face/02_IE2/c02025220/c02025220.g4tx"
+hair = "#2F5375"
+face = "#F1B67B"
+iris = "#75622F"
+skin = "#F1B67B"

@@ -1,0 +1,41 @@
+type = "VRFW.Game.SpriteRedirect"
+# The icons of the special move level items (Techniques/Rules/LevelItems/hissatsu_level_items.toml). They are consumables: the game draws them
+# by their key string (item_config column 11) from the sheet of the key's prefix, and the abl_ prefix's sheet is
+# icon_item01, where the retail «Mejora de supertécnica» (abl_000001) sits. The pictures live in this mod's own atlas
+# (the two picture atlases embedded below), which nothing else loads: this
+# redirect serves them wherever icon_item01 is loaded (shop rows, detail panel, bag, rewards, the level dialog).
+schema = 1
+
+[[add]]
+id = "hissatsu_level_item_icons"
+atlas = "#/menu/200_icon/02_icon_item/icon_item01.g4tx"
+own_atlas = "#/menu/200_icon/02_icon_item/hissatsu_level_up_item_icons.g4tx"
+sprites = ["abl_ue000001", "abl_ub000001"]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "technique_upgrade_book"
+game = "#/menu/200_icon/02_icon_item/icon_item01.g4tx"
+texture = "abl_000001"
+ops = [{ op = "hue", turns = 0.5 }]
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/02_icon_item/hissatsu_level_up_item_icons.g4tx"
+id = "abl_ub000001"
+recipe = "technique_upgrade_book"
+size = [256, 256]
+
+# The Ultimate Evolution Manual's icon (owner picture, 2026-11-23): the texture its key abl_ue000001 names, served from
+# the abl_ sheet icon_item01 by Sprites/hissatsu_level_item_icons.toml.
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/02_icon_item/hissatsu_level_up_item_icons.g4tx"
+id = "abl_ue000001"
+png = "abl_ue000001.png"
+mips = 1

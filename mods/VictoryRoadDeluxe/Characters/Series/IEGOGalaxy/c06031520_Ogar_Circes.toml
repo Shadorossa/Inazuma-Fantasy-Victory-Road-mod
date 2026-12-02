@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031520"  # Ogar Circes
+id = "ogar_circes"  # Ogar Circes
 moves = [
-  { move = 0xA3F886BF, level = 3 },                         # Rock Hammer
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x7F15DC5F, level = 43 },                        # Desert Drift
+  { move = "whd01350", level = 3 },                         # Rock Hammer
+  { move = "whd00670", level = 30 },                        # Stone Prison
+  { move = "whd00910", level = 38 },                        # Wall of Atlantis
+  { move = "who01180", level = 43 },                        # Desert Drift
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xE9EA1C82, level = 20 },                        # wsd000170
+  { move = "wsd000170", level = 20 },                        # wsd000170
 ]
 
 [[edit.cards]]
-id = 0x27087D31  # DF/MF · mountain
+id = "c06031520"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Martelo de rocha[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]岩のハンマー[C]\\n[CPASSIVE01]サンドリアスイレブン[C]の味方のブロック成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石之锤[C]\\n[CPASSIVE01]沙德利亚斯十一人[C]的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石之錘[C]\\n[CPASSIVE01]沙德利亞斯十一人[C]的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031520"
+head = "_face/06_GO3/c06031520/c06031520.g4tx"
+hair = "#B12700"
+face = "#DCC251"
+iris = "#8B6855"
+skin = "#DCC251"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029630"  # Synch Rogram
-moves = [
-  { move = 0x37601AC5, level = 1 },                         # Card Shark
-  { move = 0x5739C70C, level = 30 },                        # Guided Collide
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0x2B8C597E, level = 42 },                        # Fugue Wave
-]
+id = "synch_rogram"  # Synch Rogram
+
+[edit.moves]
+whd00760 = 1  # Card Shark
+who00960 = 30  # Guided Collide
+who00850 = 38  # Athena's Anthem
+who00830 = 42  # Fugue Wave
 
 [[edit.cards]]
-id = 0xF569E9EB  # MF/DF · forest
+id = "c05029630"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré adversa da floresta[C]\\nPor cada colega «M
 description.ja = "[CPASSIVE01]森の逆潮[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林逆潮[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林逆潮[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029630"
+head = "_face/05_GO2/c05029630/c05029630.g4tx"
+hair = "#3D5A7C"
+face = "#FFE1B2"
+iris = "#255B39"
+skin = "#FFE1B2"

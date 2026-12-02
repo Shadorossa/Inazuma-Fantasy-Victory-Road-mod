@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150510"  # Mera Henderson
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "mera_henderson"  # Mera Henderson
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00730 = 20  # Hunter's Net
+whd00180 = 30  # Harvest
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xF9885182  # DF/MF · forest
+id = "c11150510"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aguentar o cansaço[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]疲れに耐える[C]\\n各ハーフの最後の3分の1：\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]顶住疲劳[C]\\n每个半场的最后三分之一：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]頂住疲勞[C]\\n每個半場的最後三分之一：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150510"
+head = "_face/11_VICTORY/c11150510/c11150510.g4tx"
+hair = "#E79589"
+face = "#FECBB8"
+iris = "#ABC7F9"
+skin = "#FECBB8"

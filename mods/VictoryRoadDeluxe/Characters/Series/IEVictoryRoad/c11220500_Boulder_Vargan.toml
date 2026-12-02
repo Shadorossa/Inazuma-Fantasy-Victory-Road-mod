@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220500"  # Boulder Vargan
-moves = [
-  { move = 0xB9676390, level = 13 },                        # Particle Accelerator
-  { move = 0x650FA58E, level = 20 },                        # Spin Out
-  { move = 0xF626F557, level = 30 },                        # Electric Impedance
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-]
+
+[edit.moves]
+whd01140 = 13  # Particle Accelerator
+who00940 = 20  # Spin Out
+whd01130 = 30  # Electric Impedance
+whs01510 = 38  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xD427CE7D  # DF/GK · fire
+id = "c11220500"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 185, technique = 188, pressure = 235, physical = 266, intelligence = 267, agility = 201, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Peso da Rocha Ardente[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]燃える岩の重み[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]燃烧岩石的重量[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]燃燒岩石的重量[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220500"
+head = "_face/11_VICTORY/c11220500/c11220500.g4tx"
+hair = "#1E414E"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F1C4A6"

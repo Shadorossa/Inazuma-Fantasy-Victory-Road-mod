@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001480"  # Orville Newman
-moves = [
-  { move = 0xA8E0F6C2, level = 1 },                         # Kung Fu Header
-  { move = 0xC7A9BB3A, level = 1 },                         # Whirlwind Cut
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x4741C0E8, level = 57 },                        # Steeple Shot
-]
+id = "orville_newman"  # Orville Newman
+
+[edit.moves]
+whs00290 = 1  # Kung Fu Header
+who00180 = 1  # Whirlwind Cut
+who00840 = 30  # Rising Dragon
+whs00920 = 57  # Steeple Shot
 
 [[edit.cards]]
-id = 0x5E22BBD2  # MF/FW · fire
+id = "c01001480"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 317, control = 194, technique = 171, pressure = 254, physical = 158, intelligence = 235, agility = 174, freedom = 209 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Teimosia[C]\\nPor cada aliado de [CPASSIVE01]Senba
 description.ja = "[CPASSIVE01]頑固[C]\\nピッチ上の[CPASSIVE01]千羽山中[C]の味方1人につき：\\nプレッシャー[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]固执[C]\\n场上每有1名[CPASSIVE01]千羽山[C]的队友：压迫[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]固執[C]\\n場上每有1名[CPASSIVE01]千羽山[C]的隊友：壓迫[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001480"
+head = "_face/01_IE1/c01001480/c01001480.g4tx"
+hair = "#A8390B"
+face = "#C1975D"
+iris = "#EC8532"
+skin = "#C1975D"

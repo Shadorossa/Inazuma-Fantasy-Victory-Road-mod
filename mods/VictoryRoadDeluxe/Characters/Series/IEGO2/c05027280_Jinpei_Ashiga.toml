@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027280"  # Jinpei Ashiga
-moves = [
-  { move = 0x05567847, level = 2 },                         # Runaway Train
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x141046AB, level = 26 },                        # Overnight Fortress
-  { move = 0x457EB170, level = 39 },                        # Pyrokinetic
-]
+id = "jinpei_ashiga"  # Jinpei Ashiga
+
+[edit.moves]
+whd00740 = 2  # Runaway Train
+who00930 = 13  # Heart Beat
+whd01080 = 26  # Overnight Fortress
+who00670 = 39  # Pyrokinetic
 
 [[edit.cards]]
-id = 0xF14BEFCF  # DF/MF · fire
+id = "c05027280"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadência comum II[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]共通のリズム II[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]共同节奏 II[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]共同節奏 II[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027280"
+head = "_face/05_GO2/c05027280/c05027280.g4tx"
+hair = "#E4D7CF"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

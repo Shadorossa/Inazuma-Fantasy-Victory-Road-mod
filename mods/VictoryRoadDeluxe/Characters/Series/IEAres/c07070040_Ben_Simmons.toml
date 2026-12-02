@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070040"  # Ben Simmons
 birthday = { month = 3, day = 9 }
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0x5643C944, level = 20 },                        # Killer Slide
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+whd00020 = 20  # Killer Slide
+who00040 = 30  # Illusory Ball
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x9CD2D24D  # DF/MF · forest
+id = "c07070040"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 197, technique = 207, pressure = 221, physical = 234, intelligence = 279, agility = 205, freedom = 213 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cão de fila[C]\\nAo cometer falta: tensão da sua
 description.ja = "[CPASSIVE01]猛犬[C]\\nファウル時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大2回累積）"
 description.zh_hans = "[CPASSIVE01]猛犬[C]\\n犯规时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]猛犬[C]\\n犯規時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070040"
+head = "_face/01_IE1/c01000230/c01000230.g4tx"
+hair = "#682D1D"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

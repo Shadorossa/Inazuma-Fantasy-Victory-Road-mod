@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027460"  # Harpo Thermier
-moves = [
-  { move = 0x259F08C6, level = 11 },                        # Whirlwind Twister
-  { move = 0x41F3CDC2, level = 27 },                        # Scorching Tackle
-  { move = 0x79E3E635, level = 35 },                        # Racing Flame
-  { move = 0x3B8D915B, level = 50 },                        # Meteor Shower
-]
+id = "harpo_thermier"  # Harpo Thermier
+
+[edit.moves]
+who00030 = 11  # Whirlwind Twister
+who00070 = 27  # Scorching Tackle
+whd00610 = 35  # Racing Flame
+who00420 = 50  # Meteor Shower
 
 [[edit.cards]]
-id = 0xAEE2807D  # MF/DF · wind
+id = "c02027460"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 243, technique = 244, pressure = 234, physical = 166, intelligence = 252, agility = 184, freedom = 335 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Turbilhão ligeiro[C]\\nPoder de [CR]Super Redemoi
 description.ja = "[CPASSIVE01]軽やかなつむじ風[C]\\nチーム全員の[CR]竜巻旋風[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈旋风[C]\\n全队[CR]龙卷旋风[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈旋風[C]\\n全隊[CR]龍捲旋風[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027460"
+head = "_face/02_IE2/c02027460/c02027460.g4tx"
+hair = "#7F6574"
+face = "#FFE1B1"
+iris = "#83513E"
+skin = "#FFE1B1"

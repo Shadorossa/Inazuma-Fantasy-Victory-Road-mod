@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009580"  # Sam Which
-moves = [
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0x94E17324, level = 16 },                        # Tornado Catch
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0xD9E65BBA, level = 47 },                        # Aurora Curtain
-]
+id = "sam_which"  # Sam Which
+
+[edit.moves]
+whk00190 = 12  # Killer Blade
+whk00100 = 16  # Tornado Catch
+whk00040 = 30  # Shot Pocket
+whk00270 = 47  # Aurora Curtain
 
 [[edit.cards]]
-id = 0x9A54F90A  # GK/DF · wind
+id = "c01009580"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 211, technique = 203, pressure = 207, physical = 231, intelligence = 212, agility = 243, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo fechado do ar[C]\\nQuando a sua equipa marc
 description.ja = "[CPASSIVE01]空の閉ざされた盾[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]空之封闭盾牌[C]\\n己方进球时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]空之封閉盾牌[C]\\n己方進球時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009580"
+head = "_face/01_IE1/c01009580/c01009580.g4tx"
+hair = "#4D472F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

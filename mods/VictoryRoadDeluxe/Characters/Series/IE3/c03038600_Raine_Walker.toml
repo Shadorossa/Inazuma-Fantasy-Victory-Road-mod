@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038600"  # Raine Walker
-moves = [
-  { move = 0xAC6D8A70, level = 24 },                        # Rainbow Arc
-  { move = 0x73C5AF40, level = 26 },                        # Dash Accelerator
-  { move = 0x1ECA5CE1, level = 35 },                        # Wrath Shot
-  { move = 0x46FA651E, level = 44 },                        # Water Veil
-]
+id = "raine_walker"  # Raine Walker
+
+[edit.moves]
+whs00490 = 24  # Rainbow Arc
+who00050 = 26  # Dash Accelerator
+whs00040 = 35  # Wrath Shot
+who00470 = 44  # Water Veil
 
 [[edit.cards]]
-id = 0x3848C1C7  # FW/MF · mountain
+id = "c03038600"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 261, technique = 225, pressure = 181, physical = 166, intelligence = 188, agility = 176, freedom = 284 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Culminação da rocha[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]岩のクライマックス[C]\\n各ハーフの最後の3分の1：\\n山属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之巅峰[C]\\n每个半场的最后三分之一：\\n所有山属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之巔峰[C]\\n每個半場的最後三分之一：\\n所有山屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038600"
+head = "_face/03_IE3/c03038600/c03038600.g4tx"
+hair = "#D7967D"
+face = "#FFD6BA"
+iris = "#9B3613"
+skin = "#FFD6BA"

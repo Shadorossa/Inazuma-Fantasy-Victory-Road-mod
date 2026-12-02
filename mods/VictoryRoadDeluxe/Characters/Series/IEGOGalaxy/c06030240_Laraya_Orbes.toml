@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030240"  # Laraya Orbes
-moves = [
-  { move = 0x86F5F6E8, level = 21 },                        # Cupid's Arrow
-  { move = 0x1656F8F2, level = 30 },                        # Psychic Lift
-  { move = 0x0D0B77EA, level = 42 },                        # Floral Fiesta
-  { move = 0xC5D2FDE2, level = 55 },                        # Oglitteration
-]
+
+[edit.moves]
+whs02060 = 21  # Cupid's Arrow
+whd01380 = 30  # Psychic Lift
+whd01090 = 42  # Floral Fiesta
+whd01010 = 55  # Oglitteration
 
 [[edit.cards]]
-id = 0xCCA1AB57  # MF/DF · mountain
+id = "c06030240"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Brilho de gala[C]\\nQuando um colega de Vento tem 
 description.ja = "[CPASSIVE01]晴れ舞台の輝き[C]\\n風属性の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]盛装光辉[C]\\n风属性的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]盛裝光輝[C]\\n風屬性的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030240"
+head = "_face/06_GO3/c06030240/c06030240.g4tx"
+hair = "#62415E"
+face = "#F6E5CB"
+iris = "#69C3BA"
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021850"  # Marismus Oregon
-moves = [
-  { move = 0x6633159F, level = 20 },                        # Gravitation
-  { move = 0xB4757AB8, level = 25 },                        # Divine Stamp
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0x121A2FFE, level = 60 },                        # Mirage Shot
-]
+id = "marismus_oregon"  # Marismus Oregon
+
+[edit.moves]
+whd00300 = 20  # Gravitation
+whd00190 = 25  # Divine Stamp
+whd00590 = 50  # Am-Bush
+whs01190 = 60  # Mirage Shot
 
 [[edit.cards]]
-id = 0xA9BE7506  # DF/FW · fire
+id = "c02021850"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Pisão justiceiro[C]\\nQuando um adversário «Reb
 description.ja = "[CPASSIVE01]正義の踏みつけ[C]\\n「反逆者」の相手がボール保持中：\\n[CR]裁きの鉄槌[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]正义践踏[C]\\n「叛逆」的对手持球时：[CR]制裁铁锤[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]正義踐踏[C]\\n「叛逆」的對手持球時：[CR]制裁鐵鎚[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021850"
+head = "_face/02_IE2/c02021850/c02021850.g4tx"
+hair = "#C3BDA6"
+face = "#C3BDA6"
+iris = "#303E40"
+skin = "#C3BDA6"

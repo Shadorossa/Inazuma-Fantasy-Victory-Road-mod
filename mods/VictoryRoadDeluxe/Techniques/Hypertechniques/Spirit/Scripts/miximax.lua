@@ -51,7 +51,7 @@ local function publish_locks(fusions)
   local list = {}
   for _, f in ipairs(type(fusions) == "table" and fusions or {}) do
     local partner, base = u32(f.partner_hdl), u32(f.base_hdl)
-    if partner ~= 0 then list[#list + 1] = { partner, base } end
+    if partner ~= 0 then list[#list + 1] = { partner, base, tonumber(f.partner_set) or 0 } end
   end
   VictoryRoadDeluxe.PartnerLock.Set(SYSTEM, list)
 end
@@ -106,9 +106,6 @@ end
 local BOARD_MOVES = "VictoryRoadDeluxe.SkillBoard.Moves"
 local BOARD_MOVES_OF = "VictoryRoadDeluxe.SkillBoard.MovesOf"
 
--- The board moves of many cards read in one call while a candidate list is answered (handle -> moves), else nil.
-local MOVES_OF = nil
-
 local board_moves_failed = false
 local function moves_failed(path, why)
   if not board_moves_failed then
@@ -119,26 +116,18 @@ end
 
 -- the six board moves of saved card `hdl` (the skill board's own: a board not started yet answers the start it will get)
 local function board_moves(hdl)
-  if MOVES_OF then return MOVES_OF[u32(hdl)] or {} end
   local ok, moves = pcall(VRFW.call_script, BOARD_MOVES, hdl)
   if not ok then moves_failed(BOARD_MOVES, moves) end
   return ok and type(moves) == "table" and moves or {}
 end
 
--- Runs fn() with the board moves of every card of `handles` read in one cross-script call (a call per card cost a
--- third of a second for a bank of thousands); answers fn's values.
-local function with_board_moves(handles, fn)
+-- The board moves of every card of `handles` (u32 already) read in one cross-script call (a call per card cost a
+-- third of a second for a bank of thousands): the lists in the same order (an empty list for a card without moves).
+local function board_moves_of(handles)
   local ok, lists = pcall(VRFW.call_script, BOARD_MOVES_OF, handles)
   if not ok then moves_failed(BOARD_MOVES_OF, lists) end
-  local by_handle = {}
-  for i, h in ipairs(handles) do
-    by_handle[u32(h)] = ok and type(lists) == "table" and type(lists[i]) == "table" and lists[i] or {}
-  end
-  MOVES_OF = by_handle
-  local r = table.pack(pcall(fn))
-  MOVES_OF = nil
-  if not r[1] then error(r[2], 0) end
-  return table.unpack(r, 2, r.n)
+  if not ok or type(lists) ~= "table" then lists = {} end
+  return lists
 end
 
 -- What base card `base` may learn by a miximax: his board moves, read once per base.
@@ -165,8 +154,10 @@ local SLOW_SET_MS = 20
 -- the carrier the Mix slot holds while a stored fusion is in use
 local function fusion_carrier() return VictoryRoadDeluxe.SpiritSlots.FusionCarrier() end
 
--- the pair (base, partner) stored as a fusion with the partner moves `move1` / `move2` the player picked (0 = none).
-function VictoryRoadDeluxe.Miximax.Set(base, partner, move1, move2)
+-- the pair (base, partner) stored as a fusion with the partner moves `move1` / `move2` the player picked (0 = none) from
+-- the partner's set `partner_set` (a build slot of his card, worn by the caller while this runs; 0 / nil = his current
+-- build, docs/plans/bank-sets.md §5).
+function VictoryRoadDeluxe.Miximax.Set(base, partner, move1, move2, partner_set)
   base, partner = u32(base), u32(partner)
   local moves = {}
   for _, m in ipairs({ u32(move1), u32(move2) }) do
@@ -204,6 +195,7 @@ function VictoryRoadDeluxe.Miximax.Set(base, partner, move1, move2)
     return refused(21, base, partner, type(r) == "table" and ("framework code " .. tostring(r.Err)) or "no answer")
   end
   local fusion = r.Ok.f or r.Ok
+  fusion.partner_set = math.max(0, math.floor(tonumber(partner_set) or 0))
   local w = mx { op = "put", fusion = without_empty_lists(fusion) }
   pcall(Scene.ended, "new fusion")
   step("put")
@@ -309,8 +301,11 @@ end
 --- CMND_VICTORYROADDELUXE_MIXIMAX_CANDIDATES(base) -> code, n, allowed, refused: the bank pick of the base's partner
 --- in one answer (Pairing.Pick): code 0 when some saved card may be his partner (else the Set code: 1, 11, 15, 19,
 --- 23, 24), the allowed handles and the refused ones with a text of their own (no move to learn), packed. The base
---- is read once, the partners come from the club index, the framework's rule is asked once for every character and
---- the board moves once for every card: no game read per partner.
+--- is read once, the partners come from the club index, the stored pairs are read once into one Pairing.Checker, the
+--- framework's rule is asked once for every character, the board moves once for the cards the pair check lets through,
+--- and whether the base may learn a move once per distinct move: no game read per partner, and a partner costs a few
+--- table reads (a bank of thousands of cards used to cost more than the script's whole budget: owner log 2026-12-01).
+--- The refusal order is pair_code's: the pair check, then no move to learn, then the framework's rule.
 function VictoryRoadDeluxe.Miximax.Candidates(b)
   local base = u32(b)
   if mx { op = "status" } == nil then return 1, 0, "", "" end
@@ -318,33 +313,53 @@ function VictoryRoadDeluxe.Miximax.Candidates(b)
   if type(card) ~= "table" then return 11, 0, "", "" end
   if mx { op = "has_head", chara = card.chara } == false then return 24, 0, "", "" end
   CHECK = nil
-  local rules = VictoryRoadDeluxe.Pairing.Rules(SYSTEM)
-  local others, who = check_pairs(base), learner_of(base)
-  local base_code = nil
-  local allows = {}
+  local checker = VictoryRoadDeluxe.Pairing.Checker(VictoryRoadDeluxe.Pairing.Rules(SYSTEM), card, check_pairs(base))
+  local who = learner_of(base)
+  -- [handle] = the Set code of the pair with that candidate
+  local codes = {}
   local view = VictoryRoadDeluxe.Pairing.CandidateRows(SYSTEM, base, function(p)
-    local code = base_code
-    if not code then
-      local check = VictoryRoadDeluxe.Pairing.CheckCards(rules, card, p, others)
-      code = check ~= 0 and 10 + check or 0
-      if code == 0 and who and not has_move_to_learn(who, p.hdl) then code = NO_MOVE_TO_LEARN end
-      if code == 0 and allows[p.chara] ~= true then code = 20 end
-    end
-    if BASE_REFUSALS[code] then base_code = code end
+    local code = codes[p.hdl]
     return code == 0, code == NO_MOVE_TO_LEARN and NO_MOVE_TO_LEARN_TEXT or nil
   end)
-  allows = framework_allows(card, VictoryRoadDeluxe.Pairing.Characters(view))
-  local function pick() return VictoryRoadDeluxe.Pairing.Pick(view) end
-  local n, allowed, refused
-  if who then
-    n, allowed, refused = with_board_moves(VictoryRoadDeluxe.Pairing.Handles(view), pick)
-  else
-    n, allowed, refused = pick()
+  local rows = VictoryRoadDeluxe.Pairing.Rows(view)
+  -- the pair check of every candidate; the ones it lets through have their board moves read when the rule needs them
+  local through = {}
+  for _, row in ipairs(rows) do
+    local check = checker({ hdl = row[1], param = row[2], chara = row[3], rarity = row[6] or 0 })
+    local code = check ~= 0 and 10 + check or 0
+    if BASE_REFUSALS[code] then
+      info(string.format("candidates %s: no miximax (code %d)", hex(base), code))
+      return code, 0, "", ""
+    end
+    codes[row[1]] = code
+    if code == 0 and who then through[#through + 1] = row[1] end
   end
-  if base_code then
-    info(string.format("candidates %s: no miximax (code %d)", hex(base), base_code))
-    return base_code, 0, "", ""
+  if #through > 0 then
+    -- [move] = whether the base may learn it, worked out once per distinct move
+    local learnable = {}
+    local lists = board_moves_of(through)
+    for i, h in ipairs(through) do
+      local has = false
+      for _, m in ipairs(type(lists[i]) == "table" and lists[i] or {}) do
+        local can = learnable[m]
+        if can == nil then
+          local move = u32(m)
+          can = move ~= 0 and Learnable.refusal(who, move) == Learnable.ALLOWED
+          learnable[m] = can
+        end
+        if can then
+          has = true
+          break
+        end
+      end
+      if not has then codes[h] = NO_MOVE_TO_LEARN end
+    end
   end
+  local allows = framework_allows(card, VictoryRoadDeluxe.Pairing.Characters(view))
+  for _, row in ipairs(rows) do
+    if codes[row[1]] == 0 and allows[row[3]] ~= true then codes[row[1]] = 20 end
+  end
+  local n, allowed, refused = VictoryRoadDeluxe.Pairing.Pick(view)
   if n == 0 then
     info(string.format("candidates %s: no saved card can be his partner", hex(base)))
     return 23, 0, "", refused
@@ -417,6 +432,38 @@ local function stored_of(card)
   return nil
 end
 
+--- () -> base, partner, base, partner, ... of every stored fusion that names no partner set (made before sets existed,
+--- or with his own card) and whose partner is in the bank: the bank moves each onto a new set of the partner
+--- (owner 2026-12-02: a miximax never locks his own card; VictoryRoadDeluxe.Miximax.PartnerSetPut).
+function VictoryRoadDeluxe.Miximax.Unset()
+  local out = {}
+  for _, f in ipairs(store().fusions or {}) do
+    local partner = u32(f.partner_hdl)
+    if partner ~= 0 and (tonumber(f.partner_set) or 0) == 0 then
+      out[#out + 1] = u32(f.base_hdl)
+      out[#out + 1] = partner
+    end
+  end
+  return table.unpack(out)
+end
+
+--- (base, slot) -> true when kept: base card `base`'s fusion now names set `slot` of its partner (the pair's lock).
+function VictoryRoadDeluxe.Miximax.PartnerSetPut(base, slot)
+  base, slot = u32(base), math.floor(tonumber(slot) or 0)
+  local f = stored_of(base)
+  if f == nil or slot < 1 then return false end
+  f.partner_set = slot
+  local w = mx { op = "put", fusion = without_empty_lists(f) }
+  if type(w) ~= "table" or w.Err then
+    warn(string.format("fusion %s: partner set %d not kept (%s)", hex(base), slot, type(w) == "table" and tostring(w.Err) or "no answer"))
+    return false
+  end
+  publish_locks(store().fusions)
+  CHECK = nil
+  info(string.format("fusion %s: the lock moved to set %d of partner %s", hex(base), slot, hex(f.partner_hdl)))
+  return true
+end
+
 -- (card) -> exists, partner param, move 1, move 2, partner chara, best match, partner handle, off reason, inactive label, partner-in-team reason,
 -- partner element (0 unknown)
 function VictoryRoadDeluxe.Miximax.FusionGet(card)
@@ -435,14 +482,26 @@ function VictoryRoadDeluxe.Miximax.FusionGet(card)
     off, label ~= "" and label or text_of("pair_inactive_label"), in_team, element
 end
 
+-- Why the page gains of a base card are none (base -> reason, "" = given): one loader.log line when it changes. The page
+-- asks once per player shown (its availability is kept until the page closes), never per frame.
+local GAINS_WHY = {}
+local function gains_said(card, why)
+  if GAINS_WHY[card] ~= why then
+    GAINS_WHY[card] = why
+    if why ~= "" then info(string.format("page gains %s: none (%s)", hex(card), why)) end
+  end
+end
+
 function VictoryRoadDeluxe.Miximax.Gains(card)
+  card = u32(card)
   if not StatTransfer.Owned() then return false end
   local okm, adds = pcall(VictoryRoadDeluxe.SpiritSlots.MixAddsStats, card)
-  if okm and adds == false then return false end
+  if okm and adds == false then gains_said(card, "the Mix slot holds a change mode"); return false end
   local l = record_of(card)
-  if not l then return false end
+  if not l then gains_said(card, "no running fusion"); return false end
   local mask, g = StatTransfer.Gains(l)
-  if not mask then return false end
+  if not mask then gains_said(card, "partner " .. hex(l.f.partner_hdl) .. ": " .. tostring(g)); return false end
+  gains_said(card, "")
   local okp, pe, pe_favoured = pcall(StatTransfer.PeGain, l)
   pe = okp and tonumber(pe) or 0
   return true, mask, g[1], g[2], g[3], g[4], g[5], g[6], g[7], g[8], g[9], StatTransfer.Kind(l), pe or 0,

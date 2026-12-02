@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11806070"  # Changsu Choi
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xB4B4D106, level = 20 },                        # Dragon Cannon
-  { move = 0x316A7390, level = 63 },                        # Land Dragon
-]
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+who00670 = 15  # Pyrokinetic
+whs00580 = 20  # Dragon Cannon
+whs00670 = 63  # Land Dragon
 
 [[edit.cards]]
-id = 0x639DB58B  # MF/DF · fire
+id = "c11806070"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dragão da terra[C]\\nPoder de [CR]Dragão da Terr
 description.ja = "[CPASSIVE01]大地の竜[C]\\n[CR]ドラゴングランド[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]大地之龙[C]\\n[CR]地龙咆哮[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]大地之龍[C]\\n[CR]地龍咆嘯[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806070"
+head = "_face/11_VICTORY/c11806070/c11806070.g4tx"
+hair = "#424F55"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

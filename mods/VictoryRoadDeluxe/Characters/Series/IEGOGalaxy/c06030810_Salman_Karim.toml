@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030810"  # Salman Karim
-moves = [
-  { move = 0x37009B59, level = 1 },                         # Burnout Burst
-  { move = 0x4B3099D5, level = 16 },                        # Stomper Stopper
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-  { move = 0xDBA0E5E3, level = 42 },                        # Gigant Wall
-]
+id = "salman_karim"  # Salman Karim
+
+[edit.moves]
+whk01210 = 1  # Burnout Burst
+whk00990 = 16  # Stomper Stopper
+whk00880 = 38  # Capable Hands
+whk00170 = 42  # Gigant Wall
 
 [[edit.cards]]
-id = 0xBC41DAC4  # GK/MF · fire
+id = "c06030810"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 238, technique = 153, pressure = 213, physical = 231, intelligence = 238, agility = 228, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha de areia[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]砂の城壁[C]\\nピッチ上の[CPASSIVE01]シャムシール[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙之城墙[C]\\n场上每有1名[CPASSIVE01]波斯弯刀[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙之城牆[C]\\n場上每有1名[CPASSIVE01]波斯彎刀[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030810"
+head = "_face/06_GO3/c06030810/c06030810.g4tx"
+hair = "#0B574D"
+face = "#BB8652"
+iris = "#572F2F"
+skin = "#BB8652"

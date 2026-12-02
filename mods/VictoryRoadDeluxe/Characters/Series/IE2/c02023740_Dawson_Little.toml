@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023740"  # Dawson Little
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x01DB04F5, level = 29 },                        # Defence Scan
-  { move = 0xC66BD10D, level = 36 },                        # Zigzag Spark
-  { move = 0xB4757AB8, level = 46 },                        # Divine Stamp
-]
+id = "dawson_little"  # Dawson Little
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whd00140 = 29  # Defence Scan
+who00080 = 36  # Zigzag Spark
+whd00190 = 46  # Divine Stamp
 
 [[edit.cards]]
-id = 0x11F0CBF1  # DF/MF · wind
+id = "c02023740"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Radar do campo[C]\\nQuando um adversário «Veloci
 description.ja = "[CPASSIVE01]フィールドレーダー[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]球场雷达[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]球場雷達[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023740"
+head = "_face/02_IE2/c02023740/c02023740.g4tx"
+hair = "#D2D2C3"
+face = "#C9966B"
+iris = "#577F96"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016100"  # Grandpa Danger
-moves = [
-  { move = 0x3C3C5DF8, level = 1 },                         # Master Stroke
-  { move = 0x141046AB, level = 13 },                        # Overnight Fortress
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x05567847, level = 24 },                        # Runaway Train
-]
+id = "grandpa_danger"  # Grandpa Danger
+
+[edit.moves]
+whd00860 = 1  # Master Stroke
+whd01080 = 13  # Overnight Fortress
+who01000 = 20  # Plasma Cut
+whd00740 = 24  # Runaway Train
 
 [[edit.cards]]
-id = 0x62BFCD9F  # DF/MF · fire
+id = "c04016100"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 176, technique = 182, pressure = 267, physical = 281, intelligence = 267, agility = 157, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016100"
+head = "_face/04_GO1/c04016100/c04016100.g4tx"
+hair = "#000000"
+face = "#FFC988"
+iris = "#8082A6"
+skin = "#FFC988"

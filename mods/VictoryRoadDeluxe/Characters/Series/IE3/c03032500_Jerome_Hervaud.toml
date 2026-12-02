@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032500"
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x8EDFBC29, level = 61 },                        # Double Jaw
-]
+id = "j_r_me_hervaud"
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whs00070 = 13  # Grenade Shot
+whs01290 = 20  # Slingshot
+whs01270 = 61  # Double Jaw
 
 [[edit.cards]]
-id = 0x55B39FFA  # FW/MF · fire
+id = "c03032500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 282, technique = 289, pressure = 155, physical = 220, intelligence = 217, agility = 184, freedom = 217 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Estilingue elegante[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]優雅なスリングショット[C]\\n[CPASSIVE01]ローズグリフォン[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]优雅弹弓[C]\\n[CPASSIVE01]玫瑰狮鹫[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]優雅彈弓[C]\\n[CPASSIVE01]玫瑰葛利芬[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032500"
+head = "_face/03_IE3/c03032500/c03032500.g4tx"
+hair = ""
+face = "#C9956B"
+iris = "#367A88"
+skin = "#C9956B"

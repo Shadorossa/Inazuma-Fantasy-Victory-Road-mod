@@ -24,7 +24,8 @@ fit_reference = 1.7
 fit_exponent = 0.35
 medium_body_height = 1.6
 # The right stick zoom on PERFIL: closest metres from the head, farthest metres behind the page framing, metres per
-# frame at full tilt and the share of the body height the zoom aims at.
+# frame at full tilt and the share of the body height where the head is (zooming in slides the aim from the body's
+# centre to it, so the face ends centred).
 zoom_near = 1.8
 zoom_far = 4.0
 zoom_speed = 0.12
@@ -136,7 +137,7 @@ slots = 999
 sets_per_page = 5
 export_area = "vrmod/characters"
 
-# ---------------------------------------------------------------- spirits into points (Items/NoSpirits, migration 1401)
+# ---------------------------------------------------------------- spirits into points (Items/Removed, migration 1401)
 [config.spirit_conversion]
 # The currencies a save's former spirits pay: each gets the spirits' points (migration 1401 counts them: a spirit of
 # Normal is worth 1 ... Legendary 5, Hero / basara 6), given on the first visit of «Plantilla de equipo» with the one-time notice.
@@ -367,7 +368,7 @@ if_mod = "BasicQOL"
 # The item a signing is paid in; its sprite on the album rows is the item's own, in icon_atlas.
 currency = "tk_hr000008"
 icon_atlas = "#/menu/200_icon/02_icon_item/icon_item10.g4tx"
-# The level a signed player joins at while the row team_average_level is off.
+# The level an album signing asks for (the row team_average_level replaces it with the level of the team in use).
 join_level = 5
 base = 30
 per_value = 8
@@ -409,14 +410,14 @@ help.ja = "オン：必殺技ごとの効果と系統のチームボーナスが
 help.zh_hans = "开启：必杀技拥有各自的效果，系列提供队伍加成，适用于所有队伍。关闭：与原版相同，没有效果。"
 help.zh_hant = "開啟：必殺技擁有各自的效果，系列提供隊伍加成，適用於所有隊伍。關閉：與原版相同，沒有效果。"
 
-# Read only while Basic QOL is loaded (if_mod; the album signing of its character menu, Characters/AlbumSigning). Read at run time by
-# Characters/AlbumSigning/Scripts/album_price.lua: off = an album signing joins at [config.album] join_level, on = at the
-# level of the team in use.
+# Drives the framework hook signing_team_level (docs/framework/recruit.md section 2.2): on = every signing (album, gacha,
+# obtained spirits to the bank, Chronicle chests, achievement rewards, contact map) joins at exactly the level of the team
+# in use; off = at the level the signing asks for. Read at each signing (VRFW.recruit.join_level).
 [[add]]
 id = "team_average_level"
-if_mod = "BasicQOL"
 category_key = "mod_options.category_characters"
 kind = "toggle"
+hook = "signing_team_level"
 label.en = "Signings at the team's average level"
 label.es = "Fichajes al nivel medio del equipo"
 label.fr = "Recrues au niveau moyen de l'équipe"
@@ -426,15 +427,15 @@ label.pt = "Contratações ao nível médio da equipa"
 label.ja = "加入選手をチームの平均レベルに"
 label.zh_hans = "新球员达到球队平均等级"
 label.zh_hant = "新球員達到球隊平均等級"
-help.en = "On: a new player joins at the average level of the team in use. Off: he joins at the level set in the configuration."
-help.es = "Activado: un jugador nuevo llega al nivel medio del equipo en uso. Desactivado: llega al nivel fijado en la configuración."
-help.fr = "Activé : un nouveau joueur arrive au niveau moyen de l'équipe utilisée. Désactivé : il arrive au niveau fixé dans la configuration."
-help.de = "An: Ein neuer Spieler kommt auf dem Durchschnittslevel des aktiven Teams. Aus: Er kommt auf dem in der Konfiguration festgelegten Level."
-help.it = "Attivato: un nuovo giocatore arriva al livello medio della squadra in uso. Disattivato: arriva al livello fissato nella configurazione."
-help.pt = "Ativado: um jogador novo chega ao nível médio da equipa em uso. Desativado: chega ao nível definido na configuração."
-help.ja = "オン：新しい選手は使用中のチームの平均レベルで加入します。オフ：設定で決めたレベルで加入します。"
-help.zh_hans = "开：新球员以当前球队的平均等级加入。关：以配置中设定的等级加入。"
-help.zh_hant = "開：新球員以目前球隊的平均等級加入。關：以設定中指定的等級加入。"
+help.en = "On: every new player (album, gacha, rewards…) joins at the average level of the team in use. Off: he joins at the level of the way he was signed."
+help.es = "Activado: todo jugador nuevo (álbum, gacha, premios…) llega al nivel medio del equipo en uso. Desactivado: llega al nivel de la vía por la que se fichó."
+help.fr = "Activé : tout nouveau joueur (album, gacha, récompenses…) arrive au niveau moyen de l'équipe utilisée. Désactivé : il arrive au niveau de la voie par laquelle il a été recruté."
+help.de = "An: Jeder neue Spieler (Album, Gacha, Belohnungen…) kommt auf dem Durchschnittslevel des aktiven Teams. Aus: Er kommt auf dem Level des Wegs, über den er verpflichtet wurde."
+help.it = "Attivato: ogni nuovo giocatore (album, gacha, premi…) arriva al livello medio della squadra in uso. Disattivato: arriva al livello della via con cui è stato ingaggiato."
+help.pt = "Ativado: todo jogador novo (álbum, gacha, prémios…) chega ao nível médio da equipa em uso. Desativado: chega ao nível da via pela qual foi contratado."
+help.ja = "オン：新しい選手（アルバム、ガチャ、報酬など）は使用中のチームの平均レベルで加入します。オフ：加入方法ごとのレベルで加入します。"
+help.zh_hans = "开：所有新球员（图鉴、扭蛋、奖励等）以当前球队的平均等级加入。关：以各加入方式的等级加入。"
+help.zh_hant = "開：所有新球員（圖鑑、扭蛋、獎勵等）以目前球隊的平均等級加入。關：以各加入方式的等級加入。"
 default = 0
 
 # The Chronicle season gates (Modes/Chronicle/Gates, folded from Parts/ChronicleGates on 2026-11-28; owner 2026-11-19 ..
@@ -451,7 +452,7 @@ default = 0
 id = "chronicle_gates"
 kind = "toggle"
 hidden = true
-default = 0
+default = 1  # owner-local only: the owner plays the 0.4.2 gates in his own game (never on vrdmerge)
 label.en = "Chronicle season gates"
 label.es = "Puertas de temporada de la Crónica"
 label.fr = "Portes de saison de la Chronique"
@@ -539,7 +540,9 @@ help.zh_hans = "开启：每名球员整场比赛拥有自己的GP。关闭：�
 help.zh_hant = "開啟：每名球員整場比賽擁有自己的GP。關閉：遊戲原本的體力。重啟遊戲後生效。"
 default = 1
 
-# The transformation items row: it switches the TransformationItems folders of Items/Equipment/AliusStone/Flags, Items/TransformationItems, Items/Equipment/AliusStone/Texts, Items/Equipment/AliusStone/Transforms (the Alius Stone turns its wearer into his Alius form).
+# The transformation items row: it switches the Alius Stone's gated declarations embedded in its equipment item
+# (Items/Equipment/Pendants/eq_ac0107101_Alius_Crystal: its item edit, transform, flag and texts; the stone turns its
+# wearer into his Alius form).
 
 [[add]]
 id = "transformation_items"
@@ -1087,6 +1090,38 @@ default = 1
 order = 390
 restart = true
 
+# Free substitutions (Match/Gameplay/FreeSubstitutions, docs/mods/victoryroaddeluxe-free-substitutions.md): a player
+# taken off is not marked «OUT» and may come on again, both teams, no limit; a player on the bench regains PE, and the
+# CPU brings back a player it took off only after a rest ([config.free_substitutions]). Live switch read at each match
+# setup (no restart); never in a story match.
+[[add]]
+id = "free_substitutions"  # row key VictoryRoadDeluxe.free_substitutions; the switch of the FreeSubstitutions files
+category_key = "mod_options.category_match"
+kind = "toggle"
+label.en = "Free substitutions"
+label.es = "Cambios libres"
+label.fr = "Remplacements libres"
+label.de = "Freie Auswechslungen"
+label.it = "Sostituzioni libere"
+label.pt = "Substituições livres"
+label.ja = "自由な選手交代"
+label.zh_hans = "自由换人"
+label.zh_hant = "自由換人"
+help.en = "A player you take off can come back on later, as many times as you like, and regains PE on the bench. The rival too, after a rest. Never in story matches."
+help.es = "Un jugador que sale puede volver a entrar más tarde, tantas veces como quieras, y recupera PE en el banquillo. El rival también, tras descansar. Nunca en la historia."
+help.fr = "Un joueur remplacé peut revenir plus tard, autant de fois que tu veux, et récupère des PE sur le banc. L'adversaire aussi, après un repos. Jamais dans l'histoire."
+help.de = "Ein ausgewechselter Spieler kann später wieder rein, so oft du willst, und erholt auf der Bank PE. Der Gegner auch, nach einer Pause. Nie in Story-Spielen."
+help.it = "Un giocatore sostituito può rientrare più avanti, tutte le volte che vuoi, e recupera PE in panchina. Anche l'avversario, dopo un riposo. Mai nella storia."
+help.pt = "Um jogador substituído pode voltar a entrar mais tarde, quantas vezes quiseres, e recupera PE no banco. O rival também, após descansar. Nunca na história."
+help.ja = "交代した選手を何度でも再出場させられ、ベンチでPEが回復する。相手チームも休ませた後に戻せる。ストーリーの試合では無効。"
+help.zh_hans = "被换下的球员可再次上场，次数不限，在替补席上恢复PE。对手也一样，需先休息。剧情比赛中无效。"
+help.zh_hant = "被換下的球員可再次上場，次數不限，在替補席上恢復PE。對手也一樣，需先休息。劇情比賽中無效。"
+default = 1
+order = 395
+restart = false
+live_switch = true
+not_in_match_modes = ["story", "story_small"]
+
 # Read by the graft victoryroaddeluxe_direct_candidate_pick when the chapter 4 tryout starts (no restart needed).
 [[add]]
 id = "direct_candidate_pick"
@@ -1142,10 +1177,10 @@ help.zh_hant = "開啟：商店、卡牌外觀、圖鑑招募、扭蛋和InaRogu
 default = 0
 order = 900
 
-# Unlock all in shops (cheat): while this row is on, no shop row waits to be earned: the special moves, Talents, hyper
-# techniques, synergies and super tactics of Items/Shops/Shop/Locks/earned_rows.toml (a [[VRFW.Shop.RowLock]] lifted by
-# this row, docs/framework/shop-locks.md «Rows locked until earned») can be bought before the save obtains them in play. Read each time a shop
-# row is drawn: no restart. Offline only (online no row is locked).
+# Unlock all in shops (cheat): while this row is on, every row of every shop can be bought, whatever it waits for: the
+# game's own row conditions (story chapter, Chronicle and match clears, flags) and every lock of every mod, the rows of
+# Items/Shops/Shop/Locks/earned_rows.toml included (the [[VRFW.Shop.UnlockAll]] of Items/Shops/Shop/Locks/unlock_all.toml,
+# docs/framework/shop-locks.md «Unlock everything»). Read each time a shop builds its rows: no restart. Offline only.
 [[add]]
 id = "unlock_all_shop"
 category_key = "mod_options.category_cheats"
@@ -1160,7 +1195,7 @@ label.ja = "ショップの品をすべて解放"
 label.zh_hans = "解锁商店全部商品"
 label.zh_hant = "解鎖商店全部商品"
 help.en = "On: every shop row can be bought. Off: a move, Talent, hyper move, synergy or tactic unlocks once you get it in Chronicle or Taisen Route."
-help.es = "Activado: se puede comprar todo. Desactivado: técnicas, talentos, hipertécnicas, sinergias y tácticas se desbloquean al conseguirlas en Crónica o Ruta Taisen."
+help.es = "Activado: se puede comprar todo. Desactivado: técnicas, talentos, hipertécnicas, sinergias y tácticas se desbloquean al conseguirlas en Crónica o en una cadena de partidos."
 help.fr = "Activé : tout s'achète. Désactivé : techniques, talents, hypertechniques, synergies et tactiques à obtenir d'abord en Chronique ou Taisen Route."
 help.de = "An: Alles ist kaufbar. Aus: Techniken, Talente, Hypertechniken, Synergien und Taktiken erst nach Erhalt in Chronik oder Taisen Route."
 help.it = "Attivo: tutto si compra. Disattivo: tecniche, talenti, ipertecniche, sinergie e tattiche si sbloccano ottenendole in Cronaca o Taisen Route."
@@ -1225,6 +1260,21 @@ help.ja = "オン：メニューで選手が性格やポジションに合った
 help.zh_hans = "开启：选单中球员按性格和位置摆出闪电十一人SD手办的姿势。关闭：游戏原本的姿势。"
 help.zh_hant = "開啟：選單中球員按性格和位置擺出閃電十一人SD手辦的姿勢。關閉：遊戲原本的姿勢。"
 default = 1
+
+# The stat bar colours (owner 2026-11-30, design A): one source for the training card's segmented bar
+# (Characters/Training/Images/training_mode.toml) and the player page's ATRIBUTOS bars (Characters/PlayerPage/Images/
+# image.toml): base blue, trained amber, talent green, the miximax gain purple.
+[defaults.image.style.victoryroaddeluxe_stat_base]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [64, 132, 255] }]
+
+[defaults.image.style.victoryroaddeluxe_stat_trained]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [232, 150, 32] }]
+
+[defaults.image.style.victoryroaddeluxe_stat_talent]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [60, 190, 96] }]
+
+[defaults.image.style.victoryroaddeluxe_stat_mix]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [156, 72, 214] }]
 
 # Every menu pose of this mod (Characters/MenuPoses, type VRFW.Character.MenuPose) shows only while the row above is on
 # (a declaration's own when_option would win; docs/framework/menu-pose.md §5).
@@ -1345,19 +1395,6 @@ through_m = 3.0
 # At most this many pass lines in one match.
 lines = 200
 
-# The rows and settings of NoDuplicates.
-# «Jugadores duplicados»: off (the default) turns on the player-spirit rule of Items/spirits.toml (read at the start, so a restart row).
-[[add]]
-id = "duplicate_players"
-category_key = "mod_options.category_characters"
-kind = "toggle"
-label = "duplicate_players"
-help = "duplicate_players_help"
-# asked on the Mods screen before a change: nothing is deleted, the change is reversible
-confirm = "duplicate_players_confirm"
-default = 0
-restart = true
-
 # The row of AdaptiveCutins (docs/mods/victoryroaddeluxe-adaptive-cutins.md): a special move's cut-in plays where its
 # performer stands. It was the part's own switch row, made from its part.toml name until 2026-11-26 (stored key
 # AdaptiveCutins, moved by migration 1201); the last row of this file, so the Mods screen lists it where the part's row
@@ -1421,6 +1458,10 @@ miximax_armour_stamina_multiplier = 1.30
 awakening_stamina_multiplier = 1.05
 # true: a miximax runs untimed and ends only when the PE is drained
 miximax_untimed = true
+# the aura types (aura_skill_config auraType, as spirit_mix.toml mix_types: 2 miximax, 6 change mode) that start without
+# the hyper gauge while the PE row is on, for both teams (owner 2026-11-30; Match/Resources/points_rules.toml start_free);
+# the PE still refuses a miximax at 0 (stamina.toml state drained), the change mode keeps its cooldown
+free_start_aura_types = [2, 6]
 # true: the PE does not drain while a keshin or an armour is out; false (owner 2026-11-16): it keeps draining.
 stamina_free_while_out = false
 # the Chrono Stone end charge of a keshin run: share of the PE, its physical factor, the armour's extra, and whether it follows the level
@@ -1451,6 +1492,7 @@ reapply_ms = 500
 # The match HUD while the PEG, SP and PE pools all run (they pay every cost the retail hyper gauge paid): these layers
 # are hidden (own and rival hyper gauge) and the kizuna % plate of each side whose hyper gauge is hidden moves up right
 # under its TENSION bar (graft victoryroaddeluxe_points_hyper_gauge). With any of the three parts off the HUD is retail.
+# Under the same condition the hidden gauge gains nothing in a match (Match/Resources/hyper_gauge_no_gain.toml).
 [config.hud_hidden_layers]
 hidden_layers = [
     "soccer08_26_hyperdimensional_power_gauge_base",
@@ -1508,6 +1550,15 @@ duel_lost = 1
 contact_lost = 1
 # the stops of play the dirt is put on at (soccer states: 10 restart, 11 half time, 17 out of play)
 apply_states = [10, 11, 17]
+
+[config.free_substitutions]
+# Free substitutions (row free_substitutions; Match/Gameplay/FreeSubstitutions/cpu_return.toml,
+# docs/mods/victoryroaddeluxe-free-substitutions.md). Read at the game's start. A player the CPU took off comes back only
+# after this many game seconds of match clock since he went off (900 = 15 minutes of the scoreboard)
+cpu_return_after_s = 900
+# and, with Stamina Points (PE) on, with his PE at this share of his max or more (the bench recovery is the PE's
+# [add.bench] in Match/Resources/StaminaPoints/stamina.toml)
+cpu_return_min_ratio = 0.6
 
 [config.real_skill_draw]
 # The real skill draw of the focus duel (row real_skill_draw; Techniques/RealSkill/real_skill_draw.toml,
@@ -2166,7 +2217,8 @@ armour_power_mult = 0.8
 keshin_power_mult = 0.8
 armour_power_mult = 0.9
 
-# «Recobro» (Rules/Behaviours/recovery.toml): the down / stun time of its carrier after a lost duel x this.
+# «Recobro» (recovery_Recovery): the down / stun time of its carrier after a lost duel x this (0.7: he recovers 30 %
+# faster, the number its description spells).
 [config.talents.recovery]
 down_mult = 0.7
 
@@ -2272,6 +2324,37 @@ x_power_mult = 1.2
 gauge_damage_mult = 0.7
 
 
+# «Tensión+» (tension_plus_Tension): tension points each carrier adds to his team's gauge maximum, once a match. Its
+# description spells the value.
+[config.talents.tension_plus]
+max_points = 15
+
+# «Sentido defensivo» (block_sense_Block_Sense): his move speed x this while he stands in the zone the rival shoots
+# from, before his own goal (owner 2026-12-01: x1.1, as «A toda máquina»). Its description spells no number.
+[config.talents.block_sense]
+speed_mult = 1.1
+
+# «Currante» (hard_worker_Hard_Worker): his special moves x (1 + (power_mult - 1) x his goals of the match), the goals
+# counted up to max_goals (1.03 and 10: +3 % per goal, at most +30 %). Its description spells both.
+[config.talents.hard_worker]
+power_mult = 1.03
+max_goals = 10
+
+# «Fuerza de tiro» (shot_force_Shot_Force): the shot techniques of a team where a player on the pitch carries it x this,
+# once however many carry it. Its description spells the value.
+[config.talents.shot_force]
+power_mult = 1.05
+
+# «Siempre a muerte» (never_give_up_Never_Give_Up): every stat of the team's players on the pitch x this while the team
+# is losing, once however many carry it. Its description spells the value.
+[config.talents.never_give_up]
+stat_mult = 1.05
+
+# «Fuerza ofensiva» (offensive_force_Offensive_Force): the attacking duel value and the dribble techniques of a team where
+# a player on the pitch carries it x this, once however many carry it. Its description spells the value.
+[config.talents.offensive_force]
+power_mult = 1.05
+
 # The stat-book Talents (Hissatsu/stat_talents.toml, one per 3DS «<stat> +N» book family, owner 2026-11-25): the
 # multiplier of the carrier's stat of his book (Rules/Behaviours/stat_talents.toml) or of his full PE bar
 # (stat_talents_pe.toml); 1.15 = +15 %, the number their descriptions spell (docs/plans/vrd-taisen-route-talents.md
@@ -2280,7 +2363,7 @@ gauge_damage_mult = 0.7
 mult = 1.15
 
 # The rows and settings of Spirit.
-# The Spirit part's rows and tunables: the totem levels and the totem reel (Scripts/totems.lua; the rows are read again
+# The Spirit part's rows and tunables: the totem levels and the totem reel (Scripts/souls.lua; the rows are read again
 # at every kick-off) and the match HUD's transformation cross (graft victoryroaddeluxe_spirit_hud, read when the match
 # menu starts).
 
@@ -2360,7 +2443,7 @@ default = 1
 # each duel won is 15 s of play, a goal 30 s (Galaxy's real amounts are unknown).
 [config.totems]
 # level points per second of live play, per focus duel won, per goal and per use of the totem's own move. What each
-# level-up costs is per totem (Characters/Souls: `level_costs` names a group of totem_level_costs.toml, Galaxy's values:
+# level-up costs is per totem (Techniques/Hypertechniques/Soul: `level_costs` names a group of soul_level_costs.toml, Galaxy's values:
 # cumulative 60-100 points to level 2 and 1000-1500 to level 5). These are the earlier pace (1 / 15 / 30 / 10 against a
 # flat 30 / 80 / 150 / 240) x 5, the ratio of the medium group's 1200 to the old 240: a medium totem still reaches level 5
 # after 240 s out in live play alone, a fast one after 200 s, a slow one after 300 s; the early levels come sooner than
@@ -2384,7 +2467,7 @@ mode_decide_frames = 3
 # seconds of frame time between two walks over the match players
 scan_s = 0.1
 
-# Author settings of the totem reel's carousel (Menus/totem_reel), not shown to the player.
+# Author settings of the totem reel's carousel (Menus/soul_reel), not shown to the player.
 [config.totem_reel]
 # seconds: fade in, spin (fast, slowing down), settle back onto the result, hold on it, fade out
 open_s = 0.2
@@ -2459,7 +2542,7 @@ text_scale = 0.45
 # room left and right of the text inside the body
 pad_x = 8
 # the body widths drawn for each aura type (the narrowest that holds the text is used); the sprites of
-# Images/totem_level_pop are made from this list in the scratch repo
+# Menus/soul_level_pop are made from this list in the scratch repo
 bubble_widths = [36, 40, 44, 49, 54, 60, 66, 73, 80, 88, 97, 107, 118]
 # the aura type whose bubbles a type without its own shows (the totem's)
 fallback_aura_type = 3
@@ -2575,6 +2658,12 @@ label.zh_hans = "专属被动技能"
 label.zh_hant = "專屬被動技能"
 default = 1
 
+# Every short passive of the mod's characters ([edit.passive], docs/framework/mod-layout-v2.md section 9g) is read
+# while this row is on and counts in the own passives' cap.
+[defaults.short_passive]
+if_option = "own_passives"
+caps = ["own_total"]
+
 # The rows and settings of SpiritPassives.
 # The switch of the folded part SpiritPassives (2026-11-26, migration 1203 moves the stored choice of its old key
 # VictoryRoadDeluxe.SpiritPassives): the same section, texts, default and place in the Mods screen as the row the part made.
@@ -2650,7 +2739,7 @@ keeper_per_rank = 10
 power_per_rank = 2
 # The rows and settings of PassionDay.
 # Passion Day: the one source of its schedule and boost (read by Items/passion_day.toml through Config and by
-# Modes/Events/PassionDay/all_scripts/passion_day_news.lua; restart the game after a change). A tool outside the game (the
+# Modes/Events/PassionDay/Patches/all/100_passion_day_news.lua; restart the game after a change). A tool outside the game (the
 # Discord bot) computes the same days from rule + seed (docs/framework/scheduled-day.md).
 
 [config.passion_day]
@@ -2690,7 +2779,7 @@ used_rarity = 4
 flattened = [0, 1, 2, 3, 5, 6, 7, 8, 11]
 
 # The rows and settings of SagaWeeks.
-# Saga weeks: the length of every saga week (read by Modes/Events/SagaWeeks/all_scripts/saga_week_news.lua; the start dates are
+# Saga weeks: the length of every saga week (read by Modes/Events/SagaWeeks/Patches/all/100_saga_week_news.lua; the start dates are
 # Calendar/saga_weeks.toml). A tool outside the game (the Discord bot) computes the same weeks
 # (docs/framework/scheduled-day.md §6).
 
@@ -2700,7 +2789,7 @@ days = 7
 
 # The anniversary battle: during a saga week the free match («Competir contra bots») offers the class «Batalla de
 # aniversario» ([defaults.match_difficulty] "VictoryRoadDeluxe.Anniversary" below) on that saga's tabs, while the
-# rival difficulty is «Destin Must Lose» (Modes/Events/SagaWeeks/all_scripts/anniversary_battle.lua).
+# rival difficulty is «Destin Must Lose» (Modes/Events/SagaWeeks/Patches/all/100_anniversary_battle.lua).
 [config.anniversary_battle]
 # The value of the «rival_difficulty» row (Legendary AI, above) the battle needs («Destin Must Lose»).
 rival_difficulty = 5
@@ -2813,7 +2902,7 @@ chain_rewards = []
 
 # Route nodes whose first win at that difficulty also gives the node team's crest and kit, each only while the player
 # has none: Young Inazuma's, which the coaches' Taisen Route tile m01 gave before the node took it over (2026-11-25).
-node_rewards = [{ file = "Teams/Chronicle/side_nodes_story_legends.toml", node = "ie2_young_inazuma", difficulty = 1 }]
+node_rewards = [{ node = "ie2_young_inazuma", difficulty = 1 }]
 
 heroic_kits = [
     "fbtl_cro02_140_010",    # Épsilon Plus
@@ -2831,7 +2920,7 @@ extra_kits = [
 
 store_kits = [
     { team = "pltm_cro_ie7_02", store = "VictoryRoadDeluxe.general_store", store_merge = "VictoryRoadDeluxe.shops", price = 14, currency = "tk_bb000001" },
-    { team = "tm_prc_050200", store = "VictoryRoadDeluxe.general_store", store_merge = "VictoryRoadDeluxe.shops", price = 14, currency = "tk_bb000001", icon_from = "uni_u031401", icon_png = "Modes/Chronicle/Images/icon_item07/uni_u117301.png", names = { es = "Equipación de club", en = "Club Kit", fr = "Maillot de club", de = "Vereinstrikot", it = "Divisa del club", pt = "Uniforme de clube", ja = "部活ウェア", zh_hans = "社团球衣", zh_hant = "社團服裝" } },
+    { team = "tm_prc_050200", store = "VictoryRoadDeluxe.general_store", store_merge = "VictoryRoadDeluxe.shops", price = 14, currency = "tk_bb000001", icon_from = "uni_u031401", icon_png = "Modes/Chronicle/kit_icons/uni_u117301.png", names = { es = "Equipación de club", en = "Club Kit", fr = "Maillot de club", de = "Vereinstrikot", it = "Divisa del club", pt = "Uniforme de clube", ja = "部活ウェア", zh_hans = "社团球衣", zh_hant = "社團服裝" } },
 ]
 
 # The gate battle level of each season gate (Modes/Chronicle/Gates, owner 2026-11-24; none while the row chronicle_gates is off), built with the heroic
@@ -2887,7 +2976,7 @@ go3 = ["keshin", "armour", "miximax", "totem", "own_mode_change"]
 ares = ["own_mode_change"]
 orion = ["own_mode_change"]
 
-# The aura kinds no team may start in any match of a game's chapter: every difficulty, both teams, also after the first win.
+# The aura kinds no team may start in a chapter's Heroic battle: its Heroic row only, both teams, also after the first win (owner 2026-11-30).
 [config.chapter_auras_refused]
 ie1 = ["miximax"]
 ie2 = ["miximax"]
@@ -3228,13 +3317,22 @@ Text = "chronicle_deluxe_rank_help_b"
 # The chain nodes (Teams/chain_*, `Style = "chain"`): drawn as retail pieces; `fit` slides one that would sit half off
 # the map art or on another piece along its road to the nearest free point (docs/framework/route-board.md §11).
 # The chain boards the layout rules (VRFW [defaults.team.chain]) only report on (owner 2026-11-25): the Grandfather's
-# Taisen Route (hand-made; the owner keeps it as it is) and Sonny's routes (perfect as they are, per the owner: his
-# premium route and the GO Special Tournaments II board that holds his GO route).
+# Taisen Route (hand-made; the owner keeps it as it is) and Sonny's premium route (perfect as it is, per the owner).
+# The GO Special Tournaments II board follows the rules again (owner 2026-12-01).
 [defaults.team.chain]
 # Super Victory Road's level boards (Modes/SuperVictoryRoad/Teams/*.toml) are never drawn: the mode's rounds screen
-# draws its own diagonal of nodes, so the board only holds the match tiles in a plain snake.
-layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny", "VictoryRoadDeluxe.go_special_2",
-    "VictoryRoadDeluxe.svr_postgame"]
+# draws its own diagonal of nodes, so the board only holds the match tiles in a plain snake. The Tower of Karma's boards
+# (Modes/KarmaTower/Teams) are never drawn either: the tower screen shows its floors, so the board rules (where locks
+# stand, a road's last chest behind a rank lock) do not apply to them.
+layout_exempt = ["VictoryRoadDeluxe.cs_grandfather", "VictoryRoadDeluxe.ie1_sonny",
+    "VictoryRoadDeluxe.svr_postgame",
+    "VictoryRoadDeluxe.karma_cross", "VictoryRoadDeluxe.karma_cross_ch1", "VictoryRoadDeluxe.karma_cross_ch2",
+    "VictoryRoadDeluxe.karma_cross_ch3", "VictoryRoadDeluxe.karma_cross_ch4", "VictoryRoadDeluxe.karma_cross_ch6",
+    "VictoryRoadDeluxe.karma_cross_gve", "VictoryRoadDeluxe.karma_cross_vr", "VictoryRoadDeluxe.karma_ev_chaos",
+    "VictoryRoadDeluxe.karma_ev_gemini", "VictoryRoadDeluxe.karma_ev_genesis", "VictoryRoadDeluxe.karma_ev_go1",
+    "VictoryRoadDeluxe.karma_ev_hallow", "VictoryRoadDeluxe.karma_ev_launch", "VictoryRoadDeluxe.karma_ev_oden",
+    "VictoryRoadDeluxe.karma_ev_summer", "VictoryRoadDeluxe.karma_ev_szeus", "VictoryRoadDeluxe.karma_ev_vroad",
+    "VictoryRoadDeluxe.karma_ev_zeus"]
 
 [defaults.team.route_node_styles.chain]
 fit = true
@@ -3302,6 +3400,10 @@ line_duel_by_stats = true
 # the game always asks for a move; PowerAware picks the cheapest one that wins with the element counted, none when none wins
 move_use_rate = 1.0
 save_tension = 1
+# with tension it never shoots plain: its shot is a move whenever the tension covers one (owner 2026-11-30: «no tira con
+# supertécnica aunque tenga tensión»), and when nothing stops your shot it counters it with a move its tension covers
+shot_move_with_tension = 1
+counter_with_tension = 1
 # its carrier's dodge draw always passes
 carrier_dodge_rate = 1.0
 # the zone: it shoots at once in its own zone (its strategies see enough zone time and a direct shot needed), and its
@@ -3322,10 +3424,16 @@ duel_open = 1
 # suffocating pressure: every role presses the carrier, aimed where he runs, the nearest first
 press_range_m = 40.0
 press_lead_s = 0.4
+# your sprint press read (PadRead): the chasers aim this far ahead on your run (s), at least this fast (m/s)
+press_sprint_lead_s = 0.7
+press_sprint_mps = 8.0
 press_keep_m = 2.0
 press_urgency = 1.0
 # the chain partner whose chain beats your keeper after your blockers
 chain_partner_lane_m = 2.0
+# with tension it always chains: a teammate's chain move the tension covers goes before the shot alone (owner 2026-11-30:
+# «siempre que tengan tensión deben hacer cadenas»)
+chain_with_tension = 1
 # with the ball it attacks your weak link (your most tired player, or the one whose element loses to its carrier)
 weak_link_every_s = 0.3
 weak_link_tired_below = 0.6
@@ -5186,8 +5294,8 @@ help_closer = true
 
 # The rows and settings of SuperVictoryRoad.
 # Super Victory Road's tunables (docs/mods/victoryroaddeluxe-game-modes.md): no visible row besides the mode's switch; the
-# Challenge token's item key (the missions pay it, the Challenge Shop takes it: Modes/SuperVictoryRoad/Items) and the
-# rounds screen's layout, read by Scripts/super_victory_road.lua and handed to the screen (graft
+# Challenge token's item key (the missions pay it, the Challenge Shop takes it: Modes/SuperVictoryRoad/challenge_token) and the
+# screen's layout (the level selector and a level's route), read by Scripts/super_victory_road.lua and handed to the screen (graft
 # victoryroaddeluxe_super_victory_road).
 [config.super_victory_road]
 token_item = "tk_vrd_chal01"
@@ -5196,21 +5304,46 @@ token_item = "tk_vrd_chal01"
 # it says a line's start (a text line starts at its left edge), a colour is [red, green, blue] from 0 to 1, an art
 # reference is `<atlas>:<sprite>`, a text size is a scale of the game's list text.
 [config.super_victory_road.screen]
-# The level tabs (the levels, then the coming ones): the first tab's text start, the distance between two tabs, the
-# shown tab's bar (its size, how far below the text), a coming tab's lock size and opacity, the most tabs drawn.
-tab_first = [130, 170]
-tab_pitch = 260
-tab_bar_size = [220, 6]
-tab_bar_drop = 26
-tab_lock_size = 28
-tab_alpha = 0.8
-tab_limit = 6
-# the shown level's long name (its start)
-level_name = [130, 232]
+# ---- the level selector ----
+# The focused level's boss captain, a still 3D model card (VRFW.model_card, `static`): the card's box, where his feet
+# stand and his body's centre across (shares of the box), his height (a share of the box's height); the box reaches
+# below the screen so only his body from the waist up shows. How many models the pool keeps loaded (at most the
+# graft's captain layers).
+captain_box = [40, 170, 880, 1900]
+captain_feet = 1.0
+captain_centre = 0.5
+captain_height = 0.96
+captain_pool_cap = 4
+# His name (its start), the boss crest (its centre and size), the lock a coming level shows in his place (its size, on
+# the crest's place).
+captain_name = [250, 935]
+captain_crest = [140, 935]
+captain_crest_size = 150
+captain_lock_size = 120
+# The level rows: the first row's box (left, top, width, height), the distance between two rows, the most rows shown;
+# inside a row (from its left top): the name's start, the rival level's start, the progress' start, the best clear's
+# start, a coming row's lock centre and size.
+row_box = [1010, 190, 840, 130]
+row_pitch = 146
+row_limit = 4
+row_name = [36, 40]
+row_level = [36, 92]
+row_progress = [330, 92]
+row_best = [520, 92]
+row_lock = [790, 65]
+row_lock_size = 44
+# The rewards box under the rows: its box, the rewards line's start, the tokens held line's start.
+rewards_box = [1010, 800, 840, 170]
+rewards_line = [1040, 845]
+rewards_held = [1040, 915]
+# ---- a level's route ----
+# the level's long name (its start)
+level_name = [130, 190]
 # The matches' nodes on one rising diagonal: the first match's centre (nearest, bottom left), the boss's centre
 # (farthest, top right), the first node's size, the last one's size as a share of it (the perspective), how much larger
-# the boss node is, the crest's share of a node, how far under a node's centre its number stands (a share of its size),
-# the size of the dot between two nodes.
+# the boss node is, the crest's share of a node (the hidden boss's crown takes the same share), how far under a node's
+# centre its number stands (a share of its size), the size of the dot between two nodes, the size of a hidden match's
+# «?».
 node_first = [250, 900]
 node_last = [1000, 330]
 node_size = 128
@@ -5219,6 +5352,7 @@ boss_scale = 1.4
 crest_share = 0.72
 node_number_drop = 0.66
 spine_dot = 14
+unknown_scale = 1.6
 # The focused match's panel: its box, the crest's centre and size, the lines' starts (the match's number, the rival,
 # its level, the run's state, the difficulties cleared).
 panel_box = [1190, 260, 640, 330]
@@ -5235,6 +5369,7 @@ mission_tokens_x = 1650
 mission_mark_x = 1795
 mission_mark_size = 34
 tokens_held = [1220, 985]
+# ---- both pages ----
 # The text sizes, the text line's own offset (the list item's text box starts left of its centre), a character unit's
 # pixels (the width guess when the game cannot measure), the margin a line keeps from its box's right edge.
 text_large = 1.3
@@ -5248,7 +5383,8 @@ glow_margin = 10
 glow_alpha = 0.85
 plate_alpha = 0.85
 colour_plate = [0.05, 0.09, 0.20]
-colour_tab_bar = [1.0, 0.78, 0.20]
+colour_row = [0.07, 0.12, 0.26]
+colour_row_locked = [0.10, 0.10, 0.14]
 colour_focus = [1.0, 0.86, 0.32]
 colour_node_cleared = [0.16, 0.59, 0.27]
 colour_node_current = [0.95, 0.62, 0.12]
@@ -5256,11 +5392,11 @@ colour_node_locked = [0.18, 0.20, 0.30]
 colour_node_boss = [0.75, 0.12, 0.18]
 colour_spine = [0.55, 0.70, 1.0]
 colour_spine_dim = [0.25, 0.28, 0.40]
-colour_silhouette = [0.26, 0.26, 0.32]
 # The art (the plates and the nodes are flat fills of the framework's plain square and circle): the lock, the cleared
-# mark.
+# mark, the hidden boss's crown (the Victory Road tournament's crown icon).
 lock = "#/menu/100_mainmenu/mainmenu90/mainmenu90_30/mainmenu90_30.g4tx:lock_icon01_off"
 cleared = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx:clear_icon01"
+crown = "#/menu/75_vroad/vroad04/vroad04_05/vroad04_05.g4tx:icon_crown01"
 # The scene's fade: its seconds, and the frames after the first draw before it fades in.
 fade_time = 0.3
 fade_settle_frames = 4

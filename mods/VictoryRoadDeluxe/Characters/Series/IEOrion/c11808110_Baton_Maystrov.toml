@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808110"  # Baton Maystrov
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x14A6A879, level = 30 },                        # Regal Eagle
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x5BE73EBE, level = 38 },                        # One for All
-]
+id = "baton_maystrov"  # Baton Maystrov
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs03150 = 30  # Regal Eagle
+whd00400 = 30  # No Escape
+whs03120 = 38  # One for All
 
 [[edit.cards]]
-id = 0xD4DA0F09  # MF/DF · mountain
+id = "c11808110"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Batuta do maestro[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]マエストロのタクト[C]\\n[CPASSIVE01]パーフェクトスパーク[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]大师的指挥棒[C]\\n所有[CPASSIVE01]完美火花[C]的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]大師的指揮棒[C]\\n所有[CPASSIVE01]完美火花[C]的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808110"
+head = "_face/11_VICTORY/c11808110/c11808110.g4tx"
+hair = "#FEF7DB"
+face = "#FFC9A3"
+iris = "#000000"
+skin = "#FFC9A3"

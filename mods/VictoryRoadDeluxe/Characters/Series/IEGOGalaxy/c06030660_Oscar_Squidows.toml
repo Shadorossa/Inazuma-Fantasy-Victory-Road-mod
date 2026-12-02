@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030660"  # Oscar Squidows
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0xE8F5C774, level = 16 },                        # Megalodon
-  { move = 0x8917BF4B, level = 33 },                        # Willy-Willy
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "oscar_squidows"  # Oscar Squidows
+
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+whs01130 = 16  # Megalodon
+whd01260 = 33  # Willy-Willy
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xF99E6109  # MF/DF · forest
+id = "c06030660"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Megalodonte das profundezas[C]\\nPor cada jogador 
 description.ja = "[CPASSIVE01]深海のメガロドン[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]深渊巨齿鲨[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]深淵巨齒鯊[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030660"
+head = "_face/06_GO3/c06030660/c06030660.g4tx"
+hair = "#BEC8D4"
+face = "#F1D0B1"
+iris = "#000000"
+skin = "#F1D0B1"

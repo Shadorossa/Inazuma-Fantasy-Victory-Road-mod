@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070030"  # Govin Castlehoven
+id = "govin_castlehoven"  # Govin Castlehoven
 moves = [
-  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
-  { move = 0xC16279D1, level = 30 },                        # Field of Force
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-  { move = 0x22EF6FDB, level = 38 },                        # Dark Phoenix
+  { move = "who10070", level = 13 },                        # Ghoulish Glare
+  { move = "who00480", level = 30 },                        # Field of Force
+  { move = "whd00880", level = 30 },                        # Side Swipe
+  { move = "whs00860", level = 38 },                        # Dark Phoenix
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9BF8BCD4, level = 20 },                        # wkd02040
+  { move = "wkd02040", level = 20 },                        # wkd02040
 ]
 
 [[edit.cards]]
-id = 0x7CE9712E  # DF/MF · wind
+id = "c11070030"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 194, technique = 207, pressure = 242, physical = 255, intelligence = 290, agility = 181, freedom = 251 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Muralha coletiva[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]みんなの城壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体城墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體城牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070030"
+head = "_face/11_VICTORY/c11070030/c11070030.g4tx"
+hair = "#515965"
+face = "#FDC7A1"
+iris = "#313656"
+skin = "#FDC7A1"

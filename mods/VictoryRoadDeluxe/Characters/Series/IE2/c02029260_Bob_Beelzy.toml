@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029260"  # Bob Beelzy
-moves = [
-  { move = 0x4523C86D, level = 1 },                         # Killer Blade
-  { move = 0xA6D711A6, level = 34 },                        # Full Power Shield
-  { move = 0x91AE65A1, level = 34 },                        # Giant Spider
-  { move = 0xA491AFFF, level = 48 },                        # Majin the Hand
-]
+id = "bob_beelzy"  # Bob Beelzy
+
+[edit.moves]
+whk00190 = 1  # Killer Blade
+whk00120 = 34  # Full Power Shield
+whk00600 = 34  # Giant Spider
+whk00220 = 48  # Majin the Hand
 
 [[edit.cards]]
-id = 0x4AB08BFC  # GK/DF · fire
+id = "c02029260"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Porta flamejante[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]眩い門[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]崭新之门[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]嶄新之門[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029260"
+head = "_face/02_IE2/c02029260/c02029260.g4tx"
+hair = "#676153"
+face = "#E29084"
+iris = "#000000"
+skin = "#E29084"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013690"  # Bea Jou
-moves = [
-  { move = 0x86F5F6E8, level = 22 },                        # Cupid's Arrow
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x0D0B77EA, level = 46 },                        # Floral Fiesta
-  { move = 0xB7474004, level = 52 },                        # Dough Ray Me
-]
+id = "bea_jou"  # Bea Jou
+
+[edit.moves]
+whs02060 = 22  # Cupid's Arrow
+whs01640 = 30  # Flying Fish
+whd01090 = 46  # Floral Fiesta
+whs02240 = 52  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x81EC9061  # FW/DF · fire
+id = "c04013690"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 258, technique = 220, pressure = 184, physical = 185, intelligence = 188, agility = 170, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013690"
+head = "_face/04_GO1/c04013690/c04013690.g4tx"
+hair = "#EE8D5D"
+face = "#F7E5CB"
+iris = "#E37C99"
+skin = "#F7E5CB"

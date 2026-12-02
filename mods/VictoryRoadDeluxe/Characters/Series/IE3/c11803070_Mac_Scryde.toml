@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803070"  # Mac Scryde
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
-]
+id = "mac_scryde"  # Mac Scryde
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whs01290 = 20  # Slingshot
+who00560 = 38  # Super Elastico
+whs00730 = 38  # Butterfly Trance
 
 [[edit.cards]]
-id = 0x544345B9  # MF/FW · mountain
+id = "c11803070"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 238, technique = 244, pressure = 200, physical = 189, intelligence = 228, agility = 196, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Linhagem da borboleta[C]\\nSe estiver a perder: f�
 description.ja = "[CPASSIVE01]蝶の血筋[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]蝴蝶血统[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]蝴蝶血統[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803070"
+head = "_face/11_VICTORY/c11803070/c11803070.g4tx"
+hair = "#DB9E34"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

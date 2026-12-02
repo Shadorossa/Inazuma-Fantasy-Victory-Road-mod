@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021460"  # Sas
-moves = [
-  { move = 0xD0A1DBC3, level = 2 },                         # Bungee Ball Burst
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0xF7E49F60, level = 34 },                        # Magnetism
-  { move = 0xA23AEC88, level = 38 },                        # Copy Cut
-]
+id = "sas"  # Sas
+
+[edit.moves]
+who00990 = 2  # Bungee Ball Burst
+whd00900 = 30  # Mystic Mist
+whd01030 = 34  # Magnetism
+whd01250 = 38  # Copy Cut
 
 [[edit.cards]]
-id = 0x4E2EE12F  # MF/DF · forest
+id = "c05021460"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Seis rotinas[C]\\nTempo de recarga [CPASSIVE01]-3%
 description.ja = "[CPASSIVE01]六つの型[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]六套路[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]六套路[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021460"
+head = "_face/05_GO2/c05021460/c05021460.g4tx"
+hair = "#003F3E"
+face = "#DAC7A9"
+iris = ""
+skin = "#DAC7A9"

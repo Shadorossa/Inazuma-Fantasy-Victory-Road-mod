@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008510"  # Pip Skinner
-moves = [
-  { move = 0x8DFA4265, level = 12 },                        # Toughness Block
-  { move = 0xC0FD6AFB, level = 12 },                        # Fireball Head
-  { move = 0xBFCC20E7, level = 23 },                        # Wood Chopper
-  { move = 0x47657634, level = 39 },                        # Flame Breath
-]
+id = "pip_skinner"  # Pip Skinner
+
+[edit.moves]
+whk00110 = 12  # Toughness Block
+whk00260 = 12  # Fireball Head
+whk00130 = 23  # Wood Chopper
+whk00290 = 39  # Flame Breath
 
 [[edit.cards]]
-id = 0xF32A2526  # GK/MF · forest
+id = "c01008510"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho atento da floresta[C]\\nPor cada colega �
 description.ja = "[CPASSIVE01]森の油断なき閂[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之警觉门闩[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之警覺門閂[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008510"
+head = "_face/01_IE1/c01008510/c01008510.g4tx"
+hair = "#D9D69F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

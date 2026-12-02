@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022680"  # Rodh
 moves = [
-  { move = 0xF94FAAA7, level = 14 },                        # Decoy Deploy
-  { move = 0xF9C4BCF4, level = 24 },                        # Double Helix
-  { move = 0xD9BB22A7, level = 44 },                        # Air Ride
-  { move = 0x768AB9C5, level = 57 },                        # Frosticle
+  { move = "who01070", level = 14 },                        # Decoy Deploy
+  { move = "whs02330", level = 24 },                        # Double Helix
+  { move = "who00590", level = 44 },                        # Air Ride
+  { move = "who00750", level = 57 },                        # Frosticle
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x61A1BA8C, level = 20 },                        # wks00130
+  { move = "wks00130", level = 20 },                        # wks00130
 ]
 
 [[edit.cards]]
-id = 0xC19CB721  # MF/FW · wind
+id = "c05022680"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Olhar de rio sereno[C]\\nSe não estiver a perder:
 description.ja = "[CPASSIVE01]静かな川の眼差し[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]静河之眸[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]靜河之眸[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022680"
+head = "_face/05_GO2/c05022680/c05022680.g4tx"
+hair = "#F0E6CB"
+face = "#F6E5CB"
+iris = "#9A6424"
+skin = "#F6E5CB"

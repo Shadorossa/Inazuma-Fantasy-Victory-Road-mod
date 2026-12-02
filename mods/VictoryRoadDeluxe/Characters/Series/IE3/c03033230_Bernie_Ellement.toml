@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033230"  # Bernie Ellement
-moves = [
-  { move = 0xB4B4D106, level = 1 },                         # Dragon Cannon
-  { move = 0x025FD09B, level = 25 },                        # Volcano Cut
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-  { move = 0xAE2B3429, level = 55 },                        # Atomic Flare
-]
+id = "bernie_ellement"  # Bernie Ellement
 VRFW.MoveGrades = [
   { Move = 0xB4B4D106, Grade = 1 },                         # Dragon Cannon
 ]
 
+[edit.moves]
+whs00580 = 1  # Dragon Cannon
+whd00340 = 25  # Volcano Cut
+whd00410 = 38  # Flame Dance
+whs00790 = 55  # Atomic Flare
+
 [[edit.cards]]
-id = 0xC36DBDD9  # FW/DF · fire
+id = "c03033230"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Rajada do fogo[C]\\nCom um colega «Canhoneiro» e
 description.ja = "[CPASSIVE01]炎のラッシュ[C]\\n「キャノン」の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之爆发[C]\\n场上有「重炮手」的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之爆發[C]\\n場上有「重砲手」的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033230"
+head = "_face/03_IE3/c03033230/c03033230.g4tx"
+hair = "#93250C"
+face = "#B47641"
+iris = "#E0D351"
+skin = "#B47641"

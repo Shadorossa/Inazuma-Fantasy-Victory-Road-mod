@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037620"  # Eldritch Priest
-moves = [
-  { move = 0x5C38F92C, level = 6 },                         # Mistral
-  { move = 0x46A71C03, level = 13 },                        # Black Hole
-  { move = 0xDCA94D3F, level = 30 },                        # Flash Upper
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-]
+id = "eldritch_priest"  # Eldritch Priest
+
+[edit.moves]
+whk00180 = 6  # Mistral
+whk00390 = 13  # Black Hole
+whk00570 = 30  # Flash Upper
+whk00550 = 38  # God Catch
 
 [[edit.cards]]
-id = 0x521DB313  # GK/DF · mountain
+id = "c03037620"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 211, technique = 211, pressure = 203, physical = 252, intelligence = 217, agility = 246, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Encantamento da montanha[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]山の呪文[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のプレッシャー[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山之咒语[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的压迫[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山之咒語[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的壓迫[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037620"
+head = "_face/03_IE3/c03037620/c03037620.g4tx"
+hair = "#8B6351"
+face = "#FABC71"
+iris = "#A79D00"
+skin = "#FABC71"

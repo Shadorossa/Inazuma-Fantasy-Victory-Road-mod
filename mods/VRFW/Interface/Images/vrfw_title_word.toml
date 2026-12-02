@@ -1,26 +1,20 @@
 type = "VRFW.Image"
 # VRFW: the word of the title version label (generated at pack time by `vrfw art title-word` from measurements
 # of the retail label; our own glyphs; docs/internal/lua-hosts.md §6.1). A new atlas: the one the copied layout
-# vrfw_title_word reads from its own folder; its sprite gtxt_ver01 is the word, the others are the retail label's.
+# vrfw_title_word reads from its own folder; its sprite gtxt_ver01 is the word, gtxt_ver02 the version's suffix (owner's font and
+# retail digits, only for a version with a suffix), the others are the retail label's.
 schema = 1
+atlas = "#/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4tx"
 id = "vrfw_title_word"
 size = [240, 92]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "gtxt_ver01"
-texture = "vrfw_title_word"
-x = 0
-y = 0
 png = "vrfw_title_word/gtxt_ver01.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title02/vrfw_title_word/vrfw_title_word.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "gtxt_dot01"
-texture = "vrfw_title_word"
-x = 0
 y = 74
 png = "vrfw_title_word/gtxt_dot01.png"

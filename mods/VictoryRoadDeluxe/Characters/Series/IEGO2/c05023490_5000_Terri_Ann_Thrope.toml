@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023490_5000"  # Terri Ann Thrope
-moves = [
-  { move = 0xB039ADB4, level = 6 },                         # Inazuma Break
-  { move = 0xB60E3C60, level = 15 },                        # Plasma Cut
-  { move = 0xC513565C, level = 45 },                        # Doom Spear
-  { move = 0xE29933EC, level = 59 },                        # Dimensional Deluge
-]
+
+[edit.moves]
+whs00380 = 6  # Inazuma Break
+who01000 = 15  # Plasma Cut
+whs01400 = 45  # Doom Spear
+whs02020 = 59  # Dimensional Deluge
 
 [[edit.cards]]
-id = 0xCFA58BDD  # FW/MF · forest
+id = "c05023490_5000"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 242, technique = 302, pressure = 201, physical = 147, intelligence = 209, agility = 185, freedom = 209 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023490_5000"
+head = "_face/05_GO2/c05023490/c05023490.g4tx"
+hair = "#C1B4CE"
+face = "#F7E5CB"
+iris = "#E7C04B"
+skin = "#F6E5CB"

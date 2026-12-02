@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012820"  # Seb Rosa
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x4A17EE80, level = 31 },                        # Hunter's Net
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x6BA49049, level = 45 },                        # Mystic Mist
-]
+id = "seb_rosa"  # Seb Rosa
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00730 = 31  # Hunter's Net
+whd00880 = 38  # Side Swipe
+whd00900 = 45  # Mystic Mist
 
 [[edit.cards]]
-id = 0xD03A03C5  # DF/MF · forest
+id = "c04012820"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Leitura de jogo[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]試合を読む力[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]比赛阅读[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]比賽閱讀[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012820"
+head = "_face/04_GO1/c04012820/c04012820.g4tx"
+hair = "#AE7847"
+face = "#FFC988"
+iris = "#C94824"
+skin = "#FFC988"

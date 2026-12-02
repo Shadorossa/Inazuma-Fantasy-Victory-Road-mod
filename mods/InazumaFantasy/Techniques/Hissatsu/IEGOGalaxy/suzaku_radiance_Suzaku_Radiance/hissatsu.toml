@@ -1,15 +1,16 @@
 type = "VRFW.Hissatsu"
 schema = 3
 # Suzaku Totem: a new fire totem, Suzaku (Celestial) of Yo-kai Watch 4++ on the skeleton of the Phoenichias totem
-# (wso000180, model a000180), with its own model a900010 (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/Models/a900010, row Characters/move_models.toml). Its move, Suzaku
+# (wso000180, model a000180), with its own model a900010 (Techniques/Hypertechniques/Soul/a900010_Suzaku/Model, row Characters/move_models.toml). Its move, Suzaku
 # Radiance, is the Peacock's «Radiance» cut-in (ev61_01340, the move of Phoenichias too) with Suzaku in it. The model,
-# its packs (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev61_01340, Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010: the Peacock's with the joint positions rebased on Suzaku's
+# its packs (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev61_01340, Techniques/Hypertechniques/Soul/a900010_Suzaku/ev83_00010: the Peacock's with the joint positions rebased on Suzaku's
 # skeleton) and its menu pictures are built in the scratch folder D:/agents/suzakutotem/tools (build_rig.py,
 # build_game_files.py, build_icons.py) and frozen: tools/InazumaFantasy/release_assets.tsv. Owner defaults 2026-11-18:
 # name, fire element, offensive totem, the move; he may change them.
 
 [[add]]
 id = "suzaku_radiance"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 base = "who01341"  # Phoenichias Radiance: the same cut-in, power and TP
 users = 1
 element = "fire"
@@ -42,6 +43,7 @@ assigned = ["a900010"]
 # manual item (redeem code Items/RedeemCodes/suzakuftsy.toml).
 [[VRFW.HissatsuAuraCommand]]
 id = "wso_fantasy_a900010"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 from = "wso000180"
 manual = true
 technique = "suzaku_radiance"
@@ -74,7 +76,7 @@ tag_words = { set = { a900010 = "a900010" } }
 snd_tag_words = { set = { a900010 = "a000180" } }
 
 # The totem summon (ev83_00010_1, the event of every totem command): its actor group sends only the game's own totems to
-# other packs, so a900010 plays its own pack (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010); its sounds are Phoenichias's as above.
+# other packs, so a900010 plays its own pack (Techniques/Hypertechniques/Soul/a900010_Suzaku/ev83_00010); its sounds are Phoenichias's as above.
 [[VRFW.HissatsuEventEnv]]
 event = "ev83_00010_1"
 snd_tag_words = { set = { a900010 = "a000180" } }

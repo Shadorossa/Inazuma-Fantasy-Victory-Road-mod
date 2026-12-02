@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023080"  # Marshall Firsthand
-moves = [
-  { move = 0x01DB04F5, level = 10 },                        # Defence Scan
-  { move = 0x4D1E465C, level = 21 },                        # Fake Bomber
-  { move = 0x0710C61E, level = 30 },                        # Perimeter Zone
-  { move = 0x74B5C85D, level = 41 },                        # Security Shot
-]
+id = "marshall_firsthand"  # Marshall Firsthand
+
+[edit.moves]
+whd00140 = 10  # Defence Scan
+whd00330 = 21  # Fake Bomber
+whd00440 = 30  # Perimeter Zone
+whs00800 = 41  # Security Shot
 
 [[edit.cards]]
-id = 0xB80A9278  # MF/DF · forest
+id = "c02023080"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Primeira mão segura[C]\\nControlo [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]確かな初手[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥的先手[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥的先手[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023080"
+head = "_face/02_IE2/c02023080/c02023080.g4tx"
+hair = "#BDCAC8"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

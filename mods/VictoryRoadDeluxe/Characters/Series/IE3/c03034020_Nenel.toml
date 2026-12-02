@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034020"  # Nenel
-moves = [
-  { move = 0x613ABD43, level = 1 },                         # Dawnrise
-  { move = 0x4A17EE80, level = 34 },                        # Hunter's Net
-  { move = 0x6E53E2B3, level = 43 },                        # Angel Ball
-  { move = 0x6ADE9E01, level = 51 },                        # Illusory Ball
-]
+id = "nenel"  # Nenel
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+whd00730 = 34  # Hunter's Net
+who00640 = 43  # Angel Ball
+who00040 = 51  # Illusory Ball
 
 [[edit.cards]]
-id = 0x4425604F  # DF/MF · fire
+id = "c03034020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Primeira luz da alvorada[C]\\nNo primeiro terço d
 description.ja = "[CPASSIVE01]暁の初光[C]\\n各ハーフの最初の3分の1：\\n[CR]ゴー・トゥ・ヘブン[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]黎明的第一缕光[C]\\n每个半场的最初三分之一：[CR]重返天堂[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]黎明的第一縷光[C]\\n每個半場的最初三分之一：[CR]重返天堂[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034020"
+head = "_face/03_IE3/c03034020/c03034020.g4tx"
+hair = "#6F5848"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B1"

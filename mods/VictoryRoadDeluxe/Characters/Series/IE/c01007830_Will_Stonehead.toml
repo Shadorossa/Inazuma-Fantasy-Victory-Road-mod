@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007830"  # Will Stonehead
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x627FC293, level = 20 },                        # Meteor Attack
-  { move = 0x4E5B398C, level = 35 },                        # Acrobat Bomber
-  { move = 0xA8215D7C, level = 50 },                        # The Mountain
-]
+id = "will_stonehead"  # Will Stonehead
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whs00110 = 20  # Meteor Attack
+whs00520 = 35  # Acrobat Bomber
+whd00680 = 50  # The Mountain
 
 [[edit.cards]]
-id = 0x91A7C4A1  # DF/FW · fire
+id = "c01007830"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho incansável[C]\\nPor cada colega da sua s
 description.ja = "[CPASSIVE01]疲れ知らずの閂[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不倦门闩[C]\\n场上每有1名同系列的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不倦門閂[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007830"
+head = "_face/01_IE1/c01007830/c01007830.g4tx"
+hair = "#C0716C"
+face = "#E7B06F"
+iris = ""
+skin = "#E9B06B"

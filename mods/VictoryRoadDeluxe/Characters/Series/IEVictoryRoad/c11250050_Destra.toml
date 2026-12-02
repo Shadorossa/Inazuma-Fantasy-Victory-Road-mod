@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250050"  # Destra
 moves = [
-  { move = 0xBD2BB49C, level = 13 },                        # Dark Matter
-  { move = 0x7748D3F2, level = 20 },                        # Devil Ball
-  { move = 0x029E7B25, level = 30 },                        # Gaia Break
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
+  { move = "whs01350", level = 13 },                        # Dark Matter
+  { move = "who00650", level = 20 },                        # Devil Ball
+  { move = "whs00750", level = 30 },                        # Gaia Break
+  { move = "who01020", level = 30 },                        # Black Tide Ride
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4A8CE94F, level = 43 },                        # wks00100
+  { move = "wks00100", level = 43 },                        # wks00100
 ]
 
 [[edit.cards]]
-id = 0x1DBB24C3  # FW/MF · mountain
+id = "c11250050"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 324, control = 255, technique = 231, pressure = 196, physical = 200, intelligence = 221, agility = 192, freedom = 255 }
 cells = { rogue_rarity = 4 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Escuridão que Devora Tudo[C]\\nQuando um aliado d
 description.ja = "[CPASSIVE01]すべてを喰らう闇[C]\\n[CPASSIVE01]ザナーク・ストレンジャーズ[C]の味方のゴール時：\\n相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]吞噬一切的黑暗[C]\\n[CPASSIVE01]扎纳克异域[C]的队友进球时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]吞噬一切的黑暗[C]\\n[CPASSIVE01]扎納克異域[C]的隊友進球時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250050"
+head = "_face/11_VICTORY/c11250050/c11250050.g4tx"
+hair = "#2D6773"
+face = "#C77454"
+iris = "#A30032"
+skin = "#C77454"

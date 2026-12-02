@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026520"  # Celia Hills
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0xC16279D1, level = 50 },                        # Field of Force
-  { move = 0x32EEA7FE, level = 70 },                        # Death Zone 2
-]
 celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
 celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
 
+[edit.moves]
+whd00140 = 1  # Defence Scan
+who00040 = 1  # Illusory Ball
+who00480 = 50  # Field of Force
+whs00470 = 70  # Death Zone 2
+
 [[edit.cards]]
-id = 0xB65776A5  # MF/DF · wind
+id = "c05026520"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026520"
+head = "_face/05_GO2/c05026520/c05026520.g4tx"
+hair = "#565562"
+face = "#F5B78E"
+iris = "#000000"
+skin = "#F5B78E"

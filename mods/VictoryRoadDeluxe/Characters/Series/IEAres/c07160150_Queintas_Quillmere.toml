@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160150"  # Queintas Quillmere
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "queintas_quillmere"  # Queintas Quillmere
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whd00900 = 20  # Mystic Mist
+whd00060 = 30  # Spider Web
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x7237732E  # DF/GK · forest
+id = "c07160150"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Buraco de minhoca[C]\\nQuando um colega «Místico
 description.ja = "[CPASSIVE01]ワームホール[C]\\n「神秘」の味方がボール保持中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]虫洞[C]\\n「神秘」的队友持球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]蟲洞[C]\\n「神秘」的隊友持球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160150"
+head = "_face/07_ARES/c07160150/c07160150.g4tx"
+hair = "#6B5651"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FCC6A0"

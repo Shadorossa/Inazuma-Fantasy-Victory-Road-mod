@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700310"  # Minty Shuttlebrook
-moves = [
-  { move = 0x65B7C1F1, level = 13 },                        # Sumo Stomp
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "minty_shuttlebrook"  # Minty Shuttlebrook
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+whs01290 = 20  # Slingshot
+whs02080 = 38  # Disaster Strike
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xE3BC415D  # FW/DF · mountain
+id = "c11700310"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Funda de Petecas[C]\\nQuando um colega de Montanha
 description.ja = "[CPASSIVE01]シャトルの投石器[C]\\n山属性の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]羽毛球投石机[C]\\n山属性的队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]羽毛球投石機[C]\\n山屬性的隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700310"
+head = "_face/11_VICTORY/c11700310/c11700310.g4tx"
+hair = "#5A587F"
+face = "#FECBB8"
+iris = "#94D5D9"
+skin = "#FECBB8"

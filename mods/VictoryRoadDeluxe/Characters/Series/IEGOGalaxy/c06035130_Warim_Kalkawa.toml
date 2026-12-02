@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035130"  # Warim Kalkawa
-moves = [
-  { move = 0xBBE07677, level = 1 },                         # Sidewinder
-  { move = 0x13D845C9, level = 15 },                        # Samba Strike
-  { move = 0x232D05EC, level = 26 },                        # Tiger Drive
-  { move = 0x7F15DC5F, level = 36 },                        # Desert Drift
-]
+id = "warim_kalkawa"  # Warim Kalkawa
+
+[edit.moves]
+whs01650 = 1  # Sidewinder
+whs01090 = 15  # Samba Strike
+whs00960 = 26  # Tiger Drive
+who01180 = 36  # Desert Drift
 
 [[edit.cards]]
-id = 0xB67873FB  # FW/MF · mountain
+id = "c06035130"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 273, technique = 207, pressure = 194, physical = 149, intelligence = 220, agility = 169, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da montanha[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]山のシュート[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射门[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射門[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035130"
+head = "_face/06_GO3/c06035130/c06035130.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#573D3E"
+skin = "#A98865"

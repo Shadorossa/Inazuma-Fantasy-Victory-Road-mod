@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025640"  # Beau Hammock
-moves = [
-  { move = 0x4D1E465C, level = 27 },                        # Fake Bomber
-  { move = 0x4F9953BB, level = 27 },                        # Baby Corodragon
-  { move = 0x78E027BC, level = 31 },                        # Shine Drive
-  { move = 0xD9BB22A7, level = 43 },                        # Air Ride
-]
+id = "beau_hammock"  # Beau Hammock
+
+[edit.moves]
+whd00330 = 27  # Fake Bomber
+whs00420 = 27  # Baby Corodragon
+whs00300 = 31  # Shine Drive
+who00590 = 43  # Air Ride
 
 [[edit.cards]]
-id = 0x3559FE1A  # MF/FW · mountain
+id = "c02025640"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 248, technique = 250, pressure = 197, physical = 188, intelligence = 228, agility = 185, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso de pedreira[C]\\nQuando um colega «Fera�
 description.ja = "[CPASSIVE01]石切り場の拍子[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]采石场节拍[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]採石場節拍[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025640"
+head = "_face/02_IE2/c02025640/c02025640.g4tx"
+hair = "#99B03F"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

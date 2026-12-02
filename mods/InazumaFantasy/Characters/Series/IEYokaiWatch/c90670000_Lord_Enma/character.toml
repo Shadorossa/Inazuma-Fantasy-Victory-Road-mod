@@ -1,79 +1,55 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Lord Enma: midfielder, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90670000_Lord_Enma/Kits/enma_outfit.toml; force_kit 1: no team kit replaces it).
 # Authored stats, inside the range of the 12 midfielder cards of this mod: control and intelligence in their upper half, the rest in their lower half.
 [[add]]
 id = "enma"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 205
-name.ja = "エンマ"
-name.en = "Lord Enma"
-name.zh_hans = "阎魔"
-name.zh_hant = "閻魔"
-name.es = "Lord Enma"
-name.fr = "Seigneur Enma"
-name.de = "Lord Enma"
-name.it = "Lord Enma"
-name.pt = "Lorde Enma"
-short.ja = "エンマ"
-short.en = "Lord Enma"
-short.zh_hans = "阎魔"
-short.zh_hant = "閻魔"
-short.es = "Lord Enma"
-short.fr = "Seigneur Enma"
-short.de = "Lord Enma"
-short.it = "Lord Enma"
-short.pt = "Lorde Enma"
-upper.ja = "ENMA"
-upper.en = "LORD ENMA"
-upper.zh_hans = "ENMA"
-upper.zh_hant = "ENMA"
-upper.es = "LORD ENMA"
-upper.fr = "SEIGNEUR ENMA"
-upper.de = "LORD ENMA"
-upper.it = "LORD ENMA"
-upper.pt = "LORDE ENMA"
-description.ja = "[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]。\n[若/わか]き[妖怪/ようかい]の[王/おう]。"
-description.en = "The great king who rules the Yo-kai\nworld, young lord of all Yo-kai."
-description.es = "El gran rey que gobierna el mundo\nyo-kai, joven señor de todos los yo-kai."
-description.fr = "Le grand roi qui règne sur le monde\nyo-kai, jeune seigneur de tous les yo-kai."
-description.de = "Der große König der Yo-kai-Welt,\njunger Herrscher aller Yo-kai."
-description.it = "Il grande re che governa il mondo\nyo-kai, giovane signore di tutti gli yo-kai."
-description.pt = "O grande rei que governa o mundo\nyo-kai, jovem senhor de todos os yo-kai."
-description.zh_hans = "统治妖魔界的大王，\n年轻的妖怪之王。"
-description.zh_hant = "統治妖魔界的大王，\n年輕的妖怪之王。"
+name = { all = "Lord Enma", fr = "Seigneur Enma", pt = "Lorde Enma", ja = "エンマ", zh_hans = "阎魔", zh_hant = "閻魔" }
+short = { all = "Lord Enma", fr = "Seigneur Enma", pt = "Lorde Enma", ja = "エンマ", zh_hans = "阎魔", zh_hant = "閻魔" }
+upper = { all = "LORD ENMA", fr = "SEIGNEUR ENMA", pt = "LORDE ENMA", ja = "ENMA", zh = "ENMA" }
+description = { all = """
+The great king who rules the Yo-kai
+world, young lord of all Yo-kai.""", es = """
+El gran rey que gobierna el mundo
+yo-kai, joven señor de todos los yo-kai.""", fr = """
+Le grand roi qui règne sur le monde
+yo-kai, jeune seigneur de tous les yo-kai.""", de = """
+Der große König der Yo-kai-Welt,
+junger Herrscher aller Yo-kai.""", it = """
+Il grande re che governa il mondo
+yo-kai, giovane signore di tutti gli yo-kai.""", pt = """
+O grande rei que governa o mundo
+yo-kai, jovem senhor de todos os yo-kai.""", ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]。
+[若/わか]き[妖怪/ようかい]の[王/おう]。""", zh_hans = """
+统治妖魔界的大王，
+年轻的妖怪之王。""", zh_hant = """
+統治妖魔界的大王，
+年輕的妖怪之王。""" }
+team = 0
 
 [add.base_row]
-id = 0x5DFBDF83  # crc32("c90670000")
-name = "c90670000"
-name_text = 0x3DF3D2B8  # crc32("c90670000_name")
-short_name_text = 0xA392DE85  # crc32("c90670000_short")
-upper_name_text = 0x42E591BB  # crc32("c90670000_upper")
-description_text = 0xD31682FA  # crc32("c90670000_description")
-model = 0xFB2F3CFE
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 sort_order = 153  # Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list): the album lists the Yo-kai Watch tab by it
 
 [add.new_model]
-id = 0xFB2F3CFE  # crc32("c90670000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0xB878A70C  # crc32("c90670000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+body = "c90670000_body"  # crc32("c90670000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90670000/c90670000.g4md"
-clothes = 0x54BC985D  # crc32("u90670000_10"), his outfit, Characters/Series/IEYokaiWatch/c90670000_Lord_Enma/Kits/enma_outfit.toml
-skin_color = 0xC86652FF  # his red skin: the outfit's skin part draws the wearer's skin colour
+clothes = "u90670000_10"  # crc32("u90670000_10"), his outfit, Characters/Series/IEYokaiWatch/c90670000_Lord_Enma/Kits/enma_outfit.toml
+skin_color = "#C86652"  # his red skin: the outfit's skin part draws the wearer's skin colour
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0x75C4346D  # crc32("c90670000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 205
 element = "neutral"
 position = "mf"
@@ -86,3 +62,91 @@ moves = [
     { move = "who01230", level = 38 },                    # Magmire (dribble, fire, 540)
     { move = "whs03270", level = 60 },                    # Last Resort (shot, fire, 640)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Lord Enma: King of the Yo-kai — in the 2nd half, Kick and Control +3 % for the Yo-kai of his team, him included
+[[add.embed.add]]
+id = "c90670000_king_of_the_yo_kai"
+blocks = ["enma_half_2", "enma_stat_team_kick_control_3_yokai", "enma_card_c90670000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90670000"
+passive = "c90670000_king_of_the_yo_kai"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90670000"
+tags = ["divine", "captain"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Lord Enma: King of the Yo-kai
+[[add.embed.VRFW.Half]]
+id = "enma_half_2"
+halves = [2]
+
+[[add.embed.VRFW.Stat]]
+id = "enma_stat_team_kick_control_3_yokai"
+value = 3
+mode = "percent"
+stats = ["kick", "control"]
+target = "team"
+trait = "enma_trait_yokai"
+
+[[add.embed.VRFW.GamePassive]]
+id = "enma_card_c90670000"
+passive = "own_c90670000"
+unlock = "always"
+
+[[add.embed.VRFW.Trait]]
+id = "enma_trait_yokai"
+team_groups = ["InazumaFantasy.yokai"]
+
+# Lord Enma's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His pale yellow hair is the hair colour, his red skin the face and body skin, and the yellow iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90670000"
+head = "_face/90_FANTASY/c90670000/c90670000.g4tx"
+hair = "#FCF19C"
+face = "#C86652"
+iris = "#F7CB00"
+skin = "#C86652"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the pale yellow hair on the head texture.
+zones = { face = "c90670000_face.png", hair = "c90670000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90670000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]King of the Yo-kai[C]\\nIn the 2nd half:\\n[CPASSIVE01]Kick[C] and [CPASSIVE01]Control[C] [CPASSIVE01]+3%[C] for his team's [CPASSIVE01]Yo-kai[C]"
+description.es = "[CPASSIVE01]Rey de los yokai[C]\\nEn la 2.ª parte:\\n[CPASSIVE01]Tiro[C] y [CPASSIVE01]Control[C] [CPASSIVE01]+3 %[C] a los [CPASSIVE01]yokai[C] de su equipo"
+description.fr = "[CPASSIVE01]Roi des Yo-kai[C]\\nEn 2e mi-temps :\\n[CPASSIVE01]Tir[C] et [CPASSIVE01]Contrôle[C] [CPASSIVE01]+3 %[C] pour les [CPASSIVE01]Yo-kai[C] de son équipe"
+description.de = "[CPASSIVE01]König der Yo-kai[C]\\nIn der 2. Halbzeit:\\n[CPASSIVE01]Schuss[C] und [CPASSIVE01]Kontrolle[C] [CPASSIVE01]+3 %[C] für die [CPASSIVE01]Yo-kai[C] seines Teams"
+description.it = "[CPASSIVE01]Re degli Yo-kai[C]\\nNel 2º tempo:\\n[CPASSIVE01]Tiro[C] e [CPASSIVE01]Controllo[C] [CPASSIVE01]+3%[C] agli [CPASSIVE01]Yo-kai[C] della sua squadra"
+description.pt = "[CPASSIVE01]Rei dos Yo-kai[C]\\nNa 2.ª parte:\\n[CPASSIVE01]Remate[C] e [CPASSIVE01]Controlo[C] [CPASSIVE01]+3%[C] para os [CPASSIVE01]Yo-kai[C] da sua equipa"
+description.ja = "[CPASSIVE01]妖怪の王[C]\\n後半：\\nチームの[CPASSIVE01]妖怪[C]の[CPASSIVE01]キック[C]・[CPASSIVE01]コントロール[C][CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]妖怪之王[C]\\n下半场：\\n本队[CPASSIVE01]妖怪[C]的[CPASSIVE01]踢力[C]和[CPASSIVE01]控球[C][CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]妖怪之王[C]\\n下半場：\\n本隊[CPASSIVE01]妖怪[C]的[CPASSIVE01]踢力[C]和[CPASSIVE01]控球[C][CPASSIVE01]+3%[C]"

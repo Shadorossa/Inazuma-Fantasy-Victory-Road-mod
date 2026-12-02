@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001160"  # Myriad Arcadia
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0xED7B7A4F, level = 6 },                         # Defence Equation
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
-]
+id = "myriad_arcadia"  # Myriad Arcadia
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+whd01220 = 6  # Defence Equation
+who00760 = 22  # Boomerang Bluff
+whd00830 = 52  # Pincer Pinch
 
 [[edit.cards]]
-id = 0x94527B10  # DF/MF · forest
+id = "c04001160"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 107, control = 231, technique = 279, pressure = 184, physical = 224, intelligence = 266, agility = 190, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001160"
+head = "_face/04_GO1/c04001160/c04001160.g4tx"
+hair = "#91D1DA"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

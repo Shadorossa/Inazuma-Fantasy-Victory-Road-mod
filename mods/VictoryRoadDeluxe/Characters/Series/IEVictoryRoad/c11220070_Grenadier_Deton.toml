@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220070"  # Grenadier Deton
-moves = [
-  { move = 0xB9676390, level = 13 },                        # Particle Accelerator
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xD32B8500, level = 30 },                        # Atomic Spin
-  { move = 0xE29933EC, level = 38 },                        # Dimensional Deluge
-]
+
+[edit.moves]
+whd01140 = 13  # Particle Accelerator
+who01000 = 20  # Plasma Cut
+whs02200 = 30  # Atomic Spin
+whs02020 = 38  # Dimensional Deluge
 
 [[edit.cards]]
-id = 0x9DAD9A51  # MF/FW · wind
+id = "c11220070"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 250, technique = 282, pressure = 194, physical = 194, intelligence = 246, agility = 174, freedom = 221 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Reação em Cadeia[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]連鎖反応[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]连锁反应[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]連鎖反應[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220070"
+head = "_face/11_VICTORY/c11220070/c11220070.g4tx"
+hair = "#1F3145"
+face = "#FDC7A1"
+iris = "#EE1705"
+skin = "#FCC7A1"

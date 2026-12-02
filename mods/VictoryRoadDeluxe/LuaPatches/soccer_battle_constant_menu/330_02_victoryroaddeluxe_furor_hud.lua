@@ -5,9 +5,6 @@ VictoryRoadDeluxe.Furor = VictoryRoadDeluxe.Furor or {}
 VictoryRoadDeluxe.Furor.hud = VictoryRoadDeluxe.Furor.hud or {}
 VictoryRoadDeluxe.Furor.hud.KEY = "VictoryRoadDeluxe.furor_gauge"
 VictoryRoadDeluxe.Furor.hud.CMD = 692007588
-VictoryRoadDeluxe.Furor.hud.START = 615339557
-VictoryRoadDeluxe.Furor.hud.BUTTON = 3444387266
-VictoryRoadDeluxe.Furor.hud.CTRLS = {2542817619, 4254465}
 VictoryRoadDeluxe.Furor.hud.BAR_INNER = 160
 VictoryRoadDeluxe.Furor.hud.BAR_MIDDLE = 85.5
 VictoryRoadDeluxe.Furor.hud.LOCATOR_SPAN = 670                  -- x distance from _pos_hp01 to _pos_hp02, layout units
@@ -105,7 +102,6 @@ local furor_hud = {
   GLOBAL_POS = 499270986,
   SET_POS = 1389957207,
   SET_SCALE = 3778714801,
-  CHECK_INPUT = 4265778440,
   PRIM_ALPHA = 2219773080 --[[CMND_SET_PRIM_ALPHA: (layer, instance, mesh, alpha)]],
   MESH_VISIBLE = 3405944500,
   LAYER_VISIBLE = 711242136,
@@ -131,7 +127,6 @@ local furor_hud = {
   clock = 0,
   dt = 1 / 60,
   locators = nil, locators_tick = -1,
-  button_was = false,
   PAINT = "VictoryRoadDeluxe.furor_hud",       -- the id of the atlases' waits (VRFW.paint.texture)
   texture_asked = false,                      -- True once the furor atlases were requested.
   logged = {},
@@ -184,25 +179,6 @@ function Hud.Value(side)
     return nil
   end
   return math.max(0, math.min(1, ratio)), phase == 1, full == 1
-end
-
--- Reads the furor button.
-function Hud.Button()
-  if type(funcLuaCommand) ~= "function" then
-    return
-  end
-  local down = false
-  for _, ctrl in ipairs(VictoryRoadDeluxe.Furor.hud.CTRLS) do
-    local on = VRFW.host.command(furor_hud.CHECK_INPUT, ctrl, VictoryRoadDeluxe.Furor.hud.BUTTON)
-    if on == true then
-      down = true
-    end
-  end
-  if down and not furor_hud.button_was then
-    local started = VRFW.host.command(VictoryRoadDeluxe.Furor.hud.START, VictoryRoadDeluxe.Furor.hud.KEY, -1)
-    Hud.Log("button", started == true and "phase started" or "not full")
-  end
-  furor_hud.button_was = down
 end
 
 function Hud.Global(layer, index, node)
@@ -661,9 +637,6 @@ function Hud.Step()
       any = true
       for slot, look in pairs(Hud.Looks(side, Hud.Drawn(side, ratio), phase, full)) do
         looks[slot] = look
-      end
-      if side == 0 then
-        Hud.Button()
       end
     end
   end

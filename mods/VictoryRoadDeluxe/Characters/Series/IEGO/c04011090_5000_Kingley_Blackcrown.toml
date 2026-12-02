@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04011090_5000"  # Kingley Blackcrown
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-  { move = 0x7BC5D9F0, level = 48 },                        # Rotary Sander
-  { move = 0xA7157B91, level = 57 },                        # Power Shield
-]
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00830 = 19  # Power Spike
+whk01060 = 48  # Rotary Sander
+whk00020 = 57  # Power Shield
 
 [[edit.cards]]
-id = 0x158B5ACD  # GK/MF · fire
+id = "c04011090_5000"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 204, technique = 193, pressure = 216, physical = 231, intelligence = 204, agility = 220, freedom = 343 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011090_5000"
+head = "_face/04_GO1/c04011090/c04011090.g4tx"
+hair = "#3E3B3E"
+face = "#C9956B"
+iris = "#C56B80"
+skin = "#C9956B"

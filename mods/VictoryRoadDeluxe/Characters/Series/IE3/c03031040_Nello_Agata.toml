@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031040"  # Nello Agata
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x322F0C40, level = 15 },                        # Spider Web
-  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
-  { move = 0x3BF45E9A, level = 58 },                        # Triple Boost
-]
+id = "nello_agata"  # Nello Agata
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whd00060 = 15  # Spider Web
+whs00770 = 30  # Twin Boost F
+whs00870 = 58  # Triple Boost
 
 [[edit.cards]]
-id = 0x25A137FB  # DF/FW · mountain
+id = "c03031040"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 95, control = 188, technique = 163, pressure = 238, physical = 215, intelligence = 235, agility = 236, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Veio de ágata[C]\\nPor cada colega «Fera» em ca
 description.ja = "[CPASSIVE01]瑪瑙の鉱脈[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]玛瑙矿脉[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]瑪瑙礦脈[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031040"
+head = "_face/03_IE3/c03031040/c03031040.g4tx"
+hair = "#5B5249"
+face = "#FABB74"
+iris = "#000000"
+skin = "#FABB74"

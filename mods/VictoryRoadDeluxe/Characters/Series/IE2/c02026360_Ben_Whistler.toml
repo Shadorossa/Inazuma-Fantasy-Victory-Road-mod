@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026360"  # Ben Whistler
-moves = [
-  { move = 0x33ED6677, level = 16 },                        # Doppelganger
-  { move = 0x3EC287DE, level = 24 },                        # Bubble Gum
-  { move = 0x322F0C40, level = 31 },                        # Spider Web
-  { move = 0x427719AC, level = 47 },                        # Gale Dash
-]
+id = "ben_whistler"  # Ben Whistler
+
+[edit.moves]
+whd00160 = 16  # Doppelganger
+who00320 = 24  # Bubble Gum
+whd00060 = 31  # Spider Web
+who00270 = 47  # Gale Dash
 
 [[edit.cards]]
-id = 0x1311F19D  # DF/MF · mountain
+id = "c02026360"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira do planalto[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]台地の塹壕[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]高原战壕[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]高原戰壕[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026360"
+head = "_face/02_IE2/c02026360/c02026360.g4tx"
+hair = "#5F5C31"
+face = "#FFDDAC"
+iris = "#000000"
+skin = "#FFDDAC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731020"  # Claudette Clackenoff
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0x4741C0E8, level = 30 },                        # Steeple Shot
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "claudette_clackenoff"  # Claudette Clackenoff
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whs01530 = 20  # Warhead
+whs00920 = 30  # Steeple Shot
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x35CBB172  # FW/DF · fire
+id = "c11731020"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pancada de pratos[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]シンバルの一撃[C]\\n[CPASSIVE01]吹奏楽部[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]铙钹一击[C]\\n[CPASSIVE01]管乐社[C]的队友进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鐃鈸一擊[C]\\n[CPASSIVE01]管樂社[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731020"
+head = "_face/11_VICTORY/c11731020/c11731020.g4tx"
+hair = "#D3A898"
+face = "#FEDACA"
+iris = "#292929"
+skin = "#FFDACA"

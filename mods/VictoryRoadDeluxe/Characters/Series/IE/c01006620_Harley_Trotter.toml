@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006620"  # Harley Trotter
-moves = [
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x4D1E465C, level = 34 },                        # Fake Bomber
-  { move = 0x71831119, level = 50 },                        # Foul Offence 2
-]
+id = "harley_trotter"  # Harley Trotter
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00070 = 30  # Scorching Tackle
+whd00330 = 34  # Fake Bomber
+who00350 = 50  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x3A9EBF8F  # FW/MF · fire
+id = "c01006620"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Disparo audaz[C]\\nPor cada colega «Ilusionista»
 description.ja = "[CPASSIVE01]果敢なシュート[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]果敢射门[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]果敢射門[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006620"
+head = "_face/01_IE1/c01006620/c01006620.g4tx"
+hair = "#589864"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

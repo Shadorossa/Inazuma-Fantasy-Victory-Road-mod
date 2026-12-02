@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025490"  # Ryan O'Laugh
-moves = [
-  { move = 0x3C843987, level = 17 },                        # Flurry Dash
-  { move = 0xB633C4E1, level = 22 },                        # Photon Crash
-  { move = 0x7B64F3D2, level = 37 },                        # Hawk Shot
-  { move = 0x1FC99D68, level = 53 },                        # Snow Angel
-]
+id = "ryan_o_laugh"  # Ryan O'Laugh
+
+[edit.moves]
+who00020 = 17  # Flurry Dash
+whd00290 = 22  # Photon Crash
+whs00100 = 37  # Hawk Shot
+whd00550 = 53  # Snow Angel
 
 [[edit.cards]]
-id = 0x83735439  # DF/MF · wind
+id = "c02025490"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dique ligeiro[C]\\nPor cada colega com uma supert�
 description.ja = "[CPASSIVE01]軽やかな堤防[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]轻盈堤坝[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]輕盈堤壩[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025490"
+head = "_face/02_IE2/c02025490/c02025490.g4tx"
+hair = "#516F7A"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

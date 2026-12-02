@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020140"  # Hortensia Raintree
-moves = [
-  { move = 0xAF28F5A0, level = 13 },                        # The Tower
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "hortensia_raintree"  # Hortensia Raintree
+
+[edit.moves]
+whd00280 = 13  # The Tower
+whd00390 = 30  # Double Cyclone
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xFA8A02AE  # DF/MF · wind
+id = "c11020140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torre de vigia[C]\\nCom um adversário de [CPASSIV
 description.ja = "[CPASSIVE01]監視塔[C]\\n[CPASSIVE01]帝国学園[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]瞭望塔[C]\\n场上有[CPASSIVE01]帝国[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]瞭望塔[C]\\n場上有[CPASSIVE01]帝國[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020140"
+head = "_face/11_VICTORY/c11020140/c11020140.g4tx"
+hair = "#2D3D51"
+face = "#FED5B9"
+iris = "#73B3E3"
+skin = "#FED5B9"

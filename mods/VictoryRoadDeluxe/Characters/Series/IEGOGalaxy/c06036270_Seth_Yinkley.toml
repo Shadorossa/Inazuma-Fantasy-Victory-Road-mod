@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036270"  # Seth Yinkley
+id = "seth_yinkley"  # Seth Yinkley
 moves = [
-  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
-  { move = 0x9349F1DA, level = 16 },                        # Zephyr Shot
-  { move = 0xB3CA3CB6, level = 30 },                        # Parkour Power
-  { move = 0xB37CD264, level = 40 },                        # Am-Bush
+  { move = "whs01610", level = 1 },                         # Sonic Shot
+  { move = "whs01460", level = 16 },                        # Zephyr Shot
+  { move = "whs02440", level = 30 },                        # Parkour Power
+  { move = "whd00590", level = 40 },                        # Am-Bush
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x894A4F97, level = 20 },                        # wso000430
+  { move = "wso000430", level = 20 },                        # wso000430
 ]
 
 [[edit.cards]]
-id = 0xC2E7A748  # FW/DF · wind
+id = "c06036270"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 250, technique = 236, pressure = 185, physical = 144, intelligence = 189, agility = 215, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036270"
+head = "_face/06_GO3/c06036270/c06036270.g4tx"
+hair = "#3D72B4"
+face = "#B7DCE5"
+iris = "#5A8784"
+skin = "#B7DCE5"

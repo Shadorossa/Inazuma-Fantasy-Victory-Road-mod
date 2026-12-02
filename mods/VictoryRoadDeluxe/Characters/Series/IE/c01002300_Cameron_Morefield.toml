@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002300"  # Cameron Morefield
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x79224D8B, level = 1 },                         # Freeze Shot
-  { move = 0x34256515, level = 28 },                        # Dynamite Shot
-  { move = 0x3F00EDE9, level = 49 },                        # Dash Storm
-]
+id = "cameron_morefield"  # Cameron Morefield
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+whs00200 = 1  # Freeze Shot
+whs00170 = 28  # Dynamite Shot
+who00220 = 49  # Dash Storm
 
 [[edit.cards]]
-id = 0x810188B1  # MF/FW · wind
+id = "c01002300"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 252, technique = 263, pressure = 165, physical = 162, intelligence = 215, agility = 165, freedom = 259 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Dinamite à distância[C]\\nPor cada colega «Canh
 description.ja = "[CPASSIVE01]遠距離ダイナマイト[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]远程炸药[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]遠程炸藥[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002300"
+head = "_face/01_IE1/c01002300/c01002300.g4tx"
+hair = "#B39074"
+face = "#E9AF6F"
+iris = "#9F4F36"
+skin = "#EEAD6C"

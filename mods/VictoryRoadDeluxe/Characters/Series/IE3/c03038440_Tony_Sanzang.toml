@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038440"  # Tony Sanzang
-moves = [
-  { move = 0xC13F00CC, level = 8 },                         # Flower Power
-  { move = 0x8B31808E, level = 13 },                        # Wormhole
-  { move = 0x615A3CDF, level = 51 },                        # Bounce Handler
-  { move = 0x9B3048AB, level = 53 },                        # Shadow Catch
-]
+id = "tony_sanzang"  # Tony Sanzang
+
+[edit.moves]
+whk00360 = 8  # Flower Power
+whk00410 = 13  # Wormhole
+whk01270 = 51  # Bounce Handler
+whk00800 = 53  # Shadow Catch
 
 [[edit.cards]]
-id = 0x5FA0D0AD  # GK/DF · forest
+id = "c03038440"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 207, technique = 188, pressure = 213, physical = 211, intelligence = 205, agility = 259, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Couraça da folhagem[C]\\nQuando um colega «Capit
 description.ja = "[CPASSIVE01]木の葉の鎧[C]\\n「キャプテン」の味方のブロック成功時：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]树叶之铠甲[C]\\n「队长」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]樹葉之鎧甲[C]\\n「隊長」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038440"
+head = "_face/03_IE3/c03038440/c03038440.g4tx"
+hair = "#983E5A"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

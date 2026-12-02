@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027640"  # Callum Biddy
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x33ED6677, level = 16 },                        # Doppelganger
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "callum_biddy"  # Callum Biddy
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whd00160 = 16  # Doppelganger
+who00140 = 25  # Bewildered
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x9F503691  # MF/GK · mountain
+id = "c02027640"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 301, technique = 316, pressure = 154, physical = 146, intelligence = 225, agility = 139, freedom = 408 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso da bancada[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]スタンドの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027640"
+head = "_face/02_IE2/c02027640/c02027640.g4tx"
+hair = "#ABC3BF"
+face = "#AC8C75"
+iris = "#570107"
+skin = "#AC8C75"

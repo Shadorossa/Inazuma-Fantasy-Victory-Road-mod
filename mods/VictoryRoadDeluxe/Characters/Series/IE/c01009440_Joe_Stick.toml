@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009440"  # Joe Stick
-moves = [
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x520F1E48, level = 19 },                        # Psycho Shot
-  { move = 0x6ADE9E01, level = 27 },                        # Illusory Ball
-  { move = 0x0D368F6B, level = 42 },                        # Heaven's Time
-]
+id = "joe_stick"  # Joe Stick
+
+[edit.moves]
+whd00140 = 15  # Defence Scan
+whs00230 = 19  # Psycho Shot
+who00040 = 27  # Illusory Ball
+who00200 = 42  # Heaven's Time
 
 [[edit.cards]]
-id = 0x3723DC31  # MF/DF · fire
+id = "c01009440"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Orgulho firme[C]\\nSe estiver a perder:\\ntécnica
 description.ja = "[CPASSIVE01]揺るぎない誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚定骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅定驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009440"
+head = "_face/01_IE1/c01009440/c01009440.g4tx"
+hair = "#376F4A"
+face = "#E9B06D"
+iris = "#00050C"
+skin = "#E7B06F"

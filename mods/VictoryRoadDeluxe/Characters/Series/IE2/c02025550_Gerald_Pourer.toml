@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025550"  # Gerald Pourer
-moves = [
-  { move = 0x6ADE9E01, level = 19 },                        # Illusory Ball
-  { move = 0x7EEA4EE9, level = 25 },                        # Blade Attack
-  { move = 0x18019E0A, level = 37 },                        # Double Grenade
-  { move = 0x232D05EC, level = 37 },                        # Tiger Drive
-]
+id = "gerald_pourer"  # Gerald Pourer
+
+[edit.moves]
+who00040 = 19  # Illusory Ball
+whd00210 = 25  # Blade Attack
+whs00540 = 37  # Double Grenade
+whs00960 = 37  # Tiger Drive
 
 [[edit.cards]]
-id = 0x2E047102  # MF/FW · fire
+id = "c02025550"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 203, technique = 165, pressure = 211, physical = 225, intelligence = 185, agility = 196, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bússola da fogueira[C]\\nQuando um colega da sua 
 description.ja = "[CPASSIVE01]焚き火の羅針盤[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]篝火罗盘[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]篝火羅盤[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025550"
+head = "_face/02_IE2/c02025550/c02025550.g4tx"
+hair = "#9F1A1A"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C6956B"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # B108BA00 ギルグローブ, Chrono Stone/Galaxy
+id = "gihl_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9533355"
+icon_png = "eq_mi9533355_Gihl_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Gir"
+name.en = "Gihl gloves"
+name.fr = "Gants Gihl"
+name.de = "Gihl-Handschuhe"
+name.it = "Guanti Ghir"
+name.pt = "Luvas do Time Gihl"
+name.ja = "ギルグローブ"
+name.zh_hans = "基尔队手套"
+name.zh_hant = "基爾隊手套"
+description.es = "Los guantes del Gir satisfarán tu sed de\nconocimiento sobre fútbol y mucho más."
+description.en = "Gihl's gloves will satisfy your thirst for\nthe knowledge of football and mankind."
+description.fr = "Les gants de Gihl satisferont votre soif\nde savoir sur le football et l'humanité."
+description.de = "Für Wissensdurstige: Gihls Handschuhe\ntriefen nur so vor Fußball-Know-how."
+description.it = "I guanti del Team Ghir soddisferanno la\nsete di conoscenza del calcio e dell'uomo."
+description.pt = "As luvas do Gihl saciam a tua sede de\nconhecimento sobre futebol e a humanidade."
+description.ja = "ギルのグローブは、サッカーと\n人類の知識への渇きを満たす。"
+description.zh_hans = "吉尔的手套，\n能满足对足球与人类知识的渴望。"
+description.zh_hant = "吉爾的手套，\n能滿足對足球與人類知識的渴望。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 1.0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.gihl_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.gihl_gloves"
+price = 1
+currency = "tk_bb000001"

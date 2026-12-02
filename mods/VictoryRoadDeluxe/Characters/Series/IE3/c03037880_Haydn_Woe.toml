@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037880"  # Haydn Woe
-moves = [
-  { move = 0x5643C944, level = 11 },                        # Killer Slide
-  { move = 0x0F703132, level = 22 },                        # Black Magic
-  { move = 0x18C035B4, level = 24 },                        # Ghost Pull
-  { move = 0x49529150, level = 49 },                        # Snake Shot
-]
+id = "haydn_woe"  # Haydn Woe
+
+[edit.moves]
+whd00020 = 11  # Killer Slide
+who00100 = 22  # Black Magic
+whd00150 = 24  # Ghost Pull
+whs00120 = 49  # Snake Shot
 
 [[edit.cards]]
-id = 0xA26C7693  # MF/DF · forest
+id = "c03037880"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 271, technique = 247, pressure = 153, physical = 212, intelligence = 178, agility = 201, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passada da floresta[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]森の大股[C]\\n「ストライカー」の味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之大步[C]\\n「射手」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之大步[C]\\n「射手」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037880"
+head = "_face/03_IE3/c03037880/c03037880.g4tx"
+hair = "#23738A"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

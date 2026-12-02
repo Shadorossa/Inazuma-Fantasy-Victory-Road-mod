@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011830"  # Ollie Impix
-moves = [
-  { move = 0x822B79EA, level = 3 },                         # Somersault Stamp
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0x4B3099D5, level = 20 },                        # Stomper Stopper
-  { move = 0xA7157B91, level = 41 },                        # Power Shield
-]
+id = "ollie_impix"  # Ollie Impix
+
+[edit.moves]
+whk00810 = 3  # Somersault Stamp
+whk00780 = 19  # Whip Crack
+whk00990 = 20  # Stomper Stopper
+whk00020 = 41  # Power Shield
 
 [[edit.cards]]
-id = 0xDB949D6A  # GK/MF · mountain
+id = "c04011830"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 193, technique = 161, pressure = 193, physical = 263, intelligence = 165, agility = 263, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ajuda na defesa[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]守備の助け[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守支援[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守支援[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011830"
+head = "_face/04_GO1/c04011830/c04011830.g4tx"
+hair = "#DCBC69"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

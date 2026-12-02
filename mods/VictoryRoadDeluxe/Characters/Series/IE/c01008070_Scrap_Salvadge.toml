@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008070"  # Scrap Salvadge
-moves = [
-  { move = 0xA7157B91, level = 10 },                        # Power Shield
-  { move = 0xC2BBD4A2, level = 16 },                        # Wild Claw
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0xA3980723, level = 55 },                        # Colosseum Guard
-]
+id = "scrap_salvadge"  # Scrap Salvadge
+
+[edit.moves]
+whk00020 = 10  # Power Shield
+whk00160 = 16  # Wild Claw
+whk00210 = 30  # Blazing Knuckle
+whk00620 = 55  # Colosseum Guard
 
 [[edit.cards]]
-id = 0xA3BB404B  # GK/DF · mountain
+id = "c01008070"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 204, technique = 170, pressure = 170, physical = 246, intelligence = 157, agility = 228, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte vigilante[C]\\nCom um colega guarda-redes
 description.ja = "[CPASSIVE01]警戒の砦[C]\\n山属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]警戒堡垒[C]\\n场上有山属性的门将的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]警戒堡壘[C]\\n場上有山屬性的門將的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008070"
+head = "_face/01_IE1/c01008070/c01008070.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

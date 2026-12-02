@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037860"  # Rio Shoring
-moves = [
-  { move = 0xC7A9BB3A, level = 14 },                        # Whirlwind Cut
-  { move = 0x520F1E48, level = 30 },                        # Psycho Shot
-  { move = 0x6633159F, level = 49 },                        # Gravitation
-  { move = 0xC42D6F54, level = 59 },                        # Aikido
-]
+id = "rio_shoring"  # Rio Shoring
+
+[edit.moves]
+who00180 = 14  # Whirlwind Cut
+whs00230 = 30  # Psycho Shot
+whd00300 = 49  # Gravitation
+who00380 = 59  # Aikido
 
 [[edit.cards]]
-id = 0x3CEF5B1D  # DF/MF · mountain
+id = "c03037860"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Eco da montanha[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]山のこだま[C]\\n自チームのDFのテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]山之回响[C]\\n己方后卫的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]山之迴響[C]\\n己方後衛的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037860"
+head = "_face/03_IE3/c03037860/c03037860.g4tx"
+hair = "#393935"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

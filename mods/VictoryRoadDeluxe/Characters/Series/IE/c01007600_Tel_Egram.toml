@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007600"  # Tel Egram
-moves = [
-  { move = 0x166B0073, level = 14 },                        # Super Armadillo
-  { move = 0x6B1CF436, level = 20 },                        # Bewildered
-  { move = 0x3069B219, level = 30 },                        # Super Sumo Stomp
-  { move = 0x316A7390, level = 74 },                        # Land Dragon
-]
+id = "tel_egram"  # Tel Egram
+
+[edit.moves]
+who00110 = 14  # Super Armadillo
+who00140 = 20  # Bewildered
+whd00360 = 30  # Super Sumo Stomp
+whs00670 = 74  # Land Dragon
 
 [[edit.cards]]
-id = 0xB014BA68  # MF/DF · mountain
+id = "c01007600"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Entrega fina[C]\\nControlo [CPASSIVE01]+3%[C] para
 description.ja = "[CPASSIVE01]繊細なパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]细腻传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]細膩傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007600"
+head = "_face/01_IE1/c01007600/c01007600.g4tx"
+hair = "#B89B9D"
+face = "#E7B16B"
+iris = "#000000"
+skin = "#E7B16B"

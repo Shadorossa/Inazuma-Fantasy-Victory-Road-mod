@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03030080"  # Camellia Travis
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x7EEA4EE9, level = 16 },                        # Blade Attack
-  { move = 0x4890FB67, level = 23 },                        # Twin Boost
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-]
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00210 = 16  # Blade Attack
+whs00020 = 23  # Twin Boost
+whd00660 = 38  # Rolling Slide
 
 [[edit.cards]]
-id = 0x31A81F92  # DF/MF · forest
+id = "c03030080"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 200, technique = 212, pressure = 259, physical = 207, intelligence = 312, agility = 200, freedom = 267 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Passo do sol[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]太陽のステップ[C]\\n[CPASSIVE01]イナズマジャパン[C]の味方がボール保持中：\\nアジリティ[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]太阳步[C]\\n[CPASSIVE01]闪电日本[C]的队友持球时：敏捷[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]太陽步[C]\\n[CPASSIVE01]閃電日本[C]的隊友持球時：敏捷[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030080"
+head = "_face/03_IE3/c03030080/c03030080.g4tx"
+hair = "#87708D"
+face = "#FECEB0"
+iris = "#304258"
+skin = "#FFCEB0"

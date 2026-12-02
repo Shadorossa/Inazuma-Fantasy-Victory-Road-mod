@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130030"  # Leo Segarra
-moves = [
-  { move = 0x3F8BFBBA, level = 13 },                        # Double-Trouble
-  { move = 0x65766A4F, level = 20 },                        # Meteor Blade
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0xB7300568, level = 38 },                        # Double Tornado
-]
+id = "leo_segarra"  # Leo Segarra
+
+[edit.moves]
+whs03160 = 13  # Double-Trouble
+whs00510 = 20  # Meteor Blade
+who00130 = 30  # Attack Scan
+whs00780 = 38  # Double Tornado
 
 [[edit.cards]]
-id = 0xED4F31EF  # FW/GK · fire
+id = "c07130030"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 332, control = 244, technique = 243, pressure = 201, physical = 182, intelligence = 224, agility = 182, freedom = 251 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Problemas a dobrar[C]\\nCom um colega com [CR]Esc�
 description.ja = "[CPASSIVE01]ダブルトラブル[C]\\n[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]双重麻烦[C]\\n场上有持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]雙重麻煩[C]\\n場上有持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130030"
+head = "_face/07_ARES/c07130030/c07130030.g4tx"
+hair = "#DC572E"
+face = "#FDC7A1"
+iris = "#C19721"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025750"  # Mia Pitchford
-moves = [
-  { move = 0x33ED6677, level = 15 },                        # Doppelganger
-  { move = 0x2B343D01, level = 27 },                        # Cyclone
-  { move = 0x6B1CF436, level = 30 },                        # Bewildered
-  { move = 0x4C1D87D5, level = 37 },                        # Bed of Roses
-]
+id = "mia_pitchford"  # Mia Pitchford
+
+[edit.moves]
+whd00160 = 15  # Doppelganger
+whd00070 = 27  # Cyclone
+who00140 = 30  # Bewildered
+whs00620 = 37  # Bed of Roses
 
 [[edit.cards]]
-id = 0x2D80A56C  # DF/MF · wind
+id = "c02025750"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 173, technique = 155, pressure = 247, physical = 254, intelligence = 244, agility = 220, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Retaguarda ligeira[C]\\nQuando um adversário «Il
 description.ja = "[CPASSIVE01]軽やかな後衛[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈后卫[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈後衛[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025750"
+head = "_face/02_IE2/c02025750/c02025750.g4tx"
+hair = "#803E79"
+face = "#FABC71"
+iris = "#52965D"
+skin = "#FABC71"

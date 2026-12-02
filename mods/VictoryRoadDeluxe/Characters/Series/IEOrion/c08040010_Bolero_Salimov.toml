@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040010"  # Bolero Salimov
-moves = [
-  { move = 0x66539403, level = 13 },                        # Behind Bars
-  { move = 0xD9E65BBA, level = 20 },                        # Aurora Curtain
-  { move = 0x822B79EA, level = 30 },                        # Somersault Stamp
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "bolero_salimov"  # Bolero Salimov
+
+[edit.moves]
+whk01670 = 13  # Behind Bars
+whk00270 = 20  # Aurora Curtain
+whk00810 = 30  # Somersault Stamp
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x504D2C31  # GK/MF · forest
+id = "c08040010"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Compasso de três[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]三拍子[C]\\nピッチ上の[CPASSIVE01]エターナルダンサーズ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三拍子[C]\\n场上每有1名[CPASSIVE01]永恒舞者[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三拍子[C]\\n場上每有1名[CPASSIVE01]永恆舞者[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040010"
+head = "_face/08_ORION/c08040010/c08040010.g4tx"
+hair = "#D8788A"
+face = "#E4A77B"
+iris = "#BC6341"
+skin = "#E4A77B"

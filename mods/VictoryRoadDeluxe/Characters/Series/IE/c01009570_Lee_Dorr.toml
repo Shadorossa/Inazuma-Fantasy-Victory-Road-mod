@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009570"  # Lee Dorr
-moves = [
-  { move = 0x44E1A25A, level = 13 },                        # Pressure Punch
-  { move = 0xBFCC20E7, level = 18 },                        # Wood Chopper
-  { move = 0x8FBCFC3C, level = 33 },                        # Blazing Knuckle
-  { move = 0xEA12530F, level = 47 },                        # Double Rocket
-]
+id = "lee_dorr"  # Lee Dorr
+
+[edit.moves]
+whk00090 = 13  # Pressure Punch
+whk00130 = 18  # Wood Chopper
+whk00210 = 33  # Blazing Knuckle
+whk00350 = 47  # Double Rocket
 
 [[edit.cards]]
-id = 0x1DCCE5C5  # GK/DF · fire
+id = "c01009570"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 228, technique = 189, pressure = 180, physical = 207, intelligence = 166, agility = 208, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça firme de fogo[C]\\nPor cada colega da sua
 description.ja = "[CPASSIVE01]炎の揺るぎない鎧[C]\\nピッチ上の同じシリーズの味方1人につき：\\n獲得テンション[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之坚定铠甲[C]\\n场上每有1名同系列的队友：获得的气势[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之堅定鎧甲[C]\\n場上每有1名同系列的隊友：獲得的氣勢[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009570"
+head = "_face/01_IE1/c01009570/c01009570.g4tx"
+hair = "#B89B9D"
+face = "#F1CD99"
+iris = "#000000"
+skin = "#F1CD99"

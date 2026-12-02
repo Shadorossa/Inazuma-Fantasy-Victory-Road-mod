@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060070"  # Toyo Yamanouchi
-moves = [
-  { move = 0x6588D533, level = 13 },                        # Niagara Falls
-  { move = 0x3D794772, level = 20 },                        # Deep Diver
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "toyo_yamanouchi"  # Toyo Yamanouchi
+
+[edit.moves]
+who10060 = 13  # Niagara Falls
+whd10040 = 20  # Deep Diver
+who00080 = 30  # Zigzag Spark
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x25E59D9A  # MF/GK · mountain
+id = "c11060070"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 236, technique = 261, pressure = 216, physical = 215, intelligence = 251, agility = 176, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Transbordamento Contido[C]\\nPor cada aliado defes
 description.ja = "[CPASSIVE01]抑え込まれた氾濫[C]\\nピッチ上のDFの[CPASSIVE01]東風異国館[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]被遏制的泛滥[C]\\n场上每有1名后卫的[CPASSIVE01]东风异国馆[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]被遏制的氾濫[C]\\n場上每有1名後衛的[CPASSIVE01]東風異國館[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060070"
+head = "_face/11_VICTORY/c11060070/c11060070.g4tx"
+hair = "#32152E"
+face = "#FEE0D6"
+iris = "#565E49"
+skin = "#FDDFD5"

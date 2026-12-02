@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031650"  # Marco Maserati
-moves = [
-  { move = 0x31ABD82E, level = 1 },                         # Circus Block
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x47380F29, level = 57 },                        # Echo Ball
-]
+id = "marco_maserati"  # Marco Maserati
+
+[edit.moves]
+whd00260 = 1  # Circus Block
+who00230 = 1  # Moonsault
+who00630 = 20  # Ultra Moon
+who00570 = 57  # Echo Ball
 
 [[edit.cards]]
-id = 0x38377A08  # DF/MF · mountain
+id = "c03031650"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 201, technique = 215, pressure = 243, physical = 265, intelligence = 304, agility = 208, freedom = 209 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Motor de corrida[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]レーシングエンジン[C]\\n[CPASSIVE01]オルフェウス[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]赛车引擎[C]\\n所有[CPASSIVE01]吟游诗人[C]的队友的移动速度[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]賽車引擎[C]\\n所有[CPASSIVE01]吟遊詩人[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031650"
+head = "_face/03_IE3/c03031650/c03031650.g4tx"
+hair = "#964C55"
+face = "#FFE0B3"
+iris = "#677123"
+skin = "#FFE0B3"

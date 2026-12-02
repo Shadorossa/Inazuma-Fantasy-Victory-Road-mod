@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031210"  # Jorge Ortega
-moves = [
-  { move = 0xBA833662, level = 1 },                         # Million Hands
-  { move = 0x132416F6, level = 40 },                        # Dog Run
-  { move = 0xC5B27C7E, level = 58 },                        # Storm Rider
-  { move = 0xBD8A9EBE, level = 65 },                        # Infinite Wall
-]
+id = "jorge_ortega"  # Jorge Ortega
 VRFW.MoveGrades = [
   { Move = 0xBA833662, Grade = 1 },                         # Million Hands
 ]
 
+[edit.moves]
+whk00630 = 1  # Million Hands
+who00610 = 40  # Dog Run
+whk00560 = 58  # Storm Rider
+whk00230 = 65  # Infinite Wall
+
 [[edit.cards]]
-id = 0x5B5217D0  # GK/MF · fire
+id = "c03031210"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 177, technique = 155, pressure = 279, physical = 230, intelligence = 224, agility = 269, freedom = 242 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Mil mãos do Império[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]帝国の千手[C]\\nピッチ上の[CPASSIVE01]ジ・エンパイア[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]帝国千手[C]\\n场上每有1名[CPASSIVE01]南美王者[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]帝國千手[C]\\n場上每有1名[CPASSIVE01]南美王者[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031210"
+head = "_face/03_IE3/c03031210/c03031210.g4tx"
+hair = "#306977"
+face = "#BC9349"
+iris = "#000000"
+skin = "#BC9349"

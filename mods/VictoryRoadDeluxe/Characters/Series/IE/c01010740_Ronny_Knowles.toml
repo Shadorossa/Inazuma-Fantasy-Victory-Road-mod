@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010740"  # Ronny Knowles
-moves = [
-  { move = 0x33ED6677, level = 15 },                        # Doppelganger
-  { move = 0x261BDCA8, level = 22 },                        # Moonsault
-  { move = 0x00196EC2, level = 33 },                        # Earthquake
-  { move = 0x67F17FA8, level = 56 },                        # Mega Quake
-]
+id = "ronny_knowles"  # Ronny Knowles
+
+[edit.moves]
+whd00160 = 15  # Doppelganger
+who00230 = 22  # Moonsault
+whd00040 = 33  # Earthquake
+whd00200 = 56  # Mega Quake
 
 [[edit.cards]]
-id = 0x750D0452  # DF/MF · forest
+id = "c01010740"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte sólido da floresta[C]\\nPor cada colega 
 description.ja = "[CPASSIVE01]森の堅固な砦[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之坚实堡垒[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之堅實堡壘[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010740"
+head = "_face/01_IE1/c01010740/c01010740.g4tx"
+hair = "#83675B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

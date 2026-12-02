@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020250"  # Tasuke
-moves = [
-  { move = 0x141046AB, level = 2 },                         # Overnight Fortress
-  { move = 0x6B1CF436, level = 22 },                        # Bewildered
-  { move = 0x2354CA2D, level = 36 },                        # Wind God's Dance
-  { move = 0xDD0BA694, level = 53 },                        # Okehazama Ravine
-]
+id = "tasuke"  # Tasuke
+
+[edit.moves]
+whd01080 = 2  # Overnight Fortress
+who00140 = 22  # Bewildered
+who00530 = 36  # Wind God's Dance
+whd01100 = 53  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0xD932A93B  # DF/MF · forest
+id = "c05020250"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo da aldeia[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]村の盾[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]村庄之盾[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]村莊之盾[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020250"
+head = "_face/05_GO2/c05020250/c05020250.g4tx"
+hair = "#483B35"
+face = "#FECA88"
+iris = "#1D1D1D"
+skin = "#FFCA88"

@@ -1,66 +1,66 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003500"  # Bailong
 
 [[edit.cards]]
-id = 0x6F08BCC1  # FW/MF · wind
+id = "c04003500"  # FW/MF · wind
 moves = [
-    { move = 0x89D614F5, level = 12 },                      # White Hurricane
-    { move = 0x3297683F, level = 26 },                      # Warp Step
-    { move = 0x1C097E46, level = 45 },                      # Dragon Drive
-    { move = 0x0E4E083A, level = 67 },                      # Zero Magnum
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x9908EC5F, level = 20 },                      # wks00290
+    { move = "wks00290", level = 20 },                      # wks00290
   ]
 growth = "normal"
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 209 }
 cells = { rogue_rarity = 5 }
 
 [[edit.cards]]
-id = 0xD1B08725  # special card, list of card 0x6F08BCC1
+id = "c04003500@hero7"  # special card, list of card 0x6F08BCC1
 moves = [
-    { move = 0x89D614F5, level = 12 },                      # White Hurricane
-    { move = 0x3297683F, level = 26 },                      # Warp Step
-    { move = 0x1C097E46, level = 45 },                      # Dragon Drive
-    { move = 0x0E4E083A, level = 67 },                      # Zero Magnum
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x9908EC5F, level = 43 },                      # wks00290
+    { move = "wks00290", level = 43 },                      # wks00290
   ]
 
 [[edit.cards]]
-id = 0xF87833D7  # special card, list of card 0x6F08BCC1
+id = "c04003500@hero5"  # special card, list of card 0x6F08BCC1
 moves = [
-    { move = 0x89D614F5, level = 12 },                      # White Hurricane
-    { move = 0x3297683F, level = 26 },                      # Warp Step
-    { move = 0x1C097E46, level = 45 },                      # Dragon Drive
-    { move = 0x0E4E083A, level = 67 },                      # Zero Magnum
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x9908EC5F, level = 43 },                      # wks00290
+    { move = "wks00290", level = 43 },                      # wks00290
   ]
 
 [[edit.cards]]
-id = 0xE39C587C  # special card, list of card 0x6F08BCC1
+id = "c04003500@fabled"  # special card, list of card 0x6F08BCC1
 moves = [
-    { move = 0x89D614F5, level = 12 },                      # White Hurricane
-    { move = 0x3297683F, level = 26 },                      # Warp Step
-    { move = 0x1C097E46, level = 45 },                      # Dragon Drive
-    { move = 0x0E4E083A, level = 67 },                      # Zero Magnum
+    { move = "whs01670", level = 12 },                      # White Hurricane
+    { move = "who00820", level = 26 },                      # Warp Step
+    { move = "whs01990", level = 45 },                      # Dragon Drive
+    { move = "whs01680", level = 67 },                      # Zero Magnum
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x9908EC5F, level = 43 },                      # wks00290
+    { move = "wks00290", level = 43 },                      # wks00290
   ]
 
 [[edit.embed]]
@@ -117,3 +117,15 @@ description.pt = "[CPASSIVE01]Dragão branco[C]\\nPoder de [CR]Furacão Reluzent
 description.ja = "[CPASSIVE01]白き竜[C]\\nチーム全員の[CR]ホワイトハリケーン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]白龙[C]\\n全队[CR]纯白飓风[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]白龍[C]\\n全隊[CR]純白颶風[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003500"
+head = "_face/04_GO1/c04003500/c04003500.g4tx"
+hair = "#F1EFE3"
+face = "#F8C79C"
+iris = "#954743"
+skin = "#F8C79C"

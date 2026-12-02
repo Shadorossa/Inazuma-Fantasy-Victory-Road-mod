@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026620"  # Bruce Barkley
-moves = [
-  { move = 0xAB6422AC, level = 16 },                        # Phantom Shot
-  { move = 0x6C6C932B, level = 16 },                        # Megaton Head
-  { move = 0x1A472053, level = 36 },                        # Double Wrath Shot
-  { move = 0x04941270, level = 64 },                        # Vac Attack
-]
+id = "bruce_barkley"  # Bruce Barkley
+
+[edit.moves]
+whs00090 = 16  # Phantom Shot
+whs00910 = 16  # Megaton Head
+whs00640 = 36  # Double Wrath Shot
+whd00640 = 64  # Vac Attack
 
 [[edit.cards]]
-id = 0x71B6F672  # FW/DF · fire
+id = "c02026620"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca flamejante[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]眩い火花[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]崭新火花[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]嶄新火花[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026620"
+head = "_face/02_IE2/c02026620/c02026620.g4tx"
+hair = "#B14747"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

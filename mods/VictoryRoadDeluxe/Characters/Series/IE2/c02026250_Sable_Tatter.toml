@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026250"  # Sable Tatter
-moves = [
-  { move = 0x574008CD, level = 26 },                        # Kung Fu Fighting
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0x36A270F2, level = 42 },                        # Rolling Slide
-  { move = 0xDD365E15, level = 53 },                        # Mole Shuffle
-]
+id = "sable_tatter"  # Sable Tatter
+
+[edit.moves]
+whs00530 = 26  # Kung Fu Fighting
+whs00300 = 30  # Shine Drive
+whd00660 = 42  # Rolling Slide
+who00390 = 53  # Mole Shuffle
 
 [[edit.cards]]
-id = 0x39FEC869  # FW/MF · fire
+id = "c02026250"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 269, technique = 219, pressure = 166, physical = 159, intelligence = 205, agility = 211, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão ardente[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]燃える閃光[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热闪光[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱閃光[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026250"
+head = "_face/02_IE2/c02026250/c02026250.g4tx"
+hair = "#5D453B"
+face = "#C9966B"
+iris = "#835921"
+skin = "#C9966B"

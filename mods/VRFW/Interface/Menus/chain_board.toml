@@ -132,22 +132,28 @@ base = "savedata_management_menu"
 script = "screens/vrfw_chain_board_menu.lua"
 
 [VRFW.MenuScreen.rows]
+# Every instance below is created and set up at each opening, opened or not: the engine opens no menu past about 844 layer
+# instances (the anchor row never opens: nothing drawn, every input swallowed; 1 490 here failed on 2026-12-01 / 02, the
+# same screen at 795 opened), so the pools hold what the largest board needs (VRFW options.toml [defaults.team.chain]):
+# the tile layers (tile, emb, pside, ptop) and the links (rside, rtop, line) `max_tiles`, the match layers (tag, pill)
+# `max_match_tiles`, the orbs two per match; the screen reads each count back (CMND_GET_CREATE_LAYER_NUM) and the build
+# refuses a larger board (chain_layout `off_one_screen`, `over_pools`)
 layer = [
     { layer = "save01_01_list_attach_base", object = "vrfw_chain_rows" },
     { layer = "save01_02_list_item", count = 1 },
     { layer = "mainmenu90_00_background" },
     { layer = "vrfw_chain_back", object = "vrfw_chain_back", count = 1, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_chain_bg", object = "vrfw_chain_bg", count = 2, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_line", object = "vrfw_chain_line", count = 120, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_rside", object = "vrfw_chain_rside", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_rtop", object = "vrfw_chain_rtop", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_pside", object = "vrfw_chain_pside", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_ptop", object = "vrfw_chain_ptop", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_pill", object = "vrfw_chain_pill", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_orb", object = "vrfw_chain_orb", count = 120, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_tile", object = "vrfw_chain_tile", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_emb", object = "vrfw_chain_emb", count = 60, align = [1, 8], scale = 0.20000000298023224 },
-    { layer = "vrfw_chain_tag", object = "vrfw_chain_tag", count = 60, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_line", object = "vrfw_chain_line", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_rside", object = "vrfw_chain_rside", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_rtop", object = "vrfw_chain_rtop", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_pside", object = "vrfw_chain_pside", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_ptop", object = "vrfw_chain_ptop", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_pill", object = "vrfw_chain_pill", count = 40, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_orb", object = "vrfw_chain_orb", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_tile", object = "vrfw_chain_tile", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_emb", object = "vrfw_chain_emb", count = 80, align = [1, 8], scale = 0.20000000298023224 },
+    { layer = "vrfw_chain_tag", object = "vrfw_chain_tag", count = 40, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_chain_ui", object = "vrfw_chain_ui", count = 12, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_chain_helpwin", object = "vrfw_chain_helpwin", count = 1, align = [1, 8], scale = 0.20000000298023224 },
     { layer = "vrfw_chain_card", object = "vrfw_chain_card", count = 2, align = [1, 8], scale = 0.20000000298023224 },

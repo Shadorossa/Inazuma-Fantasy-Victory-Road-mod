@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023260"  # Kerry Bootgaiter
 birthday = { month = 12, day = 12 }
-moves = [
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x2A37FC88, level = 30 },                        # Revolution V
-  { move = 0x50880BAF, level = 35 },                        # Frozen Steal
-  { move = 0xC0A013E6, level = 55 },                        # Liar Shot
-]
+
+[edit.moves]
+whd00220 = 1  # About Face
+whs00560 = 30  # Revolution V
+whd00520 = 35  # Frozen Steal
+who00580 = 55  # Liar Shot
 
 [[edit.cards]]
-id = 0x250D6B98  # MF/DF · wind
+id = "c02023260"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Patim cortante[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]切り裂くスケート[C]\\n各ハーフの最後の3分の1：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]锋利冰刀[C]\\n每个半场的最后三分之一：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]鋒利冰刀[C]\\n每個半場的最後三分之一：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023260"
+head = "_face/02_IE2/c02023260/c02023260.g4tx"
+hair = "#AB7C41"
+face = "#FFE1B1"
+iris = "#7D3B00"
+skin = "#FFE1B1"

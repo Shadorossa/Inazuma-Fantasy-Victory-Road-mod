@@ -4,36 +4,26 @@ type = "VRFW.Image"
 # gallery art of the school, img_story_artwork_0010) and the icon (the retail school glyph icon_list_tab_town02) are
 # frozen assets built by research/scripts/title_entry_art_build.py (tools/BasicQOL/school_hub_title_frozen_assets.tsv).
 schema = 1
+atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
 id = "basicqol_school_hub_tile"
 size = [1084, 160]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_school_hub_btn_base_off"
-texture = "basicqol_school_hub_tile"
-x = 0
-y = 0
 size = [392, 160]
 recipe = "base_off"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_school_hub_btn_base_on"
-texture = "basicqol_school_hub_tile"
 x = 396
-y = 0
 size = [392, 160]
 recipe = "base_on"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/50_title/title00/title00_07/title00_07.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_school_hub_icon_btn"
-texture = "basicqol_school_hub_tile"
 x = 792
-y = 0
 png = "icon.png"
 
 # the background: the retail gallery art cut to 392 x 160 (research/scripts/title_entry_art_build.py)

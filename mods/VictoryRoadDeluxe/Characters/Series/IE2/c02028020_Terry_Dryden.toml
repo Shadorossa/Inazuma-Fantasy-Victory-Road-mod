@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028020"  # Terry Dryden
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0xB3BD79DA, level = 16 },                        # Patriot Shot
-  { move = 0x6ADE9E01, level = 28 },                        # Illusory Ball
-  { move = 0xC7A9BB3A, level = 36 },                        # Whirlwind Cut
-]
+id = "terry_dryden"  # Terry Dryden
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+whs00180 = 16  # Patriot Shot
+who00040 = 28  # Illusory Ball
+who00180 = 36  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x95E4FDF3  # MF/FW · fire
+id = "c02028020"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 257, technique = 219, pressure = 188, physical = 173, intelligence = 185, agility = 171, freedom = 417 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Turbilhão em brasa[C]\\nPor cada colega de Fogo e
 description.ja = "[CPASSIVE01]真っ赤なつむじ風[C]\\nピッチ上の火属性の味方1人につき：\\n[CR]カマイタチ[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽红旋风[C]\\n场上每有1名火属性的队友：[CR]镰鼬旋风[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾紅旋風[C]\\n場上每有1名火屬性的隊友：[CR]鐮鼬旋風[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028020"
+head = "_face/02_IE2/c02028020/c02028020.g4tx"
+hair = "#B16400"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

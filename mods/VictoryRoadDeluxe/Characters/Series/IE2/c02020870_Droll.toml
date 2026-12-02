@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02020870"  # Droll
-moves = [
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x0D368F6B, level = 65 },                        # Heaven's Time
-  { move = 0x1B854A64, level = 70 },                        # Cosmic Blast
-]
+id = "droll"  # Droll
+
+[edit.moves]
+who00470 = 1  # Water Veil
+whd00240 = 25  # Land of Ice
+who00200 = 65  # Heaven's Time
+whs00740 = 70  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x233470E1  # MF/DF · wind
+id = "c02020870"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 251, technique = 274, pressure = 204, physical = 182, intelligence = 250, agility = 182, freedom = 230 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Hora celestial gelada[C]\\nPoder de [CR]Tempo Cele
 description.ja = "[CPASSIVE01]凍てつく天空の刻[C]\\n[CR]ヘブンズタイム[C]と[CR]アイスグランド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]冰封天时[C]\\n[CR]天堂之时[C]和[CR]冰天雪地[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]冰封天時[C]\\n[CR]天堂之時[C]和[CR]冰天雪地[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020870"
+head = "_face/02_IE2/c02020870/c02020870.g4tx"
+hair = "#224443"
+face = "#C9966B"
+iris = ""
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003630"  # Ben Evolent
-moves = [
-  { move = 0x4F58F805, level = 6 },                         # Coil Turn
-  { move = 0xACAC21CE, level = 20 },                        # Fake Ball
-  { move = 0x7A67325B, level = 34 },                        # Flame Dance
-  { move = 0xB7300568, level = 45 },                        # Double Tornado
-]
+id = "ben_evolent"  # Ben Evolent
+
+[edit.moves]
+whd00030 = 6  # Coil Turn
+whd00080 = 20  # Fake Ball
+whd00410 = 34  # Flame Dance
+whs00780 = 45  # Double Tornado
 
 [[edit.cards]]
-id = 0x145B7EFC  # FW/DF · wind
+id = "c01003630"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Finalização ambiciosa[C]\\nAo ganhar um duelo: p
 description.ja = "[CPASSIVE01]野心的なフィニッシュ[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]野心终结[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]野心終結[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003630"
+head = "_face/01_IE1/c01003630/c01003630.g4tx"
+hair = "#615269"
+face = "#C0975D"
+iris = "#9998D4"
+skin = "#C0975D"

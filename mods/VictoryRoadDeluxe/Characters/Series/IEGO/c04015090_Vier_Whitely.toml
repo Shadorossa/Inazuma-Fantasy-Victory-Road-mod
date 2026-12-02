@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015090"  # Vier Whitely
-moves = [
-  { move = 0xA2FB4736, level = 21 },                        # Flying Fish
-  { move = 0xB3CA3CB6, level = 35 },                        # Parkour Power
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0x5E5AF1A9, level = 41 },                        # Northern Impact
-]
+id = "vier_whitely"  # Vier Whitely
+
+[edit.moves]
+whs01640 = 21  # Flying Fish
+whs02440 = 35  # Parkour Power
+whs01530 = 39  # Warhead
+whs00930 = 41  # Northern Impact
 
 [[edit.cards]]
-id = 0xA00AB30F  # FW/MF · wind
+id = "c04015090"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 258, technique = 232, pressure = 188, physical = 174, intelligence = 192, agility = 169, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega avançado da 
 description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015090"
+head = "_face/04_GO1/c04015090/c04015090.g4tx"
+hair = "#EAEAE9"
+face = "#F7E5CB"
+iris = "#85C6C6"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024820"  # Magnol
-moves = [
-  { move = 0x0D0B77EA, level = 1 },                         # Floral Fiesta
-  { move = 0x7D6E9A87, level = 19 },                        # The Wall
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0xD262F964, level = 50 },                        # Format Disk
-]
+id = "magnol"  # Magnol
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+whd00010 = 19  # The Wall
+whd00710 = 38  # Duskfall
+who01040 = 50  # Format Disk
 
 [[edit.cards]]
-id = 0x14862D7D  # DF/MF · forest
+id = "c05024820"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Magnólia blindada[C]\\nNo seu meio-campo: poder d
 description.ja = "[CPASSIVE01]装甲のマグノリア[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]装甲木兰[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]裝甲木蘭[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024820"
+head = "_face/05_GO2/c05024820/c05024820.g4tx"
+hair = "#DFC9A4"
+face = "#F0CFB0"
+iris = "#FF8515"
+skin = "#F0CFB0"

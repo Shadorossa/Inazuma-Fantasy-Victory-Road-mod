@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023530"  # Earnest Bookworm
-moves = [
-  { move = 0x94E17324, level = 1 },                         # Tornado Catch
-  { move = 0xC0FD6AFB, level = 22 },                        # Fireball Head
-  { move = 0x47657634, level = 33 },                        # Flame Breath
-  { move = 0x5E7E4775, level = 49 },                        # Table-Turner
-]
+id = "earnest_bookworm"  # Earnest Bookworm
+
+[edit.moves]
+whk00100 = 1  # Tornado Catch
+whk00260 = 22  # Fireball Head
+whk00290 = 33  # Flame Breath
+whk00280 = 49  # Table-Turner
 
 [[edit.cards]]
-id = 0x5D358958  # GK/MF · wind
+id = "c02023530"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Biblioteca defensiva[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]守りの書庫[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守书库[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守書庫[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023530"
+head = "_face/02_IE2/c02023530/c02023530.g4tx"
+hair = "#7E6B5A"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

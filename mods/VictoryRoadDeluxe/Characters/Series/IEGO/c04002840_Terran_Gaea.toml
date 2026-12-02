@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002840"  # Terran Gaea
-moves = [
-  { move = 0x25276CB9, level = 2 },                         # Solar Surprise
-  { move = 0x2354CA2D, level = 35 },                        # Wind God's Dance
-  { move = 0x650FA58E, level = 37 },                        # Spin Out
-  { move = 0x4FE09C7A, level = 48 },                        # Acrobatic Keep
-]
+id = "terran_gaea"  # Terran Gaea
+
+[edit.moves]
+whd00870 = 2  # Solar Surprise
+who00530 = 35  # Wind God's Dance
+who00940 = 37  # Spin Out
+who00870 = 48  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0xBB008DF3  # DF/MF · mountain
+id = "c04002840"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mãe terra[C]\\nPor cada aliado de [CPASSIVE01]Ins
 description.ja = "[CPASSIVE01]母なる大地[C]\\nピッチ上の[CPASSIVE01]新雲学園[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]大地之母[C]\\n场上每有1名[CPASSIVE01]新云[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]大地之母[C]\\n場上每有1名[CPASSIVE01]新雲[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002840"
+head = "_face/04_GO1/c04002840/c04002840.g4tx"
+hair = "#4AA6B1"
+face = "#F1B67C"
+iris = "#020300"
+skin = "#F1B67C"

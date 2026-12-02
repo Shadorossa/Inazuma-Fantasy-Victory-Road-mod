@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01004350"  # Nick Yergrub
-moves = [
-  { move = 0x1D4E888F, level = 15 },                        # Condor Dive
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0x7B64F3D2, level = 34 },                        # Hawk Shot
-  { move = 0x2B343D01, level = 40 },                        # Cyclone
-]
+
+[edit.moves]
+whs00240 = 15  # Condor Dive
+whs00210 = 25  # Cross Drive
+whs00100 = 34  # Hawk Shot
+whd00070 = 40  # Cyclone
 
 [[edit.cards]]
-id = 0xD91D2328  # FW/DF · wind
+id = "c01004350"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 209, technique = 176, pressure = 243, physical = 223, intelligence = 208, agility = 223, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização decisiva[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]決定的なフィニッシュ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]决定性终结[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]決定性終結[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004350"
+head = "_face/01_IE1/c01004350/c01004350.g4tx"
+hair = "#C8C8A4"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

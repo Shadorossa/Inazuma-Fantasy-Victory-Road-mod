@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728010"  # Galina Chilvers
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "galina_chilvers"  # Galina Chilvers
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00840 = 20  # Rising Dragon
+who01030 = 38  # Sword of the King
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x5E8E848B  # MF/DF · mountain
+id = "c11728010"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque de seda[C]\\nControlo [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]絹のタッチ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]丝绸般触感[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]絲綢般觸感[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728010"
+head = "_face/11_VICTORY/c11728010/c11728010.g4tx"
+hair = "#B8C0E6"
+face = "#D7A78B"
+iris = "#184788"
+skin = "#D7A78B"

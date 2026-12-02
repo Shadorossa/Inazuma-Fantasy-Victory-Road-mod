@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Finn: goalkeeper of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
@@ -8,71 +8,55 @@ language = "en"
 # supporter asked.
 [[add]]
 id = "finn"
-base = "c01000210"  # template: Joseph King (goalkeeper), like Meunandes and Gray
+template = "c01000210"  # template: Joseph King (goalkeeper), like Meunandes and Gray
 order = 306
 gender = "male"
-name.ja = "Finn"
-name.en = "Finn"
-name.zh_hans = "Finn"
-name.zh_hant = "Finn"
-name.es = "Finn"
-name.fr = "Finn"
-name.de = "Finn"
-name.it = "Finn"
-name.pt = "Finn"
-short.ja = "Finn"
-short.en = "Finn"
-short.zh_hans = "Finn"
-short.zh_hant = "Finn"
-short.es = "Finn"
-short.fr = "Finn"
-short.de = "Finn"
-short.it = "Finn"
-short.pt = "Finn"
+name = { all = "Finn" }
+short = { all = "Finn" }
 upper = "FINN"
-description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
-description.en = "A player of the\nInazuma Fantasy community."
-description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
-description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
-description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
-description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
-description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
-description.zh_hans = "Inazuma Fantasy\n社区的球员。"
-description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+description = { all = """
+A player of the
+Inazuma Fantasy community.""", es = """
+Un jugador de la comunidad
+de Inazuma Fantasy.""", fr = """
+Un joueur de la communauté
+d'Inazuma Fantasy.""", de = """
+Ein Spieler der
+Inazuma-Fantasy-Community.""", it = """
+Un giocatore della comunità
+di Inazuma Fantasy.""", pt = """
+Um jogador da comunidade
+de Inazuma Fantasy.""", ja = """
+Inazuma Fantasyの
+コミュニティの選手。""", zh_hans = """
+Inazuma Fantasy
+社区的球员。""", zh_hant = """
+Inazuma Fantasy
+社群的球員。""" }
+team = 0
 
 [add.base_row]
-id = 0x9A90F424  # crc32("c90800070")
-name = "c90800070"
-name_text = 0x48FEDC49  # crc32("c90800070_name")
-short_name_text = 0x695D1101  # crc32("c90800070_short")
-upper_name_text = 0x882A5E3F  # crc32("c90800070_upper")
-description_text = 0x8F6446F8  # crc32("c90800070_description")
-model = 0x31E0F37A
-  # album only: not on any team, so the template's belong teams are cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
 
 # His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
 # code, a head model with the face texture baked from the code and the hair as extra meshes
 # (Characters/Series/IECommunity/c90800070_Finn/Model, Models/h90800070N, Characters/Series/IECommunity/c90800070_Finn/c90800070_Finn.looks.toml; scratch avatar baker, docs/guides/community-character.md).
 [add.new_model]
-id = 0x31E0F37A  # crc32("c90800070_model")
 from = "c01000210"
 avatar_code = "Dxuv jw!= w>kG =Ss& vcpD cqD? BhjX VEu7 F7Mq tnwk B4yQ F-Wp WGg? +D+6 NjxD wqpD wqD9 rakD rpHr p"
 [add.new_model.cells]
-body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+body = "body_male"  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
 head_mesh_path = "_face/20_EDIT/c90800070/c90800070.g4md"  # face51_nose01
 head_texture_path = "_face/20_EDIT/c90800070/c90800070.g4tx"
-skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
-exmesh_1 = 0x47A56065  # crc32("h908000701"): hairF001
-exmesh_2 = 0xDEAC31DF  # crc32("h908000702"): hairB038
+skin_color = "#FBDED3"  # the code's skin colour (3, 10, 63)
+exmesh_1 = "h908000701"  # crc32("h908000701"): hairF001
+exmesh_2 = "h908000702"  # crc32("h908000702"): hairB038
 exmesh_3 = 0  # two hair models
 facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
 
 [[add.cards]]
-id = 0x00C93A9C  # crc32("c90800070_card")
-from = 0x33D11B4C  # template: Joseph King's card
+from = "c01000210"  # template: Joseph King's card
 order = 306
 position = "gk"
 element = "wind"
@@ -88,3 +72,63 @@ moves = [
     { move = 0x00000000, level = 0 },                     # (empty, slot 8)
     { move = "wkk00250", level = 20 },                    # slot 9, the aura slot: Fighting Spirit: Atlas / Defender of Earth Atlas
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Finn: Shining Saves — each save of his team's goalkeeper, his team's tension +20
+[[add.embed.add]]
+id = "c90800070_shining_saves"
+blocks = ["finn_when_keeper_save_by_team", "finn_tension_20", "finn_card_c90800070"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.finn"
+passive = "c90800070_shining_saves"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Finn: Shining Saves
+[[add.embed.VRFW.Trigger]]
+id = "finn_when_keeper_save_by_team"
+on = "match:keeper_save"
+by = "team"
+
+[[add.embed.VRFW.Tension]]
+id = "finn_tension_20"
+units = 20
+team = "carrier"
+
+[[add.embed.VRFW.GamePassive]]
+id = "finn_card_c90800070"
+passive = "own_c90800070"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shining Saves[C]\\nOn each save of his team's goalkeeper:\\nteam tension [CPASSIVE01]+20[C]"
+description.es = "[CPASSIVE01]Paradas brillantes[C]\\nCon cada parada del portero de su equipo:\\ntensión del equipo [CPASSIVE01]+20[C]"
+description.fr = "[CPASSIVE01]Arrêts éclatants[C]\\nÀ chaque arrêt du gardien de son équipe :\\ntension de l'équipe [CPASSIVE01]+20[C]"
+description.de = "[CPASSIVE01]Glänzende Paraden[C]\\nBei jeder Parade des Torwarts seines Teams:\\nSpannung des Teams [CPASSIVE01]+20[C]"
+description.it = "[CPASSIVE01]Parate splendenti[C]\\nA ogni parata del portiere della sua squadra:\\ntensione della squadra [CPASSIVE01]+20[C]"
+description.pt = "[CPASSIVE01]Defesas brilhantes[C]\\nA cada defesa do guarda-redes da sua equipa:\\ntensão da equipa [CPASSIVE01]+20[C]"
+description.ja = "[CPASSIVE01]シャイニングセーブ[C]\\n自チームのキーパーがセーブするたび：\\n自チームのテンション[CPASSIVE01]+20[C]"
+description.zh_hans = "[CPASSIVE01]闪耀扑救[C]\\n己方门将每次扑救成功：\\n己方的气势[CPASSIVE01]+20[C]"
+description.zh_hant = "[CPASSIVE01]閃耀撲救[C]\\n己方門將每次撲救成功：\\n己方的氣勢[CPASSIVE01]+20[C]"

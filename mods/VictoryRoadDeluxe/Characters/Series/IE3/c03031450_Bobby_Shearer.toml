@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031450"  # Bobby Shearer
 birthday = { month = 8, day = 21 }
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0x025FD09B, level = 21 },                        # Volcano Cut
-  { move = 0x4AD6453E, level = 32 },                        # Back Tornado
-]
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whd00210 = 19  # Blade Attack
+whd00340 = 21  # Volcano Cut
+whs00320 = 32  # Back Tornado
 
 [[edit.cards]]
-id = 0x3BB3AE66  # DF/MF · forest
+id = "c03031450"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 216, technique = 186, pressure = 247, physical = 242, intelligence = 319, agility = 208, freedom = 375 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Muralha da costa leste[C]\\nCom um aliado de [CPAS
 description.ja = "[CPASSIVE01]東海岸の城壁[C]\\n[CPASSIVE01]ユニコーン[C]の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]东海岸城墙[C]\\n场上有[CPASSIVE01]独角兽[C]的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]東海岸城牆[C]\\n場上有[CPASSIVE01]獨角獸[C]的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031450"
+head = "_face/01_IE1/c01010920/c01010920.g4tx"
+hair = "#89A194"
+face = "#C99B69"
+iris = "#000000"
+skin = "#C99B69"

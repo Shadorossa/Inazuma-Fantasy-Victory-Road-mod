@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020290"  # Joan of Arc
-moves = [
-  { move = 0xA1BE38E6, level = 2 },                         # La Flamme
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-  { move = 0xDBFD9CFE, level = 40 },                        # Big Ball Trick
-  { move = 0x0D0B77EA, level = 59 },                        # Floral Fiesta
-]
+id = "joan_of_arc"  # Joan of Arc
+
+[edit.moves]
+whd01050 = 2  # La Flamme
+whd00900 = 38  # Mystic Mist
+who00690 = 40  # Big Ball Trick
+whd01090 = 59  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x7587E637  # DF/MF · fire
+id = "c05020290"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chama reconfortante[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]励ましの炎[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]慰藉之焰[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]慰藉之焰[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020290"
+head = "_face/05_GO2/c05020290/c05020290.g4tx"
+hair = "#C9C797"
+face = "#F0CFB0"
+iris = "#557369"
+skin = "#F0CFB0"

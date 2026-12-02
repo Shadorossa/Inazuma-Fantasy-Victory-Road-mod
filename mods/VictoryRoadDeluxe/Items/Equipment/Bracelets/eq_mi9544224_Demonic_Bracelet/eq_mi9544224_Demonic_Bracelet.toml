@@ -1,0 +1,65 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 3F57DAD2 あくまのミサンガ, Chrono Stone/Galaxy
+id = "demonic_bracelet"
+base = "eq_mi0101001"
+category = "bracelet"
+icon_key = "eq_mi9544224"
+icon_png = "eq_mi9544224_Demonic_Bracelet.png"
+key_id = true
+affinity_position = "none"
+luck = 0.1429
+name.es = "Pulsera demoníaca"
+name.en = "Demonic bracelet"
+name.fr = "Bracelet démoniaque"
+name.de = "Dämonenarmband"
+name.it = "Fascia demoniaca"
+name.pt = "Pulseira Demoníaca"
+name.ja = "あくまのミサンガ"
+name.zh_hans = "恶魔手环"
+name.zh_hant = "惡魔手環"
+description.es = "Esta pulsera tan intimidante concede un\naguante diabólico a quien la lleva."
+description.en = "The wearer of this bracelet can channel\nall their anger into diabolical strength."
+description.fr = "Ce bracelet transforme la rage de son\nporteur en une endurance maléfique."
+description.de = "Verleiht dem Träger eine einschüchternde\nAura – und verdammt gutes Aussehen."
+description.it = "Chi indossa questo accessorio incanala\ntutta la sua rabbia in una forza diabolica."
+description.pt = "Quem usa esta pulseira consegue converter\ntoda a sua raiva em força diabólica."
+description.ja = "つけた者は怒りをすべて\n悪魔の力に変えられる。"
+description.zh_hans = "佩戴者能将所有愤怒\n化为恶魔般的力量。"
+description.zh_hant = "佩戴者能將所有憤怒\n化為惡魔般的力量。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0.8571
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_mi0101001
+item = "VictoryRoadDeluxe.demonic_bracelet"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000006", count = 3 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0101001
+item = "VictoryRoadDeluxe.demonic_bracelet"
+price = 2
+currency = "tk_bb000001"

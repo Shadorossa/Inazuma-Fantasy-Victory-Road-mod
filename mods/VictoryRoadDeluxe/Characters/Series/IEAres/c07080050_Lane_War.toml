@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080050"  # Lane War
 birthday = { month = 6, day = 13 }
-moves = [
-  { move = 0xB4757AB8, level = 13 },                        # Divine Stamp
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x58E8FC83, level = 38 },                        # Rolling Hell
-]
+
+[edit.moves]
+whd00190 = 13  # Divine Stamp
+whd00150 = 20  # Ghost Pull
+who00220 = 30  # Dash Storm
+who00060 = 38  # Rolling Hell
 
 [[edit.cards]]
-id = 0x079974DD  # DF/MF · mountain
+id = "c07080050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Fúria de Ares[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]アレスの憤怒[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]阿瑞斯之怒[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]阿瑞斯之怒[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080050"
+head = "_face/01_IE1/c01001840/c01001840.g4tx"
+hair = "#A83808"
+face = "#DDA159"
+iris = "#6B4A5F"
+skin = "#DDA159"

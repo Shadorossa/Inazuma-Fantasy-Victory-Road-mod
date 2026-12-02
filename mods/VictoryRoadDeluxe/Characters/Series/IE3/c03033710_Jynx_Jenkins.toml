@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033710"  # Jynx Jenkins
-moves = [
-  { move = 0x025FD09B, level = 1 },                         # Volcano Cut
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x0E0A3F7A, level = 51 },                        # Spatial Portal
-]
+id = "jynx_jenkins"  # Jynx Jenkins
 VRFW.MoveGrades = [
   { Move = 0x4BD584B7, Grade = 1 },                         # Power Charge
 ]
 
+[edit.moves]
+whd00340 = 1  # Volcano Cut
+whd00630 = 1  # Power Charge
+who00040 = 1  # Illusory Ball
+whd00840 = 51  # Spatial Portal
+
 [[edit.cards]]
-id = 0xF7901DB0  # DF/MF · forest
+id = "c03033710"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 144, control = 153, technique = 132, pressure = 292, physical = 298, intelligence = 263, agility = 247, freedom = 343 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Pé-frio[C]\\nPor cada adversário «Goleador» em
 description.ja = "[CPASSIVE01]疫病神[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]霉运[C]\\n场上每有1名「射手」的对手：对方全队控球[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]霉運[C]\\n場上每有1名「射手」的對手：對方全隊控球[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033710"
+head = "_face/03_IE3/c03033710/c03033710.g4tx"
+hair = "#DBD2DD"
+face = "#AD7F65"
+iris = "#D98628"
+skin = "#AD7F65"

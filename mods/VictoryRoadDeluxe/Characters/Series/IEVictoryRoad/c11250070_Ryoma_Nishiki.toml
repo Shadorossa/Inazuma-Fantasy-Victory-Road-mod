@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250070"  # Ryoma Nishiki
 moves = [
-  { move = 0x64CDCFB9, level = 13 },                        # Rising Dragon
-  { move = 0x141046AB, level = 20 },                        # Overnight Fortress
-  { move = 0xF5638A87, level = 30 },                        # Elemental Destroyer
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
+  { move = "who00840", level = 13 },                        # Rising Dragon
+  { move = "whd01080", level = 20 },                        # Overnight Fortress
+  { move = "whs01720", level = 30 },                        # Elemental Destroyer
+  { move = "whs01070", level = 38 },                        # Odin Sword
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3639773D, level = 43 },                        # wks00050
+  { move = "wks00050", level = 43 },                        # wks00050
 ]
 
 [[edit.cards]]
-id = 0x2F8D4641  # MF/FW · mountain
+id = "c11250070"  # MF/FW · mountain
 growth = "normal"
 stats = { kick = 286, control = 257, technique = 251, pressure = 194, physical = 208, intelligence = 244, agility = 140, freedom = 385 }
 cells = { rogue_rarity = 4 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Reverência Antes do Combate[C]\\nNo início de ca
 description.ja = "[CPASSIVE01]戦いの前の一礼[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]战前一礼[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]戰前一禮[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250070"
+head = "_face/11_VICTORY/c11250070/c11250070.g4tx"
+hair = "#9DC2BB"
+face = "#C77454"
+iris = "#F92F5F"
+skin = "#C77354"

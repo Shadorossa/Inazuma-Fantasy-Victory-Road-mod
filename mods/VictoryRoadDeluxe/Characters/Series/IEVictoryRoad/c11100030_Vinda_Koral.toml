@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100030"  # Vinda Koral
-moves = [
-  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
-  { move = 0xADD8A52B, level = 20 },                        # Matchlock Bullet
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x5781A373, level = 38 },                        # Hurricane Arrows
-]
+id = "vinda_koral"  # Vinda Koral
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+whs02050 = 20  # Matchlock Bullet
+who00870 = 30  # Acrobatic Keep
+whd00120 = 38  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x05957E9B  # DF/GK · mountain
+id = "c11100030"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 174, technique = 182, pressure = 234, physical = 293, intelligence = 246, agility = 209, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha do Quebra-Mar[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]防波堤の壁[C]\\nピッチ上の[CPASSIVE01]伐天・陽花戸中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]防波堤之壁[C]\\n场上每有1名[CPASSIVE01]伐天·阳花户中学[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]防波堤之壁[C]\\n場上每有1名[CPASSIVE01]伐天·陽花戶中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100030"
+head = "_face/11_VICTORY/c11100030/c11100030.g4tx"
+hair = "#27253A"
+face = "#FFDCC9"
+iris = "#7989B7"
+skin = "#FFDCC9"

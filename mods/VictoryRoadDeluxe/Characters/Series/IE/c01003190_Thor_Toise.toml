@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003190"  # Thor Toise
-moves = [
-  { move = 0x166B0073, level = 11 },                        # Super Armadillo
-  { move = 0x5405771D, level = 19 },                        # Supreme Spin
-  { move = 0x67F17FA8, level = 34 },                        # Mega Quake
-  { move = 0x3069B219, level = 50 },                        # Super Sumo Stomp
-]
+id = "thor_toise"  # Thor Toise
+
+[edit.moves]
+who00110 = 11  # Super Armadillo
+whd00320 = 19  # Supreme Spin
+whd00200 = 34  # Mega Quake
+whd00360 = 50  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0xEBFB80F3  # MF/DF · mountain
+id = "c01003190"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 259, technique = 236, pressure = 146, physical = 198, intelligence = 170, agility = 162, freedom = 414 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra fluida[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]流麗な影[C]\\nピッチ上の同じシリーズの味方1人につき：\\n移動速度[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]流畅影子[C]\\n场上每有1名同系列的队友：移动速度[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]流暢影子[C]\\n場上每有1名同系列的隊友：移動速度[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003190"
+head = "_face/01_IE1/c01003190/c01003190.g4tx"
+hair = "#D4BA6D"
+face = "#E7AE6B"
+iris = "#000000"
+skin = "#E7AE6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010220"  # Florent Shorleigh
-moves = [
-  { move = 0x3B732E27, level = 13 },                        # Flying Marlin
-  { move = 0xC2E6ADBF, level = 20 },                        # Log Roll
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0x637C031A, level = 30 },                        # No Escape
-]
+
+[edit.moves]
+whs10150 = 13  # Flying Marlin
+who00680 = 20  # Log Roll
+who00590 = 30  # Air Ride
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0xE93661A1  # MF/DF · wind
+id = "c11010220"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marlim na Onda[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]波に乗るカジキ[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]浪上的旗鱼[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]浪上的旗魚[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010220"
+head = "_face/11_VICTORY/c11010220/c11010220.g4tx"
+hair = "#C25967"
+face = "#D4A08B"
+iris = "#3B2307"
+skin = "#D4A08B"

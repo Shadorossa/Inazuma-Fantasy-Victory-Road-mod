@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008480"  # Scot Chopper
-moves = [
-  { move = 0x5643C944, level = 7 },                         # Killer Slide
-  { move = 0x592A96B4, level = 18 },                        # Afterimage
-  { move = 0x322F0C40, level = 26 },                        # Spider Web
-  { move = 0x2AF65736, level = 32 },                        # Bamboo Pattern
-]
+id = "scot_chopper"  # Scot Chopper
+
+[edit.moves]
+whd00020 = 7  # Killer Slide
+who00160 = 18  # Afterimage
+whd00060 = 26  # Spider Web
+whd00170 = 32  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x232AF458  # DF/MF · forest
+id = "c01008480"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça férrea[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]鉄の鎧[C]\\n味方のデュエル勝利時：\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]钢铁铠甲[C]\\n队友赢得对决时：所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鋼鐵鎧甲[C]\\n隊友贏得對決時：所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008480"
+head = "_face/01_IE1/c01008480/c01008480.g4tx"
+hair = "#645631"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

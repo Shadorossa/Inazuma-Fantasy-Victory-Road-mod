@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004220"  # Sean Muller
-moves = [
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x3EC287DE, level = 31 },                        # Bubble Gum
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-  { move = 0xC41097D5, level = 63 },                        # Acrobotics
-]
+id = "sean_muller"  # Sean Muller
+
+[edit.moves]
+whd00850 = 20  # Jumbo Sandwich
+who00320 = 31  # Bubble Gum
+whd00010 = 62  # The Wall
+whd01110 = 63  # Acrobotics
 
 [[edit.cards]]
-id = 0xC5A6F07F  # DF/MF · mountain
+id = "c04004220"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro de três cabeças[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]三つ首の壁[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三头之墙[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三頭之牆[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004220"
+head = "_face/04_GO1/c04004220/c04004220.g4tx"
+hair = "#7A522F"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11708030"  # Ayla Bordaire
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x4E5B398C, level = 20 },                        # Acrobat Bomber
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "ayla_bordaire"  # Ayla Bordaire
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00520 = 20  # Acrobat Bomber
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x1678B569  # FW/MF · forest
+id = "c11708030"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Perna Fresca no Fim[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]終盤のフレッシュレッグ[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]终盘的充沛腿力[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]終盤的充沛腿力[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708030"
+head = "_face/11_VICTORY/c11708030/c11708030.g4tx"
+hair = "#004C70"
+face = "#FEDACA"
+iris = "#7D7D7D"
+skin = "#FFDACA"

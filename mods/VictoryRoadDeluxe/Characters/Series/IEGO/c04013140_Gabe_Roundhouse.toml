@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013140"  # Gabe Roundhouse
-moves = [
-  { move = 0xC636A810, level = 1 },                         # Combustion Catch
-  { move = 0x5B3151F0, level = 25 },                        # Nitro Slap
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-  { move = 0xFF5C8DAF, level = 65 },                        # Shot Stopper
-]
+id = "gabe_roundhouse"  # Gabe Roundhouse
+
+[edit.moves]
+whk00760 = 1  # Combustion Catch
+whk00580 = 25  # Nitro Slap
+whk00880 = 38  # Capable Hands
+whk00840 = 65  # Shot Stopper
 
 [[edit.cards]]
-id = 0x310DF8A9  # GK/FW · fire
+id = "c04013140"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 213, technique = 193, pressure = 207, physical = 220, intelligence = 201, agility = 219, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013140"
+head = "_face/04_GO1/c04013140/c04013140.g4tx"
+hair = "#C64C44"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

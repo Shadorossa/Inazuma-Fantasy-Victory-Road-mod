@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100040"  # Dave Quagmire
 birthday = { month = 9, day = 10 }
-moves = [
-  { move = 0x8B31808E, level = 13 },                        # Wormhole
-  { move = 0x8E7E960B, level = 20 },                        # Drill Smasher
-  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
 menu_pose = "game"
 
+[edit.moves]
+whk00410 = 13  # Wormhole
+whk00310 = 20  # Drill Smasher
+whk00840 = 30  # Shot Stopper
+whk00900 = 38  # Gravity Point
+
 [[edit.cards]]
-id = 0xE5AEDDF8  # GK/FW · fire
+id = "c07100040"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 211, technique = 271, pressure = 204, physical = 212, intelligence = 208, agility = 197, freedom = 213 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Deus sabe[C]\\nPor cada aliado de [CPASSIVE01]Inst
 description.ja = "[CPASSIVE01]ゴッドノウズ[C]\\nピッチ上の[CPASSIVE01]永世学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]天知道[C]\\n场上每有1名[CPASSIVE01]永世[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]天知道[C]\\n場上每有1名[CPASSIVE01]永世[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100040"
+head = "_face/03_IE3/c03030070/c03030070.g4tx"
+hair = "#434D56"
+face = "#F9E1BB"
+iris = "#E27534"
+skin = "#F9E1BB"

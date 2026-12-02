@@ -9,6 +9,7 @@ local Pools = require "lib/points/pools"
 local Records = require "lib/points/records"
 local Route = require "lib/points/route"
 local Recycle = require "lib/points/recycle"
+local AuraMoveTension = require "lib/points/aura_move_tension"
 
 local info, warn = VRFW.logger("points")
 local C = Config.read()
@@ -19,8 +20,6 @@ local Memory = VRFW.memory
 
 -- The game's match actor and match unit records (bound to the game profile in Features/points.toml).
 local ACTOR, UNIT = "MatchActor", "MatchUnit"
--- Flags of a pending start: the hyper gauge pays it, and the free start that skips that pay (docs/framework/extra-slot.md).
-local PENDING_HYPER_GAUGE, PENDING_NO_COST = 0x10, 0x08
 -- Every aura bit set: the two machines' states alone say whether a form may run.
 local ALL_AURA_BITS = 0xFF
 -- Per-player flags other parts set: a cost factor in percent, no pool at all, an armour that never drains.
@@ -364,15 +363,8 @@ end)
 
 -- The tension price of move `skill` in the player's move slots (0 when it is in none).
 local function tension_cost_of(entry, skill)
-  local unit_address = VRFW.players.unit_of(entry.address)
-  local unit = unit_address and Memory.read_struct(UNIT, unit_address)
-  if unit == nil then return 0 end
-  local slot = 0
-  while unit["S" .. slot] ~= nil do
-    if unit["S" .. slot] == skill then return unit["Cost" .. slot] or 0 end
-    slot = slot + 1
-  end
-  return 0
+  local _, price = AuraMoveTension.slot_cost(entry.address, skill)
+  return price or 0
 end
 
 -- A spirit's own move refused while its pool cannot pay it or under the armour; with a keshin out on "peg", any move PEG cannot pay.
@@ -427,23 +419,6 @@ VRFW.on("match:tension_pay:skill", function(ev)
   info(string.format("actor %s: %s move %s costs %.0f %s: %.0f left", hex(hdl), form.totem and "totem" or (form.armour and "armour" or "keshin"),
     hex(skill), share, form.totem and "SP" or "PEG", left))
   if C.move_tension_free then return { cost_mult = 0 } end
-  return nil
-end)
-
--- An aura that runs on a pool starts without paying the hyper gauge.
-VRFW.on("hook:PointsPendingPay", function(ev)
-  if not Pools.any() then return nil end
-  local address = ev.args[1]
-  local a = type(address) == "number" and Memory.read_struct(ACTOR, address)
-  if not a or a.PendArmed == 0 or a.Team > 1 then return nil end
-  local flags = a.PendFlags
-  if bit32.band(flags, PENDING_HYPER_GAUGE) == 0 or bit32.band(flags, PENDING_NO_COST) ~= 0 then return nil end
-  local skill = Auras.type(a.PendSkill) ~= nil and a.PendSkill or a.PendSkill2
-  if Pools.pool_aura_of(skill) == nil then return nil end
-  local at, kind = Memory.field_of(ACTOR, "PendFlags")
-  if at and Memory.write(kind, address + at, bit32.bor(flags, PENDING_NO_COST)) then
-    info(string.format("actor %s: %s starts on its pool, without the hyper gauge", hex(a.Hdl), Auras.key(skill)))
-  end
   return nil
 end)
 
@@ -502,3 +477,12 @@ function VictoryRoadDeluxe.Points.HudHiddenLayers()
   if not (peg and sp and pe) then return false end
   return true, table.unpack(hidden_layer_ids())
 end
+
+-- With the PEG, SP and PE pools all off, an aura's own move (a keshin's, the move a miximax gives) pays the team's
+-- tension through the game's own pay instead of the hyper gauge (lib/points/aura_move_tension.lua).
+VRFW.on("match:action_commit", function(ev)
+  local peg, sp, pe = active_parts()
+  if peg or sp or pe then return nil end
+  AuraMoveTension.commit(ev.args and ev.args[1], info, warn)
+  return nil
+end)

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009810"  # Mick Thatcher
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xBFCC20E7, level = 15 },                        # Wood Chopper
-  { move = 0xE9968761, level = 25 },                        # Rocket Kobushi
-  { move = 0x93E8DBF8, level = 45 },                        # Dimensional Hand
-]
+id = "mick_thatcher"  # Mick Thatcher
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00130 = 15  # Wood Chopper
+whk00150 = 25  # Rocket Kobushi
+whk00500 = 45  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x434ED110  # GK/DF · mountain
+id = "c01009810"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Farsa segura[C]\\nPor cada colega «Muralha» em c
 description.ja = "[CPASSIVE01]確かな芝居[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳固假戏[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩固假戲[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009810"
+head = "_face/01_IE1/c01009810/c01009810.g4tx"
+hair = "#CDB329"
+face = "#EFCE9B"
+iris = "#6B969F"
+skin = "#EFCE9B"

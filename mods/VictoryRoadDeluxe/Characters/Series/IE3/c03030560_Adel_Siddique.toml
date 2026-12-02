@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030560"  # Adel Siddique
-moves = [
-  { move = 0x121A2FFE, level = 1 },                         # Mirage Shot
-  { move = 0x34256515, level = 8 },                         # Dynamite Shot
-  { move = 0xAA67E325, level = 30 },                        # Desert Blast
-  { move = 0x28B0E96F, level = 57 },                        # Heavy Mettle
-]
+id = "adel_siddique"  # Adel Siddique
+
+[edit.moves]
+whs01190 = 1  # Mirage Shot
+whs00170 = 8  # Dynamite Shot
+whd00580 = 30  # Desert Blast
+whd00270 = 57  # Heavy Mettle
 
 [[edit.cards]]
-id = 0xA9E0F0F7  # FW/DF · mountain
+id = "c03030560"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 244, technique = 223, pressure = 215, physical = 232, intelligence = 216, agility = 203, freedom = 239 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Têmpera do oásis[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]オアシスの底力[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]绿洲的韧性[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]綠洲的韌性[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030560"
+head = "_face/03_IE3/c03030560/c03030560.g4tx"
+hair = "#5F7578"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

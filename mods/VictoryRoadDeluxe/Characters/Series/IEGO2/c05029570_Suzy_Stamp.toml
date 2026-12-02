@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029570"  # Suzy Stamp
-moves = [
-  { move = 0x17110E3B, level = 5 },                         # Jumbo Sandwich
-  { move = 0x232D05EC, level = 8 },                         # Tiger Drive
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x0D0B77EA, level = 53 },                        # Floral Fiesta
-]
+id = "suzy_stamp"  # Suzy Stamp
+
+[edit.moves]
+whd00850 = 5  # Jumbo Sandwich
+whs00960 = 8  # Tiger Drive
+whd01110 = 30  # Acrobotics
+whd01090 = 53  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x934392B6  # DF/FW · mountain
+id = "c05029570"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 111, control = 189, technique = 155, pressure = 242, physical = 301, intelligence = 261, agility = 215, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso da montanha[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]山の勢い[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之冲劲[C]\\n「射手」的队友进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之衝勁[C]\\n「射手」的隊友進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029570"
+head = "_face/05_GO2/c05029570/c05029570.g4tx"
+hair = "#A52E10"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028250"  # Quebec
-moves = [
-  { move = 0x5739C70C, level = 2 },                         # Guided Collide
-  { move = 0xF7E49F60, level = 14 },                        # Magnetism
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x828A53C8, level = 58 },                        # Plasma Ball
-]
+
+[edit.moves]
+who00960 = 2  # Guided Collide
+whd01030 = 14  # Magnetism
+whd00810 = 30  # Pancake Defence
+whs01970 = 58  # Plasma Ball
 
 [[edit.cards]]
-id = 0x1C8681D4  # MF/DF · mountain
+id = "c05028250"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 281, technique = 185, pressure = 234, physical = 188, intelligence = 292, agility = 215, freedom = 375 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Olhos do gigante[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]巨人の眼[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]プロトコル・オメガ[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]巨人之眼[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]欧米伽协议[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]巨人之眼[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]歐米伽協議[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028250"
+head = "_face/05_GO2/c05028250/c05028250.g4tx"
+hair = "#9DC2BB"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

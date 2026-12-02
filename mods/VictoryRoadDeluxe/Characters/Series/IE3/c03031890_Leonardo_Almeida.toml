@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031890"  # Leonardo Almeida
-moves = [
-  { move = 0xB7300568, level = 1 },                         # Double Tornado
-  { move = 0x5E233E68, level = 1 },                         # Super Elastico
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x2296A01A, level = 53 },                        # Southern Cross
-]
+id = "leonardo_almeida"  # Leonardo Almeida
+
+[edit.moves]
+whs00780 = 1  # Double Tornado
+who00560 = 1  # Super Elastico
+whs00320 = 13  # Back Tornado
+who00430 = 53  # Southern Cross
 
 [[edit.cards]]
-id = 0x9E1C180E  # MF/FW · forest
+id = "c03031890"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 207, technique = 196, pressure = 239, physical = 182, intelligence = 234, agility = 225, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Estrela da torcida[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]トルシーダの星[C]\\nピッチ上の[CPASSIVE01]ザ・キングダム[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]球迷之星[C]\\n场上每有1名[CPASSIVE01]足球帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]球迷之星[C]\\n場上每有1名[CPASSIVE01]足球帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031890"
+head = "_face/03_IE3/c03031890/c03031890.g4tx"
+hair = "#6E4840"
+face = "#C9956B"
+iris = "#3C495C"
+skin = "#C9956B"

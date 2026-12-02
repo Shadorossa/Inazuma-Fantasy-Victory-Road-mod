@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719100"  # Wheyland Schultz
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x750E6DAB, level = 30 },                        # Matador Feint
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "wheyland_schultz"  # Wheyland Schultz
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+who00690 = 20  # Big Ball Trick
+who00550 = 30  # Matador Feint
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xB94BC248  # MF/GK · forest
+id = "c11719100"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa de Pisão[C]\\nPor cada colega com uma supe
 description.ja = "[CPASSIVE01]踏みつけセーブ[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\nコントロール[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]踩踏扑救[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：控球[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]踩踏撲救[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：控球[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719100"
+head = "_face/11_VICTORY/c11719100/c11719100.g4tx"
+hair = "#54AEA4"
+face = "#FED7AC"
+iris = "#DE8B3D"
+skin = "#FED7AC"

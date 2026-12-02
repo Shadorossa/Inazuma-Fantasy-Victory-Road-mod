@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030630"  # Dooyoon Hong
-moves = [
-  { move = 0x025FD09B, level = 1 },                         # Volcano Cut
-  { move = 0x79E3E635, level = 10 },                        # Racing Flame
-  { move = 0x5643C944, level = 25 },                        # Killer Slide
-  { move = 0xDF70E04C, level = 38 },                        # Rodeo Clown
-]
+id = "dooyoon_hong"  # Dooyoon Hong
+
+[edit.moves]
+whd00340 = 1  # Volcano Cut
+whd00610 = 10  # Racing Flame
+whd00020 = 25  # Killer Slide
+who00090 = 38  # Rodeo Clown
 
 [[edit.cards]]
-id = 0xD6D1BAEB  # DF/MF · wind
+id = "c03030630"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 196, technique = 196, pressure = 234, physical = 211, intelligence = 273, agility = 204, freedom = 242 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Voadora[C]\\nNo último terço de cada parte:\\nag
 description.ja = "[CPASSIVE01]飛び蹴り[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]ファイアードラゴン[C]の味方全員のアジリティ[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]飞踢[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]火焰神龙[C]的队友的敏捷[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]飛踢[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]火焰神龍[C]的隊友的敏捷[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030630"
+head = "_face/03_IE3/c03030630/c03030630.g4tx"
+hair = "#4D3228"
+face = "#FFD6BA"
+iris = "#000000"
+skin = "#FFD6BA"

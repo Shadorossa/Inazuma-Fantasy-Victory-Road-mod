@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014720"  # Mia Tior
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xB01D1B68, level = 34 },                        # Power Spike
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0xCD6AEF2D, level = 62 },                        # All-Star
-]
+id = "mia_tior"  # Mia Tior
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00830 = 34  # Power Spike
+whk00900 = 38  # Gravity Point
+whk00860 = 62  # All-Star
 
 [[edit.cards]]
-id = 0xFE0D1B24  # GK/MF · forest
+id = "c04014720"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 204, technique = 178, pressure = 171, physical = 270, intelligence = 173, agility = 236, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014720"
+head = "_face/04_GO1/c04014720/c04014720.g4tx"
+hair = "#85C982"
+face = "#F8C89A"
+iris = "#4A5871"
+skin = "#F8C89A"

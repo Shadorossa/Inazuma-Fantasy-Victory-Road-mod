@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009710"  # Rob Freeby
-moves = [
-  { move = 0x65B7C1F1, level = 10 },                        # Sumo Stomp
-  { move = 0x7C6D5B0E, level = 28 },                        # Astro Break
-  { move = 0x574008CD, level = 47 },                        # Kung Fu Fighting
-  { move = 0x38094535, level = 57 },                        # Sub-Terfuge
-]
+id = "rob_freeby"  # Rob Freeby
+
+[edit.moves]
+whd00100 = 10  # Sumo Stomp
+whs00500 = 28  # Astro Break
+whs00530 = 47  # Kung Fu Fighting
+who00620 = 57  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x4812962D  # FW/MF · mountain
+id = "c01009710"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Presa afiada[C]\\nPor cada colega da sua saga em c
 description.ja = "[CPASSIVE01]鋭い牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锋利獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋒利獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009710"
+head = "_face/01_IE1/c01009710/c01009710.g4tx"
+hair = "#605168"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

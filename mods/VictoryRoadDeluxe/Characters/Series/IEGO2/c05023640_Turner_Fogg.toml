@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023640"  # Turner Fogg
-moves = [
-  { move = 0x72BFA108, level = 5 },                         # Wall of Atlantis
-  { move = 0xC324C788, level = 17 },                        # Blast Mine
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0xB8A509A7, level = 54 },                        # Asterocks
-]
+id = "turner_fogg"  # Turner Fogg
+
+[edit.moves]
+whd00910 = 5  # Wall of Atlantis
+who00780 = 17  # Blast Mine
+whd00680 = 38  # The Mountain
+whd01040 = 54  # Asterocks
 
 [[edit.cards]]
-id = 0xD5959F48  # DF/MF · mountain
+id = "c05023640"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 207, technique = 174, pressure = 290, physical = 201, intelligence = 332, agility = 251, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mina do cemitério[C]\\nPor cada colega «Místico
 description.ja = "[CPASSIVE01]墓場の地雷[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]墓地地雷[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]墓地地雷[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023640"
+head = "_face/05_GO2/c05023640/c05023640.g4tx"
+hair = ""
+face = "#F6E5CB"
+iris = "#403144"
+skin = "#F6E5CB"

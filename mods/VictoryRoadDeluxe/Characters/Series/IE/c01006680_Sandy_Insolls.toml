@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006680"  # Sandy Insolls
-moves = [
-  { move = 0x025FD09B, level = 26 },                        # Volcano Cut
-  { move = 0xD8794890, level = 30 },                        # Kangaroo Kick
-  { move = 0x17A96A44, level = 41 },                        # Clone Faker
-  { move = 0x04941270, level = 45 },                        # Vac Attack
-]
+id = "sandy_insolls"  # Sandy Insolls
+
+[edit.moves]
+whd00340 = 26  # Volcano Cut
+who00490 = 30  # Kangaroo Kick
+who00010 = 41  # Clone Faker
+whd00640 = 45  # Vac Attack
 
 [[edit.cards]]
-id = 0xC0715705  # MF/DF · fire
+id = "c01006680"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 248, technique = 221, pressure = 192, physical = 194, intelligence = 197, agility = 157, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Intuição incansável[C]\\nPor cada colega «Ilus
 description.ja = "[CPASSIVE01]疲れ知らずの直感[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不倦直觉[C]\\n场上每有1名「幻术师」的队友：冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不倦直覺[C]\\n場上每有1名「幻術師」的隊友：冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006680"
+head = "_face/01_IE1/c01006680/c01006680.g4tx"
+hair = "#F8D8AF"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029810"  # Silvain Hache
-moves = [
-  { move = 0x1C097E46, level = 7 },                         # Dragon Drive
-  { move = 0x768AB9C5, level = 23 },                        # Frosticle
-  { move = 0x5E5AF1A9, level = 40 },                        # Northern Impact
-  { move = 0x0E4E083A, level = 61 },                        # Zero Magnum
-]
+
+[edit.moves]
+whs01990 = 7  # Dragon Drive
+who00750 = 23  # Frosticle
+whs00930 = 40  # Northern Impact
+whs01680 = 61  # Zero Magnum
 
 [[edit.cards]]
-id = 0xCDC1A663  # FW/MF · wind
+id = "c05029810"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 243, technique = 263, pressure = 190, physical = 184, intelligence = 198, agility = 169, freedom = 209 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Doninha da nevasca[C]\\nNa segunda parte:\\npoder 
 description.ja = "[CPASSIVE01]吹雪のイタチ[C]\\n後半：チーム全員の[CR]ゼロマグナム[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]暴雪鼬[C]\\n下半场：全队[CR]零式玛格南[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]暴雪鼬[C]\\n下半場：全隊[CR]零式麥格農[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029810"
+head = "_face/05_GO2/c05029810/c05029810.g4tx"
+hair = "#E5E5E5"
+face = "#F1B67C"
+iris = "#B67150"
+skin = "#F1B67C"

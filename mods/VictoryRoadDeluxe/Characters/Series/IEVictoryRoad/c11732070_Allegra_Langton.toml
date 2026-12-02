@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732070"  # Allegra Langton
-moves = [
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xB813E775, level = 48 },                        # Flaming Firebird
-]
+id = "allegra_langton"  # Allegra Langton
+
+[edit.moves]
+whd00230 = 20  # Shooting Star
+whd00610 = 30  # Racing Flame
+whd00430 = 38  # Body Shield
+whs03190 = 48  # Flaming Firebird
 
 [[edit.cards]]
-id = 0x5A09EAD9  # DF/GK · fire
+id = "c11732070"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Broca de Barítono[C]\\nCom um colega avançado de
 description.ja = "[CPASSIVE01]バリトンドリル[C]\\n火属性のFWの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]男中音钻头[C]\\n场上有火属性的前锋的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]男中音鑽頭[C]\\n場上有火屬性的前鋒的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732070"
+head = "_face/11_VICTORY/c11732070/c11732070.g4tx"
+hair = "#AA7CAD"
+face = "#FEE0D6"
+iris = "#3B9596"
+skin = "#FDE0D6"

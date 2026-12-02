@@ -1,0 +1,162 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_wk_inazuma_towns"
+based_on = "tm_cro_ie1_1320"
+kit = "rt_slot_5v5_t1_kit"
+level = 70
+series = "IE1"
+roster = "exact"
+name = { all = "Inazuma Town", es = "Ciudad Inazuma", ja = "イナズマタウンズ" }
+short = { all = "Inazuma Town", es = "Ciudad Inazuma", ja = "イナズマタウンズ" }
+emblem = "VictoryRoadDeluxe.ct_wk_inazuma_towns"
+
+[[add.member]]  # Yaono Sumiko = Suzanne Yuma (GK)
+card = "c01002410"
+number = 1
+
+[[add.member]]  # Fudeyama Tome = Tammy Fielding (DF)
+card = "c01002420"
+number = 2
+
+[[add.member]]  # Ootama Konomi = Alex Lovely (DF)
+card = "c01002430"
+number = 3
+
+[[add.member]]  # Misemachi Yasunori = Kippy Jones (MF)
+card = "c01002470"
+number = 4
+
+[[add.member]]  # Ikejiri Haru = Irwin Hall (MF)
+card = "c01002060"
+number = 5
+
+[[add.member]]  # Yasunaga Hidetsugu = Cameron Morefield (MF)
+card = "c01002300"
+number = 6
+
+[[add.member]]  # Tachino Seiichi = Mildford Scott (MF)
+card = "c01002280"
+number = 7
+
+[[add.member]]  # Idemae You = Lou Edmonds (FW)
+card = "c01002290"
+number = 8
+
+[[add.member]]  # Hazama Ryuusuke = Hans Randall (FW)
+card = "c01002090"
+number = 9
+
+[[add.member]]  # Kisaragi Sarina = Samantha Moonlight (FW)
+card = "c01002490"
+number = 10
+captain = true
+
+[[add.member]]  # Ikegaki Jou = Joe Ingram (GK)
+card = "c01002210"
+number = 11
+
+[[add.member]]  # Kisaragi Mako = Maddie Moonlight (FW)
+card = "c01002110"
+number = 12
+
+[[add.member]]  # Mizuguchi Seiji = Greg Bernard (FW)
+card = "c01002310"
+number = 13
+
+[[add.member]]  # Chaki Shiito = Bruce Chaney (MF)
+card = "c01002260"
+number = 14
+
+[[add.member]]  # Tanabe Sayaka = Pip Daltry (DF)
+card = "c01002560"
+number = 15
+
+[[add.member]]  # Terasaka Hibiki = Taylor Higgins (MF)
+card = "c01002070"
+number = 16
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_inazuma_towns"
+card_moves = 4
+
+# Variant ie1_sonny_l08 of this team (joined from ie1_sonny_l08_Inazuma_Town.toml, 2026-11-29)
+# l08: DS PracticeGame1 record 66 «Ciudad Inazuma» Lv 70
+[[add]]
+id = "ie1_sonny_l08"
+based_on = "VictoryRoadDeluxe.ct_wk_inazuma_towns"
+roster = "exact"
+series = "IE1"
+kit = { home = "IE3_unicorn", flip = true }  # Unicorn Kit worn with its away model: the closest Victory Road kit to the original Kaminari Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_inazuma_towns"
+key = "evt_te_464499"
+
+[[add.member]]
+player = "c01002410"  # Suzanne Yuma
+number = 1
+level_offset = 10
+moves = { whk00110 = 1, whk00130 = 31, whk00210 = 48, whd00100 = 65 }
+
+[[add.member]]
+player = "c01002420"  # Tammy Fielding
+number = 2
+moves = { who00100 = 24, who00160 = 36, whd00090 = 62, whd00170 = 94 }
+
+[[add.member]]
+player = "c01002430"  # Alex Lovely
+number = 3
+moves = { who00090 = 1, who00030 = 22, who00040 = 44, whs00360 = 84 }
+
+[[add.member]]
+player = "c01002470"  # Kippy Jones
+number = 4
+moves = { whd00020 = 1, who00020 = 25, whd00080 = 37, whs00330 = 61 }
+
+[[add.member]]
+player = "c01002060"  # Irwin Hall
+number = 5
+moves = { who00090 = 5, who00140 = 23, whs00300 = 43, whd00220 = 85 }
+
+[[add.member]]
+player = "c01002300"  # Cameron Morefield
+number = 6
+level_offset = 2
+moves = { who00020 = 1, whs00130 = 10, whs00170 = 28, whs00200 = 49 }
+
+[[add.member]]
+player = "c01002280"  # Mildford Scott
+number = 7
+moves = { whd00140 = 19, who00240 = 28, whd00080 = 39, who00130 = 75 }
+
+[[add.member]]
+player = "c01002290"  # Lou Edmonds
+number = 8
+level_offset = 4
+moves = { who00050 = 1, whs00130 = 1, who00070 = 30, who00140 = 68 }
+
+[[add.member]]
+player = "c01002090"  # Hans Randall
+number = 9
+level_offset = 4
+moves = { who00050 = 5, whs00140 = 8, who00080 = 24, whs00060 = 50 }
+
+[[add.member]]
+player = "c01002490"  # Samantha Moonlight
+number = 10
+captain = true
+level_offset = 8
+moves = { whs00140 = 1, whs00210 = 1, who00070 = 29, whs00400 = 99 }
+
+[[add.member]]
+player = "c01002210"  # Joe Ingram
+number = 11
+level_offset = 2
+moves = { whk00100 = 1, whs00130 = 21, whk00140 = 48, whs00320 = 78 }

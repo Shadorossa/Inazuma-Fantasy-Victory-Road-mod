@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724090"  # Serene Goldwell
-moves = [
-  { move = 0xD6649385, level = 1 },                         # Tusk Force
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "serene_goldwell"  # Serene Goldwell
+
+[edit.moves]
+whs02500 = 1  # Tusk Force
+whd00730 = 20  # Hunter's Net
+whd00840 = 30  # Spatial Portal
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xDC81B13B  # DF/GK · forest
+id = "c11724090"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Court vazio[C]\\nNo seu meio-campo: poder de [CPAS
 description.ja = "[CPASSIVE01]がら空きのコート[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]空旷球场[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]空曠球場[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724090"
+head = "_face/11_VICTORY/c11724090/c11724090.g4tx"
+hair = "#D2BF84"
+face = "#FEE0D6"
+iris = "#DF721F"
+skin = "#FEE0D6"

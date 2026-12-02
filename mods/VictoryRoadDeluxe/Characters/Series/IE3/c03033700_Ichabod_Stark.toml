@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033700"  # Ichabod Stark
-moves = [
-  { move = 0x119EFB90, level = 1 },                         # Doom Rain
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x1162A8AF, level = 41 },                        # Bewilder Blast
-  { move = 0xC16279D1, level = 58 },                        # Field of Force
-]
+id = "ichabod_stark"  # Ichabod Stark
 VRFW.MoveGrades = [
   { Move = 0x119EFB90, Grade = 1 },                         # Doom Rain
 ]
 
+[edit.moves]
+whs01390 = 1  # Doom Rain
+whd00300 = 1  # Gravitation
+who00510 = 41  # Bewilder Blast
+who00480 = 58  # Field of Force
+
 [[edit.cards]]
-id = 0xEE8B2CF1  # MF/FW · mountain
+id = "c03033700"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Cavaleiro sem cabeça[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]首なし騎士[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]王牙学園[C]の味方全員のプレッシャー[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]无头骑士[C]\\n每个半场的最后三分之一：所有[CPASSIVE01]王牙[C]的队友的压迫[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]無頭騎士[C]\\n每個半場的最後三分之一：所有[CPASSIVE01]王牙[C]的隊友的壓迫[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033700"
+head = "_face/03_IE3/c03033700/c03033700.g4tx"
+hair = "#A1986D"
+face = "#DBC6A9"
+iris = "#A6E124"
+skin = "#DBC6A9"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022910"  # Zetoh
 moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x518BCA26, level = 15 },                        # Fire Tornado
-  { move = 0x2A4E3349, level = 29 },                        # Heart Beat
-  { move = 0x910F4F83, level = 53 },                        # Fire Tornado DD
+  { move = "whs02330", level = 1 },                         # Double Helix
+  { move = "whs00030", level = 15 },                        # Fire Tornado
+  { move = "who00930", level = 29 },                        # Heart Beat
+  { move = "whs01760", level = 53 },                        # Fire Tornado DD
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4A8CE94F, level = 43 },                        # wks00100
+  { move = "wks00100", level = 43 },                        # wks00100
 ]
 
 [[edit.cards]]
-id = 0x1B024B55  # FW/MF · fire
+id = "c05022910"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 250, technique = 223, pressure = 163, physical = 197, intelligence = 192, agility = 219, freedom = 343 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Turbilhão em dupla hélice[C]\\nPoder das supert�
 description.ja = "[CPASSIVE01]二重螺旋の旋風[C]\\n[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]双螺旋旋风[C]\\n[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]雙螺旋旋風[C]\\n[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022910"
+head = "_face/05_GO2/c05022910/c05022910.g4tx"
+hair = "#E9E9E9"
+face = "#DE9F6C"
+iris = "#000000"
+skin = "#DE9F6C"

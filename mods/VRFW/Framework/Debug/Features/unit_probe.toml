@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+# The match unit probe's script side (Framework/Debug/Scripts/unit_probe.lua, docs/framework/match-unit-probe.md): the match info block
+# [[g_gameRoot]+Game.RootMatch] it reads the user's team from.
+schema = 2
+
+[[VRFW.Global]]
+name = "unit_probe_match_info"
+base = "game_root"
+chain = ["Game.RootMatch"]

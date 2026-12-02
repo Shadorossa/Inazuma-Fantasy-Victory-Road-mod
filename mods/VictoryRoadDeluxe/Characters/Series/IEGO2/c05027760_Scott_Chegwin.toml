@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027760"  # Scott Chegwin
-moves = [
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x14D1ED15, level = 18 },                        # Jumping Jack
-  { move = 0x5DA7EA06, level = 21 },                        # Boomerang Bluff
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-]
+id = "scott_chegwin"  # Scott Chegwin
+
+[edit.moves]
+whs01940 = 13  # Bouncing Bunny
+whs01490 = 18  # Jumping Jack
+who00760 = 21  # Boomerang Bluff
+who01020 = 30  # Black Tide Ride
 
 [[edit.cards]]
-id = 0x690300AA  # FW/MF · forest
+id = "c05027760"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 239, technique = 215, pressure = 176, physical = 142, intelligence = 158, agility = 166, freedom = 335 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Veio elemental[C]\\nPoder de [CPASSIVE01]remate[C]
 description.ja = "[CPASSIVE01]属性の鉱脈[C]\\n林属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]元素矿脉[C]\\n所有林属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]元素礦脈[C]\\n所有林屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027760"
+head = "_face/05_GO2/c05027760/c05027760.g4tx"
+hair = "#665646"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

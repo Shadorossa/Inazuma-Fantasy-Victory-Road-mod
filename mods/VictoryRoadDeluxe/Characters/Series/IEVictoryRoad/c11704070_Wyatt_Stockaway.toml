@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704070"  # Wyatt Stockaway
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0xF309624E, level = 20 },                        # Dual Smash
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "wyatt_stockaway"  # Wyatt Stockaway
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+whk00340 = 20  # Dual Smash
+whk00600 = 30  # Giant Spider
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x38C2CFD5  # GK/DF · forest
+id = "c11704070"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mão Dimensional[C]\\nPor cada colega com uma supe
 description.ja = "[CPASSIVE01]次元の手[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]次元之手[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]次元之手[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704070"
+head = "_face/11_VICTORY/c11704070/c11704070.g4tx"
+hair = "#55655A"
+face = "#FED7AC"
+iris = "#8997D6"
+skin = "#FED7AC"

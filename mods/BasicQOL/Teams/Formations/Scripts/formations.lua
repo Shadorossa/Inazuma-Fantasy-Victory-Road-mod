@@ -1,5 +1,5 @@
 -- Extra formations: the formations the game has (its own unoffered ones and the ones the mods declare in Formations/) but
--- never puts in the formation picker. The picker's graft (tools/VRFW/grafts/basicqol_formations) appends these lists and
+-- never puts in the formation picker. The picker's graft (mods/BasicQOL/Teams/Formations/Graft/basicqol_formations) appends these lists and
 -- orders the rows by the numbers of their names, through the commands of Features/formations.toml.
 BasicQOL = BasicQOL or {}
 BasicQOL.formations = BasicQOL.formations or {}

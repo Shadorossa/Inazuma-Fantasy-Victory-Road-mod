@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022690"  # Blown
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0xDCF43422, level = 32 },                        # Aurora Dribble
-  { move = 0x5E5AF1A9, level = 70 },                        # Northern Impact
-]
+id = "blown"  # Blown
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00470 = 1  # Water Veil
+who00290 = 32  # Aurora Dribble
+whs00930 = 70  # Northern Impact
 
 [[edit.cards]]
-id = 0x1D20B8EE  # FW/MF · wind
+id = "c02022690"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Tempestade branca[C]\\nSe estiver a ganhar: poder 
 description.ja = "[CPASSIVE01]白い嵐[C]\\nリード中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]白色风暴[C]\\n领先时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]白色風暴[C]\\n領先時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022690"
+head = "_face/02_IE2/c02022690/c02022690.g4tx"
+hair = "#9B4A37"
+face = "#EFA77E"
+iris = "#B7270E"
+skin = "#EFA77E"

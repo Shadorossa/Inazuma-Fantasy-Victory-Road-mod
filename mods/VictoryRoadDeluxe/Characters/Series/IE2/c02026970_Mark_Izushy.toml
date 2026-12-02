@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026970"  # Mark Izushy
-moves = [
-  { move = 0xBFCC20E7, level = 11 },                        # Wood Chopper
-  { move = 0x8FBCFC3C, level = 26 },                        # Blazing Knuckle
-  { move = 0x5B3151F0, level = 42 },                        # Nitro Slap
-  { move = 0xDBA0E5E3, level = 65 },                        # Gigant Wall
-]
+id = "mark_izushy"  # Mark Izushy
+
+[edit.moves]
+whk00130 = 11  # Wood Chopper
+whk00210 = 26  # Blazing Knuckle
+whk00580 = 42  # Nitro Slap
+whk00170 = 65  # Gigant Wall
 
 [[edit.cards]]
-id = 0x079D450A  # GK/MF · mountain
+id = "c02026970"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexo do penhasco[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]崖の反射[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026970"
+head = "_face/02_IE2/c02026970/c02026970.g4tx"
+hair = "#504030"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

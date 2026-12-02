@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024560"  # Janine Brook
-moves = [
-  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
-  { move = 0xBC48F489, level = 1 },                         # Claw Slash
-  { move = 0xDA628FD4, level = 53 },                        # Sliding Goal
-  { move = 0xDCA94D3F, level = 53 },                        # Flash Upper
-]
+id = "janine_brook"  # Janine Brook
+
+[edit.moves]
+whk00110 = 1  # Toughness Block
+whk00330 = 1  # Claw Slash
+whk00070 = 53  # Sliding Goal
+whk00570 = 53  # Flash Upper
 
 [[edit.cards]]
-id = 0xBD9545A4  # GK/DF · fire
+id = "c02024560"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 198, technique = 186, pressure = 221, physical = 243, intelligence = 211, agility = 258, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Garras na defesa[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]守りの爪[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守之爪[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守之爪[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024560"
+head = "_face/02_IE2/c02024560/c02024560.g4tx"
+hair = "#C87700"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

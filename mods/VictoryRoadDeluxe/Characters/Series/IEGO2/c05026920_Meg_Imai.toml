@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026920"  # Meg Imai
-moves = [
-  { move = 0x822B79EA, level = 2 },                         # Somersault Stamp
-  { move = 0xF14FDC17, level = 10 },                        # Shot Pocket
-  { move = 0x8B31808E, level = 37 },                        # Wormhole
-  { move = 0x615A3CDF, level = 37 },                        # Bounce Handler
-]
+id = "meg_imai"  # Meg Imai
+
+[edit.moves]
+whk00810 = 2  # Somersault Stamp
+whk00040 = 10  # Shot Pocket
+whk00410 = 37  # Wormhole
+whk01270 = 37  # Bounce Handler
 
 [[edit.cards]]
-id = 0xBF4D8FC1  # GK/MF · forest
+id = "c05026920"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 212, technique = 185, pressure = 212, physical = 212, intelligence = 209, agility = 269, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto de caça[C]\\nPor cada adversário «Mura
 description.ja = "[CPASSIVE01]狩猟本能[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]狩猎本能[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]狩獵本能[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026920"
+head = "_face/05_GO2/c05026920/c05026920.g4tx"
+hair = "#1E557B"
+face = "#C9966B"
+iris = "#60BEBE"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700300"  # Choco Racketfeld
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "choco_racketfeld"  # Choco Racketfeld
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whs01130 = 20  # Megalodon
+whs01640 = 30  # Flying Fish
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xFAA7701C  # FW/MF · wind
+id = "c11700300"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate Final[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]ファイナルストライク[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]终结一击[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]終結一擊[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700300"
+head = "_face/11_VICTORY/c11700300/c11700300.g4tx"
+hair = "#B99795"
+face = "#FFDCC9"
+iris = "#6A8CA8"
+skin = "#FFDCC9"

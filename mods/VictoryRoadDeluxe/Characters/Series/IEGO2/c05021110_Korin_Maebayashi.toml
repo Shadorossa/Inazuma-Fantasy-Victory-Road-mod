@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021110"  # Korin Maebayashi
-moves = [
-  { move = 0xADD8A52B, level = 5 },                         # Matchlock Bullet
-  { move = 0xAF150D21, level = 38 },                        # Swallow Counter
-  { move = 0xC4D13C6B, level = 45 },                        # Katana Kick
-  { move = 0xE11DE782, level = 57 },                        # Chrysanthemum Katana
-]
+id = "korin_maebayashi"  # Korin Maebayashi
+
+[edit.moves]
+whs02050 = 5  # Matchlock Bullet
+who01010 = 38  # Swallow Counter
+whs01500 = 45  # Katana Kick
+whs02220 = 57  # Chrysanthemum Katana
 
 [[edit.cards]]
-id = 0x07A4B503  # FW/MF · forest
+id = "c05021110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 254, technique = 235, pressure = 192, physical = 180, intelligence = 208, agility = 194, freedom = 367 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Katana de crisântemo[C]\\nNa segunda parte:\\npod
 description.ja = "[CPASSIVE01]菊の刀[C]\\n後半：[CR]菊一文字[C]と[CR]伝来宝刀[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]菊之刀[C]\\n下半场：[CR]菊一文字[C]和[CR]传承宝刀[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]菊之刀[C]\\n下半場：[CR]菊一文字[C]和[CR]傳承寶刀[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021110"
+head = "_face/05_GO2/c05021110/c05021110.g4tx"
+hair = "#5E4841"
+face = "#FEE0B2"
+iris = "#135A84"
+skin = "#FFE1B2"

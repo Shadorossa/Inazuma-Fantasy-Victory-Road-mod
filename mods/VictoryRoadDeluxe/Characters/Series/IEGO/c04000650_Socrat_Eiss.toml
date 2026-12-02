@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000650"  # Socrat Eiss
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
-]
+id = "socrat_eiss"  # Socrat Eiss
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whs01560 = 13  # Optimal Trajectory
+whs01710 = 38  # Snowstorm Leopard
+who00040 = 38  # Illusory Ball
 
 [[edit.cards]]
-id = 0x028C5933  # DF/FW · wind
+id = "c04000650"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 207, technique = 292, pressure = 186, physical = 247, intelligence = 203, agility = 162, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ânimo contagiante[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]伝染する士気[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]士气感染[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]士氣感染[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000650"
+head = "_face/04_GO1/c04000650/c04000650.g4tx"
+hair = "#9F9F9F"
+face = "#F8C89A"
+iris = "#519EA0"
+skin = "#F8C89A"

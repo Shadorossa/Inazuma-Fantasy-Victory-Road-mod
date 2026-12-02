@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003820"  # Bobby Peel
-moves = [
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xB4757AB8, level = 48 },                        # Divine Stamp
-  { move = 0x2296A01A, level = 60 },                        # Southern Cross
-]
+id = "bobby_peel"  # Bobby Peel
+
+[edit.moves]
+whd00060 = 1  # Spider Web
+who00140 = 13  # Bewildered
+whd00190 = 48  # Divine Stamp
+who00430 = 60  # Southern Cross
 
 [[edit.cards]]
-id = 0x07DE62B7  # MF/DF · mountain
+id = "c01003820"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 243, technique = 239, pressure = 182, physical = 173, intelligence = 211, agility = 184, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra sutil[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]巧妙な影[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]细腻影子[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]細膩影子[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003820"
+head = "_face/01_IE1/c01003820/c01003820.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032920"  # Gerhard Enders
-moves = [
-  { move = 0xC7F4C227, level = 1 },                         # Shot Trap
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-  { move = 0x5E7E4775, level = 50 },                        # Table-Turner
-  { move = 0x88B554E0, level = 60 },                        # Galatyn
-]
+id = "gerhard_enders"  # Gerhard Enders
+
+[edit.moves]
+whk00660 = 1  # Shot Trap
+whk00440 = 38  # Fist of Justice
+whk00280 = 50  # Table-Turner
+whk00610 = 60  # Galatyn
 
 [[edit.cards]]
-id = 0x6E9F041C  # GK/DF · wind
+id = "c03032920"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 194, technique = 184, pressure = 269, physical = 252, intelligence = 239, agility = 294, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Palavra de goleiro veterano[C]\\nTécnica [CPASSIV
 description.ja = "[CPASSIVE01]ベテランGKの言葉[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]老门将之言[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]老門將之言[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032920"
+head = "_face/03_IE3/c03032920/c03032920.g4tx"
+hair = "#B47641"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

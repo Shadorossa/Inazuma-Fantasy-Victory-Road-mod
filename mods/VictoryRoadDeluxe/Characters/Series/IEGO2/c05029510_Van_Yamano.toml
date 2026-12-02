@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029510"  # Van Yamano
-moves = [
-  { move = 0x85712286, level = 1 },                         # Majestic Radiance
-  { move = 0x8D5B6847, level = 10 },                        # Odin Sword
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0xF94FAAA7, level = 40 },                        # Decoy Deploy
-]
+id = "van_yamano"  # Van Yamano
+
+[edit.moves]
+whs02260 = 1  # Majestic Radiance
+whs01070 = 10  # Odin Sword
+whs01940 = 13  # Bouncing Bunny
+who01070 = 40  # Decoy Deploy
 
 [[edit.cards]]
-id = 0xC5193530  # FW/MF · mountain
+id = "c05029510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 228, technique = 225, pressure = 216, physical = 215, intelligence = 215, agility = 171, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Terreno conhecido de rocha[C]\\nNo meio-campo adve
 description.ja = "[CPASSIVE01]岩の勝手知ったる地[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]岩石的熟悉地盘[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]岩石的熟悉地盤[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029510"
+head = "_face/05_GO2/c05029510/c05029510.g4tx"
+hair = "#514128"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

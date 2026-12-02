@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500410"  # Rico Falsettis
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "rico_falsettis"  # Rico Falsettis
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00550 = 20  # Matador Feint
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xAB3BF6D3  # MF/FW · forest
+id = "c11500410"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Voz da Lua[C]\\nTensão ganha [CPASSIVE01]+3%[C] p
 description.ja = "[CPASSIVE01]月の声[C]\\nチーム全員の獲得テンション[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]月之声[C]\\n全队获得的气势[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]月之聲[C]\\n全隊獲得的氣勢[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500410"
+head = "_face/11_VICTORY/c11500410/c11500410.g4tx"
+hair = "#715B56"
+face = "#FFDCC9"
+iris = "#515F7A"
+skin = "#FFDCC9"

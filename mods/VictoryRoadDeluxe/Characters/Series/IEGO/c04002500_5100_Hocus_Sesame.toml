@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002500_5100"  # Hocus Sesame
-moves = [
-  { move = 0xDBFD9CFE, level = 5 },                         # Big Ball Trick
-  { move = 0xEFFC6FA8, level = 24 },                        # Warhead
-  { move = 0xDDCA0D2A, level = 34 },                        # Bouncing Bomb
-  { move = 0x65766A4F, level = 57 },                        # Meteor Blade
-]
+
+[edit.moves]
+who00690 = 5  # Big Ball Trick
+whs01530 = 24  # Warhead
+whs01510 = 34  # Bouncing Bomb
+whs00510 = 57  # Meteor Blade
 
 [[edit.cards]]
-id = 0x1F7E2CB6  # FW/MF · fire
+id = "c04002500_5100"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 240, technique = 236, pressure = 159, physical = 205, intelligence = 165, agility = 174, freedom = 305 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002500_5100"
+head = "_face/04_GO1/c04002500/c04002500.g4tx"
+hair = "#BB5273"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029580"  # Peachy Keen
-moves = [
-  { move = 0x37601AC5, level = 1 },                         # Card Shark
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0xAF28F5A0, level = 25 },                        # The Tower
-  { move = 0x8A936B25, level = 44 },                        # Goopy Gloopy Goo
-]
+id = "peachy_keen"  # Peachy Keen
+
+[edit.moves]
+whd00760 = 1  # Card Shark
+who01010 = 20  # Swallow Counter
+whd00280 = 25  # The Tower
+whd01060 = 44  # Goopy Gloopy Goo
 
 [[edit.cards]]
-id = 0x14DB8E79  # DF/MF · fire
+id = "c05029580"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 209, technique = 169, pressure = 224, physical = 174, intelligence = 284, agility = 232, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pressão psicológica II[C]\\nCusto de tensão [CP
 description.ja = "[CPASSIVE01]心理的圧力 II[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]心理施压 II[C]\\n对方全队气势消耗[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]心理施壓 II[C]\\n對方全隊氣勢消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029580"
+head = "_face/05_GO2/c05029580/c05029580.g4tx"
+hair = "#7B9498"
+face = "#F8C89A"
+iris = "#44748A"
+skin = "#F8C89A"

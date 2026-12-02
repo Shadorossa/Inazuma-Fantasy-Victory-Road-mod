@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037470"  # Ameen Abel
-moves = [
-  { move = 0x33ED6677, level = 17 },                        # Doppelganger
-  { move = 0x0CF4E55C, level = 18 },                        # Double Touch
-  { move = 0x3EC287DE, level = 25 },                        # Bubble Gum
-  { move = 0x1162A8AF, level = 51 },                        # Bewilder Blast
-]
+id = "ameen_abel"  # Ameen Abel
+
+[edit.moves]
+whd00160 = 17  # Doppelganger
+who00300 = 18  # Double Touch
+who00320 = 25  # Bubble Gum
+who00510 = 51  # Bewilder Blast
 
 [[edit.cards]]
-id = 0x2CEE9338  # DF/MF · forest
+id = "c03037470"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fintas da floresta[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]森のフェイント[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之假动作[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之假動作[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037470"
+head = "_face/03_IE3/c03037470/c03037470.g4tx"
+hair = "#B68D26"
+face = "#DAC6A8"
+iris = "#960734"
+skin = "#DAC6A8"

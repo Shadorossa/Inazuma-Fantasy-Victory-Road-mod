@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000700"  # Dave Inchy
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x0F4DC9B3, level = 46 },                        # Logicstical Sync
-  { move = 0x0E0A3F7A, level = 56 },                        # Spatial Portal
-]
+id = "dave_inchy"  # Dave Inchy
+
+[edit.moves]
+who00710 = 1  # Future Eye
+whs01560 = 13  # Optimal Trajectory
+whd01390 = 46  # Logicstical Sync
+whd00840 = 56  # Spatial Portal
 
 [[edit.cards]]
-id = 0x7E39C741  # MF/DF · forest
+id = "c04000700"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 297, technique = 169, pressure = 201, physical = 182, intelligence = 261, agility = 134, freedom = 363 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Magnetismo lógico[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]論理の磁力[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逻辑磁力[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]邏輯磁力[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000700"
+head = "_face/04_GO1/c04000700/c04000700.g4tx"
+hair = "#8D798C"
+face = "#F8C79C"
+iris = "#9BA61F"
+skin = "#F8C79C"

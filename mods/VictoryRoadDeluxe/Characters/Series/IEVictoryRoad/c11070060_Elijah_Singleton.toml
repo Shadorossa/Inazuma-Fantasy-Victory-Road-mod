@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070060"  # Elijah Singleton
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x0455B9CE, level = 20 },                        # Run Ball Run
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-  { move = 0x24E5068E, level = 38 },                        # Fractal Repeller
-]
+id = "elijah_singleton"  # Elijah Singleton
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whs00250 = 20  # Run Ball Run
+whd00170 = 38  # Bamboo Pattern
+whd00970 = 38  # Fractal Repeller
 
 [[edit.cards]]
-id = 0x019E856B  # MF/DF · fire
+id = "c11070060"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 248, technique = 254, pressure = 193, physical = 209, intelligence = 238, agility = 181, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmões partilhados[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]分かち合う肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]共享的肺[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]共享的肺[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070060"
+head = "_face/11_VICTORY/c11070060/c11070060.g4tx"
+hair = "#624D39"
+face = "#F4CAB2"
+iris = "#CF9B8B"
+skin = "#F4CAB2"

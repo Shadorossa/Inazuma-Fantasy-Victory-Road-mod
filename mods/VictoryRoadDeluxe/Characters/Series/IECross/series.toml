@@ -14,3 +14,16 @@ exclusive = true
 icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10"
 icon_off = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series10_off"
 album_page = 1
+
+# Its Battle Bay season (the grid's season carousel, docs/framework/bb-pages.md §2.3): the derived season of type 10
+# named after the series (the free-match tab's text, Teams/IECross/free_match_tab.toml), read where that tab is.
+[[add.embed]]
+type = "VRFW.Team"
+schema = 3
+read_order = "CrossSeries"
+
+[[add.embed.VRFW.Season]]
+Id = "series_10"
+Text = "VictoryRoadDeluxe.CrossSeries"
+Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series10"
+Order = 100  # after Victory Road (series_09 = 90)

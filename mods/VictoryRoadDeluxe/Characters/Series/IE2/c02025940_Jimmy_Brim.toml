@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025940"  # Jimmy Brim
-moves = [
-  { move = 0x259F08C6, level = 9 },                         # Whirlwind Twister
-  { move = 0xDEB28A7B, level = 15 },                        # Monkey Turn
-  { move = 0x7B64F3D2, level = 23 },                        # Hawk Shot
-  { move = 0x3EC287DE, level = 33 },                        # Bubble Gum
-]
+id = "jimmy_brim"  # Jimmy Brim
+
+[edit.moves]
+who00030 = 9  # Whirlwind Twister
+who00190 = 15  # Monkey Turn
+whs00100 = 23  # Hawk Shot
+who00320 = 33  # Bubble Gum
 
 [[edit.cards]]
-id = 0x3E05B927  # DF/MF · mountain
+id = "c02025940"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marcação da cordilheira[C]\\nPor cada colega de 
 description.ja = "[CPASSIVE01]山脈のマーク[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山脉盯防[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山脈盯防[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025940"
+head = "_face/02_IE2/c02025940/c02025940.g4tx"
+hair = "#39849B"
+face = "#FFE1B1"
+iris = "#ED8A07"
+skin = "#FFDEAD"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704100"  # Willem Durrmore
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "willem_durrmore"  # Willem Durrmore
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whd00600 = 20  # Gravestone
+whd00170 = 30  # Bamboo Pattern
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x76413325  # DF/MF · mountain
+id = "c11704100"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Padrão de Bambu II[C]\\nQuando um colega «Muralh
 description.ja = "[CPASSIVE01]竹の型 II[C]\\n「壁」の味方のブロック成功時：移動速度[CPASSIVE01]+3％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]竹之纹 II[C]\\n「铁壁」的队友拦截成功时：移动速度[CPASSIVE01]+3%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]竹之紋 II[C]\\n「鐵壁」的隊友攔截成功時：移動速度[CPASSIVE01]+3%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704100"
+head = "_face/11_VICTORY/c11704100/c11704100.g4tx"
+hair = "#F7EECF"
+face = "#C38C77"
+iris = "#859435"
+skin = "#C38C77"

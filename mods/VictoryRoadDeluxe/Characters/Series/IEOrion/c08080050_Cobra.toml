@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080050"  # Cobra
-moves = [
-  { move = 0xA0CABC03, level = 13 },                        # Cannonball
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0xDD365E15, level = 30 },                        # Mole Shuffle
-  { move = 0x322F0C40, level = 38 },                        # Spider Web
-]
+id = "cobra"  # Cobra
+
+[edit.moves]
+whs03080 = 13  # Cannonball
+whd00850 = 20  # Jumbo Sandwich
+who00390 = 30  # Mole Shuffle
+whd00060 = 38  # Spider Web
 
 [[edit.cards]]
-id = 0xF1D10434  # DF/FW · mountain
+id = "c08080050"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 182, technique = 176, pressure = 240, physical = 230, intelligence = 274, agility = 198, freedom = 230 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Teia da cobra[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]コブラの網[C]\\nピッチ上の[CPASSIVE01]ネイビー・インベーダー[C]の味方1人につき：\\n相手チーム全員の移動速度[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]眼镜蛇之网[C]\\n场上每有1名[CPASSIVE01]藏青入侵者[C]的队友：对方全队移动速度[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]眼鏡蛇之網[C]\\n場上每有1名[CPASSIVE01]藏青入侵者[C]的隊友：對方全隊移動速度[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080050"
+head = "_face/08_ORION/c08080050/c08080050.g4tx"
+hair = "#7A5C42"
+face = "#FFDECD"
+iris = "#000000"
+skin = "#FFDECD"

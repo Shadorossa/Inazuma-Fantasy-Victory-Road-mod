@@ -1,5 +1,5 @@
 type = "VRFW.Game.Code"
-# Team templates: the game data and the Lua commands of Teams/Templates/Scripts/team_templates.lua (file format: Teams/Templates/Scripts/lib/template_store.lua).
+# Team templates: the game data and the Lua commands of Teams/Templates/Scripts/team_templates.lua (file format: Framework/Lib/template_store.lua).
 schema = 2
 
 [[VRFW.Function]]
@@ -97,3 +97,20 @@ needs = ["CMND_BASICQOL_TEMPLATE_INFO"]
 key = "BasicQOL.team_templates.active"
 fallback = 0
 needs = ["CMND_BASICQOL_TEMPLATE_INFO"]
+
+# Team templates: the template cards, numbers and source (every menu that uses them), the team file windows of the
+# team dock and the «Set team level» row (docs/mods/basicqol.md, B4).
+[[VRFW.Command.embed]]
+type = "VRFW.Game.LuaPatch"
+
+[[VRFW.Command.embed.add]]
+script = "_all"
+folder = "Patches/all"
+
+[[VRFW.Command.embed.add]]
+script = "soccer_team_dock_menu"
+folder = "Patches/soccer_team_dock_menu"
+
+[[VRFW.Command.embed.add]]
+script = "team_dock_formation_menu"
+folder = "Patches/team_dock_formation_menu"

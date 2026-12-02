@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010280"  # Romulus Fulmen
-moves = [
-  { move = 0x39CB2F02, level = 21 },                        # Dragster
-  { move = 0x179492C5, level = 47 },                        # Center Scythe Slice
-  { move = 0x039DBAAC, level = 48 },                        # Land of Ice
-  { move = 0xF626F557, level = 48 },                        # Electric Impedance
-]
+id = "romulus_fulmen"  # Romulus Fulmen
+
+[edit.moves]
+who00720 = 21  # Dragster
+whd01280 = 47  # Center Scythe Slice
+whd00240 = 48  # Land of Ice
+whd01130 = 48  # Electric Impedance
 
 [[edit.cards]]
-id = 0x8D4BA612  # MF/DF · wind
+id = "c04010280"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 242, technique = 270, pressure = 167, physical = 189, intelligence = 193, agility = 188, freedom = 301 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Herança Elétrica[C]\\nNa segunda parte: poder de
 description.ja = "[CPASSIVE01]電撃の継承[C]\\n後半：[CR]エアーバレット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]电之传承[C]\\n下半场：[CR]空气弹[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]電之傳承[C]\\n下半場：[CR]空氣彈[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010280"
+head = "_face/04_GO1/c04010280/c04010280.g4tx"
+hair = "#B68D26"
+face = "#DAC6A8"
+iris = "#9D0837"
+skin = "#DAC6A8"

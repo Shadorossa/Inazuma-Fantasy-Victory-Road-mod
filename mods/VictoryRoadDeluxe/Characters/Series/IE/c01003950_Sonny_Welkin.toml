@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003950"  # Sonny Welkin
-moves = [
-  { move = 0x7CACF0B0, level = 11 },                        # Horn Train
-  { move = 0x3EC287DE, level = 20 },                        # Bubble Gum
-  { move = 0x41F3CDC2, level = 34 },                        # Scorching Tackle
-  { move = 0x78E027BC, level = 40 },                        # Shine Drive
-]
+id = "sonny_welkin"  # Sonny Welkin
+
+[edit.moves]
+whd00110 = 11  # Horn Train
+who00320 = 20  # Bubble Gum
+who00070 = 34  # Scorching Tackle
+whs00300 = 40  # Shine Drive
 
 [[edit.cards]]
-id = 0x495D9E47  # MF/DF · fire
+id = "c01003950"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 234, technique = 225, pressure = 197, physical = 200, intelligence = 215, agility = 189, freedom = 366 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Serenidade paciente[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]忍耐の平常心[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]耐心平常心[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]耐心平常心[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003950"
+head = "_face/01_IE1/c01003950/c01003950.g4tx"
+hair = "#A63A0B"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

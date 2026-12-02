@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033390"  # Miyabi Natsuyaki
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x65766A4F, level = 38 },                        # Meteor Blade
-  { move = 0xEE3E059F, level = 38 },                        # Celestial Smash
-]
+id = "miyabi_natsuyaki"  # Miyabi Natsuyaki
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00300 = 13  # Double Touch
+whs00510 = 38  # Meteor Blade
+whs01430 = 38  # Celestial Smash
 
 [[edit.cards]]
-id = 0x38403F64  # FW/MF · fire
+id = "c03033390"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 246, technique = 230, pressure = 200, physical = 167, intelligence = 211, agility = 182, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estocada do fogo[C]\\nPor cada colega «Canhoneiro
 description.ja = "[CPASSIVE01]炎の突き[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰之突刺[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰之突刺[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033390"
+head = "_face/03_IE3/c03033390/c03033390.g4tx"
+hair = "#CB9435"
+face = "#FFD6BA"
+iris = "#5B2809"
+skin = "#FFD6BA"

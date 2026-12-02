@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808010"  # An Min-su
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x6B97E265, level = 20 },                        # Bull Rush
-  { move = 0x457EB170, level = 30 },                        # Pyrokinetic
-  { move = 0xC324C788, level = 38 },                        # Blast Mine
-]
+id = "an_min_su"  # An Min-su
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whs03200 = 20  # Bull Rush
+who00670 = 30  # Pyrokinetic
+who00780 = 38  # Blast Mine
 
 [[edit.cards]]
-id = 0xD518653E  # MF/FW · fire
+id = "c11808010"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Sangue de touro novo[C]\\nPoder de [CPASSIVE01]dri
 description.ja = "[CPASSIVE01]若き雄牛の血[C]\\n[CPASSIVE01]レッドバイソン[C]の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]新牛之血[C]\\n所有[CPASSIVE01]赤红野牛[C]的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]新牛之血[C]\\n所有[CPASSIVE01]赤紅野牛[C]的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808010"
+head = "_face/11_VICTORY/c11808010/c11808010.g4tx"
+hair = "#2C3033"
+face = "#FFC9A3"
+iris = "#000000"
+skin = "#FFC9A3"

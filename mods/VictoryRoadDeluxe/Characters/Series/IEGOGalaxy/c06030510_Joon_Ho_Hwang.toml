@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030510"  # Joon-Ho Hwang
-moves = [
-  { move = 0x98E76F75, level = 1 },                         # Rapid Fire
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0x58E8FC83, level = 30 },                        # Rolling Hell
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-]
+id = "joon_ho_hwang"  # Joon-Ho Hwang
+
+[edit.moves]
+whs02470 = 1  # Rapid Fire
+whs01610 = 13  # Sonic Shot
+who00060 = 30  # Rolling Hell
+whs01510 = 38  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xB4994997  # FW/MF · wind
+id = "c06030510"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 261, technique = 242, pressure = 161, physical = 189, intelligence = 194, agility = 198, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fogo à vontade[C]\\nPor cada colega «Goleador» 
 description.ja = "[CPASSIVE01]撃ちまくれ[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]自由开火[C]\\n场上每有1名「射手」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]自由開火[C]\\n場上每有1名「射手」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030510"
+head = "_face/06_GO3/c06030510/c06030510.g4tx"
+hair = "#849493"
+face = "#F0CFB0"
+iris = "#030303"
+skin = "#F0CFB0"

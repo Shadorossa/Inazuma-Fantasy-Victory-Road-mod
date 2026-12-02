@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028610"  # Flora
 moves = [
-  { move = 0xAC1ACF1C, level = 1 },                         # Flower Plower
-  { move = 0xD262F964, level = 1 },                         # Format Disk
-  { move = 0x0D0B77EA, level = 30 },                        # Floral Fiesta
-  { move = 0xB0F8060A, level = 49 },                        # Ozone Flayer
+  { move = "whs02150", level = 1 },                         # Flower Plower
+  { move = "who01040", level = 1 },                         # Format Disk
+  { move = "whd01090", level = 30 },                        # Floral Fiesta
+  { move = "whd00790", level = 49 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3FE225E7, level = 20 },                        # wkd00840
+  { move = "wkd00840", level = 20 },                        # wkd00840
 ]
 
 [[edit.cards]]
-id = 0x7FE3EC0C  # FW/MF · wind
+id = "c05028610"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 234, technique = 263, pressure = 204, physical = 143, intelligence = 204, agility = 177, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rainha na linha de frente[C]\\nNo meio-campo adver
 description.ja = "[CPASSIVE01]先頭に立つ女王[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]身先士卒的女王[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]身先士卒的女王[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028610"
+head = "_face/05_GO2/c05028610/c05028610.g4tx"
+hair = "#6C7288"
+face = "#F0CFB0"
+iris = "#1A5D87"
+skin = "#EFCFB0"

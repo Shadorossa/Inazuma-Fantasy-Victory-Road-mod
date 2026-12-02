@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027080"  # Skeet Blaston
-moves = [
-  { move = 0x7B64F3D2, level = 9 },                         # Hawk Shot
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x4D1E465C, level = 33 },                        # Fake Bomber
-  { move = 0x06D2AC29, level = 48 },                        # Diabolical Cut
-]
+id = "skeet_blaston"  # Skeet Blaston
+
+[edit.moves]
+whs00100 = 9  # Hawk Shot
+who00040 = 20  # Illusory Ball
+whd00330 = 33  # Fake Bomber
+whd00540 = 48  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x3768052F  # MF/DF · mountain
+id = "c02027080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 243, technique = 239, pressure = 211, physical = 157, intelligence = 231, agility = 174, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ligação do penhasco[C]\\nQuando um colega da sua
 description.ja = "[CPASSIVE01]岩山の連携[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩峰联动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩峰聯動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027080"
+head = "_face/02_IE2/c02027080/c02027080.g4tx"
+hair = "#45899A"
+face = "#C9956B"
+iris = "#A1D0E4"
+skin = "#C9956B"

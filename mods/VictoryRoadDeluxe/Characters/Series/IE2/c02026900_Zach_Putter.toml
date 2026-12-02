@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026900"  # Zach Putter
-moves = [
-  { move = 0x259F08C6, level = 10 },                        # Whirlwind Twister
-  { move = 0xA8E0F6C2, level = 19 },                        # Kung Fu Header
-  { move = 0x592A96B4, level = 32 },                        # Afterimage
-  { move = 0x0B011EBF, level = 45 },                        # Fireball Screw
-]
+id = "zach_putter"  # Zach Putter
+
+[edit.moves]
+who00030 = 10  # Whirlwind Twister
+whs00290 = 19  # Kung Fu Header
+who00160 = 32  # Afterimage
+whs01180 = 45  # Fireball Screw
 
 [[edit.cards]]
-id = 0x48DCD3CD  # MF/FW · fire
+id = "c02026900"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 247, technique = 239, pressure = 190, physical = 155, intelligence = 213, agility = 167, freedom = 351 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Turbilhão de fumo[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]煙のつむじ風[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]烟之旋风[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]煙之旋風[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026900"
+head = "_face/02_IE2/c02026900/c02026900.g4tx"
+hair = "#5E3801"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

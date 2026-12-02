@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039170"  # Tommo Marrow
-moves = [
-  { move = 0x3D4653B0, level = 10 },                        # Poison Fog
-  { move = 0x2BF596BF, level = 20 },                        # Tsunami Boost
-  { move = 0xE8F5C774, level = 50 },                        # Megalodon
-  { move = 0x132416F6, level = 53 },                        # Dog Run
-]
+id = "tommo_marrow"  # Tommo Marrow
+
+[edit.moves]
+who00120 = 10  # Poison Fog
+whs00460 = 20  # Tsunami Boost
+whs01130 = 50  # Megalodon
+who00610 = 53  # Dog Run
 
 [[edit.cards]]
-id = 0xCAFA26E0  # DF/MF · wind
+id = "c03039170"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 167, technique = 142, pressure = 139, physical = 296, intelligence = 158, agility = 209, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fúria do vento[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]風の怒り[C]\\nピッチ上の風属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之狂怒[C]\\n场上每有1名风属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之狂怒[C]\\n場上每有1名風屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039170"
+head = "_face/03_IE3/c03039170/c03039170.g4tx"
+hair = "#6D5A19"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

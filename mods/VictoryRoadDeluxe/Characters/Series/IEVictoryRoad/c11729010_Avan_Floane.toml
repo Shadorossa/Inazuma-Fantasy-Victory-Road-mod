@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729010"  # Avan Floane
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "avan_floane"  # Avan Floane
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+who00550 = 20  # Matador Feint
+whs00800 = 30  # Security Shot
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xE632E3EE  # MF/FW · forest
+id = "c11729010"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerrar os dentes[C]\\nSe estiver a perder:\\npress
 description.ja = "[CPASSIVE01]歯を食いしばれ[C]\\nビハインド中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]咬紧牙关[C]\\n落后时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]咬緊牙關[C]\\n落後時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729010"
+head = "_face/11_VICTORY/c11729010/c11729010.g4tx"
+hair = "#8359A3"
+face = "#F2C5A6"
+iris = "#44A5C6"
+skin = "#F2C5A6"

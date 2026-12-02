@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010870"  # Lucan Thorpe
-moves = [
-  { move = 0x05567847, level = 22 },                        # Runaway Train
-  { move = 0x4E9A9232, level = 25 },                        # Spinning Cut
-  { move = 0x17110E3B, level = 26 },                        # Jumbo Sandwich
-  { move = 0xA9E3374B, level = 40 },                        # Cyclone Sprint
-]
+id = "lucan_thorpe"  # Lucan Thorpe
+
+[edit.moves]
+whd00740 = 22  # Runaway Train
+whd00130 = 25  # Spinning Cut
+whd00850 = 26  # Jumbo Sandwich
+whd00780 = 40  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x07443F0B  # DF/MF · wind
+id = "c04010870"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010870"
+head = "_face/04_GO1/c04010870/c04010870.g4tx"
+hair = "#7B7060"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

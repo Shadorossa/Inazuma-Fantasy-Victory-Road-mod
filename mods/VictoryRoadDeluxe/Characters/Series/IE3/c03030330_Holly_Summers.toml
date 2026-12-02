@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030330"  # Holly Summers
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0x427719AC, level = 37 },                        # Gale Dash
-  { move = 0x1F0836D6, level = 45 },                        # Comet Shot
-  { move = 0x7A67325B, level = 57 },                        # Flame Dance
-]
+id = "holly_summers"  # Holly Summers
 VRFW.MoveGrades = [
   { Move = 0xD8794890, Grade = 1 },                         # Kangaroo Kick
 ]
 
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+who00270 = 37  # Gale Dash
+whs00140 = 45  # Comet Shot
+whd00410 = 57  # Flame Dance
+
 [[edit.cards]]
-id = 0xD01A7800  # MF/DF · fire
+id = "c03030330"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 254, technique = 269, pressure = 209, physical = 167, intelligence = 252, agility = 193, freedom = 271 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Faísca de verão[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]夏のきらめき[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]夏日火花[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]夏日火花[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030330"
+head = "_face/03_IE3/c03030330/c03030330.g4tx"
+hair = "#96886E"
+face = "#FFE1B1"
+iris = "#45624E"
+skin = "#FFE1B1"

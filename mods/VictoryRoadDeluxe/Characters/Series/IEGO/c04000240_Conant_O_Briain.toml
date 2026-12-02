@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000240"  # Conant Ó Briain
-moves = [
-  { move = 0xA23AEC88, level = 15 },                        # Copy Cut
-  { move = 0x530CDFC1, level = 26 },                        # Mystifying Mist
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x19BA3BFC, level = 39 },                        # Dance on Air
-]
+id = "conant_briain"  # Conant Ó Briain
+
+[edit.moves]
+whd01250 = 15  # Copy Cut
+whd00720 = 26  # Mystifying Mist
+whd00910 = 38  # Wall of Atlantis
+who00810 = 39  # Dance on Air
 
 [[edit.cards]]
-id = 0x1C9EC0AE  # DF/MF · forest
+id = "c04000240"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Peso pesado[C]\\nPor cada jogador «Fera» em camp
 description.ja = "[CPASSIVE01]ヘビー級[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]重量级[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]重量級[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000240"
+head = "_face/04_GO1/c04000240/c04000240.g4tx"
+hair = "#E86C38"
+face = "#F8C79C"
+iris = "#40ADB0"
+skin = "#F8C79C"

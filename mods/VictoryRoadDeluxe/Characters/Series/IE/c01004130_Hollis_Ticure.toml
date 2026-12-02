@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004130"  # Hollis Ticure
-moves = [
-  { move = 0x35E70F22, level = 10 },                        # Grenade Shot
-  { move = 0xB3BD79DA, level = 25 },                        # Patriot Shot
-  { move = 0x78E027BC, level = 40 },                        # Shine Drive
-  { move = 0xA5777314, level = 60 },                        # Assault Shot
-]
+id = "hollis_ticure"  # Hollis Ticure
+
+[edit.moves]
+whs00070 = 10  # Grenade Shot
+whs00180 = 25  # Patriot Shot
+whs00300 = 40  # Shine Drive
+whs00890 = 60  # Assault Shot
 
 [[edit.cards]]
-id = 0x8CC350C0  # FW/MF · fire
+id = "c01004130"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 239, technique = 208, pressure = 203, physical = 209, intelligence = 196, agility = 192, freedom = 329 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência audaz[C]\\nQuando a sua equipa marca:\\
 description.ja = "[CPASSIVE01]大胆な連続[C]\\n自チームのゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]大胆连击[C]\\n己方进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]大膽連擊[C]\\n己方進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004130"
+head = "_face/01_IE1/c01004130/c01004130.g4tx"
+hair = "#77924B"
+face = "#E7AF71"
+iris = "#6E623D"
+skin = "#E7AF71"

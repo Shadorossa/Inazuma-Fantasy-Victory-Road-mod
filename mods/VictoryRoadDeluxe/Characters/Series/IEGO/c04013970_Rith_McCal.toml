@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013970"  # Rith McCal
-moves = [
-  { move = 0xC636A810, level = 3 },                         # Combustion Catch
-  { move = 0x2E1BAA18, level = 22 },                        # Crocodile Crush
-  { move = 0x58B5859E, level = 24 },                        # Whip Crack
-  { move = 0x1DEFA2AD, level = 76 },                        # «We Have Liftoff!»
-]
+id = "rith_mccal"  # Rith McCal
+
+[edit.moves]
+whk00760 = 3  # Combustion Catch
+whk01200 = 22  # Crocodile Crush
+whk00780 = 24  # Whip Crack
+whk01320 = 76  # «We Have Liftoff!»
 
 [[edit.cards]]
-id = 0x1433FAD2  # GK/MF · forest
+id = "c04013970"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 223, technique = 224, pressure = 203, physical = 208, intelligence = 198, agility = 216, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013970"
+head = "_face/04_GO1/c04013970/c04013970.g4tx"
+hair = "#6088A7"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716030"  # Azam Darjeel
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0x5E7E4775, level = 30 },                        # Table-Turner
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-]
+id = "azam_darjeel"  # Azam Darjeel
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whk00070 = 20  # Sliding Goal
+whk00280 = 30  # Table-Turner
+whk00550 = 38  # God Catch
 
 [[edit.cards]]
-id = 0xCBC7EBEA  # GK/MF · mountain
+id = "c11716030"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guardião animado[C]\\nAo fazer uma defesa: tensã
 description.ja = "[CPASSIVE01]元気な守護者[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]斗志守护者[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]鬥志守護者[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716030"
+head = "_face/11_VICTORY/c11716030/c11716030.g4tx"
+hair = ""
+face = "#D39985"
+iris = "#598233"
+skin = "#D39985"

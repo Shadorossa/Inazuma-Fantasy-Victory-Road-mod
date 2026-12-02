@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808170"  # Pepe Ballester
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0xD8794890, level = 30 },                        # Kangaroo Kick
-  { move = 0x6813360B, level = 38 },                        # Diamond Ray
-]
+id = "pepe_ballester"  # Pepe Ballester
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whs01290 = 20  # Slingshot
+who00490 = 30  # Kangaroo Kick
+whs03000 = 38  # Diamond Ray
 
 [[edit.cards]]
-id = 0x8280A88F  # FW/MF · wind
+id = "c11808170"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 235, technique = 184, pressure = 169, physical = 154, intelligence = 165, agility = 182, freedom = 251 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Funda imparável[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]止まらぬ投石[C]\\nピッチ上の[CPASSIVE01]無敵のジャイアント[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]势不可挡的投石[C]\\n场上每有1名[CPASSIVE01]无敌巨人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]勢不可擋的投石[C]\\n場上每有1名[CPASSIVE01]無敵巨人[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808170"
+head = "_face/11_VICTORY/c11808170/c11808170.g4tx"
+hair = "#434655"
+face = "#FEDCB7"
+iris = "#5F6480"
+skin = "#FEDCB7"

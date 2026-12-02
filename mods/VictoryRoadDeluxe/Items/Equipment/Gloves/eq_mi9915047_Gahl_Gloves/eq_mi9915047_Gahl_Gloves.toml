@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 2801EBBA ガルグローブ, Chrono Stone/Galaxy
+id = "gahl_gloves"
+base = "eq_mi0102101"
+category = "gloves"
+icon_key = "eq_mi9915047"
+icon_png = "eq_mi9915047_Gahl_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Gar"
+name.en = "Gahl gloves"
+name.fr = "Gants Gahl"
+name.de = "Gahl-Handschuhe"
+name.it = "Guanti Gahr"
+name.pt = "Luvas do Time Gahl"
+name.ja = "ガルグローブ"
+name.zh_hans = "卡鲁队手套"
+name.zh_hant = "卡魯隊手套"
+description.es = "A los jugadores del Gar les gustan los\nguantes con estilo y futuristas."
+description.en = "N-Gen's Gahl likes gloves that look good\nwhile maintaining futuristic standards."
+description.fr = "Les gants de Gahl sont chics tout en\nrestant futuristes."
+description.de = "Immer einen Schritt voraus: Gahls Hand-\nkleid erfüllt die Standards von morgen."
+description.it = "Il Team Gahr ama i guanti di design\ncon prestazioni all'avanguardia."
+description.pt = "O Gahl da N-Gen gosta de luvas bonitas que\nmantêm padrões futuristas."
+description.ja = "Nジェンのガルは、未来的な\n基準を満たす見栄えのよい手袋を好む。"
+description.zh_hans = "N-Gen的加尔喜欢好看，\n又符合未来标准的手套。"
+description.zh_hant = "N-Gen的加爾喜歡好看，\n又符合未來標準的手套。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0.7143
+pressure = 0.1429
+physical = -0.1429
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.gahl_gloves"
+costs = [{ currency = "tk_vi000002", count = 3 }, { currency = "tk_vi000003", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.gahl_gloves"
+price = 3
+currency = "tk_bb000001"

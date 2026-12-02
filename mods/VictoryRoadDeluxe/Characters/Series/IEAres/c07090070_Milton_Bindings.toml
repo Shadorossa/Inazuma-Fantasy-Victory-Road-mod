@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090070"  # Milton Bindings
 birthday = { month = 2, day = 13 }
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0x0455B9CE, level = 30 },                        # Run Ball Run
-  { move = 0x2B343D01, level = 38 },                        # Cyclone
-]
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+whd00240 = 20  # Land of Ice
+whs00250 = 30  # Run Ball Run
+whd00070 = 38  # Cyclone
 
 [[edit.cards]]
-id = 0x08CF3FEF  # DF/FW · wind
+id = "c07090070"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 190, technique = 186, pressure = 208, physical = 271, intelligence = 247, agility = 205, freedom = 234 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corrida com a bola[C]\\nQuando um colega faz um sp
 description.ja = "[CPASSIVE01]ボールラン[C]\\n味方のダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]带球奔跑[C]\\n队友冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]帶球奔跑[C]\\n隊友衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090070"
+head = "_face/02_IE2/c02023230/c02023230.g4tx"
+hair = "#F29700"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

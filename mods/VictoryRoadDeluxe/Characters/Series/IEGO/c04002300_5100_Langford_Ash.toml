@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002300_5100"  # Langford Ash
-moves = [
-  { move = 0xBBE07677, level = 1 },                         # Sidewinder
-  { move = 0xADD8A52B, level = 1 },                         # Matchlock Bullet
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0xC4D13C6B, level = 48 },                        # Katana Kick
-]
+
+[edit.moves]
+whs01650 = 1  # Sidewinder
+whs02050 = 1  # Matchlock Bullet
+who00780 = 34  # Blast Mine
+whs01500 = 48  # Katana Kick
 
 [[edit.cards]]
-id = 0xD9112531  # FW/MF · mountain
+id = "c04002300_5100"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 250, technique = 205, pressure = 178, physical = 250, intelligence = 194, agility = 144, freedom = 389 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002300_5100"
+head = "_face/04_GO1/c04002300/c04002300.g4tx"
+hair = "#755C46"
+face = "#F5C49A"
+iris = "#000000"
+skin = "#F5C49A"

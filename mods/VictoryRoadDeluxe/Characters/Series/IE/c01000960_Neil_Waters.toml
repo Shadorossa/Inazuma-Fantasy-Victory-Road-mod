@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000960"  # Neil Waters
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x01DB04F5, level = 24 },                        # Defence Scan
-  { move = 0xB3BD79DA, level = 33 },                        # Patriot Shot
-  { move = 0x52CEB5F6, level = 55 },                        # Iron Wall
-]
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00140 = 24  # Defence Scan
+whs00180 = 33  # Patriot Shot
+whd00620 = 55  # Iron Wall
 
 [[edit.cards]]
-id = 0x70C5626A  # DF/FW · forest
+id = "c01000960"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Firewall[C]\\nSe estiver a ganhar:\\npoder de [CPA
 description.ja = "[CPASSIVE01]ファイアウォール[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防火墙[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防火牆[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000960"
+head = "_face/01_IE1/c01000960/c01000960.g4tx"
+hair = "#B37E6E"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

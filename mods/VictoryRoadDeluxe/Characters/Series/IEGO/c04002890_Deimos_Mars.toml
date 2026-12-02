@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002890"  # Deimos Mars
-moves = [
-  { move = 0x65766A4F, level = 1 },                         # Meteor Blade
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x44BCDB47, level = 43 },                        # Pyroclastic
-  { move = 0xB2085681, level = 58 },                        # Volcanic Rock
-]
+id = "deimos_mars"  # Deimos Mars
+
+[edit.moves]
+whs00510 = 1  # Meteor Blade
+whs01510 = 1  # Bouncing Bomb
+who00770 = 43  # Pyroclastic
+whs02540 = 58  # Volcanic Rock
 
 [[edit.cards]]
-id = 0x0EAEF3BE  # MF/FW · fire
+id = "c04002890"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 224, technique = 301, pressure = 150, physical = 228, intelligence = 150, agility = 140, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vermelho marciano[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]火星の赤[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火星之红[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火星之紅[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002890"
+head = "_face/04_GO1/c04002890/c04002890.g4tx"
+hair = "#D75734"
+face = "#FFC988"
+iris = "#509CB4"
+skin = "#FFC988"

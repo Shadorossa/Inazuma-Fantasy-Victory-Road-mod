@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028570"  # Lamar Bonesteel
-moves = [
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0x518BCA26, level = 27 },                        # Fire Tornado
-  { move = 0x592A96B4, level = 35 },                        # Afterimage
-  { move = 0x3663DB4C, level = 50 },                        # Utter Gutsiness Bat
-]
+id = "lamar_bonesteel"  # Lamar Bonesteel
+
+[edit.moves]
+whd00160 = 18  # Doppelganger
+whs00030 = 27  # Fire Tornado
+who00160 = 35  # Afterimage
+whs00270 = 50  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xEE58CB5D  # MF/FW · mountain
+id = "c02028570"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 251, technique = 201, pressure = 219, physical = 155, intelligence = 171, agility = 161, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia do glaciar[C]\\nQuando um colega da sua p
 description.ja = "[CPASSIVE01]氷河の同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冰川共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冰川共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028570"
+head = "_face/02_IE2/c02028570/c02028570.g4tx"
+hair = "#56726B"
+face = "#FFE1B1"
+iris = "#70441A"
+skin = "#FFE1B1"

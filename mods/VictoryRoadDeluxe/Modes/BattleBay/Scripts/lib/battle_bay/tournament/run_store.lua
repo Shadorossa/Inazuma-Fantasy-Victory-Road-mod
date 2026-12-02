@@ -1,6 +1,8 @@
 -- The running Tournament's and League's states, each in its own save document per slot (one saved run per mode: the
 -- Campaign keeps the game's own block, the Tournament and the League their documents, and none replaces another), and
--- the copy of the Campaign's block kept while a run's match borrows it (docs/framework/modes-hub.md section 20).
+-- the copy of the Campaign's block kept while a run's match borrows it (docs/framework/modes-hub.md section 20). The
+-- documents are staged: they reach the slot's files with the game's own save of the slot, as the Campaign's block does
+-- (section 20b), and a run that ends or is abandoned leaves a staged «no run» document.
 local Shared = require "lib/battle_bay/tournament/context"
 local T = require "lib/battle_bay/tournament/rules"
 local Block = require "lib/battle_bay/campaign_block"
@@ -31,13 +33,20 @@ local function kind_of(fmt)
   return fmt == "league" and "league" or "tournament"
 end
 
+-- The document a mode keeps once its run ended or was abandoned (a staged write never empties a file).
+local function no_run()
+  return { v = RUN_VERSION, none = true }
+end
+
 local STORES = {}
 for kind, name in pairs(DOCS) do
   STORES[kind] = VRFW.save.doc.new(name, {
     aside = false,
+    stage = true,
     log = "tournament",
     default = function() return nil end,
     decode = function(doc)
+      if doc.none then return doc end
       if doc.v ~= RUN_VERSION then return nil, "version: no run" end
       if kind_of(doc.fmt) ~= kind then return nil, "a " .. tostring(doc.fmt) .. " run is no " .. kind end
       return doc
@@ -58,11 +67,24 @@ local function select_kind(kind)
   end
 end
 
-local function blob_off(kind, why)
-  local n, name = VRFW.slots.active(), DOCS[kind]
-  if type(VRFW.save.doc.read_text(name, n)) == "string" then
-    local ok2, where = VRFW.save.doc.set_aside(name, n)
-    info(name .. " (slot " .. n .. ") put aside (" .. why .. "): " .. tostring(ok2 and where or "failed"))
+-- Stages `doc` as mode `kind`'s document of the active slot (written with the game's save of the slot).
+local function stage(kind, doc)
+  local n = VRFW.slots.active()
+  local done, why = STORES[kind]:write(doc, n)
+  if not done then
+    warn(DOCS[kind] .. " (slot " .. n .. ") not staged: " .. tostring(why))
+  end
+  return done
+end
+
+-- Stages mode `kind`'s «no run» document when the slot holds a run of that mode (`why`: how the run ended).
+local function close_run(kind, why)
+  local doc, state = STORES[kind]:load(VRFW.slots.active())
+  if state == "new" or (state == "ok" and doc.none) then
+    return
+  end
+  if stage(kind, no_run()) then
+    info(DOCS[kind] .. ": no run staged (" .. tostring(why) .. ")")
   end
 end
 
@@ -72,14 +94,10 @@ local function save()
   end
   local kind = kind_of(Shared.RUN.fmt)
   if Shared.RUN.outcome then
-    blob_off(kind, Shared.RUN.outcome)
+    close_run(kind, Shared.RUN.outcome)
     return
   end
-  local n = VRFW.slots.active()
-  local done, why = STORES[kind]:write(Shared.RUN, n, true)
-  if not done then
-    warn(DOCS[kind] .. " (slot " .. n .. ") not written: " .. tostring(why))
-  end
+  stage(kind, Shared.RUN)
 end
 
 local function load()
@@ -90,11 +108,11 @@ local function load()
   local kind = Shared.KIND
   Shared.RUN, Shared.RUN_SLOT = nil, run_key()
   local doc, state = STORES[kind]:load(n)
+  if state == "ok" and doc.none then
+    return nil
+  end
   if state == "ok" and doc.outcome then
-    local aside, why = VRFW.save.doc.set_aside(DOCS[kind], n)
-    if not aside then
-      warn(DOCS[kind] .. " (slot " .. n .. ") stays on record after its run ended: " .. tostring(why))
-    end
+    close_run(kind, doc.outcome)
     Tn.stale = string.format("an ended %s (%s)", tostring(doc.fmt), tostring(doc.outcome))
   elseif state == "ok" then
     Shared.RUN = doc
@@ -114,7 +132,7 @@ local function select_loaded()
   for kind, store in pairs(STORES) do
     if kind ~= Shared.KIND then
       local doc, state = store:load(n)
-      if state == "ok" and doc.loaded and not doc.outcome then
+      if state == "ok" and not doc.none and doc.loaded and not doc.outcome then
         select_kind(kind)
         return
       end
@@ -131,13 +149,22 @@ local function running(fmt)
   -- another mode's run: read from its document, the selected mode's run stays unchanged
   local n = VRFW.slots.active()
   local doc, state = STORES[kind]:load(n)
-  return state == "ok" and not doc.outcome
+  return state == "ok" and not doc.none and not doc.outcome
 end
 
 local function drop(why)
-  blob_off(Shared.KIND, why)
+  close_run(Shared.KIND, why)
   Shared.RUN = nil
 end
+
+-- The run held in memory is read again from its document after the slot is loaded or a game reset: what the game's
+-- save did not take is gone with the game's own state, as with the Campaign's block.
+local function forget_run()
+  Shared.RUN, Shared.RUN_SLOT = nil, nil
+  return nil
+end
+VRFW.on("save:slot_load", forget_run)
+VRFW.on("game:reset", forget_run)
 
 -- the block holds this run (player team and first rival)
 local function block_is_run(b, run)
@@ -165,10 +192,10 @@ end
 
 local CAMP_BLOB = "battle_bay_tournament_campaign.json"
 
--- Puts the kept copy of the campaign block aside.
+-- Drops the kept copy of the campaign block (a staged «no copy», campaign_block.lua).
 local function campaign_copy_off()
-  local aside, why = VRFW.save.doc.set_aside(CAMP_BLOB, VRFW.slots.active())
-  if not aside then
+  local done, why = Block.release(CAMP_BLOB)
+  if not done then
     warn(CAMP_BLOB .. " stays on record: " .. tostring(why))
   end
 end

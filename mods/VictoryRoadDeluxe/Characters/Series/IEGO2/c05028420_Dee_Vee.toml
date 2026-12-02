@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028420"  # Dee Vee
 moves = [
-  { move = 0xC41097D5, level = 6 },                         # Acrobotics
-  { move = 0xCB79C825, level = 19 },                        # In-Line Stampede
-  { move = 0x585098FC, level = 42 },                        # Slice and Dice
-  { move = 0xEFFC6FA8, level = 51 },                        # Warhead
+  { move = "whd01110", level = 6 },                         # Acrobotics
+  { move = "who01050", level = 19 },                        # In-Line Stampede
+  { move = "whd00820", level = 42 },                        # Slice and Dice
+  { move = "whs01530", level = 51 },                        # Warhead
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 43 },                        # wks00720
+  { move = "wks00720", level = 43 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x574A6BA1  # DF/MF · fire
+id = "c05028420"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mola de contenção[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]封じ込めのバネ[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]遏制弹簧[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]遏制彈簧[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028420"
+head = "_face/05_GO2/c05028420/c05028420.g4tx"
+hair = "#B2A4A4"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

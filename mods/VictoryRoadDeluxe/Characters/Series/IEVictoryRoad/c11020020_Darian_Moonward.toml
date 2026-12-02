@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020020"  # Darian Moonward
-moves = [
-  { move = 0x7432B8E0, level = 13 },                        # Bahamut Crash
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "darian_moonward"  # Darian Moonward
+
+[edit.moves]
+whs10120 = 13  # Bahamut Crash
+who00730 = 20  # Hey Presto
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xAD12CF1F  # MF/DF · wind
+id = "c11020020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Onda de entusiasmo[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]熱意の波[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]热情浪潮[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]熱情浪潮[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020020"
+head = "_face/11_VICTORY/c11020020/c11020020.g4tx"
+hair = "#385917"
+face = "#FDC0A1"
+iris = "#60B190"
+skin = "#F6BB9F"

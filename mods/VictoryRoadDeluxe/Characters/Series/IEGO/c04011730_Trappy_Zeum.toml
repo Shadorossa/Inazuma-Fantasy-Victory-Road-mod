@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011730"  # Trappy Zeum
-moves = [
-  { move = 0x8C382852, level = 15 },                        # God Hand
-  { move = 0x58B5859E, level = 24 },                        # Whip Crack
-  { move = 0xA9062A29, level = 32 },                        # Ultrasonic
-  { move = 0xE647BCEE, level = 55 },                        # God Hand V
-]
+id = "trappy_zeum"  # Trappy Zeum
+
+[edit.moves]
+whk00010 = 15  # God Hand
+whk00780 = 24  # Whip Crack
+whk00820 = 32  # Ultrasonic
+whk00850 = 55  # God Hand V
 
 [[edit.cards]]
-id = 0xD0C8DA57  # GK/MF · mountain
+id = "c04011730"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 176, technique = 262, pressure = 192, physical = 286, intelligence = 140, agility = 235, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011730"
+head = "_face/04_GO1/c04011730/c04011730.g4tx"
+hair = "#6D5E6F"
+face = "#BA8D6C"
+iris = "#5B8D90"
+skin = "#BA8D6C"

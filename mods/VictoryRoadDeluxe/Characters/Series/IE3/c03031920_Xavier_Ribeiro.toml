@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031920"  # Xavier Ribeiro
-moves = [
-  { move = 0xA553C5C8, level = 1 },                         # Clone Block
-  { move = 0xC0FD6AFB, level = 1 },                         # Fireball Head
-  { move = 0xF5C2A0A5, level = 50 },                        # Capoeira Grab
-  { move = 0xEBD03938, level = 65 },                        # Utter Gutsiness Catch
-]
+id = "xavier_ribeiro"  # Xavier Ribeiro
+
+[edit.moves]
+whk00320 = 1  # Clone Block
+whk00260 = 1  # Fireball Head
+whk00640 = 50  # Capoeira Grab
+whk00250 = 65  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x7C2AABF2  # GK/MF · mountain
+id = "c03031920"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 212, technique = 221, pressure = 236, physical = 167, intelligence = 250, agility = 239, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Goleiro duplo[C]\\nCusto de tensão [CPASSIVE01]-1
 description.ja = "[CPASSIVE01]ダブルキーパー[C]\\n[CPASSIVE01]ザ・キングダム[C]の味方全員のテンション消費[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]双重门将[C]\\n所有[CPASSIVE01]足球帝国[C]的队友的气势消耗[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]雙重門將[C]\\n所有[CPASSIVE01]足球帝國[C]的隊友的氣勢消耗[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031920"
+head = "_face/03_IE3/c03031920/c03031920.g4tx"
+hair = "#E7BF2D"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

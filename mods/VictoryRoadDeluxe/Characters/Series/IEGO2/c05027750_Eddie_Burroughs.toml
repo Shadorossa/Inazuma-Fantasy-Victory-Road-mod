@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027750"  # Eddie Burroughs
-moves = [
-  { move = 0xDDCA0D2A, level = 8 },                         # Bouncing Bomb
-  { move = 0x24E5068E, level = 27 },                        # Fractal Repeller
-  { move = 0x6ADE9E01, level = 35 },                        # Illusory Ball
-  { move = 0xD2E9EF37, level = 60 },                        # Bloodsucker Bite
-]
+id = "eddie_burroughs"  # Eddie Burroughs
+
+[edit.moves]
+whs01510 = 8  # Bouncing Bomb
+whd00970 = 27  # Fractal Repeller
+who00040 = 35  # Illusory Ball
+whs02300 = 60  # Bloodsucker Bite
 
 [[edit.cards]]
-id = 0x422E5369  # FW/MF · forest
+id = "c05027750"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 255, technique = 223, pressure = 196, physical = 170, intelligence = 207, agility = 203, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eco do grupo de acrobata[C]\\nPor cada colega «Ac
 description.ja = "[CPASSIVE01]軽業師の仲間の木霊[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]杂技师群体回响[C]\\n场上每有1名「杂技型」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]雜技師群體迴響[C]\\n場上每有1名「雜技型」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027750"
+head = "_face/05_GO2/c05027750/c05027750.g4tx"
+hair = "#BEAD8F"
+face = "#FECA88"
+iris = "#CA3A02"
+skin = "#FFCA88"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023900"  # Jonathan Luckyman
-moves = [
-  { move = 0xAC6D8A70, level = 1 },                         # Rainbow Arc
-  { move = 0xC5EF0563, level = 1 },                         # Three-Legged Rush
-  { move = 0x34256515, level = 41 },                        # Dynamite Shot
-  { move = 0xB039ADB4, level = 55 },                        # Inazuma Break
-]
+id = "jonathan_luckyman"  # Jonathan Luckyman
+
+[edit.moves]
+whs00490 = 1  # Rainbow Arc
+who00280 = 1  # Three-Legged Rush
+whs00170 = 41  # Dynamite Shot
+whs00380 = 55  # Inazuma Break
 
 [[edit.cards]]
-id = 0x7F0223FF  # FW/MF · forest
+id = "c02023900"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 252, technique = 238, pressure = 178, physical = 194, intelligence = 201, agility = 170, freedom = 231 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Homem de sorte[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]幸運な男[C]\\n[CPASSIVE01]陽花戸中[C]の味方全員の[CPASSIVE01]イナズマブレイク[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]幸运儿[C]\\n所有[CPASSIVE01]阳花户[C]的队友的[CPASSIVE01]闪电爆破[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]幸運兒[C]\\n所有[CPASSIVE01]陽花戶[C]的隊友的[CPASSIVE01]閃電爆破[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023900"
+head = "_face/02_IE2/c02023900/c02023900.g4tx"
+hair = "#5B464D"
+face = "#ECB990"
+iris = "#9B653F"
+skin = "#ECB990"

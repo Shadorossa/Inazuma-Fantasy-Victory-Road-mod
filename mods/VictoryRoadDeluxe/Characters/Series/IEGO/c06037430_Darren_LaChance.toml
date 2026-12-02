@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037430"  # Darren LaChance
 birthday = { month = 10, day = 2 }
-moves = [
-  { move = 0x5AF33BC7, level = 1 },                         # God Hand
-  { move = 0xDD6B2708, level = 1 },                         # Majin the Hand
-  { move = 0xF2CB0879, level = 1 },                         # Mugen the Hand
-  { move = 0xF7841EFC, level = 38 },                        # Fiend Hand
-]
 VRFW.MoveGrades = [
   { Move = 0xF2CB0879, Grade = 1 },                         # Mugen the Hand
 ]
 celebrations = ["VictoryRoadDeluxe.cross_tachimukai"]
 celebration_auto = "VictoryRoadDeluxe.cross_tachimukai"
 
+[edit.moves]
+whk00480 = 1  # God Hand
+whk00470 = 1  # Majin the Hand
+whk00240 = 1  # Mugen the Hand
+whk00540 = 38  # Fiend Hand
+
 [[edit.cards]]
-id = 0x1ABA799B  # GK/MF · forest
+id = "c06037430"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 231, technique = 177, pressure = 200, physical = 216, intelligence = 232, agility = 261, freedom = 355 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Mãos mágicas[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]魔法の手[C]\\nピッチ上の[CPASSIVE01]サブキャラクター[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]魔法之手[C]\\n场上每有1名[CPASSIVE01]次要角色[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]魔法之手[C]\\n場上每有1名[CPASSIVE01]次要角色[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037430"
+head = "_face/06_GO3/c06037430/c06037430.g4tx"
+hair = "#77622A"
+face = "#FDC7A1"
+iris = "#3C537D"
+skin = "#FDC7A1"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026540"  # Osier Twining
-moves = [
-  { move = 0x4F58F805, level = 14 },                        # Coil Turn
-  { move = 0xA8E0F6C2, level = 25 },                        # Kung Fu Header
-  { move = 0x7EEA4EE9, level = 34 },                        # Blade Attack
-  { move = 0x4E9A9232, level = 48 },                        # Spinning Cut
-]
+id = "osier_twining"  # Osier Twining
 VRFW.MoveGrades = [
   { Move = 0x4F58F805, Grade = 1 },                         # Coil Turn
 ]
 
+[edit.moves]
+whd00030 = 14  # Coil Turn
+whs00290 = 25  # Kung Fu Header
+whd00210 = 34  # Blade Attack
+whd00130 = 48  # Spinning Cut
+
 [[edit.cards]]
-id = 0x25AAEFAD  # DF/FW · mountain
+id = "c02026540"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 193, technique = 173, pressure = 211, physical = 220, intelligence = 227, agility = 170, freedom = 375 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Discurso do capitão[C]\\nNo início de cada parte
 description.ja = "[CPASSIVE01]キャプテンの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]队长的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]隊長的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026540"
+head = "_face/02_IE2/c02026540/c02026540.g4tx"
+hair = "#89835F"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

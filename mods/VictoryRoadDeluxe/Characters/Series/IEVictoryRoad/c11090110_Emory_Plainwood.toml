@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090110"  # Emory Plainwood
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
-]
+id = "emory_plainwood"  # Emory Plainwood
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+who00160 = 30  # Afterimage
+who00480 = 38  # Field of Force
+whd00730 = 38  # Hunter's Net
 
 [[edit.cards]]
-id = 0xF02DC7FA  # DF/MF · forest
+id = "c11090110"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Planície da sabedoria[C]\\nQuando um aliado de [C
 description.ja = "[CPASSIVE01]知恵の平原[C]\\n[CPASSIVE01]二戸川中[C]の味方がボール保持中：インテリジェンス[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]智慧平原[C]\\n[CPASSIVE01]二户川中学[C]的队友持球时：智力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]智慧平原[C]\\n[CPASSIVE01]二戶川中學[C]的隊友持球時：智力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090110"
+head = "_face/11_VICTORY/c11090110/c11090110.g4tx"
+hair = "#587772"
+face = "#FECBB8"
+iris = "#BC7074"
+skin = "#FDCBB8"

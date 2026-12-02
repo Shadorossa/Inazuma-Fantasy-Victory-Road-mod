@@ -1,0 +1,63 @@
+type = "VRFW.Game.Code"
+schema = 2
+# The role medal: the matches a player needs before his ability board badge slot takes the coach or manager medal,
+# written into the game's sites from a mod's [defaults.role_medal] (a later mod wins, the player's config.toml
+# [mods.VRFW.role_medal] wins over every mod), else the game's own value (the profile constants' `retail`), and readable
+# as the state keys VRFW.role_medal.* (docs/framework/role-medal.md).
+
+[[VRFW.Patch]]
+name = "SlotDecide.CreatedRole"
+game = "Board.RoleMedalSlotDecideRole"
+width = "u32"
+value = { defaults = "role_medal.matches_required_created_role", retail = "Rules.RoleMedalCreatedRoleMatches", min = 0, max = 127 }
+
+[[VRFW.Patch]]
+name = "SlotDecide.Required"
+game = "Board.RoleMedalSlotDecide"
+width = "u32"
+value = { defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }
+
+[[VRFW.Patch]]
+name = "SlotState.Required"
+game = "Board.RoleMedalSlotState"
+width = "u32"
+value = { defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }
+
+[[VRFW.Patch]]
+name = "SlotState.CreatedRole"
+game = "Board.RoleMedalSlotStateRole"
+width = "u32"
+value = { defaults = "role_medal.matches_required_created_role", retail = "Rules.RoleMedalCreatedRoleMatches", min = 0, max = 127 }
+
+# Badge slot handler, event 0xE9EE6361: rarity <= 4 and cmp ax, 30; jb -> open the badge piece (0x165ABB0)
+[[VRFW.Patch]]
+name = "PieceOpen.Required"
+game = "Board.RoleMedalPieceOpen"
+width = "u8"
+value = { defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }
+
+# Slot light 0xFF14B0 (piece type 9): cmp ax, 10; jb (one threshold for everyone: the lower of the two)
+[[VRFW.Patch]]
+name = "SlotLight"
+game = "Board.RoleMedalSlotLight"
+width = "u8"
+value = { min_of = [{ defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }, { defaults = "role_medal.matches_required_created_role", retail = "Rules.RoleMedalCreatedRoleMatches", min = 0, max = 127 }] }
+
+# Board piece update 0xFF3680 (piece type 9): cmp word [rax+1E8h], 30; jae -> the badge piece is opened
+[[VRFW.Patch]]
+name = "PieceUpdate.Required"
+game = "Board.RoleMedalPieceUpdate"
+width = "u8"
+value = { defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }
+
+[[VRFW.State]]
+key = "VRFW.role_medal.matches_required"
+value = { defaults = "role_medal.matches_required", retail = "Rules.RoleMedalMatchesRequired", min = 0, max = 127 }
+fallback = { retail = "Rules.RoleMedalMatchesRequired" }
+needs = ["SlotDecide.CreatedRole", "SlotDecide.Required", "SlotState.Required", "SlotState.CreatedRole", "PieceOpen.Required", "SlotLight", "PieceUpdate.Required"]
+
+[[VRFW.State]]
+key = "VRFW.role_medal.matches_required_created_role"
+value = { defaults = "role_medal.matches_required_created_role", retail = "Rules.RoleMedalCreatedRoleMatches", min = 0, max = 127 }
+fallback = { retail = "Rules.RoleMedalCreatedRoleMatches" }
+needs = ["SlotDecide.CreatedRole", "SlotDecide.Required", "SlotState.Required", "SlotState.CreatedRole", "PieceOpen.Required", "SlotLight", "PieceUpdate.Required"]

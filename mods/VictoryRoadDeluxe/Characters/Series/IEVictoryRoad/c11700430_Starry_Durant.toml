@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700430"  # Starry Durant
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xDCC9CCA3, level = 20 },                        # Tesla Coil
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "starry_durant"  # Starry Durant
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd01000 = 20  # Tesla Coil
+whd00900 = 30  # Mystic Mist
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xD4C5355A  # DF/MF · forest
+id = "c11700430"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Pó de estrelas[C]\\nCom um colega «Cérebro» em
 description.ja = "[CPASSIVE01]星屑[C]\\n「頭脳派」の味方がピッチにいる間：\\n[CR]ディープミスト[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]星尘[C]\\n场上有「智将」的队友时：[CR]深层浓雾[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]星塵[C]\\n場上有「智將」的隊友時：[CR]深層濃霧[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700430"
+head = "_face/11_VICTORY/c11700430/c11700430.g4tx"
+hair = "#453552"
+face = "#F5CDAA"
+iris = "#FFBB7E"
+skin = "#F5CDAA"

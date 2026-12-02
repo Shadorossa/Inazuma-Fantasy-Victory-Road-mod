@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009350"  # Colin Eager
-moves = [
-  { move = 0x1F0836D6, level = 8 },                         # Comet Shot
-  { move = 0x34256515, level = 18 },                        # Dynamite Shot
-  { move = 0x41F3CDC2, level = 28 },                        # Scorching Tackle
-  { move = 0x427719AC, level = 37 },                        # Gale Dash
-]
+id = "colin_eager"  # Colin Eager
+
+[edit.moves]
+whs00140 = 8  # Comet Shot
+whs00170 = 18  # Dynamite Shot
+who00070 = 28  # Scorching Tackle
+who00270 = 37  # Gale Dash
 
 [[edit.cards]]
-id = 0x2B77FBF5  # FW/MF · mountain
+id = "c01009350"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 244, technique = 201, pressure = 177, physical = 189, intelligence = 170, agility = 188, freedom = 373 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pontaria feroz[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]獰猛な狙い[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]凶猛准星[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]兇猛準星[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009350"
+head = "_face/01_IE1/c01009350/c01009350.g4tx"
+hair = "#C97129"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

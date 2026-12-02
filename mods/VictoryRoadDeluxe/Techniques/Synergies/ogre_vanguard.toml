@@ -1,0 +1,136 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sf11008 (cloned from sf10001): Bash Lancer + Escavan Malice + Mystral Callous of Team Ogre.
+
+[[add]]
+id = "ogre_vanguard"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11008"
+key_id = true
+name.es = "La vanguardia del Ogro"
+name.en = "The Ogre Vanguard"
+name.fr = "L'avant-garde des Ogres"
+name.de = "Die Vorhut von Team Oger"
+name.it = "L'avanguardia dell'Ogre"
+name.pt = "A vanguarda do Ogro"
+name.ja = "[王牙/オーガ]の[尖兵/せんぺい]"
+name.zh_hans = "王牙先锋"
+name.zh_hant = "王牙先鋒"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyPool]]
+id = "bash_lancer"
+charas = ["c03033690", "c11250060"]
+
+[[add.embed.VRFW.SynergyPool]]
+id = "escavan_malice"
+charas = ["c04018060"]
+
+[[add.embed.VRFW.SynergyPool]]
+id = "mystral_callous"
+charas = ["c03033660"]
+
+[[add.embed.add]]
+key = "sf11008"
+slots = ["bash_lancer", "escavan_malice", "mystral_callous"]  # all three persons
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_ogre_vanguard_em030029"
+game = "#/menu/200_icon/01_icon_emblem/em030029.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [48, 48] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_ogre_vanguard_em030029_rim"
+from = "syn_ogre_vanguard_em030029"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_ogre_vanguard_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029_rim", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_ogre_vanguard_em030029", centre = [28.0, 28.0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11008"
+texture = "passives_synergies_icons"
+x = 480
+y = 0
+size = [56, 56]
+recipe = "syn_ogre_vanguard_icon"
+
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Bash Lancer + Escavan Malice + Mystral Callous).
+[[add.embed.edit]]
+id = "0x5B032CEA"
+[[add.embed.edit.entry]]
+item = "ogre_vanguard"
+stock = 1
+costs = [
+    { currency = "bash_lancer_card", count = 10 },
+    { currency = "escavan_malice_card", count = 10 },
+    { currency = "mystral_callous_card", count = 10 },
+  ]
+
+# In the Training Shop's synergy tab (the unified shops send 0x5B032CEA to the General Store).
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]
+item = "ogre_vanguard"
+price = 1
+currency = "tk_bb000001"
+stock = 1
+
+[[VRFW.ItemCurrency]]
+id = "bash_lancer_card"
+spirit = 0x3E8BFD8F  # chara_param of Bash Lancer c03033690
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "escavan_malice_card"
+spirit = 0xD5F8771D  # chara_param of Escavan Malice c04018060
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "mystral_callous_card"
+spirit = 0xB913E140  # chara_param of Mystral Callous c03033660
+rarity = 4

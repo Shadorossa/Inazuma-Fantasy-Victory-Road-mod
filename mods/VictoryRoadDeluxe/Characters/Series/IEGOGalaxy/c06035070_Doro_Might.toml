@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035070"  # Doro Might
-moves = [
-  { move = 0x5DA7EA06, level = 1 },                         # Boomerang Bluff
-  { move = 0x56FBAD3B, level = 13 },                        # Seal Matrix
-  { move = 0x737DCB3F, level = 24 },                        # Pancake Defence
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-]
+id = "doro_might"  # Doro Might
+
+[edit.moves]
+who00760 = 1  # Boomerang Bluff
+who00860 = 13  # Seal Matrix
+whd00810 = 24  # Pancake Defence
+who00840 = 30  # Rising Dragon
 
 [[edit.cards]]
-id = 0xD3D6DCC8  # MF/DF · mountain
+id = "c06035070"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da montanha[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之节拍[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之節拍[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035070"
+head = "_face/06_GO3/c06035070/c06035070.g4tx"
+hair = "#3E5D62"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

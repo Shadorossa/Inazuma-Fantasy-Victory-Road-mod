@@ -1,0 +1,103 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001850"  # Danny Wood
+birthday = { month = 5, day = 13 }
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whd00200 = 1  # Mega Quake
+whd00450 = 50  # Mega Wall
+whd00600 = 64  # Gravestone
+
+[[edit.cards]]
+id = "c01001850"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 186, technique = 192, pressure = 244, physical = 232, intelligence = 285, agility = 223, freedom = 417 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Danny Wood: Tremor of Dionysus
+[[edit.embed.add]]
+id = "c01001850_tremor_of_dionysus"
+blocks = ["ie1_move_whd00200", "ie1_techniquepower_team_8", "ie1_card_c01001850"]
+icon = "VictoryRoadDeluxe.passive_mountain_team"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001850"
+passive = "c01001850_tremor_of_dionysus"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001850"
+tags = ["divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whd00200"
+moves = ["whd00200"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001850"
+passive = "signature_c01001850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tremor of Dionysus[C]\\nPower of [CR]Mega Quake[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Temblor de Dioniso[C]\\nPoder de [CR]Megaterremoto[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tremblement de Dionysos[C]\\nPuissance de [CR]Méga Séisme[C] [CPASSIVE01]+8 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Beben des Dionysos[C]\\nStärke von [CR]Megabeben[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tremito di Dioniso[C]\\nPotenza di [CR]Mega Colpo[C] [CPASSIVE01]+8%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Tremor de Dionísio[C]\\nPoder de [CR]Mega Terremoto[C] [CPASSIVE01]+8%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ディオニュソスの震動[C]\\nチーム全員の[CR]メガクェイク[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]狄俄尼索斯之震[C]\\n全队[CR]地动山摇[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]戴奧尼修斯之震[C]\\n全隊[CR]碎地震盪[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001850"
+head = "_face/01_IE1/c01001850/c01001850.g4tx"
+hair = "#856B5A"
+face = "#DDA158"
+iris = "#BD7C45"
+skin = "#DDA158"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (tools/VictoryRoadDeluxe/cross_series_frozen_assets.tsv). The voice fill of the mod
+# (Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 1
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"
+normalize = "none"

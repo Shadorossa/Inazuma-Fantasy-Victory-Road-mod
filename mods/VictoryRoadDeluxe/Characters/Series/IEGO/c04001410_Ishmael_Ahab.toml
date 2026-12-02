@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001410"  # Ishmael Ahab
-moves = [
-  { move = 0xF400CA92, level = 1 },                         # Anchors Aweigh
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0x2D9F7E76, level = 19 },                        # Breath Taker
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-]
+id = "ishmael_ahab"  # Ishmael Ahab
+
+[edit.moves]
+whk00740 = 1  # Anchors Aweigh
+whk00780 = 19  # Whip Crack
+whk01000 = 19  # Breath Taker
+whk00790 = 48  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xDDD82F3C  # GK/MF · wind
+id = "c04001410"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 213, technique = 211, pressure = 198, physical = 189, intelligence = 201, agility = 251, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Capitão de proa[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]船首の船長[C]\\nピッチ上の[CPASSIVE01]海王学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]船首船长[C]\\n场上每有1名[CPASSIVE01]海王[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]船首船長[C]\\n場上每有1名[CPASSIVE01]海王[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001410"
+head = "_face/04_GO1/c04001410/c04001410.g4tx"
+hair = "#A0825E"
+face = "#F8C89A"
+iris = "#1365A3"
+skin = "#F8C89A"

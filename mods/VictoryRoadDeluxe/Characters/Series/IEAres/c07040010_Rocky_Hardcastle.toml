@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040010"  # Rocky Hardcastle
+id = "rocky_hardcastle"  # Rocky Hardcastle
 birthday = { month = 1, day = 22 }
-moves = [
-  { move = 0x01DB04F5, level = 13 },                        # Defence Scan
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0x1E0BF75F, level = 30 },                        # Mega Wall
-]
+
+[edit.moves]
+whd00140 = 13  # Defence Scan
+who00380 = 20  # Aikido
+who00530 = 30  # Wind God's Dance
+whd00450 = 30  # Mega Wall
 
 [[edit.cards]]
-id = 0xA6055CD8  # MF/DF · wind
+id = "c07040010"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Mestre do aikido[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]合気道の達人[C]\\n[CPASSIVE01]美濃道三中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]合气道大师[C]\\n所有[CPASSIVE01]美浓道三[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]合氣道大師[C]\\n所有[CPASSIVE01]美濃道三[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040010"
+head = "_face/07_ARES/c07040010/c07040010.g4tx"
+hair = "#5B514F"
+face = "#E5A671"
+iris = "#000000"
+skin = "#E5A671"

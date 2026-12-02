@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030850"  # Edge Ripper
-moves = [
-  { move = 0x2FB941B3, level = 10 },                        # Stone Prison
-  { move = 0x4E9A9232, level = 30 },                        # Spinning Cut
-  { move = 0x18C035B4, level = 38 },                        # Ghost Pull
-  { move = 0x04941270, level = 49 },                        # Vac Attack
-]
+id = "edge_ripper"  # Edge Ripper
+
+[edit.moves]
+whd00670 = 10  # Stone Prison
+whd00130 = 30  # Spinning Cut
+whd00150 = 38  # Ghost Pull
+whd00640 = 49  # Vac Attack
 
 [[edit.cards]]
-id = 0x8A153067  # DF/GK · forest
+id = "c03030850"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 178, technique = 173, pressure = 277, physical = 225, intelligence = 286, agility = 208, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gume dilacerante[C]\\nQuando um colega «Muralha»
 description.ja = "[CPASSIVE01]切り裂く刃[C]\\n「壁」の味方のブロック成功時：プレッシャー[CPASSIVE01]+2％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]撕裂之刃[C]\\n「铁壁」的队友拦截成功时：压迫[CPASSIVE01]+2%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]撕裂之刃[C]\\n「鐵壁」的隊友攔截成功時：壓迫[CPASSIVE01]+2%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030850"
+head = "_face/03_IE3/c03030850/c03030850.g4tx"
+hair = "#B1C2BB"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E4CA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008320"  # Carl Penter
-moves = [
-  { move = 0x53CD747F, level = 17 },                        # Tarzan Kick
-  { move = 0x2EBA803A, level = 27 },                        # Dirt Ball
-  { move = 0x574008CD, level = 37 },                        # Kung Fu Fighting
-  { move = 0xB1FBC783, level = 57 },                        # Reflect Buster
-]
+id = "carl_penter"  # Carl Penter
+
+[edit.moves]
+whs00330 = 17  # Tarzan Kick
+whs00360 = 27  # Dirt Ball
+whs00530 = 37  # Kung Fu Fighting
+whs00280 = 57  # Reflect Buster
 
 [[edit.cards]]
-id = 0xDC8A0A57  # FW/MF · mountain
+id = "c01008320"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sequência certeira[C]\\nQuando um colega ganha um
 description.ja = "[CPASSIVE01]的確な連続[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精确连发[C]\\n队友赢得对决时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精確連發[C]\\n隊友贏得對決時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008320"
+head = "_face/01_IE1/c01008320/c01008320.g4tx"
+hair = "#779349"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

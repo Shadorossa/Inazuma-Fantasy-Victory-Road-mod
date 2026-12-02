@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036860"  # Strama daKoto
-moves = [
-  { move = 0xDF70E04C, level = 14 },                        # Rodeo Clown
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x011AAF4B, level = 24 },                        # Gyro Head
-  { move = 0xB4B4D106, level = 44 },                        # Dragon Cannon
-]
+id = "strama_dakoto"  # Strama daKoto
+
+[edit.moves]
+who00090 = 14  # Rodeo Clown
+whs00570 = 22  # Heel Kick
+whs00550 = 24  # Gyro Head
+whs00580 = 44  # Dragon Cannon
 
 [[edit.cards]]
-id = 0x84533C78  # FW/MF · fire
+id = "c03036860"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 301, control = 238, technique = 198, pressure = 174, physical = 170, intelligence = 170, agility = 169, freedom = 313 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Presa da brasa[C]\\nPoder de [CR]Canhão do Dragã
 description.ja = "[CPASSIVE01]熾火の牙[C]\\n[CR]ドラゴンキャノン[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之獠牙[C]\\n[CR]神龙加农炮[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之獠牙[C]\\n[CR]神龍加農砲[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036860"
+head = "_face/03_IE3/c03036860/c03036860.g4tx"
+hair = "#6C7062"
+face = "#F1B67B"
+iris = "#4F362D"
+skin = "#FFC082"

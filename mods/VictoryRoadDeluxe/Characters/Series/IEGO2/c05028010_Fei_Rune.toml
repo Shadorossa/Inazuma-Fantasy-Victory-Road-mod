@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028010"  # Fei Rune
 moves = [
-  { move = 0xA9A7000B, level = 7 },                         # Bouncing Bunny
-  { move = 0x19BA3BFC, level = 13 },                        # Dance on Air
-  { move = 0xB0F8060A, level = 40 },                        # Ozone Flayer
-  { move = 0x00AF8010, level = 52 },                        # Splitting Hares
+  { move = "whs01940", level = 7 },                         # Bouncing Bunny
+  { move = "who00810", level = 13 },                        # Dance on Air
+  { move = "whd00790", level = 40 },                        # Ozone Flayer
+  { move = "whs02190", level = 52 },                        # Splitting Hares
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x185B327B, level = 20 },                        # wks00760
+  { move = "wks00760", level = 20 },                        # wks00760
 ]
 celebrations = ["VictoryRoadDeluxe.cross_fei"]
 celebration_auto = "VictoryRoadDeluxe.cross_fei"
 
 [[edit.cards]]
-id = 0x7B6E90BE  # FW/MF · forest
+id = "c05028010"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 317 }
 cells = { rogue_rarity = 5 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Coração de Tenma[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]天馬の心[C]\\n[CPASSIVE01]テンマーズ[C]の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]天马之心[C]\\n[CPASSIVE01]天马队[C]的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]天馬之心[C]\\n[CPASSIVE01]天馬隊[C]的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028010"
+head = "_face/05_GO2/c05028010/c05028010.g4tx"
+hair = "#FDD3D4"
+face = "#C9966B"
+iris = "#D41C1C"
+skin = "#C9966B"

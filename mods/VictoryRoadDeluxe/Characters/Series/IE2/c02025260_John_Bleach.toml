@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025260"  # John Bleach
-moves = [
-  { move = 0x2EBA803A, level = 16 },                        # Dirt Ball
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0xC66BD10D, level = 31 },                        # Zigzag Spark
-  { move = 0x574008CD, level = 46 },                        # Kung Fu Fighting
-]
+id = "john_bleach"  # John Bleach
+
+[edit.moves]
+whs00360 = 16  # Dirt Ball
+whs00210 = 25  # Cross Drive
+who00080 = 31  # Zigzag Spark
+whs00530 = 46  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0x00663444  # FW/MF · fire
+id = "c02025260"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 279, technique = 263, pressure = 194, physical = 162, intelligence = 221, agility = 173, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão de faúlha[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]火の粉の閃光[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]余烬闪光[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]餘燼閃光[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025260"
+head = "_face/02_IE2/c02025260/c02025260.g4tx"
+hair = "#747239"
+face = "#F1B67B"
+iris = "#030303"
+skin = "#F1B67C"

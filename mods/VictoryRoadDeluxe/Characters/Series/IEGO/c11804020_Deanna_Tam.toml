@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11804020"  # Deanna Tam
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "deanna_tam"  # Deanna Tam
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+who00750 = 20  # Frosticle
+who01060 = 30  # Easy Breezy Kid
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xB4E38945  # MF/DF · wind
+id = "c11804020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brisa rebelde[C]\\nPor cada colega «Novato» em c
 description.ja = "[CPASSIVE01]反抗のそよ風[C]\\nピッチ上の「ルーキー」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]叛逆微风[C]\\n场上每有1名「新人」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]叛逆微風[C]\\n場上每有1名「新人」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804020"
+head = "_face/11_VICTORY/c11804020/c11804020.g4tx"
+hair = "#7E571C"
+face = "#FDD5BB"
+iris = "#5A88A0"
+skin = "#FDD5BB"

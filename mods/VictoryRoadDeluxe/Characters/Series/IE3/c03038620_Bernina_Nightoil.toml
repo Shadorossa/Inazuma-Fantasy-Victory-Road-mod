@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038620"  # Bernina Nightoil
-moves = [
-  { move = 0x6DD736DD, level = 36 },                        # Ribbon Shower
-  { move = 0x29B328E6, level = 43 },                        # Spectacle Crash
-  { move = 0xC0A013E6, level = 43 },                        # Liar Shot
-  { move = 0x33ED6677, level = 44 },                        # Doppelganger
-]
+id = "bernina_nightoil"  # Bernina Nightoil
+
+[edit.moves]
+who00440 = 36  # Ribbon Shower
+whs00760 = 43  # Spectacle Crash
+who00580 = 43  # Liar Shot
+whd00160 = 44  # Doppelganger
 
 [[edit.cards]]
-id = 0x0A7EA345  # MF/DF · forest
+id = "c03038620"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ilusão da floresta[C]\\nPor cada colega de Flores
 description.ja = "[CPASSIVE01]森のイリュージョン[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之幻象[C]\\n场上每有1名林属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之幻象[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038620"
+head = "_face/03_IE3/c03038620/c03038620.g4tx"
+hair = "#CCB789"
+face = "#FFE1B1"
+iris = "#548401"
+skin = "#FFE1B1"

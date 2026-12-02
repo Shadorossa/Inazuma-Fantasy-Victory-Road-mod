@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030680"  # Eunyeong Kim
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0x5FE1545F, level = 1 },                         # Flame Veil
-  { move = 0x58E8FC83, level = 20 },                        # Rolling Hell
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-]
+id = "eunyeong_kim"  # Eunyeong Kim
 VRFW.MoveGrades = [
   { Move = 0x087999EE, Grade = 1 },                         # Heel Drop
 ]
 
+[edit.moves]
+who00500 = 1  # Heel Drop
+who00460 = 1  # Flame Veil
+who00060 = 20  # Rolling Hell
+who00070 = 20  # Scorching Tackle
+
 [[edit.cards]]
-id = 0x35256320  # MF/DF · mountain
+id = "c03030680"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 217, technique = 198, pressure = 274, physical = 181, intelligence = 270, agility = 252, freedom = 247 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Chama azul compartilhada[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]分かち合う青い炎[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享蓝焰[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享藍焰[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030680"
+head = "_face/03_IE3/c03030680/c03030680.g4tx"
+hair = "#6A5E8B"
+face = "#ED7B62"
+iris = "#000000"
+skin = "#ED7B62"

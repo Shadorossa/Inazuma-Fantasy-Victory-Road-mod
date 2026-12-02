@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031610"  # Van Tarel
+id = "van_tarel"  # Van Tarel
 moves = [
-  { move = 0x4A776F1C, level = 1 },                         # Hydro Breath
-  { move = 0xC79443BB, level = 23 },                        # Waterfall
-  { move = 0x8B31808E, level = 38 },                        # Wormhole
-  { move = 0xE6C22010, level = 51 },                        # Claw de Force
+  { move = "whk01240", level = 1 },                         # Hydro Breath
+  { move = "whd01310", level = 23 },                        # Waterfall
+  { move = "whk00410", level = 38 },                        # Wormhole
+  { move = "whk01280", level = 51 },                        # Claw de Force
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x50E3FAAC, level = 20 },                        # wsk000100
+  { move = "wsk000100", level = 20 },                        # wsk000100
 ]
 
 [[edit.cards]]
-id = 0x0E6390AB  # GK/DF · forest
+id = "c06031610"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 131, control = 242, technique = 205, pressure = 242, physical = 239, intelligence = 267, agility = 248, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Fôlego de golfinho[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]イルカの息吹[C]\\nピッチ上の[CPASSIVE01]サザナーライレブン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]海豚之息[C]\\n场上每有1名[CPASSIVE01]萨扎纳拉十一人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]海豚之息[C]\\n場上每有1名[CPASSIVE01]薩扎納拉十一人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031610"
+head = "_face/06_GO3/c06031610/c06031610.g4tx"
+hair = "#C6BDD2"
+face = "#B7DCE5"
+iris = "#A46C56"
+skin = "#B7DCE5"

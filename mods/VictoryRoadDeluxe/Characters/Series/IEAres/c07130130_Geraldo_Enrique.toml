@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130130"  # Geraldo Enrique
-moves = [
-  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0xAF28F5A0, level = 30 },                        # The Tower
-  { move = 0x98E76F75, level = 30 },                        # Rapid Fire
-]
+id = "geraldo_enrique"  # Geraldo Enrique
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whs01290 = 20  # Slingshot
+whd00280 = 30  # The Tower
+whs02470 = 30  # Rapid Fire
 
 [[edit.cards]]
-id = 0xEC8D5BD8  # FW/MF · fire
+id = "c07130130"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 257, technique = 243, pressure = 192, physical = 176, intelligence = 213, agility = 181, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Funda mortal[C]\\nQuando um colega «Cérebro» te
 description.ja = "[CPASSIVE01]必殺のスリング[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]致命投石索[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]致命投石索[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130130"
+head = "_face/07_ARES/c07130130/c07130130.g4tx"
+hair = "#997D6F"
+face = "#FFDECD"
+iris = "#8965FD"
+skin = "#FFDECD"

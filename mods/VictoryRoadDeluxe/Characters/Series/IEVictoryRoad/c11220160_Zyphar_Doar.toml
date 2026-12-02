@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220160"  # Zyphar Doar
-moves = [
-  { move = 0xC9BAEA82, level = 13 },                        # Eye of the Storm
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0xB8A509A7, level = 30 },                        # Asterocks
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whd01140 = 20  # Particle Accelerator
+whd01040 = 30  # Asterocks
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x8574C127  # DF/MF · mountain
+id = "c11220160"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 182, technique = 162, pressure = 234, physical = 286, intelligence = 258, agility = 209, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rocha Contra o Veloz[C]\\nQuando um colega «Cére
 description.ja = "[CPASSIVE01]俊足を阻む岩[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迎战疾速的磐石[C]\\n「智将」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迎戰疾速的磐石[C]\\n「智將」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220160"
+head = "_face/11_VICTORY/c11220160/c11220160.g4tx"
+hair = "#EFABAA"
+face = "#DBA18D"
+iris = "#8E79BC"
+skin = "#DBA18D"

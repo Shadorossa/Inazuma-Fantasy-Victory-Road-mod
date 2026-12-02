@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028330"  # Duke Scrubine
-moves = [
-  { move = 0x94E17324, level = 13 },                        # Tornado Catch
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0xEBD03938, level = 43 },                        # Utter Gutsiness Catch
-]
+id = "duke_scrubine"  # Duke Scrubine
+
+[edit.moves]
+whk00100 = 13  # Tornado Catch
+whk00070 = 20  # Sliding Goal
+whk00040 = 30  # Shot Pocket
+whk00250 = 43  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x8EB972EB  # GK/FW · mountain
+id = "c02028330"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cortina do cume[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]山頂の幕[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山巅之幕[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山巔之幕[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028330"
+head = "_face/02_IE2/c02028330/c02028330.g4tx"
+hair = "#5D4F43"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

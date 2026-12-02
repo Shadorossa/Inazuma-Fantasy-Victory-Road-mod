@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037380"  # Blowie Armstraw
-moves = [
-  { move = 0x7EEA4EE9, level = 14 },                        # Blade Attack
-  { move = 0x4AD6453E, level = 34 },                        # Back Tornado
-  { move = 0xAAA6489B, level = 37 },                        # Spiral Shot
-  { move = 0x4BD584B7, level = 60 },                        # Power Charge
-]
+id = "blowie_armstraw"  # Blowie Armstraw
+
+[edit.moves]
+whd00210 = 14  # Blade Attack
+whs00320 = 34  # Back Tornado
+whs00190 = 37  # Spiral Shot
+whd00630 = 60  # Power Charge
 
 [[edit.cards]]
-id = 0xAE399972  # MF/DF · forest
+id = "c03037380"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 259, technique = 258, pressure = 220, physical = 123, intelligence = 246, agility = 167, freedom = 393 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Visão do matagal[C]\\nTécnica [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]茂みの先見[C]\\n林属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]密林之视野[C]\\n所有林属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]密林之視野[C]\\n所有林屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037380"
+head = "_face/03_IE3/c03037380/c03037380.g4tx"
+hair = "#3E494E"
+face = "#C9956B"
+iris = "#655631"
+skin = "#C9956B"

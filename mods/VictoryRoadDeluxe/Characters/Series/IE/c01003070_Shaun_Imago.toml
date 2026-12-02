@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003070"  # Shaun Imago
-moves = [
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x4E9A9232, level = 16 },                        # Spinning Cut
-  { move = 0x025FD09B, level = 37 },                        # Volcano Cut
-  { move = 0x62BE692D, level = 38 },                        # Whirlwind Force
-]
+id = "shaun_imago"  # Shaun Imago
+
+[edit.moves]
+whd00030 = 11  # Coil Turn
+whd00130 = 16  # Spinning Cut
+whd00340 = 37  # Volcano Cut
+whd00500 = 38  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x74BAC74A  # DF/MF · wind
+id = "c01003070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira sólida[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]堅牢な防壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚实屏障[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅實屏障[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003070"
+head = "_face/01_IE1/c01003070/c01003070.g4tx"
+hair = "#817384"
+face = "#CE9754"
+iris = "#455258"
+skin = "#CE9754"

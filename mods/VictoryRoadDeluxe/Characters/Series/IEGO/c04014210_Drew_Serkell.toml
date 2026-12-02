@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014210"  # Drew Serkell
-moves = [
-  { move = 0x12E67CC1, level = 2 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0xF6E75EE9, level = 29 },                        # Headbanger
-  { move = 0xB6852A33, level = 57 },                        # «I Am the Almighty»
-]
+id = "drew_serkell"  # Drew Serkell
+
+[edit.moves]
+who00710 = 2  # Future Eye
+whd00770 = 13  # Thief's Eye
+whs01520 = 29  # Headbanger
+whs02340 = 57  # «I Am the Almighty»
 
 [[edit.cards]]
-id = 0xD3EB8A0C  # MF/DF · wind
+id = "c04014210"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Análise de chute[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]シュート分析[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]射门分析[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]射門分析[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014210"
+head = "_face/04_GO1/c04014210/c04014210.g4tx"
+hair = "#EFCB40"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

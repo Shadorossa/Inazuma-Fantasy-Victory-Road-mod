@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000010_5000"  # Mark Evans
-moves = [
-  { move = 0xF64674CB, level = 1 },                         # Fist of Justice
-  { move = 0x93E8DBF8, level = 40 },                        # Dimensional Hand
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-  { move = 0xEE9F2FBD, level = 60 },                        # God Catch
-]
 celebrations = ["VictoryRoadDeluxe.cross_endo"]
 celebration_auto = "VictoryRoadDeluxe.cross_endo"
 
+[edit.moves]
+whk00440 = 1  # Fist of Justice
+whk00500 = 40  # Dimensional Hand
+whk00510 = 42  # Hammer of Fury
+whk00550 = 60  # God Catch
+
 [[edit.cards]]
-id = 0x467E1CC7  # GK/FW · mountain
+id = "c01000010_5000"  # GK/FW · mountain
 growth = "normal"
 stats = { kick = 247, control = 216, technique = 163, pressure = 201, physical = 258, intelligence = 228, agility = 269, freedom = 209 }
 
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Atrás de mim, ninguém passa[C]\\nPoder de [CPASS
 description.ja = "[CPASSIVE01]俺の後ろは通さない[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]我身后无人能过[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]我身後無人能過[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000010_5000"
+head = "_face/01_IE1/c01000010/c01000010.g4tx"
+hair = "#5D4135"
+face = "#F1B787"
+iris = "#2C1A10"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037340"  # Montaine Skalin
-moves = [
-  { move = 0x518BCA26, level = 26 },                        # Fire Tornado
-  { move = 0xB4B4D106, level = 39 },                        # Dragon Cannon
-  { move = 0x261BDCA8, level = 41 },                        # Moonsault
-  { move = 0x485150D9, level = 57 },                        # Body Shield
-]
+id = "montaine_skalin"  # Montaine Skalin
+
+[edit.moves]
+whs00030 = 26  # Fire Tornado
+whs00580 = 39  # Dragon Cannon
+who00230 = 41  # Moonsault
+whd00430 = 57  # Body Shield
 
 [[edit.cards]]
-id = 0x028CD67E  # FW/MF · mountain
+id = "c03037340"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 351, control = 224, technique = 270, pressure = 184, physical = 227, intelligence = 182, agility = 155, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Artilharia da montanha[C]\\nCom um colega «Golead
 description.ja = "[CPASSIVE01]山の砲撃[C]\\n「ストライカー」の味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山之炮击[C]\\n场上有「射手」的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山之砲擊[C]\\n場上有「射手」的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037340"
+head = "_face/03_IE3/c03037340/c03037340.g4tx"
+hair = "#B77900"
+face = "#BB8652"
+iris = "#58775D"
+skin = "#BA8552"

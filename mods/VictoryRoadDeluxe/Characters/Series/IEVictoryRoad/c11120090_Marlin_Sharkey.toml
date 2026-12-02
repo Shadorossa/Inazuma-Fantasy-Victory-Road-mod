@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120090"  # Marlin Sharkey
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x5781A373, level = 38 },                        # Hurricane Arrows
-]
+id = "marlin_sharkey"  # Marlin Sharkey
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+whd00750 = 20  # Whirlpool
+who00650 = 38  # Devil Ball
+whd00120 = 38  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x85BAC571  # DF/MF · forest
+id = "c11120090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barbatana à espreita[C]\\nAo ganhar um bloqueio: 
 description.ja = "[CPASSIVE01]忍び寄る背びれ[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]潜伏之鳍[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]潛伏之鰭[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120090"
+head = "_face/11_VICTORY/c11120090/c11120090.g4tx"
+hair = "#4C7080"
+face = "#E29C78"
+iris = "#AB6F65"
+skin = "#E29C78"

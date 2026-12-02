@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014980"  # Maya O'Pier
-moves = [
-  { move = 0x768AB9C5, level = 22 },                        # Frosticle
-  { move = 0x3EC287DE, level = 46 },                        # Bubble Gum
-  { move = 0xDBFD9CFE, level = 51 },                        # Big Ball Trick
-  { move = 0xD0A1DBC3, level = 57 },                        # Bungee Ball Burst
-]
+id = "maya_o_pier"  # Maya O'Pier
+
+[edit.moves]
+who00750 = 22  # Frosticle
+who00320 = 46  # Bubble Gum
+who00690 = 51  # Big Ball Trick
+who00990 = 57  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x0E7CDEA4  # FW/MF · fire
+id = "c04014980"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 242, technique = 228, pressure = 169, physical = 193, intelligence = 177, agility = 203, freedom = 359 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014980"
+head = "_face/04_GO1/c04014980/c04014980.g4tx"
+hair = "#F4ECEC"
+face = "#F7E5CB"
+iris = ""
+skin = "#F7E5CB"

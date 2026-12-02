@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030610"  # Jude Gordon
-moves = [
-  { move = 0x2E1BAA18, level = 1 },                         # Crocodile Crush
-  { move = 0xF14FDC17, level = 16 },                        # Shot Pocket
-  { move = 0x422A60B1, level = 30 },                        # Barrier Reef
-  { move = 0xF400CA92, level = 41 },                        # Anchors Aweigh
-]
+id = "jude_gordon"  # Jude Gordon
+
+[edit.moves]
+whk01200 = 1  # Crocodile Crush
+whk00040 = 16  # Shot Pocket
+whk00590 = 30  # Barrier Reef
+whk00740 = 41  # Anchors Aweigh
 
 [[edit.cards]]
-id = 0xB6DFF7CE  # GK/MF · wind
+id = "c06030610"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 224, technique = 194, pressure = 209, physical = 239, intelligence = 225, agility = 232, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mandíbula do crocodilo[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]ワニの顎[C]\\nピッチ上の[CPASSIVE01]ビッグウェイブス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]鳄鱼之颚[C]\\n场上每有1名[CPASSIVE01]蔚蓝巨浪[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鱷魚之顎[C]\\n場上每有1名[CPASSIVE01]蔚藍巨浪[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030610"
+head = "_face/06_GO3/c06030610/c06030610.g4tx"
+hair = "#7CA4BD"
+face = "#FFE1B2"
+iris = "#6F4A59"
+skin = "#FFE1B2"

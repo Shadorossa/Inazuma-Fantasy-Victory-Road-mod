@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027260"  # Emosuke Rokudo
-moves = [
-  { move = 0xD4222DDC, level = 13 },                        # Kabuki Break
-  { move = 0xF6E75EE9, level = 23 },                        # Headbanger
-  { move = 0xADD8A52B, level = 40 },                        # Matchlock Bullet
-  { move = 0xC8760A18, level = 48 },                        # Falling Planet
-]
+id = "emosuke_rokudo"  # Emosuke Rokudo
+
+[edit.moves]
+whs02600 = 13  # Kabuki Break
+whs01520 = 23  # Headbanger
+whs02050 = 40  # Matchlock Bullet
+whs02110 = 48  # Falling Planet
 
 [[edit.cards]]
-id = 0x6FC8C241  # FW/MF · forest
+id = "c05027260"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 267, technique = 200, pressure = 184, physical = 213, intelligence = 212, agility = 176, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sequência da floresta[C]\\nQuando um colega «Acr
 description.ja = "[CPASSIVE01]森の好調[C]\\n「アクロバット」の味方の必殺技の成功時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林连势[C]\\n「杂技型」的队友的必杀技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林連勢[C]\\n「雜技型」的隊友的必殺技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027260"
+head = "_face/05_GO2/c05027260/c05027260.g4tx"
+hair = "#26332A"
+face = "#F1B67C"
+iris = "#F39F00"
+skin = "#EFB579"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000660"  # Cham Lion
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x592A96B4, level = 18 },                        # Afterimage
-  { move = 0x5B6C28ED, level = 48 },                        # Invisible Fake
-  { move = 0x121A2FFE, level = 54 },                        # Mirage Shot
-]
+id = "cham_lion"  # Cham Lion
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+who00160 = 18  # Afterimage
+who00260 = 48  # Invisible Fake
+whs01190 = 54  # Mirage Shot
 
 [[edit.cards]]
-id = 0x7B992557  # MF/DF · wind
+id = "c01000660"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Camuflagem[C]\\nPoder de [CR]Miragem do Deserto[C]
 description.ja = "[CPASSIVE01]擬態[C]\\nチーム全員の[CR]ミラージュシュート[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]伪装[C]\\n全队[CR]海市蜃楼[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]偽裝[C]\\n全隊[CR]海市蜃樓[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000660"
+head = "_face/01_IE1/c01000660/c01000660.g4tx"
+hair = "#93B559"
+face = "#E7B06F"
+iris = "#826859"
+skin = "#E7B06F"

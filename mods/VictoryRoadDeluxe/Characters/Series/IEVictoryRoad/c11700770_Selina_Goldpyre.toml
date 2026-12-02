@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700770"  # Selina Goldpyre
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "selina_goldpyre"  # Selina Goldpyre
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00060 = 20  # Spider Web
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xB2EF4E07  # DF/MF · forest
+id = "c11700770"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Atrás da vedação[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]フェンスの向こう[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]围栏之后[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]圍欄之後[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700770"
+head = "_face/11_VICTORY/c11700770/c11700770.g4tx"
+hair = "#DADDEE"
+face = "#FEE0D6"
+iris = "#5E5E5E"
+skin = "#FDE0D6"

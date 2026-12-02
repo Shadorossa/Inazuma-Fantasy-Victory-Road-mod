@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090040"  # Dmitri Pianov
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0xC7A9BB3A, level = 20 },                        # Whirlwind Cut
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "dmitri_pianov"  # Dmitri Pianov
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00180 = 20  # Whirlwind Cut
+whd00120 = 30  # Hurricane Arrows
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xD5AA1CC5  # MF/FW · wind
+id = "c08090040"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 236, technique = 242, pressure = 188, physical = 155, intelligence = 217, agility = 176, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Batuta afinada[C]\\nTécnica [CPASSIVE01]+3%[C] pa
 description.ja = "[CPASSIVE01]調律されたタクト[C]\\nチーム全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]调准的指挥棒[C]\\n全队技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]調準的指揮棒[C]\\n全隊技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090040"
+head = "_face/08_ORION/c08090040/c08090040.g4tx"
+hair = "#634662"
+face = "#FEDCB7"
+iris = "#3BFBFF"
+skin = "#FEDCB7"

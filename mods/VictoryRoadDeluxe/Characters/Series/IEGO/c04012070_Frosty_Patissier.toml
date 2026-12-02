@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012070"  # Frosty Patissier
-moves = [
-  { move = 0xC2E6ADBF, level = 8 },                         # Log Roll
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x1C4D4906, level = 34 },                        # Whirlpool
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "frosty_patissier"  # Frosty Patissier
+
+[edit.moves]
+who00680 = 8  # Log Roll
+who00320 = 21  # Bubble Gum
+whd00750 = 34  # Whirlpool
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xA35EA638  # DF/MF · wind
+id = "c04012070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Defesa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]風の守り[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之防守[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之防守[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012070"
+head = "_face/04_GO1/c04012070/c04012070.g4tx"
+hair = "#CB9AB5"
+face = "#F0CFB0"
+iris = "#87C27A"
+skin = "#EFCFB0"

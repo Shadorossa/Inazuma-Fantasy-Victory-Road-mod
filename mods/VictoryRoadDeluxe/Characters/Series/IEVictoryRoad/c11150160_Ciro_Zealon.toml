@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150160"  # Ciro Zealon
-moves = [
-  { move = 0x0AC37488, level = 13 },                        # Heavenly Drive
-  { move = 0x2354CA2D, level = 20 },                        # Wind God's Dance
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x41F3CDC2, level = 38 },                        # Scorching Tackle
-]
+id = "ciro_zealon"  # Ciro Zealon
+
+[edit.moves]
+whs01080 = 13  # Heavenly Drive
+who00530 = 20  # Wind God's Dance
+whd00820 = 30  # Slice and Dice
+who00070 = 38  # Scorching Tackle
 
 [[edit.cards]]
-id = 0xB1C06F99  # MF/DF · fire
+id = "c11150160"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 244, technique = 269, pressure = 200, physical = 207, intelligence = 243, agility = 176, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Corcel celeste[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]天馬[C]\\n[CPASSIVE01]世宇子中[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]天界骏马[C]\\n所有[CPASSIVE01]世宇子[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]天界駿馬[C]\\n所有[CPASSIVE01]世宇子[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150160"
+head = "_face/11_VICTORY/c11150160/c11150160.g4tx"
+hair = "#D9E3E4"
+face = "#F2C5A6"
+iris = "#608186"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010070"  # Dec O'Rator
-moves = [
-  { move = 0x627FC293, level = 15 },                        # Meteor Attack
-  { move = 0xA8E0F6C2, level = 25 },                        # Kung Fu Header
-  { move = 0x65B7C1F1, level = 28 },                        # Sumo Stomp
-  { move = 0x166B0073, level = 33 },                        # Super Armadillo
-]
+id = "dec_o_rator"  # Dec O'Rator
+
+[edit.moves]
+whs00110 = 15  # Meteor Attack
+whs00290 = 25  # Kung Fu Header
+whd00100 = 28  # Sumo Stomp
+who00110 = 33  # Super Armadillo
 
 [[edit.cards]]
-id = 0x5B6F4114  # FW/MF · wind
+id = "c01010070"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faro audaz[C]\\nPor cada colega de [CPASSIVE01]Sem
 description.ja = "[CPASSIVE01]果敢な嗅覚[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]果敢嗅觉[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]果敢嗅覺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010070"
+head = "_face/01_IE1/c01010070/c01010070.g4tx"
+hair = "#77924B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

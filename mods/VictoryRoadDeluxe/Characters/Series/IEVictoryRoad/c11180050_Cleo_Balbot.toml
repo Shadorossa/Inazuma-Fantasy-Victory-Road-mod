@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180050"  # Cleo Balbot
-moves = [
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-]
+id = "cleo_balbot"  # Cleo Balbot
+
+[edit.moves]
+who00810 = 20  # Dance on Air
+whd00230 = 30  # Shooting Star
+whd00530 = 38  # Perfect Tower
+who00800 = 38  # Ball Lightning
 
 [[edit.cards]]
-id = 0x63BF92DC  # MF/DF · fire
+id = "c11180050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 240, technique = 224, pressure = 174, physical = 220, intelligence = 201, agility = 188, freedom = 232 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dança que Afina os Passes[C]\\nControlo [CPASSIVE
 description.ja = "[CPASSIVE01]パスを磨くダンス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]磨砺传球之舞[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]磨礪傳球之舞[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180050"
+head = "_face/11_VICTORY/c11180050/c11180050.g4tx"
+hair = "#C2D643"
+face = "#FDC0A1"
+iris = "#0F1E3B"
+skin = "#FDC0A1"

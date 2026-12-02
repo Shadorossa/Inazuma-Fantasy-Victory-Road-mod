@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001320"  # Fred Featherstonhaugh
-moves = [
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0xE4849E49, level = 19 },                        # Wild Dunk
-  { move = 0x2E1BAA18, level = 25 },                        # Crocodile Crush
-  { move = 0xFC5DC53F, level = 36 },                        # Double God Hand
-]
+id = "fred_featherstonhaugh"  # Fred Featherstonhaugh
+
+[edit.moves]
+whk00780 = 19  # Whip Crack
+whk01180 = 19  # Wild Dunk
+whk01200 = 25  # Crocodile Crush
+whk01090 = 36  # Double God Hand
 
 [[edit.cards]]
-id = 0xF3BA6A7A  # GK/MF · mountain
+id = "c04001320"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guardião da coroa[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]王冠の守護者[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]王冠守护者[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]王冠守護者[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001320"
+head = "_face/04_GO1/c04001320/c04001320.g4tx"
+hair = "#598296"
+face = "#F8C89A"
+iris = "#972201"
+skin = "#F8C89A"

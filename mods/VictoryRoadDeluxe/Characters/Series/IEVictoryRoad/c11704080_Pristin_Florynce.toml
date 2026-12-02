@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704080"  # Pristin Florynce
-moves = [
-  { move = 0x65B7C1F1, level = 13 },                        # Sumo Stomp
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "pristin_florynce"  # Pristin Florynce
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+who00840 = 20  # Rising Dragon
+who00810 = 30  # Dance on Air
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xBF5AD31A  # MF/DF · mountain
+id = "c11704080"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Dança no Ar[C]\\nQuando um colega «Nobre» «Cé
 description.ja = "[CPASSIVE01]空中の舞[C]\\n「貴族」の「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]空中之舞[C]\\n「贵族」的「智将」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]空中之舞[C]\\n「貴族」的「智將」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704080"
+head = "_face/11_VICTORY/c11704080/c11704080.g4tx"
+hair = "#E3CF5E"
+face = "#FEDACA"
+iris = "#E18E2E"
+skin = "#FED9C9"

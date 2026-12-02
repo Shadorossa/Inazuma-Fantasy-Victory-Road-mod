@@ -1,16 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022880_5000"  # Mehr
-moves = [
-  { move = 0xE0DF8DB5, level = 1 },                         # No Future
-  { move = 0x2354CA2D, level = 22 },                        # Wind God's Dance
-  { move = 0xAF28F5A0, level = 35 },                        # The Tower
-  { move = 0xB0F8060A, level = 61 },                        # Ozone Flayer
-]
+
+[edit.moves]
+whs02320 = 1  # No Future
+who00530 = 22  # Wind God's Dance
+whd00280 = 35  # The Tower
+whd00790 = 61  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x29068165  # MF/DF · wind
+id = "c05022880_5000"  # MF/DF · wind
 growth = "normal"
 stats = { kick = 247, control = 243, technique = 308, pressure = 194, physical = 171, intelligence = 239, agility = 180, freedom = 251 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022880_5000"
+head = "_face/05_GO2/c05022880/c05022880.g4tx"
+hair = "#C38AB2"
+face = "#EFCEAF"
+iris = "#54A370"
+skin = "#EFCEAF"

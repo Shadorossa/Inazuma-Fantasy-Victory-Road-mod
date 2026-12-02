@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004760"  # Leon Lawn
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0x41F3CDC2, level = 27 },                        # Scorching Tackle
-  { move = 0x60F8D774, level = 37 },                        # Gravestone
-  { move = 0x637C031A, level = 44 },                        # No Escape
-]
+id = "leon_lawn"  # Leon Lawn
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+who00070 = 27  # Scorching Tackle
+whd00600 = 37  # Gravestone
+whd00400 = 44  # No Escape
 
 [[edit.cards]]
-id = 0xF539D837  # DF/MF · mountain
+id = "c01004760"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 194, technique = 177, pressure = 180, physical = 273, intelligence = 208, agility = 177, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Apito enérgico[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]力強い笛[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]强劲哨声[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]強勁哨聲[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004760"
+head = "_face/01_IE1/c01004760/c01004760.g4tx"
+hair = "#C97129"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

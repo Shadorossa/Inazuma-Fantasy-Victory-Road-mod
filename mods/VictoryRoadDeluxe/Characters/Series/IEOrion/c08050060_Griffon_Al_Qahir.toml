@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050060"  # Griffon Al-Qahir
-moves = [
-  { move = 0xC0A013E6, level = 13 },                        # Liar Shot
-  { move = 0x25276CB9, level = 20 },                        # Solar Surprise
-  { move = 0x5DA7EA06, level = 30 },                        # Boomerang Bluff
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-]
+id = "griffon_al_qahir"  # Griffon Al-Qahir
+
+[edit.moves]
+who00580 = 13  # Liar Shot
+whd00870 = 20  # Solar Surprise
+who00760 = 30  # Boomerang Bluff
+whd00410 = 38  # Flame Dance
 
 [[edit.cards]]
-id = 0x226C9346  # MF/FW · mountain
+id = "c08050060"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sol nos olhos[C]\\nTécnica [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]目に太陽[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]烈日刺眼[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]烈日刺眼[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050060"
+head = "_face/08_ORION/c08050060/c08050060.g4tx"
+hair = "#D9C5A0"
+face = "#8D6E5C"
+iris = "#B76D88"
+skin = "#8D6E5C"

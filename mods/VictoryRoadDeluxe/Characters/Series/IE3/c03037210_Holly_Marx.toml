@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037210"  # Holly Marx
-moves = [
-  { move = 0xA01CD34D, level = 13 },                        # Temporal Wall
-  { move = 0xA7157B91, level = 17 },                        # Power Shield
-  { move = 0x922AB1CF, level = 42 },                        # Safety First
-  { move = 0xF309624E, level = 70 },                        # Dual Smash
-]
+id = "holly_marx"  # Holly Marx
+
+[edit.moves]
+whk00420 = 13  # Temporal Wall
+whk00020 = 17  # Power Shield
+whk00400 = 42  # Safety First
+whk00340 = 70  # Dual Smash
 
 [[edit.cards]]
-id = 0x7E39480C  # GK/DF · wind
+id = "c03037210"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 203, technique = 174, pressure = 192, physical = 203, intelligence = 176, agility = 219, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dom do vento[C]\\nPor cada colega «Místico» em 
 description.ja = "[CPASSIVE01]風の恩寵[C]\\nピッチ上の「神秘」の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之天赋[C]\\n场上每有1名「神秘」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之天賦[C]\\n場上每有1名「神秘」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037210"
+head = "_face/03_IE3/c03037210/c03037210.g4tx"
+hair = "#64A79D"
+face = "#FABC71"
+iris = "#675339"
+skin = "#F9BB70"

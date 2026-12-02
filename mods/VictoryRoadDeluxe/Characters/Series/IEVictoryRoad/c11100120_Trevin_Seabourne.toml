@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100120"  # Trevin Seabourne
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-]
+id = "trevin_seabourne"  # Trevin Seabourne
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00750 = 20  # Whirlpool
+who00530 = 30  # Wind God's Dance
+who00200 = 30  # Heaven's Time
 
 [[edit.cards]]
-id = 0x1D4C25ED  # DF/MF · wind
+id = "c11100120"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 193, technique = 173, pressure = 200, physical = 269, intelligence = 231, agility = 197, freedom = 232 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vento Obediente[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]従う風[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]听令之风[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]聽令之風[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100120"
+head = "_face/11_VICTORY/c11100120/c11100120.g4tx"
+hair = "#877E5D"
+face = "#AB704E"
+iris = "#38574F"
+skin = "#AB704E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036110"  # Campen Allerjee
-moves = [
-  { move = 0x2EBA803A, level = 7 },                         # Dirt Ball
-  { move = 0x4031A7F5, level = 25 },                        # Mole Fake
-  { move = 0xDD365E15, level = 40 },                        # Mole Shuffle
-  { move = 0x142DBE2A, level = 69 },                        # Foul Offence
-]
+id = "campen_allerjee"  # Campen Allerjee
+
+[edit.moves]
+whs00360 = 7  # Dirt Ball
+who00170 = 25  # Mole Fake
+who00390 = 40  # Mole Shuffle
+who00210 = 69  # Foul Offence
 
 [[edit.cards]]
-id = 0xC4C39130  # FW/MF · mountain
+id = "c03036110"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Presa da montanha[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]山の牙[C]\\n各ハーフの最後の3分の1：\\n「頭脳派」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山之獠牙[C]\\n每个半场的最后三分之一：\\n所有「智将」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山之獠牙[C]\\n每個半場的最後三分之一：\\n所有「智將」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036110"
+head = "_face/03_IE3/c03036110/c03036110.g4tx"
+hair = "#F2CC5D"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

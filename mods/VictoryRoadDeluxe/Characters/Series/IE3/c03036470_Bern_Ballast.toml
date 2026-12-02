@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036470"  # Bern Ballast
-moves = [
-  { move = 0x94E17324, level = 8 },                         # Tornado Catch
-  { move = 0x5B3151F0, level = 20 },                        # Nitro Slap
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0x8B31808E, level = 44 },                        # Wormhole
-]
+id = "bern_ballast"  # Bern Ballast
+
+[edit.moves]
+whk00100 = 8  # Tornado Catch
+whk00580 = 20  # Nitro Slap
+whk00120 = 38  # Full Power Shield
+whk00410 = 44  # Wormhole
 
 [[edit.cards]]
-id = 0x9452F45D  # GK/MF · fire
+id = "c03036470"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eco do fogo[C]\\nPor cada colega «Ilusionista» e
 description.ja = "[CPASSIVE01]炎の残響[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nプレッシャー[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]火焰回响[C]\\n场上每有1名「幻术师」的队友：压迫[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]火焰迴響[C]\\n場上每有1名「幻術師」的隊友：壓迫[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036470"
+head = "_face/03_IE3/c03036470/c03036470.g4tx"
+hair = "#D6D1A3"
+face = "#FFE1B1"
+iris = "#991E01"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020030"  # Boone Wretman
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "boone_wretman"  # Boone Wretman
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00280 = 20  # The Tower
+whd00500 = 30  # Whirlwind Force
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xB409FE5E  # DF/FW · wind
+id = "c11020030"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão sufocante[C]\\nPoder de [CPASSIVE01]dribl
 description.ja = "[CPASSIVE01]息詰まる圧力[C]\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]窒息式压迫[C]\\n对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]窒息式壓迫[C]\\n對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020030"
+head = "_face/11_VICTORY/c11020030/c11020030.g4tx"
+hair = "#6DA6AF"
+face = "#FECBB8"
+iris = "#282E3C"
+skin = "#FDCAB7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014100"  # Ord Ayshus
-moves = [
-  { move = 0x2E7B2B84, level = 2 },                         # Thief's Eye
-  { move = 0x4E22F64D, level = 13 },                        # Transporter Device
-  { move = 0x05567847, level = 32 },                        # Runaway Train
-  { move = 0xF5A22139, level = 50 },                        # Bindweed
-]
+id = "ord_ayshus"  # Ord Ayshus
+
+[edit.moves]
+whd00770 = 2  # Thief's Eye
+who00970 = 13  # Transporter Device
+whd00740 = 32  # Runaway Train
+whd01330 = 50  # Bindweed
 
 [[edit.cards]]
-id = 0xC8B60514  # DF/MF · forest
+id = "c04014100"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014100"
+head = "_face/04_GO1/c04014100/c04014100.g4tx"
+hair = "#3C575B"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070130"  # Rael Abbeybogy
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x6633159F, level = 30 },                        # Gravitation
-  { move = 0x24E5068E, level = 38 },                        # Fractal Repeller
-]
+id = "rael_abbeybogy"  # Rael Abbeybogy
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00110 = 20  # Super Armadillo
+whd00300 = 30  # Gravitation
+whd00970 = 38  # Fractal Repeller
 
 [[edit.cards]]
-id = 0x7D2B1B19  # MF/FW · forest
+id = "c11070130"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 246, technique = 259, pressure = 194, physical = 197, intelligence = 231, agility = 173, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Peso morto[C]\\nPor cada colega de Floresta em cam
 description.ja = "[CPASSIVE01]重しの体[C]\\nピッチ上の林属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]千斤坠[C]\\n场上每有1名林属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]千斤墜[C]\\n場上每有1名林屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070130"
+head = "_face/11_VICTORY/c11070130/c11070130.g4tx"
+hair = "#57395B"
+face = "#D4A08B"
+iris = "#05050F"
+skin = "#D4A08B"

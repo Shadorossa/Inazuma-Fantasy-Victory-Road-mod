@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712070"  # Vergil Turnaraud
-moves = [
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-  { move = 0x41CCD900, level = 48 },                        # Metal Hammer
-]
+id = "vergil_turnaraud"  # Vergil Turnaraud
+
+[edit.moves]
+who00840 = 20  # Rising Dragon
+who00810 = 30  # Dance on Air
+who00560 = 38  # Super Elastico
+whd10110 = 48  # Metal Hammer
 
 [[edit.cards]]
-id = 0x20C9B9B9  # MF/GK · mountain
+id = "c11712070"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe medido[C]\\nControlo [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]計算されたパス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]精准传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]精準傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712070"
+head = "_face/11_VICTORY/c11712070/c11712070.g4tx"
+hair = "#78878A"
+face = "#FEDBC8"
+iris = "#203A53"
+skin = "#FFDACA"

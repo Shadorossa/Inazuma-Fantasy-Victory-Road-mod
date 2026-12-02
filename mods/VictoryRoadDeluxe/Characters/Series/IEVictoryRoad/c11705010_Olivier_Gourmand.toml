@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11705010"  # Olivier Gourmand
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "olivier_gourmand"  # Olivier Gourmand
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00430 = 20  # Dark Tornado
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xD6240F36  # FW/MF · forest
+id = "c11705010"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Culto do conhecimento[C]\\nCom um aliado de [CPASS
 description.ja = "[CPASSIVE01]知識の崇拝[C]\\n[CPASSIVE01]クイズ研究会[C]の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]知识崇拜[C]\\n场上有[CPASSIVE01]谜题研究会[C]的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]知識崇拜[C]\\n場上有[CPASSIVE01]益智問答研究會[C]的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11705010"
+head = "_face/11_VICTORY/c11705010/c11705010.g4tx"
+hair = "#3F3344"
+face = "#FED9C9"
+iris = "#215871"
+skin = "#FCD9C8"

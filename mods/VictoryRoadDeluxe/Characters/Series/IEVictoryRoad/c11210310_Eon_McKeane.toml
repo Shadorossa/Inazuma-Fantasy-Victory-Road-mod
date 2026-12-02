@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210310"  # Eon McKeane
-moves = [
-  { move = 0xC9BAEA82, level = 13 },                        # Eye of the Storm
-  { move = 0x828A53C8, level = 20 },                        # Plasma Ball
-  { move = 0xF806D6C3, level = 30 },                        # Shell Burst
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-]
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whs01970 = 20  # Plasma Ball
+whs02230 = 30  # Shell Burst
+whd00900 = 38  # Mystic Mist
 
 [[edit.cards]]
-id = 0x8E11F95E  # MF/DF · forest
+id = "c11210310"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 244, technique = 279, pressure = 200, physical = 201, intelligence = 246, agility = 178, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Jogo de salão[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]サロンの遊戯[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沙龙游戏[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沙龍遊戲[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210310"
+head = "_face/11_VICTORY/c11210310/c11210310.g4tx"
+hair = "#AF443A"
+face = "#F6C3AE"
+iris = "#FF6FF5"
+skin = "#F6C3AE"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700440"  # Mina Veyance
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whs01530 = 20  # Warhead
+whs00980 = 30  # Hellfire
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x9B84A39D  # FW/MF · fire
+id = "c11700440"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Remate no ar[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]空中のアタック[C]\\n[CPASSIVE01]バレーボール部[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]空中扣杀[C]\\n[CPASSIVE01]排球社[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]空中扣殺[C]\\n[CPASSIVE01]排球社[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700440"
+head = "_face/11_VICTORY/c11700440/c11700440.g4tx"
+hair = "#24323D"
+face = "#F4C1AC"
+iris = "#6F6BBF"
+skin = "#F4C1AC"

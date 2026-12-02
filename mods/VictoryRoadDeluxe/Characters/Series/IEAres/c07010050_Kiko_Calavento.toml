@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010050"  # Kiko Calavento
+id = "kiko_calavento"  # Kiko Calavento
 birthday = { month = 9, day = 23 }
-moves = [
-  { move = 0x8D9AC3F9, level = 13 },                        # Twister Trap
-  { move = 0x9481F2B8, level = 20 },                        # Gravity Cage
-  { move = 0xDEBC00D6, level = 30 },                        # Flash Dance
-  { move = 0x592A96B4, level = 38 },                        # Afterimage
-]
+
+[edit.moves]
+whd01460 = 13  # Twister Trap
+whd01470 = 20  # Gravity Cage
+whs02800 = 30  # Flash Dance
+who00160 = 38  # Afterimage
 
 [[edit.cards]]
-id = 0x0A8916AC  # DF/MF · forest
+id = "c07010050"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 200, technique = 201, pressure = 265, physical = 217, intelligence = 316, agility = 205, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olho de águia[C]\\nInteligência [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]鷹の目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]鹰眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鷹眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010050"
+head = "_face/07_ARES/c07010050/c07010050.g4tx"
+hair = "#E6EEF0"
+face = "#E4A77B"
+iris = "#395DA6"
+skin = "#E4A77B"

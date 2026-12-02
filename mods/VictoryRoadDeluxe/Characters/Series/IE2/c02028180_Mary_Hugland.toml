@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028180"  # Mary Hugland
-moves = [
-  { move = 0xBE0E4AD0, level = 12 },                        # Fireball Knuckle
-  { move = 0xA7157B91, level = 21 },                        # Power Shield
-  { move = 0xBC48F489, level = 22 },                        # Claw Slash
-  { move = 0xEF5D458A, level = 35 },                        # Burnout
-]
+id = "mary_hugland"  # Mary Hugland
+
+[edit.moves]
+whk00030 = 12  # Fireball Knuckle
+whk00020 = 21  # Power Shield
+whk00330 = 22  # Claw Slash
+whk00450 = 35  # Burnout
 
 [[edit.cards]]
-id = 0x6EC97F4E  # GK/DF · mountain
+id = "c02028180"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho de falésia[C]\\nPor cada colega com uma 
 description.ja = "[CPASSIVE01]断崖の閂[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]悬崖门闩[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]懸崖門閂[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028180"
+head = "_face/02_IE2/c02028180/c02028180.g4tx"
+hair = "#656130"
+face = "#FFE1B1"
+iris = "#010207"
+skin = "#FFE1B1"

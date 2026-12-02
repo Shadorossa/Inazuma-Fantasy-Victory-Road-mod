@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000340"  # Nogo Sarikid
-moves = [
-  { move = 0x6F918884, level = 12 },                        # Easy Breezy
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x7E2BE557, level = 36 },                        # Legendary Wolf
-  { move = 0x19C3F43D, level = 48 },                        # Eternal Blizzard
-]
+id = "nogo_sarikid"  # Nogo Sarikid
+
+[edit.moves]
+who00740 = 12  # Easy Breezy
+who01060 = 20  # Easy Breezy Kid
+whs00600 = 36  # Legendary Wolf
+whs00440 = 48  # Eternal Blizzard
 
 [[edit.cards]]
-id = 0x1D5CAA99  # MF/FW · wind
+id = "c04000340"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brisa de revezamento[C]\\nAo fazer um sprint:\\npo
 description.ja = "[CPASSIVE01]中継のそよ風[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]接力微风[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]接力微風[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000340"
+head = "_face/04_GO1/c04000340/c04000340.g4tx"
+hair = "#3E4E5B"
+face = "#F1B67C"
+iris = "#118585"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020420"  # Oscar
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0x81FC5E34, level = 42 },                        # Driving Header
-  { move = 0xBBE07677, level = 44 },                        # Sidewinder
-  { move = 0xF7E49F60, level = 65 },                        # Magnetism
-]
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+whs02460 = 42  # Driving Header
+whs01650 = 44  # Sidewinder
+whd01030 = 65  # Magnetism
 
 [[edit.cards]]
-id = 0x92FE434E  # DF/MF · mountain
+id = "c05020420"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Bobina de contenção[C]\\nPor cada adversário «
 description.ja = "[CPASSIVE01]封じ込めコイル[C]\\nピッチ上の「キャノン」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]遏制线圈[C]\\n场上每有1名「重炮手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]遏制線圈[C]\\n場上每有1名「重砲手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020420"
+head = "_face/05_GO2/c05020420/c05020420.g4tx"
+hair = "#9A1749"
+face = "#FFE0B1"
+iris = "#A54DC8"
+skin = "#FFE0B1"

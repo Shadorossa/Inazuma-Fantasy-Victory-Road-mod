@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031870"  # Borboleta Barboza
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x5B6C28ED, level = 1 },                         # Invisible Fake
-  { move = 0x74CC079C, level = 38 },                        # Big Fan
-  { move = 0x4741C0E8, level = 53 },                        # Steeple Shot
-]
+id = "borboleta_barboza"  # Borboleta Barboza
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00260 = 1  # Invisible Fake
+who00450 = 38  # Big Fan
+whs00920 = 53  # Steeple Shot
 
 [[edit.cards]]
-id = 0x009F3580  # MF/FW · wind
+id = "c03031870"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 258, technique = 286, pressure = 209, physical = 193, intelligence = 265, agility = 190, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Asas na reta final[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]終盤の翼[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]冲刺阶段的翅膀[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]衝刺階段的翅膀[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031870"
+head = "_face/03_IE3/c03031870/c03031870.g4tx"
+hair = "#90B7A4"
+face = "#AC8C75"
+iris = "#957C1F"
+skin = "#AC8C75"

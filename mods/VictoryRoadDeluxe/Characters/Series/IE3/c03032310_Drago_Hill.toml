@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032310"  # Drago Hill
-moves = [
-  { move = 0x8EDFBC29, level = 10 },                        # Double Jaw
-  { move = 0xD9BB22A7, level = 25 },                        # Air Ride
-  { move = 0x316A7390, level = 30 },                        # Land Dragon
-  { move = 0x2CFC3E63, level = 50 },                        # Dragon Crash
-]
+id = "drago_hill"  # Drago Hill
+
+[edit.moves]
+whs01270 = 10  # Double Jaw
+who00590 = 25  # Air Ride
+whs00670 = 30  # Land Dragon
+whs00060 = 50  # Dragon Crash
 
 [[edit.cards]]
-id = 0x4825D209  # FW/MF · forest
+id = "c03032310"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Colina do dragão[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]ドラゴンヒル[C]\\n[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]龙之丘[C]\\n[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]龍之丘[C]\\n[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032310"
+head = "_face/03_IE3/c03032310/c03032310.g4tx"
+hair = "#51A479"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

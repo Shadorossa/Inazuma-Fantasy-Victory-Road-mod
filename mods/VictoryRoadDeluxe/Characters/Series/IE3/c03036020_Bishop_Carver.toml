@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036020"  # Bishop Carver
-moves = [
-  { move = 0xBFCC20E7, level = 1 },                         # Wood Chopper
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0x88B554E0, level = 40 },                        # Galatyn
-  { move = 0x8E7E960B, level = 56 },                        # Drill Smasher
-]
+id = "bishop_carver"  # Bishop Carver
 VRFW.MoveGrades = [
   { Move = 0xBFCC20E7, Grade = 2 },                         # Wood Chopper
 ]
 
+[edit.moves]
+whk00130 = 1  # Wood Chopper
+whk00460 = 13  # Ice Block
+whk00610 = 40  # Galatyn
+whk00310 = 56  # Drill Smasher
+
 [[edit.cards]]
-id = 0xEE2CA8C4  # GK/DF · wind
+id = "c03036020"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 189, technique = 153, pressure = 254, physical = 190, intelligence = 197, agility = 255, freedom = 417 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Mãos seguras do vento[C]\\nPoder de [CPASSIVE01]d
 description.ja = "[CPASSIVE01]風の確かな手[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之稳健双手[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之穩健雙手[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036020"
+head = "_face/03_IE3/c03036020/c03036020.g4tx"
+hair = "#786233"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

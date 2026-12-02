@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01010940"  # Chester Horse Jr
-moves = [
-  { move = 0x6B1CF436, level = 5 },                         # Bewildered
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x29B328E6, level = 29 },                        # Spectacle Crash
-  { move = 0x47380F29, level = 44 },                        # Echo Ball
-]
+
+[edit.moves]
+who00140 = 5  # Bewildered
+whd00140 = 15  # Defence Scan
+whs00760 = 29  # Spectacle Crash
+who00570 = 44  # Echo Ball
 
 [[edit.cards]]
-id = 0x7F932958  # MF/DF · forest
+id = "c01010940"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 266, technique = 297, pressure = 189, physical = 203, intelligence = 257, agility = 201, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe em cadeia[C]\\nControlo [CPASSIVE01]+3%[C] p
 description.ja = "[CPASSIVE01]連鎖パス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]连环传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]連環傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010940"
+head = "_face/01_IE1/c01010940/c01010940.g4tx"
+hair = "#485858"
+face = "#E7B06F"
+iris = "#C48857"
+skin = "#E7B06F"

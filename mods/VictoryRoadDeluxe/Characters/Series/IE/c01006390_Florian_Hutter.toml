@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006390"  # Florian Hutter
-moves = [
-  { move = 0xDF70E04C, level = 8 },                         # Rodeo Clown
-  { move = 0x3C843987, level = 17 },                        # Flurry Dash
-  { move = 0x4F9953BB, level = 26 },                        # Baby Corodragon
-  { move = 0x0597D3F9, level = 67 },                        # Dragon Tornado
-]
+id = "florian_hutter"  # Florian Hutter
+
+[edit.moves]
+who00090 = 8  # Rodeo Clown
+who00020 = 17  # Flurry Dash
+whs00420 = 26  # Baby Corodragon
+whs00350 = 67  # Dragon Tornado
 
 [[edit.cards]]
-id = 0xDFA1A4AF  # MF/FW · fire
+id = "c01006390"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 242, technique = 230, pressure = 192, physical = 185, intelligence = 208, agility = 173, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Prancheta equilibrada[C]\\nCom a bola, no meio-cam
 description.ja = "[CPASSIVE01]均衡の作戦盤[C]\\nボール保持中、敵陣：テクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]均衡战术板[C]\\n持球时、在对方半场：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]均衡戰術板[C]\\n持球時、在對方半場：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006390"
+head = "_face/01_IE1/c01006390/c01006390.g4tx"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704120"  # Candace Mardipanz
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "candace_mardipanz"  # Candace Mardipanz
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+who00200 = 20  # Heaven's Time
+who00950 = 38  # Tornado Tunnel
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x447751A7  # MF/DF · wind
+id = "c11704120"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Ceifador do Céu[C]\\nQuando um adversário «Acro
 description.ja = "[CPASSIVE01]天空の刈り手[C]\\n「アクロバット」の相手がボール保持中：\\n[CR]ワンダートラップ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]天空收割者[C]\\n「杂技型」的对手持球时：[CR]奇妙陷阱[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]天空收割者[C]\\n「雜技型」的對手持球時：[CR]奇妙陷阱[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704120"
+head = "_face/11_VICTORY/c11704120/c11704120.g4tx"
+hair = "#60918D"
+face = "#FDC0A1"
+iris = "#8C8CC2"
+skin = "#FDC0A1"

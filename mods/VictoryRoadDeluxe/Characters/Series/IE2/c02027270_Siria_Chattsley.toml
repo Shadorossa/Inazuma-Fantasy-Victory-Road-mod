@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027270"  # Siria Chattsley
-moves = [
-  { move = 0x0455B9CE, level = 18 },                        # Run Ball Run
-  { move = 0x78E027BC, level = 31 },                        # Shine Drive
-  { move = 0x132416F6, level = 48 },                        # Dog Run
-  { move = 0x0597D3F9, level = 55 },                        # Dragon Tornado
-]
+id = "siria_chattsley"  # Siria Chattsley
+
+[edit.moves]
+whs00250 = 18  # Run Ball Run
+whs00300 = 31  # Shine Drive
+who00610 = 48  # Dog Run
+whs00350 = 55  # Dragon Tornado
 
 [[edit.cards]]
-id = 0xB374CD8E  # FW/MF · fire
+id = "c02027270"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Lampejo flamejante[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]眩い輝き[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]崭新光芒[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]嶄新光芒[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027270"
+head = "_face/02_IE2/c02027270/c02027270.g4tx"
+hair = "#D67676"
+face = "#ECB990"
+iris = "#5D7964"
+skin = "#ECB990"

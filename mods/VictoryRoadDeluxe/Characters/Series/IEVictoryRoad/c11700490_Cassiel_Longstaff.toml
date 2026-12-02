@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700490"  # Cassiel Longstaff
-moves = [
-  { move = 0xD32B8500, level = 1 },                         # Atomic Spin
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+
+[edit.moves]
+whs02200 = 1  # Atomic Spin
+whd00180 = 20  # Harvest
+whd00900 = 30  # Mystic Mist
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x2E2ADDD0  # DF/GK · forest
+id = "c11700490"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estafeta de névoa[C]\\nQuando um adversário «Ve
 description.ja = "[CPASSIVE01]霧のリレー[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迷雾接力[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迷霧接力[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700490"
+head = "_face/11_VICTORY/c11700490/c11700490.g4tx"
+hair = "#BBB6B3"
+face = "#C38C77"
+iris = "#2C535A"
+skin = "#C38C77"

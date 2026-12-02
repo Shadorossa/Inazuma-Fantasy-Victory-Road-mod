@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001430"  # Roger Jolly
-moves = [
-  { move = 0x6A66FA7E, level = 1 },                         # Killer Whale
-  { move = 0xC2E6ADBF, level = 12 },                        # Log Roll
-  { move = 0xD8794890, level = 12 },                        # Kangaroo Kick
-  { move = 0x24E5068E, level = 56 },                        # Fractal Repeller
-]
+id = "roger_jolly"  # Roger Jolly
+
+[edit.moves]
+whd00800 = 1  # Killer Whale
+who00680 = 12  # Log Roll
+who00490 = 12  # Kangaroo Kick
+whd00970 = 56  # Fractal Repeller
 
 [[edit.cards]]
-id = 0xEFEE4DBE  # DF/MF · mountain
+id = "c04001430"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 198, technique = 225, pressure = 143, physical = 255, intelligence = 162, agility = 173, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bandeira negra[C]\\nAo ganhar um bloqueio:\\ntens�
 description.ja = "[CPASSIVE01]黒い旗[C]\\nブロック成功時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]黑旗[C]\\n拦截成功时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]黑旗[C]\\n攔截成功時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001430"
+head = "_face/04_GO1/c04001430/c04001430.g4tx"
+hair = "#C4BEC0"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039140"  # Skip Flashman
-moves = [
-  { move = 0xA37D1A41, level = 11 },                        # Hyper-Swiper
-  { move = 0x650FA58E, level = 30 },                        # Spin Out
-  { move = 0x62BE692D, level = 32 },                        # Whirlwind Force
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "skip_flashman"  # Skip Flashman
+
+[edit.moves]
+whd00980 = 11  # Hyper-Swiper
+who00940 = 30  # Spin Out
+whd00500 = 32  # Whirlwind Force
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xB3EF5A84  # DF/MF · wind
+id = "c06039140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passo ligeiro[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]軽い足取り[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻快步伐[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕快步伐[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039140"
+head = "_face/06_GO3/c06039140/c06039140.g4tx"
+hair = "#523D2E"
+face = "#F1B67B"
+iris = "#C3B39A"
+skin = "#F1B67A"

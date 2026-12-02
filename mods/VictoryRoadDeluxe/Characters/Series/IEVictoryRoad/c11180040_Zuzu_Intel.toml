@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180040"  # Zuzu Intel
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x650FA58E, level = 20 },                        # Spin Out
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "zuzu_intel"  # Zuzu Intel
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00940 = 20  # Spin Out
+whs01690 = 38  # Dark Energy Star
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x7AA4A39D  # FW/MF · forest
+id = "c11180040"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 243, technique = 215, pressure = 177, physical = 215, intelligence = 184, agility = 188, freedom = 247 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Energia do Vazio[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]虚空のエナジー[C]\\n[CPASSIVE01]英愛学園[C]の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚空能量[C]\\n[CPASSIVE01]英爱学园[C]的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛空能量[C]\\n[CPASSIVE01]英愛學園[C]的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180040"
+head = "_face/11_VICTORY/c11180040/c11180040.g4tx"
+hair = "#EBEEDB"
+face = "#B3705D"
+iris = "#479BFE"
+skin = "#B3705D"

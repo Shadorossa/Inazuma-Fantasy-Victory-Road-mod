@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014610"  # Byrd Stryke
-moves = [
-  { move = 0x12E67CC1, level = 7 },                         # Future Eye
-  { move = 0xC41097D5, level = 20 },                        # Acrobotics
-  { move = 0xDD0BA694, level = 30 },                        # Okehazama Ravine
-  { move = 0x737DCB3F, level = 36 },                        # Pancake Defence
-]
+id = "byrd_stryke"  # Byrd Stryke
+
+[edit.moves]
+who00710 = 7  # Future Eye
+whd01110 = 20  # Acrobotics
+whd01100 = 30  # Okehazama Ravine
+whd00810 = 36  # Pancake Defence
 
 [[edit.cards]]
-id = 0xD4E222D0  # DF/MF · mountain
+id = "c04014610"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014610"
+head = "_face/04_GO1/c04014610/c04014610.g4tx"
+hair = "#CC8274"
+face = "#F8C89A"
+iris = "#7B5F95"
+skin = "#F8C89A"

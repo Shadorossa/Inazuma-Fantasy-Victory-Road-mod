@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015310"  # Harry Dwind
-moves = [
-  { move = 0xDA3FF6C9, level = 13 },                        # Criss-Cross
-  { move = 0x9B916289, level = 25 },                        # Jurassic Jaws
-  { move = 0xC324C788, level = 46 },                        # Blast Mine
-  { move = 0xFB8202AD, level = 63 },                        # Gaussian Goal
-]
+id = "harry_dwind"  # Harry Dwind
+
+[edit.moves]
+who00790 = 13  # Criss-Cross
+whs01960 = 25  # Jurassic Jaws
+who00780 = 46  # Blast Mine
+whs02030 = 63  # Gaussian Goal
 
 [[edit.cards]]
-id = 0x6A95875E  # FW/MF · forest
+id = "c04015310"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 329, control = 220, technique = 231, pressure = 224, physical = 161, intelligence = 215, agility = 170, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ímã de bolas[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]ボールの磁石[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]吸球磁铁[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]吸球磁鐵[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015310"
+head = "_face/04_GO1/c04015310/c04015310.g4tx"
+hair = "#EFB24D"
+face = "#F7E6CC"
+iris = "#66636A"
+skin = "#F7E5CB"

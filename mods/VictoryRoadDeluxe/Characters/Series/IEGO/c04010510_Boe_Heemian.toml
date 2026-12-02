@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010510"  # Boe Heemian
-moves = [
-  { move = 0x2A4E3349, level = 22 },                        # Heart Beat
-  { move = 0x8A52C09B, level = 32 },                        # Doomsword Slash
-  { move = 0x6ADE9E01, level = 42 },                        # Illusory Ball
-  { move = 0xDBFD9CFE, level = 44 },                        # Big Ball Trick
-]
+id = "boe_heemian"  # Boe Heemian
+
+[edit.moves]
+who00930 = 22  # Heart Beat
+whs01470 = 32  # Doomsword Slash
+who00040 = 42  # Illusory Ball
+who00690 = 44  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x59C60BDE  # FW/MF · fire
+id = "c04010510"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 227, technique = 262, pressure = 181, physical = 194, intelligence = 162, agility = 146, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010510"
+head = "_face/04_GO1/c04010510/c04010510.g4tx"
+hair = "#DA6C48"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025570"  # Bomber Pikes
-moves = [
-  { move = 0xD824318D, level = 1 },                         # Swan Dive
-  { move = 0xE9968761, level = 27 },                        # Rocket Kobushi
-  { move = 0xDA628FD4, level = 38 },                        # Sliding Goal
-  { move = 0x8E7E960B, level = 48 },                        # Drill Smasher
-]
+id = "bomber_pikes"  # Bomber Pikes
+
+[edit.moves]
+whk00370 = 1  # Swan Dive
+whk00150 = 27  # Rocket Kobushi
+whk00070 = 38  # Sliding Goal
+whk00310 = 48  # Drill Smasher
 
 [[edit.cards]]
-id = 0x1C321380  # GK/MF · wind
+id = "c02025570"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 232, technique = 231, pressure = 176, physical = 242, intelligence = 209, agility = 224, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Atalaia do poente[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]西風の物見櫓[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]西风瞭望塔[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]西風瞭望塔[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025570"
+head = "_face/02_IE2/c02025570/c02025570.g4tx"
+hair = "#4A2C30"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

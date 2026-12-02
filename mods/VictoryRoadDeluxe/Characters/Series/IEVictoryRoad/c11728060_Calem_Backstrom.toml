@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728060"  # Calem Backstrom
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xDCC9CCA3, level = 20 },                        # Tesla Coil
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "calem_backstrom"  # Calem Backstrom
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd01000 = 20  # Tesla Coil
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x11CF124C  # DF/MF · forest
+id = "c11728060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Corrente elétrica[C]\\nPor cada colega «Místico
 description.ja = "[CPASSIVE01]電流[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]电流[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]電流[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728060"
+head = "_face/11_VICTORY/c11728060/c11728060.g4tx"
+hair = "#484E5A"
+face = "#B3705D"
+iris = "#66CAA8"
+skin = "#B26F5C"

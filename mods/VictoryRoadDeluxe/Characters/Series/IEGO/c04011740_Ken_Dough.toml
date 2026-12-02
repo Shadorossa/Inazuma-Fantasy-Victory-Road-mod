@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011740"  # Ken Dough
-moves = [
-  { move = 0xBBE07677, level = 15 },                        # Sidewinder
-  { move = 0xA2FB4736, level = 23 },                        # Flying Fish
-  { move = 0x64CDCFB9, level = 44 },                        # Rising Dragon
-  { move = 0xA9A7000B, level = 51 },                        # Bouncing Bunny
-]
+id = "ken_dough"  # Ken Dough
+
+[edit.moves]
+whs01650 = 15  # Sidewinder
+whs01640 = 23  # Flying Fish
+who00840 = 44  # Rising Dragon
+whs01940 = 51  # Bouncing Bunny
 
 [[edit.cards]]
-id = 0x9F894C90  # MF/FW · forest
+id = "c04011740"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Herança do Ressalto[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]リバウンドの継承[C]\\nチーム全員の[CPASSIVE01]バウンサーラビット[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反弹之传承[C]\\n全队[CPASSIVE01]弹跃之兔[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反彈之傳承[C]\\n全隊[CPASSIVE01]彈躍之兔[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011740"
+head = "_face/04_GO1/c04011740/c04011740.g4tx"
+hair = "#C2A478"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

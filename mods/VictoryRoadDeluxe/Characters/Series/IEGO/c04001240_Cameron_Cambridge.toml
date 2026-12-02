@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001240"  # Cameron Cambridge
-moves = [
-  { move = 0x1C4D4906, level = 1 },                         # Whirlpool
-  { move = 0xD6649385, level = 21 },                        # Tusk Force
-  { move = 0x0DCADC54, level = 26 },                        # Emperor Penguin 7
-  { move = 0x5739C70C, level = 31 },                        # Guided Collide
-]
+id = "cameron_cambridge"  # Cameron Cambridge
+
+[edit.moves]
+whd00750 = 1  # Whirlpool
+whs02500 = 21  # Tusk Force
+whs01480 = 26  # Emperor Penguin 7
+who00960 = 31  # Guided Collide
 
 [[edit.cards]]
-id = 0xA422A7CB  # DF/MF · forest
+id = "c04001240"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 219, technique = 243, pressure = 150, physical = 228, intelligence = 232, agility = 161, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa colegial[C]\\nAo ganhar um bloqueio: press�
 description.ja = "[CPASSIVE01]学園の守り[C]\\nブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]学园防线[C]\\n拦截成功时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]學園防線[C]\\n攔截成功時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001240"
+head = "_face/04_GO1/c04001240/c04001240.g4tx"
+hair = "#C6C58F"
+face = "#F1B67C"
+iris = "#5F3926"
+skin = "#F1B67C"

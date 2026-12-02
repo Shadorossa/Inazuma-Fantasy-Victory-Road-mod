@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040100"  # Waldo Gibbons
+id = "waldo_gibbons"  # Waldo Gibbons
 birthday = { month = 9, day = 8 }
-moves = [
-  { move = 0xB1FBC783, level = 13 },                        # Reflect Buster
-  { move = 0xBDAE2862, level = 20 },                        # Hellfire
-  { move = 0x7D6E9A87, level = 30 },                        # The Wall
-  { move = 0x5506B694, level = 38 },                        # Utter Gutsiness Club
-]
+
+[edit.moves]
+whs00280 = 13  # Reflect Buster
+whs00980 = 20  # Hellfire
+whd00010 = 30  # The Wall
+whs00630 = 38  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0xBEDC07AE  # FW/MF · fire
+id = "c07040100"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Cacete de reflexos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]反射の棍棒[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反射棍棒[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反射棍棒[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040100"
+head = "_face/07_ARES/c07040100/c07040100.g4tx"
+hair = "#96452A"
+face = "#DC9263"
+iris = "#90021A"
+skin = "#DC9263"

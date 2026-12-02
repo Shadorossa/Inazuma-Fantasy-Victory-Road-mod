@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110150"  # Marfisa Corsi
-moves = [
-  { move = 0x7F2824DE, level = 13 },                        # Dual Storm
-  { move = 0x433E65C8, level = 20 },                        # Off-Balance Pisa Kick
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x660EED1E, level = 30 },                        # Low Scythe Slice
-]
+id = "marfisa_corsi"  # Marfisa Corsi
+
+[edit.moves]
+whd00310 = 13  # Dual Storm
+whs03030 = 20  # Off-Balance Pisa Kick
+whd00230 = 30  # Shooting Star
+who01190 = 30  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x365FDFD7  # MF/FW · fire
+id = "c08110150"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 228, technique = 212, pressure = 171, physical = 158, intelligence = 186, agility = 182, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chuva de estrelas[C]\\nPoder de [CR]Estrela Cadent
 description.ja = "[CPASSIVE01]星の雨[C]\\nチーム全員の[CR]シューティングスター[C], [CR]彗星シュート[C], [CR]プライムレジェンド[C]と[CR]スターゲイザー[C]の威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]星雨[C]\\n全队[CR]流星抢断[C], [CR]彗星飞射[C], [CR]创世传说[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]星雨[C]\\n全隊[CR]流星抄截[C], [CR]彗星射門[C], [CR]創世傳說[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110150"
+head = "_face/08_ORION/c08110150/c08110150.g4tx"
+hair = "#6F1D11"
+face = "#E4A77B"
+iris = "#475E66"
+skin = "#E4A77B"

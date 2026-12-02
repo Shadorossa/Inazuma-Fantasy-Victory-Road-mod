@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001150"  # Sempiterno Bliss
-moves = [
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0xB60E3C60, level = 50 },                        # Plasma Cut
-  { move = 0x3297683F, level = 60 },                        # Warp Step
-]
+id = "sempiterno_bliss"  # Sempiterno Bliss
+
+[edit.moves]
+who00760 = 22  # Boomerang Bluff
+whd00780 = 35  # Cyclone Sprint
+who01000 = 50  # Plasma Cut
+who00820 = 60  # Warp Step
 
 [[edit.cards]]
-id = 0xBF7F28D3  # MF/DF · fire
+id = "c04001150"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Felicidade eterna[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]永遠の至福[C]\\nピッチ上の[CPASSIVE01]万能坂中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]永恒至福[C]\\n场上每有1名[CPASSIVE01]万能坂[C]的队友：移动速度[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]永恆至福[C]\\n場上每有1名[CPASSIVE01]萬能坂[C]的隊友：移動速度[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001150"
+head = "_face/04_GO1/c04001150/c04001150.g4tx"
+hair = "#852936"
+face = "#E4A363"
+iris = "#8C9021"
+skin = "#E4A363"

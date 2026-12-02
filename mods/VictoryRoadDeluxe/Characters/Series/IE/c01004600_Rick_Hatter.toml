@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004600"  # Rick Hatter
-moves = [
-  { move = 0x06130797, level = 6 },                         # Rolling Kick
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0xA5777314, level = 35 },                        # Assault Shot
-  { move = 0xADAFE047, level = 46 },                        # Dual Strike
-]
+id = "rick_hatter"  # Rick Hatter
+
+[edit.moves]
+whs00150 = 6  # Rolling Kick
+whs00070 = 12  # Grenade Shot
+whs00890 = 35  # Assault Shot
+whs00590 = 46  # Dual Strike
 
 [[edit.cards]]
-id = 0xA2A11586  # FW/MF · fire
+id = "c01004600"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 254, technique = 242, pressure = 211, physical = 180, intelligence = 227, agility = 188, freedom = 250 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização faminta[C]\\nPor cada colega «Ilusi
 description.ja = "[CPASSIVE01]飢えたフィニッシュ[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]饥饿终结[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飢餓終結[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004600"
+head = "_face/01_IE1/c01004600/c01004600.g4tx"
+hair = "#AA2F0E"
+face = "#C89150"
+iris = "#4F9966"
+skin = "#C89150"

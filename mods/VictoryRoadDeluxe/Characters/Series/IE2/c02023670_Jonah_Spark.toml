@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023670"  # Jonah Spark
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x09BBF3D9, level = 28 },                        # Dark Whirlwind
-  { move = 0x28B0E96F, level = 36 },                        # Heavy Mettle
-]
+id = "jonah_spark"  # Jonah Spark
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+who00040 = 1  # Illusory Ball
+who00400 = 28  # Dark Whirlwind
+whd00270 = 36  # Heavy Mettle
 
 [[edit.cards]]
-id = 0x3B1FF205  # MF/DF · mountain
+id = "c02023670"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 244, technique = 255, pressure = 193, physical = 212, intelligence = 232, agility = 197, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mãos fantasmagóricas[C]\\nNo seu meio-campo: pod
 description.ja = "[CPASSIVE01]幽霊の手[C]\\n自陣：[CR]怨霊[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]幽灵之手[C]\\n在己方半场：[CR]怨灵[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]幽靈之手[C]\\n在己方半場：[CR]怨靈纏身[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023670"
+head = "_face/02_IE2/c02023670/c02023670.g4tx"
+hair = "#D1C0A5"
+face = "#47575E"
+iris = ""
+skin = "#FFDDAC"

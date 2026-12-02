@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030410"  # Do-Hyeon Nam
-moves = [
-  { move = 0x5B3151F0, level = 1 },                         # Nitro Slap
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-  { move = 0x47657634, level = 38 },                        # Flame Breath
-  { move = 0x7BC5D9F0, level = 48 },                        # Rotary Sander
-]
+id = "do_hyeon_nam"  # Do-Hyeon Nam
+
+[edit.moves]
+whk00580 = 1  # Nitro Slap
+whk00830 = 19  # Power Spike
+whk00290 = 38  # Flame Breath
+whk01060 = 48  # Rotary Sander
 
 [[edit.cards]]
-id = 0xB55B23A0  # GK/MF · fire
+id = "c06030410"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 228, technique = 190, pressure = 227, physical = 246, intelligence = 235, agility = 215, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raiva de equipa[C]\\nSe estiver a perder:\\nagilid
 description.ja = "[CPASSIVE01]チームの怒り[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队之怒[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊之怒[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030410"
+head = "_face/06_GO3/c06030410/c06030410.g4tx"
+hair = "#8E5B5A"
+face = "#F1B67C"
+iris = "#89ABD9"
+skin = "#F1B67C"

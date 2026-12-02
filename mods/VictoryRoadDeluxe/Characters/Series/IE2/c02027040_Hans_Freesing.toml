@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027040"  # Hans Freesing
-moves = [
-  { move = 0x7EEA4EE9, level = 17 },                        # Blade Attack
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0xDCF43422, level = 36 },                        # Aurora Dribble
-  { move = 0xB7F1AED6, level = 54 },                        # Double Cyclone
-]
+id = "hans_freesing"  # Hans Freesing
+
+[edit.moves]
+whd00210 = 17  # Blade Attack
+whd00240 = 25  # Land of Ice
+who00290 = 36  # Aurora Dribble
+whd00390 = 54  # Double Cyclone
 
 [[edit.cards]]
-id = 0x9BDD4A23  # DF/MF · wind
+id = "c02027040"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 204, technique = 217, pressure = 215, physical = 259, intelligence = 285, agility = 198, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração do banco[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]ベンチの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027040"
+head = "_face/02_IE2/c02027040/c02027040.g4tx"
+hair = "#675D8C"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

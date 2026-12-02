@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025170"  # Eugene Conwell
-moves = [
-  { move = 0x332CCDC9, level = 1 },                         # Heel Kick
-  { move = 0xB1FBC783, level = 22 },                        # Reflect Buster
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-  { move = 0x029E7B25, level = 45 },                        # Gaia Break
-]
+id = "eugene_conwell"  # Eugene Conwell
 VRFW.MoveGrades = [
   { Move = 0x332CCDC9, Grade = 2 },                         # Heel Kick
 ]
 
+[edit.moves]
+whs00570 = 1  # Heel Kick
+whs00280 = 22  # Reflect Buster
+who00370 = 38  # Lightning Bolt
+whs00750 = 45  # Gaia Break
+
 [[edit.cards]]
-id = 0x1B3BBB5C  # FW/MF · forest
+id = "c02025170"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 246, technique = 217, pressure = 189, physical = 158, intelligence = 190, agility = 200, freedom = 234 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Impulso de balneário[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]ロッカールームの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025170"
+head = "_face/02_IE2/c02025170/c02025170.g4tx"
+hair = "#687F63"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"

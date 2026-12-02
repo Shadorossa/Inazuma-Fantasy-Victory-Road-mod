@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028090"  # Bern Macmahon
-moves = [
-  { move = 0x53CD747F, level = 15 },                        # Tarzan Kick
-  { move = 0x60397CCA, level = 30 },                        # Cross Drive
-  { move = 0x09BBF3D9, level = 38 },                        # Dark Whirlwind
-  { move = 0x70417B2E, level = 49 },                        # Deceptor Dribble
-]
+id = "bern_macmahon"  # Bern Macmahon
+
+[edit.moves]
+whs00330 = 15  # Tarzan Kick
+whs00210 = 30  # Cross Drive
+who00400 = 38  # Dark Whirlwind
+who00250 = 49  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x76102438  # MF/FW · forest
+id = "c02028090"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 255, technique = 254, pressure = 171, physical = 176, intelligence = 209, agility = 166, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia de treino[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]練習の同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]训练的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]訓練的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028090"
+head = "_face/02_IE2/c02028090/c02028090.g4tx"
+hair = "#5B785F"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

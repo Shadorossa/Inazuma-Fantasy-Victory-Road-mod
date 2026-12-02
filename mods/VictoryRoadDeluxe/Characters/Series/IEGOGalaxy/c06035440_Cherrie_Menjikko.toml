@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035440"  # Cherrie Menjikko
-moves = [
-  { move = 0xA23AEC88, level = 1 },                         # Copy Cut
-  { move = 0x13D845C9, level = 16 },                        # Samba Strike
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-  { move = 0x19BA3BFC, level = 45 },                        # Dance on Air
-]
+id = "cherrie_menjikko"  # Cherrie Menjikko
+
+[edit.moves]
+whd01250 = 1  # Copy Cut
+whs01090 = 16  # Samba Strike
+whd01310 = 38  # Waterfall
+who00810 = 45  # Dance on Air
 
 [[edit.cards]]
-id = 0xFFF227D7  # DF/MF · mountain
+id = "c06035440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso de balneário[C]\\nNo início de cada par
 description.ja = "[CPASSIVE01]ロッカールームの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]更衣室鼓舞[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]更衣室鼓舞[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035440"
+head = "_face/06_GO3/c06035440/c06035440.g4tx"
+hair = "#D79886"
+face = "#B7DCE5"
+iris = "#25536A"
+skin = "#B7DCE5"

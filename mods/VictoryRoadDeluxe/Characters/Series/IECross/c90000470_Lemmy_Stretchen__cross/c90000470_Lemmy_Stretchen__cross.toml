@@ -1,31 +1,41 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "lemmy_stretchen_cross"  # Lemmy Stretchen (Cross)
-base = "c11010180"
+template = "c11010180"
 order = 91
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x71CADE95  # crc32("c90000470")
-name = "c90000470"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010180 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010180 (the team of origin)
 
 [add.new_model]
-id = 0x6A00D488  # crc32("c90000470_model")
-from = 0x214C5F41  # model of c11010180
+from = "c11010180"  # model of c11010180
 order = 99
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000470/c90000470.g4md"
 
 [[add.cards]]
-id = 0x3E40D523  # crc32("c90000470_card")
-from = 0x119F3772  # Lemmy Stretchen's first card (c11010180)
+from = "c11010180"  # Lemmy Stretchen's first card (c11010180)
 order = 96
 element = "fire"
 position = "df"
 sub_position = "mf"
 growth_pattern = 0
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000470"  # lemmy_stretchen_cross
+id = "0x71CADE95"
+head = "_face/90_CROSS/c90000470/c90000470.g4tx"
+hair = "#CABEAE"
+face = "#FEE0D6"
+iris = "#78789C"
+skin = "#FDE0D6"
+zones = { face = "c90000470_face.png", hair = "c90000470_hair.png" }

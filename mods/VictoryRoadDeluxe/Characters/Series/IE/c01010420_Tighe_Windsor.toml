@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010420"  # Tighe Windsor
-moves = [
-  { move = 0x6ADE9E01, level = 19 },                        # Illusory Ball
-  { move = 0x79224D8B, level = 26 },                        # Freeze Shot
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-  { move = 0x09BBF3D9, level = 47 },                        # Dark Whirlwind
-]
+id = "tighe_windsor"  # Tighe Windsor
+
+[edit.moves]
+who00040 = 19  # Illusory Ball
+whs00200 = 26  # Freeze Shot
+whd00090 = 38  # Shadow Stitch
+who00400 = 47  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x21111D8D  # MF/DF · mountain
+id = "c01010420"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 235, technique = 231, pressure = 194, physical = 201, intelligence = 216, agility = 182, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Debandada ágil[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]敏捷な暴走[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷狂奔[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷狂奔[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010420"
+head = "_face/01_IE1/c01010420/c01010420.g4tx"
+hair = "#5F5C31"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

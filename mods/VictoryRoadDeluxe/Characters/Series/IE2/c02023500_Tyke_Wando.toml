@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023500"  # Tyke Wando
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0x6C6C932B, level = 33 },                        # Megaton Head
-  { move = 0x316A7390, level = 42 },                        # Land Dragon
-]
+id = "tyke_wando"  # Tyke Wando
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whs00060 = 1  # Dragon Crash
+whs00910 = 33  # Megaton Head
+whs00670 = 42  # Land Dragon
 
 [[edit.cards]]
-id = 0x7618DA9B  # FW/MF · forest
+id = "c02023500"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 257, technique = 242, pressure = 180, physical = 189, intelligence = 204, agility = 176, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Dragão do pátio[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]中庭の龍[C]\\n[CPASSIVE01]漫遊寺中[C]の味方全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]庭院之龙[C]\\n所有[CPASSIVE01]漫游寺[C]的队友的[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]庭院之龍[C]\\n所有[CPASSIVE01]漫遊寺[C]的隊友的[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023500"
+head = "_face/02_IE2/c02023500/c02023500.g4tx"
+hair = "#516B3F"
+face = "#FFB45A"
+iris = "#965829"
+skin = "#FFB55A"

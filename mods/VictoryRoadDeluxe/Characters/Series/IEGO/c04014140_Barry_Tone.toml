@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014140"  # Barry Tone
-moves = [
-  { move = 0x20D01E43, level = 14 },                        # Hey Presto
-  { move = 0x62BE692D, level = 26 },                        # Whirlwind Force
-  { move = 0x9EA7BBCD, level = 40 },                        # Magmire
-  { move = 0x6ADE9E01, level = 52 },                        # Illusory Ball
-]
+id = "barry_tone"  # Barry Tone
+
+[edit.moves]
+who00730 = 14  # Hey Presto
+whd00500 = 26  # Whirlwind Force
+who01230 = 40  # Magmire
+who00040 = 52  # Illusory Ball
 
 [[edit.cards]]
-id = 0xACDAC010  # MF/DF · fire
+id = "c04014140"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014140"
+head = "_face/04_GO1/c04014140/c04014140.g4tx"
+hair = "#54505B"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

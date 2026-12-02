@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037920"  # Mariah Knowles
-moves = [
-  { move = 0xA4B51923, level = 20 },                        # The Typhoon
-  { move = 0x1ECA5CE1, level = 27 },                        # Wrath Shot
-  { move = 0x4F58F805, level = 54 },                        # Coil Turn
-  { move = 0xB4B4D106, level = 57 },                        # Dragon Cannon
-]
+id = "mariah_knowles"  # Mariah Knowles
 VRFW.MoveGrades = [
   { Move = 0x1ECA5CE1, Grade = 1 },                         # Wrath Shot
 ]
 
+[edit.moves]
+whs00990 = 20  # The Typhoon
+whs00040 = 27  # Wrath Shot
+whd00030 = 54  # Coil Turn
+whs00580 = 57  # Dragon Cannon
+
 [[edit.cards]]
-id = 0x5941F42E  # FW/DF · wind
+id = "c03037920"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Artilharia do vento[C]\\nQuando um colega «Veloci
 description.ja = "[CPASSIVE01]風の砲撃[C]\\n「スピードスター」の味方のシュート時：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]风之炮击[C]\\n「速度型」的队友射门时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]風之砲擊[C]\\n「速度型」的隊友射門時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037920"
+head = "_face/03_IE3/c03037920/c03037920.g4tx"
+hair = "#F4ECD1"
+face = "#AC8C75"
+iris = "#628905"
+skin = "#AC8C75"

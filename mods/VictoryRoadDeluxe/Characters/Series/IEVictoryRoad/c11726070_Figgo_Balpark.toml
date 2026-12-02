@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726070"  # Figgo Balpark
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0x62BE692D, level = 20 },                        # Whirlwind Force
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "figgo_balpark"  # Figgo Balpark
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whd00500 = 20  # Whirlwind Force
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xE80B543E  # DF/MF · wind
+id = "c11726070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Torre do Vento[C]\\nQuando um adversário «Veloci
 description.ja = "[CPASSIVE01]風の塔[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]风之塔[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]風之塔[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726070"
+head = "_face/11_VICTORY/c11726070/c11726070.g4tx"
+hair = "#4B4C44"
+face = "#F2C5A6"
+iris = "#27241D"
+skin = "#F2C5A6"

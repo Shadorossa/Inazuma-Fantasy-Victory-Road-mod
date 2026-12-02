@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023550"  # Roman Kandel
-moves = [
-  { move = 0xDEB28A7B, level = 1 },                         # Monkey Turn
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0xBDAE2862, level = 35 },                        # Hellfire
-  { move = 0x025FD09B, level = 50 },                        # Volcano Cut
-]
+id = "roman_kandel"  # Roman Kandel
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+who00070 = 29  # Scorching Tackle
+whs00980 = 35  # Hellfire
+whd00340 = 50  # Volcano Cut
 
 [[edit.cards]]
-id = 0x0B6F2EDE  # MF/DF · fire
+id = "c02023550"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 240, technique = 239, pressure = 169, physical = 203, intelligence = 203, agility = 184, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fogo da penitência[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]贖罪の炎[C]\\n各ハーフの最後の3分の1：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]忏悔之火[C]\\n每个半场的最后三分之一：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]懺悔之火[C]\\n每個半場的最後三分之一：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023550"
+head = "_face/02_IE2/c02023550/c02023550.g4tx"
+hair = "#DAC4AC"
+face = "#B47741"
+iris = "#000000"
+skin = "#B47741"

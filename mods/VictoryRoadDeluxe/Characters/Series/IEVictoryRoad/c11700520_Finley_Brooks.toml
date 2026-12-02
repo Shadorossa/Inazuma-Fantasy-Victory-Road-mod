@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700520"  # Finley Brooks
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0xC21AFE80, level = 20 },                        # Whirlwind Drop
-  { move = 0xA4B51923, level = 30 },                        # The Typhoon
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "finley_brooks"  # Finley Brooks
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whs01000 = 20  # Whirlwind Drop
+whs00990 = 30  # The Typhoon
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xCC1C6E2C  # FW/MF · wind
+id = "c11700520"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Redemoinho de verão[C]\\nAo fazer um sprint: agil
 description.ja = "[CPASSIVE01]夏の渦[C]\\nダッシュ時：アジリティ[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]夏日漩涡[C]\\n冲刺时：敏捷[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]夏日漩渦[C]\\n衝刺時：敏捷[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700520"
+head = "_face/11_VICTORY/c11700520/c11700520.g4tx"
+hair = "#798086"
+face = "#D3A898"
+iris = "#3A5453"
+skin = "#D3A898"

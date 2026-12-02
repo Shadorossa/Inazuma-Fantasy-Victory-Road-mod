@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021490"  # Wittz
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x7FE98F60, level = 10 },                        # Ganymede Ray
-  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
-  { move = 0x6DAEF91C, level = 55 },                        # Supernova
-]
+id = "wittz"  # Wittz
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 248, technique = 244, pressure = 215, physical = 182, intelligence = 231, agility = 178, freedom = 234 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whs00700 = 10  # Ganymede Ray
+whd00190 = 40  # Divine Stamp
+whs00810 = 55  # Supernova
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Chuva de estrelas[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]星の雨[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]星雨[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]星雨[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021490"
+head = "_face/02_IE2/c02021490/c02021490.g4tx"
+hair = "#C6EAF8"
+face = "#BE8E68"
+iris = "#C15467"
+skin = "#BE8E68"

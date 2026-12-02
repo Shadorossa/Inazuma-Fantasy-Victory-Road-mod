@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040100"  # Samba Sokolov
+id = "samba_sokolov"  # Samba Sokolov
 birthday = { month = 11, day = 10 }
-moves = [
-  { move = 0x6A558852, level = 13 },                        # Hollow Blare
-  { move = 0x3297683F, level = 20 },                        # Warp Step
-  { move = 0xAD53B378, level = 30 },                        # Diffusal Chord
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-]
+
+[edit.moves]
+whs03300 = 13  # Hollow Blare
+who00820 = 20  # Warp Step
+who01310 = 30  # Diffusal Chord
+who00790 = 30  # Criss-Cross
 
 [[edit.cards]]
-id = 0x48947747  # MF/FW · fire
+id = "c08040100"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 236, technique = 216, pressure = 159, physical = 169, intelligence = 189, agility = 182, freedom = 251 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Samba de fogo[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]炎のサンバ[C]\\n[CPASSIVE01]エターナルダンサーズ[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火焰桑巴[C]\\n[CPASSIVE01]永恒舞者[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火焰森巴[C]\\n[CPASSIVE01]永恆舞者[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040100"
+head = "_face/08_ORION/c08040100/c08040100.g4tx"
+hair = "#A7413D"
+face = "#BE8E68"
+iris = "#71C2D6"
+skin = "#BE8E68"

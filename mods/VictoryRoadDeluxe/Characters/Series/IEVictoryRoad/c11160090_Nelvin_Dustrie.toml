@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160090"  # Nelvin Dustrie
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "nelvin_dustrie"  # Nelvin Dustrie
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whd00260 = 20  # Circus Block
+whd00400 = 30  # No Escape
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x703A63B1  # MF/DF · mountain
+id = "c11160090"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Bem-nascido[C]\\nCom um aliado de [CPASSIVE01]Ijin
 description.ja = "[CPASSIVE01]名門の生まれ[C]\\n[CPASSIVE01]偉仁銘文堂[C]の味方がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]名门出身[C]\\n场上有[CPASSIVE01]伟仁铭文堂[C]的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]名門出身[C]\\n場上有[CPASSIVE01]偉仁銘文堂[C]的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160090"
+head = "_face/11_VICTORY/c11160090/c11160090.g4tx"
+hair = "#7C5858"
+face = "#FECBB8"
+iris = "#427063"
+skin = "#FDCBB8"

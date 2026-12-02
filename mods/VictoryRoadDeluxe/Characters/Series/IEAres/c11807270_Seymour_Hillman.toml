@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807270"  # Seymour Hillman
-moves = [
-  { move = 0x8C382852, level = 13 },                        # God Hand
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0xA491AFFF, level = 30 },                        # Majin the Hand
-  { move = 0x5DFA931B, level = 38 },                        # Triple Defence
-]
+
+[edit.moves]
+whk00010 = 13  # God Hand
+whk00210 = 20  # Blazing Knuckle
+whk00220 = 30  # Majin the Hand
+whk00080 = 38  # Triple Defence
 
 [[edit.cards]]
-id = 0xD8A50680  # GK/FW · mountain
+id = "c11807270"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cabeça fria[C]\\nCusto de tensão [CPASSIVE01]-3%
 description.ja = "[CPASSIVE01]冷静な頭脳[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]冷静头脑[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]冷靜頭腦[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807270"
+head = "_face/01_IE1/c01002610/c01002610.g4tx"
+hair = "#D7C89F"
+face = "#BA835A"
+iris = "#000000"
+skin = "#C9986D"

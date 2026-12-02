@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027530"  # Chomo Ba
-moves = [
-  { move = 0x0CF4E55C, level = 14 },                        # Double Touch
-  { move = 0xAE2B3429, level = 31 },                        # Atomic Flare
-  { move = 0xD0A1DBC3, level = 54 },                        # Bungee Ball Burst
-  { move = 0xCB79C825, level = 56 },                        # In-Line Stampede
-]
+id = "chomo_ba"  # Chomo Ba
+
+[edit.moves]
+who00300 = 14  # Double Touch
+whs00790 = 31  # Atomic Flare
+who00990 = 54  # Bungee Ball Burst
+who01050 = 56  # In-Line Stampede
 
 [[edit.cards]]
-id = 0x17F02081  # MF/FW · fire
+id = "c05027530"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Linha adiantada II[C]\\nNo seu meio-campo: pressã
 description.ja = "[CPASSIVE01]高いライン II[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]高位防线 II[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]高位防線 II[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027530"
+head = "_face/05_GO2/c05027530/c05027530.g4tx"
+hair = "#875556"
+face = "#C9966B"
+iris = "#4B72A9"
+skin = "#C9966B"

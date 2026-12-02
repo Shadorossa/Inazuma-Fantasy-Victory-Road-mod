@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023950"  # Mike Passing
-moves = [
-  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
-  { move = 0x011AAF4B, level = 29 },                        # Gyro Head
-  { move = 0x4890FB67, level = 40 },                        # Twin Boost
-  { move = 0xC5EF0563, level = 54 },                        # Three-Legged Rush
-]
+id = "mike_passing"  # Mike Passing
+
+[edit.moves]
+whs00190 = 1  # Spiral Shot
+whs00550 = 29  # Gyro Head
+whs00020 = 40  # Twin Boost
+who00280 = 54  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0x0275D7BA  # FW/MF · wind
+id = "c02023950"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Passe vistoso[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]見せびらかしパス[C]\\nピッチ上の[CPASSIVE01]陽花戸中[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]华丽传球[C]\\n场上每有1名[CPASSIVE01]阳花户[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]華麗傳球[C]\\n場上每有1名[CPASSIVE01]陽花戶[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023950"
+head = "_face/02_IE2/c02023950/c02023950.g4tx"
+hair = "#BEB69A"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

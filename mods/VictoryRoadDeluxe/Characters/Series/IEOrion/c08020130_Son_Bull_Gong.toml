@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020130"  # Son Bull-gong
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x5FE1545F, level = 20 },                        # Flame Veil
-  { move = 0x6B97E265, level = 30 },                        # Bull Rush
-  { move = 0x79E3E635, level = 38 },                        # Racing Flame
-]
+id = "son_bull_gong"  # Son Bull-gong
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+who00460 = 20  # Flame Veil
+whs03200 = 30  # Bull Rush
+whd00610 = 38  # Racing Flame
 
 [[edit.cards]]
-id = 0xECF9D124  # MF/DF · mountain
+id = "c08020130"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 223, technique = 193, pressure = 182, physical = 181, intelligence = 188, agility = 192, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chifre de ouro[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]黄金の角[C]\\n[CPASSIVE01]レッドバイソン[C]の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]黄金之角[C]\\n[CPASSIVE01]赤红野牛[C]的队友拦截成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]黃金之角[C]\\n[CPASSIVE01]赤紅野牛[C]的隊友攔截成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020130"
+head = "_face/08_ORION/c08020130/c08020130.g4tx"
+hair = "#D2CB97"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

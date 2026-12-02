@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032640"  # Antonio Gallego
-moves = [
-  { move = 0x1D8F2331, level = 10 },                        # Yo-Yo Ball
-  { move = 0x2FB941B3, level = 13 },                        # Stone Prison
-  { move = 0x55C71D2A, level = 39 },                        # About Face
-  { move = 0x34E4CEAB, level = 57 },                        # Barbarian Shield
-]
+id = "antonio_gallego"  # Antonio Gallego
+
+[edit.moves]
+whd00650 = 10  # Yo-Yo Ball
+whd00670 = 13  # Stone Prison
+whd00220 = 39  # About Face
+whd00560 = 57  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x3399E4A7  # DF/GK · mountain
+id = "c03032640"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 166, technique = 150, pressure = 262, physical = 201, intelligence = 254, agility = 228, freedom = 267 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cem mãos[C]\\nPoder de [CR]Milhões de Mãos[C] [
 description.ja = "[CPASSIVE01]百の手[C]\\n[CR]ミリオンハンズ[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]百手[C]\\n[CR]百万雄掌[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]百手[C]\\n[CR]百萬雄掌[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032640"
+head = "_face/03_IE3/c03032640/c03032640.g4tx"
+hair = "#394759"
+face = "#C9956B"
+iris = "#557300"
+skin = "#C9956B"

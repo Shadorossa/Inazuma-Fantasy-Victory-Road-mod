@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711070"  # Pennie Pound
-moves = [
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "pennie_pound"  # Pennie Pound
+
+[edit.moves]
+who00280 = 20  # Three-Legged Rush
+whd01110 = 30  # Acrobotics
+who00870 = 30  # Acrobatic Keep
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x327C1657  # MF/DF · mountain
+id = "c11711070"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bola Dócil II[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]従順なボールII[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]温顺之球II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]溫順之球II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711070"
+head = "_face/11_VICTORY/c11711070/c11711070.g4tx"
+hair = "#3A393F"
+face = "#FFDCC9"
+iris = "#812033"
+skin = "#FDDCC8"

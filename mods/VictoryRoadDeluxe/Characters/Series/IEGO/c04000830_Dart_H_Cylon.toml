@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000830"  # Dart H. Cylon
-moves = [
-  { move = 0x179492C5, level = 24 },                        # Center Scythe Slice
-  { move = 0x1C4D4906, level = 26 },                        # Whirlpool
-  { move = 0xE196F1D1, level = 31 },                        # Burning Bomb
-  { move = 0xBA662B00, level = 56 },                        # Pterrordactyl Swoop
-]
+id = "dart_h_cylon"  # Dart H. Cylon
+
+[edit.moves]
+whd01280 = 24  # Center Scythe Slice
+whd00750 = 26  # Whirlpool
+who01160 = 31  # Burning Bomb
+whd00990 = 56  # Pterrordactyl Swoop
 
 [[edit.cards]]
-id = 0x5E48D3BF  # DF/MF · forest
+id = "c04000830"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000830"
+head = "_face/04_GO1/c04000830/c04000830.g4tx"
+hair = "#374455"
+face = "#F0CFB0"
+iris = "#993513"
+skin = "#EFCFB0"

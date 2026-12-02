@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037770"  # Raleigh Greenstreet
-moves = [
-  { move = 0xDF8CB373, level = 7 },                         # Sonic Shot
-  { move = 0x4890FB67, level = 41 },                        # Twin Boost
-  { move = 0x28B0E96F, level = 43 },                        # Heavy Mettle
-  { move = 0x34256515, level = 50 },                        # Dynamite Shot
-]
+id = "raleigh_greenstreet"  # Raleigh Greenstreet
+
+[edit.moves]
+whs01610 = 7  # Sonic Shot
+whs00020 = 41  # Twin Boost
+whd00270 = 43  # Heavy Mettle
+whs00170 = 50  # Dynamite Shot
 
 [[edit.cards]]
-id = 0x2EA82D61  # FW/MF · wind
+id = "c03037770"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 219, technique = 234, pressure = 192, physical = 190, intelligence = 174, agility = 189, freedom = 329 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Trovão do vento[C]\\nCom um colega de Vento em ca
 description.ja = "[CPASSIVE01]風の雷鳴[C]\\n風属性の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]风之雷鸣[C]\\n场上有风属性的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]風之雷鳴[C]\\n場上有風屬性的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037770"
+head = "_face/03_IE3/c03037770/c03037770.g4tx"
+hair = "#F1F2D2"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

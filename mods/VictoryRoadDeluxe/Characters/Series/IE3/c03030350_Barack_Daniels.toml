@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030350"  # Barack Daniels
-moves = [
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0x60F8D774, level = 5 },                         # Gravestone
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x7BA5586C, level = 63 },                        # Mad Express
-]
+id = "barack_daniels"  # Barack Daniels
 VRFW.MoveGrades = [
   { Move = 0x60F8D774, Grade = 1 },                         # Gravestone
 ]
 
+[edit.moves]
+whd00110 = 1  # Horn Train
+whd00600 = 5  # Gravestone
+whd00120 = 20  # Hurricane Arrows
+whd00510 = 63  # Mad Express
+
 [[edit.cards]]
-id = 0x8640DF86  # DF/GK · wind
+id = "c03030350"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 174, technique = 163, pressure = 263, physical = 224, intelligence = 267, agility = 228, freedom = 293 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Trem desgovernado[C]\\nQuando um colega «Fera» g
 description.ja = "[CPASSIVE01]暴走列車[C]\\n「野獣」の味方のブロック成功時：フィジカル[CPASSIVE01]+4％[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]失控列车[C]\\n「野兽」的队友拦截成功时：体格[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]失控列車[C]\\n「野獸」的隊友攔截成功時：體格[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030350"
+head = "_face/03_IE3/c03030350/c03030350.g4tx"
+hair = "#4A4E6B"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000540"  # Hal Byrd
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0xE11DE782, level = 45 },                        # Chrysanthemum Katana
-]
+id = "hal_byrd"  # Hal Byrd
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whd00180 = 30  # Harvest
+whs01530 = 39  # Warhead
+whs02220 = 45  # Chrysanthemum Katana
 
 [[edit.cards]]
-id = 0x19D1D62B  # MF/FW · forest
+id = "c04000540"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cabeçada foguete[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ロケットヘッド[C]\\nピッチ上の[CPASSIVE01]黒の騎士団[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火箭头槌[C]\\n场上每有1名[CPASSIVE01]漆黑骑士团[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火箭頭槌[C]\\n場上每有1名[CPASSIVE01]漆黑騎士團[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000540"
+head = "_face/04_GO1/c04000540/c04000540.g4tx"
+hair = "#455F60"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

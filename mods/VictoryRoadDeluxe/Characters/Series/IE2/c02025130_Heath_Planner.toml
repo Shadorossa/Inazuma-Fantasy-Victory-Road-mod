@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025130"  # Heath Planner
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x55C71D2A, level = 18 },                        # About Face
-  { move = 0x3EC287DE, level = 29 },                        # Bubble Gum
-  { move = 0xC7A9BB3A, level = 44 },                        # Whirlwind Cut
-]
+id = "heath_planner"  # Heath Planner
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00220 = 18  # About Face
+who00320 = 29  # Bubble Gum
+who00180 = 44  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x7F577E58  # DF/MF · forest
+id = "c02025130"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corte do trilho[C]\\nPor cada colega de Floresta e
 description.ja = "[CPASSIVE01]小道の切り込み[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]小径切入[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]小徑切入[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025130"
+head = "_face/02_IE2/c02025130/c02025130.g4tx"
+hair = "#3C4E58"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

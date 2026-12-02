@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110130"  # Fantaghirò Petrucci
-moves = [
-  { move = 0xAC6D8A70, level = 13 },                        # Rainbow Arc
-  { move = 0x433E65C8, level = 20 },                        # Off-Balance Pisa Kick
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x15EFD41D, level = 38 },                        # Dual Pass
-]
+id = "fantaghir_petrucci"  # Fantaghirò Petrucci
+
+[edit.moves]
+whs00490 = 13  # Rainbow Arc
+whs03030 = 20  # Off-Balance Pisa Kick
+whd00790 = 30  # Ozone Flayer
+who00310 = 38  # Dual Pass
 
 [[edit.cards]]
-id = 0x60057851  # MF/FW · wind
+id = "c08110130"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arco de sete cores[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]七色の弧[C]\\nピッチ上の[CPASSIVE01]ガーディアンズオブクイーン[C]の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]七色之弧[C]\\n场上每有1名[CPASSIVE01]女王守护者[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]七色之弧[C]\\n場上每有1名[CPASSIVE01]女王守護者[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110130"
+head = "_face/08_ORION/c08110130/c08110130.g4tx"
+hair = "#8DBAE3"
+face = "#FFDECD"
+iris = "#A82960"
+skin = "#FFDECD"

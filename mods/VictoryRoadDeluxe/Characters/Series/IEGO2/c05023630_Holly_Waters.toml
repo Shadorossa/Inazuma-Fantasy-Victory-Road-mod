@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023630"  # Holly Waters
-moves = [
-  { move = 0x25276CB9, level = 1 },                         # Solar Surprise
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0xD0A1DBC3, level = 45 },                        # Bungee Ball Burst
-  { move = 0x72BFA108, level = 57 },                        # Wall of Atlantis
-]
+id = "holly_waters"  # Holly Waters
+
+[edit.moves]
+whd00870 = 1  # Solar Surprise
+whd00680 = 38  # The Mountain
+who00990 = 45  # Bungee Ball Burst
+whd00910 = 57  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x9AD4098F  # DF/MF · fire
+id = "c05023630"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sol poente[C]\\nNo seu meio-campo: poder de [CPASS
 description.ja = "[CPASSIVE01]沈む太陽[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]落日[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]落日[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023630"
+head = "_face/05_GO2/c05023630/c05023630.g4tx"
+hair = "#E7BCCF"
+face = "#F7E5CB"
+iris = "#8D689B"
+skin = "#F7E5CB"

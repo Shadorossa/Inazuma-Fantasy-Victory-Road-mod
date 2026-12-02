@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130030"  # Holden Monday
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0xC324C788, level = 30 },                        # Blast Mine
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "holden_monday"  # Holden Monday
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00820 = 20  # Slice and Dice
+who00780 = 30  # Blast Mine
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x4235044B  # MF/DF · mountain
+id = "c11130030"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 240, technique = 221, pressure = 173, physical = 232, intelligence = 205, agility = 185, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Faísca do Bairro em Cada Tempo[C]\\nNo início de
 description.ja = "[CPASSIVE01]ハーフごとの下町の火花[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]每半场的街区火花[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]每半場的街區火花[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130030"
+head = "_face/11_VICTORY/c11130030/c11130030.g4tx"
+hair = "#363E62"
+face = "#FECBB8"
+iris = "#D89D90"
+skin = "#FECBB8"

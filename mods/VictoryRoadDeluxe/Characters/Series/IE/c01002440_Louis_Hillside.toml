@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002440"  # Louis Hillside
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x6633159F, level = 26 },                        # Gravitation
-  { move = 0x00196EC2, level = 40 },                        # Earthquake
-  { move = 0x4031A7F5, level = 47 },                        # Mole Fake
-]
+id = "louis_hillside"  # Louis Hillside
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00300 = 26  # Gravitation
+whd00040 = 40  # Earthquake
+who00170 = 47  # Mole Fake
 
 [[edit.cards]]
-id = 0xE0225B30  # DF/MF · fire
+id = "c01002440"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 181, technique = 170, pressure = 173, physical = 255, intelligence = 205, agility = 215, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Toupeira do mercado[C]\\nPoder de [CR]Finta Toupei
 description.ja = "[CPASSIVE01]市場のモグラ[C]\\nチーム全員の[CR]モグラフェイント[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]市场鼹鼠[C]\\n全队[CR]鼹鼠遁地[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]市場鼴鼠[C]\\n全隊[CR]鼴鼠遁地[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002440"
+head = "_face/01_IE1/c01002440/c01002440.g4tx"
+hair = "#404F48"
+face = "#CE9754"
+iris = "#000000"
+skin = "#CE9754"

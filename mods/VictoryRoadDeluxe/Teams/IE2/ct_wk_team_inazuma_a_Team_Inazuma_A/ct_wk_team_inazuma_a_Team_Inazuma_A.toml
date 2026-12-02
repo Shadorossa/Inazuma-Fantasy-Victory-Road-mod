@@ -1,0 +1,136 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_wk_team_inazuma_a"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 52
+series = "IE2"
+roster = "exact"
+name = { all = "Team Inazuma A", es = "Inazuma A", ja = "チーム・イナズマＡ" }
+short = { all = "Team Inazuma A", es = "Inazuma A", ja = "チーム・イナズマＡ" }
+emblem = "VictoryRoadDeluxe.ct_wk_team_inazuma_a"
+
+[[add.member]]  # Kongou = Billy Nomates (GK)
+card = "c01003270"
+number = 1
+
+[[add.member]]
+card = "c01010930"
+number = 2
+
+[[add.member]]  # Matsubara = Ort Omaton (GK)
+card = "c01007500"
+number = 3
+
+[[add.member]]  # Katsumata = Daz Tighthead (GK)
+card = "c01007960"
+number = 4
+
+[[add.member]]  # Ooedo = Jay Pan (GK)
+card = "c01009300"
+number = 5
+
+[[add.member]]  # Ootani Tsukushi = Aurelia Dingle (MF)
+card = "c02024690"
+number = 6
+
+[[add.member]]  # Miyasaka Ryou = Miles Ryan (DF)
+card = "c01007240"
+number = 7
+
+[[add.member]]  # Mameha = Ben Curd (DF)
+card = "c01007910"
+number = 8
+
+[[add.member]]  # Kondou (scout character) = Chaz Biggins (FW)
+card = "c01003510"
+number = 9
+
+[[add.member]]  # Kakuma Keita = Chester Horse Jr (MF)
+card = "c01010940"
+number = 10
+
+[[add.member]]  # Sagamineta = Sagaminator (FW)
+card = "c01010960"
+number = 11
+captain = true
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_team_inazuma_a"
+card_moves = 4
+
+# Variant ie2_marytimes_l04 of this team (joined from ie2_marytimes_l04_Team_Inazuma_A.toml, 2026-11-29)
+# l04: DS PracticeGame3B record 376 «Inazuma A» Lv 52
+[[add]]
+id = "ie2_marytimes_l04"
+based_on = "VictoryRoadDeluxe.ct_wk_team_inazuma_a"
+series = "IE2"
+kit = "IE3_inazuma_japan"  # Inazuma National Kit: the closest Victory Road kit to the original Inazuma Wear (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_wk_team_inazuma_a"
+key = "evt_te_159034"
+
+[[edit]]
+id = "ie2_marytimes_l04"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00190 = 50, whk00150 = 56, whd00020 = 60, whk00350 = 100 }  # Killer Blade, Rocket Kobushi, Killer Slide, Double Rocket
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00090 = 45, whk00010 = 62, whk00220 = 82, who00340 = 96 }  # Rodeo Clown, God Hand, Majin the Hand, Armadillo Circus
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00120 = 57, whd00320 = 66, whd00460 = 95, whk00060 = 100 }  # Full Power Shield, Supreme Spin, Road Roller, Counter Strike
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00360 = 47, whk00120 = 58, whk00080 = 80, whd00460 = 99 }  # Super Sumo Stomp, Full Power Shield, Triple Defence, Road Roller
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00100 = 48, whk00020 = 55, whd00360 = 70, whk00280 = 85 }  # Sumo Stomp, Power Shield, Super Sumo Stomp, Table-Turner
+
+[[edit.member]]  # Aurelia Dingle, DS Lv 52
+patch = true
+level_offset = 0
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00020 = 41, whd00130 = 87, whd00230 = 87 }  # Flurry Dash, Spinning Cut, Shooting Star
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00110 = 51, whd00070 = 67, who00060 = 95 }  # Horn Train, Cyclone, Rolling Hell
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00110 = 49, who00170 = 60, who00450 = 79, whs00360 = 80 }  # Super Armadillo, Mole Fake, Big Fan, Dirt Ball
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00140 = 45, who00190 = 55, whs00270 = 69, who00010 = 80 }  # Bewildered, Monkey Turn, Utter Gutsiness Bat, Clone Faker
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00050 = 46, who00130 = 58, whs00180 = 66, whs00280 = 82 }  # Dash Accelerator, Attack Scan, Patriot Shot, Reflect Buster

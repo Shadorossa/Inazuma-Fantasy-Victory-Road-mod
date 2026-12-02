@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013370"  # Gee Kasoid
-moves = [
-  { move = 0x0CF4E55C, level = 3 },                         # Double Touch
-  { move = 0x5DA7EA06, level = 25 },                        # Boomerang Bluff
-  { move = 0x332CCDC9, level = 32 },                        # Heel Kick
-  { move = 0x9EA7BBCD, level = 44 },                        # Magmire
-]
+id = "gee_kasoid"  # Gee Kasoid
+
+[edit.moves]
+who00300 = 3  # Double Touch
+who00760 = 25  # Boomerang Bluff
+whs00570 = 32  # Heel Kick
+who01230 = 44  # Magmire
 
 [[edit.cards]]
-id = 0x19A47F04  # MF/FW · fire
+id = "c04013370"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013370"
+head = "_face/04_GO1/c04013370/c04013370.g4tx"
+hair = "#683838"
+face = "#F8C89A"
+iris = "#261911"
+skin = "#F8C89A"

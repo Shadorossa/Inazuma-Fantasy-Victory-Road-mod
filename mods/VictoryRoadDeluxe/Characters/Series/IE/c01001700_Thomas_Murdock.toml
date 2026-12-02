@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001700"  # Thomas Murdock
 birthday = { month = 6, day = 3 }
-moves = [
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0x2F78EA0D, level = 35 },                        # Triangle Z
-  { move = 0x36A270F2, level = 55 },                        # Rolling Slide
-]
+
+[edit.moves]
+who00230 = 1  # Moonsault
+whs00320 = 1  # Back Tornado
+whs00260 = 35  # Triangle Z
+whd00660 = 55  # Rolling Slide
 
 [[edit.cards]]
-id = 0x94BD8F83  # FW/MF · wind
+id = "c01001700"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 269, technique = 259, pressure = 157, physical = 131, intelligence = 196, agility = 153, freedom = 231 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sangue Murdock[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]マードックの血[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]默多克之血[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]默多克之血[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001700"
+head = "_face/01_IE1/c01001700/c01001700.g4tx"
+hair = "#B37E6E"
+face = "#DCA057"
+iris = ""
+skin = "#DCA057"

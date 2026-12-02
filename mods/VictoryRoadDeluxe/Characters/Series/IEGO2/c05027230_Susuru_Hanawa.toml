@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027230"  # Susuru Hanawa
-moves = [
-  { move = 0x928B9BED, level = 3 },                         # Optimal Trajectory
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0xCA30B441, level = 52 },                        # Thundertaker
-]
+id = "susuru_hanawa"  # Susuru Hanawa
+
+[edit.moves]
+whs01560 = 3  # Optimal Trajectory
+whs01940 = 13  # Bouncing Bunny
+who00730 = 13  # Hey Presto
+whs02210 = 52  # Thundertaker
 
 [[edit.cards]]
-id = 0x12BF3604  # FW/MF · forest
+id = "c05027230"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Comemoração contagiante II[C]\\nQuando a sua equ
 description.ja = "[CPASSIVE01]伝染する歓喜 II[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]感染般的庆祝 II[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]感染般的慶祝 II[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027230"
+head = "_face/05_GO2/c05027230/c05027230.g4tx"
+hair = "#80883D"
+face = "#FECA88"
+iris = "#426828"
+skin = "#FFCA88"

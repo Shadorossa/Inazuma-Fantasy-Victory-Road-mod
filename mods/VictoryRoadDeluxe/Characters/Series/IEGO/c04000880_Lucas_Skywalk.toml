@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000880"  # Lucas Skywalk
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x457EB170, level = 27 },                        # Pyrokinetic
-  { move = 0xD9BB22A7, level = 27 },                        # Air Ride
-]
+id = "lucas_skywalk"  # Lucas Skywalk
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+who00700 = 19  # Grand Slam
+who00670 = 27  # Pyrokinetic
+who00590 = 27  # Air Ride
 
 [[edit.cards]]
-id = 0xBDBC0A74  # MF/FW · wind
+id = "c04000880"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 259, technique = 274, pressure = 207, physical = 177, intelligence = 246, agility = 149, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sabre de luz[C]\\nPor cada aliado de [CPASSIVE01]T
 description.ja = "[CPASSIVE01]光の剣[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]光之剑[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]光之劍[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000880"
+head = "_face/04_GO1/c04000880/c04000880.g4tx"
+hair = "#FAD56A"
+face = "#F8C89A"
+iris = "#62412C"
+skin = "#ECB990"

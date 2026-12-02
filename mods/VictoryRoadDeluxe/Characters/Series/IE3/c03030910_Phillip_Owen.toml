@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030910"  # Phillip Owen
-moves = [
-  { move = 0xA7B451B3, level = 1 },                         # Paladin Strike
-  { move = 0x6ADE9E01, level = 25 },                        # Illusory Ball
-  { move = 0x43B5739B, level = 30 },                        # Lightning Bolt
-  { move = 0x427719AC, level = 62 },                        # Gale Dash
-]
+id = "phillip_owen"  # Phillip Owen
 VRFW.MoveGrades = [
   { Move = 0xA7B451B3, Grade = 1 },                         # Paladin Strike
 ]
 
+[edit.moves]
+whs01140 = 1  # Paladin Strike
+who00040 = 25  # Illusory Ball
+who00370 = 30  # Lightning Bolt
+who00270 = 62  # Gale Dash
+
 [[edit.cards]]
-id = 0xEFBB9F54  # FW/MF · mountain
+id = "c03030910"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Paladino imaculado[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]汚れなき聖騎士[C]\\nピッチ上の[CPASSIVE01]ナイツオブクィーン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无瑕圣骑士[C]\\n场上每有1名[CPASSIVE01]女王骑士[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無瑕聖騎士[C]\\n場上每有1名[CPASSIVE01]女王騎士[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030910"
+head = "_face/03_IE3/c03030910/c03030910.g4tx"
+hair = "#A5A68C"
+face = "#ECB990"
+iris = "#767E6E"
+skin = "#ECB990"

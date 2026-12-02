@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028130"  # Wilma Morgan
-moves = [
-  { move = 0x94E17324, level = 15 },                        # Tornado Catch
-  { move = 0xBC48F489, level = 35 },                        # Claw Slash
-  { move = 0xF309624E, level = 53 },                        # Dual Smash
-  { move = 0x8AF3EAB9, level = 60 },                        # Hammer of Fury
-]
+id = "wilma_morgan"  # Wilma Morgan
+
+[edit.moves]
+whk00100 = 15  # Tornado Catch
+whk00330 = 35  # Claw Slash
+whk00340 = 53  # Dual Smash
+whk00510 = 60  # Hammer of Fury
 
 [[edit.cards]]
-id = 0x8D3DA685  # GK/MF · fire
+id = "c02028130"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 186, technique = 167, pressure = 250, physical = 244, intelligence = 215, agility = 261, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso abrasador[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]灼熱の最後の手段[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]灼热的最后手段[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱的最後手段[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028130"
+head = "_face/02_IE2/c02028130/c02028130.g4tx"
+hair = "#716E60"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

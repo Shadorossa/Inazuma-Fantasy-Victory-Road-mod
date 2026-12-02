@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022850"  # Ghimus
-moves = [
-  { move = 0xF94FAAA7, level = 15 },                        # Decoy Deploy
-  { move = 0x17110E3B, level = 24 },                        # Jumbo Sandwich
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0x64CDCFB9, level = 58 },                        # Rising Dragon
-]
+id = "ghimus"  # Ghimus
+
+[edit.moves]
+who01070 = 15  # Decoy Deploy
+whd00850 = 24  # Jumbo Sandwich
+whd00430 = 38  # Body Shield
+who00840 = 58  # Rising Dragon
 
 [[edit.cards]]
-id = 0x7EACE466  # MF/DF · mountain
+id = "c05022850"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sanduíche de montanha[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]山のサンドイッチ[C]\\nピッチ上の[CPASSIVE01]ギル[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山岳三明治[C]\\n场上每有1名[CPASSIVE01]基尔队[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山岳三明治[C]\\n場上每有1名[CPASSIVE01]基爾隊[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022850"
+head = "_face/05_GO2/c05022850/c05022850.g4tx"
+hair = "#B6BBC1"
+face = "#FECA88"
+iris = ""
+skin = "#FFC988"

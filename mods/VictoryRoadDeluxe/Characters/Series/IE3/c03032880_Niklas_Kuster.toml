@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032880"  # Niklas Kuster
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x43B5739B, level = 24 },                        # Lightning Bolt
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x7DAF3139, level = 47 },                        # Emperor Penguin No. 2
-]
+id = "niklas_kuster"  # Niklas Kuster
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+who00370 = 24  # Lightning Bolt
+who00600 = 30  # Foul Offence 3
+whs00400 = 47  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x95B286A1  # MF/FW · fire
+id = "c03032880"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 240, technique = 251, pressure = 190, physical = 173, intelligence = 228, agility = 204, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Formação em V[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]V字編隊[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]V字阵型[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]V字陣型[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032880"
+head = "_face/03_IE3/c03032880/c03032880.g4tx"
+hair = "#C1BA9A"
+face = "#F1B67B"
+iris = "#077F99"
+skin = "#F1B67A"

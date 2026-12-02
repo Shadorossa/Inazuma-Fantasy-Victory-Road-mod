@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024160"  # Coral Talent
-moves = [
-  { move = 0x1ECA5CE1, level = 1 },                         # Wrath Shot
-  { move = 0x0CF4E55C, level = 34 },                        # Double Touch
-  { move = 0x78E027BC, level = 39 },                        # Shine Drive
-  { move = 0x54C4DCA3, level = 52 },                        # Butterfly Trance
-]
+id = "coral_talent"  # Coral Talent
+
+[edit.moves]
+whs00040 = 1  # Wrath Shot
+who00300 = 34  # Double Touch
+whs00300 = 39  # Shine Drive
+whs00730 = 52  # Butterfly Trance
 
 [[edit.cards]]
-id = 0xBA9CED78  # FW/MF · wind
+id = "c02024160"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Talento contagiante[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]伝染する才能[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]感染力的天赋[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]感染力的天賦[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024160"
+head = "_face/02_IE2/c02024160/c02024160.g4tx"
+hair = "#ACD598"
+face = "#C9956B"
+iris = "#D7B74E"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008670"  # Sylver Stone
-moves = [
-  { move = 0xDF70E04C, level = 10 },                        # Rodeo Clown
-  { move = 0x4890FB67, level = 20 },                        # Twin Boost
-  { move = 0x97C48D68, level = 40 },                        # Astro Gate
-  { move = 0xB2BEB853, level = 64 },                        # Whale Guard
-]
+id = "sylver_stone"  # Sylver Stone
+
+[edit.moves]
+who00090 = 10  # Rodeo Clown
+whs00020 = 20  # Twin Boost
+whs01260 = 40  # Astro Gate
+whd00490 = 64  # Whale Guard
 
 [[edit.cards]]
-id = 0xA7363CF9  # FW/MF · mountain
+id = "c01008670"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto veloz[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]素早い本能[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷本能[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷本能[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008670"
+head = "_face/01_IE1/c01008670/c01008670.g4tx"
+hair = "#607767"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

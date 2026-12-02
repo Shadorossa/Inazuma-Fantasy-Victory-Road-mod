@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029100"  # Joe Divide
-moves = [
-  { move = 0x2CFC3E63, level = 9 },                         # Dragon Crash
-  { move = 0xAC6D8A70, level = 21 },                        # Rainbow Arc
-  { move = 0x78E027BC, level = 39 },                        # Shine Drive
-  { move = 0x37A1B17B, level = 54 },                        # Fire Rooster
-]
+id = "joe_divide"  # Joe Divide
+
+[edit.moves]
+whs00060 = 9  # Dragon Crash
+whs00490 = 21  # Rainbow Arc
+whs00300 = 39  # Shine Drive
+whs00370 = 54  # Fire Rooster
 
 [[edit.cards]]
-id = 0x1EAC9223  # FW/MF · wind
+id = "c02029100"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Farol de altitude[C]\\nQuando um colega «Acrobata
 description.ja = "[CPASSIVE01]高地の灯台[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]高地灯塔[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]高地燈塔[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029100"
+head = "_face/02_IE2/c02029100/c02029100.g4tx"
+hair = "#E1D3B8"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

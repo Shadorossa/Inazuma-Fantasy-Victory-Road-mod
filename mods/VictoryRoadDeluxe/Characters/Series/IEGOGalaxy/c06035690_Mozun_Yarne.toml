@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035690"  # Mozun Yarne
-moves = [
-  { move = 0xA23AEC88, level = 1 },                         # Copy Cut
-  { move = 0x56FBAD3B, level = 17 },                        # Seal Matrix
-  { move = 0x8917BF4B, level = 30 },                        # Willy-Willy
-  { move = 0x19BA3BFC, level = 38 },                        # Dance on Air
-]
+id = "mozun_yarne"  # Mozun Yarne
+
+[edit.moves]
+whd01250 = 1  # Copy Cut
+who00860 = 17  # Seal Matrix
+whd01260 = 30  # Willy-Willy
+who00810 = 38  # Dance on Air
 
 [[edit.cards]]
-id = 0x49D88DF4  # DF/MF · mountain
+id = "c06035690"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035690"
+head = "_face/06_GO3/c06035690/c06035690.g4tx"
+hair = "#E7E9F6"
+face = "#759D95"
+iris = "#C9919F"
+skin = "#9DA2A7"

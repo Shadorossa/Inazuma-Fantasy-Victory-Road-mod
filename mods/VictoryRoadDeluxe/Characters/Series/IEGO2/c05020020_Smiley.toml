@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020020"  # Smiley
-moves = [
-  { move = 0x24E5068E, level = 1 },                         # Fractal Repeller
-  { move = 0xD0AF516E, level = 24 },                        # Asteride
-  { move = 0x0E0A3F7A, level = 47 },                        # Spatial Portal
-  { move = 0x867EE0BB, level = 48 },                        # Verdure Vortex
-]
+id = "smiley"  # Smiley
+
+[edit.moves]
+whd00970 = 1  # Fractal Repeller
+whs02000 = 24  # Asteride
+whd00840 = 47  # Spatial Portal
+who01320 = 48  # Verdure Vortex
 
 [[edit.cards]]
-id = 0x95F7EB92  # DF/MF · forest
+id = "c05020020"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sorriso desarmante[C]\\nQuando um colega «Muralha
 description.ja = "[CPASSIVE01]毒気を抜く笑顔[C]\\n「壁」の味方のブロック成功時：プレッシャー[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]解除戒心的微笑[C]\\n「铁壁」的队友拦截成功时：压迫[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]解除戒心的微笑[C]\\n「鐵壁」的隊友攔截成功時：壓迫[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020020"
+head = "_face/05_GO2/c05020020/c05020020.g4tx"
+hair = "#69EB8B"
+face = "#FFE1B2"
+iris = "#08C0A8"
+skin = "#FFE1B2"

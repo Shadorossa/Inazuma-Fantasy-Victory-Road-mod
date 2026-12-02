@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010160"  # Frankie Boulder
-moves = [
-  { move = 0x3663DB4C, level = 11 },                        # Utter Gutsiness Bat
-  { move = 0x4E22F64D, level = 18 },                        # Transporter Device
-  { move = 0x016DEA27, level = 34 },                        # Accelerator Gears
-  { move = 0x803E3403, level = 48 },                        # Overclock Spiral
-]
+id = "frankie_boulder"  # Frankie Boulder
+
+[edit.moves]
+whs00270 = 11  # Utter Gutsiness Bat
+who00970 = 18  # Transporter Device
+whs02090 = 34  # Accelerator Gears
+whs02560 = 48  # Overclock Spiral
 
 [[edit.cards]]
-id = 0x118E35C5  # FW/MF · forest
+id = "c04010160"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010160"
+head = "_face/04_GO1/c04010160/c04010160.g4tx"
+hair = "#3E4F61"
+face = "#88B4A5"
+iris = "#232222"
+skin = "#88B4A5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022740"  # Heyze
-moves = [
-  { move = 0x3C843987, level = 2 },                         # Flurry Dash
-  { move = 0xF94FAAA7, level = 15 },                        # Decoy Deploy
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x2354CA2D, level = 52 },                        # Wind God's Dance
-]
+id = "heyze"  # Heyze
+
+[edit.moves]
+who00020 = 2  # Flurry Dash
+who01070 = 15  # Decoy Deploy
+whd00700 = 38  # Dawnrise
+who00530 = 52  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x6CEB921A  # MF/DF · wind
+id = "c05022740"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Corrente do meio-campo[C]\\nTécnica [CPASSIVE01]+
 description.ja = "[CPASSIVE01]中盤の潮流[C]\\n[CPASSIVE01]ザン[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]中场洋流[C]\\n所有[CPASSIVE01]扎队[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]中場洋流[C]\\n所有[CPASSIVE01]扎隊[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022740"
+head = "_face/05_GO2/c05022740/c05022740.g4tx"
+hair = "#70C6A9"
+face = "#F6E5CB"
+iris = "#FEB072"
+skin = "#F6E5CB"

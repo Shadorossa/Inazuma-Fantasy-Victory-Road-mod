@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11718080"  # Chiana Fielder
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "chiana_fielder"  # Chiana Fielder
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00630 = 20  # Ultra Moon
+whs00520 = 30  # Acrobat Bomber
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xC8EC4512  # MF/FW · forest
+id = "c11718080"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espiral do Dojô[C]\\nQuando um colega de Floresta
 description.ja = "[CPASSIVE01]道場の螺旋[C]\\n林属性の味方のデュエル勝利時：テクニック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]道场螺旋[C]\\n林属性的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]道場螺旋[C]\\n林屬性的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718080"
+head = "_face/11_VICTORY/c11718080/c11718080.g4tx"
+hair = "#3CCC9B"
+face = "#FDC0A1"
+iris = "#EB982E"
+skin = "#FDC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009400"  # Ropert Chapp
-moves = [
-  { move = 0x695A4A6F, level = 16 },                        # Magic
-  { move = 0x261BDCA8, level = 23 },                        # Moonsault
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-  { move = 0x3A3634AD, level = 45 },                        # Excalibur
-]
+id = "ropert_chapp"  # Ropert Chapp
+
+[edit.moves]
+who00240 = 16  # Magic
+who00230 = 23  # Moonsault
+who00630 = 38  # Ultra Moon
+whs00970 = 45  # Excalibur
 
 [[edit.cards]]
-id = 0x534F1935  # DF/MF · wind
+id = "c01009400"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 177, technique = 163, pressure = 231, physical = 252, intelligence = 240, agility = 207, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo incansável[C]\\nQuando um colega ganha um 
 description.ja = "[CPASSIVE01]疲れ知らずの盾[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不倦盾牌[C]\\n队友赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不倦盾牌[C]\\n隊友贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009400"
+head = "_face/01_IE1/c01009400/c01009400.g4tx"
+hair = "#7F501A"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

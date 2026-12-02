@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003100"  # Mark Sudor
-moves = [
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0x8DFA4265, level = 12 },                        # Toughness Block
-  { move = 0x5E7E4775, level = 29 },                        # Table-Turner
-  { move = 0x8FBCFC3C, level = 45 },                        # Blazing Knuckle
-]
+id = "mark_sudor"  # Mark Sudor
+
+[edit.moves]
+whk00090 = 9  # Pressure Punch
+whk00110 = 12  # Toughness Block
+whk00280 = 29  # Table-Turner
+whk00210 = 45  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x3A393BBA  # GK/DF · mountain
+id = "c01003100"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça ampla[C]\\nPoder de [CPASSIVE01]bloqueio 
 description.ja = "[CPASSIVE01]広大な鎧[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]宽广铠甲[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]寬廣鎧甲[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003100"
+head = "_face/01_IE1/c01003100/c01003100.g4tx"
+hair = "#747239"
+face = "#CC9753"
+iris = "#000000"
+skin = "#CC9652"

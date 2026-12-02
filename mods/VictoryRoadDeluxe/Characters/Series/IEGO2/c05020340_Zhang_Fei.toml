@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020340"  # Zhang Fei
-moves = [
-  { move = 0xAE2B3429, level = 12 },                        # Atomic Flare
-  { move = 0x2CFC3E63, level = 21 },                        # Dragon Crash
-  { move = 0xB60E3C60, level = 31 },                        # Plasma Cut
-  { move = 0xF4A1E0B0, level = 53 },                        # Entropic Arrows
-]
+id = "zhang_fei"  # Zhang Fei
+
+[edit.moves]
+whs00790 = 12  # Atomic Flare
+whs00060 = 21  # Dragon Crash
+who01000 = 31  # Plasma Cut
+whs01620 = 53  # Entropic Arrows
 
 [[edit.cards]]
-id = 0xC1EBF24D  # FW/MF · fire
+id = "c05020340"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 387, control = 240, technique = 231, pressure = 196, physical = 197, intelligence = 205, agility = 138, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rugido do terceiro irmão[C]\\nPor cada adversári
 description.ja = "[CPASSIVE01]末弟の咆哮[C]\\nピッチ上の「野獣」の相手1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]三弟怒吼[C]\\n场上每有1名「野兽」的对手：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]三弟怒吼[C]\\n場上每有1名「野獸」的對手：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020340"
+head = "_face/05_GO2/c05020340/c05020340.g4tx"
+hair = "#946E63"
+face = "#F1B67C"
+iris = "#449A37"
+skin = "#F1B67C"

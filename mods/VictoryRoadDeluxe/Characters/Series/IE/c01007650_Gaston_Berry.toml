@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007650"  # Gaston Berry
-moves = [
-  { move = 0x518BCA26, level = 29 },                        # Fire Tornado
-  { move = 0x4890FB67, level = 31 },                        # Twin Boost
-  { move = 0x47380F29, level = 56 },                        # Echo Ball
-  { move = 0x1A472053, level = 62 },                        # Double Wrath Shot
-]
+id = "gaston_berry"  # Gaston Berry
+
+[edit.moves]
+whs00030 = 29  # Fire Tornado
+whs00020 = 31  # Twin Boost
+who00570 = 56  # Echo Ball
+whs00640 = 62  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0xCD634E2D  # FW/MF · fire
+id = "c01007650"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 250, technique = 189, pressure = 142, physical = 215, intelligence = 147, agility = 153, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Virada persistente[C]\\nSe estiver a perder:\\nté
 description.ja = "[CPASSIVE01]食らいつく逆転[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]固执逆转[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]固執逆轉[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007650"
+head = "_face/01_IE1/c01007650/c01007650.g4tx"
+hair = "#5F5C31"
+face = "#E6AE6E"
+iris = ""
+skin = "#E6AE6E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002540"  # Trump Loyal
-moves = [
-  { move = 0x928B9BED, level = 3 },                         # Optimal Trajectory
-  { move = 0x20D01E43, level = 31 },                        # Hey Presto
-  { move = 0x6B1CF436, level = 34 },                        # Bewildered
-  { move = 0xA9E3374B, level = 42 },                        # Cyclone Sprint
-]
+id = "trump_loyal"  # Trump Loyal
+
+[edit.moves]
+whs01560 = 3  # Optimal Trajectory
+who00730 = 31  # Hey Presto
+who00140 = 34  # Bewildered
+whd00780 = 42  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0xB3D81EA0  # MF/DF · mountain
+id = "c04002540"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002540"
+head = "_face/04_GO1/c04002540/c04002540.g4tx"
+hair = "#B69359"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

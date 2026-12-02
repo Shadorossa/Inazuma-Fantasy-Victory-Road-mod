@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005210"  # Tex Tingle
-moves = [
-  { move = 0x4523C86D, level = 20 },                        # Killer Blade
-  { move = 0xF14FDC17, level = 40 },                        # Shot Pocket
-  { move = 0xA6D711A6, level = 58 },                        # Full Power Shield
-  { move = 0x8FBCFC3C, level = 75 },                        # Blazing Knuckle
-]
+id = "tex_tingle"  # Tex Tingle
+
+[edit.moves]
+whk00190 = 20  # Killer Blade
+whk00040 = 40  # Shot Pocket
+whk00120 = 58  # Full Power Shield
+whk00210 = 75  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x040FEB7E  # GK/MF · forest
+id = "c01005210"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Abertura decidida[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]決然たる先制[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]果断开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]果斷開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005210"
+head = "_face/01_IE1/c01005210/c01005210.g4tx"
+hair = "#9C7E73"
+face = "#E7B06F"
+iris = "#8FD9A9"
+skin = "#E7B06F"

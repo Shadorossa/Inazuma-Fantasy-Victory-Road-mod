@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120050"  # Tim Saunders
-moves = [
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0xA8E0F6C2, level = 20 },                        # Kung Fu Header
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0x17A96A44, level = 30 },                        # Clone Faker
-]
+
+[edit.moves]
+who00030 = 13  # Whirlwind Twister
+whs00290 = 20  # Kung Fu Header
+whd00500 = 30  # Whirlwind Force
+who00010 = 30  # Clone Faker
 
 [[edit.cards]]
-id = 0x8675BFD9  # MF/DF · forest
+id = "c07120050"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Pontapé voador[C]\\nQuando um colega «Acrobata»
 description.ja = "[CPASSIVE01]飛び蹴り[C]\\n「アクロバット」の味方がボール保持中：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]飞踢[C]\\n「杂技型」的队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]飛踢[C]\\n「雜技型」的隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120050"
+head = "_face/01_IE1/c01000070/c01000070.g4tx"
+hair = "#844E18"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67A"

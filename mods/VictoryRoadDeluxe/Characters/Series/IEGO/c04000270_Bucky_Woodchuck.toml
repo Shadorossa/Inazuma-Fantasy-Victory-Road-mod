@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000270"  # Bucky Woodchuck
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x6F918884, level = 19 },                        # Easy Breezy
-  { move = 0xAC91D94F, level = 38 },                        # Major Miner
-  { move = 0x4FE09C7A, level = 48 },                        # Acrobatic Keep
-]
+id = "bucky_woodchuck"  # Bucky Woodchuck
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+who00740 = 19  # Easy Breezy
+who01210 = 38  # Major Miner
+who00870 = 48  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0x37B3936D  # MF/DF · mountain
+id = "c04000270"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquilo ágil[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]身軽なリス[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]敏捷松鼠[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]敏捷松鼠[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000270"
+head = "_face/04_GO1/c04000270/c04000270.g4tx"
+hair = "#4F5C7C"
+face = "#F1B67C"
+iris = "#251710"
+skin = "#F1B67C"

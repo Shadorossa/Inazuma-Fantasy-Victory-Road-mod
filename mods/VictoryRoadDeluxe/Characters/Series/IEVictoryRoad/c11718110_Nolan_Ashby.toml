@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11718110"  # Nolan Ashby
-moves = [
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0xDD0BA694, level = 30 },                        # Okehazama Ravine
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "nolan_ashby"  # Nolan Ashby
+
+[edit.moves]
+whd00670 = 20  # Stone Prison
+whd01100 = 30  # Okehazama Ravine
+whd00200 = 38  # Mega Quake
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x18EC946C  # DF/MF · mountain
+id = "c11718110"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Debandada da Montanha[C]\\nCom um colega avançado
 description.ja = "[CPASSIVE01]山の大暴走[C]\\n山属性のFWの味方がピッチにいる間：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山岳奔袭[C]\\n场上有山属性的前锋的队友时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山嶽奔襲[C]\\n場上有山屬性的前鋒的隊友時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718110"
+head = "_face/11_VICTORY/c11718110/c11718110.g4tx"
+hair = "#2F3245"
+face = "#F6C6A2"
+iris = "#D1997F"
+skin = "#F6C6A2"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037410"  # Millie Moonlight
 moves = [
-  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x2296A01A, level = 21 },                        # Southern Cross
-  { move = 0x4683AADF, level = 60 },                        # Space Penguin
+  { move = "whs00140", level = 1 },                         # Comet Shot
+  { move = "who00090", level = 7 },                         # Rodeo Clown
+  { move = "who00430", level = 21 },                        # Southern Cross
+  { move = "whs00820", level = 60 },                        # Space Penguin
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0A1C4407, level = 43 },                        # wks00870
+  { move = "wks00870", level = 43 },                        # wks00870
 ]
 
 [[edit.cards]]
-id = 0x288C1B19  # FW/MF · forest
+id = "c06037410"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 360, control = 220, technique = 261, pressure = 181, physical = 153, intelligence = 182, agility = 184, freedom = 225 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Equilibrista do circo[C]\\nCom um colega com uma s
 description.ja = "[CPASSIVE01]サーカスの綱渡り[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の技を持つの味方がピッチにいる間：\\nテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]马戏团走钢丝[C]\\n场上有持有[CPASSIVE01]皇帝企鹅[C]系技能的队友时：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]馬戲團走鋼絲[C]\\n場上有持有[CPASSIVE01]皇帝企鵝[C]系技能的隊友時：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037410"
+head = "_face/06_GO3/c06037410/c06037410.g4tx"
+hair = "#BA9A85"
+face = "#F8C89A"
+iris = "#86645B"
+skin = "#F8C89A"

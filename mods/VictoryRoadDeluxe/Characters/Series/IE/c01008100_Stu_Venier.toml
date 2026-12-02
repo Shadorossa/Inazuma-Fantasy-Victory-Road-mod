@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008100"  # Stu Venier
-moves = [
-  { move = 0x7EEA4EE9, level = 15 },                        # Blade Attack
-  { move = 0x73C5AF40, level = 19 },                        # Dash Accelerator
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x1A868BED, level = 34 },                        # Clone Defence
-]
+id = "stu_venier"  # Stu Venier
+
+[edit.moves]
+whd00210 = 15  # Blade Attack
+who00050 = 19  # Dash Accelerator
+who00250 = 30  # Deceptor Dribble
+whd00250 = 34  # Clone Defence
 
 [[edit.cards]]
-id = 0xED38BCBB  # DF/MF · fire
+id = "c01008100"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bramido constante[C]\\nPor cada colega da sua saga
 description.ja = "[CPASSIVE01]不変の咆哮[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不变咆哮[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]不變咆哮[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008100"
+head = "_face/01_IE1/c01008100/c01008100.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

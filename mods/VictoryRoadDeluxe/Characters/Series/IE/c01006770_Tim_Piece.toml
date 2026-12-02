@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006770"  # Tim Piece
-moves = [
-  { move = 0x5049A011, level = 10 },                        # Spinning Shot
-  { move = 0x259F08C6, level = 16 },                        # Whirlwind Twister
-  { move = 0x74CC079C, level = 25 },                        # Big Fan
-  { move = 0x3A3634AD, level = 50 },                        # Excalibur
-]
+id = "tim_piece"  # Tim Piece
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+who00030 = 16  # Whirlwind Twister
+who00450 = 25  # Big Fan
+whs00970 = 50  # Excalibur
 
 [[edit.cards]]
-id = 0x462B21FD  # FW/MF · wind
+id = "c01006770"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 243, technique = 215, pressure = 208, physical = 189, intelligence = 204, agility = 194, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto letal[C]\\nPor cada colega «Ilusionista�
 description.ja = "[CPASSIVE01]致命的な本能[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]致命本能[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]致命本能[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006770"
+head = "_face/01_IE1/c01006770/c01006770.g4tx"
+hair = "#645631"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

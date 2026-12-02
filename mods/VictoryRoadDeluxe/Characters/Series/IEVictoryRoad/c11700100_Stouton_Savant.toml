@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700100"  # Stouton Savant
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0xDCA94D3F, level = 20 },                        # Flash Upper
-  { move = 0x62DEE8B1, level = 30 },                        # Jumping Whack
-  { move = 0xEE9F2FBD, level = 38 },                        # God Catch
-]
+id = "stouton_savant"  # Stouton Savant
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whk00570 = 20  # Flash Upper
+whk01070 = 30  # Jumping Whack
+whk00550 = 38  # God Catch
 
 [[edit.cards]]
-id = 0xF923A472  # GK/DF · mountain
+id = "c11700100"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão do dohyō[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]土俵の押し[C]\\nピッチ上の[CPASSIVE01]相撲部[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]土俵推进[C]\\n场上每有1名[CPASSIVE01]相扑社[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]土俵推進[C]\\n場上每有1名[CPASSIVE01]相撲社[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700100"
+head = "_face/11_VICTORY/c11700100/c11700100.g4tx"
+hair = "#464646"
+face = "#FECBB8"
+iris = ""
+skin = "#FECBB8"

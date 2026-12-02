@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003440"  # Sol Crater
-moves = [
-  { move = 0x3EC287DE, level = 11 },                        # Bubble Gum
-  { move = 0x142DBE2A, level = 23 },                        # Foul Offence
-  { move = 0x71831119, level = 58 },                        # Foul Offence 2
-  { move = 0x025FD09B, level = 70 },                        # Volcano Cut
-]
+id = "sol_crater"  # Sol Crater
+
+[edit.moves]
+who00320 = 11  # Bubble Gum
+who00210 = 23  # Foul Offence
+who00350 = 58  # Foul Offence 2
+whd00340 = 70  # Volcano Cut
 
 [[edit.cards]]
-id = 0x589E3C55  # FW/MF · fire
+id = "c01003440"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 250, technique = 217, pressure = 198, physical = 173, intelligence = 197, agility = 176, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização certeira[C]\\nPor cada colega «Gole
 description.ja = "[CPASSIVE01]的確なフィニッシュ[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准终结[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準終結[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003440"
+head = "_face/01_IE1/c01003440/c01003440.g4tx"
+hair = "#5F5C31"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

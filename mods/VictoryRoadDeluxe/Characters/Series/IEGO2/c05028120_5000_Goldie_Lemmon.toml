@@ -1,14 +1,26 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028120_5000"
 
 [[edit.cards]]
-id = 0x07174F9E
-moves = [
-    { move = 0x8A936B25, level = 1 },                       # Goopy Gloopy Goo
-    { move = 0xB7474004, level = 1 },                       # Dough Ray Me
-    { move = 0x19BA3BFC, level = 27 },                      # Dance on Air
-    { move = 0x87379CDF, level = 67 },                      # Fire Tornado TC
-  ]
+id = "c05028120_5000"
+
+[edit.cards.moves]
+whd01060 = 1  # Goopy Gloopy Goo
+whs02240 = 1  # Dough Ray Me
+who00810 = 27  # Dance on Air
+whs02160 = 67  # Fire Tornado TC
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028120_5000"
+head = "_face/05_GO2/c05028120/c05028120.g4tx"
+hair = "#E9D7A5"
+face = "#F8C89A"
+iris = "#395E79"
+skin = "#F8C89A"

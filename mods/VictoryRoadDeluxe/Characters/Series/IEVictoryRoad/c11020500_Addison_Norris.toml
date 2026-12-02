@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020500"  # Addison Norris
-moves = [
-  { move = 0x011AAF4B, level = 12 },                        # Gyro Head
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "addison_norris"  # Addison Norris
+
+[edit.moves]
+whs00550 = 12  # Gyro Head
+whd01100 = 20  # Okehazama Ravine
+whd00170 = 30  # Bamboo Pattern
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x99EF6F76  # DF/GK · mountain
+id = "c11020500"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Cume inabalável[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]動かぬ頂[C]\\nDFの[CPASSIVE01]雷門中[C]の味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]不动之巅[C]\\n所有后卫的[CPASSIVE01]雷门中学[C]的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]不動之巔[C]\\n所有後衛的[CPASSIVE01]雷門中學[C]的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020500"
+head = "_face/11_VICTORY/c11020500/c11020500.g4tx"
+hair = "#694846"
+face = "#FECBB8"
+iris = "#8D7D5C"
+skin = "#FECBB8"

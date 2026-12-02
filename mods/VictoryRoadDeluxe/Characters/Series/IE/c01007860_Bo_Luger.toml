@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007860"  # Bo Luger
-moves = [
-  { move = 0x1ECA5CE1, level = 15 },                        # Wrath Shot
-  { move = 0x7CACF0B0, level = 29 },                        # Horn Train
-  { move = 0xE8F5C774, level = 37 },                        # Megalodon
-  { move = 0x1A472053, level = 55 },                        # Double Wrath Shot
-]
+id = "bo_luger"  # Bo Luger
+
+[edit.moves]
+whs00040 = 15  # Wrath Shot
+whd00110 = 29  # Horn Train
+whs01130 = 37  # Megalodon
+whs00640 = 55  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0xECD030E4  # FW/DF · forest
+id = "c01007860"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faro certeiro[C]\\nSe estiver a perder: poder de [
 description.ja = "[CPASSIVE01]的確な嗅覚[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]精确嗅觉[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]精確嗅覺[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007860"
+head = "_face/01_IE1/c01007860/c01007860.g4tx"
+hair = "#D4B021"
+face = "#C3965F"
+iris = "#60796C"
+skin = "#C3965F"

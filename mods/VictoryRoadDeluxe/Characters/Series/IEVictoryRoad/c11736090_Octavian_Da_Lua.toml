@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736090"  # Octavian Da Lua
-moves = [
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x07D16DA0, level = 30 },                        # Inazuma-1
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "octavian_da_lua"  # Octavian Da Lua
+
+[edit.moves]
+who00750 = 20  # Frosticle
+who01060 = 30  # Easy Breezy Kid
+whs00050 = 30  # Inazuma-1
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0x4BE85000  # MF/FW · wind
+id = "c11736090"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca Inicial II[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]初めの火花 II[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]初始火花 II[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]初始火花 II[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736090"
+head = "_face/11_VICTORY/c11736090/c11736090.g4tx"
+hair = "#9A4040"
+face = "#FED7AC"
+iris = "#D8A686"
+skin = "#FED7AC"

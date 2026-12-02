@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003850"  # Autumn Leaf
-moves = [
-  { move = 0xED7B7A4F, level = 17 },                        # Defence Equation
-  { move = 0x530CDFC1, level = 26 },                        # Mystifying Mist
-  { move = 0x4A17EE80, level = 29 },                        # Hunter's Net
-  { move = 0x19BA3BFC, level = 46 },                        # Dance on Air
-]
+id = "autumn_leaf"  # Autumn Leaf
+
+[edit.moves]
+whd01220 = 17  # Defence Equation
+whd00720 = 26  # Mystifying Mist
+whd00730 = 29  # Hunter's Net
+who00810 = 46  # Dance on Air
 
 [[edit.cards]]
-id = 0x1AA7DBD7  # DF/MF · forest
+id = "c04003850"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003850"
+head = "_face/04_GO1/c04003850/c04003850.g4tx"
+hair = "#E8B0BD"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

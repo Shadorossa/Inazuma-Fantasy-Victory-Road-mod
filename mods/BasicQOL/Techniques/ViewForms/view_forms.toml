@@ -6,3 +6,155 @@ schema = 2
 [[VRFW.Command]]
 name = "CMND_BASICQOL_VIEW_FORMS_CFG"
 handler = "BasicQOL.ViewForms.Config"
+
+[[VRFW.Command.embed]]
+type = "VRFW.Menu.Input"
+schema = 1
+# «Cambiar forma» key: a rebindable [[action]] (default pad RS / keyboard G) that cycles the shown character's forms.
+
+[[VRFW.Command.embed.VRFW.Menu.InputAction]]
+id = "BasicQOL.ViewForms.Cycle"
+command = "CMD_BASICQOL_VIEW_FORMS"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "basicqol_view_forms_action"
+pad = "RS"
+keyboard = "G"
+screens = ["personal_plate_menu", "team_dock_formation_menu"]
+
+[[VRFW.Command.embed]]
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.Command.embed.VRFW.ExtensionPoint]]
+id = "BasicQOL.view_forms"
+label.es = "Cambiar forma"
+label.en = "Change form"
+label.fr = "Changer de forme"
+label.de = "Form wechseln"
+label.it = "Cambia forma"
+label.pt = "Mudar forma"
+label.ja = "フォーム切り替え"
+label.zh_hans = "切换形态"
+label.zh_hant = "切換形態"
+
+[[VRFW.Command.embed.VRFW.MenuObject]]
+name = "basicqol_vf_tile"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 690 } }]
+
+# The indicator layers open with no group: the graft opens them while «Ver apariencia» shows a player with forms
+# (opened by the group they showed the retail «!» quad at the screen's top-left corner).
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "basicqol_vf_tile", object = "basicqol_vf_tile", count = 2, align = [1, 8], scale = 0.2, after = "team02_01_attach_formation_frame", groups = [{ group = "team_dock_formation_menu", flags = [0, 0, 0, 0, 1, 0], after = "team02_01_attach_formation_frame" }] }
+resources = ["#/menu/102_team/basicqol_view_forms/basicqol_view_forms.g4tx"]
+
+[[VRFW.Command.embed.VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "basicqol_vf_badge", object = "team00_40_change_page_guide", count = 1, align = [0, 0], scale = 1, after = "basicqol_vf_tile", groups = [{ group = "team_dock_formation_menu", flags = [0, 0, 0, 0, 1, 0], after = "basicqol_vf_tile" }] }
+
+# the retail «Ver apariencia» of the team dock: graft basicqol_view_forms builds the picked form
+[[VRFW.Command.embed.add]]
+host = "BasicQOL.view_forms"
+id = "appearance"
+menus = ["team_dock_formation_menu"]
+action = { lua = "BasicQOL.view_forms.appearance" }
+
+[[VRFW.Command.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_action"
+text.en = "Change form (character view)"
+text.es = "Cambiar forma (ver personaje)"
+text.fr = "Changer de forme (vue du personnage)"
+text.de = "Form wechseln (Charakteransicht)"
+text.it = "Cambia forma (vista personaggio)"
+text.pt = "Mudar forma (ver personagem)"
+text.ja = "フォーム切り替え（キャラクター表示）"
+text.zh_hans = "切换形态（查看角色）"
+text.zh_hant = "切換形態（查看角色）"
+
+# the action's glyph (the bound button).
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms"
+text = "<CMD_BASICQOL_VIEW_FORMS>"
+
+# the button guide's label (after the glyph)
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_prompt"
+text.en = "Change form"
+text.es = "Cambiar forma"
+text.fr = "Changer de forme"
+text.de = "Form wechseln"
+text.it = "Cambia forma"
+text.pt = "Mudar forma"
+text.ja = "フォーム切り替え"
+text.zh_hans = "切换形态"
+text.zh_hant = "切換形態"
+
+# form 0
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_form0"
+text.en = "Normal"
+text.fr = "Normale"
+text.it = "Normale"
+text.ja = "通常"
+text.zh_hans = "通常"
+text.zh_hant = "通常"
+text.es = "Normal"
+text.de = "Normal"
+text.pt = "Normal"
+
+# form 1 (a fusion, or a retail miximax / mode change)
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_form1"
+text.en = "Miximax"
+text.de = "Miximorph"
+text.pt = "Fusão Miximax"
+text.ja = "ミキシトランス"
+text.zh_hans = "合体变身"
+text.zh_hant = "合體變身"
+text.es = "Miximax"
+text.fr = "Miximax"
+text.it = "Miximax"
+
+# form 2
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_form2"
+text.en = "Armour"
+text.es = "Armadura"
+text.fr = "Armure"
+text.de = "Rüstung"
+text.it = "Armatura"
+text.pt = "Armadura"
+text.ja = "アームド"
+text.zh_hans = "化身铠甲"
+text.zh_hant = "化身鎧甲"
+
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_form3"
+text.en = "Miximax Armour"
+text.es = "Armadura Miximax"
+text.fr = "Mixi-Armure"
+text.de = "Miximorph-Rüstung"
+text.it = "Mixi-Armatura"
+text.pt = "Mixi-Armadura"
+text.ja = "ミキシトランス・アームド"
+text.zh_hans = "合体变身铠甲"
+text.zh_hant = "合體變身鎧甲"
+
+[[VRFW.Command.embed.add]]
+id = "basicqol_view_forms_form4"
+text.en = "Armour + Miximax"
+text.es = "Armadura + Miximax"
+text.fr = "Armure + Miximax"
+text.de = "Rüstung + Miximorph"
+text.it = "Armatura + Miximax"
+text.pt = "Armadura + Miximax"
+text.ja = "アームド＋ミキシトランス"
+text.zh_hans = "化身铠甲＋合体变身"
+text.zh_hant = "化身鎧甲＋合體變身"

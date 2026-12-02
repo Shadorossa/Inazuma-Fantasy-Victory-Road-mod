@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033030"  # Jake Fana
-moves = [
-  { move = 0x36A270F2, level = 4 },                         # Rolling Slide
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0x41F3CDC2, level = 16 },                        # Scorching Tackle
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-]
+id = "jake_fana"  # Jake Fana
+
+[edit.moves]
+whd00660 = 4  # Rolling Slide
+whd00480 = 13  # Ignited Steal
+who00070 = 16  # Scorching Tackle
+who00600 = 30  # Foul Offence 3
 
 [[edit.cards]]
-id = 0xC0E969B7  # DF/MF · fire
+id = "c03033030"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 174, technique = 150, pressure = 142, physical = 312, intelligence = 161, agility = 188, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Escudo da tribo[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]部族の盾[C]\\n[CPASSIVE01]ザ・グレイトホーン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]部族之盾[C]\\n所有[CPASSIVE01]蛮角巨兽[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]部族之盾[C]\\n所有[CPASSIVE01]雄偉巨角[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033030"
+head = "_face/03_IE3/c03033030/c03033030.g4tx"
+hair = "#4D370D"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

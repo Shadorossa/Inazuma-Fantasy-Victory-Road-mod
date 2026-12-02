@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038760"  # Theron Starr
-moves = [
-  { move = 0x2EBA803A, level = 19 },                        # Dirt Ball
-  { move = 0x7CACF0B0, level = 31 },                        # Horn Train
-  { move = 0x0597D3F9, level = 34 },                        # Dragon Tornado
-  { move = 0x2D3E5454, level = 57 },                        # Clone Shot
-]
+id = "theron_starr"  # Theron Starr
+
+[edit.moves]
+whs00360 = 19  # Dirt Ball
+whd00110 = 31  # Horn Train
+whs00350 = 34  # Dragon Tornado
+whs00160 = 57  # Clone Shot
 
 [[edit.cards]]
-id = 0x6FD00C76  # FW/DF · forest
+id = "c03038760"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Investida das folhas caídas[C]\\nFísico [CPASSIV
 description.ja = "[CPASSIVE01]落ち葉の突進[C]\\n林属性の味方全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]落叶之冲撞[C]\\n所有林属性的队友的体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]落葉之衝撞[C]\\n所有林屬性的隊友的體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038760"
+head = "_face/03_IE3/c03038760/c03038760.g4tx"
+hair = "#D0CBB5"
+face = "#F1B67B"
+iris = "#9A4535"
+skin = "#F1B67B"

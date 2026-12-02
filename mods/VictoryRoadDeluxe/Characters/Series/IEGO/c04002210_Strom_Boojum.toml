@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002210"  # Strom Boojum
 moves = [
-  { move = 0xDF2D9951, level = 1 },                         # Close Counter
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0xA7157B91, level = 38 },                        # Power Shield
-  { move = 0xED1BFBD3, level = 58 },                        # Fingers of Gaia
+  { move = "whk00770", level = 1 },                         # Close Counter
+  { move = "whk00170", level = 30 },                        # Gigant Wall
+  { move = "whk00020", level = 38 },                        # Power Shield
+  { move = "whk00750", level = 58 },                        # Fingers of Gaia
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x88EFF891, level = 20 },                        # wkk00430
+  { move = "wkk00430", level = 20 },                        # wkk00430
 ]
 
 [[edit.cards]]
-id = 0xCBE0FC60  # GK/MF · mountain
+id = "c04002210"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Revezamento sereno[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]落ち着いた中継[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沉着接力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沉著接力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002210"
+head = "_face/04_GO1/c04002210/c04002210.g4tx"
+hair = "#76721B"
+face = "#F1B67B"
+iris = "#91222A"
+skin = "#F1B67A"

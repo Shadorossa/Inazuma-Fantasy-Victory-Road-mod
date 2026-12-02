@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037060"  # Preston Digitator
-moves = [
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0x3EC287DE, level = 26 },                        # Bubble Gum
-  { move = 0x36A270F2, level = 35 },                        # Rolling Slide
-  { move = 0x3BF45E9A, level = 44 },                        # Triple Boost
-]
+id = "preston_digitator"  # Preston Digitator
 VRFW.MoveGrades = [
   { Move = 0x695A4A6F, Grade = 1 },                         # Magic
 ]
 
+[edit.moves]
+who00240 = 1  # Magic
+who00320 = 26  # Bubble Gum
+whd00660 = 35  # Rolling Slide
+whs00870 = 44  # Triple Boost
+
 [[edit.cards]]
-id = 0x32FC0AA5  # DF/MF · fire
+id = "c03037060"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 198, technique = 182, pressure = 209, physical = 266, intelligence = 234, agility = 177, freedom = 375 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Largada ardente do fogo[C]\\nNo início de cada pa
 description.ja = "[CPASSIVE01]炎の熱いスタート[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]火焰之热烈开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]火焰之熱烈開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037060"
+head = "_face/03_IE3/c03037060/c03037060.g4tx"
+hair = "#48443F"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

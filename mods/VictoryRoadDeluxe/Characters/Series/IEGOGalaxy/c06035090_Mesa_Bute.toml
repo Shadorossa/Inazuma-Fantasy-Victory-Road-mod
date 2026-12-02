@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035090"  # Mesa Bute
-moves = [
-  { move = 0xCD6AEF2D, level = 1 },                         # All-Star
-  { move = 0xC13F00CC, level = 15 },                        # Flower Power
-  { move = 0xF5C2A0A5, level = 38 },                        # Capoeira Grab
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "mesa_bute"  # Mesa Bute
+
+[edit.moves]
+whk00860 = 1  # All-Star
+whk00360 = 15  # Flower Power
+whk00640 = 38  # Capoeira Grab
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x4D55F146  # GK/MF · forest
+id = "c06035090"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 207, technique = 173, pressure = 196, physical = 196, intelligence = 194, agility = 248, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035090"
+head = "_face/06_GO3/c06035090/c06035090.g4tx"
+hair = "#479C72"
+face = "#C9966B"
+iris = "#266666"
+skin = "#C9966B"

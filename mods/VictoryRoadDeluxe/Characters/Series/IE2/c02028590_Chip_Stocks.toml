@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028590"  # Chip Stocks
-moves = [
-  { move = 0x79224D8B, level = 16 },                        # Freeze Shot
-  { move = 0x261BDCA8, level = 23 },                        # Moonsault
-  { move = 0xC7A9BB3A, level = 36 },                        # Whirlwind Cut
-  { move = 0x5F989B9E, level = 49 },                        # Wyvern Crash
-]
+id = "chip_stocks"  # Chip Stocks
+
+[edit.moves]
+whs00200 = 16  # Freeze Shot
+who00230 = 23  # Moonsault
+who00180 = 36  # Whirlwind Cut
+whs00830 = 49  # Wyvern Crash
 
 [[edit.cards]]
-id = 0x70DBE6D3  # FW/MF · mountain
+id = "c02028590"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 244, technique = 235, pressure = 228, physical = 194, intelligence = 238, agility = 211, freedom = 255 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca de falésia[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]断崖の火花[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖火花[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖火花[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028590"
+head = "_face/02_IE2/c02028590/c02028590.g4tx"
+hair = "#A2AE8D"
+face = "#D6A05A"
+iris = "#5B708A"
+skin = "#D6A05A"

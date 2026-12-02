@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700470"  # Kujira Torikawa
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0xBBE07677, level = 20 },                        # Sidewinder
-  { move = 0x13D845C9, level = 38 },                        # Samba Strike
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+whs01650 = 20  # Sidewinder
+whs01090 = 38  # Samba Strike
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0xB0A9F05E  # FW/DF · mountain
+id = "c11700470"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baleia de Tinta[C]\\nPor cada colega «Fera» em c
 description.ja = "[CPASSIVE01]墨の鯨[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]墨中之鲸[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]墨中之鯨[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700470"
+head = "_face/11_VICTORY/c11700470/c11700470.g4tx"
+hair = "#3E6564"
+face = "#FECBB8"
+iris = "#D89D90"
+skin = "#FECBB8"

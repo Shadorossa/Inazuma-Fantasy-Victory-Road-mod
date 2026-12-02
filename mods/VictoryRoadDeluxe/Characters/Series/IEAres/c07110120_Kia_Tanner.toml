@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07110120"  # Kia Tanner
 birthday = { month = 9, day = 17 }
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x0422FCA2, level = 20 },                        # Ninja Toad
-  { move = 0x259F08C6, level = 30 },                        # Whirlwind Twister
-  { move = 0xADAFE047, level = 38 },                        # Dual Strike
-]
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whs02790 = 20  # Ninja Toad
+who00030 = 30  # Whirlwind Twister
+whs00590 = 38  # Dual Strike
 
 [[edit.cards]]
-id = 0x8F5639F9  # MF/GK · forest
+id = "c07110120"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Sapo ninja[C]\\nQuando um colega recupera a bola:\
 description.ja = "[CPASSIVE01]忍者ガエル[C]\\n味方のボール奪取時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]忍者蛤蟆[C]\\n队友抢断成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]忍者蛤蟆[C]\\n隊友搶斷成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110120"
+head = "_face/07_ARES/c07110120/c07110120.g4tx"
+hair = "#AA7024"
+face = "#FED4B4"
+iris = "#3A2103"
+skin = "#FFD4B4"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004040"  # Martin Blando
-moves = [
-  { move = 0x39CB2F02, level = 18 },                        # Dragster
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xA9E3374B, level = 37 },                        # Cyclone Sprint
-  { move = 0x62BE692D, level = 40 },                        # Whirlwind Force
-]
+id = "martin_blando"  # Martin Blando
+
+[edit.moves]
+who00720 = 18  # Dragster
+who01060 = 20  # Easy Breezy Kid
+whd00780 = 37  # Cyclone Sprint
+whd00500 = 40  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x90788397  # DF/MF · wind
+id = "c04004040"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 204, technique = 188, pressure = 165, physical = 267, intelligence = 219, agility = 181, freedom = 267 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Calcanhar da corrente[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]潮流のヒール[C]\\n風属性のDFの味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]激流脚跟[C]\\n所有风属性的后卫的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]激流腳跟[C]\\n所有風屬性的後衛的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004040"
+head = "_face/04_GO1/c04004040/c04004040.g4tx"
+hair = "#403351"
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

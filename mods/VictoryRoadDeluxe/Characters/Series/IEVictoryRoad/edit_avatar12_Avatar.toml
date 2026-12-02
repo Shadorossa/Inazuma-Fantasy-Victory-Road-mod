@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "edit_avatar12"  # Avatar
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0xC0A013E6, level = 1 },                         # Liar Shot
-  { move = 0x29728358, level = 1 },                         # Planet Shield
-  { move = 0x91FD9611, level = 11 },                        # Penguin Volley
-]
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00580 = 1  # Liar Shot
+whd00370 = 1  # Planet Shield
+whs02870 = 11  # Penguin Volley
 
 [[edit.cards]]
-id = 0xC7A7A650  # FW/MF · fire
+id = "edit_avatar12"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726040"  # Pillan Hallstead
-moves = [
-  { move = 0x514A6198, level = 13 },                        # Asteroid Belt
-  { move = 0x91AE65A1, level = 20 },                        # Giant Spider
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "pillan_hallstead"  # Pillan Hallstead
+
+[edit.moves]
+whd00420 = 13  # Asteroid Belt
+whk00600 = 20  # Giant Spider
+whk00800 = 30  # Shadow Catch
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0xC32607FD  # GK/DF · forest
+id = "c11726040"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força Bem Administrada II[C]\\nCusto de tensão [
 description.ja = "[CPASSIVE01]賢いパワー配分 II[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]善加分配的力量 II[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]善加分配的力量 II[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726040"
+head = "_face/11_VICTORY/c11726040/c11726040.g4tx"
+hair = "#C87F23"
+face = "#FECAB8"
+iris = "#8C8CC2"
+skin = "#FECAB8"

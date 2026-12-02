@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700110"  # Finnes Grapplefeld
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "finnes_grapplefeld"  # Finnes Grapplefeld
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00250 = 20  # Clone Defence
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xE0389533  # DF/MF · forest
+id = "c11700110"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Peso pluma enganador[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]見かけ倒しの軽量級[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迷惑人的轻量级[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迷惑人的輕量級[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700110"
+head = "_face/11_VICTORY/c11700110/c11700110.g4tx"
+hair = "#422122"
+face = "#FEE0D6"
+iris = "#000000"
+skin = "#FDE0D6"

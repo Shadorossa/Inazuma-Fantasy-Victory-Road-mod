@@ -1,0 +1,35 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Seagull Charm: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_sp0106501"
+element = "wind"
+passive = "item_eq_sp0106501"
+[edit.scale_stats]
+kick = 0
+control = 0
+technique = 0.3571
+pressure = 0
+physical = -0.1429
+intelligence = 0.5
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+# eq_sp0106501: T: themed on bird (The Phoenix)
+[[edit.embed.add]]
+id = "item_eq_sp0106501"
+blocks = ["wears_eq_sp0106501", "family_phoenix", "power_5"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_sp0106501"
+items = ["eq_sp0106501"]

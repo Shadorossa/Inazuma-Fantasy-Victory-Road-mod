@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027200"  # Haname Sasakure
-moves = [
-  { move = 0xA9062A29, level = 9 },                         # Ultrasonic
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0x9B3048AB, level = 53 },                        # Shadow Catch
-]
+id = "haname_sasakure"  # Haname Sasakure
+
+[edit.moves]
+whk00820 = 9  # Ultrasonic
+whk00990 = 13  # Stomper Stopper
+whk00900 = 38  # Gravity Point
+whk00800 = 53  # Shadow Catch
 
 [[edit.cards]]
-id = 0x399265C7  # GK/DF · forest
+id = "c05027200"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 217, technique = 135, pressure = 247, physical = 208, intelligence = 242, agility = 261, freedom = 371 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Campo próprio da floresta[C]\\nNo seu meio-campo:
 description.ja = "[CPASSIVE01]森の自陣[C]\\n自陣：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]森林之本方阵地[C]\\n在己方半场：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]森林之本方陣地[C]\\n在己方半場：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027200"
+head = "_face/05_GO2/c05027200/c05027200.g4tx"
+hair = "#FED0D0"
+face = "#F6E5CB"
+iris = "#5B4B4B"
+skin = "#F6E5CB"

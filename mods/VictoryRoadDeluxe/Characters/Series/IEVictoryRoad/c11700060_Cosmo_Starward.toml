@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700060"  # Cosmo Starward
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x18019E0A, level = 20 },                        # Double Grenade
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-]
+id = "cosmo_starward"  # Cosmo Starward
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs00540 = 20  # Double Grenade
+who00600 = 30  # Foul Offence 3
+whs00300 = 30  # Shine Drive
 
 [[edit.cards]]
-id = 0xAEBB69C3  # FW/MF · fire
+id = "c11700060"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Todos ao remate[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]全員でシュートへ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全员冲向射门[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全員衝向射門[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700060"
+head = "_face/11_VICTORY/c11700060/c11700060.g4tx"
+hair = "#61554C"
+face = "#C67F5F"
+iris = "#292826"
+skin = "#C67F5F"

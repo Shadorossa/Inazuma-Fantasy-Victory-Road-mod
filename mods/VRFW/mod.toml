@@ -1,7 +1,7 @@
 id = "VRFW"
 # The framework's own name and description (the Mods screen and ModManager show them).
 name = "VRFW"
-version = "0.4.0"
+version = "0.4.1"
 vrfw = "0.4.0"
 description.en = "The Victory Road modding framework: it loads every mod, serves their files and data to the game and gives them one stable API (TOML, Lua and Rust). Every other mod needs it."
 description.es = "El framework de modding de Victory Road: carga cada mod, sirve sus archivos y datos al juego y les da una API estable (TOML, Lua y Rust). Todos los demás mods lo necesitan."
@@ -83,16 +83,16 @@ permissions = ["patch", "memory", "call", "command", "state", "hook"]
 profile_edit_word = "Unsigned"
 
 # Native tables other mods read as VRFW/<name> or */<name>: those of the passive configuration service the framework's own
-# slot reader detours read (docs/framework/passive-config.md), and the cards with own stats (Framework/Features/chara_stats.toml), whose
+# slot reader detours read (docs/framework/passive-config.md), and the cards with own stats (Characters/Stats/Features/chara_stats.toml), whose
 # trained points a training mod adds.
 [exports]
-tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passive.OwnSlot", "Passive.OwnOpen", "VRFW.CharaStats.Card"]
+tables = ["Passive.SlotChoice", "Passive.SlotUnlock", "Passive.AllOpen", "Passive.OwnSlot", "Passive.OwnOpen", "VRFW.CharaStats.Card", "VRFW.CharaStats.Value"]
 # other mods' scripts call them with VRFW.call_export("VRFW", name, ...) (the framework mod has no prefix: the global name);
-# ShareMember.*: the [[VRFW.Share.MemberInfo]] providers of a team file member's card, passives and look
-# (Framework/ShareMemberInfo), called by VRFW.share at each team export; CardHolders.*: the [[VRFW.CardHolder]]
-# providers of the players the team docks and the team loadouts hold (Framework/card_holders.toml), CardHolders.Held:
+# ShareMember.*: the [[VRFW.Share.MemberInfo]] providers of a team file member's card, passives and look (CardSkinApply: the look an import puts back)
+# (Teams/ShareFiles/MemberInfo), called by VRFW.share at each team export; CardHolders.*: the [[VRFW.CardHolder]]
+# providers of the players the team docks and the team loadouts hold (Characters/Bank/card_holders.toml), CardHolders.Held:
 # every provider's answer in one list (Scripts/card_holders.lua).
-functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held"]
+functions = ["UnlimitedCopies.KindHolds", "PassiveValue.Declared", "ShareMember.Card", "ShareMember.Passives", "ShareMember.CardSkin", "ShareMember.CardSkinApply", "CardHolders.TeamDocks", "CardHolders.TeamLoadouts", "CardHolders.Held"]
 
 [layout]
 script_folders = ["archetypes", "camera_drives", "community_links", "contact_maps", "data_compilers", "editor", "random_teams", "redeem_codes", "screen_art", "story_start", "talk_templates"]

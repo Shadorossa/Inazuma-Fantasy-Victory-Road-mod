@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100070"  # Claude Beacons
 birthday = { month = 5, day = 9 }
-moves = [
-  { move = 0xAE2B3429, level = 13 },                        # Atomic Flare
-  { move = 0x5FE1545F, level = 20 },                        # Flame Veil
-  { move = 0x111B676E, level = 30 },                        # Fire Blizzard
-  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
-]
 VRFW.MoveGrades = [
   { Move = 0x5FE1545F, Grade = 1 },                         # Flame Veil
 ]
 celebrations = ["VictoryRoadDeluxe.cross_burn"]
 celebration_auto = "VictoryRoadDeluxe.cross_burn"
 
+[edit.moves]
+whs00790 = 13  # Atomic Flare
+who00460 = 20  # Flame Veil
+whs00940 = 30  # Fire Blizzard
+who00420 = 30  # Meteor Shower
+
 [[edit.cards]]
-id = 0xCE838E3B  # FW/MF · fire
+id = "c07100070"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 332, control = 223, technique = 203, pressure = 194, physical = 211, intelligence = 196, agility = 204, freedom = 297 }
 cells = { rogue_rarity = 4 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Labareda atómica[C]\\nPoder de [CR]Brilho Atômic
 description.ja = "[CPASSIVE01]アトミックフレア[C]\\nチーム全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]原子耀斑[C]\\n全队[CR]原子风暴[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]原子耀斑[C]\\n全隊[CR]原子風暴[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100070"
+head = "_face/07_ARES/c07100070/c07100070.g4tx"
+hair = "#A60C0C"
+face = "#FDC7A1"
+iris = "#B09927"
+skin = "#FCC7A1"

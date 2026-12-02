@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014530"  # Bertie Cees
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0x7BC5D9F0, level = 20 },                        # Rotary Sander
-  { move = 0x822B79EA, level = 23 },                        # Somersault Stamp
-  { move = 0x58B5859E, level = 29 },                        # Whip Crack
-]
+id = "bertie_cees"  # Bertie Cees
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk01060 = 20  # Rotary Sander
+whk00810 = 23  # Somersault Stamp
+whk00780 = 29  # Whip Crack
 
 [[edit.cards]]
-id = 0xE492FE0B  # GK/MF · fire
+id = "c04014530"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014530"
+head = "_face/04_GO1/c04014530/c04014530.g4tx"
+hair = "#464838"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

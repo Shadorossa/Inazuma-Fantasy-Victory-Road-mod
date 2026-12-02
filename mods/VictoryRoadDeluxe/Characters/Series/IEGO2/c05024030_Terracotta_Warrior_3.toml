@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024030"  # Terracotta Warrior 3
-moves = [
-  { move = 0xF626F557, level = 2 },                         # Electric Impedance
-  { move = 0x4E22F64D, level = 10 },                        # Transporter Device
-  { move = 0xF4604B0E, level = 29 },                        # Fancy-Footwork
-  { move = 0x016DEA27, level = 46 },                        # Accelerator Gears
-]
+id = "terracotta_warrior_3"  # Terracotta Warrior 3
+
+[edit.moves]
+whd01130 = 2  # Electric Impedance
+who00970 = 10  # Transporter Device
+whd01230 = 29  # Fancy-Footwork
+whs02090 = 46  # Accelerator Gears
 
 [[edit.cards]]
-id = 0x038E4D84  # DF/GK · forest
+id = "c05024030"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 221, technique = 176, pressure = 211, physical = 266, intelligence = 284, agility = 219, freedom = 417 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Guarda do túmulo imperial[C]\\nPor cada colega «
 description.ja = "[CPASSIVE01]皇帝陵の衛兵[C]\\nピッチ上の「ベテラン」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]皇陵守卫[C]\\n场上每有1名「老将」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]皇陵守衛[C]\\n場上每有1名「老將」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024030"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

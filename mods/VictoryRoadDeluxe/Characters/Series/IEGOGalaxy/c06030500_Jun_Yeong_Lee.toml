@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030500"  # Jun-Yeong Lee
-moves = [
-  { move = 0x98E76F75, level = 1 },                         # Rapid Fire
-  { move = 0x0BFD4D80, level = 20 },                        # Grand Slam
-  { move = 0x39CB2F02, level = 20 },                        # Dragster
-  { move = 0x568262FA, level = 49 },                        # Dark Tornado
-]
+id = "jun_yeong_lee"  # Jun-Yeong Lee
+
+[edit.moves]
+whs02470 = 1  # Rapid Fire
+who00700 = 20  # Grand Slam
+who00720 = 20  # Dragster
+whs00430 = 49  # Dark Tornado
 
 [[edit.cards]]
-id = 0xAD8278D6  # FW/MF · forest
+id = "c06030500"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 277, technique = 211, pressure = 217, physical = 154, intelligence = 248, agility = 225, freedom = 231 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Tornado sombrio[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]ダークトルネード[C]\\n[CPASSIVE01]ファイアードラゴン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]黑暗龙卷[C]\\n[CPASSIVE01]火焰神龙[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]黑暗龍捲[C]\\n[CPASSIVE01]火焰神龍[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030500"
+head = "_face/06_GO3/c06030500/c06030500.g4tx"
+hair = "#8D9559"
+face = "#FFC988"
+iris = "#030303"
+skin = "#FFC988"

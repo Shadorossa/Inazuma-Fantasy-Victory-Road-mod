@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010220"  # Trajan Leet
-moves = [
-  { move = 0x4031A7F5, level = 15 },                        # Mole Fake
-  { move = 0xA37D1A41, level = 24 },                        # Hyper-Swiper
-  { move = 0x87BC8A8C, level = 50 },                        # Hydro Flow
-  { move = 0x6F918884, level = 53 },                        # Easy Breezy
-]
+id = "trajan_leet"  # Trajan Leet
+
+[edit.moves]
+who00170 = 15  # Mole Fake
+whd00980 = 24  # Hyper-Swiper
+who01220 = 50  # Hydro Flow
+who00740 = 53  # Easy Breezy
 
 [[edit.cards]]
-id = 0x77A44E98  # MF/DF · wind
+id = "c04010220"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 271, technique = 309, pressure = 136, physical = 208, intelligence = 203, agility = 169, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010220"
+head = "_face/04_GO1/c04010220/c04010220.g4tx"
+hair = "#DDDCDA"
+face = "#DAC6A8"
+iris = "#A89622"
+skin = "#DAC6A8"

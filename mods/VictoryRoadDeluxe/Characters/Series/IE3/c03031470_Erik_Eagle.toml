@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031470"  # Erik Eagle
 birthday = { month = 1, day = 1 }
-moves = [
-  { move = 0x5049A011, level = 1 },                         # Spinning Shot
-  { move = 0x261BDCA8, level = 18 },                        # Moonsault
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x64B40078, level = 47 },                        # The Phoenix
-]
 VRFW.MoveGrades = [
   { Move = 0x7A67325B, Grade = 1 },                         # Flame Dance
 ]
 
+[edit.moves]
+whs00130 = 1  # Spinning Shot
+who00230 = 18  # Moonsault
+whd00410 = 30  # Flame Dance
+whs00410 = 47  # The Phoenix
+
 [[edit.cards]]
-id = 0x0985CCE4  # MF/DF · forest
+id = "c03031470"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 257, technique = 250, pressure = 207, physical = 153, intelligence = 254, agility = 171, freedom = 393 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Águia das pradarias[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]大草原のイーグル[C]\\n[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]草原之鹰[C]\\n[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]草原之鷹[C]\\n[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031470"
+head = "_face/01_IE1/c01010910/c01010910.g4tx"
+hair = "#5E4234"
+face = "#F1B67C"
+iris = "#26232C"
+skin = "#F1B67C"

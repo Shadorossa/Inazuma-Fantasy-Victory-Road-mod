@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014690"  # Griz Munkie
-moves = [
-  { move = 0xD8794890, level = 15 },                        # Kangaroo Kick
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xEFFC6FA8, level = 37 },                        # Warhead
-  { move = 0x82788A5A, level = 50 },                        # Straight Counter
-]
+id = "griz_munkie"  # Griz Munkie
+
+[edit.moves]
+who00490 = 15  # Kangaroo Kick
+who00700 = 19  # Grand Slam
+whs01530 = 37  # Warhead
+whs02660 = 50  # Straight Counter
 
 [[edit.cards]]
-id = 0x1C3BA8D8  # FW/MF · mountain
+id = "c04014690"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 230, technique = 198, pressure = 181, physical = 194, intelligence = 173, agility = 212, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014690"
+head = "_face/04_GO1/c04014690/c04014690.g4tx"
+hair = "#6D557A"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

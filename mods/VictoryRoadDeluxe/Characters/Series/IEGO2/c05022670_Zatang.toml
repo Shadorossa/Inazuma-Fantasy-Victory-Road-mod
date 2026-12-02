@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022670"  # Zatang
-moves = [
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0x0BFD4D80, level = 26 },                        # Grand Slam
-  { move = 0x457EB170, level = 40 },                        # Pyrokinetic
-  { move = 0xB60E3C60, level = 59 },                        # Plasma Cut
-]
+id = "zatang"  # Zatang
+
+[edit.moves]
+who01070 = 13  # Decoy Deploy
+who00700 = 26  # Grand Slam
+who00670 = 40  # Pyrokinetic
+who01000 = 59  # Plasma Cut
 
 [[edit.cards]]
-id = 0x4604ABEE  # MF/DF · fire
+id = "c05022670"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brasa do início[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]始まりの燠火[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]开局余烬[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]開局餘燼[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022670"
+head = "_face/05_GO2/c05022670/c05022670.g4tx"
+hair = "#FEEEDA"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

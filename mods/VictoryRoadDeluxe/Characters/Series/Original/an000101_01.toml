@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "an000101_01"  # an000101_01
-moves = [
-  { move = 0x514A6198, level = 1 },                         # Asteroid Belt
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0xF88DC090, level = 1 },                         # Z Slash
-  { move = 0x97C48D68, level = 20 },                        # Astro Gate
-]
+
+[edit.moves]
+whd00420 = 1  # Asteroid Belt
+whd00710 = 1  # Duskfall
+who01170 = 1  # Z Slash
+whs01260 = 20  # Astro Gate
 
 [[edit.cards]]
-id = 0xCC9030C1  # DF/MF · forest
+id = "an000101_01"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

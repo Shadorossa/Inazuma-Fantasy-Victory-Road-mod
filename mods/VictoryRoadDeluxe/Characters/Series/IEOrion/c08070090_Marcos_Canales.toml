@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070090"  # Marcos Canales
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0xED7B7A4F, level = 20 },                        # Defence Equation
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-  { move = 0x1D8F2331, level = 30 },                        # Yo-Yo Ball
-]
+id = "marcos_canales"  # Marcos Canales
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whd01220 = 20  # Defence Equation
+who00230 = 30  # Moonsault
+whd00650 = 30  # Yo-Yo Ball
 
 [[edit.cards]]
-id = 0xDF34DCE9  # MF/DF · fire
+id = "c08070090"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Contagem regressiva[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]カウントダウン[C]\\n[CPASSIVE01]無敵のジャイアント[C]の味方がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]倒计时[C]\\n[CPASSIVE01]无敌巨人[C]的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]倒數計時[C]\\n[CPASSIVE01]無敵巨人[C]的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070090"
+head = "_face/08_ORION/c08070090/c08070090.g4tx"
+hair = "#92625E"
+face = "#FEDCB7"
+iris = "#2975CC"
+skin = "#FCDAB5"

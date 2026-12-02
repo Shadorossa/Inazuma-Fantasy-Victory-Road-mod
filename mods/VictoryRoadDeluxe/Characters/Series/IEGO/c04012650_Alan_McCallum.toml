@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012650"  # Alan McCallum
-moves = [
-  { move = 0x39CB2F02, level = 14 },                        # Dragster
-  { move = 0x56FBAD3B, level = 27 },                        # Seal Matrix
-  { move = 0x2CFC3E63, level = 36 },                        # Dragon Crash
-  { move = 0x8D5B6847, level = 45 },                        # Odin Sword
-]
+id = "alan_mccallum"  # Alan McCallum
+
+[edit.moves]
+who00720 = 14  # Dragster
+who00860 = 27  # Seal Matrix
+whs00060 = 36  # Dragon Crash
+whs01070 = 45  # Odin Sword
 
 [[edit.cards]]
-id = 0x95E5B808  # FW/MF · forest
+id = "c04012650"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque explosivo[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]爆発的なスタート[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]爆发起步[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]爆發起步[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012650"
+head = "_face/04_GO1/c04012650/c04012650.g4tx"
+hair = "#E5DFFC"
+face = "#F1B67B"
+iris = "#847D43"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807160"  # Curt Gale
-moves = [
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "curt_gale"  # Curt Gale
+
+[edit.moves]
+whd00360 = 1  # Super Sumo Stomp
+who00300 = 13  # Double Touch
+who00500 = 30  # Heel Drop
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xC3F88998  # MF/GK · fire
+id = "c11807160"  # MF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 236, technique = 231, pressure = 193, physical = 186, intelligence = 215, agility = 205, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Voo de Ícaro[C]\\nNo meio-campo adversário, quan
 description.ja = "[CPASSIVE01]イカロスの飛翔[C]\\n敵陣、味方がボール保持中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]伊卡洛斯之翔[C]\\n在对方半场、队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]伊卡洛斯之翔[C]\\n在對方半場、隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807160"
+head = "_face/11_VICTORY/c11807160/c11807160.g4tx"
+hair = "#618295"
+face = "#F6C9A0"
+iris = "#000000"
+skin = "#F6C9A0"

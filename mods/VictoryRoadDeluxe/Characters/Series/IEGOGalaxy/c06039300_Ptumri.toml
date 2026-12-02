@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039300"  # Ptumri
-moves = [
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0xA01CD34D, level = 30 },                        # Temporal Wall
-  { move = 0x9B3048AB, level = 38 },                        # Shadow Catch
-  { move = 0x1DEFA2AD, level = 47 },                        # «We Have Liftoff!»
-]
+id = "ptumri"  # Ptumri
+
+[edit.moves]
+whk00410 = 20  # Wormhole
+whk00420 = 30  # Temporal Wall
+whk00800 = 38  # Shadow Catch
+whk01320 = 47  # «We Have Liftoff!»
 
 [[edit.cards]]
-id = 0xD4074BEE  # GK/FW · forest
+id = "c06039300"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 219, technique = 240, pressure = 204, physical = 215, intelligence = 231, agility = 242, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Toque fino[C]\\nTécnica [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039300"
+head = "_face/06_GO3/c06039300/c06039300.g4tx"
+hair = "#0D60A2"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

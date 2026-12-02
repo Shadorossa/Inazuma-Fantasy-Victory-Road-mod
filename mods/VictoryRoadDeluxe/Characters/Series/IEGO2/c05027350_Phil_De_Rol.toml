@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027350"  # Phil de Rol
-moves = [
-  { move = 0x14D1ED15, level = 14 },                        # Jumping Jack
-  { move = 0xCF7FA2C4, level = 16 },                        # Gold Rush
-  { move = 0x6B1CF436, level = 20 },                        # Bewildered
-  { move = 0x90CD25B4, level = 56 },                        # Supernatural Strike
-]
+id = "phil_de_rol"  # Phil de Rol
+
+[edit.moves]
+whs01490 = 14  # Jumping Jack
+whs02510 = 16  # Gold Rush
+who00140 = 20  # Bewildered
+whs01660 = 56  # Supernatural Strike
 
 [[edit.cards]]
-id = 0x4527FBB5  # FW/MF · forest
+id = "c05027350"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 221, technique = 178, pressure = 151, physical = 150, intelligence = 136, agility = 197, freedom = 375 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Ascensão do goleador[C]\\nAo ganhar com uma super
 description.ja = "[CPASSIVE01]点取り屋の台頭[C]\\n[CPASSIVE01]シュート[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（相手の得点まで、最大5回累積）"
 description.zh_hans = "[CPASSIVE01]射手的崛起[C]\\n[CPASSIVE01]射门[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（直到对方进球，最多叠加5次）"
 description.zh_hant = "[CPASSIVE01]射手的崛起[C]\\n[CPASSIVE01]射門[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（直到對方進球，最多疊加5次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027350"
+head = "_face/05_GO2/c05027350/c05027350.g4tx"
+hair = "#801C1C"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F5E4CA"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040070"  # Ivor Shield
+id = "ivor_shield"  # Ivor Shield
 birthday = { month = 3, day = 9 }
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xAA67E325, level = 20 },                        # Desert Blast
-  { move = 0x31ABD82E, level = 30 },                        # Circus Block
-  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
-]
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00580 = 20  # Desert Blast
+whd00260 = 30  # Circus Block
+whs01140 = 30  # Paladin Strike
 
 [[edit.cards]]
-id = 0xF05FFB5E  # MF/FW · mountain
+id = "c07040070"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 246, technique = 252, pressure = 200, physical = 194, intelligence = 234, agility = 182, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Paladino de pedra[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]石の聖騎士[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩石圣骑士[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩石聖騎士[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040070"
+head = "_face/07_ARES/c07040070/c07040070.g4tx"
+hair = "#685D6E"
+face = "#BE8E68"
+iris = ""
+skin = "#BE8E68"

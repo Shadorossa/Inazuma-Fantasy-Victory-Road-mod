@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728100"  # Yarden Forsman
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0xBDAE2862, level = 20 },                        # Hellfire
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
+id = "yarden_forsman"  # Yarden Forsman
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00980 = 20  # Hellfire
+whs01530 = 30  # Warhead
+whs01180 = 38  # Fireball Screw
 
 [[edit.cards]]
-id = 0x4657DFFD  # FW/MF · fire
+id = "c11728100"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bomba do trampolim[C]\\nNo meio-campo adversário:
 description.ja = "[CPASSIVE01]飛び込み台からの爆弾[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]跳板炸弹[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]跳板炸彈[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728100"
+head = "_face/11_VICTORY/c11728100/c11728100.g4tx"
+hair = "#BCC8A4"
+face = "#73473C"
+iris = ""
+skin = "#73473C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032660"  # Juan Nadal
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0x025FD09B, level = 41 },                        # Volcano Cut
-  { move = 0x38094535, level = 60 },                        # Sub-Terfuge
-  { move = 0x1A868BED, level = 63 },                        # Clone Defence
-]
+id = "juan_nadal"  # Juan Nadal
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+whd00340 = 41  # Volcano Cut
+who00620 = 60  # Sub-Terfuge
+whd00250 = 63  # Clone Defence
 
 [[edit.cards]]
-id = 0x01AF8625  # MF/DF · forest
+id = "c03032660"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 97, control = 305, technique = 340, pressure = 124, physical = 261, intelligence = 225, agility = 189, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Raça de virada[C]\\nSe estiver a perder: físico 
 description.ja = "[CPASSIVE01]逆転の血統[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转血统[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉血統[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032660"
+head = "_face/03_IE3/c03032660/c03032660.g4tx"
+hair = "#493A08"
+face = "#D6A05A"
+iris = "#667A0E"
+skin = "#D6A05A"

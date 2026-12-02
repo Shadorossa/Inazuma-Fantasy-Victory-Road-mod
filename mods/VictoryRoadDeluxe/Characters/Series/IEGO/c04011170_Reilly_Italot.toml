@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011170"  # Reilly Italot
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0xCABBA212, level = 9 },                         # Menacing Glare
-  { move = 0xAA67E325, level = 32 },                        # Desert Blast
-  { move = 0xD1E62D0A, level = 49 },                        # Mushroom Hop
-]
+id = "reilly_italot"  # Reilly Italot
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+who01150 = 9  # Menacing Glare
+whd00580 = 32  # Desert Blast
+who01240 = 49  # Mushroom Hop
 
 [[edit.cards]]
-id = 0xB02963E1  # MF/DF · forest
+id = "c04011170"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rebote ágil[C]\\nQuando um adversário bloqueia u
 description.ja = "[CPASSIVE01]身軽なリバウンド[C]\\n相手のシュートブロック時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷反弹[C]\\n对手封堵射门时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷反彈[C]\\n對手封堵射門時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011170"
+head = "_face/04_GO1/c04011170/c04011170.g4tx"
+hair = "#BBBC71"
+face = "#FFC988"
+iris = "#896C3C"
+skin = "#FFC988"

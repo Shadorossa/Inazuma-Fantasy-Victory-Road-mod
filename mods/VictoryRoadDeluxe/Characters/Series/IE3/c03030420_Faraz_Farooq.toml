@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030420"  # Faraz Farooq
-moves = [
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x6B1CF436, level = 8 },                         # Bewildered
-  { move = 0x70417B2E, level = 28 },                        # Deceptor Dribble
-  { move = 0x4BD584B7, level = 63 },                        # Power Charge
-]
+id = "faraz_farooq"  # Faraz Farooq
+
+[edit.moves]
+who00510 = 1  # Bewilder Blast
+who00140 = 8  # Bewildered
+who00250 = 28  # Deceptor Dribble
+whd00630 = 63  # Power Charge
 
 [[edit.cards]]
-id = 0xCC4E5FC4  # DF/MF · forest
+id = "c03030420"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Cegos pela miragem[C]\\nPor cada adversário «Cé
 description.ja = "[CPASSIVE01]蜃気楼の目くらまし[C]\\nピッチ上の「頭脳派」の相手1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]被海市蜃楼迷惑[C]\\n场上每有1名「智将」的对手：对方全队技术[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]被海市蜃樓迷惑[C]\\n場上每有1名「智將」的對手：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030420"
+head = "_face/03_IE3/c03030420/c03030420.g4tx"
+hair = "#456252"
+face = "#C9956B"
+iris = "#926141"
+skin = "#C9956B"

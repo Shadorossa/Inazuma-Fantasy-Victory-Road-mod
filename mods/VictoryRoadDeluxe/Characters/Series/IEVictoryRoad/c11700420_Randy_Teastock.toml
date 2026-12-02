@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700420"  # Randy Teastock
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "randy_teastock"  # Randy Teastock
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whs00430 = 20  # Dark Tornado
+whs00800 = 30  # Security Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xCDDE041B  # FW/MF · forest
+id = "c11700420"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Infusão de sombras[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]影の煎じ茶[C]\\n[CPASSIVE01]茶道部[C]の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]暗影浸茶[C]\\n[CPASSIVE01]茶道社[C]的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]暗影浸茶[C]\\n[CPASSIVE01]茶道社[C]的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700420"
+head = "_face/11_VICTORY/c11700420/c11700420.g4tx"
+hair = "#8B965C"
+face = "#F1B7A3"
+iris = "#5DA7AA"
+skin = "#F1B7A3"

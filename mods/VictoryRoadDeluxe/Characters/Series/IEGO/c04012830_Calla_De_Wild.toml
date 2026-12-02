@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012830"  # Calla de Wild
-moves = [
-  { move = 0xDDCA0D2A, level = 17 },                        # Bouncing Bomb
-  { move = 0xA3392D01, level = 25 },                        # Rainbow Bubble Burst
-  { move = 0x65766A4F, level = 48 },                        # Meteor Blade
-  { move = 0x1F7F73BA, level = 57 },                        # Bicycle Slash
-]
+id = "calla_de_wild"  # Calla de Wild
+
+[edit.moves]
+whs01510 = 17  # Bouncing Bomb
+whs01740 = 25  # Rainbow Bubble Burst
+whs00510 = 48  # Meteor Blade
+whs02480 = 57  # Bicycle Slash
 
 [[edit.cards]]
-id = 0xC9213284  # FW/MF · fire
+id = "c04012830"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 309, control = 213, technique = 293, pressure = 219, physical = 185, intelligence = 194, agility = 166, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012830"
+head = "_face/04_GO1/c04012830/c04012830.g4tx"
+hair = "#C75F49"
+face = "#F8C89A"
+iris = "#50888D"
+skin = "#F8C89A"

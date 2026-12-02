@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220280"  # Simen Thorne
-moves = [
-  { move = 0xF626F557, level = 13 },                        # Electric Impedance
-  { move = 0xB8A509A7, level = 20 },                        # Asterocks
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01130 = 13  # Electric Impedance
+whd01040 = 20  # Asterocks
+who01000 = 30  # Plasma Cut
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x19B152F0  # DF/FW · mountain
+id = "c11220280"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 185, technique = 186, pressure = 230, physical = 285, intelligence = 265, agility = 205, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Montanha sobre Montanha[C]\\nPor cada aliado defes
 description.ja = "[CPASSIVE01]山の上に山[C]\\nピッチ上のDFの[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山外有山[C]\\n场上每有1名后卫的[CPASSIVE01]毁灭者[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山外有山[C]\\n場上每有1名後衛的[CPASSIVE01]毀滅者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220280"
+head = "_face/11_VICTORY/c11220280/c11220280.g4tx"
+hair = "#3A3846"
+face = "#D69C77"
+iris = "#FD09C3"
+skin = "#D69C77"

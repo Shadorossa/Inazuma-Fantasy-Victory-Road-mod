@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027110"  # Wowah Zumu
-moves = [
-  { move = 0x0CF4E55C, level = 5 },                         # Double Touch
-  { move = 0x2A4E3349, level = 25 },                        # Heart Beat
-  { move = 0xAF28F5A0, level = 36 },                        # The Tower
-  { move = 0xEFFC6FA8, level = 46 },                        # Warhead
-]
+id = "wowah_zumu"  # Wowah Zumu
+
+[edit.moves]
+who00300 = 5  # Double Touch
+who00930 = 25  # Heart Beat
+whd00280 = 36  # The Tower
+whs01530 = 46  # Warhead
 
 [[edit.cards]]
-id = 0x22CFEADF  # MF/DF · fire
+id = "c05027110"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Reforço mútuo[C]\\nPor cada colega «Cérebro» 
 description.ja = "[CPASSIVE01]相互補強[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]相互增援[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]相互增援[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027110"
+head = "_face/05_GO2/c05027110/c05027110.g4tx"
+hair = "#202869"
+face = "#AC8864"
+iris = "#383530"
+skin = "#AC8864"

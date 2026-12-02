@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001960"  # Ned Yousef
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x06D2AC29, level = 56 },                        # Diabolical Cut
-  { move = 0x34E4CEAB, level = 60 },                        # Barbarian Shield
-]
+id = "ned_yousef"  # Ned Yousef
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd00060 = 1  # Spider Web
+whd00540 = 56  # Diabolical Cut
+whd00560 = 60  # Barbarian Shield
 
 [[edit.cards]]
-id = 0xC879050F  # MF/DF · mountain
+id = "c01001960"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 254, technique = 271, pressure = 197, physical = 213, intelligence = 246, agility = 208, freedom = 213 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Olhar de Medusa[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]メデューサの眼差し[C]\\n8m以内の相手の移動速度[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]美杜莎的凝视[C]\\n8米内对手的移动速度[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]美杜莎的凝視[C]\\n8米內對手的移動速度[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001960"
+head = "_face/01_IE1/c01001960/c01001960.g4tx"
+hair = "#7D754A"
+face = "#EFAF6E"
+iris = "#CB8756"
+skin = "#EFAD6B"

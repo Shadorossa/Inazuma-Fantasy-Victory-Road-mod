@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007270"  # Phil Fog
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0xF08DB620, level = 27 },                        # Whirlwind
-  { move = 0xA6D711A6, level = 45 },                        # Full Power Shield
-]
+id = "phil_fog"  # Phil Fog
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00020 = 13  # Power Shield
+whk00140 = 27  # Whirlwind
+whk00120 = 45  # Full Power Shield
 
 [[edit.cards]]
-id = 0xF85C8473  # GK/MF · fire
+id = "c01007270"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha inamovível[C]\\nAo ganhar um duelo: tempo
 description.ja = "[CPASSIVE01]不動の城壁[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不动城墙[C]\\n赢得对决时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不動城牆[C]\\n贏得對決時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007270"
+head = "_face/01_IE1/c01007270/c01007270.g4tx"
+hair = "#605168"
+face = "#A68768"
+iris = ""
+skin = "#A68768"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000430"  # Jason Jones
-moves = [
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-  { move = 0x5B6C28ED, level = 10 },                        # Invisible Fake
-  { move = 0x18C035B4, level = 21 },                        # Ghost Pull
-  { move = 0x4D1E465C, level = 49 },                        # Fake Bomber
-]
+id = "jason_jones"  # Jason Jones
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+who00260 = 10  # Invisible Fake
+whd00150 = 21  # Ghost Pull
+whd00330 = 49  # Fake Bomber
 
 [[edit.cards]]
-id = 0x056A057C  # DF/MF · wind
+id = "c01000430"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 201, technique = 204, pressure = 225, physical = 212, intelligence = 274, agility = 189, freedom = 247 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fantasma duplo[C]\\nPoder de [CR]Doppelganger[C] [
 description.ja = "[CPASSIVE01]二重の幽霊[C]\\n[CR]ドッペルゲンガー[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]双重幽灵[C]\\n[CR]二象乱影[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]雙重幽靈[C]\\n[CR]二象亂影[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000430"
+head = "_face/01_IE1/c01000430/c01000430.g4tx"
+hair = "#607A6F"
+face = "#FFDDAD"
+iris = "#000000"
+skin = "#FFDEAD"

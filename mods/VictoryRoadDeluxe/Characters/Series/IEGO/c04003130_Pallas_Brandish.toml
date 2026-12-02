@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003130"  # Pallas Brandish
-moves = [
-  { move = 0x25276CB9, level = 24 },                        # Solar Surprise
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x64CDCFB9, level = 43 },                        # Rising Dragon
-  { move = 0x6BA49049, level = 48 },                        # Mystic Mist
-]
+id = "pallas_brandish"  # Pallas Brandish
+
+[edit.moves]
+whd00870 = 24  # Solar Surprise
+who01030 = 38  # Sword of the King
+who00840 = 43  # Rising Dragon
+whd00900 = 48  # Mystic Mist
 
 [[edit.cards]]
-id = 0x432C47DE  # DF/MF · mountain
+id = "c04003130"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 198, technique = 223, pressure = 153, physical = 236, intelligence = 186, agility = 182, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo de Palas[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]パラスの盾[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]帕拉斯之盾[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]帕拉斯之盾[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003130"
+head = "_face/04_GO1/c04003130/c04003130.g4tx"
+hair = "#B69597"
+face = "#F1B67C"
+iris = "#6F63B5"
+skin = "#F1B67A"

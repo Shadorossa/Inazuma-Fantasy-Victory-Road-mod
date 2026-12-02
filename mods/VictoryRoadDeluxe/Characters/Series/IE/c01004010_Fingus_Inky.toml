@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004010"  # Fingus Inky
-moves = [
-  { move = 0x3C843987, level = 18 },                        # Flurry Dash
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0x0F703132, level = 21 },                        # Black Magic
-  { move = 0x43B5739B, level = 29 },                        # Lightning Bolt
-]
+id = "fingus_inky"  # Fingus Inky
+
+[edit.moves]
+who00020 = 18  # Flurry Dash
+whd00240 = 20  # Land of Ice
+who00100 = 21  # Black Magic
+who00370 = 29  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xBF375875  # MF/DF · forest
+id = "c01004010"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 221, technique = 201, pressure = 220, physical = 212, intelligence = 215, agility = 216, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulmão profundo[C]\\nRecuperação de fôlego [CP
 description.ja = "[CPASSIVE01]深い肺活量[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]深沉肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]深沉肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004010"
+head = "_face/01_IE1/c01004010/c01004010.g4tx"
+hair = "#506070"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

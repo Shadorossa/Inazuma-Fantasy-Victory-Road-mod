@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012380"  # Aya Shadowe
-moves = [
-  { move = 0xDF8CB373, level = 5 },                         # Sonic Shot
-  { move = 0x2A4E3349, level = 12 },                        # Heart Beat
-  { move = 0x8A52C09B, level = 32 },                        # Doomsword Slash
-  { move = 0xB58AE80E, level = 65 },                        # Silk Road
-]
+id = "aya_shadowe"  # Aya Shadowe
+
+[edit.moves]
+whs01610 = 5  # Sonic Shot
+who00930 = 12  # Heart Beat
+whs01470 = 32  # Doomsword Slash
+who01200 = 65  # Silk Road
 
 [[edit.cards]]
-id = 0x268004AE  # FW/MF · fire
+id = "c04012380"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 270, technique = 204, pressure = 211, physical = 194, intelligence = 228, agility = 186, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012380"
+head = "_face/04_GO1/c04012380/c04012380.g4tx"
+hair = "#685C6A"
+face = "#F7E5CB"
+iris = "#C9868D"
+skin = "#F6E5CB"

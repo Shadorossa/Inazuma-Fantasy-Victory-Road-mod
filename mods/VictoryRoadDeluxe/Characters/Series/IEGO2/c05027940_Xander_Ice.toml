@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027940"  # Xander Ice
-moves = [
-  { move = 0xDF8CB373, level = 3 },                         # Sonic Shot
-  { move = 0x39CB2F02, level = 24 },                        # Dragster
-  { move = 0xD9BB22A7, level = 24 },                        # Air Ride
-  { move = 0x0DCADC54, level = 35 },                        # Emperor Penguin 7
-]
+id = "xander_ice"  # Xander Ice
+
+[edit.moves]
+whs01610 = 3  # Sonic Shot
+who00720 = 24  # Dragster
+who00590 = 24  # Air Ride
+whs01480 = 35  # Emperor Penguin 7
 
 [[edit.cards]]
-id = 0x51AB4F22  # FW/MF · wind
+id = "c05027940"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 247, technique = 209, pressure = 207, physical = 153, intelligence = 151, agility = 174, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tradição[C]\\nPoder de [CR]Pinguins Imperiais 7[
 description.ja = "[CPASSIVE01]伝統[C]\\n[CR]皇帝ペンギン７[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]传统[C]\\n[CR]皇帝企鹅7[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]傳統[C]\\n[CR]皇帝企鵝7[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027940"
+head = "_face/05_GO2/c05027940/c05027940.g4tx"
+hair = "#FDCE64"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

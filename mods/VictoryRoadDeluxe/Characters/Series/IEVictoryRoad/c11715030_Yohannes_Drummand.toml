@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715030"  # Yohannes Drummand
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "yohannes_drummand"  # Yohannes Drummand
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00380 = 20  # Aikido
+who01060 = 30  # Easy Breezy Kid
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xD9724404  # MF/FW · wind
+id = "c11715030"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Giro de Festa[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]祭りの旋回[C]\\n「スピードスター」の味方のダッシュ時：\\nコントロール[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]庙会回旋[C]\\n「速度型」的队友冲刺时：控球[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]廟會迴旋[C]\\n「速度型」的隊友衝刺時：控球[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715030"
+head = "_face/11_VICTORY/c11715030/c11715030.g4tx"
+hair = "#685858"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

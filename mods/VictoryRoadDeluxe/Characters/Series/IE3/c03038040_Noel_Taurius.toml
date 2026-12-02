@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038040"  # Noel Taurius
-moves = [
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0x3069B219, level = 30 },                        # Super Sumo Stomp
-  { move = 0x0597D3F9, level = 30 },                        # Dragon Tornado
-  { move = 0x7BA5586C, level = 55 },                        # Mad Express
-]
+id = "noel_taurius"  # Noel Taurius
 VRFW.MoveGrades = [
   { Move = 0x41F3CDC2, Grade = 2 },                         # Scorching Tackle
 ]
 
+[edit.moves]
+who00070 = 1  # Scorching Tackle
+whd00360 = 30  # Super Sumo Stomp
+whs00350 = 30  # Dragon Tornado
+whd00510 = 55  # Mad Express
+
 [[edit.cards]]
-id = 0x58A97871  # FW/DF · fire
+id = "c03038040"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Rugido das cinzas[C]\\nFísico [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]残り火の咆哮[C]\\n「壁」の味方全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]灰烬之咆哮[C]\\n所有「铁壁」的队友的体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]灰燼之咆哮[C]\\n所有「鐵壁」的隊友的體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038040"
+head = "_face/03_IE3/c03038040/c03038040.g4tx"
+hair = "#403726"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

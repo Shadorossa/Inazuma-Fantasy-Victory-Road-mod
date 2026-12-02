@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070510"  # Mirela Delisle
-moves = [
-  { move = 0xB5B7108F, level = 13 },                        # Shadow Stitch
-  { move = 0x6633159F, level = 20 },                        # Gravitation
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0x93885A64, level = 38 },                        # Fire Drill
-]
+id = "mirela_delisle"  # Mirela Delisle
+
+[edit.moves]
+whd00090 = 13  # Shadow Stitch
+whd00300 = 20  # Gravitation
+who00160 = 30  # Afterimage
+whd01070 = 38  # Fire Drill
 
 [[edit.cards]]
-id = 0x4814D147  # DF/GK · fire
+id = "c11070510"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 182, technique = 180, pressure = 234, physical = 269, intelligence = 258, agility = 207, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ponte para o nada[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]虚無への橋[C]\\nピッチ上の[CPASSIVE01]京前嵐山中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]通往虚无之桥[C]\\n场上每有1名[CPASSIVE01]京前岚山[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]通往虛無之橋[C]\\n場上每有1名[CPASSIVE01]京前嵐山中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070510"
+head = "_face/11_VICTORY/c11070510/c11070510.g4tx"
+hair = "#363940"
+face = "#FFDCC9"
+iris = "#305198"
+skin = "#FFDCC9"

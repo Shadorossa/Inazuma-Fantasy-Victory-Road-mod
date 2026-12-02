@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028310"  # Kath Leaflin
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0x322F0C40, level = 40 },                        # Spider Web
-  { move = 0xB37CD264, level = 52 },                        # Am-Bush
-]
+id = "kath_leaflin"  # Kath Leaflin
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00290 = 13  # Photon Crash
+whd00060 = 40  # Spider Web
+whd00590 = 52  # Am-Bush
 
 [[edit.cards]]
-id = 0xBC8F1069  # DF/GK · fire
+id = "c02028310"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 211, technique = 209, pressure = 212, physical = 215, intelligence = 265, agility = 177, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro flamejante[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]眩い壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]崭新之墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]嶄新之牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028310"
+head = "_face/02_IE2/c02028310/c02028310.g4tx"
+hair = "#C0B01E"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

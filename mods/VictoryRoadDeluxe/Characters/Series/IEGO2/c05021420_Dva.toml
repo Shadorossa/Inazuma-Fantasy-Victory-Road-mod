@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021420"  # Dva
-moves = [
-  { move = 0x93885A64, level = 5 },                         # Fire Drill
-  { move = 0x232D05EC, level = 38 },                        # Tiger Drive
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x64CDCFB9, level = 50 },                        # Rising Dragon
-]
+id = "dva"  # Dva
+
+[edit.moves]
+whd01070 = 5  # Fire Drill
+whs00960 = 38  # Tiger Drive
+who00480 = 38  # Field of Force
+who00840 = 50  # Rising Dragon
 
 [[edit.cards]]
-id = 0x2A42242B  # DF/MF · forest
+id = "c05021420"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego do tigre[C]\\nNa segunda parte: f�
 description.ja = "[CPASSIVE01]虎の二度目の息吹[C]\\n後半：フィジカル[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]猛虎回气[C]\\n下半场：体格[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]猛虎回氣[C]\\n下半場：體格[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021420"
+head = "_face/05_GO2/c05021420/c05021420.g4tx"
+hair = "#3F2B44"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039080"  # Vladimir Blade
-moves = [
-  { move = 0xF4A1E0B0, level = 1 },                         # Entropic Arrows
-  { move = 0x3C843987, level = 2 },                         # Flurry Dash
-  { move = 0x0B011EBF, level = 39 },                        # Fireball Screw
-  { move = 0x19B4B151, level = 56 },                        # Great Blaster
-]
+
+[edit.moves]
+whs01620 = 1  # Entropic Arrows
+who00020 = 2  # Flurry Dash
+whs01180 = 39  # Fireball Screw
+whs02180 = 56  # Great Blaster
 
 [[edit.cards]]
-id = 0x1E987FBF  # FW/MF · fire
+id = "c06039080"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 323, control = 275, technique = 243, pressure = 181, physical = 224, intelligence = 225, agility = 169, freedom = 221 }
 cells = { rogue_rarity = 4 }
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Irmão na sombra[C]\\nQuando um colega «Canhoneir
 description.ja = "[CPASSIVE01]影の兄[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]暗处的兄长[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]暗處的兄長[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039080"
+head = "_face/06_GO3/c06039080/c06039080.g4tx"
+hair = "#2A4771"
+face = "#F8C89A"
+iris = "#844C29"
+skin = "#F8C89A"

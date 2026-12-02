@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026860"  # Hugh Dunnit
-moves = [
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0xF14FDC17, level = 23 },                        # Shot Pocket
-  { move = 0x46A71C03, level = 23 },                        # Black Hole
-  { move = 0xF309624E, level = 52 },                        # Dual Smash
-]
+id = "hugh_dunnit"  # Hugh Dunnit
+
+[edit.moves]
+whk00090 = 12  # Pressure Punch
+whk00040 = 23  # Shot Pocket
+whk00390 = 23  # Black Hole
+whk00340 = 52  # Dual Smash
 
 [[edit.cards]]
-id = 0x1F441E7C  # GK/FW · mountain
+id = "c02026860"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo do glaciar[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]氷河の盾[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]冰川之盾[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]冰川之盾[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026860"
+head = "_face/02_IE2/c02026860/c02026860.g4tx"
+hair = "#497602"
+face = "#FFE1B1"
+iris = "#7F4901"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000610"  # Par Scal
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0xDF2D9951, level = 52 },                        # Close Counter
-  { move = 0x06B22DB5, level = 52 },                        # Gyro-Blocker
-  { move = 0xB8C5883B, level = 52 },                        # God Hand X
-]
+id = "par_scal"  # Par Scal
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk00770 = 52  # Close Counter
+whk01030 = 52  # Gyro-Blocker
+whk00530 = 52  # God Hand X
 
 [[edit.cards]]
-id = 0x66E09C37  # GK/MF · fire
+id = "c04000610"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 180, technique = 151, pressure = 298, physical = 230, intelligence = 221, agility = 166, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gravidade zero[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]無重力[C]\\nピッチ上の[CPASSIVE01]栄都学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]零重力[C]\\n场上每有1名[CPASSIVE01]荣都[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]零重力[C]\\n場上每有1名[CPASSIVE01]榮都[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000610"
+head = "_face/04_GO1/c04000610/c04000610.g4tx"
+hair = "#DFDCB1"
+face = "#E5A464"
+iris = ""
+skin = "#E4A363"

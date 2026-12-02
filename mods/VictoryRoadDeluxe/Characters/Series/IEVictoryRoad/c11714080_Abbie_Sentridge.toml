@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714080"  # Abbie Sentridge
-moves = [
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x60F8D774, level = 30 },                        # Gravestone
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "abbie_sentridge"  # Abbie Sentridge
+
+[edit.moves]
+whd00620 = 20  # Iron Wall
+who01020 = 30  # Black Tide Ride
+whd00600 = 30  # Gravestone
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x823AFAAA  # DF/MF · mountain
+id = "c11714080"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda de Pedra[C]\\nPor cada adversário «Golead
 description.ja = "[CPASSIVE01]石の守り[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩石守卫[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩石守衛[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714080"
+head = "_face/11_VICTORY/c11714080/c11714080.g4tx"
+hair = "#475F49"
+face = "#FEDACA"
+iris = "#1C221E"
+skin = "#FFDACA"

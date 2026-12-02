@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090500"  # Theobald Longwood
-moves = [
-  { move = 0x60397CCA, level = 13 },                        # Cross Drive
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0x07D16DA0, level = 38 },                        # Inazuma-1
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "theobald_longwood"  # Theobald Longwood
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+whs00300 = 30  # Shine Drive
+whs00050 = 38  # Inazuma-1
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xEE3F5E67  # FW/DF · wind
+id = "c11090500"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aurora da floresta[C]\\nNo meio-campo adversário:
 description.ja = "[CPASSIVE01]森の夜明け[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]森林黎明[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]森林黎明[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090500"
+head = "_face/11_VICTORY/c11090500/c11090500.g4tx"
+hair = "#B5B7B6"
+face = "#FDC0A1"
+iris = "#4BC9DF"
+skin = "#FDC0A1"

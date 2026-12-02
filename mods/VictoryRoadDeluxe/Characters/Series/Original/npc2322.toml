@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc2322"  # npc2322
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x4C1D87D5, level = 20 },                        # Bed of Roses
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00620 = 20  # Bed of Roses
+whs01200 = 30  # Pegasus Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x7F820E51  # FW/MF · forest
+id = "npc2322"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010570"  # Pyro Nyah
-moves = [
-  { move = 0x9349F1DA, level = 23 },                        # Zephyr Shot
-  { move = 0x39CB2F02, level = 30 },                        # Dragster
-  { move = 0x87BC8A8C, level = 43 },                        # Hydro Flow
-  { move = 0xB3CA3CB6, level = 49 },                        # Parkour Power
-]
+id = "pyro_nyah"  # Pyro Nyah
+
+[edit.moves]
+whs01460 = 23  # Zephyr Shot
+who00720 = 30  # Dragster
+who01220 = 43  # Hydro Flow
+whs02440 = 49  # Parkour Power
 
 [[edit.cards]]
-id = 0x0F9CAC58  # FW/MF · wind
+id = "c04010570"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Contra-ataque[C]\\nQuando alguém da sua equipa re
 description.ja = "[CPASSIVE01]カウンター[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]反击[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]反擊[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010570"
+head = "_face/04_GO1/c04010570/c04010570.g4tx"
+hair = "#524B5B"
+face = "#DAC6A8"
+iris = "#D22F28"
+skin = "#DAC6A8"

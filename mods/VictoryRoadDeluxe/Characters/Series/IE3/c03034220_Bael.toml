@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034220"  # Bael
-moves = [
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0x09BBF3D9, level = 1 },                         # Dark Whirlwind
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0x6633159F, level = 72 },                        # Gravitation
-]
+id = "bael"  # Bael
+
+[edit.moves]
+whd00710 = 1  # Duskfall
+who00400 = 1  # Dark Whirlwind
+who00780 = 34  # Blast Mine
+whd00300 = 72  # Gravitation
 
 [[edit.cards]]
-id = 0x47A1B421  # DF/MF · mountain
+id = "c03034220"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Redemoinho sombrio[C]\\nNo seu meio-campo:\\npoder
 description.ja = "[CPASSIVE01]闇の旋風[C]\\n自陣：[CR]竜巻毒霧[C]と[CR]ゴー・トゥ・ヘル[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]黑暗旋风[C]\\n在己方半场：[CR]龙卷毒雾[C]和[CR]坠入地狱[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]黑暗旋風[C]\\n在己方半場：[CR]龍捲毒霧[C]和[CR]墜入地獄[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034220"
+head = "_face/03_IE3/c03034220/c03034220.g4tx"
+hair = "#6C7385"
+face = "#F8C89A"
+iris = "#9082BF"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010160"  # Winsor Compete
-moves = [
-  { move = 0x88D7393F, level = 13 },                        # Vigorous Stomp
-  { move = 0x7D6E9A87, level = 20 },                        # The Wall
-  { move = 0x65B7C1F1, level = 30 },                        # Sumo Stomp
-  { move = 0x166B0073, level = 38 },                        # Super Armadillo
-]
+
+[edit.moves]
+whd10090 = 13  # Vigorous Stomp
+whd00010 = 20  # The Wall
+whd00100 = 30  # Sumo Stomp
+who00110 = 38  # Super Armadillo
 
 [[edit.cards]]
-id = 0x8F1C1AFC  # DF/GK · mountain
+id = "c11010160"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Passada Vigorosa[C]\\nPor cada aliado defesa de [C
 description.ja = "[CPASSIVE01]力強い踏み込み[C]\\nピッチ上のDFの[CPASSIVE01]南雲原中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]矫健的步伐[C]\\n场上每有1名后卫的[CPASSIVE01]南云原中学[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]矯健的步伐[C]\\n場上每有1名後衛的[CPASSIVE01]南雲原中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010160"
+head = "_face/11_VICTORY/c11010160/c11010160.g4tx"
+hair = "#342F3A"
+face = "#FFDCC9"
+iris = "#D9AA9D"
+skin = "#FFDCC9"

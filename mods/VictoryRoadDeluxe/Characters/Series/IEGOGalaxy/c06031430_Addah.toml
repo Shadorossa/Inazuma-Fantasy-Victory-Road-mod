@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031430"  # A'ddah
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0xDE8F72FA, level = 8 },                         # Under Miner
-  { move = 0x7D6E9A87, level = 30 },                        # The Wall
-  { move = 0x72BFA108, level = 45 },                        # Wall of Atlantis
-]
+id = "a_ddah"  # A'ddah
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd01300 = 8  # Under Miner
+whd00010 = 30  # The Wall
+whd00910 = 45  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x3FD12647  # DF/GK · mountain
+id = "c06031430"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Muralha da Atlântida[C]\\nPoder de [CPASSIVE01]bl
 description.ja = "[CPASSIVE01]アトランティスの城壁[C]\\n[CPASSIVE01]サンドリアスイレブン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]亚特兰蒂斯之墙[C]\\n所有[CPASSIVE01]沙德利亚斯十一人[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]亞特蘭提斯之牆[C]\\n所有[CPASSIVE01]沙德利亞斯十一人[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031430"
+head = "_face/06_GO3/c06031430/c06031430.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#72B0A1"
+skin = "#AB8763"

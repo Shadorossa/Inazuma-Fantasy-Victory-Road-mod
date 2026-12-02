@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033130"  # Moeneeb Booysen
-moves = [
-  { move = 0xB37CD264, level = 10 },                        # Am-Bush
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x36A270F2, level = 16 },                        # Rolling Slide
-  { move = 0x087999EE, level = 34 },                        # Heel Drop
-]
+id = "moeneeb_booysen"  # Moeneeb Booysen
+
+[edit.moves]
+whd00590 = 10  # Am-Bush
+who00290 = 13  # Aurora Dribble
+whd00660 = 16  # Rolling Slide
+who00500 = 34  # Heel Drop
 
 [[edit.cards]]
-id = 0xC12B0380  # DF/MF · wind
+id = "c03033130"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Emboscada no matagal[C]\\nPor cada adversário de 
 description.ja = "[CPASSIVE01]茂みの待ち伏せ[C]\\nピッチ上の[CPASSIVE01]レッドマタドール[C]の相手1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]灌木丛伏击[C]\\n场上每有1名[CPASSIVE01]红色斗牛士[C]的对手：对方全队压迫[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]灌木叢伏擊[C]\\n場上每有1名[CPASSIVE01]紅色鬥牛士[C]的對手：對方全隊壓迫[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033130"
+head = "_face/03_IE3/c03033130/c03033130.g4tx"
+hair = "#504120"
+face = "#B47641"
+iris = "#000000"
+skin = "#B37640"

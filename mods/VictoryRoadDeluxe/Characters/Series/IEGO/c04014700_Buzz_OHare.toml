@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014700"  # Buzz O'Hare
-moves = [
-  { move = 0x6A66FA7E, level = 6 },                         # Killer Whale
-  { move = 0x5739C70C, level = 24 },                        # Guided Collide
-  { move = 0x016DEA27, level = 28 },                        # Accelerator Gears
-  { move = 0x6ADE9E01, level = 42 },                        # Illusory Ball
-]
+id = "buzz_o_hare"  # Buzz O'Hare
+
+[edit.moves]
+whd00800 = 6  # Killer Whale
+who00960 = 24  # Guided Collide
+whs02090 = 28  # Accelerator Gears
+who00040 = 42  # Illusory Ball
 
 [[edit.cards]]
-id = 0xCC3B79A6  # MF/DF · forest
+id = "c04014700"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014700"
+head = "_face/04_GO1/c04014700/c04014700.g4tx"
+hair = "#494B57"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

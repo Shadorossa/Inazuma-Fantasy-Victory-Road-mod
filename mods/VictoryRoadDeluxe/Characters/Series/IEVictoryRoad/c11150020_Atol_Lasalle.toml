@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150020"  # Atol Lasalle
-moves = [
-  { move = 0xDA3FF6C9, level = 13 },                        # Criss-Cross
-  { move = 0x6E53E2B3, level = 20 },                        # Angel Ball
-  { move = 0xB501FE5D, level = 30 },                        # Holy Roller
-  { move = 0xE0549BE6, level = 38 },                        # Easy Breezy Kid
-]
+id = "atol_lasalle"  # Atol Lasalle
+
+[edit.moves]
+who00790 = 13  # Criss-Cross
+who00640 = 20  # Angel Ball
+whs02140 = 30  # Holy Roller
+who01060 = 38  # Easy Breezy Kid
 
 [[edit.cards]]
-id = 0xD46EC0AA  # MF/DF · wind
+id = "c11150020"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 251, technique = 277, pressure = 197, physical = 200, intelligence = 244, agility = 174, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Bola abençoada[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]祝福されたボール[C]\\n[CPASSIVE01]世宇子中[C]の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]受祝福之球[C]\\n[CPASSIVE01]世宇子[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]受祝福之球[C]\\n[CPASSIVE01]世宇子[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150020"
+head = "_face/11_VICTORY/c11150020/c11150020.g4tx"
+hair = "#9CC6D6"
+face = "#FECBB8"
+iris = "#56676E"
+skin = "#FECBB8"

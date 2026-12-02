@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036070"  # Mag Nessium
-moves = [
-  { move = 0x9B916289, level = 21 },                        # Jurassic Jaws
-  { move = 0x13D845C9, level = 34 },                        # Samba Strike
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x8D5B6847, level = 48 },                        # Odin Sword
-]
+id = "mag_nessium"  # Mag Nessium
+
+[edit.moves]
+whs01960 = 21  # Jurassic Jaws
+whs01090 = 34  # Samba Strike
+whd00880 = 38  # Side Swipe
+whs01070 = 48  # Odin Sword
 
 [[edit.cards]]
-id = 0xC1637326  # FW/MF · mountain
+id = "c06036070"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 216, technique = 248, pressure = 227, physical = 224, intelligence = 208, agility = 166, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036070"
+head = "_face/06_GO3/c06036070/c06036070.g4tx"
+hair = "#4B3E2E"
+face = "#C9966B"
+iris = "#AF68C6"
+skin = "#C9966B"

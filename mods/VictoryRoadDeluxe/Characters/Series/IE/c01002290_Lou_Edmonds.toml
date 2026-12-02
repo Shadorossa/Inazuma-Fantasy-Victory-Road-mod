@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002290"  # Lou Edmonds
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x5049A011, level = 1 },                         # Spinning Shot
-  { move = 0x41F3CDC2, level = 8 },                         # Scorching Tackle
-  { move = 0x00D8C57C, level = 70 },                        # Fireball Storm
-]
+id = "lou_edmonds"  # Lou Edmonds
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whs00130 = 1  # Spinning Shot
+who00070 = 8  # Scorching Tackle
+whs00450 = 70  # Fireball Storm
 
 [[edit.cards]]
-id = 0x510159CF  # FW/MF · fire
+id = "c01002290"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Corte de fogo[C]\\nPoder de [CPASSIVE01]drible[C] 
 description.ja = "[CPASSIVE01]炎の斬撃[C]\\n[CPASSIVE01]傘美野中[C]の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]火焰斩[C]\\n所有[CPASSIVE01]伞美野中学[C]的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]火焰斬[C]\\n所有[CPASSIVE01]傘美野中學[C]的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002290"
+head = "_face/01_IE1/c01002290/c01002290.g4tx"
+hair = "#D4BD89"
+face = "#E9AF6F"
+iris = ""
+skin = "#E9AF6F"

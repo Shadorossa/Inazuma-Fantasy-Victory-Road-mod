@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035330"  # Uzma Kyallak
-moves = [
-  { move = 0x5739C70C, level = 1 },                         # Guided Collide
-  { move = 0x650FA58E, level = 19 },                        # Spin Out
-  { move = 0xF7E49F60, level = 34 },                        # Magnetism
-  { move = 0x05124F07, level = 48 },                        # Fission and Fusion
-]
+id = "uzma_kyallak"  # Uzma Kyallak
+
+[edit.moves]
+who00960 = 1  # Guided Collide
+who00940 = 19  # Spin Out
+whd01030 = 34  # Magnetism
+whs01980 = 48  # Fission and Fusion
 
 [[edit.cards]]
-id = 0xB5FCA795  # MF/DF · wind
+id = "c06035330"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Visão de jogo[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]ゲームビジョン[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]比赛视野[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]比賽視野[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035330"
+head = "_face/06_GO3/c06035330/c06035330.g4tx"
+hair = "#161F40"
+face = "#88B4A5"
+iris = "#000100"
+skin = "#88B4A5"

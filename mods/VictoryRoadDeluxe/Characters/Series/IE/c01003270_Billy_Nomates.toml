@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003270"  # Billy Nomates
-moves = [
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xBE0E4AD0, level = 12 },                        # Fireball Knuckle
-  { move = 0xE9968761, level = 16 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 60 },                        # Double Rocket
-]
+id = "billy_nomates"  # Billy Nomates
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00030 = 12  # Fireball Knuckle
+whk00150 = 16  # Rocket Kobushi
+whk00350 = 60  # Double Rocket
 
 [[edit.cards]]
-id = 0x773E1324  # GK/DF · forest
+id = "c01003270"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 205, technique = 204, pressure = 223, physical = 246, intelligence = 227, agility = 244, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça intransponível[C]\\nPor cada colega da s
 description.ja = "[CPASSIVE01]越えられぬ鎧[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]难越铠甲[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]難越鎧甲[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003270"
+head = "_face/01_IE1/c01003270/c01003270.g4tx"
+hair = "#403850"
+face = "#E7AE6B"
+iris = "#000000"
+skin = "#E7AE6B"

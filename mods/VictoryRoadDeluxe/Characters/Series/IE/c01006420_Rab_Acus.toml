@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006420"  # Rab Acus
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0x29B328E6, level = 25 },                        # Spectacle Crash
-  { move = 0xC66BD10D, level = 33 },                        # Zigzag Spark
-  { move = 0x07D16DA0, level = 55 },                        # Inazuma-1
-]
+id = "rab_acus"  # Rab Acus
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whs00760 = 25  # Spectacle Crash
+who00080 = 33  # Zigzag Spark
+whs00050 = 55  # Inazuma-1
 
 [[edit.cards]]
-id = 0x391A6BE1  # FW/MF · wind
+id = "c01006420"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 250, technique = 217, pressure = 182, physical = 198, intelligence = 186, agility = 192, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pontapé inicial inicial[C]\\nNo início de cada p
 description.ja = "[CPASSIVE01]最初のキックオフ[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]最初开球[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]最初開球[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006420"
+head = "_face/01_IE1/c01006420/c01006420.g4tx"
+hair = "#5E5D31"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

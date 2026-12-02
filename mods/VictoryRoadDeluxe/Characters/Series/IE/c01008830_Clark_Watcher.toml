@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008830"  # Clark Watcher
-moves = [
-  { move = 0x7EEA4EE9, level = 16 },                        # Blade Attack
-  { move = 0xB4757AB8, level = 25 },                        # Divine Stamp
-  { move = 0xA7B451B3, level = 28 },                        # Paladin Strike
-  { move = 0x637C031A, level = 54 },                        # No Escape
-]
+id = "clark_watcher"  # Clark Watcher
+
+[edit.moves]
+whd00210 = 16  # Blade Attack
+whd00190 = 25  # Divine Stamp
+whs01140 = 28  # Paladin Strike
+whd00400 = 54  # No Escape
 
 [[edit.cards]]
-id = 0xC9C4D4F7  # DF/FW · mountain
+id = "c01008830"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sprint vibrante[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]脈打つスプリント[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]热烈冲刺[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]熱烈衝刺[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008830"
+head = "_face/01_IE1/c01008830/c01008830.g4tx"
+hair = "#7F501A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

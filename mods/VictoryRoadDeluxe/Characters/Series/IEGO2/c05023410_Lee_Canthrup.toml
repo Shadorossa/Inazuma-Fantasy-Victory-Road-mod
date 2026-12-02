@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023410"  # Lee Canthrup
 moves = [
-  { move = 0x53E9C2A3, level = 1 },                         # Capable Hands
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0x4AF2F3E2, level = 65 },                        # Bridge to Nowhere
-  { move = 0x585098FC, level = 75 },                        # Slice and Dice
+  { move = "whk00880", level = 1 },                         # Capable Hands
+  { move = "whk00300", level = 38 },                        # Beast Fang
+  { move = "whk00890", level = 65 },                        # Bridge to Nowhere
+  { move = "whd00820", level = 75 },                        # Slice and Dice
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xA200C165, level = 43 },                        # wkk00500
+  { move = "wkk00500", level = 43 },                        # wkk00500
 ]
 
 [[edit.cards]]
-id = 0xAB66BF63  # GK/DF · fire
+id = "c05023410"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 225, technique = 232, pressure = 244, physical = 230, intelligence = 259, agility = 271, freedom = 213 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Mãos da lua[C]\\nPor cada aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]月の手[C]\\nピッチ上の[CPASSIVE01]ツキガミの一族[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]月之手[C]\\n场上每有1名[CPASSIVE01]月神一族[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]月之手[C]\\n場上每有1名[CPASSIVE01]月神一族[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023410"
+head = "_face/05_GO2/c05023410/c05023410.g4tx"
+hair = "#8BB0C3"
+face = "#F7E5CB"
+iris = "#E4906E"
+skin = "#F7E5CB"

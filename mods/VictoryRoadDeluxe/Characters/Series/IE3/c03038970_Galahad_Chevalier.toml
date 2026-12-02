@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038970"  # Galahad Chevalier
-moves = [
-  { move = 0x3663DB4C, level = 22 },                        # Utter Gutsiness Bat
-  { move = 0x4BD584B7, level = 39 },                        # Power Charge
-  { move = 0xA7B451B3, level = 49 },                        # Paladin Strike
-  { move = 0xB4757AB8, level = 55 },                        # Divine Stamp
-]
+id = "galahad_chevalier"  # Galahad Chevalier
+
+[edit.moves]
+whs00270 = 22  # Utter Gutsiness Bat
+whd00630 = 39  # Power Charge
+whs01140 = 49  # Paladin Strike
+whd00190 = 55  # Divine Stamp
 
 [[edit.cards]]
-id = 0x7C55103D  # FW/DF · fire
+id = "c03038970"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 393, control = 248, technique = 231, pressure = 108, physical = 196, intelligence = 135, agility = 154, freedom = 251 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Grito de guerra[C]\\nDurante a [CPASSIVE01]Fase de
 description.ja = "[CPASSIVE01]雄叫び[C]\\nチームの[CPASSIVE01]ヒーロータイム[C]中：\\nチーム全員の必殺技のテンション消費[CPASSIVE01]-20％[C]（重複しない）"
 description.zh_hans = "[CPASSIVE01]战吼[C]\\n队伍的[CPASSIVE01]怒火时刻[C]期间：\\n全队必杀技的气势消耗[CPASSIVE01]-20%[C]（不叠加）"
 description.zh_hant = "[CPASSIVE01]戰吼[C]\\n隊伍的[CPASSIVE01]怒火時刻[C]期間：\\n全隊必殺技的氣勢消耗[CPASSIVE01]-20%[C]（不疊加）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038970"
+head = "_face/03_IE3/c03038970/c03038970.g4tx"
+hair = "#A19D92"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

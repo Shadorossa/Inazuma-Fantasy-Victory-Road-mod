@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027120"  # Tey Liadika
-moves = [
-  { move = 0x17110E3B, level = 12 },                        # Jumbo Sandwich
-  { move = 0x24E5068E, level = 23 },                        # Fractal Repeller
-  { move = 0x4FE09C7A, level = 34 },                        # Acrobatic Keep
-  { move = 0x0D0B77EA, level = 53 },                        # Floral Fiesta
-]
+id = "tey_liadika"  # Tey Liadika
+
+[edit.moves]
+whd00850 = 12  # Jumbo Sandwich
+whd00970 = 23  # Fractal Repeller
+who00870 = 34  # Acrobatic Keep
+whd01090 = 53  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x09E2B91C  # DF/MF · mountain
+id = "c05027120"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Território de rocha[C]\\nNo seu meio-campo: poder
 description.ja = "[CPASSIVE01]岩の縄張り[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]岩石领地[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]岩石領地[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027120"
+head = "_face/05_GO2/c05027120/c05027120.g4tx"
+hair = "#40332B"
+face = "#BB8652"
+iris = "#6D829F"
+skin = "#BB8652"

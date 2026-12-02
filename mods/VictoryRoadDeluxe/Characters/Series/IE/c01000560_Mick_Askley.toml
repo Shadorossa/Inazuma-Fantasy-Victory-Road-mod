@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000560"  # Mick Askley
-moves = [
-  { move = 0x18C035B4, level = 10 },                        # Ghost Pull
-  { move = 0x0F703132, level = 15 },                        # Black Magic
-  { move = 0x34E4CEAB, level = 42 },                        # Barbarian Shield
-  { move = 0x58E8FC83, level = 50 },                        # Rolling Hell
-]
+id = "mick_askley"  # Mick Askley
+
+[edit.moves]
+whd00150 = 10  # Ghost Pull
+who00100 = 15  # Black Magic
+whd00560 = 42  # Barbarian Shield
+who00060 = 50  # Rolling Hell
 
 [[edit.cards]]
-id = 0x79DF9B0E  # MF/DF · forest
+id = "c01000560"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 319, control = 258, technique = 258, pressure = 128, physical = 169, intelligence = 178, agility = 132, freedom = 293 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Roda do submundo[C]\\nQuando um colega «Místico�
 description.ja = "[CPASSIVE01]冥界の車輪[C]\\n「神秘」のFWの味方のシュート時：プレッシャー[CPASSIVE01]+5％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冥界之轮[C]\\n「神秘」的前锋的队友射门时：压迫[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冥界之輪[C]\\n「神秘」的前鋒的隊友射門時：壓迫[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000560"
+head = "_face/01_IE1/c01000560/c01000560.g4tx"
+hair = "#D5C4B2"
+face = "#D5C4B2"
+iris = "#000000"
+skin = "#EFAD6B"

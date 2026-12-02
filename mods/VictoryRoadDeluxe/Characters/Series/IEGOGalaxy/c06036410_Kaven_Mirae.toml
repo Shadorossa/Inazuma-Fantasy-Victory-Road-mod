@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036410"  # Kaven Mirae
-moves = [
-  { move = 0x8B31808E, level = 8 },                         # Wormhole
-  { move = 0x2C3D95DD, level = 26 },                        # Sleeping Dust
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0x1FA91CF4, level = 48 },                        # Negative Feedback
-]
+id = "kaven_mirae"  # Kaven Mirae
+
+[edit.moves]
+whk00410 = 8  # Wormhole
+whd00470 = 26  # Sleeping Dust
+whk00900 = 38  # Gravity Point
+whk01020 = 48  # Negative Feedback
 
 [[edit.cards]]
-id = 0x90307C7C  # GK/DF · forest
+id = "c06036410"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 201, technique = 186, pressure = 231, physical = 211, intelligence = 220, agility = 258, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de campeão[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]王者の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]冠军反应[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍反應[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036410"
+head = "_face/06_GO3/c06036410/c06036410.g4tx"
+hair = "#60B272"
+face = "#DCC251"
+iris = "#FBFC3F"
+skin = "#DCC251"

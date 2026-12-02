@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001020"  # Adamant Walhalla
-moves = [
-  { move = 0x17110E3B, level = 1 },                         # Jumbo Sandwich
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
-  { move = 0xAA67E325, level = 35 },                        # Desert Blast
-]
+id = "adamant_walhalla"  # Adamant Walhalla
+
+[edit.moves]
+whd00850 = 1  # Jumbo Sandwich
+whd00750 = 20  # Whirlpool
+whd00800 = 35  # Killer Whale
+whd00580 = 35  # Desert Blast
 
 [[edit.cards]]
-id = 0xF1FCD423  # DF/MF · wind
+id = "c04001020"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Valhalla[C]\\nPor cada aliado de [CPASSIVE01]Manno
 description.ja = "[CPASSIVE01]ヴァルハラ[C]\\nピッチ上の[CPASSIVE01]万能坂中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]瓦尔哈拉[C]\\n场上每有1名[CPASSIVE01]万能坂[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]瓦爾哈拉[C]\\n場上每有1名[CPASSIVE01]萬能坂[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001020"
+head = "_face/04_GO1/c04001020/c04001020.g4tx"
+hair = "#7D889A"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77354"

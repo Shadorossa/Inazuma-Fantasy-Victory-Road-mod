@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706080"  # Landric Delphin
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "landric_delphin"  # Landric Delphin
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00750 = 20  # Whirlpool
+whd00390 = 30  # Double Cyclone
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x15531B91  # DF/MF · wind
+id = "c11706080"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Golfinho veloz[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]俊敏なイルカ[C]\\n[CPASSIVE01]サーフィン部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷海豚[C]\\n所有[CPASSIVE01]冲浪社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷海豚[C]\\n所有[CPASSIVE01]衝浪社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706080"
+head = "_face/11_VICTORY/c11706080/c11706080.g4tx"
+hair = "#81899E"
+face = "#B3705D"
+iris = "#BAB782"
+skin = "#B3705D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc0384"  # npc0384
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0xBA662B00, level = 30 },                        # Pterrordactyl Swoop
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00380 = 20  # Aikido
+whd00990 = 30  # Pterrordactyl Swoop
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xB9E662B0  # MF/DF · wind
+id = "npc0384"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"

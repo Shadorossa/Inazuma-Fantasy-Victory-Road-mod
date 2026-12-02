@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004050"  # Ainsley Burns
-moves = [
-  { move = 0x18019E0A, level = 9 },                         # Double Grenade
-  { move = 0x568262FA, level = 22 },                        # Dark Tornado
-  { move = 0x74CC079C, level = 33 },                        # Big Fan
-  { move = 0xB5B7108F, level = 50 },                        # Shadow Stitch
-]
+id = "ainsley_burns"  # Ainsley Burns
+
+[edit.moves]
+whs00540 = 9  # Double Grenade
+whs00430 = 22  # Dark Tornado
+who00450 = 33  # Big Fan
+whd00090 = 50  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xDB5B9D71  # FW/MF · mountain
+id = "c01004050"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 279, technique = 270, pressure = 165, physical = 188, intelligence = 208, agility = 166, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finta certeira[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]的確なフェイント[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准假动作[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準假動作[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004050"
+head = "_face/01_IE1/c01004050/c01004050.g4tx"
+hair = "#E09F8D"
+face = "#EFCD9D"
+iris = "#000000"
+skin = "#EFCD9D"

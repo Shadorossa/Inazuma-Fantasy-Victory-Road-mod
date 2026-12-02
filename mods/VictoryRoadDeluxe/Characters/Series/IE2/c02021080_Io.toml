@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021080"  # Io
-moves = [
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x6633159F, level = 10 },                        # Gravitation
-  { move = 0x5FE1545F, level = 35 },                        # Flame Veil
-  { move = 0x65766A4F, level = 56 },                        # Meteor Blade
-]
+id = "io"  # Io
+
+[edit.moves]
+who00410 = 1  # Warp Drive
+whd00300 = 10  # Gravitation
+who00460 = 35  # Flame Veil
+whs00510 = 56  # Meteor Blade
 
 [[edit.cards]]
-id = 0x12035AF3  # MF/FW · fire
+id = "c02021080"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 250, technique = 262, pressure = 200, physical = 184, intelligence = 242, agility = 178, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Vulcão de Io[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]イオの火山[C]\\nピッチ上の火属性の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]木卫一火山[C]\\n场上每有1名火属性的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]木衛一火山[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021080"
+head = "_face/02_IE2/c02021080/c02021080.g4tx"
+hair = "#D2671F"
+face = "#FFB55A"
+iris = ""
+skin = "#FFB55A"

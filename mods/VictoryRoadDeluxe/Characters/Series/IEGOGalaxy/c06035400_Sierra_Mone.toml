@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035400"  # Sierra Mone
-moves = [
-  { move = 0xF400CA92, level = 27 },                        # Anchors Aweigh
-  { move = 0xC4701649, level = 30 },                        # Ice Block
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-  { move = 0x922AB1CF, level = 38 },                        # Safety First
-]
+id = "sierra_mone"  # Sierra Mone
+
+[edit.moves]
+whk00740 = 27  # Anchors Aweigh
+whk00460 = 30  # Ice Block
+whk00790 = 38  # Crystal Barrier
+whk00400 = 38  # Safety First
 
 [[edit.cards]]
-id = 0x9B9EE2D3  # GK/MF · wind
+id = "c06035400"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 215, technique = 224, pressure = 219, physical = 173, intelligence = 221, agility = 215, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do vento[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]風の守護者[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之守护者[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之守護者[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035400"
+head = "_face/06_GO3/c06035400/c06035400.g4tx"
+hair = "#858084"
+face = "#C0DBD2"
+iris = "#C971AB"
+skin = "#C0DBD2"

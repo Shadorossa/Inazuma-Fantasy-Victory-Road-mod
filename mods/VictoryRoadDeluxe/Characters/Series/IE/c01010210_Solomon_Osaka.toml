@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010210"  # Solomon Osaka
-moves = [
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x4741C0E8, level = 27 },                        # Steeple Shot
-  { move = 0xA8E0F6C2, level = 36 },                        # Kung Fu Header
-  { move = 0x4E5B398C, level = 50 },                        # Acrobat Bomber
-]
+id = "solomon_osaka"  # Solomon Osaka
+
+[edit.moves]
+who00110 = 20  # Super Armadillo
+whs00920 = 27  # Steeple Shot
+whs00290 = 36  # Kung Fu Header
+whs00520 = 50  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x0EB132FC  # FW/MF · wind
+id = "c01010210"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Esquiva fulminante[C]\\nPor cada colega «Goleador
 description.ja = "[CPASSIVE01]電撃の切り返し[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雷霆变向[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雷霆變向[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010210"
+head = "_face/01_IE1/c01010210/c01010210.g4tx"
+hair = "#608A80"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

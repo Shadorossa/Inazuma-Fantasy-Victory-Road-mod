@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036960"  # Fez Monkton
-moves = [
-  { move = 0xA5777314, level = 34 },                        # Assault Shot
-  { move = 0x1A868BED, level = 34 },                        # Clone Defence
-  { move = 0x4031A7F5, level = 62 },                        # Mole Fake
-  { move = 0x1B44E1DA, level = 62 },                        # Stone Wall
-]
+id = "fez_monkton"  # Fez Monkton
+
+[edit.moves]
+whs00890 = 34  # Assault Shot
+whd00250 = 34  # Clone Defence
+who00170 = 62  # Mole Fake
+whd00350 = 62  # Stone Wall
 
 [[edit.cards]]
-id = 0x8591564F  # FW/DF · forest
+id = "c03036960"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 250, technique = 223, pressure = 190, physical = 155, intelligence = 197, agility = 190, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Culminação da floresta[C]\\nPor cada colega de F
 description.ja = "[CPASSIVE01]森のクライマックス[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之巅峰[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之巔峰[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036960"
+head = "_face/03_IE3/c03036960/c03036960.g4tx"
+hair = "#A33B3B"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

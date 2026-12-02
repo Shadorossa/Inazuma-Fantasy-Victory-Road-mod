@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700530"  # Rafton Calmers
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x8C990270, level = 20 },                        # Gunshot
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-]
+id = "rafton_calmers"  # Rafton Calmers
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs01170 = 20  # Gunshot
+who00600 = 30  # Foul Offence 3
+whs00270 = 30  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xD5075F6D  # FW/MF · fire
+id = "c11700530"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate de bola molhada[C]\\nCom a bola: poder de [
 description.ja = "[CPASSIVE01]濡れたボールのシュート[C]\\nボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]湿球射门[C]\\n持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]濕球射門[C]\\n持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700530"
+head = "_face/11_VICTORY/c11700530/c11700530.g4tx"
+hair = "#273750"
+face = "#BE8768"
+iris = "#588E8E"
+skin = "#BE8768"

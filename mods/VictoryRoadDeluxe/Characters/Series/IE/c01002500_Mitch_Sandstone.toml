@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002500"  # Mitch Sandstone
-moves = [
-  { move = 0x35E70F22, level = 1 },                         # Grenade Shot
-  { move = 0x332CCDC9, level = 1 },                         # Heel Kick
-  { move = 0xB4B4D106, level = 30 },                        # Dragon Cannon
-  { move = 0x3663DB4C, level = 48 },                        # Utter Gutsiness Bat
-]
+id = "mitch_sandstone"  # Mitch Sandstone
+
+[edit.moves]
+whs00070 = 1  # Grenade Shot
+whs00570 = 1  # Heel Kick
+whs00580 = 30  # Dragon Cannon
+whs00270 = 48  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0x858CF403  # MF/FW · fire
+id = "c01002500"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 338, control = 190, technique = 155, pressure = 173, physical = 208, intelligence = 155, agility = 200, freedom = 213 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Dragão do lojista[C]\\nPoder de [CR]Impacto Drag�
 description.ja = "[CPASSIVE01]店主の竜[C]\\nチーム全員の[CR]ドラゴンクラッシュ[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]店主之龙[C]\\n全队[CR]猛龙冲击[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]店主之龍[C]\\n全隊[CR]青龍咆哮[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002500"
+head = "_face/01_IE1/c01002500/c01002500.g4tx"
+hair = "#D9C4B1"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

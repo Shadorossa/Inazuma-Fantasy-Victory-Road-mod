@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006930"  # Peyton Pope
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xBE0E4AD0, level = 14 },                        # Fireball Knuckle
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0xA491AFFF, level = 50 },                        # Majin the Hand
-]
+id = "peyton_pope"  # Peyton Pope
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00030 = 14  # Fireball Knuckle
+whk00120 = 30  # Full Power Shield
+whk00220 = 50  # Majin the Hand
 
 [[edit.cards]]
-id = 0x28D9C9F3  # GK/MF · fire
+id = "c01006930"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 198, technique = 178, pressure = 196, physical = 250, intelligence = 185, agility = 243, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira firme[C]\\nQuando a sua equipa marca:\\np
 description.ja = "[CPASSIVE01]揺るぎない防壁[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]坚定屏障[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]堅定屏障[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006930"
+head = "_face/01_IE1/c01006930/c01006930.g4tx"
+hair = "#C97129"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

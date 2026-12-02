@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006470"  # Bill Tardy
-moves = [
-  { move = 0xBE0E4AD0, level = 12 },                        # Fireball Knuckle
-  { move = 0xBFCC20E7, level = 26 },                        # Wood Chopper
-  { move = 0x5E7E4775, level = 37 },                        # Table-Turner
-  { move = 0x5C38F92C, level = 78 },                        # Mistral
-]
+id = "bill_tardy"  # Bill Tardy
+
+[edit.moves]
+whk00030 = 12  # Fireball Knuckle
+whk00130 = 26  # Wood Chopper
+whk00280 = 37  # Table-Turner
+whk00180 = 78  # Mistral
 
 [[edit.cards]]
-id = 0x446D9FA4  # GK/DF · mountain
+id = "c01006470"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 204, technique = 189, pressure = 204, physical = 238, intelligence = 198, agility = 244, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira intransponível[C]\\nPor cada colega da s
 description.ja = "[CPASSIVE01]越えられない防壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]难越屏障[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]難越屏障[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006470"
+head = "_face/01_IE1/c01006470/c01006470.g4tx"
+hair = "#C1706C"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

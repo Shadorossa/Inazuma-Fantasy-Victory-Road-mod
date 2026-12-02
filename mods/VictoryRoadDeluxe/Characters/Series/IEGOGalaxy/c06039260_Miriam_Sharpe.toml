@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039260"  # Miriam Sharpe
-moves = [
-  { move = 0x016DEA27, level = 12 },                        # Accelerator Gears
-  { move = 0x8D5B6847, level = 13 },                        # Odin Sword
-  { move = 0x5DA7EA06, level = 27 },                        # Boomerang Bluff
-  { move = 0xAC1ACF1C, level = 38 },                        # Flower Plower
-]
+id = "miriam_sharpe"  # Miriam Sharpe
+
+[edit.moves]
+whs02090 = 12  # Accelerator Gears
+whs01070 = 13  # Odin Sword
+who00760 = 27  # Boomerang Bluff
+whs02150 = 38  # Flower Plower
 
 [[edit.cards]]
-id = 0x839F865F  # FW/MF · mountain
+id = "c06039260"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 238, technique = 189, pressure = 231, physical = 193, intelligence = 220, agility = 193, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bumerangue de Sharpe[C]\\nQuando um colega faz um 
 description.ja = "[CPASSIVE01]皆帆のブーメラン[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]皆帆的回旋镖[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]皆帆的迴旋鏢[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039260"
+head = "_face/06_GO3/c06039260/c06039260.g4tx"
+hair = "#ED9231"
+face = "#FFE1B1"
+iris = "#966C82"
+skin = "#FFE1B1"

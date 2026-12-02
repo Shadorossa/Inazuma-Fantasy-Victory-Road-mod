@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027660"  # Trixy Wonder
-moves = [
-  { move = 0x695A4A6F, level = 13 },                        # Magic
-  { move = 0x70417B2E, level = 34 },                        # Deceptor Dribble
-  { move = 0x4CDC2C6B, level = 34 },                        # Shooting Star
-  { move = 0x21127474, level = 53 },                        # Ultra Moon
-]
+id = "trixy_wonder"  # Trixy Wonder
+
+[edit.moves]
+who00240 = 13  # Magic
+who00250 = 34  # Deceptor Dribble
+whd00230 = 34  # Shooting Star
+who00630 = 53  # Ultra Moon
 
 [[edit.cards]]
-id = 0xAD665413  # MF/DF · wind
+id = "c02027660"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 258, technique = 203, pressure = 208, physical = 185, intelligence = 250, agility = 228, freedom = 335 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Bússola vaporosa[C]\\nCom um colega «Ilusionista
 description.ja = "[CPASSIVE01]湯気の羅針盤[C]\\n「トリックスター」の味方がピッチにいる間：\\n[CR]マジック[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]蒸汽罗盘[C]\\n场上有「幻术师」的队友时：[CR]魔术[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]蒸汽羅盤[C]\\n場上有「幻術師」的隊友時：[CR]魔幕轉移[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027660"
+head = "_face/02_IE2/c02027660/c02027660.g4tx"
+hair = "#91D7CC"
+face = "#F8C89A"
+iris = "#BE3D47"
+skin = "#F8C89A"

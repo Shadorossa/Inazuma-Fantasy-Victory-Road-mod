@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100010"  # Rio
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x2690CAFB, level = 20 },                        # Beyond the Sambadrome
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0x768AB9C5, level = 38 },                        # Frosticle
-]
+id = "rio"  # Rio
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs03170 = 20  # Beyond the Sambadrome
+whs00300 = 30  # Shine Drive
+who00750 = 38  # Frosticle
 
 [[edit.cards]]
-id = 0x6E915954  # FW/GK · fire
+id = "c08100010"  # FW/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Alma do carnaval[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]カーニバルの魂[C]\\n[CPASSIVE01]オーレ・デ・サンバ[C]の味方のゴール時：\\n自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]狂欢节之魂[C]\\n[CPASSIVE01]喝彩桑巴[C]的队友进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]嘉年華之魂[C]\\n[CPASSIVE01]喝彩森巴[C]的隊友進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100010"
+head = "_face/08_ORION/c08100010/c08100010.g4tx"
+hair = "#D14A34"
+face = "#FDC7A1"
+iris = "#585F8B"
+skin = "#FDC7A1"

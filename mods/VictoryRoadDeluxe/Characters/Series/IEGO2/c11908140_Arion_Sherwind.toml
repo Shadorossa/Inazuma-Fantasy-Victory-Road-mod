@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908140"  # Arion Sherwind
 moves = [
-  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0x7C1494CF, level = 40 },                        # Tornado Tunnel
+  { move = "whs01460", level = 1 },                         # Zephyr Shot
+  { move = "who00740", level = 1 },                         # Easy Breezy
+  { move = "whd00980", level = 1 },                         # Hyper-Swiper
+  { move = "who00950", level = 40 },                        # Tornado Tunnel
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x62256EE2, level = 20 },                        # wks00330
+  { move = "wks00330", level = 20 },                        # wks00330
 ]
 celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
 celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
 
 [[edit.cards]]
-id = 0x62F128E9  # MF/FW · wind
+id = "c11908140"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 230 }
 
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Vento para a frente[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]前へ吹く風[C]\\n[CPASSIVE01]雷門中[C]の味方のダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]向前之风[C]\\n[CPASSIVE01]雷门中学[C]的队友冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]向前之風[C]\\n[CPASSIVE01]雷門中學[C]的隊友衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908140"
+head = "_face/05_GO2/c05029410/c05029410.g4tx"
+hair = "#928467"
+face = "#F0CFB0"
+iris = "#9A4C76"
+skin = "#EFCFB0"

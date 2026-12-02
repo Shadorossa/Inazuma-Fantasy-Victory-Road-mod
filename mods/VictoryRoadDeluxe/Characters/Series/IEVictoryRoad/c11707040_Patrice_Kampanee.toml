@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707040"  # Patrice Kampanee
-moves = [
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
+id = "patrice_kampanee"  # Patrice Kampanee
+
+[edit.moves]
+who00600 = 20  # Foul Offence 3
+who00070 = 30  # Scorching Tackle
+who00520 = 38  # The Ikaros
+whs01180 = 38  # Fireball Screw
 
 [[edit.cards]]
-id = 0x015A33F8  # MF/FW · fire
+id = "c11707040"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passes Limpos para Todos II[C]\\nControlo [CPASSIV
 description.ja = "[CPASSIVE01]全員にクリーンパスを II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]人人皆有精准传球 II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]人人皆有精準傳球 II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707040"
+head = "_face/11_VICTORY/c11707040/c11707040.g4tx"
+hair = "#DAB6B8"
+face = "#FEDACA"
+iris = "#477DBE"
+skin = "#FFDACA"

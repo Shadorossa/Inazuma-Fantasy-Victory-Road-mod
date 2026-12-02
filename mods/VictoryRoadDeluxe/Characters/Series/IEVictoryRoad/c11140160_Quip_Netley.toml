@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140160"  # Quip Netley
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x5DA7EA06, level = 30 },                        # Boomerang Bluff
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "quip_netley"  # Quip Netley
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00250 = 20  # Clone Defence
+who00760 = 30  # Boomerang Bluff
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x8CA04629  # MF/FW · mountain
+id = "c11140160"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 240, technique = 234, pressure = 181, physical = 217, intelligence = 207, agility = 181, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maestro de orquestra[C]\\nCom a bola: técnica [CP
 description.ja = "[CPASSIVE01]オーケストラの指揮者[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐团指挥[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂團指揮[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140160"
+head = "_face/11_VICTORY/c11140160/c11140160.g4tx"
+hair = "#983456"
+face = "#FDCBB2"
+iris = "#D79D8B"
+skin = "#FDCBB2"

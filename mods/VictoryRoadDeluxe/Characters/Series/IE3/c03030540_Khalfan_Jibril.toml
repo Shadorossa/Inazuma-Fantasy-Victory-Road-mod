@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030540"  # Khalfan Jibril
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0xB7F1AED6, level = 20 },                        # Double Cyclone
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0x637C031A, level = 60 },                        # No Escape
-]
+id = "khalfan_jibril"  # Khalfan Jibril
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00390 = 20  # Double Cyclone
+who00210 = 30  # Foul Offence
+whd00400 = 60  # No Escape
 
 [[edit.cards]]
-id = 0x9BD69275  # DF/MF · forest
+id = "c03030540"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 127, control = 200, technique = 212, pressure = 225, physical = 286, intelligence = 288, agility = 207, freedom = 263 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sem saída[C]\\nPor cada adversário de [CPASSIVE0
 description.ja = "[CPASSIVE01]袋の鼠[C]\\nピッチ上の[CPASSIVE01]ビッグウェイブス[C]の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无路可逃[C]\\n场上每有1名[CPASSIVE01]蔚蓝巨浪[C]的对手：对方全队敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無路可逃[C]\\n場上每有1名[CPASSIVE01]蔚藍巨浪[C]的對手：對方全隊敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030540"
+head = "_face/03_IE3/c03030540/c03030540.g4tx"
+hair = "#883E2F"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

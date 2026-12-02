@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11907050"  # Hunter Foster
 birthday = { month = 9, day = 16 }
-moves = [
-  { move = 0x65766A4F, level = 13 },                        # Meteor Blade
-  { move = 0x2296A01A, level = 20 },                        # Southern Cross
-  { move = 0x6DAEF91C, level = 38 },                        # Supernova
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
 VRFW.MoveGrades = [
   { Move = 0x65766A4F, Grade = 1 },                         # Meteor Blade
 ]
 
+[edit.moves]
+whs00510 = 13  # Meteor Blade
+who00430 = 20  # Southern Cross
+whs00810 = 38  # Supernova
+whd00380 = 38  # Sigma Zone
+
 [[edit.cards]]
-id = 0x224B63C9  # FW/DF · fire
+id = "c11907050"  # FW/DF · fire
 growth = "normal"
 stats = { kick = 320, control = 255, technique = 262, pressure = 205, physical = 171, intelligence = 231, agility = 174, freedom = 335 }
 cells = { rogue_rarity = 4 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Bafo na nuca[C]\\nPressão [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]背後に迫る息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧追不舍[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊追不捨[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907050"
+head = "_face/11_VICTORY/c11907050/c11907050.g4tx"
+hair = "#B8493E"
+face = "#FEDAB8"
+iris = "#49AB92"
+skin = "#FDDAB8"

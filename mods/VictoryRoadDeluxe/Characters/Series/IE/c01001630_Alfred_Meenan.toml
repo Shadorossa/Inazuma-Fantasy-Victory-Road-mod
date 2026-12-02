@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001630"  # Alfred Meenan
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x5781A373, level = 1 },                         # Hurricane Arrows
-  { move = 0x261BDCA8, level = 50 },                        # Moonsault
-  { move = 0xA7B451B3, level = 58 },                        # Paladin Strike
-]
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whd00120 = 1  # Hurricane Arrows
+who00230 = 50  # Moonsault
+whs01140 = 58  # Paladin Strike
 
 [[edit.cards]]
-id = 0xBE52B677  # DF/MF · forest
+id = "c01001630"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 193, technique = 190, pressure = 239, physical = 215, intelligence = 273, agility = 198, freedom = 230 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Flecha do rio[C]\\nPoder de [CR]Flecha Furacão[C]
 description.ja = "[CPASSIVE01]川の矢[C]\\nチーム全員の[CR]ハリケーンアロー[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]河川之箭[C]\\n全队[CR]飓风箭[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]河川之箭[C]\\n全隊[CR]颶風箭[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001630"
+head = "_face/01_IE1/c01001630/c01001630.g4tx"
+hair = "#83626B"
+face = "#FFDECD"
+iris = "#B97C71"
+skin = "#FFDECD"

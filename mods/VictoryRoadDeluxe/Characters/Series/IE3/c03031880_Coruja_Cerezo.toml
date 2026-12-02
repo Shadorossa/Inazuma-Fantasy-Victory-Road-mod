@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031880"  # Coruja Cerezo
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x5E233E68, level = 1 },                         # Super Elastico
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x0455B9CE, level = 50 },                        # Run Ball Run
-]
+id = "coruja_cerezo"  # Coruja Cerezo
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00560 = 1  # Super Elastico
+who00050 = 1  # Dash Accelerator
+whs00250 = 50  # Run Ball Run
 
 [[edit.cards]]
-id = 0x8707294F  # MF/FW · mountain
+id = "c03031880"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 223, technique = 224, pressure = 244, physical = 217, intelligence = 265, agility = 224, freedom = 203 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olhar de coruja sobre o campo[C]\\nInteligência [
 description.ja = "[CPASSIVE01]フィールドを見渡すフクロウの目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]俯瞰球场的猫头鹰之眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]俯瞰球場的貓頭鷹之眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031880"
+head = "_face/03_IE3/c03031880/c03031880.g4tx"
+hair = "#25508B"
+face = "#B47641"
+iris = "#485E67"
+skin = "#B47641"

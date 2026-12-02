@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024900"  # Aster
 moves = [
-  { move = 0xE29933EC, level = 1 },                         # Dimensional Deluge
-  { move = 0xB8A509A7, level = 1 },                         # Asterocks
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-  { move = 0xFA40689A, level = 64 },                        # Solar Nexus
+  { move = "whs02020", level = 1 },                         # Dimensional Deluge
+  { move = "whd01040", level = 1 },                         # Asterocks
+  { move = "whs01550", level = 38 },                        # Triangle ZZ
+  { move = "whs02130", level = 64 },                        # Solar Nexus
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0BDE2E30, level = 43 },                        # wks00970
+  { move = "wks00970", level = 43 },                        # wks00970
 ]
 
 [[edit.cards]]
-id = 0x277225C8  # FW/DF · fire
+id = "c05024900"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 259, technique = 282, pressure = 167, physical = 150, intelligence = 204, agility = 198, freedom = 217 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Aster do triângulo[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]トライアングルのアスター[C]\\n[CPASSIVE01]トライアングルＺ[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]三角的阿斯特[C]\\n[CPASSIVE01]三角Z[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]三角的阿斯特[C]\\n[CPASSIVE01]死亡三角洲Z[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024900"
+head = "_face/05_GO2/c05024900/c05024900.g4tx"
+hair = "#EFDCBE"
+face = "#F0B57B"
+iris = "#B76426"
+skin = "#F0B57B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080070"  # Ciel Natcherall
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0x0F4F25F0, level = 38 },                        # The Stronghold
-]
+id = "ciel_natcherall"  # Ciel Natcherall
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00770 = 20  # Thief's Eye
+whs00080 = 30  # Death Zone
+whd10060 = 38  # The Stronghold
 
 [[edit.cards]]
-id = 0x9AD523FB  # MF/DF · fire
+id = "c11080070"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 243, technique = 248, pressure = 200, physical = 211, intelligence = 234, agility = 174, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Suor partilhado[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]分かち合う汗[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]共同的汗水[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]共同的汗水[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080070"
+head = "_face/11_VICTORY/c11080070/c11080070.g4tx"
+hair = "#2E3238"
+face = "#FFD9C9"
+iris = "#D9A99D"
+skin = "#FFD9C9"

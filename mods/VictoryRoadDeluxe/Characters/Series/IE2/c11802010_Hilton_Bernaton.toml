@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11802010"  # Hilton Bernaton
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xC19E2AEE, level = 20 },                        # Pegasus Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "hilton_bernaton"  # Hilton Bernaton
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whs01200 = 20  # Pegasus Shot
+who00480 = 38  # Field of Force
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0xBAA5855A  # MF/FW · forest
+id = "c11802010"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 251, technique = 252, pressure = 193, physical = 180, intelligence = 231, agility = 184, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Capa da equipa[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]チームのマント[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]球队披风[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]球隊披風[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11802010"
+head = "_face/11_VICTORY/c11802010/c11802010.g4tx"
+hair = "#5091A5"
+face = ""
+iris = ""
+skin = "#EACEB6"

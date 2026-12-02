@@ -1,0 +1,335 @@
+-- Totem levels and the totem reel (plan docs/plans/mods/victoryroaddeluxe-spirit-port.md, P5). The level of a totem lives
+-- only inside the match: level 1 at each kick-off, nothing saved. While a player has a totem out it gains level points
+-- from live play, focus duels won, goals and its own move (lib/souls/levels); a level raises its SP bar's max, or its
+-- time without a bar. The totem's own move rolls the reel (lib/souls/reel); the result runs on the player
+-- (lib/souls/effects). Every level-up pops over the player's head (lib/souls/pop), as does every level change of a
+-- levels passive (VRFW's passive engine signals it). The release button does nothing
+-- while a totem is out. Data: Techniques/Hypertechniques/Soul; tunables and rows: options.toml.
+VictoryRoadDeluxe = VictoryRoadDeluxe or {}
+local Totems = {}
+VictoryRoadDeluxe.Totems = Totems
+
+local Config = require "lib/souls/config"
+local Data = require "lib/souls/data"
+local State = require "lib/souls/state"
+local Levels = require "lib/souls/levels"
+local Effects = require "lib/souls/effects"
+local Reel = require "lib/souls/reel"
+local Pop = require "lib/souls/pop"
+
+local info, warn = VRFW.logger("totems")
+local hex = VRFW.ids.hex_text
+local u32 = VRFW.ids.unsigned
+local Auras = VRFW.auras
+local Memory = VRFW.memory
+local Live = VRFW.match.live
+
+-- The game records the totems read (bound to the game profile in Features/souls.toml).
+local ACTOR, UNIT, CONTROL = "TotemActor", "TotemUnit", "TotemReleaseControl"
+-- The two sides of a match (team bytes 0 and 1).
+local SIDES = { [0] = true, [1] = true }
+-- The frame time counted for a frame without a valid time step, and the longest step taken as valid (seconds).
+local FALLBACK_DT, LONGEST_DT = 1 / 60, 1
+-- The answer of a release request that is refused.
+local RELEASE_REFUSED = 0
+
+local C, data, options = nil, nil, { on = false }
+local undecided = 0   -- totems out whose mode (SP bar or own time) is not decided yet
+local actor_records = {}
+
+-- The text of key `key` with {level} filled.
+local function text(key, level)
+  local s = nil
+  if type(key) == "string" and key ~= "" then
+    local ok, r = pcall(VRFW.text, key)
+    if ok and type(r) == "string" and r ~= "" then s = r end
+  end
+  s = s or tostring(key or "")
+  return (s:gsub("{level}", tostring(level or "")))
+end
+
+-- Reads the tunables and the data once; false when the totem levels cannot run.
+local function ready()
+  if data then return true end
+  if C == false then return false end
+  C = Config.read() or false
+  if not C then return false end
+  data = Data.load(warn)
+  options = Config.options()
+  Levels.setup(C, data, options, function(p, aura, level) Pop.queue(p, aura, level, text) end)
+  Effects.setup(C, data)
+  Reel.setup(C, data, options)
+  Pop.setup(C)
+  local l = C.levels
+  info(string.format("data: %d totems; LP %s/s, %s per duel won, %s per goal, %s per own move, level costs per totem, time_scale %s, rival %s, no release %s, SP bar %q",
+    data.count, tostring(l.points_per_second), tostring(l.points_per_duel_won), tostring(l.points_per_goal),
+    tostring(l.points_per_own_move), tostring(l.time_scale), tostring(l.rival_levels),
+    tostring(l.no_release), tostring(l.sp_resource)))
+  return true
+end
+
+-- True when the levels of player `p`'s team count (the user's always, the rival's with rival_levels).
+local function counts(p)
+  return C.levels.rival_levels or State.is_user(p)
+end
+
+local function clear_match()
+  Effects.clear_all()
+  Reel.reset()
+  Pop.reset()
+  State.reset()
+  undecided, actor_records = 0, {}
+end
+
+-- One player's totem this walk: its start, its end, its mode and the live play since the last walk.
+local function step_player(p, a, unit)
+  local run = VRFW.aura_end.running(unit.Attr or 0, a.SummonState, a.MetaState)
+  local T = run.totem and Levels.totem_of(a.SummonSkill) or nil
+  local act = p.active
+  if act and (not T or act.aura ~= a.SummonSkill) then
+    info(string.format("actor %s T%d: totem %s over at Lv%d", hex(p.hdl), p.team, Auras.key(act.aura), p.levels[act.aura].level))
+    Effects.totem_over(p)
+    if not act.mode then undecided = undecided - 1 end
+    p.active, act = nil, nil
+  end
+  if T and counts(p) then
+    local aura = a.SummonSkill
+    local st = Levels.level_state(p, aura, T)
+    if not act then
+      act = { aura = aura, frames = 0, base = a.SummonFull, mode = nil }
+      p.active = act
+      undecided = undecided + 1
+    end
+    act.frames = act.frames + 1
+    if not act.mode and act.frames >= C.levels.mode_decide_frames then
+      undecided = undecided - 1
+      Levels.decide_mode(p, act, st, T)
+    end
+    if act.mode == "points" and st.bar_level ~= st.level then Levels.apply_sp_max(p, aura, st, T) end
+    if State.match.step_live > 0 and a.InPlay ~= 0 then
+      Levels.add_points(p, C.levels.points_per_second * State.match.step_live)
+    end
+  end
+end
+
+-- Walks the players on the pitch: each one's summon machine and the totem it runs.
+local function walk()
+  local list, base = VRFW.players.frame()
+  if base == nil then return end
+  for _, entry in ipairs(list) do
+    if SIDES[entry.team] then
+      local p = State.player(entry.handle)
+      p.team, p.actor, p.seen = entry.team, entry.address, State.match.frame
+      local a = Memory.read_struct(ACTOR, entry.address, actor_records[entry.index])
+      local unit_address = a and VRFW.players.unit_of(entry.address)
+      local unit = unit_address and Memory.read_struct(UNIT, unit_address)
+      if a and unit and a.Hdl == entry.handle then
+        actor_records[entry.index] = a
+        step_player(p, a, unit)
+      end
+    end
+  end
+end
+
+VRFW.on("frame:tick", function(ev)
+  local match = State.match
+  if not match.running then return nil end
+  local m = ev.match
+  if m == nil then return nil end
+  local dt = m.dt or 0
+  local step = (dt > 0 and dt < LONGEST_DT) and dt or FALLBACK_DT
+  State.advance(step)
+  if not match.on then return nil end
+  match.user = m.user_team or State.NO_TEAM
+  match.live_seconds = match.live_seconds + Live.live_time_step(m)
+  match.scan_seconds = (match.scan_seconds or C.levels.scan_s) + step
+  if match.scan_seconds >= C.levels.scan_s or undecided > 0 then
+    match.scan_seconds = 0
+    match.step_live, match.live_seconds = match.live_seconds, 0
+    match.frame = match.frame + 1
+    walk()
+  end
+  Reel.land_due()
+  Effects.expire()
+  return nil
+end)
+
+-- The tunables and the totems' data are the mods' files, the same in every match: read at the slot load (the load screen
+-- before any match), not at the first kick-off (131 ms of the 2026-11-24 log's first match:start).
+VRFW.on("save:slot_load", function()
+  ready()
+  return nil
+end)
+
+VRFW.on("match:start", function()
+  clear_match()
+  if not ready() then return nil end
+  options = Config.options()
+  Levels.set_options(options)
+  Reel.set_options(options)
+  State.match.running = true
+  State.match.on = options.on
+  info(string.format("kick-off: totem levels %s, top level %s, reel %s, rival levels %s", tostring(options.on),
+    tostring(options.top_level), tostring(options.reel), tostring(C.levels.rival_levels)))
+  return nil
+end)
+
+VRFW.on("match:end", function()
+  if data then Levels.log_end() end
+  clear_match()
+  return nil
+end)
+
+-- A cut-in or a match scene plays: the pops hide meanwhile, and the first cut-in after a totem move's command shows the reel.
+VRFW.on("match:cutin_start", function()
+  if not State.match.running then return nil end
+  State.match.scene = true
+  if State.match.on then Reel.cutin_started() end
+  return nil
+end)
+
+VRFW.on("match:cutin_end", function()
+  if not State.match.running then return nil end
+  State.match.scene = false
+  if State.match.on then Reel.cutin_ended() end
+  return nil
+end)
+
+-- VRFW's passive engine signals each level change of a levels passive (a Stack of kind "levels") as
+-- "VRFW.passive_level:<from>:<to>:<passive key>" with the carrier as its actor: the same pop over him.
+local PASSIVE_LEVEL_SIGNAL = "^VRFW%.passive_level:(%d+):(%d+):"
+VRFW.on("script:signal", function(ev)
+  local a = ev.actor
+  if not State.match.running or type(ev.arg) ~= "string" or a == nil or a.handle == nil then return nil end
+  local from, to = ev.arg:match(PASSIVE_LEVEL_SIGNAL)
+  if from == nil then return nil end
+  Pop.queue_passive(u32(a.handle), a.side == "user", tonumber(from), tonumber(to), text)
+  return nil
+end)
+
+local function player_of(ev)
+  local h = ev.actor and ev.actor.handle
+  local p = h and State.players[u32(h)]
+  if p and p.active then return p end
+  return nil
+end
+
+VRFW.on("match:duel_won", function(ev)
+  local p = State.match.on and player_of(ev)
+  if p then Levels.add_points(p, C.levels.points_per_duel_won, "duel won") end
+  return nil
+end)
+
+VRFW.on("match:goal", function(ev)
+  local p = State.match.on and player_of(ev)
+  if p then Levels.add_points(p, C.levels.points_per_goal, "goal") end
+  return nil
+end)
+
+-- The totem's own move of the player who has it out, or nil.
+local function own_move(p)
+  local aura = p.active.aura
+  local row = Auras.row(aura)
+  local T = Levels.totem_of(aura)
+  if not row or row.move == 0 or not T then return nil end
+  return row.move, aura, T
+end
+
+-- The totem's own move is commanded (before its cut-in): the roll, armed for the next cut-in.
+VRFW.on("match:event_build", function(ev)
+  local p = State.match.on and player_of(ev)
+  local skill = ev.skill and u32(ev.skill)
+  if not p or not skill or skill == 0 then return nil end
+  local move, aura, T = own_move(p)
+  if move ~= skill then return nil end
+  -- the move already used and the ball not owned again yet: this build is a later scene of that use (the keeper's or a
+  -- blocker's cut-in against the shot), not a new command
+  if p.move_used then
+    info(string.format("actor %s T%d: build of the used move %s (command type %s): a later scene of that use, no roll",
+      hex(p.hdl), p.team, hex(skill), tostring(ev.arg)))
+    return nil
+  end
+  -- the same command built again (one move, several builds): one roll
+  if Reel.fresh(p.last_roll) then return nil end
+  p.last_roll = Reel.roll(p, aura, T, "move's command")
+  Reel.arm(p.last_roll)
+  return nil
+end)
+
+-- The totem's own move resolves: level points; its roll is taken (shown over play when no cut-in showed it), or drawn now.
+VRFW.on("match:skill_used:post", function(ev)
+  if not State.match.on then return nil end
+  local hdl = u32(tonumber(ev.args and ev.args[1]) or 0)
+  local pointer = tonumber(ev.args and ev.args[2]) or 0
+  local p = State.players[hdl]
+  if hdl == 0 or not p or not p.active or not Memory.is_pointer(pointer) then return nil end
+  local skill = u32(Memory.read("u32", pointer) or 0)
+  local move, aura, T = own_move(p)
+  info(string.format("actor %s T%d: move %s used with totem %s out: its own move %s -> %s", hex(hdl), p.team, hex(skill),
+    Auras.key(p.active.aura), hex(move or 0), move == skill and "reel" or "not the totem's move"))
+  if move ~= skill then return nil end
+  p.move_used = true
+  Levels.add_points(p, C.levels.points_per_own_move, "own move")
+  Reel.move_used(p, aura, T)
+  return nil
+end)
+
+-- The ball has a new owner: every used move is over, the next build of a totem's move is a new command.
+VRFW.on("match:possession", function()
+  for _, p in pairs(State.players) do p.move_used = nil end
+  return nil
+end)
+
+VRFW.on("match:move_speed", function(ev)
+  local m = Effects.speed_multiplier(ev.actor and ev.actor.handle)
+  if m and m ~= 1 then return { speed_mult = m } end
+  return nil
+end)
+
+-- An untouchable shooter: no field block against his shot (ev.rival = the shooter).
+VRFW.on("match:block_battle", function(ev)
+  local blocker, shooter = ev.actor, ev.rival and ev.rival.handle
+  if blocker and Effects.untouchable(shooter, blocker.team) then return { block = true } end
+  return nil
+end)
+
+-- The release button does nothing while the player has a totem out.
+VRFW.on("hook:TotemRelease", function(ev)
+  if not State.match.on or not C.levels.no_release then return nil end
+  local control = Memory.read_struct(CONTROL, ev.args[2])
+  local a = control and Memory.is_pointer(control.Actor) and Memory.read_struct(ACTOR, control.Actor)
+  local p = a and State.players[a.Hdl]
+  if p and p.active then return { skip = true, ret = RELEASE_REFUSED } end
+  return nil
+end)
+
+-- Command: the carousel's roll (asked once when its screen opens): seq, slot, look, cards, rival label; 0 when it shows
+-- none.
+function Totems.Reel()
+  if not data then return 0 end
+  return Reel.current(text)
+end
+
+-- Command: the carousel stopped on the result of roll `seq`.
+function Totems.ReelLanded(seq)
+  if data then Reel.landed(seq) end
+  return true
+end
+
+-- Command: the next level-up pop after `seen` for the match HUD (see lib/souls/pop).
+function Totems.LevelPop(seen)
+  if not data or not State.match.running then return 0, 0 end
+  return Pop.next(seen)
+end
+
+-- Command: the totem player `hdl` has out: true, its level, «Nv.3», progress to the next level (0..1), 1 at the top
+-- level; nothing when he has none. The handle may come signed or unsigned.
+function Totems.TotemLevel(hdl)
+  local h = tonumber(hdl)
+  if not h or not data then return nil end
+  local p = State.players[u32(h)]
+  if not p or not p.active then return nil end
+  local level, share, top = Levels.progress(p)
+  if not level then return nil end
+  return true, level, text("VictoryRoadDeluxe.totem_level", level), share, top
+end

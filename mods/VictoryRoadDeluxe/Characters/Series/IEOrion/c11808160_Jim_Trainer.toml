@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808160"  # Jim Trainer
-moves = [
-  { move = 0x8C382852, level = 13 },                        # God Hand
-  { move = 0x65D7406D, level = 20 },                        # Grabber Arm
-  { move = 0x922AB1CF, level = 30 },                        # Safety First
-  { move = 0x7F48A542, level = 38 },                        # Mega Majin Trio
-]
+id = "jim_trainer"  # Jim Trainer
+
+[edit.moves]
+whk00010 = 13  # God Hand
+whk01470 = 20  # Grabber Arm
+whk00400 = 30  # Safety First
+whk01660 = 38  # Mega Majin Trio
 
 [[edit.cards]]
-id = 0x9B9B99CE  # GK/DF · mountain
+id = "c11808160"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Prancheta do treinador[C]\\nNo início de cada par
 description.ja = "[CPASSIVE01]監督の作戦ボード[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]教练的战术板[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]教練的戰術板[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808160"
+head = "_face/11_VICTORY/c11808160/c11808160.g4tx"
+hair = "#964E40"
+face = "#FDD0B1"
+iris = "#458285"
+skin = "#FDD0B1"

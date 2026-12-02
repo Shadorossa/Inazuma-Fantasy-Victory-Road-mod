@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090100"  # Leonid Largov
-moves = [
-  { move = 0x1A868BED, level = 13 },                        # Clone Defence
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "leonid_largov"  # Leonid Largov
+
+[edit.moves]
+whd00250 = 13  # Clone Defence
+who00290 = 20  # Aurora Dribble
+whd00400 = 30  # No Escape
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xB004B3F6  # DF/FW · wind
+id = "c08090100"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Defesa dupla[C]\\nCom um aliado defesa de [CPASSIV
 description.ja = "[CPASSIVE01]二重の守り[C]\\nDFの[CPASSIVE01]パーフェクトスパーク[C]の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]双重防守[C]\\n场上有后卫的[CPASSIVE01]完美火花[C]的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]雙重防守[C]\\n場上有後衛的[CPASSIVE01]完美火花[C]的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090100"
+head = "_face/08_ORION/c08090100/c08090100.g4tx"
+hair = "#6B618A"
+face = "#FBD0A5"
+iris = "#995BB2"
+skin = "#FBD0A5"

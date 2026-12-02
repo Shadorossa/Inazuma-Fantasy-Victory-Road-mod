@@ -9,6 +9,7 @@ local Drain = require "lib/stamina/drain"
 local EndCharge = require "lib/stamina/end_charge"
 local Miximax = require "lib/stamina/miximax"
 local Tired = require "lib/stamina/tired"
+local FreeStart = require "lib/stamina/free_start"
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.stamina")
 local hex = VRFW.ids.hex_text
@@ -317,8 +318,22 @@ local function reset_players()
   return nil
 end
 
+-- The free aura starts of the PE (lib/stamina/free_start.lua): written at the first match, when the aura table is read.
+local function publish_free_starts()
+  local ok, what = FreeStart.publish(S.free_start_aura_types)
+  if ok and what ~= nil then
+    info(string.format("PE on: %d aura(s) of types %s start without the hyper gauge (%s)", what,
+      table.concat(S.free_start_aura_types, ", "), FreeStart.TABLE))
+  elseif not ok then
+    warn_once("free_start", "the PE free aura starts are not written (" .. tostring(what) .. "): a miximax pays the hyper gauge")
+  end
+end
+
 -- A new match of the run time (a retry too) and the end of the match mode start the records again.
-VRFW.on("match:resource:" .. STAMINA .. ":match_start", reset_players)
+VRFW.on("match:resource:" .. STAMINA .. ":match_start", function()
+  publish_free_starts()
+  return reset_players()
+end)
 VRFW.on("match:end", reset_players)
 
 -- The actor handle of a match character handle, or nil.

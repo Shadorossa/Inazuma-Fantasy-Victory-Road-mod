@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027320"  # Benny Terra
-moves = [
-  { move = 0x19025F83, level = 9 },                         # Quick Draw
-  { move = 0x4F9953BB, level = 13 },                        # Baby Corodragon
-  { move = 0x332CCDC9, level = 24 },                        # Heel Kick
-  { move = 0xDD365E15, level = 30 },                        # Mole Shuffle
-]
+id = "benny_terra"  # Benny Terra
+
+[edit.moves]
+whd00050 = 9  # Quick Draw
+whs00420 = 13  # Baby Corodragon
+whs00570 = 24  # Heel Kick
+who00390 = 30  # Mole Shuffle
 
 [[edit.cards]]
-id = 0xCFC153FC  # MF/FW · forest
+id = "c02027320"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Turbilhão da folhagem[C]\\nQuando um colega da su
 description.ja = "[CPASSIVE01]茂みのつむじ風[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]枝叶旋风[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]枝葉旋風[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027320"
+head = "_face/02_IE2/c02027320/c02027320.g4tx"
+hair = "#5E774B"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

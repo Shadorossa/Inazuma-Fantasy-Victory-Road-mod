@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002760"  # Bill Steakspear
-moves = [
-  { move = 0x4F58F805, level = 1 },                         # Coil Turn
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x025FD09B, level = 1 },                         # Volcano Cut
-  { move = 0x7CACF0B0, level = 42 },                        # Horn Train
-]
+id = "bill_steakspear"  # Bill Steakspear
+
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00080 = 1  # Zigzag Spark
+whd00340 = 1  # Volcano Cut
+whd00110 = 42  # Horn Train
 
 [[edit.cards]]
-id = 0xD05287EB  # DF/MF · mountain
+id = "c01002760"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 215, technique = 232, pressure = 213, physical = 246, intelligence = 296, agility = 207, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lâmina da montanha[C]\\nPor cada colega da sua sa
 description.ja = "[CPASSIVE01]山の刃[C]\\nピッチ上の同じシリーズの味方1人につき：\\nフィジカル[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之刃[C]\\n场上每有1名同系列的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之刃[C]\\n場上每有1名同系列的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002760"
+head = "_face/01_IE1/c01002760/c01002760.g4tx"
+hair = "#B7A77D"
+face = "#FFB45A"
+iris = "#000000"
+skin = "#FFB45A"

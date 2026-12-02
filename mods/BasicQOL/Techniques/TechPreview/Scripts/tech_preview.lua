@@ -10,7 +10,7 @@ local Id = VRFW.ids
 local u32, hex = Id.unsigned, Id.hex_text
 
 -- Technique preview: the cut-in of a special move, played with a squad player from the ability list
--- (graft basicqol_tech_preview, Techniques/TechPreview/all_scripts/basicqol_tech_preview.lua). Every value is options.toml [config.tech_preview].
+-- (graft basicqol_tech_preview, Techniques/TechPreview/Patches/all/400_basicqol_tech_preview.lua). Every value is options.toml [config.tech_preview].
 local cfg = VRFW.config("tech_preview")
 local REQUIRED = { "lineup", "positions", "prefer_learners", "need_any_menu", "off_with_menus", "hide_menus", "bar_menus",
   "bar_layers", "carrier_menu", "carrier_layer", "backdrop", "hint_x", "hint_y", "fade_s", "bgm_fade_s",

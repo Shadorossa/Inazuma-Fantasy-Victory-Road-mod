@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726030"  # Somnal Brightmore
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "somnal_brightmore"  # Somnal Brightmore
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whd00390 = 30  # Double Cyclone
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x8C67913A  # DF/MF · wind
+id = "c11726030"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dois Ciclones[C]\\nPor cada colega defesa de Vento
 description.ja = "[CPASSIVE01]ツインサイクロン[C]\\nピッチ上の風属性のDFの味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双旋风[C]\\n场上每有1名风属性的后卫的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙旋風[C]\\n場上每有1名風屬性的後衛的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726030"
+head = "_face/11_VICTORY/c11726030/c11726030.g4tx"
+hair = "#3D4053"
+face = "#BE8768"
+iris = "#29CDCE"
+skin = "#BE8768"

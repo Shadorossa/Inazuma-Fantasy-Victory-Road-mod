@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004660"  # Doug Outon
-moves = [
-  { move = 0x6B1CF436, level = 12 },                        # Bewildered
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0x3663DB4C, level = 40 },                        # Utter Gutsiness Bat
-  { move = 0x36A270F2, level = 46 },                        # Rolling Slide
-]
+id = "doug_outon"  # Doug Outon
+
+[edit.moves]
+who00140 = 12  # Bewildered
+who00320 = 30  # Bubble Gum
+whs00270 = 40  # Utter Gutsiness Bat
+whd00660 = 46  # Rolling Slide
 
 [[edit.cards]]
-id = 0xF4FBB200  # MF/DF · wind
+id = "c01004660"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 119, control = 317, technique = 324, pressure = 139, physical = 155, intelligence = 190, agility = 151, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe fino[C]\\nControlo [CPASSIVE01]+3%[C] para t
 description.ja = "[CPASSIVE01]繊細なパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]精妙传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]精妙傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004660"
+head = "_face/01_IE1/c01004660/c01004660.g4tx"
+hair = "#D17824"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

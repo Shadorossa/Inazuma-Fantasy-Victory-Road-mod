@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001740"  # Victor Talis
-moves = [
-  { move = 0x259F08C6, level = 1 },                         # Whirlwind Twister
-  { move = 0x4E9A9232, level = 31 },                        # Spinning Cut
-  { move = 0x518BCA26, level = 48 },                        # Fire Tornado
-  { move = 0x5781A373, level = 59 },                        # Hurricane Arrows
-]
+id = "victor_talis"  # Victor Talis
+
+[edit.moves]
+who00030 = 1  # Whirlwind Twister
+whd00130 = 31  # Spinning Cut
+whs00030 = 48  # Fire Tornado
+whd00120 = 59  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0xF0D14A87  # MF/DF · forest
+id = "c01001740"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 267, technique = 259, pressure = 155, physical = 157, intelligence = 193, agility = 161, freedom = 339 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Redemoinho de rio[C]\\nPoder de [CR]Super Redemoin
 description.ja = "[CPASSIVE01]川の渦[C]\\nチーム全員の[CR]竜巻旋風[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]河流漩涡[C]\\n全队[CR]龙卷旋风[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]河流漩渦[C]\\n全隊[CR]龍捲旋風[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001740"
+head = "_face/01_IE1/c01001740/c01001740.g4tx"
+hair = "#5F7B6F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

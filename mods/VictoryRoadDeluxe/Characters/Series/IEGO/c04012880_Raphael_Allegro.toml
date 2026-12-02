@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012880"  # Raphael Allegro
-moves = [
-  { move = 0xE546F47E, level = 19 },                        # Dust Devil
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-  { move = 0xDF2D9951, level = 47 },                        # Close Counter
-  { move = 0x2C5D1441, level = 63 },                        # Song of the Three Kingdoms
-]
+id = "raphael_allegro"  # Raphael Allegro
+
+[edit.moves]
+whk01080 = 19  # Dust Devil
+whk00880 = 38  # Capable Hands
+whk00770 = 47  # Close Counter
+whk01100 = 63  # Song of the Three Kingdoms
 
 [[edit.cards]]
-id = 0x2AD5EB4F  # GK/MF · fire
+id = "c04012880"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 215, technique = 223, pressure = 247, physical = 219, intelligence = 254, agility = 281, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012880"
+head = "_face/04_GO1/c04012880/c04012880.g4tx"
+hair = "#C4A982"
+face = "#F7E5CB"
+iris = "#EAD780"
+skin = "#F6E5CB"

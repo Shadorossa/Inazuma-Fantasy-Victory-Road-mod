@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038080"  # Regina Raffles
-moves = [
-  { move = 0xA9A7000B, level = 4 },                         # Bouncing Bunny
-  { move = 0x900C8E0A, level = 20 },                        # Maestro's Call
-  { move = 0xAF28F5A0, level = 36 },                        # The Tower
-  { move = 0xA3392D01, level = 40 },                        # Rainbow Bubble Burst
-]
+id = "regina_raffles"  # Regina Raffles
+
+[edit.moves]
+whs01940 = 4  # Bouncing Bunny
+whd01270 = 20  # Maestro's Call
+whd00280 = 36  # The Tower
+whs01740 = 40  # Rainbow Bubble Burst
 
 [[edit.cards]]
-id = 0xF41C377D  # FW/DF · forest
+id = "c03038080"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 250, technique = 221, pressure = 197, physical = 167, intelligence = 201, agility = 196, freedom = 293 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sede das folhas caídas[C]\\nQuando um colega «Ca
 description.ja = "[CPASSIVE01]落ち葉の渇望[C]\\n「キャノン」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]落叶之渴望[C]\\n「重炮手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]落葉之渴望[C]\\n「重砲手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038080"
+head = "_face/03_IE3/c03038080/c03038080.g4tx"
+hair = "#E8DE6F"
+face = "#FFE1B2"
+iris = "#369BAD"
+skin = "#FFE1B2"

@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022810_5000"  # Bhufa
-moves = [
-  { move = 0x07704782, level = 12 },                        # Rejection
-  { move = 0xF14FDC17, level = 22 },                        # Shot Pocket
-  { move = 0xC7F4C227, level = 39 },                        # Shot Trap
-  { move = 0xCD6AEF2D, level = 53 },                        # All-Star
-]
+
+[edit.moves]
+whk01130 = 12  # Rejection
+whk00040 = 22  # Shot Pocket
+whk00660 = 39  # Shot Trap
+whk00860 = 53  # All-Star
 
 [[edit.cards]]
-id = 0xBC9EC4B6  # GK/MF · wind
+id = "c05022810_5000"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 180, technique = 203, pressure = 257, physical = 215, intelligence = 217, agility = 255, freedom = 363 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022810_5000"
+head = "_face/05_GO2/c05022810/c05022810.g4tx"
+hair = "#858585"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

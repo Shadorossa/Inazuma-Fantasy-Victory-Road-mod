@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025160"  # Carl Rhodes
-moves = [
-  { move = 0x01DB04F5, level = 10 },                        # Defence Scan
-  { move = 0x29B328E6, level = 31 },                        # Spectacle Crash
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-  { move = 0x0710C61E, level = 47 },                        # Perimeter Zone
-]
+id = "carl_rhodes"  # Carl Rhodes
+
+[edit.moves]
+whd00140 = 10  # Defence Scan
+whs00760 = 31  # Spectacle Crash
+who00170 = 38  # Mole Fake
+whd00440 = 47  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x02208A1D  # DF/MF · wind
+id = "c02025160"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda vaporosa[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]湯気の守り[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蒸汽守卫[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蒸汽守衛[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025160"
+head = "_face/02_IE2/c02025160/c02025160.g4tx"
+hair = "#3A546B"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

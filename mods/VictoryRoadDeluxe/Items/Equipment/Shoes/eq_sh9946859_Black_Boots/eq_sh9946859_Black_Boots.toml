@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # AAD94E18 ブラックシューズ, GO/Chrono Stone/Galaxy
+id = "black_boots"
+base = "eq_sh081301"
+category = "shoes"
+icon_key = "eq_sh9946859"
+icon_png = "eq_sh9946859_Black_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas templarias"
+name.en = "Black boots"
+name.fr = "Crampons Chevaliers"
+name.de = "Templer-Schuhe"
+name.it = "Scarpini Cavalieri"
+name.pt = "Chuteiras Templárias"
+name.ja = "ブラックシューズ"
+name.zh_hans = "黑暗骑士球鞋"
+name.zh_hant = "黑暗騎士球鞋"
+description.es = "Las botas negras de los Templarios son\nmodernas e intimidatorias."
+description.en = "The jet-black boots of the Order of Black\nTemplars, both intimidating and stylish."
+description.fr = "Des crampons on ne peut plus sombres,\nportés par les Chevaliers noirs."
+description.de = "Nachtschwarzes Trittwerk der Schwarzen\nTempler. Machen schlank und stark."
+description.it = "Gli scarpini neri dell'Ordine dei Cavalieri\nOscuri, eleganti e intimidatori insieme."
+description.pt = "As chuteiras negro-azeviche da Ordem dos\nTemplários Negros, intimidantes e elegantes."
+description.ja = "黒き騎士団が履く漆黒のシューズ。\n威圧感がありつつもスタイリッシュ。"
+description.zh_hans = "黑暗骑士团的漆黑球鞋，\n既有威慑力又很时尚。"
+description.zh_hant = "黑暗騎士團的漆黑球鞋，\n既有威懾力又很時尚。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 1.0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.black_boots"
+costs = [{ currency = "tk_hr000004", count = 5 }, { currency = "tk_hr000006", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.black_boots"
+price = 6
+currency = "tk_bb000001"

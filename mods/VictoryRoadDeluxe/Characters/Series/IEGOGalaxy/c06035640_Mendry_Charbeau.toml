@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035640"  # Mendry Charbeau
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x3EC287DE, level = 17 },                        # Bubble Gum
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x9EA7BBCD, level = 39 },                        # Magmire
-]
+id = "mendry_charbeau"  # Mendry Charbeau
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+who00320 = 17  # Bubble Gum
+who01010 = 30  # Swallow Counter
+who01230 = 39  # Magmire
 
 [[edit.cards]]
-id = 0xFC76F3B9  # DF/MF · fire
+id = "c06035640"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035640"
+head = "_face/06_GO3/c06035640/c06035640.g4tx"
+hair = "#C77454"
+face = "#FFCF6D"
+iris = "#000000"
+skin = "#9DA2A7"

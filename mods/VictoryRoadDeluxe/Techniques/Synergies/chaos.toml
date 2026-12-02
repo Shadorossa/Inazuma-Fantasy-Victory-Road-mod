@@ -1,0 +1,119 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sf11006 (cloned from sf10001): one player of Diamond Dust + one of Prominence; name = the game's name of their merged team (belong team 0x13E73915).
+
+[[add]]
+id = "chaos"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sf10001"
+category = "synergy"
+icon_key = "sf11006"
+key_id = true
+name.es = "Caos"
+name.en = "Chaos"
+name.fr = "Chaos"
+name.de = "Chaos"
+name.it = "Caos"
+name.pt = "Caos"
+name.ja = "カオス"
+name.zh_hans = "混沌纪元"
+name.zh_hant = "混沌紀元"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.add]]
+key = "sf11006"
+slots = ["alius_diamond_dust", "alius_prominence"]  # one player of each team
+slot_members = true
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chaos_em020049"
+game = "#/menu/200_icon/01_icon_emblem/em020049.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [48, 48] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chaos_em020049_rim"
+from = "syn_chaos_em020049"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_chaos_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 28.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [28.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [28.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 28.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [26.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [26.0, 28.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [26.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 26.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [27.0, 30.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [28.0, 26.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [28.0, 30.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 26.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [29.0, 30.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [30.0, 27.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [30.0, 28.0] },
+  { op = "paste", image = "syn_chaos_em020049_rim", centre = [30.0, 29.0] },
+  { op = "paste", image = "syn_chaos_em020049", centre = [28.0, 28.0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sf11006"
+texture = "passives_synergies_icons"
+x = 420
+y = 0
+size = [56, 56]
+recipe = "syn_chaos_icon"
+
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+# In the retail synergy shop 0x5B032CEA for 10 cards of each member (Diamond Dust + Prominence).
+[[add.embed.edit]]
+id = "0x5B032CEA"
+[[add.embed.edit.entry]]
+item = "chaos"
+stock = 1
+costs = [
+    { currency = "gazelle_card", count = 10 },
+    { currency = "torch_card", count = 10 },
+  ]
+
+# In the Training Shop's synergy tab (the unified shops send 0x5B032CEA to the General Store).
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]
+item = "chaos"
+price = 1
+currency = "tk_bb000001"
+stock = 1
+
+[[VRFW.ItemCurrency]]
+id = "gazelle_card"
+spirit = 0xBDB75D6F  # chara_param of Gazelle c02020890 (Diamond Dust)
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "torch_card"
+spirit = 0x6DB78C11  # chara_param of Torch c02020900 (Prominence)
+rarity = 4

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011820"  # Saul Hermit
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x035C1112, level = 17 },                        # Gungnir
-  { move = 0x5739C70C, level = 44 },                        # Guided Collide
-  { move = 0xD9BB22A7, level = 48 },                        # Air Ride
-]
+id = "saul_hermit"  # Saul Hermit
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+whs00650 = 17  # Gungnir
+who00960 = 44  # Guided Collide
+who00590 = 48  # Air Ride
 
 [[edit.cards]]
-id = 0xC28FAC2B  # MF/FW · forest
+id = "c04011820"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pólvora molhada[C]\\nPoder de [CPASSIVE01]remate[
 description.ja = "[CPASSIVE01]湿った火薬[C]\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]受潮火药[C]\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]受潮火藥[C]\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011820"
+head = "_face/04_GO1/c04011820/c04011820.g4tx"
+hair = "#474A3F"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

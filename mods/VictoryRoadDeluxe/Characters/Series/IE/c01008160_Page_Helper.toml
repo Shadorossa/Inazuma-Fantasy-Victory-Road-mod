@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008160"  # Page Helper
-moves = [
-  { move = 0x6B1CF436, level = 12 },                        # Bewildered
-  { move = 0x3F00EDE9, level = 39 },                        # Dash Storm
-  { move = 0x21127474, level = 47 },                        # Ultra Moon
-  { move = 0xAD6E4BF9, level = 68 },                        # Harvest
-]
+id = "page_helper"  # Page Helper
+
+[edit.moves]
+who00140 = 12  # Bewildered
+who00220 = 39  # Dash Storm
+who00630 = 47  # Ultra Moon
+whd00180 = 68  # Harvest
 
 [[edit.cards]]
-id = 0xBB621B3D  # MF/DF · mountain
+id = "c01008160"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 259, technique = 258, pressure = 201, physical = 170, intelligence = 232, agility = 182, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano equilibrado[C]\\nCom um colega da sua próp
 description.ja = "[CPASSIVE01]均衡の欺き[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]均衡欺骗[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]均衡欺騙[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008160"
+head = "_face/01_IE1/c01008160/c01008160.g4tx"
+hair = "#95B85C"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

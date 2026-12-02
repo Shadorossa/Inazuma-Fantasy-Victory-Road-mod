@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110090"  # Bellamante Medici
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
-  { move = 0x2C3D95DD, level = 30 },                        # Sleeping Dust
-  { move = 0x47380F29, level = 38 },                        # Echo Ball
-]
+id = "bellamante_medici"  # Bellamante Medici
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+whd00660 = 20  # Rolling Slide
+whd00470 = 30  # Sleeping Dust
+who00570 = 38  # Echo Ball
 
 [[edit.cards]]
-id = 0x9B28FAEC  # DF/MF · forest
+id = "c08110090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pó do sonho[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]夢の粉[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]梦之尘[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]夢之塵[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110090"
+head = "_face/08_ORION/c08110090/c08110090.g4tx"
+hair = "#DEA792"
+face = "#FEDAB8"
+iris = "#50C2A9"
+skin = "#FEDAB8"

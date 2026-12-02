@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500460"  # Emery Hillmere
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-]
+id = "emery_hillmere"  # Emery Hillmere
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who00790 = 20  # Criss-Cross
+who00070 = 30  # Scorching Tackle
+whs01550 = 38  # Triangle ZZ
 
 [[edit.cards]]
-id = 0xE47A6014  # MF/FW · fire
+id = "c11500460"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Campo aberto[C]\\nVelocidade de movimento [CPASSIV
 description.ja = "[CPASSIVE01]開けたフィールド[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]开阔场地[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]開闊場地[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500460"
+head = "_face/11_VICTORY/c11500460/c11500460.g4tx"
+hair = "#54564A"
+face = "#BD8A6B"
+iris = "#999F7B"
+skin = "#BD8A6B"

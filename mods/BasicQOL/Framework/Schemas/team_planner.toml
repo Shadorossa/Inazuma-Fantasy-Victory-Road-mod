@@ -1,0 +1,17 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of BasicQOL.TeamPlanner (a file of the TeamPlanners folder, or embedded in the record of the rule it follows from): the values of the team planner's rarity rule another mod sets over options.toml [config.team_planner]. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+label = "Team planner rule"
+label_es = "Regla del planificador de equipo"
+doc = "Values of the team planner's owned / shown rarity rule (docs/framework/rarity-rule.md) set over options.toml [config.team_planner]; a later mod's value wins."
+doc_es = "Valores de la regla de rareza del planificador de equipo (docs/framework/rarity-rule.md) sobre options.toml [config.team_planner]; gana el valor del mod posterior."
+id = "BasicQOL.TeamPlanner"
+version = 1
+
+[add.entry.TeamPlanner]
+doc = "the values this mod sets; a value left out keeps the one in force"
+display_rarity = { type = "int", doc = "the rarity (0..15) a planned card the save does not own is drawn at" }
+owned_rarities = { type = "any", doc = "the rarities of an owned copy that fill a planned slot: a list, or \"any\"" }
+card_values = { type = "ints", doc = "the chara_param card values that are a character's normal card" }

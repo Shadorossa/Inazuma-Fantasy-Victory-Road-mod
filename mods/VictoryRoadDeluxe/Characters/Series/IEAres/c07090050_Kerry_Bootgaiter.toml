@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090050"  # Kerry Bootgaiter
 birthday = { month = 12, day = 12 }
-moves = [
-  { move = 0x50880BAF, level = 30 },                        # Frozen Steal
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x039DBAAC, level = 38 },                        # Land of Ice
-  { move = 0x58E8FC83, level = 38 },                        # Rolling Hell
-]
+
+[edit.moves]
+whd00520 = 30  # Frozen Steal
+who00250 = 30  # Deceptor Dribble
+whd00240 = 38  # Land of Ice
+who00060 = 38  # Rolling Hell
 
 [[edit.cards]]
-id = 0x3AF95D6D  # MF/DF · wind
+id = "c07090050"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Escola de jogo[C]\\nTécnica [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]プレーの教え[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]球技学堂[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]球技學堂[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090050"
+head = "_face/02_IE2/c02023260/c02023260.g4tx"
+hair = "#AB7C41"
+face = "#FFE1B1"
+iris = "#7D3B00"
+skin = "#FFE1B1"

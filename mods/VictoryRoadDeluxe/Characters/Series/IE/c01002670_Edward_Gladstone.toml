@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002670"  # Edward Gladstone
-moves = [
-  { move = 0xB4B4D106, level = 1 },                         # Dragon Cannon
-  { move = 0x74CC079C, level = 1 },                         # Big Fan
-  { move = 0xC42D6F54, level = 60 },                        # Aikido
-  { move = 0xB4757AB8, level = 70 },                        # Divine Stamp
-]
+
+[edit.moves]
+whs00580 = 1  # Dragon Cannon
+who00450 = 1  # Big Fan
+who00380 = 60  # Aikido
+whd00190 = 70  # Divine Stamp
 
 [[edit.cards]]
-id = 0xC88BDC9D  # MF/FW · fire
+id = "c01002670"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 247, technique = 270, pressure = 204, physical = 171, intelligence = 254, agility = 194, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fúria de Ikari[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]イカリの怒り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]伊卡里之怒[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]伊卡里之怒[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002670"
+head = "_face/01_IE1/c01002670/c01002670.g4tx"
+hair = "#33444A"
+face = "#EEAC6B"
+iris = "#CA8554"
+skin = "#EEAC6B"

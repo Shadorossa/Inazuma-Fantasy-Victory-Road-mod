@@ -1,8 +1,8 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021100"  # Janus
+id = "janus"  # Janus
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -10,73 +10,58 @@ stats = { kick = 277, control = 254, technique = 289, pressure = 198, physical =
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0x517335ED
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-  ]
+id = "c02021100_2"
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.cards]]
-id = 0x5D1C5B87
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-  ]
+id = "c02021100_3"
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.cards]]
-id = 0xDB18BACC
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-  ]
+id = "c02021100"
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.cards]]
-id = 0x65A08128  # special card, list of card 0xDB18BACC
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c02021100@hero6"  # special card, list of card 0xDB18BACC
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.cards]]
-id = 0x4C6835DA  # special card, list of card 0xDB18BACC
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c02021100@hero5"  # special card, list of card 0xDB18BACC
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.cards]]
-id = 0x578C5E71  # special card, list of card 0xDB18BACC
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                       # Astro Break
-    { move = 0x10A0C298, level = 1 },                       # Warp Drive
-    { move = 0x1B854A64, level = 32 },                      # Cosmic Blast
-    { move = 0x029E7B25, level = 53 },                      # Gaia Break
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c02021100@fabled"  # special card, list of card 0xDB18BACC
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00410 = 1  # Warp Drive
+whs00740 = 32  # Cosmic Blast
+whs00750 = 53  # Gaia Break
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -128,3 +113,15 @@ description.pt = "[CPASSIVE01]Virada de duas caras[C]\\nSe estiver a perder:\\ni
 description.ja = "[CPASSIVE01]二つの顔の逆転[C]\\nビハインド中：チーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]双面逆转[C]\\n落后时：全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]雙面逆轉[C]\\n落後時：全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021100"
+head = "_face/02_IE2/c02021100/c02021100.g4tx"
+hair = "#ACB660"
+face = "#FABC71"
+iris = "#D49158"
+skin = "#FABC71"

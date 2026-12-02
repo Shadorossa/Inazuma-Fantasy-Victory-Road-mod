@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040080"  # Knox Loxley
+id = "knox_loxley"  # Knox Loxley
 birthday = { month = 12, day = 16 }
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xEF5D458A, level = 20 },                        # Burnout
-  { move = 0xA7157B91, level = 30 },                        # Power Shield
-  { move = 0xC636A810, level = 38 },                        # Combustion Catch
-]
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00450 = 20  # Burnout
+whk00020 = 30  # Power Shield
+whk00760 = 38  # Combustion Catch
 
 [[edit.cards]]
-id = 0x77C7E791  # GK/FW · fire
+id = "c07040080"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Sem pausas[C]\\nTempo de recarga [CPASSIVE01]-3%[C
 description.ja = "[CPASSIVE01]休みなし[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]毫不停歇[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]毫不停歇[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040080"
+head = "_face/07_ARES/c07040080/c07040080.g4tx"
+hair = "#C7AC97"
+face = "#BE8E68"
+iris = "#8C95CC"
+skin = "#BE8E68"

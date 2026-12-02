@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038650"  # Sigmund Wayfinder
-moves = [
-  { move = 0xAAA6489B, level = 25 },                        # Spiral Shot
-  { move = 0x3C843987, level = 31 },                        # Flurry Dash
-  { move = 0x2BF596BF, level = 45 },                        # Tsunami Boost
-  { move = 0x38094535, level = 51 },                        # Sub-Terfuge
-]
+id = "sigmund_wayfinder"  # Sigmund Wayfinder
+
+[edit.moves]
+whs00190 = 25  # Spiral Shot
+who00020 = 31  # Flurry Dash
+whs00460 = 45  # Tsunami Boost
+who00620 = 51  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x453F3582  # FW/MF · wind
+id = "c03038650"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Toque refinado da brisa[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]そよ風の繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]微风之细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]微風之細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038650"
+head = "_face/03_IE3/c03038650/c03038650.g4tx"
+hair = "#7A3B12"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

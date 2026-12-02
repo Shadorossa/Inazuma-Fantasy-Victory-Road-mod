@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026650"  # Dale Riverhead
-moves = [
-  { move = 0xA6D711A6, level = 15 },                        # Full Power Shield
-  { move = 0x8FBCFC3C, level = 37 },                        # Blazing Knuckle
-  { move = 0xC379BE95, level = 52 },                        # Counter Strike
-  { move = 0xDBA0E5E3, level = 52 },                        # Gigant Wall
-]
+id = "dale_riverhead"  # Dale Riverhead
+
+[edit.moves]
+whk00120 = 15  # Full Power Shield
+whk00210 = 37  # Blazing Knuckle
+whk00060 = 52  # Counter Strike
+whk00170 = 52  # Gigant Wall
 
 [[edit.cards]]
-id = 0x3EF760B5  # GK/DF · forest
+id = "c02026650"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 204, technique = 197, pressure = 205, physical = 252, intelligence = 208, agility = 242, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cortina de raízes[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]根の幕[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]树根之幕[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]樹根之幕[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026650"
+head = "_face/02_IE2/c02026650/c02026650.g4tx"
+hair = "#424D55"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

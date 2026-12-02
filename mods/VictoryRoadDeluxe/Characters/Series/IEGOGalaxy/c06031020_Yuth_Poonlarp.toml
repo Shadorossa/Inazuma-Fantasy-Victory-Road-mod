@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031020"  # Yuth Poonlarp
-moves = [
-  { move = 0x179492C5, level = 1 },                         # Center Scythe Slice
-  { move = 0x457EB170, level = 29 },                        # Pyrokinetic
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x3663DB4C, level = 39 },                        # Utter Gutsiness Bat
-]
+id = "yuth_poonlarp"  # Yuth Poonlarp
+
+[edit.moves]
+whd01280 = 1  # Center Scythe Slice
+who00670 = 29  # Pyrokinetic
+whd00700 = 38  # Dawnrise
+whs00270 = 39  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0x21C3BFDA  # DF/MF · fire
+id = "c06031020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Travar o ritmo[C]\\nTensão ganha [CPASSIVE01]-5%[
 description.ja = "[CPASSIVE01]テンポを落とせ[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]放慢节奏[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]放慢節奏[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031020"
+head = "_face/06_GO3/c06031020/c06031020.g4tx"
+hair = "#0A495B"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

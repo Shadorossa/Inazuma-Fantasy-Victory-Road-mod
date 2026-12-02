@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029710"  # Hershel Layton
-moves = [
-  { move = 0xED7B7A4F, level = 1 },                         # Defence Equation
-  { move = 0xC6978232, level = 21 },                        # Dinosaur Roar
-  { move = 0x0F4DC9B3, level = 32 },                        # Logicstical Sync
-  { move = 0x0D368F6B, level = 59 },                        # Heaven's Time
-]
+id = "hershel_layton"  # Hershel Layton
+
+[edit.moves]
+whd01220 = 1  # Defence Equation
+whs01600 = 21  # Dinosaur Roar
+whd01390 = 32  # Logicstical Sync
+who00200 = 59  # Heaven's Time
 
 [[edit.cards]]
-id = 0xC69DE15E  # MF/DF · mountain
+id = "c05029710"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dedução do professor[C]\\nNo seu meio-campo: pre
 description.ja = "[CPASSIVE01]教授の推理[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]教授的推理[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]教授的推理[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029710"
+head = "_face/05_GO2/c05029710/c05029710.g4tx"
+hair = "#81452B"
+face = "#E29A6A"
+iris = "#BF7652"
+skin = "#E29A6A"

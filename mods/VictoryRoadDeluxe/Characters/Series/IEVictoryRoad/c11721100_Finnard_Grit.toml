@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721100"  # Finnard Grit
-moves = [
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x8A936B25, level = 30 },                        # Goopy Gloopy Goo
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x119C17D3, level = 48 },                        # Cheat Blaster
-]
+id = "finnard_grit"  # Finnard Grit
+
+[edit.moves]
+whd00340 = 20  # Volcano Cut
+whd01060 = 30  # Goopy Gloopy Goo
+whd00200 = 38  # Mega Quake
+whs10060 = 48  # Cheat Blaster
 
 [[edit.cards]]
-id = 0x3B5F9077  # DF/GK · fire
+id = "c11721100"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Bloco de ferro[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]鉄壁ブロック[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁拦网[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁攔網[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721100"
+head = "_face/11_VICTORY/c11721100/c11721100.g4tx"
+hair = "#4D3C5C"
+face = "#FDD7AC"
+iris = "#93B268"
+skin = "#FCD7AC"

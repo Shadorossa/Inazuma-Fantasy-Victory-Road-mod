@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001670"  # York Nashmith
-moves = [
-  { move = 0xDEB28A7B, level = 1 },                         # Monkey Turn
-  { move = 0x2A37FC88, level = 32 },                        # Revolution V
-  { move = 0x4AD6453E, level = 50 },                        # Back Tornado
-  { move = 0x7207C577, level = 54 },                        # Boost Glider
-]
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+whs00560 = 32  # Revolution V
+whs00320 = 50  # Back Tornado
+who00150 = 54  # Boost Glider
 
 [[edit.cards]]
-id = 0xDA3E7373  # MF/FW · forest
+id = "c01001670"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 247, technique = 255, pressure = 221, physical = 180, intelligence = 251, agility = 209, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Apoio ao capitão[C]\\nSe estiver a perder:\\ntéc
 description.ja = "[CPASSIVE01]キャプテンの支援[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]支援队长[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]支援隊長[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001670"
+head = "_face/01_IE1/c01001670/c01001670.g4tx"
+hair = "#43541E"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

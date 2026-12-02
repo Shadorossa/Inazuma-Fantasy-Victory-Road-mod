@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000750"  # Matt Mouseman
-moves = [
-  { move = 0xACAC21CE, level = 15 },                        # Fake Ball
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0xAC6D8A70, level = 42 },                        # Rainbow Arc
-  { move = 0x592A96B4, level = 55 },                        # Afterimage
-]
+id = "matt_mouseman"  # Matt Mouseman
+
+[edit.moves]
+whd00080 = 15  # Fake Ball
+who00140 = 25  # Bewildered
+whs00490 = 42  # Rainbow Arc
+who00160 = 55  # Afterimage
 
 [[edit.cards]]
-id = 0x51761CA3  # MF/DF · mountain
+id = "c01000750"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rato contra gigantes[C]\\nPor cada adversário «F
 description.ja = "[CPASSIVE01]巨人に挑むネズミ[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]小鼠对巨人[C]\\n场上每有1名「野兽」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]小鼠對巨人[C]\\n場上每有1名「野獸」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000750"
+head = "_face/01_IE1/c01000750/c01000750.g4tx"
+hair = "#B37E6E"
+face = "#EEAC6A"
+iris = "#000000"
+skin = "#EEAC6A"

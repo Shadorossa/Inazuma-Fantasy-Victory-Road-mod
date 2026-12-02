@@ -1,0 +1,16 @@
+type = "VRFW.Character.MenuPose"
+schema = 1
+# Built by the scratch repo's research/scripts/sd_figure_menu_poses.py (owner 2026-11-23: every character with exactly
+# one Inazuma Eleven SD figure stood in that figure's pose); frozen 2026-12-02 (the script's generator mode is archived,
+# research/archive/sd_figure_menu_poses_generator_2026-12-02/): this folder holds the pose, its head look and the head model.
+# Byron Love (c01001900) in the pose of SD figure 490048500 (APHRODI, 亜風炉 照美): the figure's own clip animation_0048500
+# solved with the SD avatar's muscle limits, read as is (not mirrored), retargeted onto the c000101 body with the retail
+# breathing loop; every limb within 3.5 degrees of the figure (Level-5-derived, legal review pending).
+# The .glb is git-ignored: tools/VictoryRoadDeluxe/sd_figure_menu_poses_frozen_assets.tsv.
+# Owner 2026-11-23: this Byron figure (Zeus kit, one foot raised) is the pose of the first-game Byron Love (c01001900, the game's 01 IE1 series) only, with a ball on the raised foot; Byron of Ares keeps byron_ares_sd, his other rows their pose (namesakes = false).
+[[add]]
+id = "byron_love_ie1_sd"
+glb = "./byron_love_ie1_sd.glb"
+action = "byron_love_ie1_sd_pose"
+characters = ["c01001900"]
+namesakes = false

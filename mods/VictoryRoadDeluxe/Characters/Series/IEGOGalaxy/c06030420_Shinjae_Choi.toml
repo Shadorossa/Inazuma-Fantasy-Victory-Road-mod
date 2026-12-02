@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030420"  # Shinjae Choi
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xE196F1D1, level = 28 },                        # Burning Bomb
-  { move = 0xF4604B0E, level = 49 },                        # Fancy-Footwork
-]
+id = "shinjae_choi"  # Shinjae Choi
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00740 = 13  # Runaway Train
+who01160 = 28  # Burning Bomb
+whd01230 = 49  # Fancy-Footwork
 
 [[edit.cards]]
-id = 0x9E767063  # DF/MF · fire
+id = "c06030420"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Comboio sem travões[C]\\nQuando um adversário de
 description.ja = "[CPASSIVE01]暴走列車[C]\\n[CPASSIVE01]マッハタイガー[C]の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]失控列车[C]\\n[CPASSIVE01]凶猛之虎[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]失控列車[C]\\n[CPASSIVE01]兇猛之虎[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030420"
+head = "_face/06_GO3/c06030420/c06030420.g4tx"
+hair = "#96A8AC"
+face = "#F1B67B"
+iris = "#C06B8D"
+skin = "#F1B67B"

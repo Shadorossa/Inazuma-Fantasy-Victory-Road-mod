@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024650"  # Casey Leather
-moves = [
-  { move = 0x35E70F22, level = 1 },                         # Grenade Shot
-  { move = 0x7B64F3D2, level = 20 },                        # Hawk Shot
-  { move = 0x17A96A44, level = 32 },                        # Clone Faker
-  { move = 0x5E233E68, level = 57 },                        # Super Elastico
-]
+id = "casey_leather"  # Casey Leather
+
+[edit.moves]
+whs00070 = 1  # Grenade Shot
+whs00100 = 20  # Hawk Shot
+who00010 = 32  # Clone Faker
+who00560 = 57  # Super Elastico
 
 [[edit.cards]]
-id = 0x94FEA83E  # MF/FW · wind
+id = "c02024650"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 252, technique = 279, pressure = 221, physical = 196, intelligence = 271, agility = 200, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança de balneário[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]ロッカールームの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024650"
+head = "_face/02_IE2/c02024650/c02024650.g4tx"
+hair = "#CED3D6"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

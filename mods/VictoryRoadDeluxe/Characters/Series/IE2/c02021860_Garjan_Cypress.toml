@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021860"  # Garjan Cypress
-moves = [
-  { move = 0x09BBF3D9, level = 1 },                         # Dark Whirlwind
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x49529150, level = 25 },                        # Snake Shot
-  { move = 0x15EFD41D, level = 60 },                        # Dual Pass
-]
+id = "garjan_cypress"  # Garjan Cypress
+
+[edit.moves]
+who00400 = 1  # Dark Whirlwind
+whd00050 = 13  # Quick Draw
+whs00120 = 25  # Snake Shot
+who00310 = 60  # Dual Pass
 
 [[edit.cards]]
-id = 0x829326C5  # MF/FW · fire
+id = "c02021860"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Veneno do cipreste[C]\\nAo ganhar com [CR]Chute da
 description.ja = "[CPASSIVE01]イトスギの毒[C]\\n[CR]スネークショット[C]の成功時：\\n相手チーム全員のフィジカル[CPASSIVE01]-2％[C]（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]柏树之毒[C]\\n[CR]蛇行弧射[C]成功时：对方全队体格[CPASSIVE01]-2%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]柏樹之毒[C]\\n[CR]蛇行射門[C]成功時：對方全隊體格[CPASSIVE01]-2%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021860"
+head = "_face/02_IE2/c02021860/c02021860.g4tx"
+hair = "#8F9E3E"
+face = "#C3BDA6"
+iris = "#293541"
+skin = "#F1B67A"

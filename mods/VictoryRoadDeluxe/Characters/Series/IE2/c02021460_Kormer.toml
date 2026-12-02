@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021460"  # Kormer
-moves = [
-  { move = 0x43B5739B, level = 1 },                         # Lightning Bolt
-  { move = 0x4B142F09, level = 53 },                        # Teleport Shot
-  { move = 0x21127474, level = 54 },                        # Ultra Moon
-  { move = 0x4683AADF, level = 70 },                        # Space Penguin
-]
+id = "kormer"  # Kormer
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 244, technique = 273, pressure = 203, physical = 181, intelligence = 244, agility = 170, freedom = 221 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whs00220 = 53  # Teleport Shot
+who00630 = 54  # Ultra Moon
+whs00820 = 70  # Space Penguin
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -64,3 +64,15 @@ description.pt = "[CPASSIVE01]Lua de arranque[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]発進の月[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]启程之月[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]啟程之月[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021460"
+head = "_face/02_IE2/c02021460/c02021460.g4tx"
+hair = "#7E6E19"
+face = "#ECB890"
+iris = "#BE8067"
+skin = "#ECB990"

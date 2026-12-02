@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003220"
 moves = [
-  { move = 0xA2BF7076, level = 12 },                        # Side Swipe
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
+  { move = "whd00880", level = 12 },                        # Side Swipe
+  { move = "who00530", level = 30 },                        # Wind God's Dance
+  { move = "who00590", level = 30 },                        # Air Ride
+  { move = "whd00790", level = 60 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7AFC3594, level = 20 },                        # wks00220
+  { move = "wks00220", level = 20 },                        # wks00220
 ]
 
 [[edit.cards]]
-id = 0x5871C8C6  # DF/MF · wind
+id = "c04003220"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -83,3 +83,15 @@ description.pt = "[CPASSIVE01]Salto dimensional[C]\\nPoder de [CR]Surfe Aéreo[C
 description.ja = "[CPASSIVE01]次元跳躍[C]\\nチーム全員の[CR]エアライド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]次元跳跃[C]\\n全队[CR]空中滑行[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]次元跳躍[C]\\n全隊[CR]空中滑行[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003220"
+head = "_face/04_GO1/c04003220/c04003220.g4tx"
+hair = "#C8D2D4"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

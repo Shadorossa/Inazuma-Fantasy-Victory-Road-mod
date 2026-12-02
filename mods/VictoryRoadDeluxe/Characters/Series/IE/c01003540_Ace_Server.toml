@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003540"  # Ace Server
-moves = [
-  { move = 0xF08DB620, level = 7 },                         # Whirlwind
-  { move = 0x94E17324, level = 14 },                        # Tornado Catch
-  { move = 0x5E7E4775, level = 35 },                        # Table-Turner
-  { move = 0xF309624E, level = 51 },                        # Dual Smash
-]
+id = "ace_server"  # Ace Server
+
+[edit.moves]
+whk00140 = 7  # Whirlwind
+whk00100 = 14  # Tornado Catch
+whk00280 = 35  # Table-Turner
+whk00340 = 51  # Dual Smash
 
 [[edit.cards]]
-id = 0x595C5662  # GK/MF · wind
+id = "c01003540"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 200, technique = 196, pressure = 221, physical = 257, intelligence = 221, agility = 252, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca fechada[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]閉ざされた柵[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]封闭栅栏[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]封閉柵欄[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003540"
+head = "_face/01_IE1/c01003540/c01003540.g4tx"
+hair = "#6C9398"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

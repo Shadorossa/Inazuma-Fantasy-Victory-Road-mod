@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023130"  # Sheenai
-moves = [
-  { move = 0x0D0B77EA, level = 1 },                         # Floral Fiesta
-  { move = 0x56FBAD3B, level = 30 },                        # Seal Matrix
-  { move = 0xF94FAAA7, level = 38 },                        # Decoy Deploy
-  { move = 0xB8A509A7, level = 53 },                        # Asterocks
-]
+id = "sheenai"  # Sheenai
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+who00860 = 30  # Seal Matrix
+who01070 = 38  # Decoy Deploy
+whd01040 = 53  # Asterocks
 
 [[edit.cards]]
-id = 0x9F9B1F0A  # DF/MF · fire
+id = "c05023130"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pétala de aço[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]鋼の花弁[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁花瓣[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵花瓣[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023130"
+head = "_face/05_GO2/c05023130/c05023130.g4tx"
+hair = "#EACCCD"
+face = "#F8E6CC"
+iris = "#F8A18E"
+skin = "#F8E6CC"

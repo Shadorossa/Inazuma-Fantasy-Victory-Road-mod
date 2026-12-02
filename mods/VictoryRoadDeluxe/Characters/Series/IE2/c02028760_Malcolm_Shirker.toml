@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028760"  # Malcolm Shirker
-moves = [
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x18019E0A, level = 37 },                        # Double Grenade
-  { move = 0xC7A9BB3A, level = 43 },                        # Whirlwind Cut
-  { move = 0x09C23C18, level = 61 },                        # Fire Blizzard
-]
+id = "malcolm_shirker"  # Malcolm Shirker
+
+[edit.moves]
+whd00140 = 15  # Defence Scan
+whs00540 = 37  # Double Grenade
+who00180 = 43  # Whirlwind Cut
+whs00850 = 61  # Fire Blizzard
 
 [[edit.cards]]
-id = 0xF4C72E72  # MF/FW · wind
+id = "c02028760"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 250, technique = 259, pressure = 200, physical = 169, intelligence = 235, agility = 181, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Leme de brisa[C]\\nPor cada colega de Vento em cam
 description.ja = "[CPASSIVE01]そよ風の舵[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]微风之舵[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]微風之舵[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028760"
+head = "_face/02_IE2/c02028760/c02028760.g4tx"
+hair = "#264462"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

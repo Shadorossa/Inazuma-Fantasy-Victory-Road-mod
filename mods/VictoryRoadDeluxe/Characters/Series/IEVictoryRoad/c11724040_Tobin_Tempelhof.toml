@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724040"  # Tobin Tempelhof
-moves = [
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
-  { move = 0xDCC9CCA3, level = 30 },                        # Tesla Coil
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "tobin_tempelhof"  # Tobin Tempelhof
+
+[edit.moves]
+whs00620 = 1  # Bed of Roses
+whd00840 = 20  # Spatial Portal
+whd01000 = 30  # Tesla Coil
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x692FCF76  # DF/GK · forest
+id = "c11724040"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão da bancada[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]スタンドからの手[C]\\n[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]看台之手[C]\\n[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]看台之手[C]\\n[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724040"
+head = "_face/11_VICTORY/c11724040/c11724040.g4tx"
+hair = "#8FBE90"
+face = "#F4D0C4"
+iris = "#000000"
+skin = "#F4D0C4"

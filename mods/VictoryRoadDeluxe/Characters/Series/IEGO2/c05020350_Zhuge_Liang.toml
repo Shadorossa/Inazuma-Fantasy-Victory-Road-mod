@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020350"  # Zhuge Liang
 moves = [
-  { move = 0xCA30B441, level = 15 },                        # Thundertaker
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-  { move = 0x64CDCFB9, level = 50 },                        # Rising Dragon
-  { move = 0x0D368F6B, level = 55 },                        # Heaven's Time
+  { move = "whs02210", level = 15 },                        # Thundertaker
+  { move = "whd00900", level = 38 },                        # Mystic Mist
+  { move = "who00840", level = 50 },                        # Rising Dragon
+  { move = "who00200", level = 55 },                        # Heaven's Time
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF61CD8BA, level = 20 },                        # wkk00660
+  { move = "wkk00660", level = 20 },                        # wkk00660
 ]
 
 [[edit.cards]]
-id = 0xD8F0C30C  # MF/FW · wind
+id = "c05020350"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 289, technique = 215, pressure = 193, physical = 181, intelligence = 277, agility = 189, freedom = 217 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Estratégia do dragão adormecido[C]\\nPoder de [C
 description.ja = "[CPASSIVE01]臥龍の策[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]卧龙之策[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]臥龍之策[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020350"
+head = "_face/05_GO2/c05020350/c05020350.g4tx"
+hair = "#7F5772"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748100"  # Rynor Rushenfort
-moves = [
-  { move = 0x29728358, level = 1 },                         # Planet Shield
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x0597D3F9, level = 30 },                        # Dragon Tornado
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-]
+id = "rynor_rushenfort"  # Rynor Rushenfort
+
+[edit.moves]
+whd00370 = 1  # Planet Shield
+whs00070 = 13  # Grenade Shot
+whs00350 = 30  # Dragon Tornado
+whs01550 = 38  # Triangle ZZ
 
 [[edit.cards]]
-id = 0xC9172A5D  # FW/GK · fire
+id = "c11748100"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 227, technique = 197, pressure = 190, physical = 209, intelligence = 180, agility = 188, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dragão de fogo[C]\\nPor cada colega da saga IE2 e
 description.ja = "[CPASSIVE01]炎の竜[C]\\nピッチ上のIE2シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火龙[C]\\n场上每有1名IE2系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火龍[C]\\n場上每有1名IE2系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748100"
+head = "_face/11_VICTORY/c11748100/c11748100.g4tx"
+hair = "#FED6B8"
+face = "#B3705D"
+iris = "#70BECB"
+skin = "#B3705D"

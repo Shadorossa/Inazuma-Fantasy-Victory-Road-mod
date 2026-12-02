@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039050"  # Fox Wiley
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x695A4A6F, level = 18 },                        # Magic
-  { move = 0x5643C944, level = 48 },                        # Killer Slide
-  { move = 0xC0A013E6, level = 54 },                        # Liar Shot
-]
+id = "fox_wiley"  # Fox Wiley
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+who00240 = 18  # Magic
+whd00020 = 48  # Killer Slide
+who00580 = 54  # Liar Shot
 
 [[edit.cards]]
-id = 0xF90E2E55  # DF/MF · fire
+id = "c03039050"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garra de virada do fogo[C]\\nSe estiver a perder: 
 description.ja = "[CPASSIVE01]炎の逆転の気迫[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之逆转气魄[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之逆轉氣魄[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039050"
+head = "_face/03_IE3/c03039050/c03039050.g4tx"
+hair = "#9E2B5B"
+face = "#F7E5CB"
+iris = "#9A3E20"
+skin = "#F7E5CB"

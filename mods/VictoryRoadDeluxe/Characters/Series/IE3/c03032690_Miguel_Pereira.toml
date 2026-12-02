@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032690"  # Miguel Pereira
-moves = [
-  { move = 0x105C91A7, level = 1 },                         # Slingshot
-  { move = 0x4890FB67, level = 38 },                        # Twin Boost
-  { move = 0x17A96A44, level = 43 },                        # Clone Faker
-  { move = 0x38094535, level = 60 },                        # Sub-Terfuge
-]
+id = "miguel_pereira"  # Miguel Pereira
+
+[edit.moves]
+whs01290 = 1  # Slingshot
+whs00020 = 38  # Twin Boost
+who00010 = 43  # Clone Faker
+who00620 = 60  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x86379AEA  # MF/FW · wind
+id = "c03032690"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 288, technique = 325, pressure = 154, physical = 155, intelligence = 243, agility = 162, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Dar uma banana[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]挑発のジェスチャー[C]\\n[CPASSIVE01]レッドマタドール[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]挑衅手势[C]\\n所有[CPASSIVE01]红色斗牛士[C]的队友的移动速度[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]挑釁手勢[C]\\n所有[CPASSIVE01]紅色鬥牛士[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032690"
+head = "_face/03_IE3/c03032690/c03032690.g4tx"
+hair = "#354D54"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

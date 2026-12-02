@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040040"  # Lunk Ironbrow
+id = "lunk_ironbrow"  # Lunk Ironbrow
 birthday = { month = 4, day = 18 }
-moves = [
-  { move = 0xC3193F09, level = 13 },                        # Frankenstun
-  { move = 0x7D6E9A87, level = 20 },                        # The Wall
-  { move = 0x31ABD82E, level = 30 },                        # Circus Block
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-]
+
+[edit.moves]
+whd01510 = 13  # Frankenstun
+whd00010 = 20  # The Wall
+whd00260 = 30  # Circus Block
+whs01070 = 38  # Odin Sword
 
 [[edit.cards]]
-id = 0xDB72A89D  # DF/FW · mountain
+id = "c07040040"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 189, technique = 181, pressure = 247, physical = 250, intelligence = 278, agility = 215, freedom = 248 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Frente de ferro[C]\\nAo ganhar um bloqueio: tensã
 description.ja = "[CPASSIVE01]鉄の前線[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]钢铁前线[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鋼鐵前線[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040040"
+head = "_face/07_ARES/c07040040/c07040040.g4tx"
+hair = "#264732"
+face = "#E2A97E"
+iris = "#5A5280"
+skin = "#E2A97E"

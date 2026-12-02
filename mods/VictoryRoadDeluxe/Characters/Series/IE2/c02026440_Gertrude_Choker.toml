@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026440"  # Gertrude Choker
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xD824318D, level = 13 },                        # Swan Dive
-  { move = 0xC2BBD4A2, level = 26 },                        # Wild Claw
-  { move = 0xBA833662, level = 50 },                        # Million Hands
-]
+id = "gertrude_choker"  # Gertrude Choker
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00370 = 13  # Swan Dive
+whk00160 = 26  # Wild Claw
+whk00630 = 50  # Million Hands
 
 [[edit.cards]]
-id = 0x2468859A  # GK/MF · mountain
+id = "c02026440"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 215, technique = 197, pressure = 188, physical = 235, intelligence = 190, agility = 235, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulso do capitão[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]キャプテンの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026440"
+head = "_face/02_IE2/c02026440/c02026440.g4tx"
+hair = "#835A71"
+face = "#FABC71"
+iris = "#6A4B00"
+skin = "#FABC71"

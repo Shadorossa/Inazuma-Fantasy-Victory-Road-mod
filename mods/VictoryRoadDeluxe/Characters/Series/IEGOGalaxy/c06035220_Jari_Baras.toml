@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035220"  # Jari Baras
-moves = [
-  { move = 0xC6978232, level = 17 },                        # Dinosaur Roar
-  { move = 0xAC91D94F, level = 30 },                        # Major Miner
-  { move = 0x232D05EC, level = 31 },                        # Tiger Drive
-  { move = 0xE35B59DB, level = 43 },                        # Twin Sun Smash
-]
+id = "jari_baras"  # Jari Baras
+
+[edit.moves]
+whs01600 = 17  # Dinosaur Roar
+who01210 = 30  # Major Miner
+whs00960 = 31  # Tiger Drive
+whs02120 = 43  # Twin Sun Smash
 
 [[edit.cards]]
-id = 0xAD25FCE3  # FW/MF · mountain
+id = "c06035220"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 232, technique = 236, pressure = 162, physical = 231, intelligence = 165, agility = 215, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035220"
+head = "_face/06_GO3/c06035220/c06035220.g4tx"
+hair = "#E4A363"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

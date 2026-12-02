@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002850"  # Crateris Mercury
-moves = [
-  { move = 0x25276CB9, level = 3 },                         # Solar Surprise
-  { move = 0x87BC8A8C, level = 21 },                        # Hydro Flow
-  { move = 0x1C4D4906, level = 31 },                        # Whirlpool
-  { move = 0xC79443BB, level = 51 },                        # Waterfall
-]
+id = "crateris_mercury"  # Crateris Mercury
+
+[edit.moves]
+whd00870 = 3  # Solar Surprise
+who01220 = 21  # Hydro Flow
+whd00750 = 31  # Whirlpool
+whd01310 = 51  # Waterfall
 
 [[edit.cards]]
-id = 0xA21BBCB2  # DF/MF · wind
+id = "c04002850"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jato mercurial[C]\\nAo fazer um sprint:\\npoder de
 description.ja = "[CPASSIVE01]水星の噴流[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]水星喷流[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]水星噴流[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002850"
+head = "_face/04_GO1/c04002850/c04002850.g4tx"
+hair = "#BAD9EB"
+face = "#FFE1B2"
+iris = "#8C8595"
+skin = "#FFE1B2"

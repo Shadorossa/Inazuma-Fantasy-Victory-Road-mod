@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024660"  # Ethan Swallow
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0x0455B9CE, level = 25 },                        # Run Ball Run
-  { move = 0x36A270F2, level = 39 },                        # Rolling Slide
-  { move = 0x3F00EDE9, level = 53 },                        # Dash Storm
-]
+id = "ethan_swallow"  # Ethan Swallow
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00250 = 25  # Run Ball Run
+whd00660 = 39  # Rolling Slide
+who00220 = 53  # Dash Storm
 
 [[edit.cards]]
-id = 0xBFD3FBFD  # MF/DF · wind
+id = "c02024660"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 246, technique = 259, pressure = 205, physical = 181, intelligence = 244, agility = 173, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bússola sem peso[C]\\nQuando um colega da sua pr�
 description.ja = "[CPASSIVE01]重さなき羅針盤[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无重罗盘[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無重羅盤[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024660"
+head = "_face/02_IE2/c02024660/c02024660.g4tx"
+hair = "#C5AF1C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

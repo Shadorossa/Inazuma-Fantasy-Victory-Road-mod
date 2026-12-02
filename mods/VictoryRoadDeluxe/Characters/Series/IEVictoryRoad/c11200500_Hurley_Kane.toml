@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11200500"  # Hurley Kane
 birthday = { month = 7, day = 3 }
-moves = [
-  { move = 0x2BF596BF, level = 1 },                         # Tsunami Boost
-  { move = 0xA4B51923, level = 1 },                         # The Typhoon
-  { move = 0x1C4D4906, level = 21 },                        # Whirlpool
-  { move = 0x49933AEE, level = 69 },                        # Perfect Tower
-]
+
+[edit.moves]
+whs00460 = 1  # Tsunami Boost
+whs00990 = 1  # The Typhoon
+whd00750 = 21  # Whirlpool
+whd00530 = 69  # Perfect Tower
 
 [[edit.cards]]
-id = 0xAEE79D1D  # DF/FW · wind
+id = "c11200500"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reforço nos Minutos Finais[C]\\nNo último terço
 description.ja = "[CPASSIVE01]終盤の増援[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后几分钟的增援[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後幾分鐘的增援[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11200500"
+head = "_face/11_VICTORY/c11200500/c11200500.g4tx"
+hair = "#DC9C90"
+face = "#B3775D"
+iris = "#262A36"
+skin = "#B3775D"

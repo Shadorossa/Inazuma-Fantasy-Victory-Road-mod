@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029540"  # Eoin Geary
-moves = [
-  { move = 0xA2FB4736, level = 5 },                         # Flying Fish
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x6A66FA7E, level = 29 },                        # Killer Whale
-  { move = 0x0DCADC54, level = 48 },                        # Emperor Penguin 7
-]
+id = "eoin_geary"  # Eoin Geary
+
+[edit.moves]
+whs01640 = 5  # Flying Fish
+whd00790 = 20  # Ozone Flayer
+whd00800 = 29  # Killer Whale
+whs01480 = 48  # Emperor Penguin 7
 
 [[edit.cards]]
-id = 0xB86EC175  # FW/DF · wind
+id = "c05029540"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 250, technique = 217, pressure = 189, physical = 163, intelligence = 205, agility = 205, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Assinatura técnica de rajada[C]\\nPoder de [CR]Pi
 description.ja = "[CPASSIVE01]疾風の技の署名[C]\\n[CR]皇帝ペンギン７[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]疾风的技术签名[C]\\n[CR]皇帝企鹅7[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]疾風的技術簽名[C]\\n[CR]皇帝企鵝7[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029540"
+head = "_face/05_GO2/c05029540/c05029540.g4tx"
+hair = "#839EBC"
+face = "#FECA88"
+iris = "#005983"
+skin = "#FFCA88"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012600"  # Alben Moretti
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x737DCB3F, level = 14 },                        # Pancake Defence
-  { move = 0x3297683F, level = 28 },                        # Warp Step
-  { move = 0xAD53B378, level = 55 },                        # Diffusal Chord
-]
+id = "alben_moretti"  # Alben Moretti
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00810 = 14  # Pancake Defence
+who00820 = 28  # Warp Step
+who01310 = 55  # Diffusal Chord
 
 [[edit.cards]]
-id = 0xE8924C4D  # MF/DF · forest
+id = "c04012600"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Antecipação[C]\\nPor cada adversário «Ilusioni
 description.ja = "[CPASSIVE01]先読み[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]预判[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]預判[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012600"
+head = "_face/04_GO1/c04012600/c04012600.g4tx"
+hair = "#EFD94D"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

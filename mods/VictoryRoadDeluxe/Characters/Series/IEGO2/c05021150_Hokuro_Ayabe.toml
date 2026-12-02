@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021150"  # Hokuro Ayabe
-moves = [
-  { move = 0xADD8A52B, level = 1 },                         # Matchlock Bullet
-  { move = 0x6B1CF436, level = 4 },                         # Bewildered
-  { move = 0xAF150D21, level = 25 },                        # Swallow Counter
-  { move = 0xB7474004, level = 30 },                        # Dough Ray Me
-]
+id = "hokuro_ayabe"  # Hokuro Ayabe
+
+[edit.moves]
+whs02050 = 1  # Matchlock Bullet
+who00140 = 4  # Bewildered
+who01010 = 25  # Swallow Counter
+whs02240 = 30  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x63C87007  # FW/MF · fire
+id = "c05021150"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 227, technique = 216, pressure = 223, physical = 157, intelligence = 197, agility = 217, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pólvora sem desculpas[C]\\nNo meio-campo adversá
 description.ja = "[CPASSIVE01]遠慮なしの火薬[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]毫不客气的火药[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]毫不客氣的火藥[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021150"
+head = "_face/05_GO2/c05021150/c05021150.g4tx"
+hair = "#5B5C67"
+face = "#DBC6A9"
+iris = "#927C91"
+skin = "#DBC6A9"

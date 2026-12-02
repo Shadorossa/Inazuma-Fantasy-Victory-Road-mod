@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014540"  # Sylvester Tung
-moves = [
-  { move = 0x2E1BAA18, level = 11 },                        # Crocodile Crush
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-  { move = 0xF5C2A0A5, level = 25 },                        # Capoeira Grab
-  { move = 0xE4849E49, level = 42 },                        # Wild Dunk
-]
+id = "sylvester_tung"  # Sylvester Tung
+
+[edit.moves]
+whk01200 = 11  # Crocodile Crush
+whk00830 = 19  # Power Spike
+whk00640 = 25  # Capoeira Grab
+whk01180 = 42  # Wild Dunk
 
 [[edit.cards]]
-id = 0xABD368CC  # GK/MF · fire
+id = "c04014540"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 220, technique = 181, pressure = 207, physical = 227, intelligence = 216, agility = 248, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014540"
+head = "_face/04_GO1/c04014540/c04014540.g4tx"
+hair = "#4B3E5D"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

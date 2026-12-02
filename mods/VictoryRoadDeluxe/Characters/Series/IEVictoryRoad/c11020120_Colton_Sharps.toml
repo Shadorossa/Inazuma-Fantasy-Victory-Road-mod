@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020120"  # Colton Sharps
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x7DAF3139, level = 20 },                        # Emperor Penguin No. 2
-  { move = 0xDBFD9CFE, level = 30 },                        # Big Ball Trick
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "colton_sharps"  # Colton Sharps
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00400 = 20  # Emperor Penguin No. 2
+who00690 = 30  # Big Ball Trick
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xACD0A528  # MF/GK · forest
+id = "c11020120"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Alento para a equipa[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]チームへの声援[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]为全队鼓劲[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]為全隊鼓勁[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020120"
+head = "_face/11_VICTORY/c11020120/c11020120.g4tx"
+hair = "#17191E"
+face = "#F2C5A6"
+iris = "#788540"
+skin = "#F2C5A6"

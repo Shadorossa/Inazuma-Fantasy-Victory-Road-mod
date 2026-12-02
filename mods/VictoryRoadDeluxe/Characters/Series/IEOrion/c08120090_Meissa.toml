@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120090"  # Meissa
-moves = [
-  { move = 0xC79443BB, level = 13 },                        # Waterfall
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0xFACB7EC9, level = 38 },                        # Shiny Feathers
-]
+id = "meissa"  # Meissa
+
+[edit.moves]
+whd01310 = 13  # Waterfall
+who00790 = 20  # Criss-Cross
+whd00970 = 30  # Fractal Repeller
+who01270 = 38  # Shiny Feathers
 
 [[edit.cards]]
-id = 0xDC88803C  # DF/MF · wind
+id = "c08120090"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 176, technique = 144, pressure = 230, physical = 211, intelligence = 235, agility = 207, freedom = 335 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Penas reluzentes[C]\\nQuando um colega «Astral» 
 description.ja = "[CPASSIVE01]輝く羽根[C]\\n「星」の味方の[CPASSIVE01]ドリブル[C]技の成功時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]闪耀羽毛[C]\\n「星辰」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]閃耀羽毛[C]\\n「星辰」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120090"
+head = "_face/08_ORION/c08120090/c08120090.g4tx"
+hair = "#8F333F"
+face = "#FCD3B7"
+iris = "#412029"
+skin = "#FCD3B7"

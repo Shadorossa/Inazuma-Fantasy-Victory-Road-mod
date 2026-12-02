@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028930"  # Sim Cebus
-moves = [
-  { move = 0x5AF33BC7, level = 18 },                        # God Hand
-  { move = 0xD9E65BBA, level = 32 },                        # Aurora Curtain
-  { move = 0x47657634, level = 49 },                        # Flame Breath
-  { move = 0xDCA94D3F, level = 49 },                        # Flash Upper
-]
+id = "sim_cebus"  # Sim Cebus
+
+[edit.moves]
+whk00480 = 18  # God Hand
+whk00270 = 32  # Aurora Curtain
+whk00290 = 49  # Flame Breath
+whk00570 = 49  # Flash Upper
 
 [[edit.cards]]
-id = 0x832EF73D  # GK/MF · forest
+id = "c02028930"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garras de musgo[C]\\nPoder dos remates que sofre d
 description.ja = "[CPASSIVE01]苔の爪[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]苔藓之爪[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]苔蘚之爪[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028930"
+head = "_face/02_IE2/c02028930/c02028930.g4tx"
+hair = "#D0B787"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

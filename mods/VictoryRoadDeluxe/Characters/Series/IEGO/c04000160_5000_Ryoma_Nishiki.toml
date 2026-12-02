@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000160_5000"  # Ryoma Nishiki
-moves = [
-  { move = 0x4FE09C7A, level = 1 },                         # Acrobatic Keep
-  { move = 0xC4D13C6B, level = 25 },                        # Katana Kick
-  { move = 0xB4B4D106, level = 30 },                        # Dragon Cannon
-  { move = 0x64CDCFB9, level = 34 },                        # Rising Dragon
-]
+
+[edit.moves]
+who00870 = 1  # Acrobatic Keep
+whs01500 = 25  # Katana Kick
+whs00580 = 30  # Dragon Cannon
+who00840 = 34  # Rising Dragon
 
 [[edit.cards]]
-id = 0xD7D055C7  # MF/FW · mountain
+id = "c04000160_5000"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 257, technique = 251, pressure = 194, physical = 208, intelligence = 244, agility = 140, freedom = 385 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000160_5000"
+head = "_face/04_GO1/c04000160/c04000160.g4tx"
+hair = "#1C1817"
+face = "#BB8652"
+iris = "#58483E"
+skin = "#BB8652"

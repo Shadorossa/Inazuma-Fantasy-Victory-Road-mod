@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036430"  # Tage Hamley
-moves = [
-  { move = 0x0BFD4D80, level = 10 },                        # Grand Slam
-  { move = 0x332CCDC9, level = 25 },                        # Heel Kick
-  { move = 0xAF150D21, level = 35 },                        # Swallow Counter
-  { move = 0xE452F107, level = 51 },                        # Dust Javelin
-]
+id = "tage_hamley"  # Tage Hamley
+
+[edit.moves]
+who00700 = 10  # Grand Slam
+whs00570 = 25  # Heel Kick
+who01010 = 35  # Swallow Counter
+whs02520 = 51  # Dust Javelin
 
 [[edit.cards]]
-id = 0xA2061EFE  # MF/FW · fire
+id = "c06036430"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036430"
+head = "_face/06_GO3/c06036430/c06036430.g4tx"
+hair = "#E7E7E7"
+face = "#E7E7E7"
+iris = "#9B3E16"
+skin = "#E7E7E7"

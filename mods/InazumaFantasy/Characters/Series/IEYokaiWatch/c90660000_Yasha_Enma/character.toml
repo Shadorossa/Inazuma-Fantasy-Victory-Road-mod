@@ -1,71 +1,55 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Yasha Enma: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90660000_Yasha_Enma/Kits/yasha_enma_outfit.toml; force_kit 1: no team kit replaces it).
 # Authored stats, inside the range of the 20 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
 [[add]]
 id = "yasha_enma"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 204
-name.ja = "夜叉エンマ"
-name.en = "Yasha Enma"
-name.es = "Yasha Enma"
-name.fr = "Yasha Enma"
-name.de = "Yasha Enma"
-name.it = "Yasha Enma"
-name.pt = "Yasha Enma"
-name.zh_hans = "夜叉阎魔"
-name.zh_hant = "夜叉閻魔"
-short.ja = "夜叉エンマ"
-short.en = "Yasha Enma"
-short.es = "Yasha Enma"
-short.fr = "Yasha Enma"
-short.de = "Yasha Enma"
-short.it = "Yasha Enma"
-short.pt = "Yasha Enma"
-short.zh_hans = "夜叉阎魔"
-short.zh_hant = "夜叉閻魔"
+name = { all = "Yasha Enma", ja = "夜叉エンマ", zh_hans = "夜叉阎魔", zh_hant = "夜叉閻魔" }
+short = { all = "Yasha Enma", ja = "夜叉エンマ", zh_hans = "夜叉阎魔", zh_hant = "夜叉閻魔" }
 upper = "YASHA ENMA"
-description.ja = "[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]\nエンマの[夜叉/やしゃ]の[姿/すがた]。"
-description.en = "Enma, the great king who rules the\nYo-kai world, in his fierce Yasha form."
-description.es = "Enma, el gran rey que gobierna el mundo\nyo-kai, en su feroz forma Yasha."
-description.fr = "Enma, le grand roi qui règne sur le monde\nyo-kai, sous sa féroce forme Yasha."
-description.de = "Enma, der große König der Yo-kai-Welt,\nin seiner wilden Yasha-Gestalt."
-description.it = "Enma, il grande re che governa il mondo\nyo-kai, nella sua feroce forma Yasha."
-description.pt = "Enma, o grande rei que governa o mundo\nyo-kai, na sua feroz forma Yasha."
-description.zh_hans = "统治妖魔界的大王\n阎魔的夜叉之姿。"
-description.zh_hant = "統治妖魔界的大王\n閻魔的夜叉之姿。"
+description = { all = """
+Enma, the great king who rules the
+Yo-kai world, in his fierce Yasha form.""", es = """
+Enma, el gran rey que gobierna el mundo
+yo-kai, en su feroz forma Yasha.""", fr = """
+Enma, le grand roi qui règne sur le monde
+yo-kai, sous sa féroce forme Yasha.""", de = """
+Enma, der große König der Yo-kai-Welt,
+in seiner wilden Yasha-Gestalt.""", it = """
+Enma, il grande re che governa il mondo
+yo-kai, nella sua feroce forma Yasha.""", pt = """
+Enma, o grande rei que governa o mundo
+yo-kai, na sua feroz forma Yasha.""", ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマの[夜叉/やしゃ]の[姿/すがた]。""", zh_hans = """
+统治妖魔界的大王
+阎魔的夜叉之姿。""", zh_hant = """
+統治妖魔界的大王
+閻魔的夜叉之姿。""" }
+team = 0
 
 [add.base_row]
-id = 0x609BF633  # crc32("c90660000")
-name = "c90660000"
-name_text = 0xD231B986  # crc32("c90660000_name")
-short_name_text = 0x621C0145  # crc32("c90660000_short")
-upper_name_text = 0x836B4E7B  # crc32("c90660000_upper")
-description_text = 0x54B049B9  # crc32("c90660000_description")
-model = 0x3AA1E33E
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 sort_order = 153  # Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list): the album lists the Yo-kai Watch tab by it
 
 [add.new_model]
-id = 0x3AA1E33E  # crc32("c90660000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0x57BACC32  # crc32("c90660000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+body = "c90660000_body"  # crc32("c90660000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90660000/c90660000.g4md"
-clothes = 0x981698C3  # crc32("u90660000_10"), his outfit, Characters/Series/IEYokaiWatch/c90660000_Yasha_Enma/Kits/yasha_enma_outfit.toml
-skin_color = 0xE68AAAFF  # his pink skin: the outfit's skin part draws the wearer's skin colour
+clothes = "u90660000_10"  # crc32("u90660000_10"), his outfit, Characters/Series/IEYokaiWatch/c90660000_Yasha_Enma/Kits/yasha_enma_outfit.toml
+skin_color = "#E68AAA"  # his pink skin: the outfit's skin part draws the wearer's skin colour
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0x9A065F53  # crc32("c90660000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 204
 element = "neutral"
 position = "fw"
@@ -78,3 +62,89 @@ moves = [
     { move = "whs02540", level = 38 },                    # Volcanic Rock (shot, fire, 540)
     { move = "whs02570", level = 60 },                    # Volcanic Lightning (shot, fire, 640)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Yasha Enma: Yasha's Wrath — in the last third of each half, the power of his fire techniques +8 %
+[[add.embed.add]]
+id = "c90660000_yasha_s_wrath"
+blocks = ["yasha_enma_clock_last_third", "yasha_enma_move_element_fire", "yasha_enma_techniquepower_self_8", "yasha_enma_card_c90660000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90660000"
+passive = "c90660000_yasha_s_wrath"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90660000"
+tags = ["divine", "beast"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Yasha Enma: Yasha's Wrath
+[[add.embed.VRFW.Clock]]
+id = "yasha_enma_clock_last_third"
+half_fraction_from = "2/3"
+
+[[add.embed.VRFW.MoveElement]]
+id = "yasha_enma_move_element_fire"
+elements = ["fire"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "yasha_enma_techniquepower_self_8"
+value = 8
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "yasha_enma_card_c90660000"
+passive = "own_c90660000"
+unlock = "always"
+
+# Yasha Enma's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His dark blue hair is the hair colour, his pink skin the face and body skin, and the blue iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90660000"
+head = "_face/90_FANTASY/c90660000/c90660000.g4tx"
+hair = "#394689"
+face = "#E68AAA"
+iris = "#428AD3"
+skin = "#E68AAA"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the whole dark blue mane on the head texture (never his blue flames).
+zones = { face = "c90660000_face.png", hair = "c90660000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90660000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Yasha's Wrath[C]\\nIn the last third of each half:\\n[CPASSIVE01]Fire[C] technique power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Ira del Yasha[C]\\nEn el último tercio de cada parte:\\npoder de sus técnicas de [CPASSIVE01]fuego[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Colère du Yasha[C]\\nDernier tiers de chaque mi-temps :\\npuissance des techniques [CPASSIVE01]Feu[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Zorn des Yasha[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Feuer[C]-Technikstärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Ira dello Yasha[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza delle tecniche [CPASSIVE01]Fuoco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Ira do Yasha[C]\\nNo último terço de cada parte:\\npoder das técnicas de [CPASSIVE01]Fogo[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]夜叉の怒り[C]\\n各ハーフの残り3分の1：\\n[CPASSIVE01]火[C]属性の技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]夜叉之怒[C]\\n每个半场的最后三分之一：\\n[CPASSIVE01]火[C]属性技能威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]夜叉之怒[C]\\n每個半場的最後三分之一：\\n[CPASSIVE01]火[C]屬性技能威力[CPASSIVE01]+8%[C]"

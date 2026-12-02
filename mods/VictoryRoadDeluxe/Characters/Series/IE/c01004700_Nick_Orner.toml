@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004700"  # Nick Orner
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0xC2BBD4A2, level = 25 },                        # Wild Claw
-  { move = 0x96A7CD7D, level = 28 },                        # Tsunami Wall
-  { move = 0xE9968761, level = 35 },                        # Rocket Kobushi
-]
+id = "nick_orner"  # Nick Orner
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00160 = 25  # Wild Claw
+whk00200 = 28  # Tsunami Wall
+whk00150 = 35  # Rocket Kobushi
 
 [[edit.cards]]
-id = 0xA3637FB1  # GK/MF · wind
+id = "c01004700"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 221, technique = 178, pressure = 178, physical = 238, intelligence = 158, agility = 211, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte paciente[C]\\nCom um colega guarda-redes 
 description.ja = "[CPASSIVE01]忍耐の砦[C]\\n風属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]耐心堡垒[C]\\n场上有风属性的门将的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]耐心堡壘[C]\\n場上有風屬性的門將的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004700"
+head = "_face/01_IE1/c01004700/c01004700.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

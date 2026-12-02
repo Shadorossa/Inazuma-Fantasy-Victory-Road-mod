@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031230"  # Mitya Eremin
-moves = [
-  { move = 0x0E8FA384, level = 1 },                         # Warsaw
-  { move = 0x332CCDC9, level = 20 },                        # Heel Kick
-  { move = 0xCF7FA2C4, level = 30 },                        # Gold Rush
-  { move = 0x035C1112, level = 35 },                        # Gungnir
-]
+id = "mitya_eremin"  # Mitya Eremin
+
+[edit.moves]
+whd01290 = 1  # Warsaw
+whs00570 = 20  # Heel Kick
+whs02510 = 30  # Gold Rush
+whs00650 = 35  # Gungnir
 
 [[edit.cards]]
-id = 0x3B5C5AF5  # DF/FW · fire
+id = "c06031230"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Lobo solitário[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]一匹狼[C]\\nピッチ上の[CPASSIVE01]ストームウルフ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]独狼[C]\\n场上每有1名[CPASSIVE01]风暴之狼[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]獨狼[C]\\n場上每有1名[CPASSIVE01]風暴之狼[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031230"
+head = "_face/06_GO3/c06031230/c06031230.g4tx"
+hair = "#974A54"
+face = "#E4A363"
+iris = "#0F0F0F"
+skin = "#E4A363"

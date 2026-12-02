@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014560"  # Gen Tallgiant
-moves = [
-  { move = 0x2E7B2B84, level = 2 },                         # Thief's Eye
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0x05567847, level = 27 },                        # Runaway Train
-  { move = 0xA3F886BF, level = 48 },                        # Rock Hammer
-]
+id = "gen_tallgiant"  # Gen Tallgiant
+
+[edit.moves]
+whd00770 = 2  # Thief's Eye
+who00680 = 22  # Log Roll
+whd00740 = 27  # Runaway Train
+whd01350 = 48  # Rock Hammer
 
 [[edit.cards]]
-id = 0x99E50A4E  # DF/MF · wind
+id = "c04014560"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014560"
+head = "_face/04_GO1/c04014560/c04014560.g4tx"
+hair = "#353739"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

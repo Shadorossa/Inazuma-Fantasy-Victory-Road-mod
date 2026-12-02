@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010090"  # Cliff Parker
+id = "cliff_parker"  # Cliff Parker
 birthday = { month = 3, day = 3 }
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x63BDA8A4, level = 30 },                        # Inazuma Drop
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+
+[edit.moves]
+whd00010 = 13  # The Wall
+who00110 = 20  # Super Armadillo
+whs00010 = 30  # Inazuma Drop
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0xA63C59A0  # DF/FW · mountain
+id = "c07010090"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro da costa[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]海岸の壁[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]海岸之墙[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]海岸之牆[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010090"
+head = "_face/07_ARES/c07010090/c07010090.g4tx"
+hair = "#1F4053"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

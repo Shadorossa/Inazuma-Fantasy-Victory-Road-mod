@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700030"  # Trane Levitt
-moves = [
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0xC21AFE80, level = 20 },                        # Whirlwind Drop
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-]
+id = "trane_levitt"  # Trane Levitt
+
+[edit.moves]
+who00030 = 13  # Whirlwind Twister
+whs01000 = 20  # Whirlwind Drop
+who00200 = 30  # Heaven's Time
+whs01610 = 30  # Sonic Shot
 
 [[edit.cards]]
-id = 0xD3CC9D86  # FW/MF · wind
+id = "c11700030"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Queda do Torvelinho[C]\\nQuando um colega de Vento
 description.ja = "[CPASSIVE01]渦巻く落下[C]\\n風属性の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋风坠落[C]\\n风属性的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋風墜落[C]\\n風屬性的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700030"
+head = "_face/11_VICTORY/c11700030/c11700030.g4tx"
+hair = "#7C9695"
+face = "#F2C5A6"
+iris = "#E48565"
+skin = "#F2C5A6"

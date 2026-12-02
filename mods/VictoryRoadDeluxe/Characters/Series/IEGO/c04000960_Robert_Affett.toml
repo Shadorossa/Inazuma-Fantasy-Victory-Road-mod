@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000960"  # Robert Affett
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x0BFD4D80, level = 24 },                        # Grand Slam
-  { move = 0xE196F1D1, level = 24 },                        # Burning Bomb
-  { move = 0x25276CB9, level = 41 },                        # Solar Surprise
-]
+id = "robert_affett"  # Robert Affett
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+who00700 = 24  # Grand Slam
+who01160 = 24  # Burning Bomb
+whd00870 = 41  # Solar Surprise
 
 [[edit.cards]]
-id = 0x22FD4DCD  # FW/MF · fire
+id = "c04000960"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Clarão[C]\\nPor cada colega «Novato» em campo:\
 description.ja = "[CPASSIVE01]閃光[C]\\nピッチ上の「ルーキー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火光一闪[C]\\n场上每有1名「新人」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火光一閃[C]\\n場上每有1名「新人」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000960"
+head = "_face/04_GO1/c04000960/c04000960.g4tx"
+hair = "#434A76"
+face = "#E4A363"
+iris = "#2A160D"
+skin = "#E4A363"

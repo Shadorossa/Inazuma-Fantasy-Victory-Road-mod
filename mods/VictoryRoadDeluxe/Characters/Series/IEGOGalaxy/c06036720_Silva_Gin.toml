@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036720"  # Silva Gin
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0xB8A509A7, level = 35 },                        # Asterocks
-  { move = 0xEF3DC416, level = 46 },                        # Skytree Hop
-]
+id = "silva_gin"  # Silva Gin
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+who00790 = 20  # Criss-Cross
+whd01040 = 35  # Asterocks
+whd01120 = 46  # Skytree Hop
 
 [[edit.cards]]
-id = 0xB95B91E6  # DF/MF · fire
+id = "c06036720"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 190, technique = 213, pressure = 227, physical = 198, intelligence = 262, agility = 235, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の城壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之城墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之城牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036720"
+head = "_face/06_GO3/c06036800/c06036800.g4tx"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

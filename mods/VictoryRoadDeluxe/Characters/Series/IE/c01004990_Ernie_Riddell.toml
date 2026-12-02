@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004990"  # Ernie Riddell
-moves = [
-  { move = 0x06130797, level = 5 },                         # Rolling Kick
-  { move = 0x79224D8B, level = 30 },                        # Freeze Shot
-  { move = 0x2D3E5454, level = 45 },                        # Clone Shot
-  { move = 0x15EFD41D, level = 50 },                        # Dual Pass
-]
+id = "ernie_riddell"  # Ernie Riddell
+
+[edit.moves]
+whs00150 = 5  # Rolling Kick
+whs00200 = 30  # Freeze Shot
+whs00160 = 45  # Clone Shot
+who00310 = 50  # Dual Pass
 
 [[edit.cards]]
-id = 0x783FE9F2  # FW/MF · forest
+id = "c01004990"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano voraz[C]\\nSe estiver a perder:\\ntempo de 
 description.ja = "[CPASSIVE01]貪欲な欺き[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]贪婪欺骗[C]\\n落后时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]貪婪欺騙[C]\\n落後時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004990"
+head = "_face/01_IE1/c01004990/c01004990.g4tx"
+hair = "#43576F"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

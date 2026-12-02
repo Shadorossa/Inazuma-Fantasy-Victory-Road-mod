@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037750"  # Lacy Cagney
-moves = [
-  { move = 0x2C3D95DD, level = 20 },                        # Sleeping Dust
-  { move = 0x70417B2E, level = 24 },                        # Deceptor Dribble
-  { move = 0x0710C61E, level = 44 },                        # Perimeter Zone
-  { move = 0x74B5C85D, level = 48 },                        # Security Shot
-]
+id = "lacy_cagney"  # Lacy Cagney
 VRFW.MoveGrades = [
   { Move = 0x2C3D95DD, Grade = 1 },                         # Sleeping Dust
 ]
 
+[edit.moves]
+whd00470 = 20  # Sleeping Dust
+who00250 = 24  # Deceptor Dribble
+whd00440 = 44  # Perimeter Zone
+whs00800 = 48  # Security Shot
+
 [[edit.cards]]
-id = 0x1C9E4FE3  # DF/MF · wind
+id = "c03037750"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 201, technique = 198, pressure = 239, physical = 212, intelligence = 277, agility = 192, freedom = 271 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Cálculo da ventania[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]烈風の計算[C]\\n風属性の味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]烈风之计算[C]\\n所有风属性的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]烈風之計算[C]\\n所有風屬性的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037750"
+head = "_face/03_IE3/c03037750/c03037750.g4tx"
+hair = "#A49F5D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

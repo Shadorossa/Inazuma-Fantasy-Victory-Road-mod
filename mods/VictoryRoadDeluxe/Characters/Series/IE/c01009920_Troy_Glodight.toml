@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009920"  # Troy Glodight
-moves = [
-  { move = 0x18C035B4, level = 14 },                        # Ghost Pull
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x142DBE2A, level = 33 },                        # Foul Offence
-  { move = 0xBDAE2862, level = 46 },                        # Hellfire
-]
+id = "troy_glodight"  # Troy Glodight
+
+[edit.moves]
+whd00150 = 14  # Ghost Pull
+who00070 = 25  # Scorching Tackle
+who00210 = 33  # Foul Offence
+whs00980 = 46  # Hellfire
 
 [[edit.cards]]
-id = 0x69A1E8E4  # DF/MF · mountain
+id = "c01009920"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 193, technique = 193, pressure = 269, physical = 216, intelligence = 297, agility = 213, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira constante[C]\\nCom um colega da sua pr�
 description.ja = "[CPASSIVE01]不変の塹壕[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不变战壕[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不變戰壕[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009920"
+head = "_face/01_IE1/c01009920/c01009920.g4tx"
+hair = "#607669"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

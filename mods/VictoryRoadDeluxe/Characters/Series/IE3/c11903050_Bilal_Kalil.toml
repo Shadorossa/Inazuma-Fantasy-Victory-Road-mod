@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11903050"  # Bilal Kalil
-moves = [
-  { move = 0x121A2FFE, level = 1 },                         # Mirage Shot
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0xBBE07677, level = 23 },                        # Sidewinder
-]
 VRFW.MoveGrades = [
   { Move = 0xAA67E325, Grade = 1 },                         # Desert Blast
 ]
 
+[edit.moves]
+whs01190 = 1  # Mirage Shot
+who00510 = 1  # Bewilder Blast
+whd00580 = 1  # Desert Blast
+whs01650 = 23  # Sidewinder
+
 [[edit.cards]]
-id = 0xAD29F49E  # DF/MF · forest
+id = "c11903050"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Rugido do capitão[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]キャプテンの咆哮[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长怒吼[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長怒吼[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11903050"
+head = "_face/11_VICTORY/c11903050/c11903050.g4tx"
+hair = "#196364"
+face = "#BB8652"
+iris = "#92A54C"
+skin = "#BB8652"

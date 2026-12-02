@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013500"  # Eric Byrne
-moves = [
-  { move = 0x9B916289, level = 11 },                        # Jurassic Jaws
-  { move = 0xC6978232, level = 17 },                        # Dinosaur Roar
-  { move = 0xDBFD9CFE, level = 49 },                        # Big Ball Trick
-  { move = 0x332CCDC9, level = 56 },                        # Heel Kick
-]
+id = "eric_byrne"  # Eric Byrne
+
+[edit.moves]
+whs01960 = 11  # Jurassic Jaws
+whs01600 = 17  # Dinosaur Roar
+who00690 = 49  # Big Ball Trick
+whs00570 = 56  # Heel Kick
 
 [[edit.cards]]
-id = 0x52689571  # FW/MF · mountain
+id = "c04013500"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 217, technique = 220, pressure = 225, physical = 209, intelligence = 203, agility = 153, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013500"
+head = "_face/04_GO1/c04013500/c04013500.g4tx"
+hair = "#D3C6AA"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

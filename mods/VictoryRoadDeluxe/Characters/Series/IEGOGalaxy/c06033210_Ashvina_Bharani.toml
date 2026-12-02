@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033210"  # Ashvina Bharani
+id = "ashvina_bharani"  # Ashvina Bharani
 moves = [
-  { move = 0x36C2F16E, level = 8 },                         # Dark Reversal
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0xCD6AEF2D, level = 43 },                        # All-Star
-  { move = 0x4A776F1C, level = 55 },                        # Hydro Breath
+  { move = "whk01310", level = 8 },                         # Dark Reversal
+  { move = "whk00890", level = 38 },                        # Bridge to Nowhere
+  { move = "whk00860", level = 43 },                        # All-Star
+  { move = "whk01240", level = 55 },                        # Hydro Breath
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9BBEA4CA, level = 20 },                        # wsk000380
+  { move = "wsk000380", level = 20 },                        # wsk000380
 ]
 
 [[edit.cards]]
-id = 0xA363F0FC  # GK/MF · wind
+id = "c06033210"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 216, technique = 205, pressure = 220, physical = 200, intelligence = 240, agility = 269, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Reversão sombria[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]闇の反転[C]\\nピッチ上の[CPASSIVE01]スーパーノヴァ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑暗逆转[C]\\n场上每有1名[CPASSIVE01]超新星[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑暗逆轉[C]\\n場上每有1名[CPASSIVE01]超新星[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033210"
+head = "_face/06_GO3/c06033210/c06033210.g4tx"
+hair = "#CBEFFF"
+face = "#C77454"
+iris = "#AEDDE7"
+skin = "#C77454"

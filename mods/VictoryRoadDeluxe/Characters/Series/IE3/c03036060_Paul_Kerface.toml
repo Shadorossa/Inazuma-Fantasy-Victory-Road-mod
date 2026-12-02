@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036060"  # Paul Kerface
-moves = [
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0xEBD03938, level = 15 },                        # Utter Gutsiness Catch
-  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
-  { move = 0x93E8DBF8, level = 54 },                        # Dimensional Hand
-]
+id = "paul_kerface"  # Paul Kerface
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00250 = 15  # Utter Gutsiness Catch
+whk00110 = 16  # Toughness Block
+whk00500 = 54  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x8A406DC0  # GK/DF · fire
+id = "c03036060"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 201, technique = 181, pressure = 255, physical = 190, intelligence = 223, agility = 248, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo do fogo[C]\\nQuando um colega «Fera» ganh
 description.ja = "[CPASSIVE01]炎の盾[C]\\n「野獣」の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之盾[C]\\n「野兽」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]火焰之盾[C]\\n「野獸」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036060"
+head = "_face/03_IE3/c03036060/c03036060.g4tx"
+hair = "#713E3B"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

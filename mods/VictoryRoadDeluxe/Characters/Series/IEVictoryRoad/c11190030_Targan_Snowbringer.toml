@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190030"  # Targan Snowbringer
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "targan_snowbringer"  # Targan Snowbringer
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00040 = 20  # Illusory Ball
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x08851CEA  # DF/MF · wind
+id = "c11190030"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 190, technique = 192, pressure = 216, physical = 266, intelligence = 252, agility = 198, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dança no Gelo Fino[C]\\nQuando um colega de Vento
 description.ja = "[CPASSIVE01]薄氷のダンス[C]\\n風属性の味方のブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]薄冰之舞[C]\\n风属性的队友拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]薄冰之舞[C]\\n風屬性的隊友攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190030"
+head = "_face/11_VICTORY/c11190030/c11190030.g4tx"
+hair = "#AEB8BA"
+face = "#FFDCC9"
+iris = "#3B3E47"
+skin = "#FFDCC9"

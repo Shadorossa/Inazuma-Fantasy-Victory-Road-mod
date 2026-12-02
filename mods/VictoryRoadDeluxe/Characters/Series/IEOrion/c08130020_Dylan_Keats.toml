@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130020"  # Dylan Keats
 birthday = { month = 8, day = 1 }
-moves = [
-  { move = 0xD8851BAF, level = 13 },                        # Unicorn Boost
-  { move = 0x94405906, level = 20 },                        # Grand Fenrir
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+
+[edit.moves]
+whs01210 = 13  # Unicorn Boost
+whs01060 = 20  # Grand Fenrir
+who00080 = 30  # Zigzag Spark
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x021C7047  # FW/MF · fire
+id = "c08130020"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 308, control = 251, technique = 240, pressure = 177, physical = 147, intelligence = 197, agility = 188, freedom = 267 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chifre de unicórnio[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]ユニコーンの角[C]\\nピッチ上の[CPASSIVE01]スターユニコーン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]独角兽之角[C]\\n场上每有1名[CPASSIVE01]星光独角兽[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]獨角獸之角[C]\\n場上每有1名[CPASSIVE01]星光獨角獸[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130020"
+head = "_face/03_IE3/c03031500/c03031500.g4tx"
+hair = "#B1AE81"
+face = "#F5C39E"
+iris = "#000000"
+skin = "#F5C39E"

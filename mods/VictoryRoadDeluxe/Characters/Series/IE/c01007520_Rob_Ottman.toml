@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007520"  # Rob Ottman
-moves = [
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0xE9968761, level = 23 },                        # Rocket Kobushi
-  { move = 0xBFCC20E7, level = 30 },                        # Wood Chopper
-  { move = 0xEA12530F, level = 49 },                        # Double Rocket
-]
+id = "rob_ottman"  # Rob Ottman
+
+[edit.moves]
+whk00090 = 9  # Pressure Punch
+whk00150 = 23  # Rocket Kobushi
+whk00130 = 30  # Wood Chopper
+whk00350 = 49  # Double Rocket
 
 [[edit.cards]]
-id = 0x806466B3  # GK/MF · wind
+id = "c01007520"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda fechada[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]閉ざされた守り[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]封闭守卫[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]封閉守衛[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007520"
+head = "_face/01_IE1/c01007520/c01007520.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = "#010207"
+skin = "#E7B06F"

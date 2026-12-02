@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036290"  # Shawby Ehan
-moves = [
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-  { move = 0x20D01E43, level = 17 },                        # Hey Presto
-  { move = 0xBB21DDC9, level = 38 },                        # Trina Tumble
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "shawby_ehan"  # Shawby Ehan
+
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+who00730 = 17  # Hey Presto
+whd01240 = 38  # Trina Tumble
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x5C648AC6  # DF/MF · fire
+id = "c06036290"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の城壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之城墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之城牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036290"
+head = "_face/06_GO3/c06036290/c06036290.g4tx"
+hair = "#E7E7E7"
+face = "#EFE7C2"
+iris = "#000000"
+skin = "#E7E7E7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001640"  # Sun Tzu
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x4E9A9232, level = 35 },                        # Spinning Cut
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-  { move = 0x62BE692D, level = 39 },                        # Whirlwind Force
-]
+id = "sun_tzu"  # Sun Tzu
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+whd00130 = 35  # Spinning Cut
+who00950 = 38  # Tornado Tunnel
+whd00500 = 39  # Whirlwind Force
 
 [[edit.cards]]
-id = 0xA32B0F17  # DF/MF · wind
+id = "c04001640"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Calma tensa[C]\\nSe estiver a ganhar:\\ncusto de t
 description.ja = "[CPASSIVE01]張り詰めた静寂[C]\\nリード中：チーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]紧绷的平静[C]\\n领先时：全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]緊繃的平靜[C]\\n領先時：全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001640"
+head = "_face/04_GO1/c04001640/c04001640.g4tx"
+hair = "#E5DCDD"
+face = "#C9966B"
+iris = "#BC7BA5"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038990"  # Nick Pincher
-moves = [
-  { move = 0xB5B7108F, level = 15 },                        # Shadow Stitch
-  { move = 0xAA67E325, level = 27 },                        # Desert Blast
-  { move = 0x2354CA2D, level = 45 },                        # Wind God's Dance
-  { move = 0xA6763B84, level = 57 },                        # Gladius Arch
-]
+id = "nick_pincher"  # Nick Pincher
+
+[edit.moves]
+whd00090 = 15  # Shadow Stitch
+whd00580 = 27  # Desert Blast
+who00530 = 45  # Wind God's Dance
+whs01040 = 57  # Gladius Arch
 
 [[edit.cards]]
-id = 0xE2D63DB3  # DF/MF · mountain
+id = "c03038990"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 189, technique = 178, pressure = 220, physical = 236, intelligence = 243, agility = 207, freedom = 325 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Graça da rocha[C]\\nPor cada colega «Divino» em
 description.ja = "[CPASSIVE01]岩の優雅[C]\\nピッチ上の「神」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩之优雅[C]\\n场上每有1名「神圣」的队友：体格[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩之優雅[C]\\n場上每有1名「神聖」的隊友：體格[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038990"
+head = "_face/03_IE3/c03038990/c03038990.g4tx"
+hair = "#569B84"
+face = "#D6A05A"
+iris = "#733F63"
+skin = "#D6A05A"

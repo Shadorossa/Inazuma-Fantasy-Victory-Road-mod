@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100140"  # Zeke Valanche
 birthday = { month = 9, day = 4 }
-moves = [
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x7FE98F60, level = 13 },                        # Ganymede Ray
-  { move = 0x029E7B25, level = 30 },                        # Gaia Break
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+
+[edit.moves]
+who00410 = 1  # Warp Drive
+whs00700 = 13  # Ganymede Ray
+whs00750 = 30  # Gaia Break
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0xE46CB7CF  # FW/GK · wind
+id = "c07100140"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 252, technique = 252, pressure = 192, physical = 193, intelligence = 209, agility = 194, freedom = 231 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Nevasca de brocas[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]ドリルの吹雪[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钻头暴雪[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鑽頭暴雪[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100140"
+head = "_face/02_IE2/c02021310/c02021310.g4tx"
+hair = "#E3DAD3"
+face = "#B17F5E"
+iris = "#DD5B21"
+skin = "#B17F5D"

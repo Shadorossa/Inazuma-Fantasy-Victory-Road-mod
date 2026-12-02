@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005770"  # Hal Leeward
-moves = [
-  { move = 0x55C71D2A, level = 16 },                        # About Face
-  { move = 0x4031A7F5, level = 22 },                        # Mole Fake
-  { move = 0x5B6C28ED, level = 37 },                        # Invisible Fake
-  { move = 0x17A96A44, level = 67 },                        # Clone Faker
-]
+id = "hal_leeward"  # Hal Leeward
+
+[edit.moves]
+whd00220 = 16  # About Face
+who00170 = 22  # Mole Fake
+who00260 = 37  # Invisible Fake
+who00010 = 67  # Clone Faker
 
 [[edit.cards]]
-id = 0x549E8E13  # MF/DF · forest
+id = "c01005770"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 273, technique = 296, pressure = 174, physical = 198, intelligence = 240, agility = 186, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Finta sutil[C]\\nCom um colega da sua própria equ
 description.ja = "[CPASSIVE01]巧妙なフェイント[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]微妙假动作[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]微妙假動作[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005770"
+head = "_face/01_IE1/c01005770/c01005770.g4tx"
+hair = "#EBDCBD"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

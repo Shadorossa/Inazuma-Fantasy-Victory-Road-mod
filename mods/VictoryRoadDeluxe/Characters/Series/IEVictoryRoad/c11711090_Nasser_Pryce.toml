@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711090"  # Nasser Pryce
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0xBBE07677, level = 20 },                        # Sidewinder
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "nasser_pryce"  # Nasser Pryce
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs01650 = 20  # Sidewinder
+whs01540 = 38  # Ballista Barrage
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xACFF3BD9  # FW/MF · mountain
+id = "c11711090"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bumerangue Assombrado[C]\\nQuando um colega «Ilus
 description.ja = "[CPASSIVE01]呪いのブーメラン[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nキック[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]闹鬼回旋镖[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鬧鬼迴旋鏢[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711090"
+head = "_face/11_VICTORY/c11711090/c11711090.g4tx"
+hair = "#E07348"
+face = "#F2C5A6"
+iris = "#9DA830"
+skin = "#F2C5A6"

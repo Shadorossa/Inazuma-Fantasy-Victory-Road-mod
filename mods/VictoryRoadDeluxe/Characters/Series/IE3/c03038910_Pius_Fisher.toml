@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038910"  # Pius Fisher
-moves = [
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0x422A60B1, level = 22 },                        # Barrier Reef
-  { move = 0x88B554E0, level = 30 },                        # Galatyn
-  { move = 0x96A7CD7D, level = 40 },                        # Tsunami Wall
-]
+id = "pius_fisher"  # Pius Fisher
+
+[edit.moves]
+whk00460 = 13  # Ice Block
+whk00590 = 22  # Barrier Reef
+whk00610 = 30  # Galatyn
+whk00200 = 40  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x2A0FB7BB  # GK/DF · wind
+id = "c03038910"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 208, technique = 192, pressure = 213, physical = 219, intelligence = 212, agility = 258, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte da ventania[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]烈風の防壁[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]烈风之壁垒[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]烈風之壁壘[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038910"
+head = "_face/03_IE3/c03038910/c03038910.g4tx"
+hair = "#4B6C73"
+face = "#FFD6BA"
+iris = "#000000"
+skin = "#FDD7BA"

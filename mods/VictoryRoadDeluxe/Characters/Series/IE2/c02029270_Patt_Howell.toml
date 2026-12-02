@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029270"  # Patt Howell
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x0455B9CE, level = 29 },                        # Run Ball Run
-  { move = 0x7E2BE557, level = 55 },                        # Legendary Wolf
-]
+id = "patt_howell"  # Patt Howell
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00210 = 22  # Blade Attack
+whs00250 = 29  # Run Ball Run
+whs00600 = 55  # Legendary Wolf
 
 [[edit.cards]]
-id = 0x53ABBABD  # DF/FW · forest
+id = "c02029270"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 204, technique = 204, pressure = 189, physical = 228, intelligence = 246, agility = 184, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso incansável[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]休まぬ鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029270"
+head = "_face/02_IE2/c02029270/c02029270.g4tx"
+hair = "#B59B3C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

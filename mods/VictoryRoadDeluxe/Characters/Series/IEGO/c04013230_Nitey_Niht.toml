@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013230"  # Nitey Niht
-moves = [
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0xD8794890, level = 23 },                        # Kangaroo Kick
-  { move = 0x04941270, level = 39 },                        # Vac Attack
-  { move = 0xA9E3374B, level = 40 },                        # Cyclone Sprint
-]
+id = "nitey_niht"  # Nitey Niht
+
+[edit.moves]
+who00760 = 22  # Boomerang Bluff
+who00490 = 23  # Kangaroo Kick
+whd00640 = 39  # Vac Attack
+whd00780 = 40  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x7C0AD037  # DF/MF · forest
+id = "c04013230"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 208, technique = 243, pressure = 190, physical = 167, intelligence = 232, agility = 198, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013230"
+head = "_face/04_GO1/c04013230/c04013230.g4tx"
+hair = "#8C641A"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

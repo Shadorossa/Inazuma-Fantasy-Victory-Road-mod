@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004080"  # Trey Hugger
-moves = [
-  { move = 0xA7157B91, level = 10 },                        # Power Shield
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 40 },                        # Double Rocket
-]
+id = "trey_hugger"  # Trey Hugger
+
+[edit.moves]
+whk00020 = 10  # Power Shield
+whk00030 = 10  # Fireball Knuckle
+whk00150 = 20  # Rocket Kobushi
+whk00350 = 40  # Double Rocket
 
 [[edit.cards]]
-id = 0x6EF5E33C  # GK/DF · fire
+id = "c01004080"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Orgulho rebelde[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]反逆の誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]叛逆骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]叛逆驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004080"
+head = "_face/01_IE1/c01004080/c01004080.g4tx"
+hair = "#A7310B"
+face = "#E7B06F"
+iris = "#807784"
+skin = "#E7B06F"

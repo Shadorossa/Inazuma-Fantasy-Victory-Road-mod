@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 9863579A プレミアグローブ, GO/Chrono Stone/Galaxy
+id = "premium_gloves"
+base = "eq_mi0107901"
+category = "gloves"
+icon_key = "eq_mi9808982"
+icon_png = "eq_mi9808982_Premium_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes de primera"
+name.en = "Premium gloves"
+name.fr = "Gants Premium"
+name.de = "Premiumhandschuhe"
+name.it = "Guanti premium"
+name.pt = "Luvas Premium"
+name.ja = "プレミアグローブ"
+name.zh_hans = "顶级手套"
+name.zh_hant = "頂級手套"
+description.es = "Solo el dedo meñique de estos guantes\ntiene más clase que muchos otros pares."
+description.en = "These gloves contain more class in their\nlittle fingers than whole teams of gloves."
+description.fr = "Des gants de bonne facture, donnant\nà leur porteur une classe incomparable."
+description.de = "So edel, dass selbst Fußball-Weltstars\nsich höchstens einen leisten können."
+description.it = "Guanti di ottima fattura e dallo stile\nimpareggiabile, altamente affidabili."
+description.pt = "Estas luvas têm mais classe num dedo mínimo\ndo que equipas inteiras de luvas."
+description.ja = "小指一本にまで気品が宿る。\n他のグローブとは格が違う。"
+description.zh_hans = "连小指都充满品位，\n远胜其他手套。"
+description.zh_hant = "連小指都充滿品味，\n遠勝其他手套。"
+[add.scale_stats]
+kick = -0.1429
+control = 0.4286
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0.4286
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_mi0107901
+item = "VictoryRoadDeluxe.premium_gloves"
+costs = [{ currency = "tk_si000001", count = 10 }, { currency = "tk_si000004", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0107901
+item = "VictoryRoadDeluxe.premium_gloves"
+price = 3
+currency = "tk_bb000001"

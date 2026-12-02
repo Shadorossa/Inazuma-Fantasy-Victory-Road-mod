@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027050"  # Peter Fakhoury
-moves = [
-  { move = 0x55C71D2A, level = 12 },                        # About Face
-  { move = 0x4031A7F5, level = 26 },                        # Mole Fake
-  { move = 0x17A96A44, level = 47 },                        # Clone Faker
-  { move = 0x750E6DAB, level = 56 },                        # Matador Feint
-]
+id = "peter_fakhoury"  # Peter Fakhoury
+
+[edit.moves]
+whd00220 = 12  # About Face
+who00170 = 26  # Mole Fake
+who00010 = 47  # Clone Faker
+who00550 = 56  # Matador Feint
 
 [[edit.cards]]
-id = 0x82C67B62  # MF/DF · wind
+id = "c02027050"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ligação da corrente[C]\\nQuando um colega «Gole
 description.ja = "[CPASSIVE01]流れの連携[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]激流联动[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]激流聯動[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027050"
+head = "_face/02_IE2/c02027050/c02027050.g4tx"
+hair = "#FFECC3"
+face = "#AC8C75"
+iris = "#4BA28F"
+skin = "#AC8C75"

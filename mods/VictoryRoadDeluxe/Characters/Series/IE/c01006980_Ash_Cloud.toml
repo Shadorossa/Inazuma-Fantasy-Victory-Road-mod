@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006980"  # Ash Cloud
-moves = [
-  { move = 0x025FD09B, level = 8 },                         # Volcano Cut
-  { move = 0x518BCA26, level = 28 },                        # Fire Tornado
-  { move = 0xB1FBC783, level = 41 },                        # Reflect Buster
-  { move = 0xAE2B3429, level = 48 },                        # Atomic Flare
-]
+id = "ash_cloud"  # Ash Cloud
+
+[edit.moves]
+whd00340 = 8  # Volcano Cut
+whs00030 = 28  # Fire Tornado
+whs00280 = 41  # Reflect Buster
+whs00790 = 48  # Atomic Flare
 
 [[edit.cards]]
-id = 0xCB2D1038  # FW/DF · mountain
+id = "c01006980"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 263, technique = 243, pressure = 217, physical = 208, intelligence = 227, agility = 196, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquiva afiada[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]鋭い切り返し[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]锋利变向[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋒利變向[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006980"
+head = "_face/01_IE1/c01006980/c01006980.g4tx"
+hair = "#A7310A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

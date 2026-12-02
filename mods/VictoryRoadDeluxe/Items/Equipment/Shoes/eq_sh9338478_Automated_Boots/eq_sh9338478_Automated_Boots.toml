@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 88000D66 アルゴリズムシューズ, Chrono Stone/Galaxy
+id = "automated_boots"
+base = "eq_sh080701"
+category = "shoes"
+icon_key = "eq_sh9338478"
+icon_png = "eq_sh9338478_Automated_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas autómatas"
+name.en = "Automated boots"
+name.fr = "Crampons algorithmes"
+name.de = "Automatikschuhe"
+name.it = "Scarpini automatici"
+name.pt = "Chuteiras Automáticas"
+name.ja = "アルゴリズムシューズ"
+name.zh_hans = "算法球鞋"
+name.zh_hant = "演算法球鞋"
+description.es = "Estas botas contienen algoritmos para\ncalcular las probabilidades de ganar."
+description.en = "These boots come with preset algorithms\nto calculate your best chance of winning."
+description.fr = "Des crampons qui vous aideront à gagner\ngrâce à des calculs complexes."
+description.de = "Die eingebaute Stochastikfunktion\nberechnet deine Siegwahrscheinlichkeit."
+description.it = "Scarpini che regolano la performance\ncon complessi calcoli probabilistici."
+description.pt = "Estas chuteiras trazem algoritmos pré-definidos\npara calcular a tua melhor hipótese de ganhar."
+description.ja = "最善の勝ち筋を計算する\nアルゴリズムが組み込まれたシューズ。"
+description.zh_hans = "内置算法，\n可计算你的最佳获胜机会。"
+description.zh_hant = "內建演算法，\n可計算你的最佳獲勝機會。"
+[add.scale_stats]
+kick = 0.4571
+control = 0
+technique = 0.3571
+pressure = 0.1857
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_sh080701
+item = "VictoryRoadDeluxe.automated_boots"
+costs = [{ currency = "tk_vi000001", count = 4 }, { currency = "tk_vi000003", count = 4 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh080701
+item = "VictoryRoadDeluxe.automated_boots"
+price = 5
+currency = "tk_bb000001"

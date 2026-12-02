@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013360"  # Foley Edge
-moves = [
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xA23AEC88, level = 22 },                        # Copy Cut
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-  { move = 0x62BE692D, level = 39 },                        # Whirlwind Force
-]
+id = "foley_edge"  # Foley Edge
+
+[edit.moves]
+who00670 = 15  # Pyrokinetic
+whd01250 = 22  # Copy Cut
+whd00580 = 38  # Desert Blast
+whd00500 = 39  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x00BF4E45  # DF/MF · mountain
+id = "c04013360"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013360"
+head = "_face/04_GO1/c04013360/c04013360.g4tx"
+hair = "#5E8016"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

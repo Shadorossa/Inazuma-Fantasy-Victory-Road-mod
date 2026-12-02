@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038300"  # Lennon Trousers
-moves = [
-  { move = 0x627FC293, level = 17 },                        # Meteor Attack
-  { move = 0x695A4A6F, level = 30 },                        # Magic
-  { move = 0x63BDA8A4, level = 39 },                        # Inazuma Drop
-  { move = 0x105C91A7, level = 48 },                        # Slingshot
-]
+id = "lennon_trousers"  # Lennon Trousers
+
+[edit.moves]
+whs00110 = 17  # Meteor Attack
+who00240 = 30  # Magic
+whs00010 = 39  # Inazuma Drop
+whs01290 = 48  # Slingshot
 
 [[edit.cards]]
-id = 0x3E83032C  # FW/MF · mountain
+id = "c03038300"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Metralha da rocha[C]\\nQuando um colega «Capitão
 description.ja = "[CPASSIVE01]岩の散弾[C]\\n「キャプテン」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之霰弹[C]\\n「队长」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之霰彈[C]\\n「隊長」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038300"
+head = "_face/03_IE3/c03038300/c03038300.g4tx"
+hair = "#513C1B"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

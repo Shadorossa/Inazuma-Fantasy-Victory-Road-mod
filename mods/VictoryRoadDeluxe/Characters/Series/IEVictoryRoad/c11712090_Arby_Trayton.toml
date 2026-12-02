@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712090"  # Arby Trayton
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0xF08DB620, level = 20 },                        # Whirlwind
-  { move = 0x906C0F96, level = 30 },                        # Electric Trap
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "arby_trayton"  # Arby Trayton
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+whk00140 = 20  # Whirlwind
+whk00700 = 30  # Electric Trap
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xBE4A9437  # GK/DF · wind
+id = "c11712090"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Um descanso para todos[C]\\nAo fazer uma defesa: t
 description.ja = "[CPASSIVE01]みんなで一息[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]全员喘口气[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]全員喘口氣[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712090"
+head = "_face/11_VICTORY/c11712090/c11712090.g4tx"
+hair = "#F6F0E4"
+face = "#C38C77"
+iris = "#7EE9B7"
+skin = "#C38C77"

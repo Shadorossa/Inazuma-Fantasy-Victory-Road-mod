@@ -1,0 +1,984 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Chronicle"
+schema = 1
+
+[[add]]
+id = "chronicle_deluxe_vsroute01_06c"
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+own_atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+sprites = [
+    "chronicle_deluxe_orb_bar_gate_1",
+    "chronicle_deluxe_orb_bar_gate_2",
+    "chronicle_deluxe_orb_bar_route_1",
+    "chronicle_deluxe_orb_bar_route_2",
+    "chronicle_deluxe_orb_bar_route_3",
+    "chronicle_deluxe_orb_bar_route_4",
+    "chronicle_deluxe_orb_bar_route_5",
+    "chronicle_deluxe_orb_bar_route_ranked",
+    "chronicle_deluxe_orb_bar_route_fold",
+    "chronicle_deluxe_node_rank_heroic_none",
+    "chronicle_deluxe_node_rank_heroic_b",
+    "chronicle_deluxe_node_rank_heroic_a",
+    "chronicle_deluxe_node_rank_heroic_s",
+    "chronicle_deluxe_node_rank_heroic_z",
+    "chronicle_deluxe_node_rank_heroic_omega",
+    "chronicle_deluxe_node_rank_heroic_won",
+    "chronicle_deluxe_node_rank_gate_none",
+    "chronicle_deluxe_node_rank_gate_b",
+    "chronicle_deluxe_node_rank_gate_a",
+    "chronicle_deluxe_node_rank_gate_s",
+    "chronicle_deluxe_node_rank_gate_won",
+    "chronicle_deluxe_node_rank_won",
+    "chronicle_deluxe_node_rank_a",
+    "chronicle_deluxe_node_rank_b",
+    "chronicle_deluxe_node_rank_none",
+    "chronicle_deluxe_node_rank_omega",
+    "chronicle_deluxe_node_rank_s",
+    "chronicle_deluxe_node_rank_z",
+]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_vsroute01_06c"
+size = [464, 108]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_left"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [0, 0, 26, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_period"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [26, 0, 44, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_right"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [98, 0, 124, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_first_half"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [0, 0, 17, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_last_half"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [107, 0, 124, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_1"
+canvas = [34, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_first_half", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_last_half", at = [17, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_2"
+canvas = [52, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [26, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_3"
+canvas = [70, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [26, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [44, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_4"
+canvas = [88, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [26, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [44, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [62, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_5"
+canvas = [106, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [26, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [44, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [62, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [80, 0] },
+]
+
+# ---------------------------------------------------------------- gate pieces (retail clear_base02_2, 68 x 32, 3 sockets)
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_gate_left"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base02_2"
+ops = [{ op = "crop", box = [0, 0, 25, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_gate_period"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base02_2"
+ops = [{ op = "crop", box = [25, 0, 43, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_gate_right"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base02_2"
+ops = [{ op = "crop", box = [43, 0, 68, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_gate_first_half"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base02_2"
+ops = [{ op = "crop", box = [0, 0, 16, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_gate_last_half"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base02_2"
+ops = [{ op = "crop", box = [52, 0, 68, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_gate_1"
+canvas = [32, 32]
+ops = [
+  { op = "paste", image = "orb_bar_gate_first_half", at = [0, 0] },
+  { op = "paste", image = "orb_bar_gate_last_half", at = [16, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_gate_2"
+canvas = [50, 32]
+ops = [
+  { op = "paste", image = "orb_bar_gate_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_gate_right", at = [25, 0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_1"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 92
+y = 0
+recipe = "chronicle_deluxe_orb_bar_route_1"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_2"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 132
+y = 0
+recipe = "chronicle_deluxe_orb_bar_route_2"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_3"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 188
+y = 0
+recipe = "chronicle_deluxe_orb_bar_route_3"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_4"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 264
+y = 0
+recipe = "chronicle_deluxe_orb_bar_route_4"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_5"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 356
+y = 0
+recipe = "chronicle_deluxe_orb_bar_route_5"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_gate_1"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_orb_bar_gate_1"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_gate_2"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 36
+y = 0
+recipe = "chronicle_deluxe_orb_bar_gate_2"
+
+# ---------------------------------------------------------------- the board node badge (one pill under the Chronicle and
+# Heroic orbs and the Deluxe rank hexagon, chronicle_orb_bar.lua, [config.board_node_badge] of options.toml): the left
+# end, one middle socket, a socket-free stretch of the pill and the right end (whose socket the hexagon covers), 77 x 32
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "orb_bar_route_plain"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_base01_02"
+ops = [{ op = "crop", box = [39, 0, 46, 32] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_ranked"
+canvas = [77, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_period", at = [26, 0] },
+  { op = "paste", image = "orb_bar_route_plain", at = [44, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [51, 0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_ranked"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 0
+y = 36
+recipe = "chronicle_deluxe_orb_bar_route_ranked"
+
+# The Deluxe rank hexagons (34 x 34, frozen built art: scratch repo research/scripts/deluxe_node_badge_preview.py
+# --export, on the retail clear plate colours and the rank plates of Images/chronicle_deluxe_rank): the empty one and
+# one per rank, chronicle_deluxe_node_rank_<rank Id in lower case>.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_none"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 80
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_b"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 116
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_a"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 152
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_s"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 188
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_z"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 224
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_z.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_omega"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 260
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_omega.png"
+
+# The fold badge (owner 2026-11-24, [config.board_node_badge] fold_*): the pill under the Chronicle orb and one rank
+# hexagon (the bar's left end, a socket-free stretch and the right end, whose socket the hexagon covers), 59 x 32.
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_orb_bar_route_fold"
+canvas = [59, 32]
+ops = [
+  { op = "paste", image = "orb_bar_route_left", at = [0, 0] },
+  { op = "paste", image = "orb_bar_route_plain", at = [26, 0] },
+  { op = "paste", image = "orb_bar_route_right", at = [33, 0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_orb_bar_route_fold"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 216
+y = 72
+recipe = "chronicle_deluxe_orb_bar_route_fold"
+
+# The Heroic battle's rank hexagons (34 x 34, frozen built art: scratch repo research/scripts/deluxe_fold_mock.py --export,
+# the Deluxe hexagons' drawing with an orange rim sampled from the retail Heroic orb and level circle): the empty one and one per
+# rank, chronicle_deluxe_node_rank_heroic_<rank Id in lower case>.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_none"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 0
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_b"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 36
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_a"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 72
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_s"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 108
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_z"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 144
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_z.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_omega"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 180
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_omega.png"
+
+# The hexagons with a tick (frozen built art, deluxe_fold_mock.py --export): a win with no rank recorded, a win from before
+# its rows were ranked ([config.board_node_badge] rank_won), in the Heroic and the Deluxe set.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_won"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 280
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_won.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_won"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 316
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_won.png"
+
+# The gate battle's rank hexagons (34 x 34, owner 2026-11-24: red; frozen built art: scratch repo
+# research/scripts/deluxe_fold_mock.py --export-classes, the rim sampled from the retail gate battle orb clear_icon05).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_gate_none"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 296
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_gate_b"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 332
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_gate_a"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 368
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_gate_s"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 404
+y = 36
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_06c.g4tx"
+id = "chronicle_deluxe_node_rank_gate_won"
+texture = "chronicle_deluxe_vsroute01_06c"
+x = 352
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_won.png"
+
+[[add]]
+id = "chronicle_deluxe_vsroute01_21"
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx"
+own_atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+sprites = [
+    "chronicle_deluxe_class_orb_inazuma",
+    "chronicle_deluxe_class_orb_legendary",
+    "chronicle_deluxe_class_orb_lethal_zone",
+    "chronicle_deluxe_legendary_ball",
+    "chronicle_deluxe_node_rank_none",
+    "chronicle_deluxe_node_rank_b",
+    "chronicle_deluxe_node_rank_a",
+    "chronicle_deluxe_node_rank_s",
+    "chronicle_deluxe_node_rank_won",
+    "chronicle_deluxe_node_rank_inazuma_none",
+    "chronicle_deluxe_node_rank_inazuma_b",
+    "chronicle_deluxe_node_rank_inazuma_a",
+    "chronicle_deluxe_node_rank_inazuma_s",
+    "chronicle_deluxe_node_rank_inazuma_won",
+    "chronicle_deluxe_node_rank_lethal_zone_none",
+    "chronicle_deluxe_node_rank_lethal_zone_b",
+    "chronicle_deluxe_node_rank_lethal_zone_a",
+    "chronicle_deluxe_node_rank_lethal_zone_s",
+    "chronicle_deluxe_node_rank_lethal_zone_won",
+]
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_vsroute01_21"
+size = [184, 180]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_ball_base"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx"
+sprite = "lv_base01"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_ball_lv_base00"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx"
+texture = "lv_base00"
+ops = [{ op = "hue", turns = -0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_ball_lv_base02"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_21/vsroute01_21.g4tx"
+sprite = "lv_base02"
+ops = [{ op = "hue", turns = 0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_ball"
+from = "chronicle_deluxe_legendary_ball_base"
+ops = [{ op = "mix_gradient", image = "chronicle_deluxe_legendary_ball_lv_base00", weight = [-0.2, 1.4, 1.4], clamp = [0.0, 1.0] }, { op = "mix_gradient", image = "chronicle_deluxe_legendary_ball_lv_base02", weight = [-1.2, 1.6, 1.6], clamp = [0.0, 1.0] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_inazuma"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon01"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_lethal_zone"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon02"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_legendary_base"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon02"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_legendary_cyan"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon01"
+ops = [{ op = "hue", turns = -0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_legendary_lime"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06b/vsroute01_06b.g4tx"
+sprite = "clear_icon03"
+ops = [{ op = "hue", turns = 0.1 }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_class_orb_legendary"
+from = "chronicle_deluxe_class_orb_legendary_base"
+ops = [{ op = "mix_gradient", image = "chronicle_deluxe_class_orb_legendary_cyan", weight = [-0.2, 1.4, 1.4], clamp = [0.0, 1.0] }, { op = "mix_gradient", image = "chronicle_deluxe_class_orb_legendary_lime", weight = [-1.2, 1.6, 1.6], clamp = [0.0, 1.0] }]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_legendary_ball"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_ball"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_class_orb_inazuma"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 72
+y = 0
+recipe = "chronicle_deluxe_class_orb_inazuma"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_class_orb_lethal_zone"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 144
+y = 0
+recipe = "chronicle_deluxe_class_orb_lethal_zone"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_class_orb_legendary"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 108
+y = 0
+recipe = "chronicle_deluxe_class_orb_legendary"
+
+# The free match classes' rank hexagons (owner 2026-11-24, 34 x 34, frozen built art: Images/board_node_rank; the
+# MatchDifficulty RankBadge sets of options.toml): the Legendary battle's (the Deluxe set), INAZUMA's and ZONA LETAL's,
+# each the empty one, B, A, S and the one with a tick (VRFW [config.rank_badge]), shown in the place of
+# the class card's orb in the class menu.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_none"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 0
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_b"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 36
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_a"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 72
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_s"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 108
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_won"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 144
+y = 72
+png = "board_node_rank/chronicle_deluxe_node_rank_won.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_none"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 0
+y = 108
+png = "board_node_rank/chronicle_deluxe_node_rank_inazuma_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_b"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 36
+y = 108
+png = "board_node_rank/chronicle_deluxe_node_rank_inazuma_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_a"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 72
+y = 108
+png = "board_node_rank/chronicle_deluxe_node_rank_inazuma_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_s"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 108
+y = 108
+png = "board_node_rank/chronicle_deluxe_node_rank_inazuma_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_inazuma_won"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 144
+y = 108
+png = "board_node_rank/chronicle_deluxe_node_rank_inazuma_won.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_none"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 0
+y = 144
+png = "board_node_rank/chronicle_deluxe_node_rank_lethal_zone_none.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_b"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 36
+y = 144
+png = "board_node_rank/chronicle_deluxe_node_rank_lethal_zone_b.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_a"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 72
+y = 144
+png = "board_node_rank/chronicle_deluxe_node_rank_lethal_zone_a.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_s"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 108
+y = 144
+png = "board_node_rank/chronicle_deluxe_node_rank_lethal_zone_s.png"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/chronicle_deluxe_vsroute01_21.g4tx"
+id = "chronicle_deluxe_node_rank_lethal_zone_won"
+texture = "chronicle_deluxe_vsroute01_21"
+x = 144
+y = 144
+png = "board_node_rank/chronicle_deluxe_node_rank_lethal_zone_won.png"
+
+# The command menu rows' own art (the picture atlas embedded in it): the chain rank badges, the node badge's rank hexagons the
+# Deluxe, Heroic and gate battle rows show in the place of the cleared tick and the Deluxe level circle. A sprite of the
+# own atlas missing here is never drawn: the row keeps the retail tick in its place (owner report 2026-11-25, the gate set).
+
+[[add]]
+id = "chronicle_deluxe_vsroute01_16"
+atlas = "#/menu/30_vsroute/vsroute01/vsroute01_16/<LG>/vsroute01_16.g4tx"
+own_atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+sprites = [
+    "chronicle_deluxe_chain_rank_a",
+    "chronicle_deluxe_chain_rank_b",
+    "chronicle_deluxe_chain_rank_omega",
+    "chronicle_deluxe_chain_rank_s",
+    "chronicle_deluxe_chain_rank_z",
+    "chronicle_deluxe_node_rank_none",
+    "chronicle_deluxe_node_rank_b",
+    "chronicle_deluxe_node_rank_a",
+    "chronicle_deluxe_node_rank_s",
+    "chronicle_deluxe_node_rank_z",
+    "chronicle_deluxe_node_rank_omega",
+    "chronicle_deluxe_row_level_circle",
+    "chronicle_deluxe_node_rank_heroic_none",
+    "chronicle_deluxe_node_rank_heroic_b",
+    "chronicle_deluxe_node_rank_heroic_a",
+    "chronicle_deluxe_node_rank_heroic_s",
+    "chronicle_deluxe_node_rank_heroic_z",
+    "chronicle_deluxe_node_rank_heroic_omega",
+    "chronicle_deluxe_node_rank_heroic_won",
+    "chronicle_deluxe_node_rank_gate_none",
+    "chronicle_deluxe_node_rank_gate_b",
+    "chronicle_deluxe_node_rank_gate_a",
+    "chronicle_deluxe_node_rank_gate_s",
+    "chronicle_deluxe_node_rank_gate_won",
+    "chronicle_deluxe_node_rank_won",
+]
+
+# The command menu's row atlas vsroute01_16 (every language file), redirected by the redirect that holds it: what a Ranked
+# row (the Deluxe battle) shows in the place of the cleared tick (VRFW 115_ranked_rows.lua, chronicle_command_hooks.lua).
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_vsroute01_16"
+size = [336, 260]
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The chain rank badges (the ranks' Badge, Images/chronicle_deluxe_rank).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_chain_rank_s"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 0
+y = 0
+size = [64, 64]
+png = "chronicle_deluxe_rank/chronicle_deluxe_chain_rank_s.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_chain_rank_a"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 68
+y = 0
+size = [64, 64]
+png = "chronicle_deluxe_rank/chronicle_deluxe_chain_rank_a.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_chain_rank_b"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 136
+y = 0
+size = [64, 64]
+png = "chronicle_deluxe_rank/chronicle_deluxe_chain_rank_b.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_chain_rank_z"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 204
+y = 0
+size = [64, 64]
+png = "chronicle_deluxe_rank/chronicle_deluxe_chain_rank_z.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_chain_rank_omega"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 272
+y = 0
+size = [64, 64]
+png = "chronicle_deluxe_rank/chronicle_deluxe_chain_rank_omega.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The board node badge's rank hexagons (the same frozen PNGs as the picture atlas embedded in it, Images/board_node_rank:
+# the empty one and one per rank), so the Deluxe battle row shows the rank the way the piece's node badge does
+# ([config.board_node_badge] rank_prefix.HeroicaPlus / rank_none name them).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_none"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 0
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_none.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_b"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 40
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_b.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_a"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 80
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_a.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_s"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 120
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_s.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_z"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 160
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_z.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_omega"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 200
+y = 68
+png = "board_node_rank/chronicle_deluxe_node_rank_omega.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The Deluxe battle row's level circle in the Deluxe colours (frozen built art: scratch repo
+# research/scripts/deluxe_row_rank_hex.py --export, Images/row_rank; [config.row_art] level_circle).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_row_level_circle"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 0
+y = 120
+size = [136, 136]
+png = "row_rank/chronicle_deluxe_row_level_circle.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The Heroic battle's rank hexagons (the same frozen PNGs as the picture atlas embedded in it), shown by the Heroic row in the
+# place of the cleared tick ([config.board_node_badge] rank_prefix.Heroica).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_none"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 140
+y = 120
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_none.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_b"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 180
+y = 120
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_b.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_a"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 220
+y = 120
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_a.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_s"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 260
+y = 120
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_s.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_z"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 300
+y = 120
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_z.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_omega"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 140
+y = 160
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_omega.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The hexagons with a tick (frozen built art, deluxe_fold_mock.py --export): a win with no rank recorded, a win from before
+# its rows were ranked ([config.board_node_badge] rank_won), in the Heroic and the Deluxe set.
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_heroic_won"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 180
+y = 160
+png = "board_node_rank/chronicle_deluxe_node_rank_heroic_won.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_won"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 220
+y = 160
+png = "board_node_rank/chronicle_deluxe_node_rank_won.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# The gate battle's rank hexagons (34 x 34, owner 2026-11-24: red; frozen built art: scratch repo
+# research/scripts/deluxe_fold_mock.py --export-classes, the rim sampled from the retail gate battle orb clear_icon05).
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_gate_none"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 140
+y = 200
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_none.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_gate_b"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 180
+y = 200
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_b.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_gate_a"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 220
+y = 200
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_a.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_gate_s"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 260
+y = 200
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_s.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/30_vsroute/chronicle_deluxe_own/<LG>/chronicle_deluxe_vsroute01_16.g4tx"
+id = "chronicle_deluxe_node_rank_gate_won"
+texture = "chronicle_deluxe_vsroute01_16"
+x = 300
+y = 200
+png = "board_node_rank/chronicle_deluxe_node_rank_gate_won.png"
+lang = ["", "en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]

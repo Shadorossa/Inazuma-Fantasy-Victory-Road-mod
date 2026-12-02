@@ -10,12 +10,19 @@ ms = 4.0
 budget_share = 0.5
 
 [frame]
-# The job slices of all scripts together take at most this many milliseconds of one game frame; the scripts whose turn
-# did not come wait for the next frame, which starts with them. Six scripts with jobs used to take up to 4 ms each.
+# The queued notifications of [later] and the job slices of all scripts together take, of one game frame, the margin
+# the game's own frame (the last one, without this work) leaves under the frame time of the diagnostics' low frame
+# rate (config.toml [diagnostics] low_fps, 45 fps = 22.2 ms) less `headroom_ms`, at most `ms` and at least `min_ms`: the slices get what
+# the notifications left; the scripts whose turn did not come wait for the next frame, which starts with them. A fixed
+# 6 ms took the title from about 60 to 43 fps while a slot load's passive tables were written (owner log 2026-12-02).
 ms = 6.0
+min_ms = 1.0
+# Of that target frame time the work leaves this many milliseconds free (frame times vary around their mean).
+headroom_ms = 2.0
 
 [later]
 # The queued notifications that need not run in the frame they came (a held move list's `chara:moves:post`
-# handlers) take at most this many milliseconds of one game frame, in order; the rest run in the next frames. A slot
-# load's 3608 held lists ran in one 292 ms call before (owner log 2026-11-26).
-ms = 6.0
+# handlers) take at most this many milliseconds of one game frame (and never more than its [frame] budget), in order (less than [frame] ms, so the
+# job slices always get the rest); the rest run in the next frames. A slot load's 3608 held lists ran in one 292 ms
+# call before (owner log 2026-11-26).
+ms = 3.0

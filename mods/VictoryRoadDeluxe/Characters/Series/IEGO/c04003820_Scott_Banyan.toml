@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003820"  # Scott Banyan
-moves = [
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x427719AC, level = 22 },                        # Gale Dash
-  { move = 0xAD6E4BF9, level = 42 },                        # Harvest
-]
 VRFW.MoveGrades = [
   { Move = 0x62BE692D, Grade = 1 },                         # Whirlwind Force
 ]
 
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+whd00220 = 1  # About Face
+who00270 = 22  # Gale Dash
+whd00180 = 42  # Harvest
+
 [[edit.cards]]
-id = 0x55E64D10  # DF/MF · forest
+id = "c04003820"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Surpresa final[C]\\nAo ganhar com uma supertécnic
 description.ja = "[CPASSIVE01]最後のサプライズ[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]最终惊喜[C]\\n[CPASSIVE01]盘带[C]技成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]最終驚喜[C]\\n[CPASSIVE01]盤帶[C]技成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003820"
+head = "_face/04_GO1/c04003820/c04003820.g4tx"
+hair = "#264351"
+face = "#F1B67C"
+iris = "#D57A0F"
+skin = "#F1B67C"

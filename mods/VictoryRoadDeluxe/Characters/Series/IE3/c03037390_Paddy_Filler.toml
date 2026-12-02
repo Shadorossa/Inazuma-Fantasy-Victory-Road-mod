@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037390"  # Paddy Filler
-moves = [
-  { move = 0x4F58F805, level = 12 },                        # Coil Turn
-  { move = 0x3B8D915B, level = 25 },                        # Meteor Shower
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-  { move = 0x316A7390, level = 47 },                        # Land Dragon
-]
+id = "paddy_filler"  # Paddy Filler
+
+[edit.moves]
+whd00030 = 12  # Coil Turn
+who00420 = 25  # Meteor Shower
+whd00090 = 34  # Shadow Stitch
+whs00670 = 47  # Land Dragon
 
 [[edit.cards]]
-id = 0xB722A833  # DF/MF · forest
+id = "c03037390"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Obus da floresta[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]森の榴弾[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]森林之榴弹[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]森林之榴彈[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037390"
+head = "_face/03_IE3/c03037390/c03037390.g4tx"
+hair = "#776F61"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

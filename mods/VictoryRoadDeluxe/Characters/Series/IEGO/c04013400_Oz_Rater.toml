@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013400"  # Oz Rater
-moves = [
-  { move = 0x3663DB4C, level = 17 },                        # Utter Gutsiness Bat
-  { move = 0xA2FB4736, level = 23 },                        # Flying Fish
-  { move = 0x81FC5E34, level = 40 },                        # Driving Header
-  { move = 0x9B916289, level = 49 },                        # Jurassic Jaws
-]
+id = "oz_rater"  # Oz Rater
+
+[edit.moves]
+whs00270 = 17  # Utter Gutsiness Bat
+whs01640 = 23  # Flying Fish
+whs02460 = 40  # Driving Header
+whs01960 = 49  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0x53AAFF46  # FW/MF · fire
+id = "c04013400"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 321, control = 246, technique = 171, pressure = 138, physical = 228, intelligence = 159, agility = 196, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arranque de chute[C]\\nQuando um colega de [CPASSI
 description.ja = "[CPASSIVE01]シュートへの踏み込み[C]\\n[CPASSIVE01]無所属[C]の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]射门启动[C]\\n[CPASSIVE01]无所属[C]的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]射門啟動[C]\\n[CPASSIVE01]無所屬[C]的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013400"
+head = "_face/04_GO1/c04013400/c04013400.g4tx"
+hair = "#A33D3A"
+face = "#FFC988"
+iris = "#763100"
+skin = "#FFC988"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130020"  # Moray Delmar
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x46FA651E, level = 30 },                        # Water Veil
-]
+id = "moray_delmar"  # Moray Delmar
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00750 = 20  # Whirlpool
+who00220 = 30  # Dash Storm
+who00470 = 30  # Water Veil
 
 [[edit.cards]]
-id = 0x5B2E350A  # DF/MF · wind
+id = "c11130020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 193, technique = 184, pressure = 204, physical = 267, intelligence = 242, agility = 198, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Redemoinho da Esquina[C]\\nPor cada colega de Vent
 description.ja = "[CPASSIVE01]路地角のつむじ風[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]街角旋风[C]\\n场上每有1名风属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]街角旋風[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130020"
+head = "_face/11_VICTORY/c11130020/c11130020.g4tx"
+hair = "#594D4D"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F1C5A6"

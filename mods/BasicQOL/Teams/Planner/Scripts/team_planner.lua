@@ -17,7 +17,7 @@ local read = Memory.read
 -- options.toml [config.team_planner]: the rarity rule, the ghosts' alpha, how long the owned copies are kept, and how
 -- many rows the plan bank writes at once.
 local CONFIG = VRFW.config("team_planner", {})
--- Another mod sets values of the rule over the config with a BasicQOL.TeamPlanner file (TeamPlanners folder).
+-- Another mod sets values of the rule over the config with a BasicQOL.TeamPlanner declaration (a file or an embed).
 local RULE_KIND = "BasicQOL.TeamPlanner"
 local RULE, NOTES = VRFW.rarity_rule.from(VRFW.rarity_rule.with_declared(CONFIG, RULE_KIND), "options.toml [config.team_planner] and the " .. RULE_KIND .. " files")
 for _, note in ipairs(NOTES) do warn(note) end

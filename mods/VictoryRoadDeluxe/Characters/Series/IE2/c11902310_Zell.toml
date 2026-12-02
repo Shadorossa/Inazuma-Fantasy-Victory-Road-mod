@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902310"  # Zell
-moves = [
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0x7FE98F60, level = 1 },                         # Ganymede Ray
-  { move = 0xB1FBC783, level = 1 },                         # Reflect Buster
-  { move = 0x2F78EA0D, level = 10 },                        # Triangle Z
-]
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+whs00700 = 1  # Ganymede Ray
+whs00280 = 1  # Reflect Buster
+whs00260 = 10  # Triangle Z
 
 [[edit.cards]]
-id = 0x73BFE8A6  # FW/GK · wind
+id = "c11902310"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 240, technique = 243, pressure = 215, physical = 190, intelligence = 224, agility = 182, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Zeta sem fronteiras[C]\\nCom um colega médio de V
 description.ja = "[CPASSIVE01]果てなきゼータ[C]\\n風属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]无界泽塔[C]\\n场上有风属性的中场的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]無界澤塔[C]\\n場上有風屬性的中場的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902310"
+head = "_face/11_VICTORY/c11902310/c11902310.g4tx"
+hair = "#DED4CB"
+face = "#B97D49"
+iris = ""
+skin = "#B97D49"

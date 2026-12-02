@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000870"  # Francis Tell
 birthday = { month = 2, day = 11 }
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
-  { move = 0x8C990270, level = 55 },                        # Gunshot
-  { move = 0xB5B7108F, level = 89 },                        # Shadow Stitch
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00230 = 1  # Psycho Shot
+whs01170 = 55  # Gunshot
+whd00090 = 89  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x681C391C  # MF/FW · forest
+id = "c01000870"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Programa em dupla[C]\\nCom um colega médio de Flo
 description.ja = "[CPASSIVE01]ペアプログラム[C]\\n林属性のMFの同じチームの味方がピッチにいる間：\\nテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]双人程序[C]\\n场上有林属性的中场的同队的队友时：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]雙人程式[C]\\n場上有林屬性的中場的同隊的隊友時：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000870"
+head = "_face/01_IE1/c01000870/c01000870.g4tx"
+hair = "#614F67"
+face = "#FEDAB8"
+iris = "#5D8486"
+skin = "#FEDAB8"

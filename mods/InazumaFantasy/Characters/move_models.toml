@@ -1,324 +1,300 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 # The models Inazuma Fantasy's own moves load as characters of their events: each a copy of the game's row of the
 # same kind with its own objbin (Models/<name>).
 
 [[add]]
 id = "move_model_demon_penguin"  # Demon Penguin's penguins
-base = "ev60_03250"  # template: Penguin Reckoning's penguins
+template = "ev60_03250"  # template: Penguin Reckoning's penguins
 order = 78
 battle = false
+row = "ev60_90022"
 
 [add.base_row]
-id = 0x1C329AA0  # crc32("ev60_90022")
-name = "ev60_90022"
-name_text = 0x849C4A22  # crc32("name_ev60_90022")
+name_text = "name_ev60_90022"  # crc32("name_ev60_90022")
 
 [add.new_model]
-id = 0x1D70CCC0  # crc32("mdl_ev60_90022"), the game's model id form
-from = 0xA01E22DA  # crc32("mdl_ev60_03250"), the model of ev60_03250
+id = "ev60_90022_model"  # crc32("mdl_ev60_90022"), the game's model id form
+from = "ev60_03250"  # crc32("mdl_ev60_03250"), the model of ev60_03250
 order = 83
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_90022/ev60_90022.objbin"
 
 [[add]]
 id = "move_model_demon_penguin_2"  # Demon Penguin's second model
-base = "ev60_03250"
+template = "ev60_03250"
 order = 79
 battle = false
+row = "ev60_91022"
 
 [add.base_row]
-id = 0xA48EFDC5  # crc32("ev60_91022")
-name = "ev60_91022"
-name_text = 0x3C202D47  # crc32("name_ev60_91022")
+name_text = "name_ev60_91022"  # crc32("name_ev60_91022")
 
 [add.new_model]
-id = 0xA5CCABA5  # crc32("mdl_ev60_91022")
-from = 0xA01E22DA  # crc32("mdl_ev60_03250")
+id = "ev60_91022_model"  # crc32("mdl_ev60_91022")
+from = "ev60_03250"  # crc32("mdl_ev60_03250")
 order = 84
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_91022/ev60_91022.objbin"
 
 [[add]]
 id = "move_model_suzaku_totem"  # Suzaku's totem (Techniques/Hissatsu/suzaku_totem)
-base = "a000180"  # template: the Phoenichias totem
+template = "a000180"  # template: the Phoenichias totem
 order = 310
 battle = false
+row = "a900010"
 
 [add.base_row]
-id = 0x063D5CE3  # crc32("a900010")
-name = "a900010"
-name_text = 0x0E56195D  # crc32("name_a900010")
+name_text = "name_a900010"  # crc32("name_a900010")
 
 [add.new_model]
-id = 0x85CBDE9E  # crc32("mdl_a900010")
-from = 0x72C45E28  # crc32("mdl_a000180"), the model of a000180
+id = "a900010_model"  # crc32("mdl_a900010")
+from = "a000180"  # crc32("mdl_a000180"), the model of a000180
 order = 85
 [add.new_model.cells]
 skeleton_path = "_waza/a900010/a900010.objbin"
 
 [[add]]
 id = "move_model_souryuu_totem"  # Souryuu's totem (Techniques/Hissatsu/souryuu_totem)
-base = "a000190"  # template: the Garius totem
+template = "a000190"  # template: the Garius totem
 order = 311
 battle = false
+row = "a900020"
 
 [add.base_row]
-id = 0x2D100F20  # crc32("a900020")
-name = "a900020"
-name_text = 0x257B4A9E  # crc32("name_a900020")
+name_text = "name_a900020"  # crc32("name_a900020")
 
 [add.new_model]
-id = 0xAEE68D5D  # crc32("mdl_a900020")
-from = 0x6BDF6F69  # crc32("mdl_a000190"), the model of a000190
+id = "a900020_model"  # crc32("mdl_a900020")
+from = "a000190"  # crc32("mdl_a000190"), the model of a000190
 order = 86
 [add.new_model.cells]
 skeleton_path = "_waza/a900020/a900020.objbin"
 
 [[add]]
 id = "move_model_genbu_totem"  # Genbu's totem (Techniques/Hissatsu/genbu_totem)
-base = "a000150"  # template: the Grizzly totem
+template = "a000150"  # template: the Grizzly totem
 order = 312
 battle = false
+row = "a900030"
 
 [add.base_row]
-id = 0x340B3E61  # crc32("a900030")
-name = "a900030"
-name_text = 0x3C607BDF  # crc32("name_a900030")
+name_text = "name_a900030"  # crc32("name_a900030")
 
 [add.new_model]
-id = 0xB7FDBC1C  # crc32("mdl_a900030")
-from = 0xC76A2065  # crc32("mdl_a000150"), the model of a000150
+id = "a900030_model"  # crc32("mdl_a900030")
+from = "a000150"  # crc32("mdl_a000150"), the model of a000150
 order = 87
 [add.new_model.cells]
 skeleton_path = "_waza/a900030/a900030.objbin"
 
 [[add]]
 id = "move_model_kyryn_totem"  # Kyryn's totem (Techniques/Hissatsu/kyryn_totem)
-base = "a000140"  # template: the Serow totem
+template = "a000140"  # template: the Serow totem
 order = 313
 battle = false
+row = "a900040"
 
 [add.base_row]
-id = 0x7B4AA8A6  # crc32("a900040")
-name = "a900040"
-name_text = 0x7321ED18  # crc32("name_a900040")
+name_text = "name_a900040"  # crc32("name_a900040")
 
 [add.new_model]
-id = 0xF8BC2ADB  # crc32("mdl_a900040")
-from = 0xDE711124  # crc32("mdl_a000140"), the model of a000140
+id = "a900040_model"  # crc32("mdl_a900040")
+from = "a000140"  # crc32("mdl_a000140"), the model of a000140
 order = 88
 [add.new_model.cells]
 skeleton_path = "_waza/a900040/a900040.objbin"
 
 [[add]]
 id = "move_model_byakko_totem"  # Byakko's totem (Techniques/Hissatsu/byakko_totem)
-base = "a000050"  # template: the Lion totem
+template = "a000050"  # template: the Lion totem
 order = 314
 battle = false
+row = "a900050"
 
 [add.base_row]
-id = 0x625199E7  # crc32("a900050")
-name = "a900050"
-name_text = 0x6A3ADC59  # crc32("name_a900050")
+name_text = "name_a900050"  # crc32("name_a900050")
 
 [add.new_model]
-id = 0xE1A71B9A  # crc32("mdl_a900050")
-from = 0xC6A84A52  # crc32("mdl_a000050"), the model of a000050
+id = "a900050_model"  # crc32("mdl_a900050")
+from = "a000050"  # crc32("mdl_a000050"), the model of a000050
 order = 89
 [add.new_model.cells]
 skeleton_path = "_waza/a900050/a900050.objbin"
 
 [[add]]
 id = "move_model_celestial_emperor_penguin"  # Celestial Emperor Penguin's penguins (Techniques/Hissatsu/celestial_emperor_penguin)
-base = "ev60_01310"  # template: Emperor Penguin X's penguins
+template = "ev60_01310"  # template: Emperor Penguin X's penguins
 order = 80
 battle = false
+row = "ev60_90021"
 
 [add.base_row]
-id = 0x853BCB1A  # crc32("ev60_90021")
-name = "ev60_90021"
-name_text = 0x1D951B98  # crc32("name_ev60_90021")
+name_text = "name_ev60_90021"  # crc32("name_ev60_90021")
 
 [add.new_model]
-id = 0x84799D7A  # crc32("mdl_ev60_90021"), the game's model id form
-from = 0x6FB94562  # crc32("mdl_ev60_01310"), the model of ev60_01310
+id = "ev60_90021_model"  # crc32("mdl_ev60_90021"), the game's model id form
+from = "ev60_01310"  # crc32("mdl_ev60_01310"), the model of ev60_01310
 order = 90
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_90021/ev60_90021.objbin"
 
 [[add]]
 id = "move_model_fist_of_fury_blue"  # Hammer of Fury's blue majin (Techniques/Hissatsu/IE3/fist_of_fury_blue_Hammer_Of_Fury/fist_of_fury_blue.toml)
-base = "ev63_00220"  # template: the yellow Majin The Hand
+template = "ev63_00220"  # template: the yellow Majin The Hand
 order = 316
 battle = false
+row = "ev63_86006"
 
 [add.base_row]
-id = 0x008A50CA  # crc32("ev63_86006")
-name = "ev63_86006"
-name_text = 0x98248048  # crc32("name_ev63_86006")
+name_text = "name_ev63_86006"  # crc32("name_ev63_86006")
 
 [add.new_model]
-id = 0x01C806AA  # crc32("mdl_ev63_86006"), the game's model id form
-from = 0xCC02016E  # crc32("mdl_ev63_00220"), the model of ev63_00220
+id = "ev63_86006_model"  # crc32("mdl_ev63_86006"), the game's model id form
+from = "ev63_00220"  # crc32("mdl_ev63_00220"), the model of ev63_00220
 order = 91
 [add.new_model.cells]
 skeleton_path = "_waza/ev63_86006/ev63_86006.objbin"
 
 [[add]]
 id = "move_model_crystal_rabbit_inverted"  # the colour-inverted Crystal Rabbit (Techniques/Hissatsu/IEVictoryRoad/shadow_empress_inverted_Inverted_Shadow_Empress/hissatsu.toml)
-base = "k002020"  # template: the keshin Crystal Rabbit
+template = "k002020"  # template: the keshin Crystal Rabbit
 order = 320
-
-[add.base_row]
-id = 0x236998E5  # crc32("k902020")
-name = "k902020"
+row = "k902020"
 
 [add.new_model]
-id = 0x222BCE85  # the model key of its chara_base row (kept as it was)
-from = 0x87904B50  # the model of k002020
+id = "k902020_model"  # the model key of its chara_base row (kept as it was)
+from = "k002020"  # the model of k002020
 order = 92
 [add.new_model.cells]
 skeleton_path = "_keshin/k902020/k902020.objbin"
 
 [[add]]
 id = "move_model_guardia_celestial"  # Guardia celestial's golden giant (Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/guardia_celestial.toml)
-base = "ev63_01660"  # template: Ultramanos magicas' ghost
+template = "ev63_01660"  # template: Ultramanos magicas' ghost
 order = 321
 battle = false
+row = "ev63_91660"
 
 [add.base_row]
-id = 0x1B893FC2  # crc32("ev63_91660")
-name = "ev63_91660"
-name_text = 0x8327EF40  # crc32("name_ev63_91660")
+name_text = "name_ev63_91660"  # crc32("name_ev63_91660")
 
 [add.new_model]
-id = 0x1ACB69A2  # crc32("mdl_ev63_91660"), the game's model id form
-from = 0x17DB0BD3  # crc32("mdl_ev63_01660"), the model of ev63_01660
+id = "ev63_91660_model"  # crc32("mdl_ev63_91660"), the game's model id form
+from = "ev63_01660"  # crc32("mdl_ev63_01660"), the model of ev63_01660
 order = 93
 [add.new_model.cells]
 skeleton_path = "_waza/ev63_91660/ev63_91660.objbin"
 
 [[add]]
 id = "move_model_pirate_ropes"  # Pirate Ropes' ropes (Techniques/Hissatsu/IE/whs90004_Pirate_Ropes)
-base = "ev60_00330"  # template: Tarzan Kick's event model
+template = "ev60_00330"  # template: Tarzan Kick's event model
 order = 322
 battle = false
+row = "ev60_90004"
 
 [add.base_row]
-id = 0xC7675D17  # crc32("ev60_90004")
-name = "ev60_90004"
-name_text = 0x5FC98D95  # crc32("name_ev60_90004")
+name_text = "name_ev60_90004"  # crc32("name_ev60_90004")
 
 [add.new_model]
-id = 0xC6250B77  # crc32("mdl_ev60_90004"), the game's model id form
-from = 0xE5334085  # crc32("mdl_ev60_00330"), the model of ev60_00330
+id = "ev60_90004_model"  # crc32("mdl_ev60_90004"), the game's model id form
+from = "ev60_00330"  # crc32("mdl_ev60_00330"), the model of ev60_00330
 order = 94
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_90004/ev60_90004.objbin"
 
 [[add]]
 id = "move_model_new_leaf"  # New Leaf's leaf (Techniques/Hissatsu/IE3/who91001_New_Leaf)
-base = "ev61_00540"  # template: Card Slap's event model
+template = "ev61_00540"  # template: Card Slap's event model
 order = 323
 battle = false
+row = "ev61_91001"
 
 [add.base_row]
-id = 0xA9C6C549  # crc32("ev61_91001")
-name = "ev61_91001"
-name_text = 0x316815CB  # crc32("name_ev61_91001")
+name_text = "name_ev61_91001"  # crc32("name_ev61_91001")
 
 [add.new_model]
-id = 0xA8849329  # crc32("mdl_ev61_91001"), the game's model id form
-from = 0x0888A144  # crc32("mdl_ev61_00540"), the model of ev61_00540
+id = "ev61_91001_model"  # crc32("mdl_ev61_91001"), the game's model id form
+from = "ev61_00540"  # crc32("mdl_ev61_00540"), the model of ev61_00540
 order = 95
 [add.new_model.cells]
 skeleton_path = "_waza/ev61_91001/ev61_91001.objbin"
 
 [[add]]
 id = "move_model_judgement_gavel"  # Judgement Gavel's gavel (Techniques/Hissatsu/IEVictoryRoad/whd92004_Judgement_Gavel)
-base = "ev62_10110"  # template: Metal Hammer's event model
+template = "ev62_10110"  # template: Metal Hammer's event model
 order = 324
 battle = false
+row = "ev62_92004"
 
 [add.base_row]
-id = 0xFAF184B5  # crc32("ev62_92004")
-name = "ev62_92004"
-name_text = 0x625F5437  # crc32("name_ev62_92004")
+name_text = "name_ev62_92004"  # crc32("name_ev62_92004")
 
 [add.new_model]
-id = 0xFBB3D2D5  # crc32("mdl_ev62_92004"), the game's model id form
-from = 0x7E7ECEF0  # crc32("mdl_ev62_10110"), the model of ev62_10110
+id = "ev62_92004_model"  # crc32("mdl_ev62_92004"), the game's model id form
+from = "ev62_10110"  # crc32("mdl_ev62_10110"), the model of ev62_10110
 order = 96
 [add.new_model.cells]
 skeleton_path = "_waza/ev62_92004/ev62_92004.objbin"
 
 [[add]]
 id = "move_model_the_apocalypse"  # The Apocalypse's model (Techniques/Hissatsu/IE2/whs90680_The_Apocalypse)
-base = "ev60_00680"  # template: Tri-Pegasus' event model
+template = "ev60_00680"  # template: Tri-Pegasus' event model
 order = 325
 battle = false
+row = "ev60_90680"
 
 [add.base_row]
-id = 0x0C5E6FB4  # crc32("ev60_90680")
-name = "ev60_90680"
-name_text = 0x94F0BF36  # crc32("name_ev60_90680")
+name_text = "name_ev60_90680"  # crc32("name_ev60_90680")
 
 [add.new_model]
-id = 0x0D1C39D4  # crc32("mdl_ev60_90680"), the game's model id form
-from = 0x000C5BA5  # crc32("mdl_ev60_00680"), the model of ev60_00680
+id = "ev60_90680_model"  # crc32("mdl_ev60_90680"), the game's model id form
+from = "ev60_00680"  # crc32("mdl_ev60_00680"), the model of ev60_00680
 order = 97
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_90680/ev60_90680.objbin"
 
 [[add]]
 id = "move_model_dark_storm_ball"  # Dark Storm's ball (Techniques/Hissatsu/IEGO2/whs90007_Dark_Storm)
-base = "b000001"  # template: the game's ball
+template = "b000001"  # template: the game's ball
 order = 326
+row = "b900007"
 
 [add.base_row]
-id = 0xB0AAE29C  # crc32("b900007")
-name = "b900007"
 name_text = 0x2804321E  # the name text of its chara_base row (kept as it was)
 
 [add.new_model]
-id = 0xB1E8B4FC  # the model key of its chara_base row (kept as it was)
-from = 0xFD30941C  # crc32("mdl_b000001"), the model of b000001
+id = "b900007_model"  # the model key of its chara_base row (kept as it was)
+from = "b000001"  # crc32("mdl_b000001"), the model of b000001
 order = 98
 [add.new_model.cells]
 skeleton_path = "b900007/b900007.objbin"
 
 [[add]]
 id = "move_model_dark_fire_storm"  # Dark Fire Storm's giant (Techniques/Hissatsu/IE2/dark_fire_storm_Dark_Storm, a recoloured copy in its Effects)
-base = "ev60_01020"  # template: the retail giant of Fireball Storm (recoloured in its Effects)
+template = "ev60_01020"  # template: the retail giant of Fireball Storm (recoloured in its Effects)
 order = 327
 battle = false
-
-[add.base_row]
-id = 0xAEC4B5C3  # crc32("ev60_86101")
-name = "ev60_86101"
+row = "ev60_86101"
 
 [add.new_model]
-id = 0xA4CFCD16  # the model key of its chara_base row (kept as it was)
-from = 0x46D2A8F8  # crc32("mdl_ev60_01020"), the model of ev60_01020
+id = "ev60_86101_model"  # the model key of its chara_base row (kept as it was)
+from = "ev60_01020"  # crc32("mdl_ev60_01020"), the model of ev60_01020
 order = 99
 [add.new_model.cells]
 skeleton_path = "_waza/ev60_86101/ev60_86101.objbin"
 
 [[add]]
 id = "move_model_tiger_fang"  # Tiger Fang's tiger (Techniques/Hissatsu/IE2/tiger_fang_Tiger_Fang, model built from its .glb)
-base = "ev63_00300"  # template: Beast Fang's panther
+template = "ev63_00300"  # template: Beast Fang's panther
 order = 328
 battle = false
-
-[add.base_row]
-id = 0xDBDF977D  # crc32("ev63_86020")
-name = "ev63_86020"
+row = "ev63_86020"
 
 [add.new_model]
-id = 0xD1D4EFA8  # the model key of its chara_base row (kept as it was)
-from = 0xFFF609DB  # crc32("mdl_ev63_00300"), the model of ev63_00300
+id = "ev63_86020_model"  # the model key of its chara_base row (kept as it was)
+from = "ev63_00300"  # crc32("mdl_ev63_00300"), the model of ev63_00300
 order = 100
 [add.new_model.cells]
 skeleton_path = "_waza/ev63_86020/ev63_86020.objbin"

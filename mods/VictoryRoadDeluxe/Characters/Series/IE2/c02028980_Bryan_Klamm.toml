@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028980"  # Bryan Klamm
-moves = [
-  { move = 0x3C843987, level = 10 },                        # Flurry Dash
-  { move = 0x01DB04F5, level = 23 },                        # Defence Scan
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x5F989B9E, level = 39 },                        # Wyvern Crash
-]
+id = "bryan_klamm"  # Bryan Klamm
+
+[edit.moves]
+who00020 = 10  # Flurry Dash
+whd00140 = 23  # Defence Scan
+who00080 = 30  # Zigzag Spark
+whs00830 = 39  # Wyvern Crash
 
 [[edit.cards]]
-id = 0x60DA2EF6  # MF/FW · wind
+id = "c02028980"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 257, technique = 252, pressure = 193, physical = 181, intelligence = 221, agility = 180, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engrenagem vaporosa[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]湯気の歯車[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]蒸汽齿轮[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]蒸汽齒輪[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028980"
+head = "_face/02_IE2/c02028980/c02028980.g4tx"
+hair = "#685B6D"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150030"  # Riza Nagivar
-moves = [
-  { move = 0xCA30B441, level = 13 },                        # Thundertaker
-  { move = 0xC8760A18, level = 20 },                        # Falling Planet
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
-]
+id = "riza_nagivar"  # Riza Nagivar
+
+[edit.moves]
+whs02210 = 13  # Thundertaker
+whs02110 = 20  # Falling Planet
+who00200 = 30  # Heaven's Time
+whs01710 = 30  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xCD75F1EB  # FW/MF · wind
+id = "c11150030"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 323, control = 250, technique = 246, pressure = 196, physical = 204, intelligence = 219, agility = 173, freedom = 221 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Trovão no Olimpo[C]\\nPor cada colega «Divino» 
 description.ja = "[CPASSIVE01]オリンポスの雷鳴[C]\\nピッチ上の「神」の味方1人につき：\\n[CR]天地雷鳴[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]奥林匹斯之雷[C]\\n场上每有1名「神圣」的队友：[CR]天地雷鸣[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]奧林匹斯之雷[C]\\n場上每有1名「神聖」的隊友：[CR]天地雷鳴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150030"
+head = "_face/11_VICTORY/c11150030/c11150030.g4tx"
+hair = "#397B9D"
+face = "#FFDCC9"
+iris = "#4E54AA"
+skin = "#FFDCC9"

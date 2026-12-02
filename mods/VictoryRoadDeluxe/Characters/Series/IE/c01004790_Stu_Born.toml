@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004790"  # Stu Born
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0xA6D711A6, level = 37 },                        # Full Power Shield
-  { move = 0xECD991E4, level = 47 },                        # The Stinger
-  { move = 0xF64674CB, level = 67 },                        # Fist of Justice
-]
+id = "stu_born"  # Stu Born
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00120 = 37  # Full Power Shield
+whk00650 = 47  # The Stinger
+whk00440 = 67  # Fist of Justice
 
 [[edit.cards]]
-id = 0x72A1C4F8  # GK/DF · fire
+id = "c01004790"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 196, technique = 157, pressure = 189, physical = 235, intelligence = 159, agility = 235, freedom = 351 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha firme[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]堅固な城壁[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳固城墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩固城牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004790"
+head = "_face/01_IE1/c01004790/c01004790.g4tx"
+hair = "#CC8277"
+face = "#E7B06F"
+iris = "#917D90"
+skin = "#E7B06F"

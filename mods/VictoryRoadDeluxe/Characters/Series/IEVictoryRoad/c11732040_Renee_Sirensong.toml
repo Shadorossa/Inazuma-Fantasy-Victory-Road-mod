@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732040"  # Renee Sirensong
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "renee_sirensong"  # Renee Sirensong
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd01110 = 30  # Acrobotics
+whs01140 = 30  # Paladin Strike
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x7124B91A  # FW/DF · mountain
+id = "c11732040"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Muro de Sopranos[C]\\nCom uma colega feminina em c
 description.ja = "[CPASSIVE01]ソプラノの壁[C]\\n女性の味方がピッチにいる間：\\n[CR]ザ・ウォール[C]と[CR]アトランティスウォール[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]女高音之墙[C]\\n场上有女性队友时：\\n[CR]大岩壁[C]和[CR]亚特兰蒂斯之壁[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]女高音之牆[C]\\n場上有女性隊友時：\\n[CR]大岩壁[C]和[CR]亞特蘭提斯之壁[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732040"
+head = "_face/11_VICTORY/c11732040/c11732040.g4tx"
+hair = "#90795A"
+face = "#F2C5A6"
+iris = "#5BA79A"
+skin = "#F2C5A6"

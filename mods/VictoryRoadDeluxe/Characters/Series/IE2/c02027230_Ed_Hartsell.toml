@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027230"  # Ed Hartsell
-moves = [
-  { move = 0x5643C944, level = 12 },                        # Killer Slide
-  { move = 0x259F08C6, level = 19 },                        # Whirlwind Twister
-  { move = 0x427719AC, level = 28 },                        # Gale Dash
-  { move = 0xB5B7108F, level = 37 },                        # Shadow Stitch
-]
+id = "ed_hartsell"  # Ed Hartsell
+
+[edit.moves]
+whd00020 = 12  # Killer Slide
+who00030 = 19  # Whirlwind Twister
+who00270 = 28  # Gale Dash
+whd00090 = 37  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xD718088A  # DF/MF · wind
+id = "c02027230"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fecho da corrente[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]流れの締め[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]激流收尾[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]激流收尾[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027230"
+head = "_face/02_IE2/c02027230/c02027230.g4tx"
+hair = "#5E8023"
+face = "#D69F5D"
+iris = "#000000"
+skin = "#D69F5D"

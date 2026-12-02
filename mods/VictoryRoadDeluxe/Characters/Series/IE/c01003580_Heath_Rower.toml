@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003580"  # Heath Rower
-moves = [
-  { move = 0x5049A011, level = 10 },                        # Spinning Shot
-  { move = 0x7B64F3D2, level = 20 },                        # Hawk Shot
-  { move = 0xAA67E325, level = 36 },                        # Desert Blast
-  { move = 0x7207C577, level = 58 },                        # Boost Glider
-]
+id = "heath_rower"  # Heath Rower
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+whs00100 = 20  # Hawk Shot
+whd00580 = 36  # Desert Blast
+who00150 = 58  # Boost Glider
 
 [[edit.cards]]
-id = 0xF5E9196E  # MF/DF · wind
+id = "c01003580"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 244, technique = 232, pressure = 193, physical = 167, intelligence = 211, agility = 180, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo ágil[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]俊敏な計算[C]\\n味方のデュエル勝利時：テンション消費[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷计算[C]\\n队友赢得对决时：气势消耗[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷計算[C]\\n隊友贏得對決時：氣勢消耗[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003580"
+head = "_face/01_IE1/c01003580/c01003580.g4tx"
+hair = "#C1706C"
+face = "#E7B06F"
+iris = "#947C44"
+skin = "#E7B06F"

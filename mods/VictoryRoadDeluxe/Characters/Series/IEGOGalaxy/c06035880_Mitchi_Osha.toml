@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035880"  # Mitchi Osha
-moves = [
-  { move = 0x13D845C9, level = 24 },                        # Samba Strike
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-  { move = 0x54C4DCA3, level = 40 },                        # Butterfly Trance
-  { move = 0x00AF8010, level = 54 },                        # Splitting Hares
-]
+id = "mitchi_osha"  # Mitchi Osha
+
+[edit.moves]
+whs01090 = 24  # Samba Strike
+whs01290 = 30  # Slingshot
+whs00730 = 40  # Butterfly Trance
+whs02190 = 54  # Splitting Hares
 
 [[edit.cards]]
-id = 0x5A5D91BF  # DF/FW · mountain
+id = "c06035880"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]山の城壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之城墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之城牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035880"
+head = "_face/06_GO3/c06035880/c06035880.g4tx"
+hair = "#9996A9"
+face = "#F7E2F5"
+iris = "#744082"
+skin = "#F6E1F5"

@@ -1,6 +1,6 @@
 -- vrfw_list_panel_menu: the list panel screen (its [[VRFW.MenuScreen]] in Interface/Menus/list_panel/menu.toml;
 -- docs/framework/list-panel.md). A small centred panel of the rows the opening menu set (VRFW.list_panel.show,
--- Framework/Scripts/list_panel.lua), the marked row ticked; Up / Down move, Accept picks, Back leaves with no pick. Rows in groups: a header row is a group's title (no plate, never
+-- Interface/MenuEngine/Scripts/list_panel.lua), the marked row ticked; Up / Down move, Accept picks, Back leaves with no pick. Rows in groups: a header row is a group's title (no plate, never
 -- focused nor picked), a ticked row carries a tick of its own and a note is a text at a row's right (a count). Layout,
 -- sounds and names: VRFW's options.toml [config.list_panel]; pictures: the screen art roles of the screen the header
 -- names.

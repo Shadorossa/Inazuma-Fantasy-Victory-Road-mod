@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210290"  # Niana Cooke
-moves = [
-  { move = 0x19BA3BFC, level = 13 },                        # Dance on Air
-  { move = 0x24E5068E, level = 20 },                        # Fractal Repeller
-  { move = 0x0D0B77EA, level = 30 },                        # Floral Fiesta
-  { move = 0x19B4B151, level = 30 },                        # Great Blaster
-]
+
+[edit.moves]
+who00810 = 13  # Dance on Air
+whd00970 = 20  # Fractal Repeller
+whd01090 = 30  # Floral Fiesta
+whs02180 = 30  # Great Blaster
 
 [[edit.cards]]
-id = 0x470A1961  # DF/FW · mountain
+id = "c11210290"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 184, technique = 184, pressure = 236, physical = 278, intelligence = 269, agility = 201, freedom = 247 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Despensa do ginásio[C]\\nFísico [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]体育館の食料庫[C]\\n山属性のDFの味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]体育馆储藏室[C]\\n所有山属性的后卫的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]體育館儲藏室[C]\\n所有山屬性的後衛的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210290"
+head = "_face/11_VICTORY/c11210290/c11210290.g4tx"
+hair = "#885856"
+face = "#EFA276"
+iris = "#FB0AB0"
+skin = "#EFA276"

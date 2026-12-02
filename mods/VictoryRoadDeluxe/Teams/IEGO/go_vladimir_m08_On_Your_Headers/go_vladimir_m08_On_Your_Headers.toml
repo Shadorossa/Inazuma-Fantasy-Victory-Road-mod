@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Fashionistas (go_06, 3DS team C5D44671; template tm_cro_legend_GO1_01)
+[[add]]
+based_on = "tm_cro_legend_GO1_01"
+level = 69
+series = "GO1"
+kit = "rhythm_kit"  # Rhythm Kit: the closest Victory Road kit to the original Music Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "On Your Headers", es = "Fashionistas", ja = "ヘッドウェアーズ" }
+short = { all = "On Your Headers", es = "Fashionistas", ja = "ヘッドウェアーズ" }
+emblem = "VictoryRoadDeluxe.go_vladimir_m08"
+
+[[add.member]]
+player = "c04014540"  # Sylvester Tung
+number = 1
+moves = { whk00830 = 1, whk00740 = 1, whk00790 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04013900"  # Gen Tillmann
+number = 2
+moves = { whk00810 = 1, whd00740 = 1, whd00850 = 1 }
+
+[[add.member]]
+player = "c04011000"  # Rhonda House
+number = 3
+moves = { who00700 = 1, who00680 = 1, whd00740 = 1 }
+
+[[add.member]]
+player = "c04014360"  # Jon Gleur
+number = 4
+moves = { whd00890 = 1, whd00720 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04014510"  # Dave Dreem
+number = 5
+moves = { whd00890 = 1, whd00720 = 1, whd00240 = 1 }
+
+[[add.member]]
+player = "c04011740"  # Ken Dough
+number = 6
+moves = { whs01640 = 1, whk00740 = 1, who00840 = 1 }
+
+[[add.member]]
+player = "c04010360"  # Harriet Bunne
+number = 7
+moves = { whs01610 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04014020"  # Drummond Bays
+number = 8
+moves = { whs01640 = 1 }
+
+[[add.member]]
+player = "c04011020"  # Ken Haddow
+number = 9
+moves = { whs01520 = 1, whs01490 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c04011930"  # Bolt Cagey
+number = 10
+moves = { whs01610 = 1, who00710 = 1, whs01490 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c04010650"  # Snap Breakwater
+number = 11
+moves = { who00680 = 1, who00760 = 1, whs01650 = 1 }
+
+[[add.member]]
+player = "c04012410"  # Nuno Vertigo
+number = 12
+moves = { who00670 = 1, whk00830 = 1, whk00740 = 1 }
+
+[[add.member]]
+player = "c04011570"  # Gus Tronom
+number = 13
+moves = { who00710 = 1, whd00770 = 1, whd00720 = 1 }
+
+[[add.member]]
+player = "c04014670"  # Boo Fonte
+number = 14
+moves = { who00760 = 1, who00040 = 1 }
+
+[[add.member]]
+player = "c04014160"  # Dan Bannerman
+number = 15
+moves = { who00710 = 1, whd00770 = 1, who00700 = 1, whd00740 = 1 }
+
+[[add.member]]
+player = "c04014300"  # Virgil Ante
+number = 16
+moves = { whd00720 = 1, whd00240 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_vladimir_m08"
+card_moves = 4

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005320"  # Spike Thorne
-moves = [
-  { move = 0x19025F83, level = 10 },                        # Quick Draw
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x31ABD82E, level = 40 },                        # Circus Block
-  { move = 0x427719AC, level = 55 },                        # Gale Dash
-]
+id = "spike_thorne"  # Spike Thorne
+
+[edit.moves]
+whd00050 = 10  # Quick Draw
+who00320 = 21  # Bubble Gum
+whd00260 = 40  # Circus Block
+who00270 = 55  # Gale Dash
 
 [[edit.cards]]
-id = 0x2EE0D28A  # DF/MF · forest
+id = "c01005320"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião aguerrido[C]\\nAo ganhar um duelo: poder 
 description.ja = "[CPASSIVE01]歴戦の要塞[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战堡垒[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰堡壘[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005320"
+head = "_face/01_IE1/c01005320/c01005320.g4tx"
+hair = "#CF7726"
+face = "#E7AF72"
+iris = "#56A06B"
+skin = "#E7AF72"

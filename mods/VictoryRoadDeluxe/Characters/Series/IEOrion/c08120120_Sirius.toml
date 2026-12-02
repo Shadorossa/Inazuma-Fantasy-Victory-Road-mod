@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120120"  # Sirius
-moves = [
-  { move = 0x29728358, level = 13 },                        # Planet Shield
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-]
+id = "sirius"  # Sirius
+
+[edit.moves]
+whd00370 = 13  # Planet Shield
+who00790 = 20  # Criss-Cross
+whd00970 = 30  # Fractal Repeller
+whd00300 = 38  # Gravitation
 
 [[edit.cards]]
-id = 0x3EBE33C0  # DF/FW · fire
+id = "c08120120"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrela mais brilhante[C]\\nPoder de [CPASSIVE01]b
 description.ja = "[CPASSIVE01]最も輝く星[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最亮之星[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最亮之星[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120120"
+head = "_face/08_ORION/c08120120/c08120120.g4tx"
+hair = "#F5F5F5"
+face = "#FDC7A1"
+iris = "#B58879"
+skin = "#FDC7A1"

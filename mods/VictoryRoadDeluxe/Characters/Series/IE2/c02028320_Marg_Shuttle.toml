@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028320"  # Marg Shuttle
-moves = [
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x7B64F3D2, level = 35 },                        # Hawk Shot
-  { move = 0x6ADE9E01, level = 40 },                        # Illusory Ball
-  { move = 0xB5B7108F, level = 46 },                        # Shadow Stitch
-]
+id = "marg_shuttle"  # Marg Shuttle
+
+[edit.moves]
+who00300 = 20  # Double Touch
+whs00100 = 35  # Hawk Shot
+who00040 = 40  # Illusory Ball
+whd00090 = 46  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x97A243AA  # MF/DF · fire
+id = "c02028320"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 240, technique = 236, pressure = 181, physical = 192, intelligence = 208, agility = 171, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulso vulcânico[C]\\nQuando um colega da sua pró
 description.ja = "[CPASSIVE01]火山の鼓動[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火山脉动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火山脈動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028320"
+head = "_face/02_IE2/c02028320/c02028320.g4tx"
+hair = "#716C68"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFDEAD"

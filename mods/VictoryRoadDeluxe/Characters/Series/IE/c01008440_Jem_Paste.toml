@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008440"  # Jem Paste
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0xA6D711A6, level = 39 },                        # Full Power Shield
-  { move = 0xA553C5C8, level = 55 },                        # Clone Block
-]
+id = "jem_paste"  # Jem Paste
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00020 = 15  # Power Shield
+whk00120 = 39  # Full Power Shield
+whk00320 = 55  # Clone Block
 
 [[edit.cards]]
-id = 0x8F9FBB54  # GK/DF · forest
+id = "c01008440"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza desperta da floresta[C]\\nSe estiver a p
 description.ja = "[CPASSIVE01]森の目覚めた要塞[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]森之清醒要塞[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]森之清醒要塞[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008440"
+head = "_face/01_IE1/c01008440/c01008440.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

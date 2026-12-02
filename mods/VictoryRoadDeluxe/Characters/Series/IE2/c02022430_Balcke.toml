@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022430"  # Balcke
-moves = [
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x2296A01A, level = 1 },                         # Southern Cross
-  { move = 0x29728358, level = 45 },                        # Planet Shield
-  { move = 0xD9477198, level = 60 },                        # Emperor Penguin X
-]
+id = "balcke"  # Balcke
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+who00430 = 1  # Southern Cross
+whd00370 = 45  # Planet Shield
+whs01310 = 60  # Emperor Penguin X
 
 [[edit.cards]]
-id = 0xE44B840A  # DF/MF · fire
+id = "c02022430"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 193, technique = 203, pressure = 236, physical = 246, intelligence = 282, agility = 197, freedom = 255 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Triplo impulso abrasador[C]\\nPoder das supertécn
 description.ja = "[CPASSIVE01]灼熱のトリプルブースト[C]\\n[CPASSIVE01]プロミネンス[C]の味方全員の[CPASSIVE01]ツインブースト[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]灼热三重推进[C]\\n所有[CPASSIVE01]太阳火焰[C]的队友的[CPASSIVE01]双重推进[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱三重推進[C]\\n所有[CPASSIVE01]太陽火焰[C]的隊友的[CPASSIVE01]雙重噴射[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022430"
+head = "_face/02_IE2/c02022430/c02022430.g4tx"
+hair = "#492C10"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

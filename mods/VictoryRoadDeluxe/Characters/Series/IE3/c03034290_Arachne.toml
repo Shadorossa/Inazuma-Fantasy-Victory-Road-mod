@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03034290"  # Arachne
-moves = [
-  { move = 0x7748D3F2, level = 1 },                         # Devil Ball
-  { move = 0x2C3D95DD, level = 1 },                         # Sleeping Dust
-  { move = 0x06D2AC29, level = 59 },                        # Diabolical Cut
-  { move = 0xEAB3792D, level = 72 },                        # Grand Fire
-]
+
+[edit.moves]
+who00650 = 1  # Devil Ball
+whd00470 = 1  # Sleeping Dust
+whd00540 = 59  # Diabolical Cut
+whs01230 = 72  # Grand Fire
 
 [[edit.cards]]
-id = 0xA4556DEA  # MF/DF · fire
+id = "c03034290"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 317, control = 223, technique = 212, pressure = 132, physical = 207, intelligence = 161, agility = 186, freedom = 371 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fios que tecem passes[C]\\nControlo [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]パスを紡ぐ糸[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]编织传球的丝线[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]編織傳球的絲線[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034290"
+head = "_face/03_IE3/c03034290/c03034290.g4tx"
+hair = "#216A3F"
+face = "#C9966B"
+iris = "#945894"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026390"  # Connor Seuer
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0xDCF43422, level = 29 },                        # Aurora Dribble
-  { move = 0xB4757AB8, level = 37 },                        # Divine Stamp
-  { move = 0x71831119, level = 53 },                        # Foul Offence 2
-]
+id = "connor_seuer"  # Connor Seuer
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+who00290 = 29  # Aurora Dribble
+whd00190 = 37  # Divine Stamp
+who00350 = 53  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x9489ED52  # MF/DF · fire
+id = "c02026390"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 258, technique = 275, pressure = 205, physical = 171, intelligence = 252, agility = 182, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso do capitão[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]キャプテンの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026390"
+head = "_face/02_IE2/c02026390/c02026390.g4tx"
+hair = "#3F6472"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

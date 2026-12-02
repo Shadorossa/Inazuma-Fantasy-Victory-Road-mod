@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150040"  # Orisa Namir
-moves = [
-  { move = 0x41F3CDC2, level = 13 },                        # Scorching Tackle
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x0AC37488, level = 30 },                        # Heavenly Drive
-  { move = 0xC16279D1, level = 30 },                        # Field of Force
-]
+id = "orisa_namir"  # Orisa Namir
+
+[edit.moves]
+who00070 = 13  # Scorching Tackle
+who00220 = 20  # Dash Storm
+whs01080 = 30  # Heavenly Drive
+who00480 = 30  # Field of Force
 
 [[edit.cards]]
-id = 0x8234672C  # MF/DF · fire
+id = "c11150040"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 247, technique = 269, pressure = 193, physical = 203, intelligence = 238, agility = 177, freedom = 228 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Corrida do Olimpo[C]\\nAo fazer um sprint:\\npoder
 description.ja = "[CPASSIVE01]オリンポスの疾走[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]奥林匹斯竞跑[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]奧林匹斯競跑[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150040"
+head = "_face/11_VICTORY/c11150040/c11150040.g4tx"
+hair = "#225D61"
+face = "#F2C5A6"
+iris = "#97E7AA"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010110"  # Tim Crochett
-moves = [
-  { move = 0x039DBAAC, level = 16 },                        # Land of Ice
-  { move = 0xB5B7108F, level = 32 },                        # Shadow Stitch
-  { move = 0xB13A6C3D, level = 39 },                        # Zigzag Flame
-  { move = 0x2B343D01, level = 49 },                        # Cyclone
-]
+id = "tim_crochett"  # Tim Crochett
+
+[edit.moves]
+whd00240 = 16  # Land of Ice
+whd00090 = 32  # Shadow Stitch
+whd00690 = 39  # Zigzag Flame
+whd00070 = 49  # Cyclone
 
 [[edit.cards]]
-id = 0x0CF78CA5  # DF/MF · wind
+id = "c01010110"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 193, technique = 189, pressure = 254, physical = 247, intelligence = 281, agility = 213, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrolho férreo[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄の閂[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门闩[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門閂[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010110"
+head = "_face/01_IE1/c01010110/c01010110.g4tx"
+hair = "#605168"
+face = "#C3965D"
+iris = "#000000"
+skin = "#C3965D"

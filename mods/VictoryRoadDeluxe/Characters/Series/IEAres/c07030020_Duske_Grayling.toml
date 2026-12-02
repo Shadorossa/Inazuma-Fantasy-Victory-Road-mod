@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07030020"  # Duske Grayling
 birthday = { month = 2, day = 10 }
-moves = [
-  { move = 0x7CCC712C, level = 13 },                        # Lunar Eclipse
-  { move = 0x65D7406D, level = 20 },                        # Grabber Arm
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0x9B3048AB, level = 38 },                        # Shadow Catch
-]
+
+[edit.moves]
+whk01460 = 13  # Lunar Eclipse
+whk01470 = 20  # Grabber Arm
+whk00040 = 30  # Shot Pocket
+whk00800 = 38  # Shadow Catch
 
 [[edit.cards]]
-id = 0x3F08D30B  # GK/MF · forest
+id = "c07030020"  # GK/MF · forest
 growth = "normal"
 stats = { kick = 216, control = 213, technique = 208, pressure = 255, physical = 211, intelligence = 254, agility = 251, freedom = 313 }
 cells = { rogue_rarity = 4 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eclipse lunar[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]月食[C]\\nピッチ上の[CPASSIVE01]王帝月ノ宮中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]月食[C]\\n场上每有1名[CPASSIVE01]王帝月之宫[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]月食[C]\\n場上每有1名[CPASSIVE01]王帝月之宮[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030020"
+head = "_face/07_ARES/c07030020/c07030020.g4tx"
+hair = "#A5937B"
+face = "#FDC7A1"
+iris = "#6B6E7F"
+skin = "#FDC7A1"

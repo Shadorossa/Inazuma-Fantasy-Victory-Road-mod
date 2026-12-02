@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012140"  # Bill Sye
-moves = [
-  { move = 0x62BE692D, level = 19 },                        # Whirlwind Force
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0xA0BDF96F, level = 55 },                        # Ballista Barrage
-  { move = 0xB0BC314A, level = 57 },                        # Spin Meister
-]
+id = "bill_sye"  # Bill Sye
+
+[edit.moves]
+whd00500 = 19  # Whirlwind Force
+whd00240 = 25  # Land of Ice
+whs01540 = 55  # Ballista Barrage
+whs01950 = 57  # Spin Meister
 
 [[edit.cards]]
-id = 0x89B19FCC  # DF/FW · wind
+id = "c04012140"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 196, technique = 217, pressure = 277, physical = 215, intelligence = 315, agility = 209, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Especialista em Zéfiro[C]\\nNas bolas paradas da 
 description.ja = "[CPASSIVE01]ゼファーのスペシャリスト[C]\\n自チームのセットプレー：[CR]マッハウィンド[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]和风之专家[C]\\n己方定位球时：[CR]马赫疾风[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]和風之專家[C]\\n己方定位球時：[CR]馬赫暴風[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012140"
+head = "_face/04_GO1/c04012140/c04012140.g4tx"
+hair = "#48374B"
+face = "#F7E5CB"
+iris = "#838193"
+skin = "#F6E5CB"

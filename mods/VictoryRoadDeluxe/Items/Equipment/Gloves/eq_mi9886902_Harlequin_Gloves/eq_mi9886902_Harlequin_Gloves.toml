@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 5D406575 リフレクトグローブ, GO/Chrono Stone/Galaxy
+id = "harlequin_gloves"
+base = "eq_mi0102101"
+category = "gloves"
+icon_key = "eq_mi9886902"
+icon_png = "eq_mi9886902_Harlequin_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes arlequín"
+name.en = "Harlequin gloves"
+name.fr = "Gants miroir"
+name.de = "Harlekinhandschuhe"
+name.it = "Guanti miracolosi"
+name.pt = "Luvas Arlequim"
+name.ja = "リフレクトグローブ"
+name.zh_hans = "反射手套"
+name.zh_hant = "反射手套"
+description.es = "Estos guantes reflejan los disparos como\nsi fueran espejos. Ideales para despejes."
+description.en = "These gloves will reflect shots as easily\nas a mirror. For the punch-happy goalie."
+description.fr = "Très résistants, ces gants sont parfaits\npour les arrêts du poing."
+description.de = "Strahlende Farben machen jeden\nFausteinsatz zum Spektakel!"
+description.it = "Guanti molto resistenti, ideali per il por-\ntiere che è solito respingere con i pugni."
+description.pt = "Estas luvas refletem os remates tão bem\ncomo um espelho. Para o guarda-redes de punhos."
+description.ja = "鏡のようにシュートを弾き返す。\nパンチングが得意なキーパー向け。"
+description.zh_hans = "像镜子般反弹射门的手套，\n适合爱用拳击球的守门员。"
+description.zh_hant = "像鏡子般反彈射門的手套，\n適合愛用拳擊球的守門員。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0.5286
+pressure = 0.2571
+physical = 0.2143
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.harlequin_gloves"
+costs = [{ currency = "tk_vi000002", count = 3 }, { currency = "tk_vi000003", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.harlequin_gloves"
+price = 3
+currency = "tk_bb000001"

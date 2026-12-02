@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008450"  # Mike Creasewell
-moves = [
-  { move = 0x3C843987, level = 12 },                        # Flurry Dash
-  { move = 0x4AD6453E, level = 28 },                        # Back Tornado
-  { move = 0x74CC079C, level = 39 },                        # Big Fan
-  { move = 0x0597D3F9, level = 48 },                        # Dragon Tornado
-]
+id = "mike_creasewell"  # Mike Creasewell
+
+[edit.moves]
+who00020 = 12  # Flurry Dash
+whs00320 = 28  # Back Tornado
+who00450 = 39  # Big Fan
+whs00350 = 48  # Dragon Tornado
 
 [[edit.cards]]
-id = 0x96848A15  # MF/FW · wind
+id = "c01008450"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso tenaz[C]\\nA cada 60 s: tensão da sua equ
 description.ja = "[CPASSIVE01]粘り強い推進力[C]\\n60秒ごと：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]顽强推进力[C]\\n每60秒：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]頑強推進力[C]\\n每60秒：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008450"
+head = "_face/01_IE1/c01008450/c01008450.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

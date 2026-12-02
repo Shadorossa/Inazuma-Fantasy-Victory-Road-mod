@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025300"  # Carrie O'Kea
-moves = [
-  { move = 0x33ED6677, level = 16 },                        # Doppelganger
-  { move = 0x039DBAAC, level = 30 },                        # Land of Ice
-  { move = 0x6DD736DD, level = 41 },                        # Ribbon Shower
-  { move = 0x47380F29, level = 54 },                        # Echo Ball
-]
+id = "carrie_o_kea"  # Carrie O'Kea
+
+[edit.moves]
+whd00160 = 16  # Doppelganger
+whd00240 = 30  # Land of Ice
+who00440 = 41  # Ribbon Shower
+who00570 = 54  # Echo Ball
 
 [[edit.cards]]
-id = 0x57FEF9F5  # DF/MF · forest
+id = "c02025300"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 207, technique = 194, pressure = 193, physical = 219, intelligence = 231, agility = 176, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guarda de folhagem[C]\\nQuando um adversário «Ca
 description.ja = "[CPASSIVE01]落ち葉の守り[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]落叶守卫[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]落葉守衛[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025300"
+head = "_face/02_IE2/c02025300/c02025300.g4tx"
+hair = "#9F401A"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

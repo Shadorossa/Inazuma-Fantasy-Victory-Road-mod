@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000560"  # Roman Ballista
-moves = [
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x39CB2F02, level = 35 },                        # Dragster
-  { move = 0x9EA7BBCD, level = 35 },                        # Magmire
-  { move = 0x8A52C09B, level = 40 },                        # Doomsword Slash
-]
+id = "roman_ballista"  # Roman Ballista
+
+[edit.moves]
+who00700 = 19  # Grand Slam
+who00720 = 35  # Dragster
+who01230 = 35  # Magmire
+whs01470 = 40  # Doomsword Slash
 
 [[edit.cards]]
-id = 0x2BE7B4A9  # MF/FW · fire
+id = "c04000560"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 302, technique = 188, pressure = 201, physical = 158, intelligence = 277, agility = 144, freedom = 213 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Besta em chamas[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]炎の弩[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]燃烧之弩[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]燃燒之弩[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000560"
+head = "_face/04_GO1/c04000560/c04000560.g4tx"
+hair = "#9B3F4F"
+face = "#DBC6A9"
+iris = "#CB7657"
+skin = "#DBC6A9"

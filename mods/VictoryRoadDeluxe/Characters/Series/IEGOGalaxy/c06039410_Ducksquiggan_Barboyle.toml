@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039410"  # Ducksquiggan Barboyle
-moves = [
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xEE3E059F, level = 30 },                        # Celestial Smash
-  { move = 0xB2085681, level = 50 },                        # Volcanic Rock
-]
+
+[edit.moves]
+whs00030 = 20  # Fire Tornado
+who00800 = 20  # Ball Lightning
+whs01430 = 30  # Celestial Smash
+whs02540 = 50  # Volcanic Rock
 
 [[edit.cards]]
-id = 0xC8536C2A  # FW/MF · fire
+id = "c06039410"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 266, technique = 216, pressure = 198, physical = 192, intelligence = 224, agility = 186, freedom = 231 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Remate da chama[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]炎のシュート[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰射门[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰射門[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039410"
+head = "_face/06_GO3/c06039410/c06039410.g4tx"
+hair = "#629E92"
+face = "#D9D9D9"
+iris = "#000000"
+skin = "#9DA2A8"

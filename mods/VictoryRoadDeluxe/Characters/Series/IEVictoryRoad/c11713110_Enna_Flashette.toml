@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713110"  # Enna Flashette
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "enna_flashette"  # Enna Flashette
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whk00470 = 20  # Majin the Hand
+whk00600 = 30  # Giant Spider
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0xCFED136D  # GK/MF · forest
+id = "c11713110"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Final de cortar a respiração[C]\\nPor cada aliad
 description.ja = "[CPASSIVE01]心臓に悪い決勝[C]\\nピッチ上の[CPASSIVE01]クイズ研究会[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]惊心动魄的决胜[C]\\n场上每有1名[CPASSIVE01]谜题研究会[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]驚心動魄的決勝[C]\\n場上每有1名[CPASSIVE01]益智問答研究會[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713110"
+head = "_face/11_VICTORY/c11713110/c11713110.g4tx"
+hair = "#556153"
+face = "#F2C5A6"
+iris = "#575594"
+skin = "#F2C5A6"

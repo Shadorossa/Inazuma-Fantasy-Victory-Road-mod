@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003680"  # Chunk Gorman
-moves = [
-  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
-  { move = 0xAC6D8A70, level = 22 },                        # Rainbow Arc
-  { move = 0xDD365E15, level = 28 },                        # Mole Shuffle
-  { move = 0x68982058, level = 42 },                        # Armadillo Circus
-]
+id = "chunk_gorman"  # Chunk Gorman
+
+[edit.moves]
+whs00360 = 12  # Dirt Ball
+whs00490 = 22  # Rainbow Arc
+who00390 = 28  # Mole Shuffle
+who00340 = 42  # Armadillo Circus
 
 [[edit.cards]]
-id = 0xF7AFA737  # FW/MF · mountain
+id = "c01003680"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 259, technique = 235, pressure = 213, physical = 166, intelligence = 217, agility = 189, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização audaz[C]\\nSe estiver a perder: cust
 description.ja = "[CPASSIVE01]大胆なフィニッシュ[C]\\nビハインド中：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]大胆终结[C]\\n落后时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]大膽終結[C]\\n落後時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003680"
+head = "_face/01_IE1/c01003680/c01003680.g4tx"
+hair = "#80511B"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

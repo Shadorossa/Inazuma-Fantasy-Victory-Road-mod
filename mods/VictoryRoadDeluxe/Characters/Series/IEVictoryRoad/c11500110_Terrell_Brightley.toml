@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500110"  # Terrell Brightley
-moves = [
-  { move = 0x245D62F1, level = 13 },                        # Attack Scan
-  { move = 0x5E233E68, level = 30 },                        # Super Elastico
-  { move = 0x07D16DA0, level = 30 },                        # Inazuma-1
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
+id = "terrell_brightley"  # Terrell Brightley
+
+[edit.moves]
+who00130 = 13  # Attack Scan
+who00560 = 30  # Super Elastico
+whs00050 = 30  # Inazuma-1
+whs00910 = 38  # Megaton Head
 
 [[edit.cards]]
-id = 0xADF03438  # DF/MF · mountain
+id = "c11500110"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cabeça de scanner[C]\\nQuando um colega «Cérebr
 description.ja = "[CPASSIVE01]スキャナー頭脳[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]扫描头脑[C]\\n「智将」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]掃描頭腦[C]\\n「智將」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500110"
+head = "_face/11_VICTORY/c11500110/c11500110.g4tx"
+hair = "#ACACAC"
+face = "#F8BD9B"
+iris = "#212F32"
+skin = "#F8BD9B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031130"  # Pardo Berillo
-moves = [
-  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x087999EE, level = 44 },                        # Heel Drop
-]
+id = "pardo_berillo"  # Pardo Berillo
+
+[edit.moves]
+whs00190 = 1  # Spiral Shot
+whd00180 = 20  # Harvest
+who00600 = 30  # Foul Offence 3
+who00500 = 44  # Heel Drop
 
 [[edit.cards]]
-id = 0x6B22CB0B  # DF/MF · forest
+id = "c03031130"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 89, control = 193, technique = 178, pressure = 213, physical = 273, intelligence = 235, agility = 227, freedom = 309 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Berilo do contra-ataque[C]\\nPor cada adversário 
 description.ja = "[CPASSIVE01]反撃のベリル[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]反击绿柱石[C]\\n场上每有1名「射手」的对手：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]反擊綠柱石[C]\\n場上每有1名「射手」的對手：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031130"
+head = "_face/03_IE3/c03031130/c03031130.g4tx"
+hair = "#3E665E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

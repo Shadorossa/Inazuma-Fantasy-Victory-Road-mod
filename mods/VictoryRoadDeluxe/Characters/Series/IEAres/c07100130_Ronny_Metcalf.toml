@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100130"  # Ronny Metcalf
+id = "ronny_metcalf"  # Ronny Metcalf
 birthday = { month = 2, day = 11 }
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x10A0C298, level = 20 },                        # Warp Drive
-  { move = 0x60397CCA, level = 30 },                        # Cross Drive
-  { move = 0x7C6D5B0E, level = 38 },                        # Astro Break
-]
 VRFW.MoveGrades = [
   { Move = 0x029E7B25, Grade = 1 },                         # Gaia Break
 ]
 
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00410 = 20  # Warp Drive
+whs00210 = 30  # Cross Drive
+whs00500 = 38  # Astro Break
+
 [[edit.cards]]
-id = 0xAB2D2108  # MF/FW · wind
+id = "c07100130"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Corrida tripla[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]トリプルラン[C]\\nピッチ上の[CPASSIVE01]永世学園[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]三重奔袭[C]\\n场上每有1名[CPASSIVE01]永世[C]的队友：移动速度[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]三重奔襲[C]\\n場上每有1名[CPASSIVE01]永世[C]的隊友：移動速度[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100130"
+head = "_face/07_ARES/c07100130/c07100130.g4tx"
+hair = "#5A539D"
+face = "#ECB890"
+iris = "#8B580F"
+skin = "#ECB890"

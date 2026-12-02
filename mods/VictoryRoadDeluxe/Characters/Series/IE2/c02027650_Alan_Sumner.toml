@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027650"  # Alan Sumner
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0x60F8D774, level = 1 },                         # Gravestone
-  { move = 0x37A1B17B, level = 46 },                        # Fire Rooster
-  { move = 0x637C031A, level = 63 },                        # No Escape
-]
+id = "alan_sumner"  # Alan Sumner
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+whd00600 = 1  # Gravestone
+whs00370 = 46  # Fire Rooster
+whd00400 = 63  # No Escape
 
 [[edit.cards]]
-id = 0x864B07D0  # DF/MF · mountain
+id = "c02027650"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 140, control = 219, technique = 170, pressure = 278, physical = 275, intelligence = 336, agility = 211, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Verão magnífico[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]華麗なる夏[C]\\nピッチ上の[CPASSIVE01]華麗なる四人[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]华丽之夏[C]\\n场上每有1名[CPASSIVE01]华丽四人组[C]的队友：体格[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]華麗之夏[C]\\n場上每有1名[CPASSIVE01]華麗四人組[C]的隊友：體格[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027650"
+head = "_face/02_IE2/c02027650/c02027650.g4tx"
+hair = "#68442E"
+face = "#F1B67B"
+iris = "#404E5A"
+skin = "#F1B67B"

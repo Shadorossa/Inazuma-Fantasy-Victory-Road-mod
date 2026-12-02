@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012050"  # Spacey Flipper
-moves = [
-  { move = 0xE4849E49, level = 6 },                         # Wild Dunk
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0x58B5859E, level = 25 },                        # Whip Crack
-  { move = 0x04F493EC, level = 54 },                        # Dragon Rage Dunk
-]
+id = "spacey_flipper"  # Spacey Flipper
+
+[edit.moves]
+whk01180 = 6  # Wild Dunk
+whk00990 = 13  # Stomper Stopper
+whk00780 = 25  # Whip Crack
+whk01330 = 54  # Dragon Rage Dunk
 
 [[edit.cards]]
-id = 0x9168C4BA  # GK/MF · forest
+id = "c04012050"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 203, technique = 267, pressure = 186, physical = 282, intelligence = 167, agility = 216, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012050"
+head = "_face/04_GO1/c04012050/c04012050.g4tx"
+hair = "#697F93"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707060"  # Erina Haberdash
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "erina_haberdash"  # Erina Haberdash
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+who01060 = 20  # Easy Breezy Kid
+who00220 = 30  # Dash Storm
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x336C517A  # MF/DF · wind
+id = "c11707060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Lâmina Afiada[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]研ぎ澄まされた刃[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]磨利之刃[C]\\n场上每有1名风属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]磨利之刃[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707060"
+head = "_face/11_VICTORY/c11707060/c11707060.g4tx"
+hair = "#505694"
+face = "#FED5B9"
+iris = "#554842"
+skin = "#FDD5B9"

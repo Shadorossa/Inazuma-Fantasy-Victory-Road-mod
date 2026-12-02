@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220340"  # Menox Kessler
-moves = [
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0xC8760A18, level = 20 },                        # Falling Planet
-  { move = 0xD0AF516E, level = 30 },                        # Asteride
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+who01070 = 13  # Decoy Deploy
+whs02110 = 20  # Falling Planet
+whs02000 = 30  # Asteride
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0xB4C677CB  # FW/DF · forest
+id = "c11220340"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 243, technique = 236, pressure = 193, physical = 205, intelligence = 205, agility = 186, freedom = 238 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Armadilha no Telhado do Céu[C]\\nQuando um aliado
 description.ja = "[CPASSIVE01]天空の屋根の罠[C]\\n[CPASSIVE01]デストロイヤーズ[C]の味方のボール奪取時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]天穹之顶的陷阱[C]\\n[CPASSIVE01]毁灭者[C]的队友抢断成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]天穹之頂的陷阱[C]\\n[CPASSIVE01]毀滅者[C]的隊友搶斷成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220340"
+head = "_face/11_VICTORY/c11220340/c11220340.g4tx"
+hair = "#516B6A"
+face = "#F6C9A0"
+iris = "#D7007B"
+skin = "#F6C9A0"

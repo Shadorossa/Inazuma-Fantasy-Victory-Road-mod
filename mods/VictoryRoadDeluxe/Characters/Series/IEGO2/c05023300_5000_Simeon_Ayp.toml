@@ -1,16 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023300_5000"  # Simeon Ayp
-moves = [
-  { move = 0xF806D6C3, level = 12 },                        # Shell Burst
-  { move = 0xF94FAAA7, level = 23 },                        # Decoy Deploy
-  { move = 0xC9BAEA82, level = 46 },                        # Eye of the Storm
-  { move = 0x1C097E46, level = 66 },                        # Dragon Drive
-]
+
+[edit.moves]
+whs02230 = 12  # Shell Burst
+who01070 = 23  # Decoy Deploy
+who00980 = 46  # Eye of the Storm
+whs01990 = 66  # Dragon Drive
 
 [[edit.cards]]
-id = 0x50F8C717  # FW/MF · mountain
+id = "c05023300_5000"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, freedom = 225 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023300_5000"
+head = "_face/05_GO2/c05023300/c05023300.g4tx"
+hair = "#E9F0F3"
+face = "#F1B67C"
+iris = "#5E4971"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009070"  # Bud Dahman
-moves = [
-  { move = 0x4B142F09, level = 16 },                        # Teleport Shot
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0x627FC293, level = 27 },                        # Meteor Attack
-  { move = 0x592A96B4, level = 42 },                        # Afterimage
-]
+id = "bud_dahman"  # Bud Dahman
+
+[edit.moves]
+whs00220 = 16  # Teleport Shot
+whd00160 = 18  # Doppelganger
+whs00110 = 27  # Meteor Attack
+who00160 = 42  # Afterimage
 
 [[edit.cards]]
-id = 0x1B07272E  # FW/MF · forest
+id = "c01009070"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 252, technique = 215, pressure = 170, physical = 190, intelligence = 174, agility = 173, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada ambiciosa[C]\\nPor cada colega da sua sa
 description.ja = "[CPASSIVE01]野心的な暴走[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野心狂奔[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]野心狂奔[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009070"
+head = "_face/01_IE1/c01009070/c01009070.g4tx"
+hair = "#D9D69F"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

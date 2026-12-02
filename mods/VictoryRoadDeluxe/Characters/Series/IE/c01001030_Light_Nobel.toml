@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001030"  # Light Nobel
-moves = [
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0xACAC21CE, level = 26 },                        # Fake Ball
-  { move = 0xB2BEB853, level = 37 },                        # Whale Guard
-  { move = 0x73C5AF40, level = 46 },                        # Dash Accelerator
-]
+id = "light_nobel"  # Light Nobel
+
+[edit.moves]
+whs00270 = 1  # Utter Gutsiness Bat
+whd00080 = 26  # Fake Ball
+whd00490 = 37  # Whale Guard
+who00050 = 46  # Dash Accelerator
 
 [[edit.cards]]
-id = 0xBADFCAC5  # MF/DF · forest
+id = "c01001030"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Roteiro do autor[C]\\nTécnica [CPASSIVE01]+5%[C] 
 description.ja = "[CPASSIVE01]作者の脚本[C]\\n[CPASSIVE01]秋葉名戸学園[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]作者的剧本[C]\\n所有[CPASSIVE01]秋叶名户[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]作者的劇本[C]\\n所有[CPASSIVE01]秋葉名戶[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001030"
+head = "_face/01_IE1/c01001030/c01001030.g4tx"
+hair = "#437157"
+face = "#F9BF76"
+iris = ""
+skin = "#F9BF76"

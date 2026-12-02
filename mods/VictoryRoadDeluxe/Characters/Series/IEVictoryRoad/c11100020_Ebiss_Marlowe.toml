@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100020"  # Ebiss Marlowe
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x0CF4E55C, level = 30 },                        # Double Touch
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "ebiss_marlowe"  # Ebiss Marlowe
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00340 = 20  # Volcano Cut
+who00300 = 30  # Double Touch
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x1C8E4FDA  # MF/DF · mountain
+id = "c11100020"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 234, technique = 219, pressure = 188, physical = 235, intelligence = 207, agility = 189, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma Após a Erupção[C]\\nControlo [CPASSIVE01]
 description.ja = "[CPASSIVE01]噴火のあとの静けさ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]喷发后的平静[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]噴發後的平靜[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100020"
+head = "_face/11_VICTORY/c11100020/c11100020.g4tx"
+hair = "#BF5A26"
+face = "#FDC0A1"
+iris = "#080808"
+skin = "#FDC0A1"

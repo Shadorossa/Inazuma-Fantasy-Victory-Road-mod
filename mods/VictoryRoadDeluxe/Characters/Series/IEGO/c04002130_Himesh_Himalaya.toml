@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002130"  # Himesh Himalaya
-moves = [
-  { move = 0x768AB9C5, level = 2 },                         # Frosticle
-  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
-  { move = 0x24E5068E, level = 32 },                        # Fractal Repeller
-  { move = 0xA9E3374B, level = 39 },                        # Cyclone Sprint
-]
+id = "himesh_himalaya"  # Himesh Himalaya
+
+[edit.moves]
+who00750 = 2  # Frosticle
+whd00720 = 31  # Mystifying Mist
+whd00970 = 32  # Fractal Repeller
+whd00780 = 39  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0xFB9020BB  # DF/MF · mountain
+id = "c04002130"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Cume intransponível[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]越えられぬ頂[C]\\n山属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不可逾越之巅[C]\\n所有山属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不可逾越之巔[C]\\n所有山屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002130"
+head = "_face/04_GO1/c04002130/c04002130.g4tx"
+hair = "#3E3E46"
+face = "#AC8864"
+iris = "#54A2BE"
+skin = "#AC8864"

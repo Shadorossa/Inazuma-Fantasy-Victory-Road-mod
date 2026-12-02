@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031860"  # Presa Passos
-moves = [
-  { move = 0x36A270F2, level = 1 },                         # Rolling Slide
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-  { move = 0x2354CA2D, level = 57 },                        # Wind God's Dance
-]
+id = "presa_passos"  # Presa Passos
+
+[edit.moves]
+whd00660 = 1  # Rolling Slide
+who00080 = 1  # Zigzag Spark
+whd00410 = 38  # Flame Dance
+who00530 = 57  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x198404C1  # MF/DF · wind
+id = "c03031860"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 290, technique = 329, pressure = 138, physical = 159, intelligence = 234, agility = 157, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de mordida[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]噛みつきのリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]啃咬节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]啃咬節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031860"
+head = "_face/03_IE3/c03031860/c03031860.g4tx"
+hair = "#9A3944"
+face = "#C9956B"
+iris = "#27695F"
+skin = "#C9956B"

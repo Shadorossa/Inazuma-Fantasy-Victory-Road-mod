@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027130"  # Pyon Pyon
-moves = [
-  { move = 0x4B3099D5, level = 2 },                         # Stomper Stopper
-  { move = 0x62DEE8B1, level = 13 },                        # Jumping Whack
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-]
+id = "pyon_pyon"  # Pyon Pyon
+
+[edit.moves]
+whk00990 = 2  # Stomper Stopper
+whk01070 = 13  # Jumping Whack
+whk00870 = 38  # Snakebite
+whk01090 = 38  # Double God Hand
 
 [[edit.cards]]
-id = 0x10F9885D  # GK/MF · mountain
+id = "c05027130"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 100, control = 211, technique = 139, pressure = 204, physical = 285, intelligence = 180, agility = 232, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Energia bem distribuída II[C]\\nCusto de tensão 
 description.ja = "[CPASSIVE01]上手な力配分 II[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]能量合理分配 II[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]能量合理分配 II[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027130"
+head = "_face/05_GO2/c05027130/c05027130.g4tx"
+hair = "#404348"
+face = "#C9966B"
+iris = "#235667"
+skin = "#C9966B"

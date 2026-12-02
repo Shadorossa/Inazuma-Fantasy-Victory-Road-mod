@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037790"  # Zip Windrush
-moves = [
-  { move = 0xDF8CB373, level = 10 },                        # Sonic Shot
-  { move = 0xA9E3374B, level = 24 },                        # Cyclone Sprint
-  { move = 0x5E233E68, level = 28 },                        # Super Elastico
-  { move = 0x8D5B6847, level = 42 },                        # Odin Sword
-]
+id = "zip_windrush"  # Zip Windrush
+
+[edit.moves]
+whs01610 = 10  # Sonic Shot
+whd00780 = 24  # Cyclone Sprint
+who00560 = 28  # Super Elastico
+whs01070 = 42  # Odin Sword
 
 [[edit.cards]]
-id = 0xB02B00EF  # FW/MF · wind
+id = "c03037790"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 279, technique = 288, pressure = 243, physical = 167, intelligence = 259, agility = 223, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sentença do vento[C]\\nNo prolongamento e nos pen
 description.ja = "[CPASSIVE01]風の宣告[C]\\n延長戦とPK戦：[CR]オーディンソード[C]の威力[CPASSIVE01]+20％[C]"
 description.zh_hans = "[CPASSIVE01]风之裁决[C]\\n加时赛和点球大战：[CR]奥丁神剑[C]的威力[CPASSIVE01]+20%[C]"
 description.zh_hant = "[CPASSIVE01]風之裁決[C]\\n加時賽和點球大戰：[CR]奧丁神劍[C]的威力[CPASSIVE01]+20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037790"
+head = "_face/03_IE3/c03037790/c03037790.g4tx"
+hair = "#B2A7B5"
+face = "#F1B67B"
+iris = "#9BE971"
+skin = "#F1B67B"

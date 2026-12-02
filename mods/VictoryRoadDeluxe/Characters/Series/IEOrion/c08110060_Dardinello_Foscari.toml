@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110060"  # Dardinello Foscari
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0xC7A9BB3A, level = 20 },                        # Whirlwind Cut
-  { move = 0x91CEE43D, level = 30 },                        # Phalanx
-  { move = 0x660EED1E, level = 38 },                        # Low Scythe Slice
-]
+id = "dardinello_foscari"  # Dardinello Foscari
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+who00180 = 20  # Whirlwind Cut
+whd01370 = 30  # Phalanx
+who01190 = 38  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x1CB0E623  # MF/DF · wind
+id = "c08110060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fio da foice[C]\\nPor cada adversário «Velocista
 description.ja = "[CPASSIVE01]大鎌の刃[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]镰刀之刃[C]\\n场上每有1名「速度型」的对手：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐮刀之刃[C]\\n場上每有1名「速度型」的對手：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110060"
+head = "_face/08_ORION/c08110060/c08110060.g4tx"
+hair = "#4C6158"
+face = "#E4A77B"
+iris = "#848D96"
+skin = "#E4A77B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011310"  # Algo Rithm
-moves = [
-  { move = 0xDE4ED944, level = 8 },                         # Snowstorm Leopard
-  { move = 0xED7B7A4F, level = 22 },                        # Defence Equation
-  { move = 0xDBFD9CFE, level = 48 },                        # Big Ball Trick
-  { move = 0x928B9BED, level = 49 },                        # Optimal Trajectory
-]
+id = "algo_rithm"  # Algo Rithm
+
+[edit.moves]
+whs01710 = 8  # Snowstorm Leopard
+whd01220 = 22  # Defence Equation
+who00690 = 48  # Big Ball Trick
+whs01560 = 49  # Optimal Trajectory
 
 [[edit.cards]]
-id = 0xE5F71009  # FW/MF · fire
+id = "c04011310"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 247, technique = 223, pressure = 223, physical = 169, intelligence = 215, agility = 166, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011310"
+head = "_face/04_GO1/c04011310/c04011310.g4tx"
+hair = "#565452"
+face = "#565452"
+iris = ""
+skin = "#AC8C75"

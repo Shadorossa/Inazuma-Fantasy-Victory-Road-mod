@@ -1,0 +1,20 @@
+type = "VRFW.Framework.Migration"
+# The Brawl and Inferno Taisen Routes fold into the Chrono Stone decisive routes (owner 2026-12-01): the win flags of
+# their match tiles move to the fused chain's key with the tile ids it gives them (br_<id>, in_<id>); the bit stays.
+schema = 1
+number = 519
+id = "VictoryRoadDeluxe.cs_routes_fold_flags"
+description = "The win flags of the Brawl and Inferno Taisen Routes keep their bits inside the Chrono Stone decisive routes"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_brawl.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.br_*"
+if_target = "keep_source"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "rename_flag"
+from = "VictoryRoadDeluxe.ChainWin.cs_inferno.*"
+to = "VictoryRoadDeluxe.ChainWin.cs_main_routes.in_*"
+if_target = "keep_source"

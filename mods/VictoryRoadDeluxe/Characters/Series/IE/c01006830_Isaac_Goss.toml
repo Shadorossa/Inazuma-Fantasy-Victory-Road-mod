@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006830"  # Isaac Goss
-moves = [
-  { move = 0xDEB28A7B, level = 9 },                         # Monkey Turn
-  { move = 0x261BDCA8, level = 22 },                        # Moonsault
-  { move = 0x7EEA4EE9, level = 36 },                        # Blade Attack
-  { move = 0x7BA5586C, level = 41 },                        # Mad Express
-]
+id = "isaac_goss"  # Isaac Goss
+
+[edit.moves]
+who00190 = 9  # Monkey Turn
+who00230 = 22  # Moonsault
+whd00210 = 36  # Blade Attack
+whd00510 = 41  # Mad Express
 
 [[edit.cards]]
-id = 0x291BA3C4  # MF/DF · mountain
+id = "c01006830"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquiva certeira[C]\\nCom um colega da sua própri
 description.ja = "[CPASSIVE01]的確な切り返し[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精确变向[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精確變向[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006830"
+head = "_face/01_IE1/c01006830/c01006830.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

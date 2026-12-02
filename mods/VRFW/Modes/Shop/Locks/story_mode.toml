@@ -1,0 +1,9 @@
+type = "VRFW.Shop.Lock"
+# Owner rule 2026-11-30: in story mode nothing waits for Chronicle or the Taisen Route, so a story shop never softlocks:
+# no [[VRFW.Shop.RowLock]] of any mod applies while the story is the current mode (docs/framework/shop-locks.md). The
+# game's own row conditions (story chapter, flags) still apply.
+schema = 1
+
+[[VRFW.Shop.RowLockOffMode]]
+id = "story"
+mode = "story"

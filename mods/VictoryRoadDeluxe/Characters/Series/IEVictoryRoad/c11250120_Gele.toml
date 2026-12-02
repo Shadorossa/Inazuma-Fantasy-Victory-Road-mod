@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250120"  # Gele
-moves = [
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0xAEEA9F97, level = 20 },                        # Sigma Zone
-  { move = 0xC324C788, level = 30 },                        # Blast Mine
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+whd00380 = 20  # Sigma Zone
+who00780 = 30  # Blast Mine
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0x5338D833  # DF/MF · wind
+id = "c11250120"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 192, technique = 190, pressure = 234, physical = 259, intelligence = 277, agility = 196, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Areia nos Olhos[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]目に舞う砂[C]\\nピッチ上の風属性の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]迷眼的黄沙[C]\\n场上每有1名风属性的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]迷眼的黃沙[C]\\n場上每有1名風屬性的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250120"
+head = "_face/11_VICTORY/c11250120/c11250120.g4tx"
+hair = "#86BAB5"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77454"

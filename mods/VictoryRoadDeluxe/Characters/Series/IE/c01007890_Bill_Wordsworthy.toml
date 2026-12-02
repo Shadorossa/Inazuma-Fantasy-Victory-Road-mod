@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007890"  # Bill Wordsworthy
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x261BDCA8, level = 26 },                        # Moonsault
-  { move = 0x4CDC2C6B, level = 40 },                        # Shooting Star
-  { move = 0x1C8CE2B8, level = 54 },                        # God Knows
-]
+id = "bill_wordsworthy"  # Bill Wordsworthy
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+who00230 = 26  # Moonsault
+whd00230 = 40  # Shooting Star
+whs00340 = 54  # God Knows
 
 [[edit.cards]]
-id = 0x6B482C2B  # MF/DF · mountain
+id = "c01007890"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 251, technique = 213, pressure = 163, physical = 213, intelligence = 167, agility = 215, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orgulho persistente[C]\\nSe estiver a perder:\\nt�
 description.ja = "[CPASSIVE01]食らいつく誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]固执骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]固執驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007890"
+head = "_face/01_IE1/c01007890/c01007890.g4tx"
+hair = "#C97129"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090080"  # Sean Snowfield
 birthday = { month = 11, day = 28 }
-moves = [
-  { move = 0x55C71D2A, level = 13 },                        # About Face
-  { move = 0x3069B219, level = 20 },                        # Super Sumo Stomp
-  { move = 0x67F17FA8, level = 30 },                        # Mega Quake
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-]
+
+[edit.moves]
+whd00220 = 13  # About Face
+whd00360 = 20  # Super Sumo Stomp
+whd00200 = 30  # Mega Quake
+whd00810 = 30  # Pancake Defence
 
 [[edit.cards]]
-id = 0x8F572320  # MF/DF · mountain
+id = "c07090080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 211, technique = 200, pressure = 250, physical = 209, intelligence = 248, agility = 230, freedom = 217 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Terramoto de neve[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]雪の地震[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]雪震[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雪震[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090080"
+head = "_face/02_IE2/c02023250/c02023250.g4tx"
+hair = "#D36C67"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

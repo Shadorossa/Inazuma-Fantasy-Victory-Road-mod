@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120140"  # Kappa
-moves = [
-  { move = 0x29728358, level = 13 },                        # Planet Shield
-  { move = 0x514A6198, level = 20 },                        # Asteroid Belt
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "kappa"  # Kappa
+
+[edit.moves]
+whd00370 = 13  # Planet Shield
+whd00420 = 20  # Asteroid Belt
+whd00970 = 30  # Fractal Repeller
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x68E49446  # MF/GK · forest
+id = "c08120140"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 215, technique = 201, pressure = 200, physical = 161, intelligence = 196, agility = 190, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chuva de meteoros[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]流星群[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]流星雨[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]流星雨[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120140"
+head = "_face/08_ORION/c08120140/c08120140.g4tx"
+hair = "#595D69"
+face = "#FFDECD"
+iris = "#000000"
+skin = "#FFDECD"

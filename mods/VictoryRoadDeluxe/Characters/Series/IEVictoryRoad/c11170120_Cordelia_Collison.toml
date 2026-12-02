@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170120"  # Cordelia Collison
-moves = [
-  { move = 0x737DCB3F, level = 13 },                        # Pancake Defence
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0x4E9A9232, level = 30 },                        # Spinning Cut
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "cordelia_collison"  # Cordelia Collison
+
+[edit.moves]
+whd00810 = 13  # Pancake Defence
+who00730 = 20  # Hey Presto
+whd00130 = 30  # Spinning Cut
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0xAF6CF9FD  # MF/DF · mountain
+id = "c11170120"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do Tribunal[C]\\nQuando um colega de Monta
 description.ja = "[CPASSIVE01]法廷の城壁[C]\\n山属性の味方がボール保持中：プレッシャー[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]法庭城墙[C]\\n山属性的队友持球时：压迫[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]法庭城牆[C]\\n山屬性的隊友持球時：壓迫[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170120"
+head = "_face/11_VICTORY/c11170120/c11170120.g4tx"
+hair = "#B59D77"
+face = "#FECBB8"
+iris = "#775F52"
+skin = "#FECBB8"

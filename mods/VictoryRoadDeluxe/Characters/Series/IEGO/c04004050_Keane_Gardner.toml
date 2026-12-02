@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004050"  # Keane Gardner
-moves = [
-  { move = 0x768AB9C5, level = 17 },                        # Frosticle
-  { move = 0x039DBAAC, level = 43 },                        # Land of Ice
-  { move = 0xA37D1A41, level = 44 },                        # Hyper-Swiper
-  { move = 0xAF28F5A0, level = 61 },                        # The Tower
-]
+id = "keane_gardner"  # Keane Gardner
+
+[edit.moves]
+who00750 = 17  # Frosticle
+whd00240 = 43  # Land of Ice
+whd00980 = 44  # Hyper-Swiper
+whd00280 = 61  # The Tower
 
 [[edit.cards]]
-id = 0x8963B2D6  # DF/MF · wind
+id = "c04004050"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mais cinco minutos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]あと5分[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]再来五分钟[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]再來五分鐘[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004050"
+head = "_face/04_GO1/c04004050/c04004050.g4tx"
+hair = "#75A492"
+face = "#FFE1B2"
+iris = "#475D84"
+skin = "#FFE1B2"

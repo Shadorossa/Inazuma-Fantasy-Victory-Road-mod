@@ -1,0 +1,53 @@
+type = "VRFW.Model"
+schema = 1
+# Kyryn's totem: its model (the built files in Model/) and, embedded in its record, its summon banner (pictures
+# in Telops/, built assets of tools/InazumaFantasy/release_assets.tsv), its menu row and its Victory Road Deluxe
+# Spirit values. Its portraits (aura_soul/), soul effect picture (soul_effect/) and summon packs (ev83_00010/)
+# are derived folders (docs/framework/mod-layout-v2.md section 9e).
+
+[[add]]
+id = "a900040"
+# Kyryn's totem: the Yo-kai Watch 4++ model of Kyryn (Celestial) on its own Yo-kai
+# Watch 4 skeleton (w00130000), scaled to the Serow totem's size; row Characters/MoveModels/move_models.toml.
+format = "native"
+files = "Model"
+game_path = "chr/_waza/a900040"
+kind = "prop"
+
+[[add.embed]]
+type = "VRFW.Telop"
+schema = 2
+
+# Kyryn Totem: the totem's name banner of the summon, in the layout of the Serow
+# totem's. The font has no colon or hyphen: Portuguese and German take the English picture; Japanese and Chinese too.
+[[add.embed.add]]
+id = "a900040"
+from = "a000140"
+image.any = "Telops/a900040_en.png"
+image.es = "Telops/a900040_es.png"
+image.it = "Telops/a900040_it.png"
+
+[[add.embed]]
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/menu/chara_menu_resource"
+
+# Kyryn's totem: a copy of the Serow totem's row with its own portrait and soul effect.
+[[add.embed.VRFW.Game.TableKeyed]]
+table = "menu/chara_menu_resource_info"
+[[add.embed.VRFW.Game.TableKeyed.add]]
+key = "a900040"
+from = "a000140"
+cells = { c14 = "200_icon/10_icon_chr/aura_soul/a900040.g4tx", c15 = "200_icon/10_icon_chr/aura_soul/a900040_l.g4tx", c16 = "220_img/soul_effect/ef_wso_fantasy_a900040.g4tx" }
+
+[[add.embed]]
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+# its SP per level, its level-up cost group (that of the Galaxy soul it copies) and its six reel slots
+
+[[add.embed.add]]
+id = "wso_fantasy_a900040"  # Kyryn: the values of the Serow totem, whose events it uses
+sp = [120, 130, 150, 170, 220]
+level_costs = "fast"
+roulette = ["knockdown:2", "dribble_up:1", "miss", "knockdown:1", "dribble_up:1", "miss"]

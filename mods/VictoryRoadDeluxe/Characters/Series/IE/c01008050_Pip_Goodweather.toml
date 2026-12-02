@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008050"  # Pip Goodweather
-moves = [
-  { move = 0x8DFA4265, level = 8 },                         # Toughness Block
-  { move = 0x4523C86D, level = 15 },                        # Killer Blade
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0xD9E65BBA, level = 37 },                        # Aurora Curtain
-]
+id = "pip_goodweather"  # Pip Goodweather
+
+[edit.moves]
+whk00110 = 8  # Toughness Block
+whk00190 = 15  # Killer Blade
+whk00020 = 15  # Power Shield
+whk00270 = 37  # Aurora Curtain
 
 [[edit.cards]]
-id = 0x918D22C9  # GK/FW · mountain
+id = "c01008050"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha atenta[C]\\nQuando a sua equipa marca:\\np
 description.ja = "[CPASSIVE01]油断なき城壁[C]\\n自チームのゴール時：\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]警觉城墙[C]\\n己方进球时：所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]警覺城牆[C]\\n己方進球時：所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008050"
+head = "_face/01_IE1/c01008050/c01008050.g4tx"
+hair = "#779349"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

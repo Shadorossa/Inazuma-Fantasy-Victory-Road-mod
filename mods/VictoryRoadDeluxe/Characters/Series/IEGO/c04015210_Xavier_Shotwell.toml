@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015210"  # Xavier Shotwell
-moves = [
-  { move = 0xED1BFBD3, level = 26 },                        # Fingers of Gaia
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-  { move = 0xD471DE6C, level = 57 },                        # Snakebite
-  { move = 0xA0BDF96F, level = 67 },                        # Ballista Barrage
-]
+id = "xavier_shotwell"  # Xavier Shotwell
+
+[edit.moves]
+whk00750 = 26  # Fingers of Gaia
+whk00240 = 38  # Mugen the Hand
+whk00870 = 57  # Snakebite
+whs01540 = 67  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x6B57ED69  # GK/FW · forest
+id = "c04015210"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 217, technique = 213, pressure = 228, physical = 208, intelligence = 236, agility = 267, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro atacante[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]攻めるキーパー[C]\\nピッチ上の[CPASSIVE01]デモンズホーン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]前锋门将[C]\\n场上每有1名[CPASSIVE01]恶魔之角[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]前鋒門將[C]\\n場上每有1名[CPASSIVE01]惡魔之角[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015210"
+head = "_face/04_GO1/c04015210/c04015210.g4tx"
+hair = "#F8E573"
+face = "#FFE1B2"
+iris = "#9F4217"
+skin = "#FFE1B2"

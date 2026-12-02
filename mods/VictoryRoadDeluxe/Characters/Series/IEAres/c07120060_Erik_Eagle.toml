@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120060"  # Erik Eagle
 birthday = { month = 1, day = 1 }
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0xAAA6489B, level = 30 },                        # Spiral Shot
-  { move = 0x64B40078, level = 38 },                        # The Phoenix
-  { move = 0xC19E2AEE, level = 38 },                        # Pegasus Shot
-]
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+whs00190 = 30  # Spiral Shot
+whs00410 = 38  # The Phoenix
+whs01200 = 38  # Pegasus Shot
 
 [[edit.cards]]
-id = 0xAD58EC1A  # MF/FW · forest
+id = "c07120060"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Voo da águia[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]鷲の飛翔[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雄鹰翱翔[C]\\n场上每有1名同系列的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雄鷹翱翔[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120060"
+head = "_face/11_VICTORY/c11901030/c11901030.g4tx"
+hair = "#5E4234"
+face = "#F5C595"
+iris = "#27242F"
+skin = "#F5C595"

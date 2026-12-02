@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003010"  # Jimmy Mach
-moves = [
-  { move = 0x35E70F22, level = 5 },                         # Grenade Shot
-  { move = 0xC66BD10D, level = 12 },                        # Zigzag Spark
-  { move = 0x07D16DA0, level = 24 },                        # Inazuma-1
-  { move = 0x94405906, level = 75 },                        # Grand Fenrir
-]
+id = "jimmy_mach"  # Jimmy Mach
+
+[edit.moves]
+whs00070 = 5  # Grenade Shot
+who00080 = 12  # Zigzag Spark
+whs00050 = 24  # Inazuma-1
+whs01060 = 75  # Grand Fenrir
 
 [[edit.cards]]
-id = 0x22E060CC  # FW/MF · wind
+id = "c01003010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 242, technique = 211, pressure = 192, physical = 217, intelligence = 194, agility = 194, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência fulminante[C]\\nSe estiver a perder: po
 description.ja = "[CPASSIVE01]電光の連続[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅雷连击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅雷連擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003010"
+head = "_face/01_IE1/c01003010/c01003010.g4tx"
+hair = "#E1D3B8"
+face = "#BB8652"
+iris = "#737238"
+skin = "#BB8652"

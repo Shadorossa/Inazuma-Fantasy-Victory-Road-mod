@@ -4,7 +4,7 @@ language = "none"
 
 # «Energía+», a generic passive (a general slot, «Equipo» category): the carrier's full PE bar + its value in % (the effect:
 # Match/Resources/Energy/Passives/energy_plus.toml). Always declared, so the cards and the stored choices that hold it stay
-# valid while the PE option «stamina_points» is off; Characters/Passives/Generic/generic_passives.toml hides it then. Built like the
+# valid while the PE option «stamina_points» is off; its offer (the Passive.Config below) hides it then. Built like the
 # game's ps10112 («PP del equipo», category 5, buff icon 10) for the carrier alone (target 3); the timing 951 leaves the
 # effect to the passive engine. Its ids are the CRC-32 of the keys.
 [[VRFW.HissatsuPassiveEffectDef]]
@@ -62,3 +62,16 @@ pt = "PE máximos <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
 ja = "[最大/さいだい]GP<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
 zh_hans = "最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
 zh_hant = "最大GP<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+
+[[VRFW.HissatsuPassive.embed]]
+type = "VRFW.Passive.Config"
+schema = 1
+
+# «Energía+» in the passive lists (docs/framework/passive-config.md): a bigger full PE bar. While the PE option «stamina_points» is off it is
+# hidden (in no list; a slot holding it reads empty, a chosen one shows the slot's default) and does nothing (its
+# effect is in the StaminaPoints folders (`<kind>/StaminaPoints/`)); the cards and the stored choices keep it, so it is back when the row is on.
+# A general passive: coaches and managers hold it (players carry archetype passives only).
+[[VRFW.HissatsuPassive.embed.VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_energy_plus"
+holders = ["staff"]
+requires_option = "stamina_points"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039290"  # Astero Black
-moves = [
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xBF6D0AC5, level = 26 },                        # Emperor Penguin No. 3
-]
+id = "astero_black"  # Astero Black
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+who00040 = 1  # Illusory Ball
+whd00020 = 1  # Killer Slide
+whs01050 = 26  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x04079A90  # FW/MF · mountain
+id = "c06039290"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 319, control = 248, technique = 232, pressure = 205, physical = 192, intelligence = 230, agility = 190, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinguim negro[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]黒きペンギン[C]\\nピッチ上の[CPASSIVE01]アースイレブン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑企鹅[C]\\n场上每有1名[CPASSIVE01]地球十一人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑企鵝[C]\\n場上每有1名[CPASSIVE01]地球十一人[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039290"
+head = "_face/06_GO3/c06039290/c06039290.g4tx"
+hair = "#DEDEDC"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050070"  # Alfred Meenan
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
-]
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00120 = 20  # Hurricane Arrows
+who00630 = 30  # Ultra Moon
+who00040 = 38  # Illusory Ball
 
 [[edit.cards]]
-id = 0xCD3FD2EE  # DF/MF · forest
+id = "c07050070"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 193, technique = 190, pressure = 239, physical = 215, intelligence = 273, agility = 198, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bola de neve[C]\\nQuando um colega ganha um duelo:
 description.ja = "[CPASSIVE01]雪だるま式[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]滚雪球[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]滾雪球[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050070"
+head = "_face/01_IE1/c01001630/c01001630.g4tx"
+hair = "#83626B"
+face = "#FFDECD"
+iris = "#B97C71"
+skin = "#FFDECD"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722020"  # Curven Rallye
-moves = [
-  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "curven_rallye"  # Curven Rallye
+
+[edit.moves]
+whs01640 = 1  # Flying Fish
+whd00120 = 20  # Hurricane Arrows
+whd00070 = 30  # Cyclone
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x1A1E372C  # DF/GK · wind
+id = "c11722020"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rede de corda[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]ロープの網[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]绳网[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]繩網[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722020"
+head = "_face/11_VICTORY/c11722020/c11722020.g4tx"
+hair = "#617167"
+face = "#D3A898"
+iris = "#9DB16A"
+skin = "#D3A898"

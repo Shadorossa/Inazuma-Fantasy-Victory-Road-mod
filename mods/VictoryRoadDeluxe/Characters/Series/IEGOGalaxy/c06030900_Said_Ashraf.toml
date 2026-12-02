@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030900"  # Said Ashraf
-moves = [
-  { move = 0x066442FB, level = 1 },                         # Gusher Crusher
-  { move = 0xD0A1DBC3, level = 19 },                        # Bungee Ball Burst
-  { move = 0x179492C5, level = 38 },                        # Center Scythe Slice
-  { move = 0xF4A1E0B0, level = 50 },                        # Entropic Arrows
-]
+id = "said_ashraf"  # Said Ashraf
+
+[edit.moves]
+whs02490 = 1  # Gusher Crusher
+who00990 = 19  # Bungee Ball Burst
+whd01280 = 38  # Center Scythe Slice
+whs01620 = 50  # Entropic Arrows
 
 [[edit.cards]]
-id = 0xA49881B2  # FW/MF · mountain
+id = "c06030900"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 265, technique = 219, pressure = 211, physical = 208, intelligence = 238, agility = 215, freedom = 231 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Flechas entrópicas[C]\\nSe estiver a ganhar: pode
 description.ja = "[CPASSIVE01]エントロピーの矢[C]\\nリード中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]熵之箭[C]\\n领先时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熵之箭[C]\\n領先時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030900"
+head = "_face/06_GO3/c06030900/c06030900.g4tx"
+hair = "#514100"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

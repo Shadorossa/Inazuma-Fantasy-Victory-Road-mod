@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009260"  # Andy Wallpole
-moves = [
-  { move = 0x01DB04F5, level = 16 },                        # Defence Scan
-  { move = 0x6ADE9E01, level = 22 },                        # Illusory Ball
-  { move = 0x70417B2E, level = 37 },                        # Deceptor Dribble
-  { move = 0x316A7390, level = 63 },                        # Land Dragon
-]
+id = "andy_wallpole"  # Andy Wallpole
+
+[edit.moves]
+whd00140 = 16  # Defence Scan
+who00040 = 22  # Illusory Ball
+who00250 = 37  # Deceptor Dribble
+whs00670 = 63  # Land Dragon
 
 [[edit.cards]]
-id = 0x0198C201  # MF/FW · fire
+id = "c01009260"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 259, technique = 267, pressure = 171, physical = 196, intelligence = 220, agility = 171, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Virada obstinada[C]\\nSe estiver a perder:\\ntécn
 description.ja = "[CPASSIVE01]頑固な逆転[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]执拗逆转[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]執拗逆轉[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009260"
+head = "_face/01_IE1/c01009260/c01009260.g4tx"
+hair = "#635731"
+face = "#C89150"
+iris = "#010902"
+skin = "#C89150"

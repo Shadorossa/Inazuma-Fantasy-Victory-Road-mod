@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032840"  # Deimos Lepton
+id = "deimos_lepton"  # Deimos Lepton
 moves = [
-  { move = 0x88D5D57C, level = 3 },                         # Judgment Ray
-  { move = 0x1656F8F2, level = 38 },                        # Psychic Lift
-  { move = 0xF4604B0E, level = 40 },                        # Fancy-Footwork
-  { move = 0x25276CB9, level = 50 },                        # Solar Surprise
+  { move = "whd01360", level = 3 },                         # Judgment Ray
+  { move = "whd01380", level = 38 },                        # Psychic Lift
+  { move = "whd01230", level = 40 },                        # Fancy-Footwork
+  { move = "whd00870", level = 50 },                        # Solar Surprise
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x752F8F55, level = 20 },                        # wsd000290
+  { move = "wsd000290", level = 20 },                        # wsd000290
 ]
 
 [[edit.cards]]
-id = 0x6B3FE60A  # DF/MF · mountain
+id = "c06032840"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 203, technique = 198, pressure = 236, physical = 258, intelligence = 298, agility = 184, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Asfixia[C]\\nPressão [CPASSIVE01]+2%[C] para toda
 description.ja = "[CPASSIVE01]窒息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]窒息压迫[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]窒息壓迫[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032840"
+head = "_face/06_GO3/c06032840/c06032840.g4tx"
+hair = "#8099C2"
+face = "#E8E6E7"
+iris = "#030303"
+skin = "#E8E6E7"

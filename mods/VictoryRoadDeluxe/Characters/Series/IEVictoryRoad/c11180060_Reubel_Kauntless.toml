@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180060"  # Reubel Kauntless
-moves = [
-  { move = 0xF626F557, level = 13 },                        # Electric Impedance
-  { move = 0x4E22F64D, level = 20 },                        # Transporter Device
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x828A53C8, level = 38 },                        # Plasma Ball
-]
+id = "reubel_kauntless"  # Reubel Kauntless
+
+[edit.moves]
+whd01130 = 13  # Electric Impedance
+who00970 = 20  # Transporter Device
+who00080 = 30  # Zigzag Spark
+whs01970 = 38  # Plasma Ball
 
 [[edit.cards]]
-id = 0x4892C11F  # MF/GK · forest
+id = "c11180060"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 232, technique = 251, pressure = 212, physical = 208, intelligence = 236, agility = 188, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Teletransporte de Última Hora[C]\\nPor cada aliad
 description.ja = "[CPASSIVE01]土壇場のテレポート[C]\\nピッチ上の[CPASSIVE01]英愛学園[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]最后关头瞬移[C]\\n场上每有1名[CPASSIVE01]英爱学园[C]的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]最後關頭瞬移[C]\\n場上每有1名[CPASSIVE01]英愛學園[C]的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180060"
+head = "_face/11_VICTORY/c11180060/c11180060.g4tx"
+hair = "#30323E"
+face = "#FFDCC9"
+iris = "#020202"
+skin = "#FFDCC9"

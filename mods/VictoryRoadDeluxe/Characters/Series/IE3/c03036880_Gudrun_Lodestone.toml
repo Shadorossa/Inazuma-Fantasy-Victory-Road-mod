@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036880"  # Gudrun Lodestone
-moves = [
-  { move = 0x1ECA5CE1, level = 17 },                        # Wrath Shot
-  { move = 0x46FA651E, level = 32 },                        # Water Veil
-  { move = 0xAAA6489B, level = 32 },                        # Spiral Shot
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-]
+id = "gudrun_lodestone"  # Gudrun Lodestone
+
+[edit.moves]
+whs00040 = 17  # Wrath Shot
+who00470 = 32  # Water Veil
+whs00190 = 32  # Spiral Shot
+whd00070 = 33  # Cyclone
 
 [[edit.cards]]
-id = 0x1AD011F6  # FW/MF · forest
+id = "c03036880"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ponta da floresta[C]\\nPoder de [CPASSIVE01]remate
 description.ja = "[CPASSIVE01]森の切っ先[C]\\n林属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之锋芒[C]\\n所有林属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之鋒芒[C]\\n所有林屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036880"
+head = "_face/03_IE3/c03036880/c03036880.g4tx"
+hair = "#D3CCBD"
+face = "#ECB990"
+iris = "#719EB3"
+skin = "#ECB990"

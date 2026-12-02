@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020140"  # Braveon Halvors
-moves = [
-  { move = 0xB1FBC783, level = 13 },                        # Reflect Buster
-  { move = 0x574008CD, level = 20 },                        # Kung Fu Fighting
-  { move = 0x4DDFEDE2, level = 30 },                        # Eagle Buster
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "braveon_halvors"  # Braveon Halvors
+
+[edit.moves]
+whs00280 = 13  # Reflect Buster
+whs00530 = 20  # Kung Fu Fighting
+whs00720 = 30  # Eagle Buster
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x55F0370A  # FW/DF · mountain
+id = "c07020140"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 251, technique = 232, pressure = 196, physical = 197, intelligence = 211, agility = 185, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corpo de escudo[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]盾の体[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]盾之躯[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]盾之軀[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020140"
+head = "_face/07_ARES/c07020140/c07020140.g4tx"
+hair = "#373F42"
+face = "#FBC8A0"
+iris = "#D45163"
+skin = "#FBC8A0"

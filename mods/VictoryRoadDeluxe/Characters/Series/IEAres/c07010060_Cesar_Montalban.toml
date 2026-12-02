@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010060"
+id = "c_sar_montalb_n"
 birthday = { month = 4, day = 7 }
-moves = [
-  { move = 0x9481F2B8, level = 13 },                        # Gravity Cage
-  { move = 0xFE46027B, level = 20 },                        # Short Circuit
-  { move = 0x2E7B2B84, level = 30 },                        # Thief's Eye
-  { move = 0x245D62F1, level = 38 },                        # Attack Scan
-]
+
+[edit.moves]
+whd01470 = 13  # Gravity Cage
+who01470 = 20  # Short Circuit
+whd00770 = 30  # Thief's Eye
+who00130 = 38  # Attack Scan
 
 [[edit.cards]]
-id = 0x21A4456F  # MF/DF · mountain
+id = "c07010060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Último esforço[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]最後の力[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]最后一搏[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]最後一搏[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010060"
+head = "_face/07_ARES/c07010060/c07010060.g4tx"
+hair = "#3F4B65"
+face = "#FDC7A1"
+iris = "#663C54"
+skin = "#FCC6A0"

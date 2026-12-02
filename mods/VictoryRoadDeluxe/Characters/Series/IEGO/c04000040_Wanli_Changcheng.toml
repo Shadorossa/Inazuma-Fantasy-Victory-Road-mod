@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000040"  # Wanli Changcheng
-moves = [
-  { move = 0xBBA44137, level = 1 },                         # Great Wall
-  { move = 0x17110E3B, level = 15 },                        # Jumbo Sandwich
-  { move = 0x72BFA108, level = 37 },                        # Wall of Atlantis
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "wanli_changcheng"  # Wanli Changcheng
+
+[edit.moves]
+whd00890 = 1  # Great Wall
+whd00850 = 15  # Jumbo Sandwich
+whd00910 = 37  # Wall of Atlantis
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x1F1A14C0  # DF/MF · mountain
+id = "c04000040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Baluarte do Raimon[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]雷門の砦[C]\\nDFの[CPASSIVE01]雷門中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]雷门堡垒[C]\\n所有后卫的[CPASSIVE01]雷门中学[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]雷門堡壘[C]\\n所有後衛的[CPASSIVE01]雷門中學[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000040"
+head = "_face/04_GO1/c04000040/c04000040.g4tx"
+hair = "#5E5371"
+face = "#D88D4A"
+iris = "#B08375"
+skin = "#D88D4A"

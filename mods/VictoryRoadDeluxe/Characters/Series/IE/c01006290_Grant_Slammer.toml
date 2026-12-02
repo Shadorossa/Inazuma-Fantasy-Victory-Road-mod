@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006290"  # Grant Slammer
-moves = [
-  { move = 0x5049A011, level = 11 },                        # Spinning Shot
-  { move = 0x039DBAAC, level = 24 },                        # Land of Ice
-  { move = 0x79224D8B, level = 39 },                        # Freeze Shot
-  { move = 0x29728358, level = 73 },                        # Planet Shield
-]
+id = "grant_slammer"  # Grant Slammer
+
+[edit.moves]
+whs00130 = 11  # Spinning Shot
+whd00240 = 24  # Land of Ice
+whs00200 = 39  # Freeze Shot
+whd00370 = 73  # Planet Shield
 
 [[edit.cards]]
-id = 0xDE63CE98  # FW/DF · wind
+id = "c01006290"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 284, technique = 267, pressure = 144, physical = 178, intelligence = 190, agility = 161, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço fulminante[C]\\nPor cada colega de [CPASS
 description.ja = "[CPASSIVE01]電撃の呪文[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]雷霆咒语[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]雷霆咒語[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006290"
+head = "_face/01_IE1/c01006290/c01006290.g4tx"
+hair = "#A17981"
+face = "#C89150"
+iris = "#D8B415"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030020"  # Ivan Mercer
-moves = [
-  { move = 0x4EA586F0, level = 13 },                        # Grand Glow
-  { move = 0xB3BD79DA, level = 20 },                        # Patriot Shot
-  { move = 0x7238D1B5, level = 30 },                        # Foil Formula
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
+id = "ivan_mercer"  # Ivan Mercer
+
+[edit.moves]
+who10050 = 13  # Grand Glow
+whs00180 = 20  # Patriot Shot
+whd10030 = 30  # Foil Formula
+whs00910 = 38  # Megaton Head
 
 [[edit.cards]]
-id = 0x9072E6AF  # MF/FW · wind
+id = "c11030020"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Flecha patriota[C]\\nAo fazer um sprint:\\npoder d
 description.ja = "[CPASSIVE01]愛国の矢[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]爱国之箭[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]愛國之箭[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030020"
+head = "_face/11_VICTORY/c11030020/c11030020.g4tx"
+hair = "#1A6999"
+face = "#F2C5A6"
+iris = "#91EBA5"
+skin = "#F2C5A6"

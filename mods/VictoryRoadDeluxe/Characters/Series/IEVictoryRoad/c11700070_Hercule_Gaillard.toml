@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700070"  # Hercule Gaillard
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "hercule_gaillard"  # Hercule Gaillard
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+who00800 = 20  # Ball Lightning
+who00520 = 38  # The Ikaros
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xB7A05882  # MF/DF · fire
+id = "c11700070"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passes Limpos para Todos[C]\\nControlo [CPASSIVE01
 description.ja = "[CPASSIVE01]全員にクリーンパスを[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]人人皆有精准传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]人人皆有精準傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700070"
+head = "_face/11_VICTORY/c11700070/c11700070.g4tx"
+hair = "#5E5679"
+face = "#B3705D"
+iris = ""
+skin = "#B3705D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010020"  # Aubry Dient
-moves = [
-  { move = 0xBE0E4AD0, level = 12 },                        # Fireball Knuckle
-  { move = 0x4523C86D, level = 16 },                        # Killer Blade
-  { move = 0xA7157B91, level = 25 },                        # Power Shield
-  { move = 0xC0FD6AFB, level = 39 },                        # Fireball Head
-]
+id = "aubry_dient"  # Aubry Dient
+
+[edit.moves]
+whk00030 = 12  # Fireball Knuckle
+whk00190 = 16  # Killer Blade
+whk00020 = 25  # Power Shield
+whk00260 = 39  # Fireball Head
 
 [[edit.cards]]
-id = 0x2618B551  # GK/MF · fire
+id = "c01010020"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 200, technique = 185, pressure = 213, physical = 250, intelligence = 203, agility = 243, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte paciente de fogo[C]\\nPor cada colega da 
 description.ja = "[CPASSIVE01]炎の忍耐の砦[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之耐心堡垒[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之耐心堡壘[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010020"
+head = "_face/01_IE1/c01010020/c01010020.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

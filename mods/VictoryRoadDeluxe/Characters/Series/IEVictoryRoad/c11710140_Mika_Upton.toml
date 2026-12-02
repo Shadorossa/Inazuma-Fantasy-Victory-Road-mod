@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710140"  # Mika Upton
-moves = [
-  { move = 0x141046AB, level = 13 },                        # Overnight Fortress
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "mika_upton"  # Mika Upton
+
+[edit.moves]
+whd01080 = 13  # Overnight Fortress
+who00800 = 20  # Ball Lightning
+who01010 = 30  # Swallow Counter
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xA02F48C6  # MF/DF · fire
+id = "c11710140"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca Inicial[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]開幕の火花[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]开场火花[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]開場火花[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710140"
+head = "_face/11_VICTORY/c11710140/c11710140.g4tx"
+hair = "#D0618C"
+face = "#F6C6A2"
+iris = "#9B8230"
+skin = "#F5C6A2"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000160"  # Ryoma Nishiki
 moves = [
-  { move = 0x4FE09C7A, level = 1 },                         # Acrobatic Keep
-  { move = 0xC4D13C6B, level = 25 },                        # Katana Kick
-  { move = 0xB4B4D106, level = 30 },                        # Dragon Cannon
-  { move = 0x64CDCFB9, level = 34 },                        # Rising Dragon
+  { move = "who00870", level = 1 },                         # Acrobatic Keep
+  { move = "whs01500", level = 25 },                        # Katana Kick
+  { move = "whs00580", level = 30 },                        # Dragon Cannon
+  { move = "who00840", level = 34 },                        # Rising Dragon
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3639773D, level = 20 },                        # wks00050
+  { move = "wks00050", level = 20 },                        # wks00050
 ]
 
 [[edit.cards]]
-id = 0x2CEE1C75  # MF/FW · mountain
+id = "c04000160"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 257, technique = 251, pressure = 194, physical = 208, intelligence = 244, agility = 140, freedom = 385 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Gênio convencido[C]\\nSe estiver a ganhar: poder 
 description.ja = "[CPASSIVE01]うぬぼれ天才[C]\\nリード中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]自负的天才[C]\\n领先时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]自負的天才[C]\\n領先時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000160"
+head = "_face/04_GO1/c04000160/c04000160.g4tx"
+hair = "#1C1817"
+face = "#BB8652"
+iris = "#58483E"
+skin = "#BB8652"

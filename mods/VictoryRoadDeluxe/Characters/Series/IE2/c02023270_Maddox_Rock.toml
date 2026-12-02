@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023270"  # Maddox Rock
 birthday = { month = 1, day = 6 }
-moves = [
-  { move = 0x70417B2E, level = 1 },                         # Deceptor Dribble
-  { move = 0xAC6D8A70, level = 18 },                        # Rainbow Arc
-  { move = 0x011AAF4B, level = 27 },                        # Gyro Head
-  { move = 0xDCF43422, level = 42 },                        # Aurora Dribble
-]
+
+[edit.moves]
+who00250 = 1  # Deceptor Dribble
+whs00490 = 18  # Rainbow Arc
+whs00550 = 27  # Gyro Head
+who00290 = 42  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x3C165AD9  # MF/FW · forest
+id = "c02023270"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Arco-íris de neve[C]\\nPor cada jogador «Ilusion
 description.ja = "[CPASSIVE01]雪の虹[C]\\nピッチ上の「トリックスター」の選手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雪之彩虹[C]\\n场上每有1名「幻术师」的球员：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雪之彩虹[C]\\n場上每有1名「幻術師」的球員：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023270"
+head = "_face/02_IE2/c02023270/c02023270.g4tx"
+hair = "#815041"
+face = "#EEAC6A"
+iris = ""
+skin = "#EEAC6A"

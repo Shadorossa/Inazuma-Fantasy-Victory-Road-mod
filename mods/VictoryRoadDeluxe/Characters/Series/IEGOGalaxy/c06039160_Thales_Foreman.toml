@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039160"  # Thales Foreman
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x79E3E635, level = 14 },                        # Racing Flame
-  { move = 0x72BFA108, level = 30 },                        # Wall of Atlantis
-  { move = 0x141046AB, level = 36 },                        # Overnight Fortress
-]
+id = "thales_foreman"  # Thales Foreman
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whd00610 = 14  # Racing Flame
+whd00910 = 30  # Wall of Atlantis
+whd01080 = 36  # Overnight Fortress
 
 [[edit.cards]]
-id = 0x81D93806  # DF/MF · fire
+id = "c06039160"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 208, technique = 132, pressure = 209, physical = 246, intelligence = 265, agility = 216, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fortaleza de uma noite[C]\\nSe estiver a ganhar: p
 description.ja = "[CPASSIVE01]一夜城[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]一夜城[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]一夜城[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039160"
+head = "_face/06_GO3/c06039160/c06039160.g4tx"
+hair = "#7C6F67"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010320"  # Romeo Wheedler
-moves = [
-  { move = 0xD8794890, level = 18 },                        # Kangaroo Kick
-  { move = 0xCABBA212, level = 22 },                        # Menacing Glare
-  { move = 0x7F15DC5F, level = 31 },                        # Desert Drift
-  { move = 0x6F918884, level = 68 },                        # Easy Breezy
-]
+id = "romeo_wheedler"  # Romeo Wheedler
+
+[edit.moves]
+who00490 = 18  # Kangaroo Kick
+who01150 = 22  # Menacing Glare
+who01180 = 31  # Desert Drift
+who00740 = 68  # Easy Breezy
 
 [[edit.cards]]
-id = 0x766624AF  # MF/DF · forest
+id = "c04010320"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque explosivo[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]爆発的なスタート[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]爆发起步[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]爆發起步[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010320"
+head = "_face/04_GO1/c04010320/c04010320.g4tx"
+hair = "#50333E"
+face = "#C9956B"
+iris = "#915F61"
+skin = "#C9956B"

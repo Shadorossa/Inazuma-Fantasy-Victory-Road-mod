@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036700"  # Tracy Tracker
-moves = [
-  { move = 0xC13F00CC, level = 18 },                        # Flower Power
-  { move = 0x8C382852, level = 27 },                        # God Hand
-  { move = 0xD471DE6C, level = 43 },                        # Snakebite
-  { move = 0x5DFA931B, level = 54 },                        # Triple Defence
-]
+id = "tracy_tracker"  # Tracy Tracker
+
+[edit.moves]
+whk00360 = 18  # Flower Power
+whk00010 = 27  # God Hand
+whk00870 = 43  # Snakebite
+whk00080 = 54  # Triple Defence
 
 [[edit.cards]]
-id = 0xD955DCC3  # GK/MF · mountain
+id = "c03036700"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 225, technique = 176, pressure = 238, physical = 182, intelligence = 238, agility = 243, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Salto da montanha[C]\\nQuando um colega «Acrobata
 description.ja = "[CPASSIVE01]山の跳躍[C]\\n「アクロバット」の味方のチェインシュート時：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]山之跳跃[C]\\n「杂技型」的队友连锁射门时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]山之跳躍[C]\\n「雜技型」的隊友連鎖射門時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036700"
+head = "_face/03_IE3/c03036700/c03036700.g4tx"
+hair = "#AC5C43"
+face = "#F8C89A"
+iris = "#89772E"
+skin = "#F8C89A"

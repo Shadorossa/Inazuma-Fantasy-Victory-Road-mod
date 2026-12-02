@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029560"  # Keenan Mustard
-moves = [
-  { move = 0x14D1ED15, level = 1 },                         # Jumping Jack
-  { move = 0x13D845C9, level = 1 },                         # Samba Strike
-  { move = 0xD32B8500, level = 32 },                        # Atomic Spin
-  { move = 0xAE5C7145, level = 53 },                        # Fangtasmagoria
-]
+id = "keenan_mustard"  # Keenan Mustard
+
+[edit.moves]
+whs01490 = 1  # Jumping Jack
+whs01090 = 1  # Samba Strike
+whs02200 = 32  # Atomic Spin
+whs02250 = 53  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x8A58A3F7  # FW/MF · mountain
+id = "c05029560"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra protetora da montanha[C]\\nCom um colega co
 description.ja = "[CPASSIVE01]山の守りの影[C]\\n化身を持つの味方がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山之守护之影[C]\\n场上有拥有化身的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山之守護之影[C]\\n場上有擁有化身的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029560"
+head = "_face/05_GO2/c05029560/c05029560.g4tx"
+hair = "#B70400"
+face = "#FECA88"
+iris = "#8E6970"
+skin = "#FFCA88"

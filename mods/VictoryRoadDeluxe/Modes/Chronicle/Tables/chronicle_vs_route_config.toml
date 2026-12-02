@@ -6,17 +6,21 @@ game_path = "gamedata/vsroute/chronicle_vs_route_config"
 [[VRFW.Game.TableKeyed]]
 table = "vsroute/vs_route_piece"
 
+# The CS road after the gate (two hidden story steps, then fbtl_cro05_200_010 and the matches up to Desesperdidos) leaves
+# the Galaxy match fbtl_cro06_130_010's unlock list (below) and opens on a condition instead: the route-open clear
+# (difficulty 2) of Ragnah's match, piece 0xB898A7A6 (owner 2026-12-01; the retail gate's own condition2 string). It
+# opened on the Zanark Outsiders gate's clear before (0xF7D93161); Galaxy now opens from Desesperdidos (route_unlock.toml).
 [[VRFW.Game.TableKeyed.set]]
 key = 0xEEC20020  # road piece after the gate
-cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNPfZMWEoAAYCMgAAAAIyAAAAAXg=", openEvent = false }
+cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNLiYp6YoAAYCMgAAAAIyAAAAAXg=", openEvent = false }
 
 [[VRFW.Game.TableKeyed.set]]
 key = 0x695A1CEF
-cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNPfZMWEoAAYCMgAAAAIyAAAAAXg=", openEvent = false }
+cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNLiYp6YoAAYCMgAAAAIyAAAAAXg=", openEvent = false }
 
 [[VRFW.Game.TableKeyed.set]]
 key = 0x70412DAE
-cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNPfZMWEoAAYCMgAAAAIyAAAAAXg=", openEvent = true }
+cells = { openCondition = "AAAAACEFNcl4Pb8AEwIoAAYCNLiYp6YoAAYCMgAAAAIyAAAAAXg=", openEvent = true }
 
 [[VRFW.Game.TableKeyed.set]]
 key = 0x592B4DF7

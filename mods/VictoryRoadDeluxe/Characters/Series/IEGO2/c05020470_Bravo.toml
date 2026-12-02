@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020470"  # Bravo
-moves = [
-  { move = 0x650FA58E, level = 4 },                         # Spin Out
-  { move = 0x17110E3B, level = 10 },                        # Jumbo Sandwich
-  { move = 0xF7E49F60, level = 24 },                        # Magnetism
-  { move = 0xAC91D94F, level = 53 },                        # Major Miner
-]
+id = "bravo"  # Bravo
+
+[edit.moves]
+who00940 = 4  # Spin Out
+whd00850 = 10  # Jumbo Sandwich
+whd01030 = 24  # Magnetism
+who01210 = 53  # Major Miner
 
 [[edit.cards]]
-id = 0xEF89B70B  # MF/DF · mountain
+id = "c05020470"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mina bem medida[C]\\nTempo de recarga [CPASSIVE01]
 description.ja = "[CPASSIVE01]計算された地雷[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]精算地雷[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]精算地雷[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020470"
+head = "_face/05_GO2/c05020470/c05020470.g4tx"
+hair = "#EFEBD0"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

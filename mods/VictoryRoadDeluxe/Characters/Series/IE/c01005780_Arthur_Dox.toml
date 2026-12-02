@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005780"  # Arthur Dox
-moves = [
-  { move = 0xAAA6489B, level = 9 },                         # Spiral Shot
-  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
-  { move = 0x259F08C6, level = 20 },                        # Whirlwind Twister
-  { move = 0x43B5739B, level = 46 },                        # Lightning Bolt
-]
+id = "arthur_dox"  # Arthur Dox
+
+[edit.moves]
+whs00190 = 9  # Spiral Shot
+whs00360 = 12  # Dirt Ball
+who00030 = 20  # Whirlwind Twister
+who00370 = 46  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xD30692DC  # FW/MF · mountain
+id = "c01005780"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 209, technique = 165, pressure = 228, physical = 217, intelligence = 189, agility = 217, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa letal[C]\\nCom um colega da sua própria equ
 description.ja = "[CPASSIVE01]致命的な牙[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命獠牙[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命獠牙[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005780"
+head = "_face/01_IE1/c01005780/c01005780.g4tx"
+hair = "#DEDFC0"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

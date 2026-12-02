@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037700"  # Clark Phylen
-moves = [
-  { move = 0x01DB04F5, level = 7 },                         # Defence Scan
-  { move = 0x34256515, level = 23 },                        # Dynamite Shot
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0x4031A7F5, level = 33 },                        # Mole Fake
-]
+id = "clark_phylen"  # Clark Phylen
+
+[edit.moves]
+whd00140 = 7  # Defence Scan
+whs00170 = 23  # Dynamite Shot
+whs00740 = 30  # Cosmic Blast
+who00170 = 33  # Mole Fake
 
 [[edit.cards]]
-id = 0x61E9BBA6  # FW/MF · forest
+id = "c03037700"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 255, technique = 236, pressure = 184, physical = 157, intelligence = 203, agility = 180, freedom = 321 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Artilharia da floresta[C]\\nQuando um colega «Cé
 description.ja = "[CPASSIVE01]森の砲撃[C]\\n「頭脳派」の味方のシュート時：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之炮击[C]\\n「智将」的队友射门时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之砲擊[C]\\n「智將」的隊友射門時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037700"
+head = "_face/03_IE3/c03037700/c03037700.g4tx"
+hair = "#4C5D63"
+face = "#FFE1B1"
+iris = "#B47766"
+skin = "#FFE1B1"

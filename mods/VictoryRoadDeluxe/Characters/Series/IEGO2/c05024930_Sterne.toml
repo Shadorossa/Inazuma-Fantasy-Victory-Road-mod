@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024930"  # Sterne
-moves = [
-  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
-  { move = 0xF7E49F60, level = 11 },                        # Magnetism
-  { move = 0x828A53C8, level = 37 },                        # Plasma Ball
-  { move = 0xC755E805, level = 52 },                        # Triple Threat
-]
+id = "sterne"  # Sterne
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+whd01030 = 11  # Magnetism
+whs01970 = 37  # Plasma Ball
+whs01700 = 52  # Triple Threat
 
 [[edit.cards]]
-id = 0x0C5F760B  # FW/MF · forest
+id = "c05024930"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 312, control = 252, technique = 240, pressure = 204, physical = 159, intelligence = 223, agility = 166, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrela solitária[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]孤独な星[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]孤星[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]孤星[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024930"
+head = "_face/05_GO2/c05024930/c05024930.g4tx"
+hair = "#969277"
+face = "#F9E9CF"
+iris = "#334762"
+skin = "#F9E9CF"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010870"  # Chops Denton
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-  { move = 0x2F78EA0D, level = 64 },                        # Triangle Z
-]
+id = "chops_denton"  # Chops Denton
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00090 = 7  # Rodeo Clown
+whd00340 = 38  # Volcano Cut
+whs00260 = 64  # Triangle Z
 
 [[edit.cards]]
-id = 0x557C10AC  # MF/DF · fire
+id = "c01010870"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 204, technique = 182, pressure = 230, physical = 225, intelligence = 215, agility = 220, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça compacta[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]緊密な鎧[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧凑铠甲[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊湊鎧甲[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010870"
+head = "_face/01_IE1/c01010870/c01010870.g4tx"
+hair = "#A83808"
+face = "#E4B26E"
+iris = "#000000"
+skin = "#E4B26E"

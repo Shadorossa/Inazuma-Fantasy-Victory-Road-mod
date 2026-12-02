@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11040070"  # Godfrey Shahmann
-moves = [
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+
+[edit.moves]
+whd00090 = 1  # Shadow Stitch
+who00550 = 20  # Matador Feint
+who00630 = 30  # Ultra Moon
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x5F25CEFA  # MF/GK · forest
+id = "c11040070"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Finta de Toureiro[C]\\nPor cada adversário «Fera
 description.ja = "[CPASSIVE01]闘牛士のフェイント[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CR]マタドールフェイント[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]斗牛士假动作[C]\\n场上每有1名「野兽」的对手：[CR]斗牛诱步[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鬥牛士假動作[C]\\n場上每有1名「野獸」的對手：[CR]鬥牛誘步[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040070"
+head = "_face/11_VICTORY/c11040070/c11040070.g4tx"
+hair = "#857655"
+face = "#D0A175"
+iris = "#000000"
+skin = "#D0A175"

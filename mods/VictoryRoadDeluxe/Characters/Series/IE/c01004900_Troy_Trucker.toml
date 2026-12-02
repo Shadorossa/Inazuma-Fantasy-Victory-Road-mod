@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004900"  # Troy Trucker
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0x011AAF4B, level = 27 },                        # Gyro Head
-  { move = 0x1ECA5CE1, level = 33 },                        # Wrath Shot
-  { move = 0x7BA5586C, level = 56 },                        # Mad Express
-]
+id = "troy_trucker"  # Troy Trucker
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+whs00550 = 27  # Gyro Head
+whs00040 = 33  # Wrath Shot
+whd00510 = 56  # Mad Express
 
 [[edit.cards]]
-id = 0xA9FD52BB  # FW/DF · wind
+id = "c01004900"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sede audaz[C]\\nPor cada colega «Goleador» em ca
 description.ja = "[CPASSIVE01]果敢な渇望[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]果敢渴望[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]果敢渴望[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004900"
+head = "_face/01_IE1/c01004900/c01004900.g4tx"
+hair = "#B37E6E"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

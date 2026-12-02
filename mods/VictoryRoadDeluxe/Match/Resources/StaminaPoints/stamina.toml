@@ -42,6 +42,12 @@ jitter = 0.0
 halves = [2, 3, 4]  # the second half, the two halves of extra time
 shares = [0.30, 0.25, 0.25]  # per entry of halves
 
+# On the bench: + 4 % of his max per minute of match clock, while «Free substitutions» acts in the match (owner
+# 2026-12-02; docs/mods/victoryroaddeluxe-free-substitutions.md).
+[add.bench]
+regen_per_minute = 0.04
+switch = "free_substitutions"
+
 # Low PE: the player is slower and cannot dash; the tired run (Scripts/stamina_points.lua) follows this state too.
 [[add.state]]
 name = "exhausted"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004420"  # Flint Charcoal
-moves = [
-  { move = 0x0C08B663, level = 20 },                        # Doom Dive Drive
-  { move = 0x4FE09C7A, level = 40 },                        # Acrobatic Keep
-  { move = 0x00A10ABD, level = 60 },                        # Ball Lightning
-  { move = 0xB60E3C60, level = 61 },                        # Plasma Cut
-]
+id = "flint_charcoal"  # Flint Charcoal
+
+[edit.moves]
+whs01580 = 20  # Doom Dive Drive
+who00870 = 40  # Acrobatic Keep
+who00800 = 60  # Ball Lightning
+who01000 = 61  # Plasma Cut
 
 [[edit.cards]]
-id = 0xC12B8CCD  # MF/FW · fire
+id = "c04004420"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 261, technique = 250, pressure = 193, physical = 184, intelligence = 232, agility = 154, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brasa antiga[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]古の残り火[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]古老余烬[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]古老餘燼[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004420"
+head = "_face/04_GO1/c04004420/c04004420.g4tx"
+hair = "#787564"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

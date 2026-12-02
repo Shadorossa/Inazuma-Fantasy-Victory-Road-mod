@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032960"  # Emmanuel Ewerz
-moves = [
-  { move = 0xB37CD264, level = 3 },                         # Am-Bush
-  { move = 0x4BD584B7, level = 16 },                        # Power Charge
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0xB13A6C3D, level = 50 },                        # Zigzag Flame
-]
+id = "emmanuel_ewerz"  # Emmanuel Ewerz
+
+[edit.moves]
+whd00590 = 3  # Am-Bush
+whd00630 = 16  # Power Charge
+who00380 = 20  # Aikido
+whd00690 = 50  # Zigzag Flame
 
 [[edit.cards]]
-id = 0x0AF3C118  # DF/MF · wind
+id = "c03032960"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 193, technique = 201, pressure = 247, physical = 225, intelligence = 293, agility = 236, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Desarme de ferro[C]\\nPor cada adversário «Veloc
 description.ja = "[CPASSIVE01]鉄のタックル[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]钢铁铲断[C]\\n场上每有1名「速度型」的对手：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵剷斷[C]\\n場上每有1名「速度型」的對手：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032960"
+head = "_face/03_IE3/c03032960/c03032960.g4tx"
+hair = "#D66A00"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

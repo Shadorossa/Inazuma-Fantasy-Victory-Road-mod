@@ -1,0 +1,34 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Stalwart Boots: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_sh1100201"
+passive = "item_eq_sh1100201"
+[edit.scale_stats]
+kick = 0.5
+control = 0.3
+technique = 0
+pressure = 0
+physical = 0.2
+intelligence = 0
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+# eq_sh1100201: N: resistentes (stalwart)
+[[edit.embed.add]]
+id = "item_eq_sh1100201"
+blocks = ["wears_eq_sh1100201", "stamina_spend_m6"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_sh1100201"
+items = ["eq_sh1100201"]

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027940"  # Cerise Crane
-moves = [
-  { move = 0x259F08C6, level = 1 },                         # Whirlwind Twister
-  { move = 0x518BCA26, level = 29 },                        # Fire Tornado
-  { move = 0x54C4DCA3, level = 58 },                        # Butterfly Trance
-  { move = 0x64B40078, level = 58 },                        # The Phoenix
-]
+id = "cerise_crane"  # Cerise Crane
+
+[edit.moves]
+who00030 = 1  # Whirlwind Twister
+whs00030 = 29  # Fire Tornado
+whs00730 = 58  # Butterfly Trance
+whs00410 = 58  # The Phoenix
 
 [[edit.cards]]
-id = 0x940C71AC  # MF/FW · fire
+id = "c02027940"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 248, technique = 248, pressure = 192, physical = 177, intelligence = 227, agility = 182, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último empurrão de treino[C]\\nNo último terço
 description.ja = "[CPASSIVE01]練習の最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]训练的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]訓練的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027940"
+head = "_face/02_IE2/c02027940/c02027940.g4tx"
+hair = "#CA3900"
+face = "#FFE0B1"
+iris = "#238296"
+skin = "#FFE0B1"

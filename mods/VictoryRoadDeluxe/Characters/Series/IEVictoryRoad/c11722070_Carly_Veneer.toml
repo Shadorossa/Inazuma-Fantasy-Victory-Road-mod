@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722070"  # Carly Veneer
-moves = [
-  { move = 0xA3980723, level = 20 },                        # Colosseum Guard
-  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "carly_veneer"  # Carly Veneer
+
+[edit.moves]
+whk00620 = 20  # Colosseum Guard
+whk00510 = 30  # Hammer of Fury
+whk00230 = 38  # Infinite Wall
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x6769C369  # GK/DF · mountain
+id = "c11722070"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Portas fechadas[C]\\nSe estiver a ganhar:\\npoder 
 description.ja = "[CPASSIVE01]閉ざされた扉[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧闭之门[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊閉之門[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722070"
+head = "_face/11_VICTORY/c11722070/c11722070.g4tx"
+hair = "#E6CAC9"
+face = "#FEDACA"
+iris = "#7A5F54"
+skin = "#FFDACA"

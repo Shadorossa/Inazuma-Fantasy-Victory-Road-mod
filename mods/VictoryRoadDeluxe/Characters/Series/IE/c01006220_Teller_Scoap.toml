@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006220"  # Teller Scoap
-moves = [
-  { move = 0xBE0E4AD0, level = 9 },                         # Fireball Knuckle
-  { move = 0xE9968761, level = 18 },                        # Rocket Kobushi
-  { move = 0xDCA94D3F, level = 42 },                        # Flash Upper
-  { move = 0xC379BE95, level = 51 },                        # Counter Strike
-]
+id = "teller_scoap"  # Teller Scoap
+
+[edit.moves]
+whk00030 = 9  # Fireball Knuckle
+whk00150 = 18  # Rocket Kobushi
+whk00570 = 42  # Flash Upper
+whk00060 = 51  # Counter Strike
 
 [[edit.cards]]
-id = 0x3D971753  # GK/MF · mountain
+id = "c01006220"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resguardo sólido[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]堅固な庇護[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚实庇护[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅實庇護[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006220"
+head = "_face/01_IE1/c01006220/c01006220.g4tx"
+hair = "#C1706C"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024550"  # Gayle Revel
-moves = [
-  { move = 0xAAA6489B, level = 1 },                         # Spiral Shot
-  { move = 0x261BDCA8, level = 29 },                        # Moonsault
-  { move = 0xAA67E325, level = 37 },                        # Desert Blast
-  { move = 0x74CC079C, level = 49 },                        # Big Fan
-]
+id = "gayle_revel"  # Gayle Revel
+
+[edit.moves]
+whs00190 = 1  # Spiral Shot
+who00230 = 29  # Moonsault
+whd00580 = 37  # Desert Blast
+who00450 = 49  # Big Fan
 
 [[edit.cards]]
-id = 0x96B81667  # MF/DF · forest
+id = "c02024550"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 232, technique = 228, pressure = 159, physical = 208, intelligence = 189, agility = 171, freedom = 251 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Redemoinho do deserto[C]\\nPoder de [CPASSIVE01]dr
 description.ja = "[CPASSIVE01]砂漠のつむじ風[C]\\n6m以内の相手の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]沙漠旋风[C]\\n6米内对手的[CPASSIVE01]盘带[C]威力[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]沙漠旋風[C]\\n6米內對手的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024550"
+head = "_face/02_IE2/c02024550/c02024550.g4tx"
+hair = "#AA5D42"
+face = "#FFE1B1"
+iris = "#D5A207"
+skin = "#FFE1B1"

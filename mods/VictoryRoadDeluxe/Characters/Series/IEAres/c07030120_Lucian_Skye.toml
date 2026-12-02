@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030120"  # Lucian Skye
+id = "lucian_skye"  # Lucian Skye
 birthday = { month = 11, day = 7 }
-moves = [
-  { move = 0x2296A01A, level = 13 },                        # Southern Cross
-  { move = 0x8D9AC3F9, level = 20 },                        # Twister Trap
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x20D01E43, level = 38 },                        # Hey Presto
-]
+
+[edit.moves]
+who00430 = 13  # Southern Cross
+whd01460 = 20  # Twister Trap
+who00040 = 30  # Illusory Ball
+who00730 = 38  # Hey Presto
 
 [[edit.cards]]
-id = 0x3ECAB93C  # MF/GK · forest
+id = "c07030120"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Cabeça da equipa[C]\\nInteligência [CPASSIVE01]+
 description.ja = "[CPASSIVE01]チームの頭脳[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队之首[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊之首[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030120"
+head = "_face/07_ARES/c07030120/c07030120.g4tx"
+hair = "#99928A"
+face = "#FEDAB8"
+iris = "#577C8E"
+skin = "#FDDAB8"

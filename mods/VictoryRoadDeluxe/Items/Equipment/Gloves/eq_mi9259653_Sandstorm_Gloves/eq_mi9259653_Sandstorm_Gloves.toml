@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # A4CCE1BC すなあらしグローブ, Galaxy
+id = "sandstorm_gloves"
+base = "eq_mi0104701"
+category = "gloves"
+icon_key = "eq_mi9259653"
+icon_png = "eq_mi9259653_Sandstorm_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Tormenta de arena"
+name.en = "Sandstorm Gloves"
+name.fr = "Gants Tempête de sable"
+name.de = "Sandsturm-Handschuhe"
+name.it = "Guanti Tempesta di sabbia"
+name.pt = "Luvas Tempestade de areia"
+name.ja = "すなあらしグローブ"
+name.zh_hans = "沙暴手套"
+name.zh_hant = "沙暴手套"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.8286
+physical = 0
+intelligence = 0
+agility = 0.1714
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.sandstorm_gloves"
+costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000006", count = 5 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0104701
+item = "VictoryRoadDeluxe.sandstorm_gloves"
+price = 11
+currency = "tk_bb000001"

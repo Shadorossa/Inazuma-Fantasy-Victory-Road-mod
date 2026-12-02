@@ -161,6 +161,38 @@ local function ident(h)
   return nil
 end
 
+-- A stored template may hold a shadow record (a card's second appearance in a team, docs/framework/shadow-records.md):
+-- shadows live in memory only, so after a load its handle names no one. Each such member of set 0 of `w` gets a shadow
+-- of the card `idents` recorded for its place again (VRFW.shadows.again), its handle replaced in the member list and in
+-- the team fields (captain, aura places); a card no longer in the bank leaves the place for validate to empty, so the
+-- team stays whole or loses that appearance cleanly. Answers how many came back.
+local function shadows_again(w, idents)
+  local Shadows = VRFW.shadows
+  if Shadows == nil then return 0 end
+  local back = 0
+  for t = 0, S.TEAMS - 1 do
+    for k = 0, S.MEMBERS - 1 do
+      local h = S.member_handle(w, 0, t, k)
+      if h ~= 0 and Shadows.is_shadow(h) then
+        local off = (t * S.MEMBERS + k) * 8
+        local par, ord = B.read_word(idents, off) or 0, B.read_word(idents, off + 4) or 0
+        local shadow, why = nil, "the template names no card for the place"
+        if par ~= 0 and ord ~= 0 then shadow, why = Shadows.again(h, par, ord) end
+        if shadow == nil then
+          warn(string.format("template team %d place %d: the shadow record %08X does not come back (%s): the place is emptied", t, k, h, tostring(why)))
+        elseif shadow ~= h then
+          w[S.wi(0, S.member_off(t, k))] = shadow
+          S.replace_team_field(w, 0, t, h, shadow)
+          back = back + 1
+        else
+          back = back + 1
+        end
+      end
+    end
+  end
+  return back
+end
+
 -- The docks (0-based) the vs, esports and tournament active team sets point at.
 local function active_docks(party)
   local out = {}
@@ -587,6 +619,7 @@ local function dock_template(n, online)
   local new_w, dropped
   if tpl.content == "stored" then
     new_w = B.read_words(tpl.set, 0, S.WPD)
+    shadows_again(new_w, tpl.idents)
     dropped = S.validate(new_w, tpl.idents, ident, 1)
   else
     new_w = S.new_template(cur, unused_source(st, docks))
@@ -620,6 +653,7 @@ local function template_words(st, n, party)
     return data and read_set(data, t, S.FIRST_DOCK + S.dock_of(st, n)) or nil
   end
   local w = B.read_words(tpl.set, 0, S.WPD)
+  -- a read for a listing or a rival copy: a gone shadow is not made again here (only a template put into a dock is)
   S.validate(w, tpl.idents, ident, 1)
   return w
 end

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140120"  # Imogen Greenbourne
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x70417B2E, level = 20 },                        # Deceptor Dribble
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "imogen_greenbourne"  # Imogen Greenbourne
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00250 = 20  # Deceptor Dribble
+whd00380 = 38  # Sigma Zone
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xE8CC832D  # MF/DF · forest
+id = "c11140120"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 242, technique = 235, pressure = 188, physical = 213, intelligence = 215, agility = 184, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça fria para todos[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]全員冷静に[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]全员冷静[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]全員冷靜[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140120"
+head = "_face/11_VICTORY/c11140120/c11140120.g4tx"
+hair = "#8C8F5A"
+face = "#F9CDBB"
+iris = "#223A4C"
+skin = "#F9CDBB"

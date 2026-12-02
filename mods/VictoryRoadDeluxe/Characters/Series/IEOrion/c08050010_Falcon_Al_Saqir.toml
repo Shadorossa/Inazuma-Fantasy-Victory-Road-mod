@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050010"  # Falcon Al-Saqir
-moves = [
-  { move = 0x4F387999, level = 13 },                        # Sun Block
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0xB01D1B68, level = 30 },                        # Power Spike
-  { move = 0xDF2D9951, level = 38 },                        # Close Counter
-]
+id = "falcon_al_saqir"  # Falcon Al-Saqir
+
+[edit.moves]
+whk01540 = 13  # Sun Block
+whk00350 = 20  # Double Rocket
+whk00830 = 30  # Power Spike
+whk00770 = 38  # Close Counter
 
 [[edit.cards]]
-id = 0x6D2D0581  # GK/MF · wind
+id = "c08050010"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 198, technique = 178, pressure = 236, physical = 196, intelligence = 228, agility = 247, freedom = 243 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Falcão do deserto[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]砂漠の鷹[C]\\nピッチ上の[CPASSIVE01]アラブの火の鳥軍団[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙漠之隼[C]\\n场上每有1名[CPASSIVE01]阿拉伯火鸟军团[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙漠之隼[C]\\n場上每有1名[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050010"
+head = "_face/08_ORION/c08050010/c08050010.g4tx"
+hair = "#1B8B9A"
+face = "#FFD3B4"
+iris = "#9F8854"
+skin = "#FFD3B4"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500180"  # Donnie Summerfield
-moves = [
-  { move = 0x07D16DA0, level = 13 },                        # Inazuma-1
-  { move = 0x47380F29, level = 20 },                        # Echo Ball
-  { move = 0xB039ADB4, level = 38 },                        # Inazuma Break
-  { move = 0x2B8C597E, level = 38 },                        # Fugue Wave
-]
+id = "donnie_summerfield"  # Donnie Summerfield
+
+[edit.moves]
+whs00050 = 13  # Inazuma-1
+who00570 = 20  # Echo Ball
+whs00380 = 38  # Inazuma Break
+who00830 = 38  # Fugue Wave
 
 [[edit.cards]]
-id = 0x7C328F71  # MF/FW · wind
+id = "c11500180"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salto inicial[C]\\nNo início de cada parte: tens�
 description.ja = "[CPASSIVE01]最初の跳躍[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]起跳[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]起跳[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500180"
+head = "_face/11_VICTORY/c11500180/c11500180.g4tx"
+hair = "#61463E"
+face = "#F2C5A6"
+iris = "#92715E"
+skin = "#F2C5A6"

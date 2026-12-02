@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11804050"  # Sturm Schwartzkopf
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x8B90AAAC, level = 20 },                        # Fortissimo
-  { move = 0xF9C4BCF4, level = 38 },                        # Double Helix
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "sturm_schwartzkopf"  # Sturm Schwartzkopf
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whs01570 = 20  # Fortissimo
+whs02330 = 38  # Double Helix
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xFBA21F82  # FW/MF · forest
+id = "c11804050"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Veterano do gramado[C]\\nPor cada colega da saga I
 description.ja = "[CPASSIVE01]芝生のベテラン[C]\\nピッチ上のIE2シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]草地老将[C]\\n场上每有1名IE2系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]草地老將[C]\\n場上每有1名IE2系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804050"
+head = "_face/11_VICTORY/c11804050/c11804050.g4tx"
+hair = "#E7E8EC"
+face = "#FABC71"
+iris = "#595959"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008690"  # Hans Bigger
-moves = [
-  { move = 0x4E9A9232, level = 17 },                        # Spinning Cut
-  { move = 0x0F703132, level = 18 },                        # Black Magic
-  { move = 0x322F0C40, level = 24 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 40 },                        # Dark Whirlwind
-]
+id = "hans_bigger"  # Hans Bigger
+
+[edit.moves]
+whd00130 = 17  # Spinning Cut
+who00100 = 18  # Black Magic
+whd00060 = 24  # Spider Web
+who00400 = 40  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x39B51177  # DF/MF · forest
+id = "c01008690"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eficiência paciente[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]忍耐の効率[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]耐心效率[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]耐心效率[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008690"
+head = "_face/01_IE1/c01008690/c01008690.g4tx"
+hair = "#D17922"
+face = "#EFAD6B"
+iris = "#040404"
+skin = "#EFAD6B"

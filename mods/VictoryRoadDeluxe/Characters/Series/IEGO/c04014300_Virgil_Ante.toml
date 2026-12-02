@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014300"  # Virgil Ante
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x141046AB, level = 28 },                        # Overnight Fortress
-  { move = 0x322F0C40, level = 36 },                        # Spider Web
-  { move = 0x039DBAAC, level = 43 },                        # Land of Ice
-]
+id = "virgil_ante"  # Virgil Ante
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+whd01080 = 28  # Overnight Fortress
+whd00060 = 36  # Spider Web
+whd00240 = 43  # Land of Ice
 
 [[edit.cards]]
-id = 0xCB32D17A  # DF/MF · wind
+id = "c04014300"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 205, technique = 225, pressure = 209, physical = 220, intelligence = 261, agility = 198, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]風の霧[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之雾[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之霧[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014300"
+head = "_face/04_GO1/c04014300/c04014300.g4tx"
+hair = "#D3D1C3"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

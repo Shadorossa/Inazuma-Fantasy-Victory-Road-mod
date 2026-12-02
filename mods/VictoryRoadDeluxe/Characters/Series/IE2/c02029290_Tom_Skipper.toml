@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029290"  # Tom Skipper
-moves = [
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0xD9477198, level = 1 },                         # Emperor Penguin X
-  { move = 0xA4B51923, level = 25 },                        # The Typhoon
-  { move = 0xB576BB31, level = 70 },                        # The Earth
-]
+id = "tom_skipper"  # Tom Skipper
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+whs01310 = 1  # Emperor Penguin X
+whs00990 = 25  # The Typhoon
+whs00480 = 70  # The Earth
 
 [[edit.cards]]
-id = 0xCD289733  # FW/MF · wind
+id = "c02029290"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 331, control = 265, technique = 259, pressure = 147, physical = 197, intelligence = 196, agility = 169, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vendaval de turbilhão[C]\\nPoder das supertécnic
 description.ja = "[CPASSIVE01]つむじ風の疾風[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]旋风狂飙[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]旋風狂飆[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029290"
+head = "_face/02_IE2/c02029290/c02029290.g4tx"
+hair = "#D7C9BB"
+face = "#E4A363"
+iris = "#7DA872"
+skin = "#E4A363"

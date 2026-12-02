@@ -1,5 +1,5 @@
 -- Player birthdays: the cards whose character has a birthday (the `birthday` field of his VRFW.Character [[edit]] block,
--- in any mod), published once at start for the menus (Modes/Events/Birthdays/all_scripts/victoryroaddeluxe_player_birthdays.lua) and the match stats
+-- in any mod), published once at start for the menus (Modes/Events/Birthdays/Patches/all/100_victoryroaddeluxe_player_birthdays.lua) and the match stats
 -- (Features/player_birthdays.toml). The dates are always published; the stat multiplier only while the option row
 -- «player_birthdays» is on: the x2 stats, the boosted player page and the «x2» badge all read it. Nothing is saved.
 local info, warn = VRFW.logger("VictoryRoadDeluxe.PlayerBirthdays")

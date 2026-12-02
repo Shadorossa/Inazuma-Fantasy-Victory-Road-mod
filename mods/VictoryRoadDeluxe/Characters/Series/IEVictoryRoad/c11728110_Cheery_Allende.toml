@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728110"  # Cheery Allende
-moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "cheery_allende"  # Cheery Allende
+
+[edit.moves]
+whs01590 = 1  # Will-o'-the-Wisp Shot
+whd00090 = 20  # Shadow Stitch
+whd00730 = 30  # Hunter's Net
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x5F4CEEBC  # DF/GK · forest
+id = "c11728110"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Poço sem fundo[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]底なしの井戸[C]\\nピッチ上の[CPASSIVE01]水泳部[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]无底深井[C]\\n场上每有1名[CPASSIVE01]游泳社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無底深井[C]\\n場上每有1名[CPASSIVE01]游泳社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728110"
+head = "_face/11_VICTORY/c11728110/c11728110.g4tx"
+hair = "#A5C2C8"
+face = "#FFDCC9"
+iris = "#D893B0"
+skin = "#FFDCC9"

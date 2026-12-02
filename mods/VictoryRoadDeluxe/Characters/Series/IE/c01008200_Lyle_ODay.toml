@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008200"  # Lyle O'Day
-moves = [
-  { move = 0x2EBA803A, level = 14 },                        # Dirt Ball
-  { move = 0x2CFC3E63, level = 20 },                        # Dragon Crash
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0x4890FB67, level = 36 },                        # Twin Boost
-]
+id = "lyle_o_day"  # Lyle O'Day
+
+[edit.moves]
+whs00360 = 14  # Dirt Ball
+whs00060 = 20  # Dragon Crash
+who00140 = 25  # Bewildered
+whs00020 = 36  # Twin Boost
 
 [[edit.cards]]
-id = 0xEF7E02E2  # FW/MF · mountain
+id = "c01008200"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 247, technique = 221, pressure = 173, physical = 189, intelligence = 185, agility = 177, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência faminta[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]飢えた連続[C]\\n自チームのゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]饥渴连发[C]\\n己方进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]飢渴連發[C]\\n己方進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008200"
+head = "_face/01_IE1/c01008200/c01008200.g4tx"
+hair = "#938C70"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

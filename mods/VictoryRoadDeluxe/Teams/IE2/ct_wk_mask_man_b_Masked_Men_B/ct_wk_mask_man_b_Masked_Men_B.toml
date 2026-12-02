@@ -1,0 +1,137 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) Mask Man B (IE2, «Oumihara's Coach's route» #2; report status: missing).
+[[add]]
+id = "ct_wk_mask_man_b"
+based_on = "tm_cro_ie2_2020"
+kit = "rt_slot_5v5_t1_kit"
+level = 37
+series = "IE2"
+roster = "exact"
+name = { all = "Masked Men B", es = "Enmascarados B", ja = "マスクマンＢ" }
+short = { all = "Masked Men B", es = "Enmascarados B", ja = "マスクマンＢ" }
+emblem = "VictoryRoadDeluxe.ct_wk_mask_man_b"
+
+[[add.member]]  # Yokochi = Dave Lung (GK)
+card = "c02028680"
+number = 1
+
+[[add.member]]  # Khohei = Ryan Haywood (DF)
+card = "c02026530"
+number = 2
+
+[[add.member]]  # Hanabuki = Toby Cohill (DF)
+card = "c02027590"
+number = 3
+
+[[add.member]]  # Waji = Al Stringer (DF)
+card = "c02026560"
+number = 4
+
+[[add.member]]  # Ooshika = Chad Jowell (GK)
+card = "c02026590"
+number = 5
+
+[[add.member]]  # Gold = Finn Geld (FW)
+card = "c02029160"
+number = 6
+captain = true
+
+[[add.member]]  # Koumoto = Odo Cologne (MF)
+card = "c01005360"
+number = 7
+
+[[add.member]]  # Sihero = Bill Fierce (MF)
+card = "c02026570"
+number = 8
+
+[[add.member]]  # Higasa = Max Motto (MF)
+card = "c02027190"
+number = 9
+
+[[add.member]]  # Kate = Betty Backer (FW)
+card = "c02025870"
+number = 10
+
+[[add.member]]  # Nakashima = Junior Cage (DF)
+card = "c02027110"
+number = 11
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_mask_man_b"
+card_moves = 4
+
+# Variant ie2_marytimes_u02 of this team (joined from ie2_marytimes_u02_Masked_Men_B.toml, 2026-11-29)
+# u02: DS PracticeGame3B record 390 «Enmascarados B» Lv 37
+[[add]]
+id = "ie2_marytimes_u02"
+based_on = "VictoryRoadDeluxe.ct_wk_mask_man_b"
+series = "IE2"
+same_as = "VictoryRoadDeluxe.ct_wk_mask_man_b"
+key = "evt_te_778983"
+
+[[edit]]
+id = "ie2_marytimes_u02"
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whk00070 = 57, who00170 = 65, whd00080 = 75, whk00340 = 89 }  # Sliding Goal, Mole Fake, Fake Ball, Dual Smash
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00160 = 64, whd00210 = 70, who00140 = 72, who00010 = 86 }  # Doppelganger, Blade Attack, Bewildered, Clone Faker
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00160 = 60, who00080 = 68, whd00070 = 75, who00450 = 89 }  # Doppelganger, Zigzag Spark, Cyclone, Big Fan
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00020 = 54, who00190 = 59, who00040 = 70, who00080 = 86 }  # Killer Slide, Monkey Turn, Illusory Ball, Zigzag Spark
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00100 = 50, whk00370 = 55, whk00160 = 73, whk00250 = 84 }  # Sumo Stomp, Swan Dive, Wild Claw, Utter Gutsiness Catch
+
+[[edit.member]]  # Finn Geld, DS Lv 37: whs00430@74 · whs00590@100
+patch = true
+level_offset = 0
+moves = { whs00430 = 74, whs00590 = 100 }  # Dark Tornado, Dual Strike
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00050 = 48, who00230 = 60, whd00090 = 72, whd00260 = 90 }  # Dash Accelerator, Moonsault, Shadow Stitch, Circus Block
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00190 = 53, whd00210 = 62, who00140 = 69, whd00410 = 84 }  # Monkey Turn, Blade Attack, Bewildered, Flame Dance
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00150 = 50, whs00200 = 60, who00230 = 72, whd00130 = 79 }  # Rolling Kick, Freeze Shot, Moonsault, Spinning Cut
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00060 = 63, whs00430 = 74, who00380 = 96, whd00470 = 99 }  # Dragon Crash, Dark Tornado, Aikido, Sleeping Dust
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whd00150 = 54, who00120 = 63, who00140 = 74, whd00090 = 85 }  # Ghost Pull, Poison Fog, Bewildered, Shadow Stitch

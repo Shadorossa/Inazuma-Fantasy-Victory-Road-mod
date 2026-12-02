@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014010"  # Teo Chaspet
-moves = [
-  { move = 0xF6E75EE9, level = 6 },                         # Headbanger
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0xC2E6ADBF, level = 30 },                        # Log Roll
-  { move = 0xDBFD9CFE, level = 37 },                        # Big Ball Trick
-]
+id = "teo_chaspet"  # Teo Chaspet
+
+[edit.moves]
+whs01520 = 6  # Headbanger
+whs01940 = 13  # Bouncing Bunny
+who00680 = 30  # Log Roll
+who00690 = 37  # Big Ball Trick
 
 [[edit.cards]]
-id = 0xD06F5E62  # FW/MF · forest
+id = "c04014010"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 235, technique = 251, pressure = 216, physical = 159, intelligence = 197, agility = 197, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014010"
+head = "_face/04_GO1/c04014010/c04014010.g4tx"
+hair = "#665C52"
+face = "#FFC792"
+iris = "#462D23"
+skin = "#FFC792"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005500"  # Casey Novak
-moves = [
-  { move = 0x33ED6677, level = 8 },                         # Doppelganger
-  { move = 0x322F0C40, level = 22 },                        # Spider Web
-  { move = 0xB4757AB8, level = 50 },                        # Divine Stamp
-  { move = 0x485150D9, level = 50 },                        # Body Shield
-]
+id = "casey_novak"  # Casey Novak
+
+[edit.moves]
+whd00160 = 8  # Doppelganger
+whd00060 = 22  # Spider Web
+whd00190 = 50  # Divine Stamp
+whd00430 = 50  # Body Shield
 
 [[edit.cards]]
-id = 0x185BCCBA  # DF/MF · forest
+id = "c01005500"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerca robusta[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]屈強な柵[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]强健栅栏[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]強健柵欄[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005500"
+head = "_face/01_IE1/c01005500/c01005500.g4tx"
+hair = "#C8C5A4"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

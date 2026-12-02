@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011050"  # Philippa Belle
-moves = [
-  { move = 0x7C6D5B0E, level = 16 },                        # Astro Break
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0xAAD10DF7, level = 33 },                        # Mermaid Smash
-  { move = 0x332CCDC9, level = 39 },                        # Heel Kick
-]
+id = "philippa_belle"  # Philippa Belle
+
+[edit.moves]
+whs00500 = 16  # Astro Break
+whs01640 = 30  # Flying Fish
+whs02450 = 33  # Mermaid Smash
+whs00570 = 39  # Heel Kick
 
 [[edit.cards]]
-id = 0x83DD6B54  # FW/MF · fire
+id = "c04011050"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 296, technique = 198, pressure = 278, physical = 123, intelligence = 290, agility = 140, freedom = 213 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Especialista em Tornado de Fogo[C]\\nPoder de [CR]
 description.ja = "[CPASSIVE01]ファイアトルネードのスペシャリスト[C]\\nチーム全員の[CR]デスドロップ[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰龙卷风之专家[C]\\n全队[CR]死亡坠落[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰龍捲風之專家[C]\\n全隊[CR]死亡墜落[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011050"
+head = "_face/04_GO1/c04011050/c04011050.g4tx"
+hair = "#704E59"
+face = "#F0CFB0"
+iris = "#DBD284"
+skin = "#F0CFB0"

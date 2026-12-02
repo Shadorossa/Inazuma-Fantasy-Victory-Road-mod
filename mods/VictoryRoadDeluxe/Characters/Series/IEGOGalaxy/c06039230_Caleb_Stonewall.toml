@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039230"  # Caleb Stonewall
 birthday = { month = 2, day = 8 }
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0xC16279D1, level = 1 },                         # Field of Force
-  { move = 0xBF6D0AC5, level = 50 },                        # Emperor Penguin No. 3
-]
 VRFW.MoveGrades = [
   { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
 ]
 celebrations = ["VictoryRoadDeluxe.cross_fudou"]
 celebration_auto = "VictoryRoadDeluxe.cross_fudou"
 
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
+
 [[edit.cards]]
-id = 0xFEE8721A  # MF/FW · fire
+id = "c06039230"  # MF/FW · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 306, control = 282, technique = 259, pressure = 208, physical = 173, intelligence = 282, agility = 170, freedom = 217 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Carrinho pela justiça[C]\\nQuando um colega sofre
 description.ja = "[CPASSIVE01]正義のタックル[C]\\n味方がファウルを受けた時、[CPASSIVE01]レジスタンスジャパン[C]の味方がピッチにいる間：\\n自チームのテンション[CPASSIVE01]+2[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]正义铲断[C]\\n队友被犯规时、场上有[CPASSIVE01]反叛日本[C]的队友时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]正義鏟斷[C]\\n隊友被犯規時、場上有[CPASSIVE01]反叛日本[C]的隊友時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039230"
+head = "_face/06_GO3/c06039230/c06039230.g4tx"
+hair = "#61492F"
+face = "#F8C89A"
+iris = "#445C4E"
+skin = "#F8C89A"

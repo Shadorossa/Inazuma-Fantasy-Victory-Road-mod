@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000930"  # Sithri Peon
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0xF4604B0E, level = 1 },                         # Fancy-Footwork
-  { move = 0x17110E3B, level = 32 },                        # Jumbo Sandwich
-  { move = 0xDE8F72FA, level = 32 },                        # Under Miner
-]
+id = "sithri_peon"  # Sithri Peon
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whd01230 = 1  # Fancy-Footwork
+whd00850 = 32  # Jumbo Sandwich
+whd01300 = 32  # Under Miner
 
 [[edit.cards]]
-id = 0x5F8AB988  # DF/MF · mountain
+id = "c04000930"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Soldado raso[C]\\nSe estiver a perder: físico [CP
 description.ja = "[CPASSIVE01]一兵卒[C]\\nビハインド中：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]普通士兵[C]\\n落后时：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]普通士兵[C]\\n落後時：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000930"
+head = "_face/04_GO1/c04000930/c04000930.g4tx"
+hair = "#3E3A5B"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

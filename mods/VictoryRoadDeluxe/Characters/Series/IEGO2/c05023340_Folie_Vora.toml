@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023340"  # Folie Vora
-moves = [
-  { move = 0xC9BAEA82, level = 11 },                        # Eye of the Storm
-  { move = 0x9EA7BBCD, level = 19 },                        # Magmire
-  { move = 0x86F5F6E8, level = 29 },                        # Cupid's Arrow
-  { move = 0x00A10ABD, level = 44 },                        # Ball Lightning
-]
+id = "folie_vora"  # Folie Vora
+
+[edit.moves]
+who00980 = 11  # Eye of the Storm
+who01230 = 19  # Magmire
+whs02060 = 29  # Cupid's Arrow
+who00800 = 44  # Ball Lightning
 
 [[edit.cards]]
-id = 0xD35E5DA3  # MF/FW · fire
+id = "c05023340"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Confiança na loucura[C]\\nPoder de [CPASSIVE01]de
 description.ja = "[CPASSIVE01]狂気への信頼[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]信赖疯狂[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]信賴瘋狂[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023340"
+head = "_face/05_GO2/c05023340/c05023340.g4tx"
+hair = "#E5E6E8"
+face = "#BA8D6C"
+iris = "#E981CD"
+skin = "#BA8D6C"

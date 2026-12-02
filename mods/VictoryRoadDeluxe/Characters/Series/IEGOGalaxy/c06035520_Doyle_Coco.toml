@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035520"  # Doyle Coco
-moves = [
-  { move = 0x81FC5E34, level = 1 },                         # Driving Header
-  { move = 0x15138722, level = 23 },                        # Will-o'-the-Wisp Shot
-  { move = 0xECB91078, level = 38 },                        # Volcanic Flight
-  { move = 0x1CFBA7D4, level = 65 },                        # Twister Tornado
-]
+id = "doyle_coco"  # Doyle Coco
+
+[edit.moves]
+whs02460 = 1  # Driving Header
+whs01590 = 23  # Will-o'-the-Wisp Shot
+whd01320 = 38  # Volcanic Flight
+whs02680 = 65  # Twister Tornado
 
 [[edit.cards]]
-id = 0xA86AEA66  # FW/MF · mountain
+id = "c06035520"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 275, technique = 221, pressure = 138, physical = 190, intelligence = 180, agility = 198, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da montanha[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]山のシュート[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射门[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射門[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035520"
+head = "_face/06_GO3/c06035520/c06035520.g4tx"
+hair = "#EDCD6A"
+face = "#EDE7D7"
+iris = "#000000"
+skin = "#9DA2A7"

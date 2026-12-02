@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020370"  # Soji Okita
-moves = [
-  { move = 0xE11DE782, level = 12 },                        # Chrysanthemum Katana
-  { move = 0x64CDCFB9, level = 38 },                        # Rising Dragon
-  { move = 0xAF150D21, level = 53 },                        # Swallow Counter
-  { move = 0xC755E805, level = 69 },                        # Triple Threat
-]
+id = "soji_okita"  # Soji Okita
+
+[edit.moves]
+whs02220 = 12  # Chrysanthemum Katana
+who00840 = 38  # Rising Dragon
+who01010 = 53  # Swallow Counter
+whs01700 = 69  # Triple Threat
 
 [[edit.cards]]
-id = 0xEAC6A18E  # FW/MF · fire
+id = "c05020370"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 313, control = 296, technique = 271, pressure = 166, physical = 138, intelligence = 238, agility = 177, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fio do enfermo[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]病める剣士の刃[C]\\n各ハーフの最後の3分の1：\\n「スピードスター」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]病中之刃[C]\\n每个半场的最后三分之一：\\n所有「速度型」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]病中之刃[C]\\n每個半場的最後三分之一：\\n所有「速度型」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020370"
+head = "_face/05_GO2/c05020370/c05020370.g4tx"
+hair = "#34195C"
+face = "#C9966B"
+iris = "#785A72"
+skin = "#C9966B"

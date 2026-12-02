@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014330"  # Preston Digitate
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xA9062A29, level = 21 },                        # Ultrasonic
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "preston_digitate"  # Preston Digitate
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00820 = 21  # Ultrasonic
+whk01030 = 30  # Gyro-Blocker
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0xE01F82B9  # GK/MF · forest
+id = "c04014330"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 236, technique = 232, pressure = 178, physical = 211, intelligence = 204, agility = 215, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014330"
+head = "_face/04_GO1/c04014330/c04014330.g4tx"
+hair = "#76452D"
+face = "#F8C89A"
+iris = "#D64D32"
+skin = "#F8C89A"

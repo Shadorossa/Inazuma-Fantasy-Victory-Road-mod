@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210160"  # Hugo Severian
-moves = [
-  { move = 0x19B4B151, level = 13 },                        # Great Blaster
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-]
+
+[edit.moves]
+whs02180 = 13  # Great Blaster
+whd00790 = 20  # Ozone Flayer
+whs01970 = 30  # Plasma Ball
+who00810 = 30  # Dance on Air
 
 [[edit.cards]]
-id = 0xC2D4BBF7  # FW/MF · wind
+id = "c11210160"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 336, control = 248, technique = 247, pressure = 192, physical = 197, intelligence = 216, agility = 171, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raio de Hugo[C]\\nAo fazer um sprint:\\npoder de [
 description.ja = "[CPASSIVE01]ヒューゴの稲妻[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]雨果之雷[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雨果之雷[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210160"
+head = "_face/11_VICTORY/c11210160/c11210160.g4tx"
+hair = "#C0C0C0"
+face = "#FFDECD"
+iris = "#F4E06F"
+skin = "#FFDECD"

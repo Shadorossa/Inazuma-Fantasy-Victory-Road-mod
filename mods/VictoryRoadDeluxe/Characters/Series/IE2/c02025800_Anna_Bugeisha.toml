@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025800"  # Anna Bugeisha
-moves = [
-  { move = 0x4B142F09, level = 6 },                         # Teleport Shot
-  { move = 0x70417B2E, level = 29 },                        # Deceptor Dribble
-  { move = 0x63BDA8A4, level = 38 },                        # Inazuma Drop
-  { move = 0x2D3E5454, level = 54 },                        # Clone Shot
-]
+id = "anna_bugeisha"  # Anna Bugeisha
+
+[edit.moves]
+whs00220 = 6  # Teleport Shot
+who00250 = 29  # Deceptor Dribble
+whs00010 = 38  # Inazuma Drop
+whs00160 = 54  # Clone Shot
 
 [[edit.cards]]
-id = 0x5BAB1614  # FW/MF · wind
+id = "c02025800"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 269, technique = 194, pressure = 169, physical = 135, intelligence = 194, agility = 184, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada de altitude[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]高地の暴走[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]高地狂奔[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]高地狂奔[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025800"
+head = "_face/02_IE2/c02025800/c02025800.g4tx"
+hair = "#48696D"
+face = "#D9C5A7"
+iris = "#000000"
+skin = "#D9C5A7"

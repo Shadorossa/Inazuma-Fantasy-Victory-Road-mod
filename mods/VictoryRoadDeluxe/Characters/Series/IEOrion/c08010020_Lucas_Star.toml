@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08010020"  # Lucas Star
 birthday = { month = 1, day = 23 }
 
 [[edit.cards]]
-id = 0xB380F082  # MF/FW · wind
-moves = [
-    { move = 0xCC7060F9, level = 13 },                      # Starstruck
-    { move = 0x40BAB1A6, level = 20 },                      # Starstriker
-    { move = 0xA34E686D, level = 30 },                      # Last Resort Σ
-    { move = 0xB0F8060A, level = 38 },                      # Ozone Flayer
-  ]
+id = "c08010020"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 297, control = 243, technique = 267, pressure = 197, physical = 167, intelligence = 243, agility = 169, freedom = 225 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x24F07F94  # special card, list of card 0xB380F082
-moves = [
-    { move = 0xCC7060F9, level = 13 },                      # Starstruck
-    { move = 0x40BAB1A6, level = 20 },                      # Starstriker
-    { move = 0xA34E686D, level = 30 },                      # Last Resort Σ
-    { move = 0xB0F8060A, level = 38 },                      # Ozone Flayer
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+who01450 = 13  # Starstruck
+whs03230 = 20  # Starstriker
+whs03280 = 30  # Last Resort Σ
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x0D38CB66  # special card, list of card 0xB380F082
-moves = [
-    { move = 0xCC7060F9, level = 13 },                      # Starstruck
-    { move = 0x40BAB1A6, level = 20 },                      # Starstriker
-    { move = 0xA34E686D, level = 30 },                      # Last Resort Σ
-    { move = 0xB0F8060A, level = 38 },                      # Ozone Flayer
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010020@hero6"  # special card, list of card 0xB380F082
+
+[edit.cards.moves]
+who01450 = 13  # Starstruck
+whs03230 = 20  # Starstriker
+whs03280 = 30  # Last Resort Σ
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x3F14143F  # special card, list of card 0xB380F082
-moves = [
-    { move = 0xCC7060F9, level = 13 },                      # Starstruck
-    { move = 0x40BAB1A6, level = 20 },                      # Starstriker
-    { move = 0xA34E686D, level = 30 },                      # Last Resort Σ
-    { move = 0xB0F8060A, level = 38 },                      # Ozone Flayer
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010020@hero5"  # special card, list of card 0xB380F082
+
+[edit.cards.moves]
+who01450 = 13  # Starstruck
+whs03230 = 20  # Starstriker
+whs03280 = 30  # Last Resort Σ
+whd00790 = 38  # Ozone Flayer
+
+[[edit.cards]]
+id = "c08010020@fabled"  # special card, list of card 0xB380F082
+
+[edit.cards.moves]
+who01450 = 13  # Starstruck
+whs03230 = 20  # Starstriker
+whs03280 = 30  # Last Resort Σ
+whd00790 = 38  # Ozone Flayer
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -121,3 +106,15 @@ description.pt = "[CPASSIVE01]Estrela cadente da família[C]\\nQuando um aliado 
 description.ja = "[CPASSIVE01]家族の流れ星[C]\\n[CPASSIVE01]オリオンの刻印[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]家族流星[C]\\n[CPASSIVE01]猎户座的刻印[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]家族流星[C]\\n[CPASSIVE01]獵戶座的刻印[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08010020"
+head = "_face/08_ORION/c08010020/c08010020.g4tx"
+hair = "#213979"
+face = "#F7BB9F"
+iris = "#38302D"
+skin = "#F7BB9F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110140"  # Rinaldo Torelli
-moves = [
-  { move = 0x7F2824DE, level = 13 },                        # Dual Storm
-  { move = 0x433E65C8, level = 20 },                        # Off-Balance Pisa Kick
-  { move = 0x1D8F2331, level = 30 },                        # Yo-Yo Ball
-  { move = 0x15EFD41D, level = 38 },                        # Dual Pass
-]
+id = "rinaldo_torelli"  # Rinaldo Torelli
+
+[edit.moves]
+whd00310 = 13  # Dual Storm
+whs03030 = 20  # Off-Balance Pisa Kick
+whd00650 = 30  # Yo-Yo Ball
+who00310 = 38  # Dual Pass
 
 [[edit.cards]]
-id = 0x2F44EE96  # DF/MF · forest
+id = "c08110140"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Tempestade compartilhada[C]\\nCom um aliado de [CP
 description.ja = "[CPASSIVE01]分かち合う嵐[C]\\n[CPASSIVE01]ガーディアンズオブクイーン[C]の味方がピッチにいる間：\\nテクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]共享风暴[C]\\n场上有[CPASSIVE01]女王守护者[C]的队友时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]共享風暴[C]\\n場上有[CPASSIVE01]女王守護者[C]的隊友時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110140"
+head = "_face/08_ORION/c08110140/c08110140.g4tx"
+hair = "#A3885D"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010650"  # Snap Breakwater
-moves = [
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0xD8794890, level = 25 },                        # Kangaroo Kick
-  { move = 0x9B916289, level = 29 },                        # Jurassic Jaws
-  { move = 0x232D05EC, level = 42 },                        # Tiger Drive
-]
+id = "snap_breakwater"  # Snap Breakwater
+
+[edit.moves]
+who00680 = 22  # Log Roll
+who00490 = 25  # Kangaroo Kick
+whs01960 = 29  # Jurassic Jaws
+whs00960 = 42  # Tiger Drive
 
 [[edit.cards]]
-id = 0x3FEC7083  # FW/MF · mountain
+id = "c04010650"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010650"
+head = "_face/04_GO1/c04010650/c04010650.g4tx"
+hair = "#65433F"
+face = "#FFC988"
+iris = "#8A8683"
+skin = "#FFC988"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010100"  # Valentin Eisner
+id = "valentin_eisner"  # Valentin Eisner
 birthday = { month = 2, day = 14 }
-moves = [
-  { move = 0xBB97331B, level = 13 },                        # Cold Snap
-  { move = 0x1D39CDE3, level = 20 },                        # Meteor Strike
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-]
+
+[edit.moves]
+whs03390 = 13  # Cold Snap
+whs02780 = 20  # Meteor Strike
+whd00070 = 30  # Cyclone
+who00290 = 38  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x763C88DE  # MF/FW · wind
+id = "c07010100"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]第一口气[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]第一口氣[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010100"
+head = "_face/07_ARES/c07010100/c07010100.g4tx"
+hair = "#7292AB"
+face = "#FDC7A1"
+iris = "#ED8270"
+skin = "#FDC7A1"

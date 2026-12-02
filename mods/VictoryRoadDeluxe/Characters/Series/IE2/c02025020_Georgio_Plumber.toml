@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025020"  # Georgio Plumber
-moves = [
-  { move = 0xA8E0F6C2, level = 16 },                        # Kung Fu Header
-  { move = 0x574008CD, level = 33 },                        # Kung Fu Fighting
-  { move = 0x568262FA, level = 38 },                        # Dark Tornado
-  { move = 0x07D16DA0, level = 55 },                        # Inazuma-1
-]
+id = "georgio_plumber"  # Georgio Plumber
+
+[edit.moves]
+whs00290 = 16  # Kung Fu Header
+whs00530 = 33  # Kung Fu Fighting
+whs00430 = 38  # Dark Tornado
+whs00050 = 55  # Inazuma-1
 
 [[edit.cards]]
-id = 0x678E252E  # FW/MF · wind
+id = "c02025020"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Inspiração de balneário[C]\\nTécnica [CPASSIVE
 description.ja = "[CPASSIVE01]ロッカールームの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025020"
+head = "_face/02_IE2/c02025020/c02025020.g4tx"
+hair = "#415B7F"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

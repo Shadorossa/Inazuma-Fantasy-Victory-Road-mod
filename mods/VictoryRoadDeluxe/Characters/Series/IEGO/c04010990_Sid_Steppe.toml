@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010990"  # Sid Steppe
-moves = [
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xBBA44137, level = 18 },                        # Great Wall
-  { move = 0x8D5B6847, level = 29 },                        # Odin Sword
-  { move = 0xAE5C7145, level = 47 },                        # Fangtasmagoria
-]
+id = "sid_steppe"  # Sid Steppe
+
+[edit.moves]
+who00670 = 15  # Pyrokinetic
+whd00890 = 18  # Great Wall
+whs01070 = 29  # Odin Sword
+whs02250 = 47  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x980578B2  # MF/FW · forest
+id = "c04010990"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 111, control = 315, technique = 262, pressure = 180, physical = 198, intelligence = 251, agility = 143, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Oráculo[C]\\nQuando a sua equipa marca: técnica 
 description.ja = "[CPASSIVE01]神託[C]\\n自チームのゴール時：テクニック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]神谕[C]\\n己方进球时：技术[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]神諭[C]\\n己方進球時：技術[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010990"
+head = "_face/04_GO1/c04010990/c04010990.g4tx"
+hair = "#9A9088"
+face = "#F8C89A"
+iris = "#4F4944"
+skin = "#F8C89A"

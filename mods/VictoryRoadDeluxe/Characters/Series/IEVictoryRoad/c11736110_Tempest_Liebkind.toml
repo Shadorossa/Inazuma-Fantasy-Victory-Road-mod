@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736110"  # Tempest Liebkind
-moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x1A868BED, level = 30 },                        # Clone Defence
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "tempest_liebkind"  # Tempest Liebkind
+
+[edit.moves]
+whs02330 = 1  # Double Helix
+whd00900 = 20  # Mystic Mist
+whd00250 = 30  # Clone Defence
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x82F3B03F  # DF/GK · forest
+id = "c11736110"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Maré Morta[C]\\nAo sofrer falta: tensão da equip
 description.ja = "[CPASSIVE01]死の潮[C]\\nファウルを受けた時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]死潮[C]\\n被犯规时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]死潮[C]\\n被犯規時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736110"
+head = "_face/11_VICTORY/c11736110/c11736110.g4tx"
+hair = "#94B0C8"
+face = "#F2C5A6"
+iris = "#181B20"
+skin = "#F2C5A6"

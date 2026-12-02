@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030030"  # Erdem Barath
-moves = [
-  { move = 0x78E027BC, level = 13 },                        # Shine Drive
-  { move = 0x4EA586F0, level = 20 },                        # Grand Glow
-  { move = 0x7238D1B5, level = 30 },                        # Foil Formula
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "erdem_barath"  # Erdem Barath
+
+[edit.moves]
+whs00300 = 13  # Shine Drive
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x8969D7EE  # FW/MF · forest
+id = "c11030030"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Brilho partilhado[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]分かち合う輝き[C]\\n[CPASSIVE01]北陽学園[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]共享的光辉[C]\\n[CPASSIVE01]北阳学园[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]共享的光輝[C]\\n[CPASSIVE01]北陽學園[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030030"
+head = "_face/11_VICTORY/c11030030/c11030030.g4tx"
+hair = "#B54D36"
+face = "#FFBF91"
+iris = "#311512"
+skin = "#FFBE91"

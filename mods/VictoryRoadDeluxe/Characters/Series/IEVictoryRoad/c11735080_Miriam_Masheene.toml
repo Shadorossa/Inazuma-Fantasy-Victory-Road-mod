@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735080"  # Miriam Masheene
-moves = [
-  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
-  { move = 0x9B3048AB, level = 20 },                        # Shadow Catch
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "miriam_masheene"  # Miriam Masheene
+
+[edit.moves]
+whd00380 = 13  # Sigma Zone
+whk00800 = 20  # Shadow Catch
+whk01030 = 30  # Gyro-Blocker
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x4046CEAF  # GK/DF · forest
+id = "c11735080"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cálculo de Impacto[C]\\nPor cada colega «Cérebr
 description.ja = "[CPASSIVE01]衝撃計算[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冲击计算[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]衝擊計算[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735080"
+head = "_face/11_VICTORY/c11735080/c11735080.g4tx"
+hair = "#424348"
+face = "#FEE0D6"
+iris = "#AF504E"
+skin = "#FDE0D6"

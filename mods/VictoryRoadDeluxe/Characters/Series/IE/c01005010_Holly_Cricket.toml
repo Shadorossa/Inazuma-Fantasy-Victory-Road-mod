@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005010"  # Holly Cricket
-moves = [
-  { move = 0x19025F83, level = 7 },                         # Quick Draw
-  { move = 0x41F3CDC2, level = 19 },                        # Scorching Tackle
-  { move = 0x427719AC, level = 44 },                        # Gale Dash
-  { move = 0x97C48D68, level = 52 },                        # Astro Gate
-]
+id = "holly_cricket"  # Holly Cricket
+
+[edit.moves]
+whd00050 = 7  # Quick Draw
+who00070 = 19  # Scorching Tackle
+who00270 = 44  # Gale Dash
+whs01260 = 52  # Astro Gate
 
 [[edit.cards]]
-id = 0x078B3F10  # MF/DF · fire
+id = "c01005010"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 219, technique = 198, pressure = 211, physical = 217, intelligence = 208, agility = 211, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro silencioso[C]\\nSe estiver a perder: custo de
 description.ja = "[CPASSIVE01]無言の嗅覚[C]\\nビハインド中：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]无声嗅觉[C]\\n落后时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]無聲嗅覺[C]\\n落後時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005010"
+head = "_face/01_IE1/c01005010/c01005010.g4tx"
+hair = "#C1706C"
+face = "#EFCE99"
+iris = "#A53D1F"
+skin = "#EFCE99"

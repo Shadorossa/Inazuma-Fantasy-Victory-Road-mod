@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028640"  # Andrew Hooper
-moves = [
-  { move = 0x2CFC3E63, level = 21 },                        # Dragon Crash
-  { move = 0x574008CD, level = 29 },                        # Kung Fu Fighting
-  { move = 0x4890FB67, level = 44 },                        # Twin Boost
-  { move = 0x15EFD41D, level = 53 },                        # Dual Pass
-]
+id = "andrew_hooper"  # Andrew Hooper
+
+[edit.moves]
+whs00060 = 21  # Dragon Crash
+whs00530 = 29  # Kung Fu Fighting
+whs00020 = 44  # Twin Boost
+who00310 = 53  # Dual Pass
 
 [[edit.cards]]
-id = 0xC73326C7  # FW/MF · wind
+id = "c02028640"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 248, technique = 235, pressure = 200, physical = 205, intelligence = 215, agility = 190, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa ligeira[C]\\nPor cada colega de Vento em cam
 description.ja = "[CPASSIVE01]軽やかな牙[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]轻盈之牙[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]輕盈之牙[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028640"
+head = "_face/02_IE2/c02028640/c02028640.g4tx"
+hair = "#324554"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

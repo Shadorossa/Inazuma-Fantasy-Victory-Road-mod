@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003900"  # Dave Chaucer
-moves = [
-  { move = 0xDF70E04C, level = 6 },                         # Rodeo Clown
-  { move = 0x01DB04F5, level = 12 },                        # Defence Scan
-  { move = 0x592A96B4, level = 21 },                        # Afterimage
-  { move = 0x5F989B9E, level = 36 },                        # Wyvern Crash
-]
+id = "dave_chaucer"  # Dave Chaucer
+
+[edit.moves]
+who00090 = 6  # Rodeo Clown
+whd00140 = 12  # Defence Scan
+who00160 = 21  # Afterimage
+whs00830 = 36  # Wyvern Crash
 
 [[edit.cards]]
-id = 0x342A6A02  # MF/DF · forest
+id = "c01003900"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 242, technique = 238, pressure = 166, physical = 201, intelligence = 197, agility = 166, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização astuta[C]\\nPor cada colega da sua s
 description.ja = "[CPASSIVE01]狡猾なフィニッシュ[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]狡黠终结[C]\\n场上每有1名同系列的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]狡黠終結[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003900"
+head = "_face/01_IE1/c01003900/c01003900.g4tx"
+hair = "#C87028"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

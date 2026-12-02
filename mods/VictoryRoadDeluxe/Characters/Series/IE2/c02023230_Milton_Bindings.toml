@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023230"  # Milton Bindings
 birthday = { month = 2, day = 13 }
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x0455B9CE, level = 31 },                        # Run Ball Run
-  { move = 0x50880BAF, level = 45 },                        # Frozen Steal
-]
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whd00240 = 25  # Land of Ice
+whs00250 = 31  # Run Ball Run
+whd00520 = 45  # Frozen Steal
 
 [[edit.cards]]
-id = 0x587A9FDD  # DF/FW · wind
+id = "c02023230"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 190, technique = 186, pressure = 208, physical = 271, intelligence = 247, agility = 205, freedom = 234 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Patinagem defensiva[C]\\nAo ganhar com [CR]Roubo C
 description.ja = "[CPASSIVE01]守りのスケーティング[C]\\n[CR]フローズンスティール[C]の成功時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]防守滑冰[C]\\n[CR]冰霜抢断[C]成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]防守滑冰[C]\\n[CR]冰霜抄截[C]成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023230"
+head = "_face/02_IE2/c02023230/c02023230.g4tx"
+hair = "#F29700"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

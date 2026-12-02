@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023360"  # Russo Rosmarus
-moves = [
-  { move = 0x9FEEC7A9, level = 1 },                         # Gigaton Head
-  { move = 0xBBE07677, level = 7 },                         # Sidewinder
-  { move = 0x81FC5E34, level = 8 },                         # Driving Header
-  { move = 0xBBA44137, level = 37 },                        # Great Wall
-]
+id = "russo_rosmarus"  # Russo Rosmarus
+
+[edit.moves]
+whs02070 = 1  # Gigaton Head
+whs01650 = 7  # Sidewinder
+whs02460 = 8  # Driving Header
+whd00890 = 37  # Great Wall
 
 [[edit.cards]]
-id = 0xE1683F21  # FW/DF · mountain
+id = "c05023360"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 252, technique = 262, pressure = 150, physical = 215, intelligence = 177, agility = 173, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré de presas[C]\\nNo meio-campo adversário: po
 description.ja = "[CPASSIVE01]牙の潮[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]獠牙之潮[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]獠牙之潮[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023360"
+head = "_face/05_GO2/c05023360/c05023360.g4tx"
+hair = "#CFDEF1"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

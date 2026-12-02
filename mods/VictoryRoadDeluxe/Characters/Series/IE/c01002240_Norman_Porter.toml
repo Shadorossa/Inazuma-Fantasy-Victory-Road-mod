@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002240"  # Norman Porter
-moves = [
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0x7CACF0B0, level = 23 },                        # Horn Train
-  { move = 0x7D6E9A87, level = 35 },                        # The Wall
-  { move = 0x58E8FC83, level = 62 },                        # Rolling Hell
-]
+id = "norman_porter"  # Norman Porter
+
+[edit.moves]
+who00240 = 1  # Magic
+whd00110 = 23  # Horn Train
+whd00010 = 35  # The Wall
+who00060 = 62  # Rolling Hell
 
 [[edit.cards]]
-id = 0xE4AF2782  # DF/MF · mountain
+id = "c01002240"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 176, technique = 159, pressure = 270, physical = 263, intelligence = 266, agility = 232, freedom = 309 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Telhado de aço[C]\\nSe estiver a ganhar:\\npoder 
 description.ja = "[CPASSIVE01]鋼鉄の屋根[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁屋顶[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵屋頂[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002240"
+head = "_face/01_IE1/c01002240/c01002240.g4tx"
+hair = "#839386"
+face = "#E6B16B"
+iris = "#000000"
+skin = "#E6B16B"

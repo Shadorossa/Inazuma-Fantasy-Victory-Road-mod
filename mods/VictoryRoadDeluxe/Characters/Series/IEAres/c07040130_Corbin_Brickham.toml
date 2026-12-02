@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040130"  # Corbin Brickham
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xAA67E325, level = 20 },                        # Desert Blast
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-]
+id = "corbin_brickham"  # Corbin Brickham
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00580 = 20  # Desert Blast
+whd00850 = 30  # Jumbo Sandwich
+whd00410 = 38  # Flame Dance
 
 [[edit.cards]]
-id = 0x95F1546D  # DF/MF · fire
+id = "c07040130"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 196, technique = 177, pressure = 220, physical = 235, intelligence = 255, agility = 203, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chama sobre o muro[C]\\nSe estiver a ganhar: poder
 description.ja = "[CPASSIVE01]壁の上の炎[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]墙头烈焰[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]牆頭烈焰[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040130"
+head = "_face/07_ARES/c07040130/c07040130.g4tx"
+hair = "#8C7263"
+face = "#FDC7A1"
+iris = "#D3596E"
+skin = "#FDC7A1"

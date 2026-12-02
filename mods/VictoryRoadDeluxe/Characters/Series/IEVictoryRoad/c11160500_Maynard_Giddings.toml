@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160500"  # Maynard Giddings
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
-]
+id = "maynard_giddings"  # Maynard Giddings
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs01140 = 20  # Paladin Strike
+who01020 = 30  # Black Tide Ride
+whs00730 = 38  # Butterfly Trance
 
 [[edit.cards]]
-id = 0xA7331A13  # FW/MF · mountain
+id = "c11160500"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dívidas pagas[C]\\nNo meio-campo adversário: pod
 description.ja = "[CPASSIVE01]借りを返す[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]清偿债务[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]清償債務[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160500"
+head = "_face/11_VICTORY/c11160500/c11160500.g4tx"
+hair = "#404040"
+face = "#FDC0A1"
+iris = "#000000"
+skin = "#F5BB9E"

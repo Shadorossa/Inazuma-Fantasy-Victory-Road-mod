@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013170"  # Rex Less
-moves = [
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0x81FC5E34, level = 20 },                        # Driving Header
-  { move = 0xCABBA212, level = 25 },                        # Menacing Glare
-  { move = 0x179492C5, level = 29 },                        # Center Scythe Slice
-]
+id = "rex_less"  # Rex Less
+
+[edit.moves]
+whs01520 = 19  # Headbanger
+whs02460 = 20  # Driving Header
+who01150 = 25  # Menacing Glare
+whd01280 = 29  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0x1A20AB6A  # MF/DF · forest
+id = "c04013170"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013170"
+head = "_face/04_GO1/c04013170/c04013170.g4tx"
+hair = "#9A8453"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

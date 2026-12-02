@@ -1,16 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003700_5100"  # Tezcat
-moves = [
-  { move = 0xEC78BBC6, level = 15 },                        # Black Ash
-  { move = 0xC9BAEA82, level = 30 },                        # Eye of the Storm
-  { move = 0xA2BF7076, level = 48 },                        # Side Swipe
-  { move = 0x0E4E083A, level = 74 },                        # Zero Magnum
-]
+
+[edit.moves]
+whs01730 = 15  # Black Ash
+who00980 = 30  # Eye of the Storm
+whd00880 = 48  # Side Swipe
+whs01680 = 74  # Zero Magnum
 
 [[edit.cards]]
-id = 0x4A203F88  # FW/MF · forest
+id = "c04003700_5100"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 333, control = 254, technique = 279, pressure = 221, physical = 163, intelligence = 240, agility = 158, freedom = 209 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003700_5100"
+head = "_face/04_GO1/c04003700/c04003700.g4tx"
+hair = "#444854"
+face = "#E4A363"
+iris = "#2A2E2F"
+skin = "#E4A363"

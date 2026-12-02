@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180030"  # Obert Deance
-moves = [
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0xE35B59DB, level = 38 },                        # Twin Sun Smash
-]
+id = "obert_deance"  # Obert Deance
+
+[edit.moves]
+whs01560 = 13  # Optimal Trajectory
+whd10030 = 20  # Foil Formula
+whd01110 = 30  # Acrobotics
+whs02120 = 38  # Twin Sun Smash
 
 [[edit.cards]]
-id = 0x35E5355A  # FW/DF · mountain
+id = "c11180030"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 320, control = 238, technique = 217, pressure = 178, physical = 235, intelligence = 190, agility = 184, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trajetória Impecável[C]\\nPor cada colega «Acro
 description.ja = "[CPASSIVE01]完璧な軌道[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]完美轨迹[C]\\n场上每有1名「杂技型」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]完美軌跡[C]\\n場上每有1名「雜技型」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180030"
+head = "_face/11_VICTORY/c11180030/c11180030.g4tx"
+hair = "#D5E4E9"
+face = "#FED7AC"
+iris = ""
+skin = "#FDD7AC"

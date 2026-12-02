@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050130"  # Eagle Al-Suhra
-moves = [
-  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
-  { move = 0x10A0C298, level = 20 },                        # Warp Drive
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0xB813E775, level = 38 },                        # Flaming Firebird
-]
+id = "eagle_al_suhra"  # Eagle Al-Suhra
+
+[edit.moves]
+whd01580 = 13  # Red Hot Shower
+who00410 = 20  # Warp Drive
+who00160 = 30  # Afterimage
+whs03190 = 38  # Flaming Firebird
 
 [[edit.cards]]
-id = 0x5ED90D34  # MF/DF · fire
+id = "c08050130"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 232, technique = 219, pressure = 181, physical = 163, intelligence = 203, agility = 185, freedom = 267 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Voo em bando[C]\\nPoder de [CR]Pássaro de Chamas[
 description.ja = "[CPASSIVE01]群れの飛翔[C]\\nチーム全員の[CR]バーニング・火の鳥[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]群鸟齐飞[C]\\n全队[CR]燎燃火鸟[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]群鳥齊飛[C]\\n全隊[CR]燃燒火鳥[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050130"
+head = "_face/08_ORION/c08050130/c08050130.g4tx"
+hair = "#A3B07B"
+face = "#FFD3B4"
+iris = "#586C75"
+skin = "#FFD3B4"

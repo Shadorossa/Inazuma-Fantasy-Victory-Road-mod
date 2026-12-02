@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 [VRFW.FreeMatch]
 Unlock = "together"
 Orb = "best"
@@ -275,3 +275,13 @@ Before = "fbtl_cro12_080_020"
 [[VRFW.FreeMatchPlace]]
 Game = "fbtl_cro12_030_010"
 Before = "fbtl_cro12_080_020"
+
+[[VRFW.FreeMatchPlace.embed]]
+type = "VRFW.Framework.LevelSync"
+read_order = "Chronicle"
+schema = 1
+
+[[VRFW.FreeMatchPlace.embed.add]]
+id = "free_match_lv50"
+difficulty_level = 50
+level = 50

@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023260_5000"  # Katya Felis
-moves = [
-  { move = 0xC9BAEA82, level = 14 },                        # Eye of the Storm
-  { move = 0x900C8E0A, level = 23 },                        # Maestro's Call
-  { move = 0x86F5F6E8, level = 42 },                        # Cupid's Arrow
-  { move = 0x44BCDB47, level = 58 },                        # Pyroclastic
-]
+
+[edit.moves]
+who00980 = 14  # Eye of the Storm
+whd01270 = 23  # Maestro's Call
+whs02060 = 42  # Cupid's Arrow
+who00770 = 58  # Pyroclastic
 
 [[edit.cards]]
-id = 0xFF82F2B3  # MF/DF · fire
+id = "c05023260_5000"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 240, technique = 297, pressure = 221, physical = 173, intelligence = 257, agility = 177, freedom = 234 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023260_5000"
+head = "_face/05_GO2/c05023260/c05023260.g4tx"
+hair = "#FFAF82"
+face = "#F0CFB0"
+iris = "#776692"
+skin = "#EFCFB0"

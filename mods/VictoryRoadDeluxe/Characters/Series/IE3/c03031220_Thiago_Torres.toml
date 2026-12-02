@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031220"  # Thiago Torres
-moves = [
-  { move = 0xB13A6C3D, level = 1 },                         # Zigzag Flame
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x585098FC, level = 34 },                        # Slice and Dice
-  { move = 0xABA58912, level = 60 },                        # Ignited Steal
-]
+id = "thiago_torres"  # Thiago Torres
+
+[edit.moves]
+whd00690 = 1  # Zigzag Flame
+whd00620 = 20  # Iron Wall
+whd00820 = 34  # Slice and Dice
+whd00480 = 60  # Ignited Steal
 
 [[edit.cards]]
-id = 0x707F4413  # DF/MF · fire
+id = "c03031220"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 193, technique = 205, pressure = 265, physical = 254, intelligence = 300, agility = 197, freedom = 335 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ferrolho imperial[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]帝国の鉄壁[C]\\n[CPASSIVE01]ジ・エンパイア[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]帝国之锁[C]\\n所有[CPASSIVE01]南美王者[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]帝國之鎖[C]\\n所有[CPASSIVE01]南美王者[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031220"
+head = "_face/03_IE3/c03031220/c03031220.g4tx"
+hair = "#2A4034"
+face = "#B37743"
+iris = "#8E333A"
+skin = "#B37743"

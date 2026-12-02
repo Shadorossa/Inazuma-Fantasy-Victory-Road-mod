@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11200030"  # Mary Times Eleven
-moves = [
-  { move = 0xC2BBD4A2, level = 1 },                         # Wild Claw
-  { move = 0xED1BFBD3, level = 1 },                         # Fingers of Gaia
-  { move = 0xD471DE6C, level = 1 },                         # Snakebite
-  { move = 0x4D7EC7C0, level = 11 },                        # Maw-Ment of Truth
-]
+
+[edit.moves]
+whk00160 = 1  # Wild Claw
+whk00750 = 1  # Fingers of Gaia
+whk00870 = 1  # Snakebite
+whk01640 = 11  # Maw-Ment of Truth
 
 [[edit.cards]]
-id = 0x83010C35  # GK/MF · mountain
+id = "c11200030"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 197, technique = 194, pressure = 193, physical = 282, intelligence = 189, agility = 239, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11200030"
+head = "_face/11_VICTORY/c11200030/c11200030.g4tx"
+hair = "#201D48"
+face = "#B3775D"
+iris = "#27AEA0"
+skin = "#B3775D"

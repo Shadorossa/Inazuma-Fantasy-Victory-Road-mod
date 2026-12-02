@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500510"  # Nelly Evans
-moves = [
-  { move = 0x4C1D87D5, level = 13 },                        # Bed of Roses
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x7C93E472, level = 30 },                        # Ghoulish Glare
-  { move = 0xB576BB31, level = 38 },                        # The Earth
-]
 celebrations = ["VictoryRoadDeluxe.cross_raimon"]
 celebration_auto = "VictoryRoadDeluxe.cross_raimon"
 
+[edit.moves]
+whs00620 = 13  # Bed of Roses
+who00550 = 20  # Matador Feint
+who10070 = 30  # Ghoulish Glare
+whs00480 = 38  # The Earth
+
 [[edit.cards]]
-id = 0xAAF99CE4  # FW/DF · fire
+id = "c11500510"  # FW/DF · fire
 growth = "normal"
 stats = { kick = 348, control = 247, technique = 248, pressure = 197, physical = 198, intelligence = 217, agility = 169, freedom = 267 }
 cells = { rogue_rarity = 4 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rosas na sombra[C]\\nPor cada colega da saga IE1 e
 description.ja = "[CPASSIVE01]影の薔薇[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影玫瑰[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影玫瑰[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500510"
+head = "_face/11_VICTORY/c11500510/c11500510.g4tx"
+hair = "#95543E"
+face = "#FCD9C5"
+iris = "#500A0C"
+skin = "#FCD9C5"

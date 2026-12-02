@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032520"  # Émile Lazare
-moves = [
-  { move = 0xECD991E4, level = 20 },                        # The Stinger
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-  { move = 0xF14FDC17, level = 55 },                        # Shot Pocket
-]
+id = "mile_lazare"  # Émile Lazare
+
+[edit.moves]
+whk00650 = 20  # The Stinger
+whk00230 = 38  # Infinite Wall
+whk00510 = 42  # Hammer of Fury
+whk00040 = 55  # Shot Pocket
 
 [[edit.cards]]
-id = 0x6785FD78  # GK/FW · mountain
+id = "c03032520"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 203, technique = 194, pressure = 221, physical = 250, intelligence = 217, agility = 284, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Badalada de cada duelo[C]\\nQuando um colega ganha
 description.ja = "[CPASSIVE01]決闘ごとの鐘[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]每场对决的钟声[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]每場對決的鐘聲[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032520"
+head = "_face/03_IE3/c03032520/c03032520.g4tx"
+hair = "#EEF1D4"
+face = "#C9956B"
+iris = "#179C96"
+skin = "#C9956B"

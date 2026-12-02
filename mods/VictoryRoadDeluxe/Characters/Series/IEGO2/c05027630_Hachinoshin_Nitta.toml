@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027630"  # Hachinoshin Nitta
-moves = [
-  { move = 0x7D6E9A87, level = 7 },                         # The Wall
-  { move = 0x585098FC, level = 11 },                        # Slice and Dice
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x414BA9BD, level = 27 },                        # Pincer Pinch
-]
+id = "hachinoshin_nitta"  # Hachinoshin Nitta
+
+[edit.moves]
+whd00010 = 7  # The Wall
+whd00820 = 11  # Slice and Dice
+who00930 = 13  # Heart Beat
+whd00830 = 27  # Pincer Pinch
 
 [[edit.cards]]
-id = 0x15B69ED8  # DF/MF · fire
+id = "c05027630"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego II[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]セカンドウィンド II[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]重获气力 II[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]重獲氣力 II[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027630"
+head = "_face/05_GO2/c05027630/c05027630.g4tx"
+hair = "#F8F8EC"
+face = "#F8C89A"
+iris = "#1A3745"
+skin = "#F8C89A"

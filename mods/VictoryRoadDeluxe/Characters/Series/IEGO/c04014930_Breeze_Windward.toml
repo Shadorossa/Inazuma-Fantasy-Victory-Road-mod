@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014930"  # Breeze Windward
-moves = [
-  { move = 0x2354CA2D, level = 24 },                        # Wind God's Dance
-  { move = 0xDE4ED944, level = 48 },                        # Snowstorm Leopard
-  { move = 0x1C8CE2B8, level = 67 },                        # God Knows
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
-]
+id = "breeze_windward"  # Breeze Windward
+
+[edit.moves]
+who00530 = 24  # Wind God's Dance
+whs01710 = 48  # Snowstorm Leopard
+whs00340 = 67  # God Knows
+whs01690 = 82  # Dark Energy Star
 
 [[edit.cards]]
-id = 0xED88076F  # FW/MF · wind
+id = "c04014930"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 338, control = 231, technique = 235, pressure = 198, physical = 140, intelligence = 201, agility = 208, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014930"
+head = "_face/04_GO1/c04014930/c04014930.g4tx"
+hair = "#DBDBCF"
+face = "#FFC988"
+iris = "#C63932"
+skin = "#FFC988"

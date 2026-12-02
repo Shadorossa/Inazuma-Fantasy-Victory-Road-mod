@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160140"  # Viki Devine
-moves = [
-  { move = 0x25276CB9, level = 13 },                        # Solar Surprise
-  { move = 0x4E22F64D, level = 20 },                        # Transporter Device
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0xE35B59DB, level = 38 },                        # Twin Sun Smash
-]
+id = "viki_devine"  # Viki Devine
+
+[edit.moves]
+whd00870 = 13  # Solar Surprise
+who00970 = 20  # Transporter Device
+whd00170 = 30  # Bamboo Pattern
+whs02120 = 38  # Twin Sun Smash
 
 [[edit.cards]]
-id = 0xC45677CB  # MF/DF · mountain
+id = "c11160140"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 235, technique = 220, pressure = 189, physical = 231, intelligence = 209, agility = 189, freedom = 238 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mecenas da equipa[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]チームのパトロン[C]\\n[CPASSIVE01]偉仁銘文堂[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队的赞助人[C]\\n所有[CPASSIVE01]伟仁铭文堂[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊的贊助人[C]\\n所有[CPASSIVE01]偉仁銘文堂[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160140"
+head = "_face/11_VICTORY/c11160140/c11160140.g4tx"
+hair = "#335561"
+face = "#FFDCC9"
+iris = "#A6B3DF"
+skin = "#FFDCC9"

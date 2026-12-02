@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080080"  # Kyo Seestar
-moves = [
-  { move = 0x4604DA62, level = 13 },                        # Royal Penguin Parade
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x0DCADC54, level = 38 },                        # Emperor Penguin 7
-]
+id = "kyo_seestar"  # Kyo Seestar
+
+[edit.moves]
+whs10100 = 13  # Royal Penguin Parade
+who00420 = 20  # Meteor Shower
+whd00230 = 30  # Shooting Star
+whs01480 = 38  # Emperor Penguin 7
 
 [[edit.cards]]
-id = 0x1D4D3F34  # FW/DF · wind
+id = "c11080080"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 246, technique = 232, pressure = 190, physical = 209, intelligence = 203, agility = 177, freedom = 217 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Desfile real[C]\\nQuando um colega do grupo [CPASS
 description.ja = "[CPASSIVE01]王家のパレード[C]\\n[CPASSIVE01]闇の系譜[C]か[CPASSIVE01]帝国学園[C]系の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]皇家巡游[C]\\n[CPASSIVE01]暗之血脉[C]或[CPASSIVE01]帝国[C]系的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]皇家巡遊[C]\\n[CPASSIVE01]暗之血脈[C]或[CPASSIVE01]帝國[C]系的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080080"
+head = "_face/11_VICTORY/c11080080/c11080080.g4tx"
+hair = "#E0EEE1"
+face = "#C38C77"
+iris = "#72D4C7"
+skin = "#C38C77"

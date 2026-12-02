@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006750"  # Fred Ferrell
-moves = [
-  { move = 0xDEB28A7B, level = 10 },                        # Monkey Turn
-  { move = 0x7B64F3D2, level = 22 },                        # Hawk Shot
-  { move = 0xD8794890, level = 34 },                        # Kangaroo Kick
-  { move = 0xDD365E15, level = 42 },                        # Mole Shuffle
-]
+id = "fred_ferrell"  # Fred Ferrell
+
+[edit.moves]
+who00190 = 10  # Monkey Turn
+whs00100 = 22  # Hawk Shot
+who00490 = 34  # Kangaroo Kick
+who00390 = 42  # Mole Shuffle
 
 [[edit.cards]]
-id = 0x741D437F  # MF/FW · mountain
+id = "c01006750"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 244, technique = 240, pressure = 192, physical = 190, intelligence = 215, agility = 181, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço certeiro[C]\\nPor cada colega «Ilusionis
 description.ja = "[CPASSIVE01]的確な呪文[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精确咒语[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精確咒語[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006750"
+head = "_face/01_IE1/c01006750/c01006750.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220060"  # Denowar Krell
-moves = [
-  { move = 0x828A53C8, level = 13 },                        # Plasma Ball
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x4E22F64D, level = 30 },                        # Transporter Device
-  { move = 0x0A02DF36, level = 38 },                        # Containment Field
-]
+
+[edit.moves]
+whs01970 = 13  # Plasma Ball
+who01000 = 20  # Plasma Cut
+who00970 = 30  # Transporter Device
+whd01490 = 38  # Containment Field
 
 [[edit.cards]]
-id = 0x84B6AB10  # MF/FW · forest
+id = "c11220060"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 246, technique = 275, pressure = 180, physical = 203, intelligence = 223, agility = 180, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Campo de Energia Compartilhada[C]\\nNo início de 
 description.ja = "[CPASSIVE01]分かち合うエネルギーフィールド[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]共享能量场[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]共享能量場[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220060"
+head = "_face/11_VICTORY/c11220060/c11220060.g4tx"
+hair = "#89A6C6"
+face = "#F6C9A0"
+iris = "#A9D564"
+skin = "#F6C9A0"

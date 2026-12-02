@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023660"  # Dave Walker
 moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x04941270, level = 22 },                        # Vac Attack
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x84385EE2, level = 65 },                        # Black Tide Ride
+  { move = "who00750", level = 1 },                         # Frosticle
+  { move = "whd00640", level = 22 },                        # Vac Attack
+  { move = "whd00530", level = 38 },                        # Perfect Tower
+  { move = "who01020", level = 65 },                        # Black Tide Ride
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF08A634C, level = 43 },                        # wko00480
+  { move = "wko00480", level = 43 },                        # wko00480
 ]
 
 [[edit.cards]]
-id = 0xE7A3FDCA  # MF/DF · fire
+id = "c05023660"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Maré negra[C]\\nVelocidade de movimento [CPASSIVE
 description.ja = "[CPASSIVE01]黒い潮[C]\\n「神秘」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]黑潮[C]\\n所有「神秘」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]黑潮[C]\\n所有「神秘」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023660"
+head = "_face/05_GO2/c05023660/c05023660.g4tx"
+hair = "#B9D1D7"
+face = "#AB8764"
+iris = "#B8263E"
+skin = "#AC8864"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000290"  # Daniel Hatch
 birthday = { month = 11, day = 4 }
-moves = [
-  { move = 0x1ECA5CE1, level = 1 },                         # Wrath Shot
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xB7F1AED6, level = 10 },                        # Double Cyclone
-  { move = 0xB27F13ED, level = 25 },                        # Death Zone
-]
+
+[edit.moves]
+whs00040 = 1  # Wrath Shot
+whd00020 = 1  # Killer Slide
+whd00390 = 10  # Double Cyclone
+whs00080 = 25  # Death Zone
 
 [[edit.cards]]
-id = 0xFB089144  # FW/DF · forest
+id = "c01000290"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Zona da morte[C]\\nPor cada colega com [CR]Zona Mo
 description.ja = "[CPASSIVE01]デスゾーン[C]\\nピッチ上の[CR]デスゾーン[C]を持つの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]死亡区域[C]\\n场上每有1名持有[CR]死亡领域[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]死亡區域[C]\\n場上每有1名持有[CR]死亡領域[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000290"
+head = "_face/01_IE1/c01000290/c01000290.g4tx"
+hair = "#594137"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

@@ -54,7 +54,8 @@ local club_recorded = false
 
 -- options.toml [config.album]: every key the album reads, with its Lua type
 local CONFIG_KEYS = { display_rarity = "number", game_level_cap = "number", special_icon = "string",
-                      team_page_min_players = "number", filter_facts = "table", tie_break = "string" }
+                      team_page_min_players = "number", filter_facts = "table", tie_break = "string",
+                      source_lines = "number" }
 local config = nil
 
 -- the [config.album] table; an error names the first key it lacks
@@ -1317,21 +1318,118 @@ local function row_teams(L, e)
   return out
 end
 
+-- the group a page command reads: kind 1 = name, 2 = game, 3 = team, 4 = the search results; nil when there is none
+local function page_group(kind, group)
+  if int(kind) == SEARCH_KIND then
+    return search_group
+  end
+  local gl = (view_groups or view_shown)[int(kind) or 0]
+  return gl and gl[int(group) or 0]
+end
+
+-- [chara_base id] = the team table's teams whose roster holds him: the team index turned round, once per team index
+local base_teams, base_teams_index = {}, nil
+local function teams_of_base(base)
+  if team_index == nil then
+    return {}
+  end
+  if base_teams_index ~= team_index then
+    base_teams, base_teams_index = {}, team_index
+    for _, t in ipairs(team_index) do
+      for _, b in ipairs(t.bases) do
+        local list = base_teams[b]
+        if list == nil then
+          list = {}
+          base_teams[b] = list
+        end
+        list[#list + 1] = t.team
+      end
+    end
+  end
+  return base_teams[base] or {}
+end
+
+-- The crest a locked row shows in place of his face: his belong team's in his series' era, else the crest of the
+-- first team of the team table whose roster holds him (a win against it reveals him); 0 = none (the padlock stays).
+local function locked_crest(e)
+  local row = e.of or e
+  local belong = row.team or 0
+  if belong ~= 0 then
+    local s = row.si and roster.cat.series[row.si]
+    local crest = Cat.team_emblem(roster.cat, belong, s and s.ty or 0)
+    if crest ~= 0 then
+      return crest
+    end
+  end
+  for _, t in ipairs(teams_of_base(row.base)) do
+    local crest = Catalogue.match_team_crest(t)
+    if crest ~= 0 then
+      return crest
+    end
+  end
+  return 0
+end
+
+-- the shown name of team `team` of the team table in language `L` ("" = none)
+local function match_team_name(L, team)
+  local id = Catalogue.match_team_name_text(team)
+  if id == 0 then
+    return ""
+  end
+  local ok, shown = pcall(GameText.shown_team_names, { id }, L.lang)
+  return ok and type(shown) == "table" and shown[id] or ""
+end
+
+-- the name in language `L` of the series most album rows of team `team` come from ("" = none)
+local function team_series_name(L, team)
+  local count, best, best_n = {}, nil, 0
+  for _, b in ipairs(team_bases(team)) do
+    local e = roster.by_base[b]
+    local si = e and e.si
+    if si ~= nil then
+      count[si] = (count[si] or 0) + 1
+      if count[si] > best_n then
+        best, best_n = si, count[si]
+      end
+    end
+  end
+  local s = best and roster.cat.series[best]
+  return (s and text_of(L.series_rows, s.name_text)) or ""
+end
+
+-- CMND_BASICQOL_ALBUM_SOURCES(kind, group, page, rows a page, row) -> { name, crest, base, teams, lines } of a locked
+-- row, else false: his name, the crest of his row, his chara_base id, the team table's teams whose roster holds him as
+-- { team, shown name, series name } and how many places the window lists ([config.album] source_lines). The page's «where to get him» window asks each team's matches and the gacha pools.
+function BasicQOL.Album.Sources(kind, group, page, per, row)
+  local L = view
+  if L == nil or roster == nil then
+    return false
+  end
+  local g = page_group(kind, group)
+  local e = g and g.list[((int(page) or 1) - 1) * math.max(1, int(per) or 1) + (int(row) or 0)]
+  if e == nil or not view_hidden[e] then
+    return false
+  end
+  local base = (e.of or e).base
+  local teams = {}
+  for _, t in ipairs(teams_of_base(base)) do
+    teams[#teams + 1] = { t, match_team_name(L, t), team_series_name(L, t) }
+  end
+  return { name = L.name[e] or "", crest = locked_crest(e), base = base, teams = teams,
+           lines = math.max(1, int(album_config().source_lines) or 1) }
+end
+
 -- CMND_BASICQOL_ALBUM_PAGE(kind, group, page, rows a page); kind 1 = name, 2 = game, 3 = team, 4 = search. A row is
 -- {base, param, name, team, game, owned, level, rarity, dress team, teams, locked, buyable, owned copy, staff}; buyable =
 -- the rarity's `buyable` (a reward-only rarity such as the Momento cards is never signed for a price); owned copy = the
 -- handle of the club's highest-level copy of the row (0 = none), whose learned moves the plate shows; staff = the
--- card's staff role ("coach", "manager" or "", row_staff).
+-- card's staff role ("coach", "manager" or "", row_staff); a locked row adds field 15, its crest (locked_crest).
 function BasicQOL.Album.Page(kind, group, page, per)
   local L = view
   if L == nil or roster == nil then
     return false
   end
-  local gl = (view_groups or view_shown)[int(kind) or 0]
-  local g = gl and gl[int(group) or 0]
-  if int(kind) == SEARCH_KIND then
-    g = search_group
-  end
+  local g = page_group(kind, group)
   if g == nil then
     return false
   end
@@ -1352,8 +1450,9 @@ function BasicQOL.Album.Page(kind, group, page, per)
     local game = (game_name_text and text_of(L.series_rows, game_name_text)) or ""
     local rarity = e.special and e.rarity or view_rarity
     if view_hidden[e] then
-      -- a locked row: no card, face, name or team (field 11 = locked)
-      out.rows[k] = { 0, 0, view_hidden_name, "", game, have[e] ~= nil, view_level, rarity, NO_DRESS_TEAM, {}, true, false }
+      -- a locked row: no card, face, name or team (field 11 = locked); field 15 = the crest in place of his face
+      out.rows[k] = { 0, 0, view_hidden_name, "", game, have[e] ~= nil, view_level, rarity, NO_DRESS_TEAM, {}, true, false,
+                      0, "", locked_crest(e) }
     else
       out.rows[k] = { e.base, e.param, L.name[e], (e.team and L.team_name(e.team)) or "", game, have[e] ~= nil,
                       view_level, rarity, NO_DRESS_TEAM, row_teams(L, e), false, VRFW.character.rarity_buyable(rarity),

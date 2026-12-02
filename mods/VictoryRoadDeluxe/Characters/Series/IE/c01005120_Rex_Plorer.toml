@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005120"  # Rex Plorer
-moves = [
-  { move = 0xB633C4E1, level = 7 },                         # Photon Crash
-  { move = 0x78E027BC, level = 18 },                        # Shine Drive
-  { move = 0x7EEA4EE9, level = 30 },                        # Blade Attack
-  { move = 0x3A3634AD, level = 40 },                        # Excalibur
-]
+id = "rex_plorer"  # Rex Plorer
+
+[edit.moves]
+whd00290 = 7  # Photon Crash
+whs00300 = 18  # Shine Drive
+whd00210 = 30  # Blade Attack
+whs00970 = 40  # Excalibur
 
 [[edit.cards]]
-id = 0x2D6406E4  # FW/DF · forest
+id = "c01005120"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 258, technique = 234, pressure = 221, physical = 173, intelligence = 223, agility = 184, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede afiada[C]\\nCom a bola, no meio-campo advers�
 description.ja = "[CPASSIVE01]鋭い渇望[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]锐利渴望[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]銳利渴望[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005120"
+head = "_face/01_IE1/c01005120/c01005120.g4tx"
+hair = "#C1706C"
+face = "#EFCD9F"
+iris = "#000000"
+skin = "#EFCD9F"

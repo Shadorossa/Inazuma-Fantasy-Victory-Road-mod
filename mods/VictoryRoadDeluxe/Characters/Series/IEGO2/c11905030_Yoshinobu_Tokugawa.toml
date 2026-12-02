@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11905030"  # Yoshinobu Tokugawa
-moves = [
-  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
-  { move = 0xADD8A52B, level = 20 },                        # Matchlock Bullet
-  { move = 0x141046AB, level = 30 },                        # Overnight Fortress
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "yoshinobu_tokugawa"  # Yoshinobu Tokugawa
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+whs02050 = 20  # Matchlock Bullet
+whd01080 = 30  # Overnight Fortress
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xDE180CC4  # MF/DF · forest
+id = "c11905030"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 255, technique = 242, pressure = 200, physical = 166, intelligence = 232, agility = 200, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último xogum, último passo[C]\\nTempo de recarga
 description.ja = "[CPASSIVE01]最後の将軍、最後の一歩[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]末代将军，最后一步[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]末代將軍，最後一步[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11905030"
+head = "_face/11_VICTORY/c11905030/c11905030.g4tx"
+hair = "#212727"
+face = "#FECA88"
+iris = "#D99C6A"
+skin = "#FFCA88"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002060"  # Irwin Hall
-moves = [
-  { move = 0xDF70E04C, level = 5 },                         # Rodeo Clown
-  { move = 0xDCF43422, level = 23 },                        # Aurora Dribble
-  { move = 0x4F9953BB, level = 43 },                        # Baby Corodragon
-  { move = 0x55C71D2A, level = 46 },                        # About Face
-]
+id = "irwin_hall"  # Irwin Hall
+
+[edit.moves]
+who00090 = 5  # Rodeo Clown
+who00290 = 23  # Aurora Dribble
+whs00420 = 43  # Baby Corodragon
+whd00220 = 46  # About Face
 
 [[edit.cards]]
-id = 0xD51D916E  # MF/DF · forest
+id = "c01002060"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 130, control = 311, technique = 294, pressure = 151, physical = 158, intelligence = 197, agility = 163, freedom = 451 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Equilíbrio de dois[C]\\nPor cada colega da sua sa
 description.ja = "[CPASSIVE01]二人の均衡[C]\\nピッチ上の同じシリーズの味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]二人的平衡[C]\\n场上每有1名同系列的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]二人的平衡[C]\\n場上每有1名同系列的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002060"
+head = "_face/01_IE1/c01002060/c01002060.g4tx"
+hair = "#5A593A"
+face = "#FDC7A1"
+iris = "#80805C"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016150"  # Lawrence Leepson
-moves = [
-  { move = 0x06B22DB5, level = 13 },                        # Gyro-Blocker
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0x4AF2F3E2, level = 30 },                        # Bridge to Nowhere
-  { move = 0xDF2D9951, level = 51 },                        # Close Counter
-]
+id = "lawrence_leepson"  # Lawrence Leepson
+
+[edit.moves]
+whk01030 = 13  # Gyro-Blocker
+whk00410 = 20  # Wormhole
+whk00890 = 30  # Bridge to Nowhere
+whk00770 = 51  # Close Counter
 
 [[edit.cards]]
-id = 0x1FC839DA  # GK/DF · wind
+id = "c04016150"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 209, technique = 215, pressure = 230, physical = 211, intelligence = 228, agility = 286, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016150"
+head = "_face/04_GO1/c04016150/c04016150.g4tx"
+hair = "#314359"
+face = "#FFE1B1"
+iris = "#FF496B"
+skin = "#FFE1B1"

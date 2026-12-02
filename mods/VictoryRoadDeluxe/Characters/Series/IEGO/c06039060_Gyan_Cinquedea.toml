@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039060"  # Gyan Cinquedea
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x0B011EBF, level = 16 },                        # Fireball Screw
-  { move = 0x79E3E635, level = 22 },                        # Racing Flame
-  { move = 0x00A10ABD, level = 58 },                        # Ball Lightning
-]
+id = "gyan_cinquedea"  # Gyan Cinquedea
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whs01180 = 16  # Fireball Screw
+whd00610 = 22  # Racing Flame
+who00800 = 58  # Ball Lightning
 
 [[edit.cards]]
-id = 0x801B5231  # MF/DF · fire
+id = "c06039060"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha solitária[C]\\nSe estiver a ganhar: poder
 description.ja = "[CPASSIVE01]孤高の城壁[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]孤独城墙[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]孤獨城牆[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039060"
+head = "_face/06_GO3/c06039060/c06039060.g4tx"
+hair = "#F2AEAB"
+face = "#BA8D6C"
+iris = "#657781"
+skin = "#BA8D6C"

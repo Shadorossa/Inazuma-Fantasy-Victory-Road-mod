@@ -1,0 +1,26 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.TeamLoadout.Field]]: a mod's rewriter of the texts it keeps in the team loadout store; an
+# unknown key, wrong type or out-of-range value drops that declaration with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.TeamLoadout.Field"
+version = 1
+kind_folder = "Teams/Docks/LoadoutFields"
+label = "Team loadout field rewriter"
+label_es = "Reescritura de un campo de las alineaciones"
+doc = "A mod's function that rewrites the texts it keeps in the team loadout store (dock records, saved sets, build library) at each save."
+doc_es = "Función de un mod que reescribe en cada guardado los textos que guarda en el almacén de alineaciones (registros de dock, conjuntos guardados, biblioteca de builds)."
+
+[add.entry.Field]
+doc = "at each save (save:before) the framework hands every stored text of this field to the mod's exported function `rewrite` (VRFW.call_export): it answers the new text and its match, or nil to keep the text"
+field = { type = "string", required = true, doc = "the record line key of the mod's field (`<key>=<value>` in the dock records)" }
+rewrite = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>(text, card id)): answers the new text and its match, or nil" }
+library = { type = "bool", default = false, doc = "true when the mod's texts also fill the saved sets and the build library (CMND_VRFW_TEAM_LOADOUT_SET_* / CMND_VRFW_PLAYER_BUILD_*)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.Field.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

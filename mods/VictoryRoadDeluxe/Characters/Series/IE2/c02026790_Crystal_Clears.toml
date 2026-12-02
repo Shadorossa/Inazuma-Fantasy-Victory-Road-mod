@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026790"  # Crystal Clears
-moves = [
-  { move = 0x60397CCA, level = 21 },                        # Cross Drive
-  { move = 0x78E027BC, level = 36 },                        # Shine Drive
-  { move = 0x6DD736DD, level = 42 },                        # Ribbon Shower
-  { move = 0x7DAF3139, level = 46 },                        # Emperor Penguin No. 2
-]
+id = "crystal_clears"  # Crystal Clears
+
+[edit.moves]
+whs00210 = 21  # Cross Drive
+whs00300 = 36  # Shine Drive
+who00440 = 42  # Ribbon Shower
+whs00400 = 46  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x9380458E  # FW/MF · forest
+id = "c02026790"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 267, technique = 251, pressure = 186, physical = 182, intelligence = 212, agility = 182, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso a uma voz[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]声を揃えた勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026790"
+head = "_face/02_IE2/c02026790/c02026790.g4tx"
+hair = "#885D6D"
+face = "#ECB990"
+iris = "#D23903"
+skin = "#ECB990"

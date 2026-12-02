@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022220"  # Charles Island
-moves = [
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x38094535, level = 55 },                        # Sub-Terfuge
-  { move = 0x63BDA8A4, level = 60 },                        # Inazuma Drop
-]
+
+[edit.moves]
+whd00070 = 1  # Cyclone
+who00230 = 1  # Moonsault
+who00620 = 55  # Sub-Terfuge
+whs00010 = 60  # Inazuma Drop
 
 [[edit.cards]]
-id = 0xF9DDC9F9  # DF/MF · forest
+id = "c02022220"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 192, technique = 203, pressure = 251, physical = 223, intelligence = 300, agility = 216, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ilha de calma[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]静けさの島[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]宁静之岛[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]寧靜之島[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022220"
+head = "_face/02_IE2/c02022220/c02022220.g4tx"
+hair = "#5C543D"
+face = "#FFDEAD"
+iris = "#34A1A8"
+skin = "#FFDEAD"

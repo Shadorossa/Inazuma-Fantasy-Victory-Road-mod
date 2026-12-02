@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032610"  # Argon Bulgess
+id = "argon_bulgess"  # Argon Bulgess
 moves = [
-  { move = 0x615A3CDF, level = 1 },                         # Bounce Handler
-  { move = 0xF14FDC17, level = 22 },                        # Shot Pocket
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0x1FA91CF4, level = 50 },                        # Negative Feedback
+  { move = "whk01270", level = 1 },                         # Bounce Handler
+  { move = "whk00040", level = 22 },                        # Shot Pocket
+  { move = "whk00500", level = 38 },                        # Dimensional Hand
+  { move = "whk01020", level = 50 },                        # Negative Feedback
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2FD2B0B0, level = 20 },                        # wsk000250
+  { move = "wsk000250", level = 20 },                        # wsk000250
 ]
 
 [[edit.cards]]
-id = 0x1CD63F45  # GK/MF · forest
+id = "c06032610"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Reflexo holográfico[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]ホログラムの反射[C]\\nピッチ上の[CPASSIVE01]ファラム・ディーテ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]全息反射[C]\\n场上每有1名[CPASSIVE01]法拉姆狄斯[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]全像反射[C]\\n場上每有1名[CPASSIVE01]法拉姆狄斯[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032610"
+head = "_face/06_GO3/c06032610/c06032610.g4tx"
+hair = "#3C4447"
+face = "#DBC6A9"
+iris = "#CA854A"
+skin = "#DBC6A9"

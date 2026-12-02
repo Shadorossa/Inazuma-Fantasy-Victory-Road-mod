@@ -58,3 +58,11 @@ handler = "VictoryRoadDeluxe.SkillBoard.Place"
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_BOARD_RESET"
 handler = "VictoryRoadDeluxe.SkillBoard.Reset"
+
+# The game's reorder of a saved player's moves (the plate's move screen swaps two list positions through CMND_SET_SKILL)
+# is written into his board entry, so the board, the plate and the match keep the order he chose
+[[VRFW.CommandFilter]]
+name = "VictoryRoadDeluxe.SkillBoardReorder"
+command = "CMND_SET_SKILL"
+handler = "VictoryRoadDeluxe.SkillBoard.AfterSetSkill"
+phase = "after"

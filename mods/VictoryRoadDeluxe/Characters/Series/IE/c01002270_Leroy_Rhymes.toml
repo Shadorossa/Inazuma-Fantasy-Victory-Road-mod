@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002270"  # Leroy Rhymes
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0x0455B9CE, level = 37 },                        # Run Ball Run
-  { move = 0x58E8FC83, level = 44 },                        # Rolling Hell
-  { move = 0xD9BB22A7, level = 66 },                        # Air Ride
-]
+id = "leroy_rhymes"  # Leroy Rhymes
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00250 = 37  # Run Ball Run
+who00060 = 44  # Rolling Hell
+who00590 = 66  # Air Ride
 
 [[edit.cards]]
-id = 0xCF827441  # MF/FW · wind
+id = "c01002270"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 284, technique = 320, pressure = 167, physical = 147, intelligence = 251, agility = 170, freedom = 230 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Equilíbrio aéreo[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]空中バランス[C]\\n「アクロバット」の味方全員のリキャスト時間[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]空中平衡[C]\\n所有「杂技型」的队友的冷却时间[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]空中平衡[C]\\n所有「雜技型」的隊友的冷卻時間[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002270"
+head = "_face/01_IE1/c01002270/c01002270.g4tx"
+hair = "#4A4A32"
+face = "#EFAF6F"
+iris = "#C4C1EC"
+skin = "#EFAF6F"

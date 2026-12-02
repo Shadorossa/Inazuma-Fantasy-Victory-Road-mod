@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007210"  # Conn Pass
-moves = [
-  { move = 0x4F58F805, level = 20 },                        # Coil Turn
-  { move = 0x4F9953BB, level = 26 },                        # Baby Corodragon
-  { move = 0x60F8D774, level = 38 },                        # Gravestone
-  { move = 0x316A7390, level = 59 },                        # Land Dragon
-]
+id = "conn_pass"  # Conn Pass
+
+[edit.moves]
+whd00030 = 20  # Coil Turn
+whs00420 = 26  # Baby Corodragon
+whd00600 = 38  # Gravestone
+whs00670 = 59  # Land Dragon
 
 [[edit.cards]]
-id = 0xAE0623F5  # MF/DF · wind
+id = "c01007210"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 298, technique = 324, pressure = 128, physical = 182, intelligence = 216, agility = 155, freedom = 366 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Malabarismo certeiro[C]\\nPor cada colega «Ilusio
 description.ja = "[CPASSIVE01]的確なジャグリング[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精确杂耍[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精確雜耍[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007210"
+head = "_face/01_IE1/c01007210/c01007210.g4tx"
+hair = "#5F8B82"
+face = "#E9AF6F"
+iris = ""
+skin = "#E7B06F"

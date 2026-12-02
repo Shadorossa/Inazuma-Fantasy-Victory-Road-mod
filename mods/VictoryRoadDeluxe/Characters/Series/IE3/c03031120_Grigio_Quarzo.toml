@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031120"  # Grigio Quarzo
-moves = [
-  { move = 0xA7157B91, level = 1 },                         # Power Shield
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0xDBA0E5E3, level = 40 },                        # Gigant Wall
-  { move = 0xAC6D8A70, level = 40 },                        # Rainbow Arc
-]
+id = "grigio_quarzo"  # Grigio Quarzo
 VRFW.MoveGrades = [
   { Move = 0xA7157B91, Grade = 1 },                         # Power Shield
 ]
 
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00120 = 38  # Full Power Shield
+whk00170 = 40  # Gigant Wall
+whs00490 = 40  # Rainbow Arc
+
 [[edit.cards]]
-id = 0x7239FA4A  # GK/DF · forest
+id = "c03031120"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 88, control = 192, technique = 165, pressure = 265, physical = 302, intelligence = 217, agility = 309, freedom = 325 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Quartzo cinza[C]\\nPoder dos remates que sofre de 
 description.ja = "[CPASSIVE01]グレークォーツ[C]\\n山属性の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]灰水晶[C]\\n所受山属性的对手射门的威力[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]灰水晶[C]\\n所受山屬性的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031120"
+head = "_face/03_IE3/c03031120/c03031120.g4tx"
+hair = "#565A4A"
+face = "#FFD6BA"
+iris = "#000000"
+skin = "#FFD6BA"

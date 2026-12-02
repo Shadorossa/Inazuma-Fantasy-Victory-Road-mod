@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031080"  # Giallo Topazio
-moves = [
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x2F78EA0D, level = 40 },                        # Triangle Z
-  { move = 0x514A6198, level = 45 },                        # Asteroid Belt
-]
+id = "giallo_topazio"  # Giallo Topazio
+
+[edit.moves]
+who00350 = 1  # Foul Offence 2
+whs00030 = 1  # Fire Tornado
+whs00260 = 40  # Triangle Z
+whd00420 = 45  # Asteroid Belt
 
 [[edit.cards]]
-id = 0x891478F7  # MF/FW · mountain
+id = "c03031080"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 230, technique = 208, pressure = 166, physical = 131, intelligence = 177, agility = 155, freedom = 297 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Topázio do terceiro golpe[C]\\nCom um aliado de [
 description.ja = "[CPASSIVE01]三撃目のトパーズ[C]\\n[CPASSIVE01]チームＫ[C]の味方がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]第三击的黄玉[C]\\n场上有[CPASSIVE01]K小队[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]第三擊的黃玉[C]\\n場上有[CPASSIVE01]K小隊[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031080"
+head = "_face/03_IE3/c03031080/c03031080.g4tx"
+hair = "#DDE55E"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

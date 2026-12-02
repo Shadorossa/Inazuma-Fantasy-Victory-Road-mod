@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000760"  # Chad Bullford
-moves = [
-  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
-  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
-  { move = 0xC2BBD4A2, level = 36 },                        # Wild Claw
-  { move = 0xDBA0E5E3, level = 53 },                        # Gigant Wall
-]
+id = "chad_bullford"  # Chad Bullford
+
+[edit.moves]
+whk00210 = 1  # Blazing Knuckle
+whk00110 = 1  # Toughness Block
+whk00160 = 36  # Wild Claw
+whk00170 = 53  # Gigant Wall
 
 [[edit.cards]]
-id = 0x7A5B4F60  # GK/MF · fire
+id = "c01000760"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 84, control = 178, technique = 154, pressure = 289, physical = 239, intelligence = 228, agility = 312, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Touro ferido[C]\\nSe estiver a perder:\\ntécnica 
 description.ja = "[CPASSIVE01]傷ついた猛牛[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]受伤的公牛[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]受傷的公牛[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000760"
+head = "_face/01_IE1/c01000760/c01000760.g4tx"
+hair = "#3B8C82"
+face = "#FFB55A"
+iris = "#000000"
+skin = "#FFB55A"

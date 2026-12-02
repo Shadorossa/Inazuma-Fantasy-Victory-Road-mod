@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010030"  # Les Tarrant
-moves = [
-  { move = 0x4523C86D, level = 13 },                        # Killer Blade
-  { move = 0x94E17324, level = 18 },                        # Tornado Catch
-  { move = 0xBFCC20E7, level = 26 },                        # Wood Chopper
-  { move = 0xF08DB620, level = 29 },                        # Whirlwind
-]
+id = "les_tarrant"  # Les Tarrant
+
+[edit.moves]
+whk00190 = 13  # Killer Blade
+whk00100 = 18  # Tornado Catch
+whk00130 = 26  # Wood Chopper
+whk00140 = 29  # Whirlwind
 
 [[edit.cards]]
-id = 0x3F038410  # GK/FW · wind
+id = "c01010030"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha segura do ar[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]空の確かな城壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]空之稳固城墙[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]空之穩固城牆[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010030"
+head = "_face/01_IE1/c01010030/c01010030.g4tx"
+hair = "#938C6F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E6AF6E"

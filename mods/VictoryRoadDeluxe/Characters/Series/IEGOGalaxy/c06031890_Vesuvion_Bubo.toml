@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031890"  # Vesuvion Bubo
-moves = [
-  { move = 0xB2085681, level = 7 },                         # Volcanic Rock
-  { move = 0xEFFC6FA8, level = 22 },                        # Warhead
-  { move = 0x9EA7BBCD, level = 30 },                        # Magmire
-  { move = 0x0C08B663, level = 43 },                        # Doom Dive Drive
-]
+id = "vesuvion_bubo"  # Vesuvion Bubo
+
+[edit.moves]
+whs02540 = 7  # Volcanic Rock
+whs01530 = 22  # Warhead
+who01230 = 30  # Magmire
+whs01580 = 43  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0xCC2437A9  # FW/MF · fire
+id = "c06031890"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 289, technique = 247, pressure = 177, physical = 138, intelligence = 228, agility = 193, freedom = 231 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cabeça de ogiva[C]\\nPor cada colega avançado de
 description.ja = "[CPASSIVE01]弾頭ヘッド[C]\\nピッチ上の火属性のFWの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]弹头头槌[C]\\n场上每有1名火属性的前锋的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]彈頭頭槌[C]\\n場上每有1名火屬性的前鋒的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031890"
+head = "_face/06_GO3/c06031890/c06031890.g4tx"
+hair = "#A2A497"
+face = "#9DA2A8"
+iris = "#B7C031"
+skin = "#9DA2A7"

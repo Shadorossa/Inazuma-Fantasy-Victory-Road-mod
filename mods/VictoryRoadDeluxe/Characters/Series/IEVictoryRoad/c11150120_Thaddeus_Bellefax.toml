@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150120"  # Thaddeus Bellefax
-moves = [
-  { move = 0x0D368F6B, level = 13 },                        # Heaven's Time
-  { move = 0x1C8CE2B8, level = 30 },                        # God Knows
-  { move = 0x7FE98F60, level = 30 },                        # Ganymede Ray
-  { move = 0x7577A26A, level = 38 },                        # God Break
-]
+id = "thaddeus_bellefax"  # Thaddeus Bellefax
+
+[edit.moves]
+who00200 = 13  # Heaven's Time
+whs00340 = 30  # God Knows
+whs00700 = 30  # Ganymede Ray
+whs00900 = 38  # God Break
 
 [[edit.cards]]
-id = 0xD5ACAA9D  # FW/MF · forest
+id = "c11150120"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Raio de Ganimedes[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]ガニメデの雷[C]\\n[CPASSIVE01]世宇子中[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]伽倪墨得斯之雷[C]\\n[CPASSIVE01]世宇子[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]伽倪墨得斯之雷[C]\\n[CPASSIVE01]世宇子[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150120"
+head = "_face/11_VICTORY/c11150120/c11150120.g4tx"
+hair = "#D9CC97"
+face = "#FEE0D6"
+iris = "#3D3A33"
+skin = "#FEE0D6"

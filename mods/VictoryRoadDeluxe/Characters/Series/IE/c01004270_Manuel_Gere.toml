@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004270"  # Manuel Gere
-moves = [
-  { move = 0x3C843987, level = 5 },                         # Flurry Dash
-  { move = 0x7A67325B, level = 24 },                        # Flame Dance
-  { move = 0x4CDC2C6B, level = 40 },                        # Shooting Star
-  { move = 0x43B5739B, level = 50 },                        # Lightning Bolt
-]
+id = "manuel_gere"  # Manuel Gere
+
+[edit.moves]
+who00020 = 5  # Flurry Dash
+whd00410 = 24  # Flame Dance
+whd00230 = 40  # Shooting Star
+who00370 = 50  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xEAE92B9D  # DF/MF · wind
+id = "c01004270"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferocidade incansável[C]\\nQuando a sua equipa ma
 description.ja = "[CPASSIVE01]不屈の猛り[C]\\n自チームのゴール時：フィジカル[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]不倦凶猛[C]\\n己方进球时：体格[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]不倦兇猛[C]\\n己方進球時：體格[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004270"
+head = "_face/01_IE1/c01004270/c01004270.g4tx"
+hair = "#C97129"
+face = "#EFCE9B"
+iris = "#BF7F86"
+skin = "#EFCE9B"

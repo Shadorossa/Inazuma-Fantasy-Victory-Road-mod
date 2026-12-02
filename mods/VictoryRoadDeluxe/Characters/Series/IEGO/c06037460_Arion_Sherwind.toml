@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037460"  # Arion Sherwind
-moves = [
-  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0x7C1494CF, level = 40 },                        # Tornado Tunnel
-]
 celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
 celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
 
+[edit.moves]
+whs01460 = 1  # Zephyr Shot
+who00740 = 1  # Easy Breezy
+whd00980 = 1  # Hyper-Swiper
+who00950 = 40  # Tornado Tunnel
+
 [[edit.cards]]
-id = 0x67CD8DDE  # MF/FW · wind
+id = "c06037460"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 230 }
 cells = { rogue_rarity = 5 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Coração de capitão[C]\\nPor cada colega de [CPA
 description.ja = "[CPASSIVE01]キャプテンの心[C]\\nピッチ上の[CPASSIVE01]サブキャラクター[C]の味方1人につき：\\nテクニック[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]队长之心[C]\\n场上每有1名[CPASSIVE01]次要角色[C]的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]隊長之心[C]\\n場上每有1名[CPASSIVE01]次要角色[C]的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037460"
+head = "_face/06_GO3/c06037460/c06037460.g4tx"
+hair = "#9D5735"
+face = "#F1B67C"
+iris = "#656D82"
+skin = "#F1B67C"

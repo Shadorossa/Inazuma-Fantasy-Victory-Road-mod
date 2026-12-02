@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026380"  # Lewis Brownie
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "lewis_brownie"  # Lewis Brownie
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00200 = 20  # Heaven's Time
+who00220 = 30  # Dash Storm
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x8D92DC13  # DF/MF · wind
+id = "c02026380"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 188, technique = 189, pressure = 254, physical = 259, intelligence = 288, agility = 215, freedom = 271 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Bloqueio de turbilhão[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]つむじ風のブロック[C]\\n「ストライカー」の相手がボール保持中：\\n[CR]スピニングカット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]旋风拦截[C]\\n「射手」的对手持球时：[CR]螺旋剪击[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]旋風攔截[C]\\n「射手」的對手持球時：[CR]螺旋剪刀腳[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026380"
+head = "_face/02_IE2/c02026380/c02026380.g4tx"
+hair = "#B19A86"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

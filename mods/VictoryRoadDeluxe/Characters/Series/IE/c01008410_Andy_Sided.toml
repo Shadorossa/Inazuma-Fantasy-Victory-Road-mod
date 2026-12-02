@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008410"  # Andy Sided
-moves = [
-  { move = 0x73C5AF40, level = 7 },                         # Dash Accelerator
-  { move = 0x55C71D2A, level = 12 },                        # About Face
-  { move = 0xACAC21CE, level = 24 },                        # Fake Ball
-  { move = 0x17A96A44, level = 36 },                        # Clone Faker
-]
+id = "andy_sided"  # Andy Sided
+
+[edit.moves]
+who00050 = 7  # Dash Accelerator
+whd00220 = 12  # About Face
+whd00080 = 24  # Fake Ball
+who00010 = 36  # Clone Faker
 
 [[edit.cards]]
-id = 0xF2E84F11  # DF/MF · mountain
+id = "c01008410"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 196, technique = 196, pressure = 239, physical = 238, intelligence = 277, agility = 211, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha férrea[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]鉄の城壁[C]\\nピッチ上の「壁」の味方1人につき：\\nその全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁城墙[C]\\n场上每有1名「铁壁」的队友：其中每人的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵城牆[C]\\n場上每有1名「鐵壁」的隊友：其中每人的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008410"
+head = "_face/01_IE1/c01008410/c01008410.g4tx"
+hair = "#C8C5A4"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

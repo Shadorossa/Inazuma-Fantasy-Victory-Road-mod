@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007500"  # Ort Omaton
-moves = [
-  { move = 0xA6D711A6, level = 17 },                        # Full Power Shield
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xC379BE95, level = 38 },                        # Counter Strike
-  { move = 0xBA833662, level = 60 },                        # Million Hands
-]
+id = "ort_omaton"  # Ort Omaton
+
+[edit.moves]
+whk00120 = 17  # Full Power Shield
+whk00150 = 20  # Rocket Kobushi
+whk00060 = 38  # Counter Strike
+whk00630 = 60  # Million Hands
 
 [[edit.cards]]
-id = 0xB2520431  # GK/DF · fire
+id = "c01007500"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Serenidade tranquila[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]落ち着いた平常心[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]安稳沉着[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]安穩沉著[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007500"
+head = "_face/01_IE1/c01007500/c01007500.g4tx"
+hair = "#96C1BA"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

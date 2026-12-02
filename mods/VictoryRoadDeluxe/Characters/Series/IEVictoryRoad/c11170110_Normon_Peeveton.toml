@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170110"  # Normon Peeveton
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-]
+id = "normon_peeveton"  # Normon Peeveton
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00850 = 20  # Jumbo Sandwich
+whs01290 = 30  # Slingshot
+whd00820 = 30  # Slice and Dice
 
 [[edit.cards]]
-id = 0x8441AA3E  # DF/GK · mountain
+id = "c11170110"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sentença Inapelável[C]\\nAo ganhar um bloqueio:\
 description.ja = "[CPASSIVE01]覆せぬ判決[C]\\nブロック成功時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]不可上诉的判决[C]\\n拦截成功时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]不可上訴的判決[C]\\n攔截成功時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170110"
+head = "_face/11_VICTORY/c11170110/c11170110.g4tx"
+hair = "#574D68"
+face = "#FEC6AD"
+iris = "#587CD5"
+skin = "#FDC6AD"

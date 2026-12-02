@@ -1,6 +1,6 @@
 -- The friendly zones («pachangas»): the zones and friendlies of every active mod's FriendlyZones files, the rival teams
 -- they name, the armed friendly's match and its won mark (save key won.<mod>.<friendly>). Each open friendly is one
--- player NPC of the BasicQOL school hub, spread over its walk maps (Modes/FriendlyZones/school_hub/*/friendly_zones.lua asks the
+-- player NPC of the BasicQOL school hub, spread over its walk maps (Modes/FriendlyZones/Patches/*/friendly_zones.lua asks the
 -- commands of Features/friendly_zones.toml).
 VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 local P = {}
@@ -9,7 +9,6 @@ local info, warn = VRFW.logger("VictoryRoadDeluxe.FriendlyZones")
 
 local TYPE = "VictoryRoadDeluxe.FriendlyZone"
 local SCHEMA_VERSION = 1
-local TEAM_TYPE = VRFW.teams.ids.TEAM_TYPE
 local WON_KEY_PREFIX = "won."
 local MATCH_WON = "win"                   -- VRFW.match.results outcome of a won match
 local LEVEL_SCALE_TEAM = "team"           -- FriendlyLevel scale: the user's team level plus the friendly's offset
@@ -35,39 +34,25 @@ local function own_records(file)
   return type(data.VictoryRoadDeluxe) == "table" and data.VictoryRoadDeluxe or nil
 end
 
--- The keys of each team read: every team's whole record is several times a script's memory limit.
-local TEAM_KEYS = { "add.id", "add.name", "add.member.slot", "add.member.card" }
-
--- A team's name as text: a plain name, or a name per language (the English one, else any).
-local function name_text(name, fallback)
-  if type(name) == "table" then
-    if type(name.en) == "string" then return name.en end
-    for _, v in pairs(name) do
-      if type(v) == "string" then return v end
-    end
-    return fallback
-  end
-  return name ~= nil and tostring(name) or fallback
+-- The name the game shows for team `id` in the game's language, else `fallback`.
+local function shown_team_name(id, name_text, fallback)
+  local ok, lang = pcall(VRFW.files.game_language)
+  if not ok or type(lang) ~= "string" or lang == "" or name_text == 0 then return fallback end
+  local okn, names = pcall(VRFW.names.shown_team_names, { id }, lang)
+  local s = okn and type(names) == "table" and names[id] or nil
+  return (type(s) == "string" and s ~= "") and s or fallback
 end
 
--- { ["<mod>.<team id>"] = { name, cards (goalkeeper first) } } of the teams the active mods declare.
-local function declared_teams()
-  local teams = {}
-  for _, file in ipairs(VRFW.files.declarations(TEAM_TYPE, TEAM_KEYS)) do
-    local data = type(file.data) == "table" and file.data or {}
-    for _, team in ipairs(type(data.add) == "table" and data.add or {}) do
-      if type(team.id) == "string" then
-        local members = type(team.member) == "table" and team.member or {}
-        table.sort(members, function(a, b) return (tonumber(a.slot) or 0) < (tonumber(b.slot) or 0) end)
-        local cards = {}
-        for _, member in ipairs(members) do
-          if tonumber(member.card) ~= nil then cards[#cards + 1] = VRFW.ids.unsigned(member.card) end
-        end
-        teams[file.mod .. "." .. team.id] = { name = team.name, cards = cards }
-      end
-    end
+-- The cards of a built team (VRFW.teams.members), goalkeeper (slot 0) first.
+local function team_cards(team)
+  local members = {}
+  for _, m in ipairs(team.members) do
+    if m.card ~= 0 then members[#members + 1] = m end
   end
-  return teams
+  table.sort(members, function(a, b) return a.slot < b.slot end)
+  local cards = {}
+  for _, m in ipairs(members) do cards[#cards + 1] = m.card end
+  return cards
 end
 
 local function read_level(record)
@@ -88,19 +73,19 @@ local function add_zone(record, by_zone)
   by_zone[record.id] = zone
 end
 
-local function add_friendly(file, record, by_zone, teams)
+local function add_friendly(file, record, by_zone)
   local zone = by_zone[record.zone]
   local team_key = file.mod .. "." .. tostring(record.team)
-  local team = teams[team_key]
+  local team, why = VRFW.teams.members(team_key)
   if zone == nil or type(record.id) ~= "string" or team == nil then
-    warn(string.format("mods/%s/%s: friendly %s: unknown zone %s or team %s: left out", tostring(file.mod),
-      tostring(file.file), tostring(record.id), tostring(record.zone), tostring(record.team)))
+    warn(string.format("mods/%s/%s: friendly %s: unknown zone %s or team %s (%s): left out", tostring(file.mod),
+      tostring(file.file), tostring(record.id), tostring(record.zone), tostring(record.team), tostring(why)))
     return
   end
   local key = file.mod .. "." .. record.id
-  local entry = { key = key, zone = zone, team = VRFW.teams.ids.of(team_key) or crc(tostring(record.team)),
-                  team_name = name_text(team.name, record.id), level = math.floor(tonumber(record.level) or 1),
-                  level_offset = math.floor(tonumber(record.level_offset) or 0), cards = team.cards }
+  local entry = { key = key, zone = zone, team = team.id,
+                  team_name = shown_team_name(team.id, team.name_text, record.id), level = math.floor(tonumber(record.level) or 1),
+                  level_offset = math.floor(tonumber(record.level_offset) or 0), cards = team_cards(team) }
   zone.friendlies[#zone.friendlies + 1] = entry
   BY_KEY[key] = entry
 end
@@ -113,7 +98,6 @@ local function load_zones()
     warn("the friendly zones could not be read (" .. tostring(files) .. "): none")
     return ZONES
   end
-  local teams = declared_teams()
   local by_zone, pending, music = {}, {}, {}
   for _, file in ipairs(type(files) == "table" and files or {}) do
     local own = own_records(file)
@@ -128,7 +112,7 @@ local function load_zones()
       for _, record in ipairs(own.Friendly or {}) do pending[#pending + 1] = { file = file, record = record } end
     end
   end
-  for _, item in ipairs(pending) do add_friendly(item.file, item.record, by_zone, teams) end
+  for _, item in ipairs(pending) do add_friendly(item.file, item.record, by_zone) end
   local count = 0
   for _, zone in ipairs(ZONES) do
     count = count + #zone.friendlies

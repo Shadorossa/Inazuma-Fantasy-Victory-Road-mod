@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031900"  # Tar Parky
-moves = [
-  { move = 0xB2085681, level = 3 },                         # Volcanic Rock
-  { move = 0xECB91078, level = 24 },                        # Volcanic Flight
-  { move = 0xAF150D21, level = 36 },                        # Swallow Counter
-  { move = 0x066442FB, level = 48 },                        # Gusher Crusher
-]
+id = "tar_parky"  # Tar Parky
+
+[edit.moves]
+whs02540 = 3  # Volcanic Rock
+whd01320 = 24  # Volcanic Flight
+who01010 = 36  # Swallow Counter
+whs02490 = 48  # Gusher Crusher
 
 [[edit.cards]]
-id = 0x1C24E6D7  # FW/MF · mountain
+id = "c06031900"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 269, technique = 178, pressure = 170, physical = 173, intelligence = 207, agility = 238, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Géiser[C]\\nQuando um colega marca: poder de [CPA
 description.ja = "[CPASSIVE01]ガイザー[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]间歇泉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]間歇泉[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031900"
+head = "_face/06_GO3/c06031900/c06031900.g4tx"
+hair = "#F0CFD8"
+face = "#F0CFD8"
+iris = "#030303"
+skin = "#9DA2A7"

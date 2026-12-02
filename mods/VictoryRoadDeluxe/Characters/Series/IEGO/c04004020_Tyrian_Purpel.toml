@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004020"  # Tyrian Purpel
-moves = [
-  { move = 0x1C4D4906, level = 19 },                        # Whirlpool
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xBA662B00, level = 30 },                        # Pterrordactyl Swoop
-  { move = 0x6A66FA7E, level = 37 },                        # Killer Whale
-]
+id = "tyrian_purpel"  # Tyrian Purpel
+
+[edit.moves]
+whd00750 = 19  # Whirlpool
+who01060 = 20  # Easy Breezy Kid
+whd00990 = 30  # Pterrordactyl Swoop
+whd00800 = 37  # Killer Whale
 
 [[edit.cards]]
-id = 0xC6222411  # MF/DF · wind
+id = "c04004020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Maré mutável[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]移ろう潮[C]\\nピッチ上の[CPASSIVE01]青葉学園[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]多变潮汐[C]\\n场上每有1名[CPASSIVE01]青叶学园[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]多變潮汐[C]\\n場上每有1名[CPASSIVE01]青葉學園[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004020"
+head = "_face/04_GO1/c04004020/c04004020.g4tx"
+hair = "#615049"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

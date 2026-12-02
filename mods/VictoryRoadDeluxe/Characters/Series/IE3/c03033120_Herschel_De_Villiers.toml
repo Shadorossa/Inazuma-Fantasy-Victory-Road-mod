@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033120"  # Herschel De Villiers
-moves = [
-  { move = 0xC0A013E6, level = 7 },                         # Liar Shot
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xBDAE2862, level = 38 },                        # Hellfire
-  { move = 0x427719AC, level = 47 },                        # Gale Dash
-]
+id = "herschel_de_villiers"  # Herschel De Villiers
+
+[edit.moves]
+who00580 = 7  # Liar Shot
+who00300 = 13  # Double Touch
+whs00980 = 38  # Hellfire
+who00270 = 47  # Gale Dash
 
 [[edit.cards]]
-id = 0xD83032C1  # FW/MF · fire
+id = "c03033120"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fogo do Cabo[C]\\nNo meio-campo adversário:\\npod
 description.ja = "[CPASSIVE01]ケープの炎[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]海角之火[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]海角之火[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033120"
+head = "_face/03_IE3/c03033120/c03033120.g4tx"
+hair = "#6D2400"
+face = "#B47641"
+iris = "#574F4A"
+skin = "#B47641"

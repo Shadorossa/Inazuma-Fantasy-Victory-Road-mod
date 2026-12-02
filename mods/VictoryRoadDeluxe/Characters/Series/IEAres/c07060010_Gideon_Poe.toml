@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07060010"  # Gideon Poe
+id = "gideon_poe"  # Gideon Poe
 birthday = { month = 11, day = 23 }
-moves = [
-  { move = 0xF14FDC17, level = 13 },                        # Shot Pocket
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xC7F4C227, level = 30 },                        # Shot Trap
-  { move = 0xEA12530F, level = 38 },                        # Double Rocket
-]
+
+[edit.moves]
+whk00040 = 13  # Shot Pocket
+whk00150 = 20  # Rocket Kobushi
+whk00660 = 30  # Shot Trap
+whk00350 = 38  # Double Rocket
 
 [[edit.cards]]
-id = 0xDCC50FB8  # GK/FW · fire
+id = "c07060010"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 208, technique = 188, pressure = 243, physical = 219, intelligence = 235, agility = 261, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Punho foguete[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]ロケットパンチ[C]\\nピッチ上の[CPASSIVE01]御影専農中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火箭拳[C]\\n场上每有1名[CPASSIVE01]御影专农[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火箭拳[C]\\n場上每有1名[CPASSIVE01]御影專農[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060010"
+head = "_face/07_ARES/c07060010/c07060010.g4tx"
+hair = "#5A493F"
+face = "#FEDAB8"
+iris = "#8F3F48"
+skin = "#FEDAB8"

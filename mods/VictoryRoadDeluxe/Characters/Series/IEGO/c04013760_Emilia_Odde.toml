@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013760"  # Emilia Odde
-moves = [
-  { move = 0x41AEB4DF, level = 21 },                        # Crystal Barrier
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x4A776F1C, level = 52 },                        # Hydro Breath
-  { move = 0x9B3048AB, level = 56 },                        # Shadow Catch
-]
+id = "emilia_odde"  # Emilia Odde
+
+[edit.moves]
+whk00790 = 21  # Crystal Barrier
+whk00890 = 38  # Bridge to Nowhere
+whk01240 = 52  # Hydro Breath
+whk00800 = 56  # Shadow Catch
 
 [[edit.cards]]
-id = 0x07B6E699  # GK/MF · wind
+id = "c04013760"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 227, technique = 220, pressure = 205, physical = 198, intelligence = 224, agility = 232, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013760"
+head = "_face/04_GO1/c04013760/c04013760.g4tx"
+hair = "#C7D1D7"
+face = "#F7E5CB"
+iris = "#9598C7"
+skin = "#F7E5CB"

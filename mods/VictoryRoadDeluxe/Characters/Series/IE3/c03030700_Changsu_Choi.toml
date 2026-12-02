@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03030700"  # Changsu Choi
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xB4B4D106, level = 20 },                        # Dragon Cannon
-  { move = 0x316A7390, level = 63 },                        # Land Dragon
-]
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+who00670 = 15  # Pyrokinetic
+whs00580 = 20  # Dragon Cannon
+whs00670 = 63  # Land Dragon
 
 [[edit.cards]]
-id = 0xFC3E831F  # MF/DF · fire
+id = "c03030700"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sem amarras[C]\\nAgilidade [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]束縛なき者[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无拘无束[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無拘無束[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030700"
+head = "_face/03_IE3/c03030700/c03030700.g4tx"
+hair = "#434D52"
+face = "#F1B67B"
+iris = "#CD8D60"
+skin = "#F1B67B"

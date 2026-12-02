@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015400"  # Caesar Lionheart
-moves = [
-  { move = 0x6A66FA7E, level = 31 },                        # Killer Whale
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0x4031A7F5, level = 45 },                        # Mole Fake
-  { move = 0xDBFD9CFE, level = 56 },                        # Big Ball Trick
-]
+id = "caesar_lionheart"  # Caesar Lionheart
+
+[edit.moves]
+whd00800 = 31  # Killer Whale
+who00780 = 39  # Blast Mine
+who00170 = 45  # Mole Fake
+who00690 = 56  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x76C1A09A  # MF/DF · forest
+id = "c04015400"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coração de leão[C]\\nSe estiver a perder: remat
 description.ja = "[CPASSIVE01]獅子の心[C]\\nビハインド中：キック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]狮子之心[C]\\n落后时：踢力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]獅子之心[C]\\n落後時：踢力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015400"
+head = "_face/04_GO1/c04015400/c04015400.g4tx"
+hair = "#67547D"
+face = "#F7E5CB"
+iris = "#DE9E0D"
+skin = "#F6E5CB"

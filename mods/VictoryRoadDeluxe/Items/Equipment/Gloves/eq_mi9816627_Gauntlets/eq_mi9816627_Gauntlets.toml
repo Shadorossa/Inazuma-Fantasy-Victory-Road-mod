@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 894E1C51 アーマーグローブ, Chrono Stone/Galaxy
+id = "gauntlets"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9816627"
+icon_png = "eq_mi9816627_Gauntlets.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guanteletes"
+name.en = "Gauntlets"
+name.fr = "Gants d'armure"
+name.de = "Eisenhandschuhe"
+name.it = "Guanti d'arme"
+name.pt = "Manoplas"
+name.ja = "アーマーグローブ"
+name.zh_hans = "铠甲手套"
+name.zh_hant = "鎧甲手套"
+description.es = "Defienden al defensor, aunque parecen\nunos simples guanteletes de caballero."
+description.en = "The defender's defender. Or rather, a\nknight's borrowed gauntlets..."
+description.fr = "Des gants recouverts d'acier...\nou des gantelets, tout simplement."
+description.de = "So hält sich die Verteidigung eisern –\nund den Ball auch!"
+description.it = "I guanti dei cavalieri non parano solo i tiri\nin porta, ma anche le mazzate sulle mani."
+description.pt = "O defensor dos defensores. Ou melhor, as\nmanoplas emprestadas de um cavaleiro..."
+description.ja = "守りの中の守り。いや、\n騎士から借りた篭手……。"
+description.zh_hans = "防守者中的防守者。\n不如说是向骑士借来的护手……"
+description.zh_hant = "防守者中的防守者。\n不如說是向騎士借來的護手……"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = -0.1429
+intelligence = 0.5857
+agility = 0.2714
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.gauntlets"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.gauntlets"
+price = 1
+currency = "tk_bb000001"

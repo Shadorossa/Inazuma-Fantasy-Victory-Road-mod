@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025470"  # Florian Fauna
-moves = [
-  { move = 0x5E5AF1A9, level = 13 },                        # Northern Impact
-  { move = 0x79224D8B, level = 22 },                        # Freeze Shot
-  { move = 0x3EC287DE, level = 33 },                        # Bubble Gum
-  { move = 0x3F00EDE9, level = 33 },                        # Dash Storm
-]
+id = "florian_fauna"  # Florian Fauna
+
+[edit.moves]
+whs00930 = 13  # Northern Impact
+whs00200 = 22  # Freeze Shot
+who00320 = 33  # Bubble Gum
+who00220 = 33  # Dash Storm
 
 [[edit.cards]]
-id = 0x1DF079B7  # FW/MF · wind
+id = "c02025470"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 247, technique = 228, pressure = 171, physical = 239, intelligence = 192, agility = 198, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vendaval de rajada[C]\\nQuando um colega «Acrobat
 description.ja = "[CPASSIVE01]突風の疾風[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]阵风狂飙[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]陣風狂飆[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025470"
+head = "_face/02_IE2/c02025470/c02025470.g4tx"
+hair = "#404F48"
+face = "#DBBD46"
+iris = "#823C09"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001330"  # Dan Hopper
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x1D4E888F, level = 36 },                        # Condor Dive
-  { move = 0x627FC293, level = 44 },                        # Meteor Attack
-  { move = 0x3B8D915B, level = 59 },                        # Meteor Shower
-]
+id = "dan_hopper"  # Dan Hopper
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whs00240 = 36  # Condor Dive
+whs00110 = 44  # Meteor Attack
+who00420 = 59  # Meteor Shower
 
 [[edit.cards]]
-id = 0xB899749C  # DF/FW · mountain
+id = "c01001330"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa do castelo[C]\\nPor cada colega da sua saga
 description.ja = "[CPASSIVE01]城の守り[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]城堡防御[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]城堡防禦[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001330"
+head = "_face/01_IE1/c01001330/c01001330.g4tx"
+hair = "#597A69"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

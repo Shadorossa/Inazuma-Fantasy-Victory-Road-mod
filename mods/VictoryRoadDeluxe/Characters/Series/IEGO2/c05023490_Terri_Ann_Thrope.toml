@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023490"  # Terri Ann Thrope
 moves = [
-  { move = 0xB039ADB4, level = 6 },                         # Inazuma Break
-  { move = 0xB60E3C60, level = 15 },                        # Plasma Cut
-  { move = 0xC513565C, level = 45 },                        # Doom Spear
-  { move = 0xE29933EC, level = 59 },                        # Dimensional Deluge
+  { move = "whs00380", level = 6 },                         # Inazuma Break
+  { move = "who01000", level = 15 },                        # Plasma Cut
+  { move = "whs01400", level = 45 },                        # Doom Spear
+  { move = "whs02020", level = 59 },                        # Dimensional Deluge
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x43EFDFEA, level = 43 },                        # wko00150
+  { move = "wko00150", level = 43 },                        # wko00150
 ]
 
 [[edit.cards]]
-id = 0x63BF356B  # FW/MF · forest
+id = "c05023490"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 242, technique = 302, pressure = 201, physical = 147, intelligence = 209, agility = 185, freedom = 209 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lua de sangue[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]血の月[C]\\n[CPASSIVE01]ツキガミの一族[C]の味方のデュエル勝利時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]血月[C]\\n[CPASSIVE01]月神一族[C]的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]血月[C]\\n[CPASSIVE01]月神一族[C]的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023490"
+head = "_face/05_GO2/c05023490/c05023490.g4tx"
+hair = "#C1B4CE"
+face = "#F7E5CB"
+iris = "#E7C04B"
+skin = "#F6E5CB"

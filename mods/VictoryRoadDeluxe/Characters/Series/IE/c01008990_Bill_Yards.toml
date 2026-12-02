@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008990"  # Bill Yards
-moves = [
-  { move = 0xBFCC20E7, level = 10 },                        # Wood Chopper
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0xECD991E4, level = 63 },                        # The Stinger
-]
+id = "bill_yards"  # Bill Yards
+
+[edit.moves]
+whk00130 = 10  # Wood Chopper
+whk00040 = 30  # Shot Pocket
+whk00470 = 30  # Majin the Hand
+whk00650 = 63  # The Stinger
 
 [[edit.cards]]
-id = 0x32E9564A  # GK/MF · forest
+id = "c01008990"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha atenta da floresta[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]森の油断なき岩[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]森之警觉岩石[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]森之警覺岩石[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008990"
+head = "_face/01_IE1/c01008990/c01008990.g4tx"
+hair = "#529E69"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

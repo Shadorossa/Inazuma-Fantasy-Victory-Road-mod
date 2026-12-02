@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026590"  # Chad Jowell
-moves = [
-  { move = 0xD824318D, level = 24 },                        # Swan Dive
-  { move = 0xC2BBD4A2, level = 33 },                        # Wild Claw
-  { move = 0xEBD03938, level = 44 },                        # Utter Gutsiness Catch
-  { move = 0x5B3151F0, level = 55 },                        # Nitro Slap
-]
+id = "chad_jowell"  # Chad Jowell
+
+[edit.moves]
+whk00370 = 24  # Swan Dive
+whk00160 = 33  # Wild Claw
+whk00250 = 44  # Utter Gutsiness Catch
+whk00580 = 55  # Nitro Slap
 
 [[edit.cards]]
-id = 0x900491E0  # GK/DF · mountain
+id = "c02026590"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança a uma voz[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]声を揃えた節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026590"
+head = "_face/02_IE2/c02026590/c02026590.g4tx"
+hair = "#EFE6CF"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

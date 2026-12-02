@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706120"  # Pinn Persica
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "pinn_persica"  # Pinn Persica
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whd00830 = 20  # Pincer Pinch
+who00790 = 30  # Criss-Cross
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xEE7E992C  # DF/MF · fire
+id = "c11706120"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pinça de lagosta[C]\\nSe estiver a perder: poder 
 description.ja = "[CPASSIVE01]ロブスターのハサミ[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]龙虾钳[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]龍蝦鉗[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706120"
+head = "_face/11_VICTORY/c11706120/c11706120.g4tx"
+hair = "#FCA2C6"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031050"  # Solada Kulkit
-moves = [
-  { move = 0x660EED1E, level = 1 },                         # Low Scythe Slice
-  { move = 0x3EC287DE, level = 17 },                        # Bubble Gum
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-  { move = 0x14D1ED15, level = 42 },                        # Jumping Jack
-]
+id = "solada_kulkit"  # Solada Kulkit
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+who00320 = 17  # Bubble Gum
+whs01290 = 30  # Slingshot
+whs01490 = 42  # Jumping Jack
 
 [[edit.cards]]
-id = 0x6E82291D  # MF/FW · mountain
+id = "c06031050"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto do tigre[C]\\nAo ganhar com uma supertécnic
 description.ja = "[CPASSIVE01]虎の跳躍[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猛虎跃[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]猛虎躍[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031050"
+head = "_face/06_GO3/c06031050/c06031050.g4tx"
+hair = "#504728"
+face = "#E4A363"
+iris = "#4D8572"
+skin = "#E4A363"

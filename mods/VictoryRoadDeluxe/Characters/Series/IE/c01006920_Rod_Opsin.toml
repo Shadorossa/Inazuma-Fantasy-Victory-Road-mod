@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006920"  # Rod Opsin
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x3D4653B0, level = 14 },                        # Poison Fog
-  { move = 0x7C6D5B0E, level = 22 },                        # Astro Break
-  { move = 0x09BBF3D9, level = 42 },                        # Dark Whirlwind
-]
+id = "rod_opsin"  # Rod Opsin
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+who00120 = 14  # Poison Fog
+whs00500 = 22  # Astro Break
+who00400 = 42  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x31C2F8B2  # FW/MF · mountain
+id = "c01006920"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 252, technique = 230, pressure = 174, physical = 192, intelligence = 190, agility = 159, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro ambicioso[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]野心的な嗅覚[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]野心嗅觉[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]野心嗅覺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006920"
+head = "_face/01_IE1/c01006920/c01006920.g4tx"
+hair = "#B89C9B"
+face = "#A68669"
+iris = ""
+skin = "#A68669"

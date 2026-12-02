@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036170"  # Doug Boateng
-moves = [
-  { move = 0xB0BC314A, level = 3 },                         # Spin Meister
-  { move = 0x332CCDC9, level = 6 },                         # Heel Kick
-  { move = 0x66F2BE21, level = 32 },                        # Leaping Thunder
-  { move = 0x38094535, level = 38 },                        # Sub-Terfuge
-]
+id = "doug_boateng"  # Doug Boateng
+
+[edit.moves]
+whs01950 = 3  # Spin Meister
+whs00570 = 6  # Heel Kick
+whs00710 = 32  # Leaping Thunder
+who00620 = 38  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x929936B6  # FW/MF · wind
+id = "c03036170"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 259, technique = 216, pressure = 176, physical = 205, intelligence = 194, agility = 209, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ponta do vento[C]\\nQuando um colega «Acrobata» 
 description.ja = "[CPASSIVE01]風の切っ先[C]\\n「アクロバット」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]风之锋芒[C]\\n「杂技型」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]風之鋒芒[C]\\n「雜技型」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036170"
+head = "_face/03_IE3/c03036170/c03036170.g4tx"
+hair = "#B9CDA8"
+face = "#EBAB53"
+iris = "#80927A"
+skin = "#EBAB53"

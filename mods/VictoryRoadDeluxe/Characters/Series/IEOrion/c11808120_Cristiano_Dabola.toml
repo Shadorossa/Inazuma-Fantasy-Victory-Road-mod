@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808120"  # Cristiano Dabola
-moves = [
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0x5E233E68, level = 20 },                        # Super Elastico
-  { move = 0x2690CAFB, level = 30 },                        # Beyond the Sambadrome
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+id = "cristiano_dabola"  # Cristiano Dabola
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+who00560 = 20  # Super Elastico
+whs03170 = 30  # Beyond the Sambadrome
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0xFFF75CCA  # DF/MF · fire
+id = "c11808120"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 181, technique = 144, pressure = 207, physical = 211, intelligence = 217, agility = 205, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Samba de estrela[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]星のサンバ[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]明星桑巴[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]明星森巴[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808120"
+head = "_face/11_VICTORY/c11808120/c11808120.g4tx"
+hair = "#BBBAC0"
+face = "#FFDAAD"
+iris = "#005C56"
+skin = "#FFDAAD"

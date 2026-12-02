@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100040"  # Manaus
-moves = [
-  { move = 0x2690CAFB, level = 13 },                        # Beyond the Sambadrome
-  { move = 0xD9BB22A7, level = 20 },                        # Air Ride
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "manaus"  # Manaus
+
+[edit.moves]
+whs03170 = 13  # Beyond the Sambadrome
+who00590 = 20  # Air Ride
+who00220 = 30  # Dash Storm
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x13E6AD11  # MF/DF · wind
+id = "c08100040"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 238, technique = 231, pressure = 184, physical = 158, intelligence = 209, agility = 182, freedom = 259 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Ginga[C]\\nPor cada colega «Bailarino» em campo:
 description.ja = "[CPASSIVE01]ジンガ[C]\\nピッチ上の「ダンサー」の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]金加步[C]\\n场上每有1名「舞者」的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]金加步[C]\\n場上每有1名「舞者」的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100040"
+head = "_face/08_ORION/c08100040/c08100040.g4tx"
+hair = "#3F3A4E"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

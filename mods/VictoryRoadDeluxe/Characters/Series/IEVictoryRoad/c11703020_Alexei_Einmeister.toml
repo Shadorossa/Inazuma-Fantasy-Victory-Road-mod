@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703020"  # Alexei Einmeister
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "alexei_einmeister"  # Alexei Einmeister
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00220 = 20  # Dash Storm
+who00200 = 30  # Heaven's Time
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xD8620329  # MF/DF · wind
+id = "c11703020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mãos de Seda para o Time[C]\\nControlo [CPASSIVE0
 description.ja = "[CPASSIVE01]チームに絹の手を[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的丝绸之手[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的絲綢之手[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703020"
+head = "_face/11_VICTORY/c11703020/c11703020.g4tx"
+hair = "#535264"
+face = "#FEDACA"
+iris = "#211E3B"
+skin = "#FFDACA"

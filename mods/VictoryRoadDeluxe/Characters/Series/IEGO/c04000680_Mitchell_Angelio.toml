@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000680"  # Mitchell Angelio
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0xDA3FF6C9, level = 36 },                        # Criss-Cross
-  { move = 0x3C843987, level = 38 },                        # Flurry Dash
-]
+id = "mitchell_angelio"  # Mitchell Angelio
+
+[edit.moves]
+who00710 = 1  # Future Eye
+whs01560 = 13  # Optimal Trajectory
+who00790 = 36  # Criss-Cross
+who00020 = 38  # Flurry Dash
 
 [[edit.cards]]
-id = 0xB722277E  # MF/FW · wind
+id = "c04000680"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olhar para o céu[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]空を見上げて[C]\\nピッチ上の[CPASSIVE01]栄都学園[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]仰望天空[C]\\n场上每有1名[CPASSIVE01]荣都[C]的队友：移动速度[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]仰望天空[C]\\n場上每有1名[CPASSIVE01]榮都[C]的隊友：移動速度[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000680"
+head = "_face/04_GO1/c04000680/c04000680.g4tx"
+hair = "#57617C"
+face = "#F8C89A"
+iris = "#3E9E83"
+skin = "#F8C89A"

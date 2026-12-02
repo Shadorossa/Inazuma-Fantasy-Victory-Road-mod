@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120030"  # William Glass
-moves = [
-  { move = 0x29B328E6, level = 13 },                        # Spectacle Crash
-  { move = 0x61FB16FD, level = 30 },                        # Divine Arrows
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7577A26A, level = 38 },                        # God Break
-]
+
+[edit.moves]
+whs00760 = 13  # Spectacle Crash
+whs00310 = 30  # Divine Arrows
+who00630 = 30  # Ultra Moon
+whs00900 = 38  # God Break
 
 [[edit.cards]]
-id = 0xD02F185F  # FW/MF · forest
+id = "c07120030"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Marcação em bloco[C]\\nPressão [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]ブロック・マーク[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]整体盯防[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]整體盯防[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120030"
+head = "_face/01_IE1/c01000120/c01000120.g4tx"
+hair = "#4C3A2A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

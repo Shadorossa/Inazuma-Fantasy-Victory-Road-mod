@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003840"  # Bill Moony
-moves = [
-  { move = 0x4E5B398C, level = 9 },                         # Acrobat Bomber
-  { move = 0xAC6D8A70, level = 23 },                        # Rainbow Arc
-  { move = 0xD8794890, level = 27 },                        # Kangaroo Kick
-  { move = 0x09BBF3D9, level = 33 },                        # Dark Whirlwind
-]
+id = "bill_moony"  # Bill Moony
+
+[edit.moves]
+whs00520 = 9  # Acrobat Bomber
+whs00490 = 23  # Rainbow Arc
+who00490 = 27  # Kangaroo Kick
+who00400 = 33  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x5184C531  # FW/MF · mountain
+id = "c01003840"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque fresco[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]爽やかな発進[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]清新起步[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]清新起步[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003840"
+head = "_face/01_IE1/c01003840/c01003840.g4tx"
+hair = "#B89C9B"
+face = "#FFC792"
+iris = ""
+skin = "#FFC792"

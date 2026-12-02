@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024040"  # Terracotta Warrior 4
-moves = [
-  { move = 0xF626F557, level = 2 },                         # Electric Impedance
-  { move = 0x457EB170, level = 23 },                        # Pyrokinetic
-  { move = 0xE196F1D1, level = 23 },                        # Burning Bomb
-  { move = 0x6BA49049, level = 43 },                        # Mystic Mist
-]
+id = "terracotta_warrior_4"  # Terracotta Warrior 4
+
+[edit.moves]
+whd01130 = 2  # Electric Impedance
+who00670 = 23  # Pyrokinetic
+who01160 = 23  # Burning Bomb
+whd00900 = 43  # Mystic Mist
 
 [[edit.cards]]
-id = 0x4CCFDB43  # DF/MF · fire
+id = "c05024040"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 209, technique = 171, pressure = 204, physical = 238, intelligence = 257, agility = 215, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Silêncio do mausoléu[C]\\nPor cada adversário �
 description.ja = "[CPASSIVE01]霊廟の静寂[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]陵墓的寂静[C]\\n场上每有1名「野兽」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]陵墓的寂靜[C]\\n場上每有1名「野獸」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024040"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

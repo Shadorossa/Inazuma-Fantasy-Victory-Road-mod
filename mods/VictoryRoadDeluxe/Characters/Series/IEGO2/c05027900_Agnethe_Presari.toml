@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027900"  # Agnethe Presari
-moves = [
-  { move = 0x530CDFC1, level = 7 },                         # Mystifying Mist
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x2A4E3349, level = 23 },                        # Heart Beat
-  { move = 0xC5D2FDE2, level = 51 },                        # Oglitteration
-]
+id = "agnethe_presari"  # Agnethe Presari
+
+[edit.moves]
+whd00720 = 7  # Mystifying Mist
+who00730 = 13  # Hey Presto
+who00930 = 23  # Heart Beat
+whd01010 = 51  # Oglitteration
 
 [[edit.cards]]
-id = 0x35C78A26  # DF/MF · forest
+id = "c05027900"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Desafio de ilusionista[C]\\nPor cada adversário �
 description.ja = "[CPASSIVE01]幻術師の挑戦[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]幻术师的挑战[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]幻術師的挑戰[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027900"
+head = "_face/05_GO2/c05027900/c05027900.g4tx"
+hair = "#FF9C00"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E6CC"

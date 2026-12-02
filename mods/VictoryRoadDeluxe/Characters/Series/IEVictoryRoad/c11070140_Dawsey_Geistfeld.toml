@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070140"  # Dawsey Geistfeld
-moves = [
-  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
-  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
-  { move = 0x568262FA, level = 30 },                        # Dark Tornado
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "dawsey_geistfeld"  # Dawsey Geistfeld
+
+[edit.moves]
+who10070 = 13  # Ghoulish Glare
+whd00840 = 20  # Spatial Portal
+whs00430 = 30  # Dark Tornado
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x326A8DDE  # FW/DF · wind
+id = "c11070140"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 246, technique = 230, pressure = 193, physical = 204, intelligence = 205, agility = 181, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Olhar de pavor[C]\\nPor cada colega da saga Orion 
 description.ja = "[CPASSIVE01]恐怖のまなざし[C]\\nピッチ上のOrionシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]惊恐目光[C]\\n场上每有1名Orion系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]驚恐目光[C]\\n場上每有1名Orion系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070140"
+head = "_face/11_VICTORY/c11070140/c11070140.g4tx"
+hair = "#AEAEAE"
+face = "#FEE0D6"
+iris = "#030303"
+skin = "#FEE0D6"

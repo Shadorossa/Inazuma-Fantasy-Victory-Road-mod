@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006370"  # Clark Rain
-moves = [
-  { move = 0x3C843987, level = 14 },                        # Flurry Dash
-  { move = 0x4031A7F5, level = 24 },                        # Mole Fake
-  { move = 0x1A868BED, level = 37 },                        # Clone Defence
-  { move = 0x2D3E5454, level = 46 },                        # Clone Shot
-]
+id = "clark_rain"  # Clark Rain
+
+[edit.moves]
+who00020 = 14  # Flurry Dash
+who00170 = 24  # Mole Fake
+whd00250 = 37  # Clone Defence
+whs00160 = 46  # Clone Shot
 
 [[edit.cards]]
-id = 0x41228921  # MF/DF · mountain
+id = "c01006370"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 294, technique = 312, pressure = 142, physical = 180, intelligence = 217, agility = 165, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finta precisa[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]正確なフェイント[C]\\n味方のデュエル勝利時：移動速度[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精准假动作[C]\\n队友赢得对决时：移动速度[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精準假動作[C]\\n隊友贏得對決時：移動速度[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006370"
+head = "_face/01_IE1/c01006370/c01006370.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

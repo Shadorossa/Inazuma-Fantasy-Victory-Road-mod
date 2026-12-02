@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032050"  # Mantodea Mantus
-moves = [
-  { move = 0xD1E62D0A, level = 7 },                         # Mushroom Hop
-  { move = 0xF5A22139, level = 19 },                        # Bindweed
-  { move = 0x900C8E0A, level = 30 },                        # Maestro's Call
-  { move = 0xDBFD9CFE, level = 49 },                        # Big Ball Trick
-]
+id = "mantodea_mantus"  # Mantodea Mantus
+
+[edit.moves]
+who01240 = 7  # Mushroom Hop
+whd01330 = 19  # Bindweed
+whd01270 = 30  # Maestro's Call
+who00690 = 49  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x7C3786F3  # MF/DF · mountain
+id = "c06032050"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bafo na nuca[C]\\nPressão [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]背後に迫る息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧追不舍[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊追不捨[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032050"
+head = "_face/06_GO3/c06032050/c06032050.g4tx"
+hair = "#D4D7A0"
+face = "#F7E2F5"
+iris = "#8DCEB8"
+skin = "#F6E2F5"

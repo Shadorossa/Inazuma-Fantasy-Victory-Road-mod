@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713040"  # Pietro Olley
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "pietro_olley"  # Pietro Olley
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00500 = 30  # Heel Drop
+who00520 = 38  # The Ikaros
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xB3588D1F  # MF/DF · fire
+id = "c11713040"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque de confiança[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]自信のひと押し[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]自信一触[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]自信一觸[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713040"
+head = "_face/11_VICTORY/c11713040/c11713040.g4tx"
+hair = "#B64D49"
+face = "#EFA679"
+iris = "#CB815F"
+skin = "#EFA679"

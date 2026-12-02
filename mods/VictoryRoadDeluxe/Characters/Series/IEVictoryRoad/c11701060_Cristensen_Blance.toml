@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701060"  # Cristensen Blance
-moves = [
-  { move = 0x04941270, level = 20 },                        # Vac Attack
-  { move = 0xAF28F5A0, level = 30 },                        # The Tower
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x09454CA5, level = 48 },                        # Legendary Silver Wolf
-]
+id = "cristensen_blance"  # Cristensen Blance
+
+[edit.moves]
+whd00640 = 20  # Vac Attack
+whd00280 = 30  # The Tower
+whd00700 = 38  # Dawnrise
+whs10170 = 48  # Legendary Silver Wolf
 
 [[edit.cards]]
-id = 0x16070EA6  # DF/GK · wind
+id = "c11701060"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Selo do Salto[C]\\nPor cada colega de Vento em cam
 description.ja = "[CPASSIVE01]跳躍の封印[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]跳跃封印[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]跳躍封印[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701060"
+head = "_face/11_VICTORY/c11701060/c11701060.g4tx"
+hair = "#372E25"
+face = "#FCCEB6"
+iris = "#E99A8D"
+skin = "#FCCEB6"

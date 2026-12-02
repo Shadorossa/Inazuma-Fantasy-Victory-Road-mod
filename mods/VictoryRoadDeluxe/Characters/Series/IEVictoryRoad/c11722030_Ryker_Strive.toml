@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722030"  # Ryker Strive
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "ryker_strive"  # Ryker Strive
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00280 = 20  # Three-Legged Rush
+whd01110 = 30  # Acrobotics
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x0305066D  # MF/DF · mountain
+id = "c11722030"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Muro de pingue-pongue[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]ピンポンの壁[C]\\nピッチ上の[CPASSIVE01]卓球部[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]乒乓之墙[C]\\n场上每有1名[CPASSIVE01]乒乓球社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]乒乓之牆[C]\\n場上每有1名[CPASSIVE01]桌球社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722030"
+head = "_face/11_VICTORY/c11722030/c11722030.g4tx"
+hair = "#4C4A62"
+face = "#FECBB8"
+iris = "#6188A7"
+skin = "#FDCBB8"

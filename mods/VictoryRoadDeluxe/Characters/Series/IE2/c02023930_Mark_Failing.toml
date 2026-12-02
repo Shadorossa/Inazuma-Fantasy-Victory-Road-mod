@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023930"  # Mark Failing
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x35E70F22, level = 28 },                        # Grenade Shot
-  { move = 0x34256515, level = 34 },                        # Dynamite Shot
-  { move = 0xC42D6F54, level = 42 },                        # Aikido
-]
+id = "mark_failing"  # Mark Failing
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whs00070 = 28  # Grenade Shot
+whs00170 = 34  # Dynamite Shot
+who00380 = 42  # Aikido
 
 [[edit.cards]]
-id = 0x542F703C  # FW/MF · forest
+id = "c02023930"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Falha que ensina[C]\\nQuando a sua equipa marca: t
 description.ja = "[CPASSIVE01]教えになる失敗[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]失败的教训[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]失敗的教訓[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023930"
+head = "_face/02_IE2/c02023930/c02023930.g4tx"
+hair = "#934206"
+face = "#ECA67B"
+iris = "#000000"
+skin = "#ECA67B"

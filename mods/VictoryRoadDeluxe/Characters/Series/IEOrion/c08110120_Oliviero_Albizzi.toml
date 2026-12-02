@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110120"  # Oliviero Albizzi
-moves = [
-  { move = 0xE38D3695, level = 13 },                        # Tricera Stops
-  { move = 0x04F493EC, level = 20 },                        # Dragon Rage Dunk
-  { move = 0x316A7390, level = 30 },                        # Land Dragon
-  { move = 0x536C5E5D, level = 38 },                        # Volcano Head
-]
+id = "oliviero_albizzi"  # Oliviero Albizzi
+
+[edit.moves]
+whk01580 = 13  # Tricera Stops
+whk01330 = 20  # Dragon Rage Dunk
+whs00670 = 30  # Land Dragon
+whk01250 = 38  # Volcano Head
 
 [[edit.cards]]
-id = 0x791E4910  # GK/FW · forest
+id = "c08110120"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 190, technique = 153, pressure = 230, physical = 192, intelligence = 203, agility = 261, freedom = 261 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Fúria do dragão[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]龍の怒り[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]龙之怒[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]龍之怒[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110120"
+head = "_face/08_ORION/c08110120/c08110120.g4tx"
+hair = "#FFDF64"
+face = "#FCD6BF"
+iris = "#187386"
+skin = "#FCD6BF"

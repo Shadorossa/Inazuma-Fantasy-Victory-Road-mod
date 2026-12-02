@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007050"  # Mel Lowe
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x7D6E9A87, level = 23 },                        # The Wall
-  { move = 0x67F17FA8, level = 44 },                        # Mega Quake
-  { move = 0x3526A49C, level = 67 },                        # Road Roller
-]
+id = "mel_lowe"  # Mel Lowe
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+whd00010 = 23  # The Wall
+whd00200 = 44  # Mega Quake
+whd00460 = 67  # Road Roller
 
 [[edit.cards]]
-id = 0xC9EE329F  # DF/MF · mountain
+id = "c01007050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerca rochosa[C]\\nAo ganhar um duelo: poder de [C
 description.ja = "[CPASSIVE01]岩のような柵[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]磐石栅栏[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]磐石柵欄[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007050"
+head = "_face/01_IE1/c01007050/c01007050.g4tx"
+hair = "#36604A"
+face = "#E6B074"
+iris = ""
+skin = "#E6B073"

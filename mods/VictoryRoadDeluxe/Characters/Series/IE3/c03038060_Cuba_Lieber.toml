@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038060"  # Cuba Lieber
-moves = [
-  { move = 0x5B6C28ED, level = 20 },                        # Invisible Fake
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x574008CD, level = 38 },                        # Kung Fu Fighting
-  { move = 0x485150D9, level = 58 },                        # Body Shield
-]
+id = "cuba_lieber"  # Cuba Lieber
+
+[edit.moves]
+who00260 = 20  # Invisible Fake
+who00280 = 20  # Three-Legged Rush
+whs00530 = 38  # Kung Fu Fighting
+whd00430 = 58  # Body Shield
 
 [[edit.cards]]
-id = 0x6A9F1AF3  # MF/FW · mountain
+id = "c03038060"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cálculo do cume[C]\\nQuando um colega médio ganh
 description.ja = "[CPASSIVE01]頂の計算[C]\\nMFの味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山巅之计算[C]\\n中场的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山巔之計算[C]\\n中場的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038060"
+head = "_face/03_IE3/c03038060/c03038060.g4tx"
+hair = "#DEC10D"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

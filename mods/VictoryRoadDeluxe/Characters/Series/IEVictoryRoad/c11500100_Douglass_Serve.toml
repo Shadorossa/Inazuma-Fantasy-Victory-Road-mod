@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500100"  # Douglass Serve
-moves = [
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x1755397B, level = 62 },                        # Dark Energy Star
-]
+id = "douglass_serve"  # Douglass Serve
+
+[edit.moves]
+whd00060 = 20  # Spider Web
+whd00840 = 30  # Spatial Portal
+whd00540 = 38  # Diabolical Cut
+whs01690 = 62  # Dark Energy Star
 
 [[edit.cards]]
-id = 0xB4EB0579  # DF/GK · forest
+id = "c11500100"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Teia de Combate[C]\\nPor cada colega «Ilusionista
 description.ja = "[CPASSIVE01]戦いの蜘蛛の巣[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]战斗蛛网[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]戰鬥蛛網[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500100"
+head = "_face/11_VICTORY/c11500100/c11500100.g4tx"
+hair = "#312935"
+face = "#B3705D"
+iris = "#909E2F"
+skin = "#B3705D"

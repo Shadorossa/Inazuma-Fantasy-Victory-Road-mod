@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710080"  # Iza Improvelli
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "iza_improvelli"  # Iza Improvelli
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who00800 = 20  # Ball Lightning
+who01010 = 30  # Swallow Counter
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x0D586DFD  # MF/DF · fire
+id = "c11710080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cena Improvisada[C]\\nQuando um colega de Fogo tem
 description.ja = "[CPASSIVE01]即興シーン[C]\\n火属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]即兴一幕[C]\\n火属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]即興一幕[C]\\n火屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710080"
+head = "_face/11_VICTORY/c11710080/c11710080.g4tx"
+hair = "#8E5D4C"
+face = "#FECBB8"
+iris = "#373737"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032750"  # Carlos Arroyo
-moves = [
-  { move = 0x0710C61E, level = 12 },                        # Perimeter Zone
-  { move = 0x5FE1545F, level = 32 },                        # Flame Veil
-  { move = 0x087999EE, level = 42 },                        # Heel Drop
-  { move = 0x52CEB5F6, level = 50 },                        # Iron Wall
-]
+id = "carlos_arroyo"  # Carlos Arroyo
+
+[edit.moves]
+whd00440 = 12  # Perimeter Zone
+who00460 = 32  # Flame Veil
+who00500 = 42  # Heel Drop
+whd00620 = 50  # Iron Wall
 
 [[edit.cards]]
-id = 0x2B40BFD1  # MF/DF · mountain
+id = "c03032750"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 250, technique = 254, pressure = 196, physical = 250, intelligence = 230, agility = 216, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma que vira o jogo[C]\\nSe estiver a perder: re
 description.ja = "[CPASSIVE01]逆転を呼ぶ冷静[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉着逆转[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉著逆轉[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032750"
+head = "_face/03_IE3/c03032750/c03032750.g4tx"
+hair = "#7F282E"
+face = "#D6A05A"
+iris = "#06A1BD"
+skin = "#D6A05A"

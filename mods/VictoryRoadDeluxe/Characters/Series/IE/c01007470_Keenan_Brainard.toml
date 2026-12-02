@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007470"  # Keenan Brainard
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x4E9A9232, level = 24 },                        # Spinning Cut
-  { move = 0x7EEA4EE9, level = 30 },                        # Blade Attack
-  { move = 0xB7F1AED6, level = 37 },                        # Double Cyclone
-]
+id = "keenan_brainard"  # Keenan Brainard
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00130 = 24  # Spinning Cut
+whd00210 = 30  # Blade Attack
+whd00390 = 37  # Double Cyclone
 
 [[edit.cards]]
-id = 0xFCD1F8C1  # MF/DF · forest
+id = "c01007470"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Relâmpago preciso[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]正確な稲妻[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]精准闪电[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]精準閃電[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007470"
+head = "_face/01_IE1/c01007470/c01007470.g4tx"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

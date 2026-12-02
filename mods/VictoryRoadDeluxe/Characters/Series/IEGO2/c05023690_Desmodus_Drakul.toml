@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023690"  # Desmodus Drakul
 moves = [
-  { move = 0xD2E9EF37, level = 11 },                        # Bloodsucker Bite
-  { move = 0x0D368F6B, level = 25 },                        # Heaven's Time
-  { move = 0xB501FE5D, level = 58 },                        # Holy Roller
-  { move = 0xCBF2DE76, level = 81 },                        # Nocturne
+  { move = "whs02300", level = 11 },                        # Bloodsucker Bite
+  { move = "who00200", level = 25 },                        # Heaven's Time
+  { move = "whs02140", level = 58 },                        # Holy Roller
+  { move = "whs02310", level = 81 },                        # Nocturne
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x037F72A2, level = 20 },                        # wko00820
+  { move = "wko00820", level = 20 },                        # wko00820
 ]
 
 [[edit.cards]]
-id = 0x603BE105  # MF/FW · mountain
+id = "c05023690"  # MF/FW · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 308, control = 254, technique = 321, pressure = 220, physical = 147, intelligence = 265, agility = 153, freedom = 209 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Presa do conde[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]伯爵の牙[C]\\n[CPASSIVE01]ヴァンプティム[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]伯爵之牙[C]\\n[CPASSIVE01]血色夜影[C]的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]伯爵之牙[C]\\n[CPASSIVE01]血色夜影[C]的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023690"
+head = "_face/05_GO2/c05023690/c05023690.g4tx"
+hair = "#BFCFC5"
+face = "#F5E4CA"
+iris = "#ACF7FD"
+skin = "#F5E4CA"

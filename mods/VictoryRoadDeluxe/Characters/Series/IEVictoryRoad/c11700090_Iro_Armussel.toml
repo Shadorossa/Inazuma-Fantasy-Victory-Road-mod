@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700090"  # Iro Armussel
-moves = [
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0x07D16DA0, level = 20 },                        # Inazuma-1
-  { move = 0x19C3F43D, level = 30 },                        # Eternal Blizzard
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "iro_armussel"  # Iro Armussel
+
+[edit.moves]
+who00030 = 13  # Whirlwind Twister
+whs00050 = 20  # Inazuma-1
+whs00440 = 30  # Eternal Blizzard
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x2923750C  # FW/MF · wind
+id = "c11700090"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Primeiro Raio[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]先駆けの光線[C]\\n「スピードスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]第一道光[C]\\n「速度型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]第一道光[C]\\n「速度型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700090"
+head = "_face/11_VICTORY/c11700090/c11700090.g4tx"
+hair = "#2D4659"
+face = "#D3A898"
+iris = "#6A7883"
+skin = "#D3A898"

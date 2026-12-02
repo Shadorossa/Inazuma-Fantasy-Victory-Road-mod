@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032030"  # Heterocera Mothlin
-moves = [
-  { move = 0xF5A22139, level = 4 },                         # Bindweed
-  { move = 0xD1E62D0A, level = 10 },                        # Mushroom Hop
-  { move = 0xDCC9CCA3, level = 30 },                        # Tesla Coil
-  { move = 0x4A17EE80, level = 44 },                        # Hunter's Net
-]
+id = "heterocera_mothlin"  # Heterocera Mothlin
+
+[edit.moves]
+whd01330 = 4  # Bindweed
+who01240 = 10  # Mushroom Hop
+whd01000 = 30  # Tesla Coil
+whd00730 = 44  # Hunter's Net
 
 [[edit.cards]]
-id = 0x2A6D2175  # DF/MF · wind
+id = "c06032030"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Rede de caçador[C]\\nPor cada adversário «Ilusi
 description.ja = "[CPASSIVE01]狩人の網[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]猎人之网[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]獵人之網[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032030"
+head = "_face/06_GO3/c06032030/c06032030.g4tx"
+hair = "#CFB12F"
+face = "#9EA1A8"
+iris = "#CE2E53"
+skin = "#9EA1A8"

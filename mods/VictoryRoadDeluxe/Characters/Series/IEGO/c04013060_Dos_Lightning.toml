@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013060"  # Dos Lightning
-moves = [
-  { move = 0x39CB2F02, level = 20 },                        # Dragster
-  { move = 0xC66BD10D, level = 22 },                        # Zigzag Spark
-  { move = 0x9EA7BBCD, level = 51 },                        # Magmire
-  { move = 0x8A52C09B, level = 54 },                        # Doomsword Slash
-]
+id = "dos_lightning"  # Dos Lightning
+
+[edit.moves]
+who00720 = 20  # Dragster
+who00080 = 22  # Zigzag Spark
+who01230 = 51  # Magmire
+whs01470 = 54  # Doomsword Slash
 
 [[edit.cards]]
-id = 0x02F9F01C  # FW/MF · fire
+id = "c04013060"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vento veloz[C]\\nPor cada colega «Velocista» em 
 description.ja = "[CPASSIVE01]疾風[C]\\nピッチ上の「スピードスター」の味方1人につき：\\nその全員の移動速度[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]疾风[C]\\n场上每有1名「速度型」的队友：\\n其中每人的移动速度[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]疾風[C]\\n場上每有1名「速度型」的隊友：\\n其中每人的移動速度[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013060"
+head = "_face/04_GO1/c04013060/c04013060.g4tx"
+hair = "#3A3632"
+face = "#C9956B"
+iris = "#C63627"
+skin = "#C9956B"

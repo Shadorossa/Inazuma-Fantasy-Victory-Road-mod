@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038730"  # Wesley Provolone
-moves = [
-  { move = 0xE854ED56, level = 1 },                         # Warp Space
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0xBFCC20E7, level = 24 },                        # Wood Chopper
-  { move = 0xEF5D458A, level = 35 },                        # Burnout
-]
+id = "wesley_provolone"  # Wesley Provolone
+
+[edit.moves]
+whk00050 = 1  # Warp Space
+whk00530 = 20  # God Hand X
+whk00130 = 24  # Wood Chopper
+whk00450 = 35  # Burnout
 
 [[edit.cards]]
-id = 0x12A7F833  # GK/MF · fire
+id = "c03038730"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Encantamento do fogo[C]\\nQuando um colega «Ilusi
 description.ja = "[CPASSIVE01]炎の呪文[C]\\n「トリックスター」の味方のシュートブロック時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之咒语[C]\\n「幻术师」的队友封堵射门时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火焰之咒語[C]\\n「幻術師」的隊友封堵射門時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038730"
+head = "_face/03_IE3/c03038730/c03038730.g4tx"
+hair = "#E6B806"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

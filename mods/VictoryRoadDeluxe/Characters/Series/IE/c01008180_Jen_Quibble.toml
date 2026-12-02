@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008180"  # Jen Quibble
-moves = [
-  { move = 0xBFCC20E7, level = 12 },                        # Wood Chopper
-  { move = 0xF08DB620, level = 24 },                        # Whirlwind
-  { move = 0xEBD03938, level = 28 },                        # Utter Gutsiness Catch
-  { move = 0xC379BE95, level = 39 },                        # Counter Strike
-]
+id = "jen_quibble"  # Jen Quibble
+
+[edit.moves]
+whk00130 = 12  # Wood Chopper
+whk00140 = 24  # Whirlwind
+whk00250 = 28  # Utter Gutsiness Catch
+whk00060 = 39  # Counter Strike
 
 [[edit.cards]]
-id = 0x25E136B3  # GK/DF · mountain
+id = "c01008180"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 174, technique = 139, pressure = 238, physical = 271, intelligence = 185, agility = 277, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eficiência prudente[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]慎重な効率[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]谨慎效率[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]謹慎效率[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008180"
+head = "_face/01_IE1/c01008180/c01008180.g4tx"
+hair = "#C9C6A5"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

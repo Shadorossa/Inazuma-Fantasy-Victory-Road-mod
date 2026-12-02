@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027840"  # Sylvain Elph
-moves = [
-  { move = 0xA9062A29, level = 11 },                        # Ultrasonic
-  { move = 0xF14FDC17, level = 17 },                        # Shot Pocket
-  { move = 0x7BC5D9F0, level = 30 },                        # Rotary Sander
-  { move = 0x9B3048AB, level = 49 },                        # Shadow Catch
-]
+id = "sylvain_elph"  # Sylvain Elph
+
+[edit.moves]
+whk00820 = 11  # Ultrasonic
+whk00040 = 17  # Shot Pocket
+whk01060 = 30  # Rotary Sander
+whk00800 = 49  # Shadow Catch
 
 [[edit.cards]]
-id = 0x50692515  # GK/MF · forest
+id = "c05027840"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 223, technique = 144, pressure = 242, physical = 198, intelligence = 247, agility = 267, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reforço mútuo da floresta[C]\\nPor cada colega �
 description.ja = "[CPASSIVE01]森の相互補強[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林相互增援[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林相互增援[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027840"
+head = "_face/05_GO2/c05027840/c05027840.g4tx"
+hair = "#D9CF92"
+face = "#F0CFB0"
+iris = "#4EA65C"
+skin = "#F0CFB0"

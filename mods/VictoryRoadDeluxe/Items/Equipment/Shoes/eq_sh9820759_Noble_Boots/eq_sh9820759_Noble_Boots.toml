@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # A4409ABC きこうしシューズ, Chrono Stone/Galaxy
+id = "noble_boots"
+base = "eq_sh081301"
+category = "shoes"
+icon_key = "eq_sh9820759"
+icon_png = "eq_sh9820759_Noble_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas nobles"
+name.en = "Noble boots"
+name.fr = "Crampons de noble"
+name.de = "Edelmannschuhe"
+name.it = "Scarpini nobile"
+name.pt = "Chuteiras Nobres"
+name.ja = "きこうしシューズ"
+name.zh_hans = "贵公子球鞋"
+name.zh_hant = "貴公子球鞋"
+description.es = "Con estas botas llegarás rápidamente al\nauxilio de quienes lo necesiten."
+description.en = "These boots will speed your feet towards\nthose in need. Not for the faint-hearted."
+description.fr = "Des crampons élégants qui vont vous\ninciter à protéger la veuve et l'orphelin."
+description.de = "Schuhe ohne Grenzen: Hiermit eilst du\nimmer dorthin, wo du gebraucht wirst!"
+description.it = "Questi scarpini accelerano chi corre in\naiuto dei bisognosi. Noblesse oblige."
+description.pt = "Estas chuteiras levam-te depressa a quem\nprecisa. Não são para os fracos de coração."
+description.ja = "助けを求める人のもとへ\n駆けつけるシューズ。覚悟が必要。"
+description.zh_hans = "能让你飞奔到需要者身边，\n不适合胆小的人。"
+description.zh_hant = "能讓你飛奔到需要者身邊，\n不適合膽小的人。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.2571
+physical = 0.2143
+intelligence = 0
+agility = 0.5286
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.noble_boots"
+costs = [{ currency = "tk_hr000004", count = 5 }, { currency = "tk_hr000006", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.noble_boots"
+price = 6
+currency = "tk_bb000001"

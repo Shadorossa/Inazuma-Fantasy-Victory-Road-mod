@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030060"  # Beel Zebub
-moves = [
-  { move = 0x457EB170, level = 13 },                        # Pyrokinetic
-  { move = 0x06D2AC29, level = 20 },                        # Diabolical Cut
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x78218C02, level = 30 },                        # Duskfall
-]
+id = "beel_zebub"  # Beel Zebub
+
+[edit.moves]
+who00670 = 13  # Pyrokinetic
+whd00540 = 20  # Diabolical Cut
+whd00820 = 30  # Slice and Dice
+whd00710 = 30  # Duskfall
 
 [[edit.cards]]
-id = 0xAD2C66E6  # MF/DF · wind
+id = "c08030060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Senhor das moscas[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]蝿の王[C]\\nピッチ上の[CPASSIVE01]シャイニングサタンズ[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]苍蝇之王[C]\\n场上每有1名[CPASSIVE01]太阳撒旦[C]的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]蒼蠅之王[C]\\n場上每有1名[CPASSIVE01]太陽撒旦[C]的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030060"
+head = "_face/08_ORION/c08030060/c08030060.g4tx"
+hair = "#D56186"
+face = "#FDC7A1"
+iris = "#403539"
+skin = "#FDC7A1"

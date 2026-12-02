@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010790"  # Hulk Flounder
-moves = [
-  { move = 0xC7F4C227, level = 1 },                         # Shot Trap
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xEBD03938, level = 19 },                        # Utter Gutsiness Catch
-  { move = 0xDBA0E5E3, level = 29 },                        # Gigant Wall
-]
+id = "hulk_flounder"  # Hulk Flounder
+
+[edit.moves]
+whk00660 = 1  # Shot Trap
+whk00760 = 4  # Combustion Catch
+whk00250 = 19  # Utter Gutsiness Catch
+whk00170 = 29  # Gigant Wall
 
 [[edit.cards]]
-id = 0x929B55B8  # GK/MF · mountain
+id = "c04010790"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 200, technique = 234, pressure = 165, physical = 250, intelligence = 144, agility = 267, freedom = 339 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010790"
+head = "_face/04_GO1/c04010790/c04010790.g4tx"
+hair = "#E0CD88"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

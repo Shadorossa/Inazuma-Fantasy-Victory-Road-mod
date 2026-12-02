@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030460"  # Gunwoo Yang
-moves = [
-  { move = 0xE196F1D1, level = 1 },                         # Burning Bomb
-  { move = 0x0BFD4D80, level = 17 },                        # Grand Slam
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0xD0A1DBC3, level = 44 },                        # Bungee Ball Burst
-]
+id = "gunwoo_yang"  # Gunwoo Yang
+
+[edit.moves]
+who01160 = 1  # Burning Bomb
+who00700 = 17  # Grand Slam
+whd00850 = 30  # Jumbo Sandwich
+who00990 = 44  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0xFA1AB567  # MF/DF · fire
+id = "c06030460"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 250, technique = 250, pressure = 176, physical = 192, intelligence = 220, agility = 204, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Marretada da quarta bola[C]\\nQuando um aliado de 
 description.ja = "[CPASSIVE01]第四の球の一撃[C]\\n[CPASSIVE01]ファイアードラゴン[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]第四球重锤[C]\\n[CPASSIVE01]火焰神龙[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]第四球重錘[C]\\n[CPASSIVE01]火焰神龍[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030460"
+head = "_face/06_GO3/c06030460/c06030460.g4tx"
+hair = "#70577E"
+face = "#F8C89A"
+iris = "#010101"
+skin = "#F8C89A"

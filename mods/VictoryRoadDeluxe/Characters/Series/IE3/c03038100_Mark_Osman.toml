@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038100"  # Mark Osman
-moves = [
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0xBE0E4AD0, level = 24 },                        # Fireball Knuckle
-  { move = 0xC379BE95, level = 34 },                        # Counter Strike
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-]
+id = "mark_osman"  # Mark Osman
+
+[edit.moves]
+whk00070 = 20  # Sliding Goal
+whk00030 = 24  # Fireball Knuckle
+whk00060 = 34  # Counter Strike
+whk00170 = 38  # Gigant Wall
 
 [[edit.cards]]
-id = 0x3D07D742  # GK/FW · mountain
+id = "c03038100"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canhonada da montanha[C]\\nCom um colega «Cérebr
 description.ja = "[CPASSIVE01]山の砲撃[C]\\n「頭脳派」の味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山之炮击[C]\\n场上有「智将」的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山之砲擊[C]\\n場上有「智將」的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038100"
+head = "_face/03_IE3/c03038100/c03038100.g4tx"
+hair = "#686F77"
+face = "#F1B67B"
+iris = "#D05D4A"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700230"  # Dreamer Havenridge
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "dreamer_havenridge"  # Dreamer Havenridge
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00630 = 30  # Ultra Moon
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xD04849E8  # MF/DF · forest
+id = "c11700230"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Luz de Palco[C]\\nCusto de tensão [CPASSIVE01]-5%
 description.ja = "[CPASSIVE01]ステージライト[C]\\n[CPASSIVE01]分身[C]系の技を持つの味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]舞台灯光[C]\\n所有持有[CPASSIVE01]分身[C]系技能的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]舞台燈光[C]\\n所有持有[CPASSIVE01]分身[C]系技能的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700230"
+head = "_face/11_VICTORY/c11700230/c11700230.g4tx"
+hair = "#454D51"
+face = "#FFDCC9"
+iris = "#000000"
+skin = "#FFDCC9"

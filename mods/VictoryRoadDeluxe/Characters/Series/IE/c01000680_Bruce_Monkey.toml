@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000680"  # Bruce Monkey
-moves = [
-  { move = 0xDEB28A7B, level = 1 },                         # Monkey Turn
-  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
-  { move = 0xD8794890, level = 35 },                        # Kangaroo Kick
-  { move = 0x261BDCA8, level = 55 },                        # Moonsault
-]
+id = "bruce_monkey"  # Bruce Monkey
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+whs00330 = 1  # Tarzan Kick
+who00490 = 35  # Kangaroo Kick
+who00230 = 55  # Moonsault
 
 [[edit.cards]]
-id = 0xE51A08D9  # MF/FW · wind
+id = "c01000680"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 259, technique = 265, pressure = 150, physical = 197, intelligence = 200, agility = 186, freedom = 255 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Macaco travesso[C]\\nPoder de [CR]Drible do Macaco
 description.ja = "[CPASSIVE01]いたずら猿[C]\\nチーム全員の[CR]モンキーターン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]淘气猴[C]\\n全队[CR]猿猴闪身[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]淘氣猴[C]\\n全隊[CR]猴子迴轉[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000680"
+head = "_face/01_IE1/c01000680/c01000680.g4tx"
+hair = "#DA9901"
+face = "#BD7339"
+iris = "#000000"
+skin = "#BD7339"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037450"  # William Glass
-moves = [
-  { move = 0x01DB04F5, level = 28 },                        # Defence Scan
-  { move = 0x29B328E6, level = 30 },                        # Spectacle Crash
-  { move = 0x61FB16FD, level = 75 },                        # Divine Arrows
-  { move = 0xBCE9DEAB, level = 75 },                        # Chaos Break
-]
+
+[edit.moves]
+whd00140 = 28  # Defence Scan
+whs00760 = 30  # Spectacle Crash
+whs00310 = 75  # Divine Arrows
+whs01250 = 75  # Chaos Break
 
 [[edit.cards]]
-id = 0x4CE0DE1D  # FW/MF · forest
+id = "c06037450"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Óculos analíticos[C]\\nTécnica [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]分析メガネ[C]\\n[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]分析眼镜[C]\\n所有持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]分析眼鏡[C]\\n所有持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037450"
+head = "_face/06_GO3/c06037450/c06037450.g4tx"
+hair = "#453828"
+face = "#F8C89A"
+iris = "#030303"
+skin = "#F8C89A"

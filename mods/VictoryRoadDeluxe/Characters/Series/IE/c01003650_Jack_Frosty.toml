@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003650"  # Jack Frosty
-moves = [
-  { move = 0x73C5AF40, level = 7 },                         # Dash Accelerator
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x70417B2E, level = 29 },                        # Deceptor Dribble
-  { move = 0x1A868BED, level = 34 },                        # Clone Defence
-]
+id = "jack_frosty"  # Jack Frosty
+
+[edit.moves]
+who00050 = 7  # Dash Accelerator
+who00290 = 20  # Aurora Dribble
+who00250 = 29  # Deceptor Dribble
+whd00250 = 34  # Clone Defence
 
 [[edit.cards]]
-id = 0x4201D97A  # DF/MF · wind
+id = "c01003650"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 194, technique = 198, pressure = 223, physical = 243, intelligence = 271, agility = 207, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda rochosa[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]岩の守り[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石守卫[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石守衛[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003650"
+head = "_face/01_IE1/c01003650/c01003650.g4tx"
+hair = "#C9E5D7"
+face = "#E7AE6B"
+iris = "#1A110D"
+skin = "#E7AE6B"

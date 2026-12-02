@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030920"  # Servilius Jeeves
-moves = [
-  { move = 0x88B554E0, level = 15 },                        # Galatyn
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0x4523C86D, level = 30 },                        # Killer Blade
-  { move = 0x8E7E960B, level = 43 },                        # Drill Smasher
-]
+id = "servilius_jeeves"  # Servilius Jeeves
+
+[edit.moves]
+whk00610 = 15  # Galatyn
+whk00020 = 20  # Power Shield
+whk00190 = 30  # Killer Blade
+whk00310 = 43  # Drill Smasher
 
 [[edit.cards]]
-id = 0xC496CC97  # GK/FW · mountain
+id = "c03030920"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 84, control = 247, technique = 262, pressure = 248, physical = 225, intelligence = 284, agility = 265, freedom = 305 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Serviço impecável[C]\\nCom um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]完璧な奉仕[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]无可挑剔的服务[C]\\n场上有[CPASSIVE01]女王骑士[C]的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]無可挑剔的服務[C]\\n場上有[CPASSIVE01]女王騎士[C]的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030920"
+head = "_face/03_IE3/c03030920/c03030920.g4tx"
+hair = "#D2C080"
+face = "#ECB990"
+iris = "#5F9A89"
+skin = "#ECB990"

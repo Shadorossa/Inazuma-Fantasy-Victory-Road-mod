@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003900"  # Bobine Apples
-moves = [
-  { move = 0x7DAF3139, level = 7 },                         # Emperor Penguin No. 2
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0xBF6D0AC5, level = 38 },                        # Emperor Penguin No. 3
-  { move = 0x2B8C597E, level = 58 },                        # Fugue Wave
-]
+id = "bobine_apples"  # Bobine Apples
+
+[edit.moves]
+whs00400 = 7  # Emperor Penguin No. 2
+whd00850 = 22  # Jumbo Sandwich
+whs01050 = 38  # Emperor Penguin No. 3
+who00830 = 58  # Fugue Wave
 
 [[edit.cards]]
-id = 0x661245A5  # FW/MF · wind
+id = "c04003900"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 379, control = 254, technique = 180, pressure = 153, physical = 146, intelligence = 155, agility = 142, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maçã dourada[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]黄金のリンゴ[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]金苹果[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]金蘋果[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003900"
+head = "_face/04_GO1/c04003900/c04003900.g4tx"
+hair = "#F1EAC0"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

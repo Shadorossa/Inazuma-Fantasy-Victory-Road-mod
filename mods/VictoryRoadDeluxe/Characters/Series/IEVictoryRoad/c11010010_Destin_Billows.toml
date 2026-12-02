@@ -1,28 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010010"  # Destin Billows
-moves = [
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0x17A96A44, level = 1 },                         # Clone Faker
-  { move = 0xFB8202AD, level = 1 },                         # Gaussian Goal
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-]
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 270, control = 248, technique = 278, pressure = 204, physical = 194, intelligence = 254, agility = 180, freedom = 213 }
 
+[edit.moves]
+who00730 = 1  # Hey Presto
+who00010 = 1  # Clone Faker
+whs02030 = 1  # Gaussian Goal
+whd00160 = 1  # Doppelganger
+
 [[edit.cards]]
-id = 0xC19FE60C  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c11010010"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0xBCC3EB16  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c11010010_2"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0xB32DAF34  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c11010010_8"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 4 }
 
 [[edit.embed]]
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Coração de Nagumohara[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]ナグモハラの心[C]\\nピッチ上の[CPASSIVE01]南雲原中[C]の味方1人につき：キック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]Nagumohara之心[C]\\n场上每有1名[CPASSIVE01]南云原中学[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]Nagumohara之心[C]\\n場上每有1名[CPASSIVE01]南雲原中學[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010010"
+head = "_face/11_VICTORY/c11010010/c11010010.g4tx"
+hair = "#52FBDE"
+face = "#FECBB8"
+iris = "#4A6C9C"
+skin = "#FECBB8"

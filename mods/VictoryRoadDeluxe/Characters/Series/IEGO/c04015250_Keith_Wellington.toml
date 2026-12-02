@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015250"  # Keith Wellington
-moves = [
-  { move = 0x05567847, level = 2 },                         # Runaway Train
-  { move = 0x9B916289, level = 18 },                        # Jurassic Jaws
-  { move = 0x179492C5, level = 34 },                        # Center Scythe Slice
-  { move = 0x3C843987, level = 38 },                        # Flurry Dash
-]
+id = "keith_wellington"  # Keith Wellington
+
+[edit.moves]
+whd00740 = 2  # Runaway Train
+whs01960 = 18  # Jurassic Jaws
+whd01280 = 34  # Center Scythe Slice
+who00020 = 38  # Flurry Dash
 
 [[edit.cards]]
-id = 0x0F3B286D  # DF/MF · wind
+id = "c04015250"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015250"
+head = "_face/04_GO1/c04015250/c04015250.g4tx"
+hair = "#4C4A62"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

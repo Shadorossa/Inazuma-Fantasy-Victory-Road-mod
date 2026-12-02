@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000330"  # Cliff Tomlinson
-moves = [
-  { move = 0x35E70F22, level = 1 },                         # Grenade Shot
-  { move = 0x5643C944, level = 28 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 41 },                        # Foul Offence
-  { move = 0x30A819A7, level = 57 },                        # Twin Boost F
-]
+id = "cliff_tomlinson"  # Cliff Tomlinson
+
+[edit.moves]
+whs00070 = 1  # Grenade Shot
+whd00020 = 28  # Killer Slide
+who00210 = 41  # Foul Offence
+whs00770 = 57  # Twin Boost F
 
 [[edit.cards]]
-id = 0x002513F9  # FW/MF · wind
+id = "c01000330"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corrida imperial[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]帝国の疾走[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]帝国疾走[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]帝國疾走[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000330"
+head = "_face/01_IE1/c01000330/c01000330.g4tx"
+hair = "#5F8A81"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

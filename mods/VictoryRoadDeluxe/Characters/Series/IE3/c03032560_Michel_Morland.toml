@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032560"  # Michel Morland
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x1FC99D68, level = 20 },                        # Snow Angel
-  { move = 0xB1FBC783, level = 21 },                        # Reflect Buster
-  { move = 0x97C48D68, level = 35 },                        # Astro Gate
-]
+id = "michel_morland"  # Michel Morland
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whd00550 = 20  # Snow Angel
+whs00280 = 21  # Reflect Buster
+whs01260 = 35  # Astro Gate
 
 [[edit.cards]]
-id = 0x03E9387C  # FW/DF · wind
+id = "c03032560"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 286, technique = 288, pressure = 154, physical = 174, intelligence = 215, agility = 177, freedom = 239 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrelas de Montmartre[C]\\nCom a bola, no meio-ca
 description.ja = "[CPASSIVE01]モンマルトルの星[C]\\nボール保持中、敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]蒙马特之星[C]\\n持球时、在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]蒙馬特之星[C]\\n持球時、在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032560"
+head = "_face/03_IE3/c03032560/c03032560.g4tx"
+hair = "#9E3A39"
+face = "#FFD6BA"
+iris = "#4D3F36"
+skin = "#FFD6BA"

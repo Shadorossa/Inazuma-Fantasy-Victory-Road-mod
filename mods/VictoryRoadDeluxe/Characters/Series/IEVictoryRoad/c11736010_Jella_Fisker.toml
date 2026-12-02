@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736010"  # Jella Fisker
-moves = [
-  { move = 0x1D4E888F, level = 1 },                         # Condor Dive
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "jella_fisker"  # Jella Fisker
+
+[edit.moves]
+whs00240 = 1  # Condor Dive
+whd00280 = 20  # The Tower
+whd00120 = 30  # Hurricane Arrows
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x8331DA08  # DF/GK · wind
+id = "c11736010"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Muro de Gelo Marinho[C]\\nPoder de [CR]Bloqueio Co
 description.ja = "[CPASSIVE01]海氷の壁[C]\\n[CR]アイスブロック[C]と[CR]キルブリッジ[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]海冰之墙[C]\\n[CR]冰封重拳[C]和[CR]虚无之桥[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]海冰之牆[C]\\n[CR]冰封重拳[C]和[CR]虛無之橋[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736010"
+head = "_face/11_VICTORY/c11736010/c11736010.g4tx"
+hair = "#8E71B6"
+face = "#FFDCC9"
+iris = "#BAAFFE"
+skin = "#FFDCC9"

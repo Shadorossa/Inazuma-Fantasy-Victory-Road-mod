@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160030"  # Aurel Ashdown
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x18019E0A, level = 20 },                        # Double Grenade
-  { move = 0xEE3E059F, level = 38 },                        # Celestial Smash
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "aurel_ashdown"  # Aurel Ashdown
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs00540 = 20  # Double Grenade
+whs01430 = 38  # Celestial Smash
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x25AFBE9F  # MF/FW · fire
+id = "c07160030"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 246, technique = 261, pressure = 194, physical = 185, intelligence = 232, agility = 190, freedom = 274 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ícaro ferido[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]傷ついたイカロス[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大2人）"
 description.zh_hans = "[CPASSIVE01]受伤的伊卡洛斯[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]受傷的伊卡洛斯[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160030"
+head = "_face/07_ARES/c07160030/c07160030.g4tx"
+hair = "#3F5549"
+face = "#BE8E68"
+iris = ""
+skin = "#BE8E68"

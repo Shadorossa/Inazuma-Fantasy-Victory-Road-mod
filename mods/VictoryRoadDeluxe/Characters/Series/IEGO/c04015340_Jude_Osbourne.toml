@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015340"  # Jude Osbourne
-moves = [
-  { move = 0xDCC9CCA3, level = 12 },                        # Tesla Coil
-  { move = 0xF7E49F60, level = 17 },                        # Magnetism
-  { move = 0x650FA58E, level = 43 },                        # Spin Out
-  { move = 0x3297683F, level = 58 },                        # Warp Step
-]
+id = "jude_osbourne"  # Jude Osbourne
+
+[edit.moves]
+whd01000 = 12  # Tesla Coil
+whd01030 = 17  # Magnetism
+who00940 = 43  # Spin Out
+who00820 = 58  # Warp Step
 
 [[edit.cards]]
-id = 0x17E2731B  # DF/MF · wind
+id = "c04015340"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 219, technique = 196, pressure = 234, physical = 197, intelligence = 297, agility = 192, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faísca de canivete[C]\\nQuando um adversário com
 description.ja = "[CPASSIVE01]ナイフの火花[C]\\n相手のファウル時：移動速度[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]弹簧刀火花[C]\\n对手犯规时：移动速度[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]彈簧刀火花[C]\\n對手犯規時：移動速度[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015340"
+head = "_face/04_GO1/c04015340/c04015340.g4tx"
+hair = "#406788"
+face = "#C9966B"
+iris = ""
+skin = "#C9956B"

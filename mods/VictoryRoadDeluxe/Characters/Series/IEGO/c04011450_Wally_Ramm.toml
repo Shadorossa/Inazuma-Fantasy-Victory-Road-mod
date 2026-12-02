@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011450"  # Wally Ramm
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0xB37CD264, level = 24 },                        # Am-Bush
-  { move = 0x05567847, level = 32 },                        # Runaway Train
-]
+id = "wally_ramm"  # Wally Ramm
+
+[edit.moves]
+who00710 = 6  # Future Eye
+whs01520 = 19  # Headbanger
+whd00590 = 24  # Am-Bush
+whd00740 = 32  # Runaway Train
 
 [[edit.cards]]
-id = 0x84D4C388  # MF/DF · fire
+id = "c04011450"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Análise de chute[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]シュート分析[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]射门分析[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]射門分析[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011450"
+head = "_face/04_GO1/c04011450/c04011450.g4tx"
+hair = "#CDC6AF"
+face = "#F7E5CB"
+iris = "#BA9E5E"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160510"  # Lether Penderick
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x4741C0E8, level = 20 },                        # Steeple Shot
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "lether_penderick"  # Lether Penderick
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00920 = 20  # Steeple Shot
+whs01550 = 38  # Triangle ZZ
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xBE282B52  # FW/MF · fire
+id = "c11160510"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Duelo de salão[C]\\nCom um adversário de [CPASSI
 description.ja = "[CPASSIVE01]サロンの決闘[C]\\n[CPASSIVE01]帝国学園[C]の相手がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]沙龙决斗[C]\\n场上有[CPASSIVE01]帝国[C]的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]沙龍決鬥[C]\\n場上有[CPASSIVE01]帝國[C]的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160510"
+head = "_face/11_VICTORY/c11160510/c11160510.g4tx"
+hair = "#383838"
+face = "#F2C5A6"
+iris = "#CF9779"
+skin = "#F2C5A6"

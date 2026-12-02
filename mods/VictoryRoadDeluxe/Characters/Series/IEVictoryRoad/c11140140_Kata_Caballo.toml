@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140140"  # Kata Caballo
-moves = [
-  { move = 0x8FBCFC3C, level = 13 },                        # Blazing Knuckle
-  { move = 0xDCA94D3F, level = 20 },                        # Flash Upper
-  { move = 0xF5C2A0A5, level = 30 },                        # Capoeira Grab
-  { move = 0x822B79EA, level = 38 },                        # Somersault Stamp
-]
+id = "kata_caballo"  # Kata Caballo
+
+[edit.moves]
+whk00210 = 13  # Blazing Knuckle
+whk00570 = 20  # Flash Upper
+whk00640 = 30  # Capoeira Grab
+whk00810 = 38  # Somersault Stamp
 
 [[edit.cards]]
-id = 0xBE9624AB  # GK/MF · wind
+id = "c11140140"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 201, technique = 188, pressure = 197, physical = 258, intelligence = 193, agility = 247, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Recarga de coral[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]珊瑚のリチャージ[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]珊瑚充能[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]珊瑚充能[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140140"
+head = "_face/11_VICTORY/c11140140/c11140140.g4tx"
+hair = "#2A4771"
+face = "#EAB39E"
+iris = "#65818C"
+skin = "#EAB39E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025190"  # Stu Boilin
-moves = [
-  { move = 0xACAC21CE, level = 24 },                        # Fake Ball
-  { move = 0x4E9A9232, level = 36 },                        # Spinning Cut
-  { move = 0x62BE692D, level = 36 },                        # Whirlwind Force
-  { move = 0x58E8FC83, level = 59 },                        # Rolling Hell
-]
+id = "stu_boilin"  # Stu Boilin
+
+[edit.moves]
+whd00080 = 24  # Fake Ball
+whd00130 = 36  # Spinning Cut
+whd00500 = 36  # Whirlwind Force
+who00060 = 59  # Rolling Hell
 
 [[edit.cards]]
-id = 0x85B896D2  # DF/MF · wind
+id = "c02025190"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 203, technique = 205, pressure = 219, physical = 219, intelligence = 270, agility = 197, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia de turbilhão[C]\\nAo ganhar um bloqueio: t
 description.ja = "[CPASSIVE01]つむじ風の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]旋风连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]旋風連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025190"
+head = "_face/02_IE2/c02025190/c02025190.g4tx"
+hair = "#5F7578"
+face = "#F1B67B"
+iris = "#ADAA52"
+skin = "#F1B67B"

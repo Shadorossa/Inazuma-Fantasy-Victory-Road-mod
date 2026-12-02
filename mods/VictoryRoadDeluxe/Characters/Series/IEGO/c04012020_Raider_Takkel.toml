@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012020"  # Raider Takkel
-moves = [
-  { move = 0x322F0C40, level = 23 },                        # Spider Web
-  { move = 0xAA67E325, level = 34 },                        # Desert Blast
-  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
-  { move = 0xBB21DDC9, level = 60 },                        # Trina Tumble
-]
+id = "raider_takkel"  # Raider Takkel
+
+[edit.moves]
+whd00060 = 23  # Spider Web
+whd00580 = 34  # Desert Blast
+whd00800 = 35  # Killer Whale
+whd01240 = 60  # Trina Tumble
 
 [[edit.cards]]
-id = 0xDE29527D  # DF/MF · forest
+id = "c04012020"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Especialista em Névoa[C]\\nPor cada colega «Mís
 description.ja = "[CPASSIVE01]霧のスペシャリスト[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CR]ディープミスト[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雾之专家[C]\\n场上每有1名「神秘」的队友：[CR]深层浓雾[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]霧之專家[C]\\n場上每有1名「神秘」的隊友：[CR]深層濃霧[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012020"
+head = "_face/04_GO1/c04012020/c04012020.g4tx"
+hair = "#4C4B3B"
+face = "#F1B67B"
+iris = "#B76816"
+skin = "#F1B67A"

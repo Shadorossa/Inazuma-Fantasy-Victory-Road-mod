@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035530"  # Kreaton Coco
-moves = [
-  { move = 0x2A4E3349, level = 1 },                         # Heart Beat
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0xB9A6C82E, level = 37 },                        # Triangle ZZ
-  { move = 0x0B011EBF, level = 46 },                        # Fireball Screw
-]
+id = "kreaton_coco"  # Kreaton Coco
+
+[edit.moves]
+who00930 = 1  # Heart Beat
+whs00270 = 30  # Utter Gutsiness Bat
+whs01550 = 37  # Triangle ZZ
+whs01180 = 46  # Fireball Screw
 
 [[edit.cards]]
-id = 0xB171DB27  # MF/FW · fire
+id = "c06035530"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035530"
+head = "_face/06_GO3/c06035530/c06035530.g4tx"
+hair = "#B64444"
+face = "#DFD87D"
+iris = "#8C7462"
+skin = "#9DA2A7"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # D24BE78B がっさんグローブ, GO/Chrono Stone/Galaxy
+id = "lunar_sea_gloves"
+base = "eq_mi0104501"
+category = "gloves"
+icon_key = "eq_mi9442634"
+icon_png = "eq_mi9442634_Lunar_Sea_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Mar de Luna"
+name.en = "Lunar Sea gloves"
+name.fr = "Gants lunaires"
+name.de = "Lunar Sea-Handschuhe"
+name.it = "Guanti Mare Lunare"
+name.pt = "Luvas Gassan Kunimitsu"
+name.ja = "がっさんグローブ"
+name.zh_hans = "月山国光手套"
+name.zh_hant = "月山國光手套"
+description.es = "Los guantes de la Mar de Luna son\nrígidos y resistentes, como un ejército."
+description.en = "Lunar Sea's gloves are as rigid and yet\nsupportive as the military."
+description.fr = "Les gants des Mers lunaires ont la force\nmais aussi la rigidité d'un corps d'armée."
+description.de = "Die Handschuhe der Lunar Sea.\nSteif und zackig im Design!"
+description.it = "Guanti della squadra dell'Accademia Mili-\ntare Mare Lunare, dall'aria marziale."
+description.pt = "As luvas do Lunar Sea são rígidas e,\nao mesmo tempo, firmes como as militares."
+description.ja = "月山国光のグローブは\n軍隊のように堅く、しっかり支える。"
+description.zh_hans = "月山国光的手套，\n像军队一样坚硬而可靠。"
+description.zh_hant = "月山國光的手套，\n像軍隊一樣堅硬而可靠。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0.4714
+pressure = 0
+physical = 0.3429
+intelligence = 0
+agility = 0.1857
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0104501
+item = "VictoryRoadDeluxe.lunar_sea_gloves"
+costs = [{ currency = "tk_hr000005", count = 5 }, { currency = "tk_hr000007", count = 10 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0104501
+item = "VictoryRoadDeluxe.lunar_sea_gloves"
+price = 5
+currency = "tk_bb000001"

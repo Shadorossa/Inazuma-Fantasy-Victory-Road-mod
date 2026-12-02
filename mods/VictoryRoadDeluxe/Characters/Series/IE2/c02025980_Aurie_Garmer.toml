@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025980"  # Aurie Garmer
-moves = [
-  { move = 0x695A4A6F, level = 5 },                         # Magic
-  { move = 0x6ADE9E01, level = 12 },                        # Illusory Ball
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0x6DD736DD, level = 52 },                        # Ribbon Shower
-]
+id = "aurie_garmer"  # Aurie Garmer
 VRFW.MoveGrades = [
   { Move = 0x6ADE9E01, Grade = 1 },                         # Illusory Ball
 ]
 
+[edit.moves]
+who00240 = 5  # Magic
+who00040 = 12  # Illusory Ball
+whs00210 = 25  # Cross Drive
+who00440 = 52  # Ribbon Shower
+
 [[edit.cards]]
-id = 0x92B0F62B  # MF/DF · wind
+id = "c02025980"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Impulso ao apito[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]笛の合図の勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]哨响时的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]哨響時的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025980"
+head = "_face/02_IE2/c02025980/c02025980.g4tx"
+hair = "#028FA1"
+face = "#F8C89A"
+iris = "#693904"
+skin = "#F8C89A"

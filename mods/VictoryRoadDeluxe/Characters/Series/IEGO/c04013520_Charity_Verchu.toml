@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013520"  # Charity Verchu
-moves = [
-  { move = 0xD3A09353, level = 10 },                        # Hoopsie-Daisy
-  { move = 0x6F918884, level = 17 },                        # Easy Breezy
-  { move = 0x7C6D5B0E, level = 24 },                        # Astro Break
-  { move = 0xAB1367C0, level = 43 },                        # Giant Beanstalk
-]
+id = "charity_verchu"  # Charity Verchu
+
+[edit.moves]
+who01140 = 10  # Hoopsie-Daisy
+who00740 = 17  # Easy Breezy
+whs00500 = 24  # Astro Break
+whs02550 = 43  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0x605EF7F3  # FW/MF · forest
+id = "c04013520"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 225, technique = 225, pressure = 231, physical = 147, intelligence = 205, agility = 200, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de Floresta[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]林のリズム[C]\\n林属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之节奏[C]\\n所有林属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之節奏[C]\\n所有林屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013520"
+head = "_face/04_GO1/c04013520/c04013520.g4tx"
+hair = "#6EA875"
+face = "#F8C89A"
+iris = "#72A8E0"
+skin = "#ECB990"

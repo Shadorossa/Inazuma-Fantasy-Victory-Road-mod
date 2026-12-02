@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700220"  # Foster Bracewell
-moves = [
-  { move = 0x922AB1CF, level = 20 },                        # Safety First
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0xDB01CFC1, level = 30 },                        # Thunder Beast
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-]
+id = "foster_bracewell"  # Foster Bracewell
+
+[edit.moves]
+whk00400 = 20  # Safety First
+whk01020 = 30  # Negative Feedback
+whs01010 = 30  # Thunder Beast
+whk00200 = 38  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xC95378A9  # GK/FW · wind
+id = "c11700220"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fã Número Um[C]\\nQuando um colega faz um sprint
 description.ja = "[CPASSIVE01]ナンバーワンファン[C]\\n味方のダッシュ時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]头号粉丝[C]\\n队友冲刺时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]頭號粉絲[C]\\n隊友衝刺時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700220"
+head = "_face/11_VICTORY/c11700220/c11700220.g4tx"
+hair = "#383B5A"
+face = "#FEDACA"
+iris = "#6F5C56"
+skin = "#FFDACA"

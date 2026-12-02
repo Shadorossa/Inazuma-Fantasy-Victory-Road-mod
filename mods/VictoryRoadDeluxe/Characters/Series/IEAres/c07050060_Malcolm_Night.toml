@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050060"  # Malcolm Night
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x4E9A9232, level = 20 },                        # Spinning Cut
-  { move = 0x2B343D01, level = 38 },                        # Cyclone
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00130 = 20  # Spinning Cut
+whd00070 = 38  # Cyclone
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xD424E3AF  # DF/MF · fire
+id = "c07050060"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 182, technique = 180, pressure = 240, physical = 252, intelligence = 266, agility = 231, freedom = 238 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Sombra do capitão[C]\\nAo ganhar um bloqueio, qua
 description.ja = "[CPASSIVE01]キャプテンの影[C]\\nブロック成功時、[CPASSIVE01]木戸川清修中[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]队长之影[C]\\n拦截成功时、[CPASSIVE01]木户川清修[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]隊長之影[C]\\n攔截成功時、[CPASSIVE01]木戶川清修[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050060"
+head = "_face/01_IE1/c01001620/c01001620.g4tx"
+hair = "#898B42"
+face = "#DDA159"
+iris = "#000000"
+skin = "#DDA159"

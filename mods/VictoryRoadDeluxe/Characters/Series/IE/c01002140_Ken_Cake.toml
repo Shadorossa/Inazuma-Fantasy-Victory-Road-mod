@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002140"  # Ken Cake
-moves = [
-  { move = 0xAAA6489B, level = 5 },                         # Spiral Shot
-  { move = 0x65B7C1F1, level = 12 },                        # Sumo Stomp
-  { move = 0x3526A49C, level = 29 },                        # Road Roller
-  { move = 0x574008CD, level = 53 },                        # Kung Fu Fighting
-]
+id = "ken_cake"  # Ken Cake
+
+[edit.moves]
+whs00190 = 5  # Spiral Shot
+whd00100 = 12  # Sumo Stomp
+whd00460 = 29  # Road Roller
+whs00530 = 53  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0xE6E999DB  # FW/DF · mountain
+id = "c01002140"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 261, technique = 189, pressure = 155, physical = 169, intelligence = 161, agility = 167, freedom = 385 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Investida doce[C]\\nQuando um colega de Montanha g
 description.ja = "[CPASSIVE01]甘い突進[C]\\n山属性の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]\\n（15秒間）"
 description.zh_hans = "[CPASSIVE01]甜蜜冲锋[C]\\n山属性的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]（持续15秒）"
 description.zh_hant = "[CPASSIVE01]甜蜜衝鋒[C]\\n山屬性的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002140"
+head = "_face/01_IE1/c01002140/c01002140.g4tx"
+hair = "#5D5A2D"
+face = "#EFAD6B"
+iris = ""
+skin = "#EFAD6B"

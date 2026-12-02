@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000760"  # Dar Wynne
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0xF6E75EE9, level = 24 },                        # Headbanger
-  { move = 0x332CCDC9, level = 24 },                        # Heel Kick
-  { move = 0x1C4D4906, level = 36 },                        # Whirlpool
-]
+id = "dar_wynne"  # Dar Wynne
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whs01520 = 24  # Headbanger
+whs00570 = 24  # Heel Kick
+whd00750 = 36  # Whirlpool
 
 [[edit.cards]]
-id = 0x286360C7  # FW/MF · mountain
+id = "c04000760"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Grande tufão de ideias[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]アイデアの大台風[C]\\nピッチ上の[CPASSIVE01]栄都学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]思想大台风[C]\\n场上每有1名[CPASSIVE01]荣都[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]思想大颱風[C]\\n場上每有1名[CPASSIVE01]榮都[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000760"
+head = "_face/04_GO1/c04000760/c04000760.g4tx"
+hair = "#438A8E"
+face = "#F8C89A"
+iris = "#C38B6A"
+skin = "#F8C89A"

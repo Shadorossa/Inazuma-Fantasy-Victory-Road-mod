@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009950"  # Rhys Masher
-moves = [
-  { move = 0x5405771D, level = 28 },                        # Supreme Spin
-  { move = 0x55C71D2A, level = 36 },                        # About Face
-  { move = 0x166B0073, level = 42 },                        # Super Armadillo
-  { move = 0x4031A7F5, level = 49 },                        # Mole Fake
-]
+id = "rhys_masher"  # Rhys Masher
+
+[edit.moves]
+whd00320 = 28  # Supreme Spin
+whd00220 = 36  # About Face
+who00110 = 42  # Super Armadillo
+who00170 = 49  # Mole Fake
 
 [[edit.cards]]
-id = 0x26E07E23  # MF/DF · wind
+id = "c01009950"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 246, technique = 225, pressure = 163, physical = 173, intelligence = 182, agility = 158, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa sutil[C]\\nCom um colega da sua própria equ
 description.ja = "[CPASSIVE01]巧妙な牙[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]微妙獠牙[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]微妙獠牙[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009950"
+head = "_face/01_IE1/c01009950/c01009950.g4tx"
+hair = "#CFB351"
+face = "#C1975D"
+iris = "#6E5658"
+skin = "#BE9560"

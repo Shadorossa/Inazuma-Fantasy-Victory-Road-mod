@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230140"  # Amara Myles
-moves = [
-  { move = 0x922AB1CF, level = 1 },                         # Safety First
-  { move = 0xCD6AEF2D, level = 13 },                        # All-Star
-  { move = 0x37009B59, level = 20 },                        # Burnout Burst
-  { move = 0xAEEA9F97, level = 30 },                        # Sigma Zone
-]
+id = "amara_myles"  # Amara Myles
+
+[edit.moves]
+whk00400 = 1  # Safety First
+whk00860 = 13  # All-Star
+whk01210 = 20  # Burnout Burst
+whd00380 = 30  # Sigma Zone
 
 [[edit.cards]]
-id = 0x8A228A15  # GK/DF · wind
+id = "c11230140"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda que Nunca Cede[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]決して屈せぬ守り[C]\\nピッチ上の[CPASSIVE01]ゲートキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]永不退让的守卫[C]\\n场上每有1名[CPASSIVE01]守门人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]永不退讓的守衛[C]\\n場上每有1名[CPASSIVE01]守關者[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230140"
+head = "_face/11_VICTORY/c11230140/c11230140.g4tx"
+hair = "#70B7AF"
+face = "#F9CBBB"
+iris = "#6275E2"
+skin = "#F9CBBB"

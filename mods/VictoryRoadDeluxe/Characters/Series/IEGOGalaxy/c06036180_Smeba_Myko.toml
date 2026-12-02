@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036180"  # Smeba Myko
-moves = [
-  { move = 0xAAD10DF7, level = 19 },                        # Mermaid Smash
-  { move = 0x6DD736DD, level = 31 },                        # Ribbon Shower
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-  { move = 0x0AC37488, level = 49 },                        # Heavenly Drive
-]
+id = "smeba_myko"  # Smeba Myko
+
+[edit.moves]
+whs02450 = 19  # Mermaid Smash
+who00440 = 31  # Ribbon Shower
+whd01340 = 38  # Stealth Step
+whs01080 = 49  # Heavenly Drive
 
 [[edit.cards]]
-id = 0x473905DE  # FW/MF · mountain
+id = "c06036180"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 215, technique = 254, pressure = 247, physical = 200, intelligence = 220, agility = 213, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmões partilhados[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]分かち合う肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]共享肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]共享肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036180"
+head = "_face/06_GO3/c06036180/c06036180.g4tx"
+hair = "#FBF7EC"
+face = "#FBF7EC"
+iris = "#90D8CA"
+skin = "#FBF6EC"

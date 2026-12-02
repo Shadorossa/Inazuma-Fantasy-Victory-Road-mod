@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001680"  # Leon Ohnepart
-moves = [
-  { move = 0xC324C788, level = 1 },                         # Blast Mine
-  { move = 0x7F15DC5F, level = 4 },                         # Desert Drift
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-]
+id = "leon_ohnepart"  # Leon Ohnepart
+
+[edit.moves]
+who00780 = 1  # Blast Mine
+who01180 = 4  # Desert Drift
+whs01950 = 13  # Spin Meister
+whs01530 = 39  # Warhead
 
 [[edit.cards]]
-id = 0x0F9E401B  # MF/FW · mountain
+id = "c04001680"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 273, technique = 207, pressure = 278, physical = 143, intelligence = 294, agility = 134, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Deriva do deserto[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]砂漠の漂流[C]\\nピッチ上の[CPASSIVE01]月山国光中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙漠漂移[C]\\n场上每有1名[CPASSIVE01]月山国光[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙漠漂移[C]\\n場上每有1名[CPASSIVE01]月山國光[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001680"
+head = "_face/04_GO1/c04001680/c04001680.g4tx"
+hair = "#BA8D6C"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

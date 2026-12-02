@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003480"  # Brighton Spark
-moves = [
-  { move = 0x8B90AAAC, level = 2 },                         # Fortissimo
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-  { move = 0x768AB9C5, level = 45 },                        # Frosticle
-  { move = 0x7DD6FEF8, level = 59 },                        # Athena's Anthem
-]
+id = "brighton_spark"  # Brighton Spark
+
+[edit.moves]
+whs01570 = 2  # Fortissimo
+whs01690 = 38  # Dark Energy Star
+who00750 = 45  # Frosticle
+who00850 = 59  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xA6135CFE  # MF/FW · forest
+id = "c04003480"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nControlo [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003480"
+head = "_face/04_GO1/c04003480/c04003480.g4tx"
+hair = "#876649"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

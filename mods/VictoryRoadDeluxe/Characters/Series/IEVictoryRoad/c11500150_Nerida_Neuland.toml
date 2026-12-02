@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500150"  # Nerida Neuland
-moves = [
-  { move = 0xC42D6F54, level = 13 },                        # Aikido
-  { move = 0x7EEA4EE9, level = 20 },                        # Blade Attack
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x7F2824DE, level = 38 },                        # Dual Storm
-]
+id = "nerida_neuland"  # Nerida Neuland
+
+[edit.moves]
+who00380 = 13  # Aikido
+whd00210 = 20  # Blade Attack
+whd00070 = 30  # Cyclone
+whd00310 = 38  # Dual Storm
 
 [[edit.cards]]
-id = 0xC99CF13C  # DF/MF · wind
+id = "c11500150"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 192, technique = 180, pressure = 234, physical = 250, intelligence = 270, agility = 194, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Artes do vento[C]\\nPor cada colega da saga Chrono
 description.ja = "[CPASSIVE01]風の技[C]\\nピッチ上のChrono Stoneシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之技艺[C]\\n场上每有1名Chrono Stone系列的队友：\\n[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之技藝[C]\\n場上每有1名Chrono Stone系列的隊友：\\n[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500150"
+head = "_face/11_VICTORY/c11500150/c11500150.g4tx"
+hair = "#46444E"
+face = "#FEDACA"
+iris = "#515D75"
+skin = "#FFDACA"

@@ -1,16 +1,17 @@
 type = "VRFW.Hissatsu"
 schema = 3
 # Souryuu Totem: a new forest totem, Souryuu (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
-# skeleton (model a900020, Techniques/Hissatsu/IEGOGalaxy/souryuu_spiral_Souryuu_Spiral/Models/a900020, row Characters/move_models.toml), posed by its own Yo-kai Watch 4 battle clips.
+# skeleton (model a900020, Techniques/Hypertechniques/Soul/a900020_Souryuu/Model, row Characters/move_models.toml), posed by its own Yo-kai Watch 4 battle clips.
 # It plays in the events of the Garius totem (wsd000190, model a000190): the summon cut of ev83_00010
 # (its battle entry) and its move's cut-in ev62_01450
 # (c0100 charge; c0200 special, its loop and its return),
 # each clip fitted to its cut's length, at the Garius totem's place in the event (its body's travel;
-# Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010, Techniques/Hissatsu/IEGOGalaxy/souryuu_spiral_Souryuu_Spiral/ev62_01450). Built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# Techniques/Hypertechniques/Soul/a900010_Suzaku/ev83_00010, Techniques/Hissatsu/IEGOGalaxy/souryuu_spiral_Souryuu_Spiral/ev62_01450). Built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
 # repo (outputs frozen: tools/InazumaFantasy/release_assets.tsv). Owner to confirm: element, the move and its names, defensive totem.
 
 [[add]]
 id = "souryuu_spiral"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 base = "whd01450"  # the Garius totem's move: the same cut-in, power and TP
 users = 1
 element = "forest"
@@ -43,6 +44,7 @@ assigned = ["a900020"]
 # manual item (redeem code Items/RedeemCodes/souryuuftsy.toml).
 [[VRFW.HissatsuAuraCommand]]
 id = "wsd_fantasy_a900020"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 from = "wsd000190"
 manual = true
 technique = "souryuu_spiral"
@@ -74,7 +76,7 @@ event = "ev62_91450"
 tag_words = { set = { a900020 = "a900020" } }
 snd_tag_words = { set = { a900020 = "a000190" } }
 
-# The totem summon (ev83_00010_1): a900020 plays its own pack (Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/ev83_00010); its sounds as above.
+# The totem summon (ev83_00010_1): a900020 plays its own pack (Techniques/Hypertechniques/Soul/a900010_Suzaku/ev83_00010); its sounds as above.
 [[VRFW.HissatsuEventEnv]]
 event = "ev83_00010_1"
 snd_tag_words = { set = { a900020 = "a000190" } }

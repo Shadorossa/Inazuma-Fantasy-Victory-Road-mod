@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737090"  # Ellie Fumble
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "ellie_fumble"  # Ellie Fumble
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00250 = 20  # Clone Defence
+whd00840 = 30  # Spatial Portal
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xF3543765  # DF/MF · forest
+id = "c11737090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salto de Nível[C]\\nQuando um colega da sua próp
 description.ja = "[CPASSIVE01]レベルジャンプ[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]升级跃迁[C]\\n同队的队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]升級躍遷[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737090"
+head = "_face/11_VICTORY/c11737090/c11737090.g4tx"
+hair = "#3D3D35"
+face = "#FEE0D6"
+iris = "#8E8FC7"
+skin = "#FDE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000550"  # Morgan Stern
-moves = [
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0xBBA44137, level = 22 },                        # Great Wall
-  { move = 0x62BE692D, level = 39 },                        # Whirlwind Force
-  { move = 0x4E9A9232, level = 39 },                        # Spinning Cut
-]
+id = "morgan_stern"  # Morgan Stern
+
+[edit.moves]
+who00700 = 12  # Grand Slam
+whd00890 = 22  # Great Wall
+whd00500 = 39  # Whirlwind Force
+whd00130 = 39  # Spinning Cut
 
 [[edit.cards]]
-id = 0x00CAE76A  # DF/MF · mountain
+id = "c04000550"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda de ferro[C]\\nAo ganhar um bloqueio: press�
 description.ja = "[CPASSIVE01]鉄の守り[C]\\nブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]钢铁守卫[C]\\n拦截成功时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鋼鐵守衛[C]\\n攔截成功時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000550"
+head = "_face/04_GO1/c04000550/c04000550.g4tx"
+hair = "#857C37"
+face = "#F1B67C"
+iris = "#B21643"
+skin = "#F1B67C"

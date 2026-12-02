@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719020"  # Kairo Reaser
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "kairo_reaser"  # Kairo Reaser
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00380 = 20  # Aikido
+who00220 = 30  # Dash Storm
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x8ABFCAFD  # MF/DF · wind
+id = "c11719020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Aikidô de Ginásio[C]\\nPor cada colega «Ilusion
 description.ja = "[CPASSIVE01]体育館の合気道[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]健身房合气道[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]健身房合氣道[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719020"
+head = "_face/11_VICTORY/c11719020/c11719020.g4tx"
+hair = "#3E6D7F"
+face = "#FEDACA"
+iris = "#112257"
+skin = "#FFDACA"

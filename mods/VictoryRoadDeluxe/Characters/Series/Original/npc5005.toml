@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc5005"  # npc5005
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00010 = 20  # Clone Faker
+who00480 = 38  # Field of Force
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0x33A09645  # MF/FW · forest
+id = "npc5005"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

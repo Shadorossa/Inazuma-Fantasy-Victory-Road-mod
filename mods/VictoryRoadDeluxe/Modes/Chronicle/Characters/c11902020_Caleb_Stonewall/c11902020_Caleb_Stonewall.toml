@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_30"  # sheet number 30, head c11902020
+template = "stan_proud"
+row = "c11902020"
+voice = "none"
+
+[add.base_row]
+name_text = 0x8FD0350C
+short_name_text = 0x8FE49580
+upper_name_text = 0x8FD0350C
+model = 0x6A076D0F
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_30_card"
+from = "c05027040"
+rank = 3
+element = "mountain"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11902020"  # face_30
+head = "_face/11_VICTORY/c11902020/c11902020.g4tx"
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"
+zones = { face = "c11902020_face.png", hair = "c11902020_hair.png" }

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007010"  # Bill Phee
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x44E1A25A, level = 19 },                        # Pressure Punch
-  { move = 0xF08DB620, level = 28 },                        # Whirlwind
-  { move = 0xD9E65BBA, level = 42 },                        # Aurora Curtain
-]
+id = "bill_phee"  # Bill Phee
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00090 = 19  # Pressure Punch
+whk00140 = 28  # Whirlwind
+whk00270 = 42  # Aurora Curtain
 
 [[edit.cards]]
-id = 0xAD82F79B  # GK/MF · forest
+id = "c01007010"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda imperturbável[C]\\nPor cada colega «Mural
 description.ja = "[CPASSIVE01]動じない守り[C]\\nピッチ上の「壁」の味方1人につき：\\n獲得テンション[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沉稳守卫[C]\\n场上每有1名「铁壁」的队友：获得的气势[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沉穩守衛[C]\\n場上每有1名「鐵壁」的隊友：獲得的氣勢[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007010"
+head = "_face/01_IE1/c01007010/c01007010.g4tx"
+hair = "#5E8980"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

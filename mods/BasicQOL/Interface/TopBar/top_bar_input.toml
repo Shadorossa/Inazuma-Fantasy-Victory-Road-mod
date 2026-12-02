@@ -1,5 +1,5 @@
 type = "VRFW.Menu.Input"
-# The top bar's rebindable open button, polled by VRFW's 10_top_bar.lua (its mouse click is VRFW's own input).
+# The top bar's rebindable open button, polled by VRFW's 010_top_bar.lua (its mouse click is VRFW's own input).
 schema = 1
 
 [[VRFW.Menu.InputAction]]
@@ -10,3 +10,21 @@ category = "basic"
 label = "basicqol_topbar_open_action"
 pad = "LS"
 keyboard = "N"
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The open button's row in «Configuración de controles» (Interface/TopBar/top_bar_input.toml).
+[[VRFW.Menu.InputAction.embed.add]]
+id = "basicqol_topbar_open_action"
+text.en = "Open shortcuts"
+text.es = "Abrir accesos directos"
+text.fr = "Ouvrir les raccourcis"
+text.de = "Schnellzugriff öffnen"
+text.it = "Apri scorciatoie"
+text.pt = "Abrir atalhos"
+text.ja = "ショートカットを開く"
+text.zh_hans = "打开快捷方式"
+text.zh_hant = "打開快捷方式"

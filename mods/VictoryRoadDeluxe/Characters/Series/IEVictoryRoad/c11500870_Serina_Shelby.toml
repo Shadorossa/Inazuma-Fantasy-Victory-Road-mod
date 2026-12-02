@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500870"  # Serina Shelby
-moves = [
-  { move = 0x422A60B1, level = 13 },                        # Barrier Reef
-  { move = 0x2A96D6AA, level = 20 },                        # Maelstrom the Hand
-  { move = 0x338DE7EB, level = 30 },                        # Mermaid's Veil
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-]
+id = "serina_shelby"  # Serina Shelby
+
+[edit.moves]
+whk00590 = 13  # Barrier Reef
+whk01400 = 20  # Maelstrom the Hand
+whk01410 = 30  # Mermaid's Veil
+whk00200 = 38  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xF47BA831  # GK/FW · wind
+id = "c11500870"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu de sereia[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]人魚のヴェール[C]\\n「ストライカー」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]人鱼面纱[C]\\n所受「射手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]人魚面紗[C]\\n所受「射手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500870"
+head = "_face/11_VICTORY/c11500870/c11500870.g4tx"
+hair = "#285267"
+face = "#F2C5A6"
+iris = "#153D3D"
+skin = "#F2C5A6"

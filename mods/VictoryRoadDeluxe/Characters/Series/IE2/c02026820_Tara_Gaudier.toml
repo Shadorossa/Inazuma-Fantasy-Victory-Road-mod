@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026820"  # Tara Gaudier
-moves = [
-  { move = 0x7EEA4EE9, level = 23 },                        # Blade Attack
-  { move = 0x68982058, level = 41 },                        # Armadillo Circus
-  { move = 0x2C3D95DD, level = 54 },                        # Sleeping Dust
-  { move = 0x3A3634AD, level = 63 },                        # Excalibur
-]
+id = "tara_gaudier"  # Tara Gaudier
+
+[edit.moves]
+whd00210 = 23  # Blade Attack
+who00340 = 41  # Armadillo Circus
+whd00470 = 54  # Sleeping Dust
+whs00970 = 63  # Excalibur
 
 [[edit.cards]]
-id = 0x7B28DB78  # DF/MF · fire
+id = "c02026820"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 190, technique = 193, pressure = 227, physical = 271, intelligence = 270, agility = 211, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça abrasadora[C]\\nPor cada colega de Fogo e
 description.ja = "[CPASSIVE01]灼熱の鎧[C]\\nピッチ上の火属性の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]灼热铠甲[C]\\n场上每有1名火属性的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灼熱鎧甲[C]\\n場上每有1名火屬性的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026820"
+head = "_face/02_IE2/c02026820/c02026820.g4tx"
+hair = "#EE9B0A"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

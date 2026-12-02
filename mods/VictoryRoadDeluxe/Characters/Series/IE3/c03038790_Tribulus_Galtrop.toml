@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038790"  # Tribulus Galtrop
-moves = [
-  { move = 0x4D1E465C, level = 24 },                        # Fake Bomber
-  { move = 0x3C843987, level = 34 },                        # Flurry Dash
-  { move = 0x7EEA4EE9, level = 45 },                        # Blade Attack
-  { move = 0x322F0C40, level = 48 },                        # Spider Web
-]
+id = "tribulus_galtrop"  # Tribulus Galtrop
+
+[edit.moves]
+whd00330 = 24  # Fake Bomber
+who00020 = 34  # Flurry Dash
+whd00210 = 45  # Blade Attack
+whd00060 = 48  # Spider Web
 
 [[edit.cards]]
-id = 0xE84810B9  # DF/MF · mountain
+id = "c03038790"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho da montanha[C]\\nQuando um colega «Fera�
 description.ja = "[CPASSIVE01]山の閂[C]\\n「野獣」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]山之门闩[C]\\n「野兽」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]山之門閂[C]\\n「野獸」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038790"
+head = "_face/03_IE3/c03038790/c03038790.g4tx"
+hair = "#7C6C00"
+face = "#FFE1B1"
+iris = "#DAB836"
+skin = "#FFE1B1"

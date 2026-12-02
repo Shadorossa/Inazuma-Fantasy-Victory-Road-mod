@@ -15,15 +15,17 @@ stem = "ability_learning_board_menu"
 source = "basicqol_cp_board.lua"
 include = { "@CORE@" = "basicqol_cp_core.lua" }
 
-# VictoryRoadDeluxe's skill board: its X action and the move detail's performer faces. The screen is a new script of
+# VictoryRoadDeluxe's skill board: its X action and the move detail's partner row (under the «IA activada» tag, layout
+# partner_row_layout.toml). The screen is a new script of
 # that mod, so the hook names the same fingerprint as its owner's [[hooks]] (graft victoryroaddeluxe_skill_board); without
-# VictoryRoadDeluxe no script matches it and the file never runs. VictoryRoadDeluxe's Techniques/SkillBoard/combo_partners_*.toml (if_mod = "BasicQOL") declare the
+# VictoryRoadDeluxe no script matches it and the file never runs. skill_board_action.toml and skill_board_layers.toml (if_mod = "VictoryRoadDeluxe") declare the
 # action and the layers.
 [[hooks]]
 stem = "victoryroaddeluxe_skill_board_menu"
 source = "basicqol_cp_skill_board.lua"
 require = ["VictoryRoadDeluxe_skill_board_menu_screen"]
 include = { "@CORE@" = "basicqol_cp_core.lua" }
+tables = { "@PARTNER_ROW@" = "partner_row_layout.toml" }
 
 [[hooks]]
 stem = "general_window"

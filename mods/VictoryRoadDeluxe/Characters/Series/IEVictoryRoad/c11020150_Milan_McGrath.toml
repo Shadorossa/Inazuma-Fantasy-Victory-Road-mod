@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020150"  # Milan McGrath
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x7432B8E0, level = 20 },                        # Bahamut Crash
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "milan_mcgrath"  # Milan McGrath
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whs10120 = 20  # Bahamut Crash
+whd00530 = 38  # Perfect Tower
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xE39133EF  # DF/FW · wind
+id = "c11020150"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salto de cavalo[C]\\nCom um adversário de [CPASSI
 description.ja = "[CPASSIVE01]跳び馬[C]\\n[CPASSIVE01]世宇子中[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]跳马[C]\\n场上有[CPASSIVE01]世宇子[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]跳馬[C]\\n場上有[CPASSIVE01]世宇子[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020150"
+head = "_face/11_VICTORY/c11020150/c11020150.g4tx"
+hair = "#29495E"
+face = "#FECCB8"
+iris = "#9DF2AF"
+skin = "#FDCCB8"

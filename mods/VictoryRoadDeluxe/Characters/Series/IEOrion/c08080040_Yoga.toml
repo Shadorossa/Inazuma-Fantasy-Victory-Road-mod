@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080040"  # Yoga
-moves = [
-  { move = 0xC7A9BB3A, level = 13 },                        # Whirlwind Cut
-  { move = 0x695A4A6F, level = 20 },                        # Magic
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-  { move = 0x8C990270, level = 30 },                        # Gunshot
-]
+id = "yoga"  # Yoga
+
+[edit.moves]
+who00180 = 13  # Whirlwind Cut
+who00240 = 20  # Magic
+whs03080 = 30  # Cannonball
+whs01170 = 30  # Gunshot
 
 [[edit.cards]]
-id = 0xE8CA3575  # MF/FW · wind
+id = "c08080040"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 238, technique = 236, pressure = 181, physical = 158, intelligence = 212, agility = 180, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Equilíbrio perfeito[C]\\nTempo de recarga [CPASSI
 description.ja = "[CPASSIVE01]完璧なバランス[C]\\n「アクロバット」の味方全員のリキャスト時間[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]完美平衡[C]\\n所有「杂技型」的队友的冷却时间[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]完美平衡[C]\\n所有「雜技型」的隊友的冷卻時間[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080040"
+head = "_face/08_ORION/c08080040/c08080040.g4tx"
+hair = "#9D871A"
+face = "#FDC7A1"
+iris = "#A2D2A8"
+skin = "#FDC7A1"

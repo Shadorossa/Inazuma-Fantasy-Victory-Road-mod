@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731080"  # Marjorie Piperplume
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "marjorie_piperplume"  # Marjorie Piperplume
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00180 = 20  # Harvest
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xCF2459F8  # DF/MF · forest
+id = "c11731080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bafo na nuca[C]\\nPoder de [CPASSIVE01]drible[C] [
 description.ja = "[CPASSIVE01]背後に迫る息[C]\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]紧逼身后[C]\\n对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]緊逼身後[C]\\n對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731080"
+head = "_face/11_VICTORY/c11731080/c11731080.g4tx"
+hair = "#E7BDA7"
+face = "#FEDACA"
+iris = "#5C4863"
+skin = "#FFDACA"

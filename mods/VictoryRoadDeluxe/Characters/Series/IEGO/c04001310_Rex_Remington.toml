@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001310"  # Rex Remington
 moves = [
-  { move = 0x0DCADC54, level = 8 },                         # Emperor Penguin 7
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
-  { move = 0x4FE09C7A, level = 43 },                        # Acrobatic Keep
+  { move = "whs01480", level = 8 },                         # Emperor Penguin 7
+  { move = "who01020", level = 30 },                        # Black Tide Ride
+  { move = "who00790", level = 38 },                        # Criss-Cross
+  { move = "who00870", level = 43 },                        # Acrobatic Keep
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x50130C60, level = 20 },                        # wks00310
+  { move = "wks00310", level = 20 },                        # wks00310
 ]
 
 [[edit.cards]]
-id = 0xD89739B9  # FW/MF · mountain
+id = "c04001310"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Corvo imperial[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]皇帝の鴉[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]帝王之鸦[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]帝王之鴉[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001310"
+head = "_face/04_GO1/c04001310/c04001310.g4tx"
+hair = "#A1B1B0"
+face = "#F8C89A"
+iris = "#030303"
+skin = "#F8C89A"

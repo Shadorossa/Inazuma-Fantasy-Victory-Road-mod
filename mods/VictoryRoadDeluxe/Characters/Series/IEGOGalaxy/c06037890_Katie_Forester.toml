@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037890"  # Katie Forester
-moves = [
-  { move = 0xD3A09353, level = 1 },                         # Hoopsie-Daisy
-  { move = 0x2C3D95DD, level = 18 },                        # Sleeping Dust
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0xB4488239, level = 45 },                        # Look! UFO
-]
+id = "katie_forester"  # Katie Forester
+
+[edit.moves]
+who01140 = 1  # Hoopsie-Daisy
+whd00470 = 18  # Sleeping Dust
+who00850 = 38  # Athena's Anthem
+who01300 = 45  # Look! UFO
 
 [[edit.cards]]
-id = 0xE94F6875  # MF/DF · forest
+id = "c06037890"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da floresta[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]森のリズム[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之节拍[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之節拍[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037890"
+head = "_face/06_GO3/c06037890/c06037890.g4tx"
+hair = "#754840"
+face = "#FFD2B1"
+iris = "#34332E"
+skin = "#FFD2B1"

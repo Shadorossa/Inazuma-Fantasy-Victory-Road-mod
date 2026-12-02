@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035500"  # Minack Sargo
-moves = [
-  { move = 0xE4849E49, level = 1 },                         # Wild Dunk
-  { move = 0x1C2DC89A, level = 18 },                        # Menace Elbow
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-  { move = 0xE6C22010, level = 45 },                        # Claw de Force
-]
+id = "minack_sargo"  # Minack Sargo
+
+[edit.moves]
+whk01180 = 1  # Wild Dunk
+whk01220 = 18  # Menace Elbow
+whd01310 = 38  # Waterfall
+whk01280 = 45  # Claw de Force
 
 [[edit.cards]]
-id = 0x9A5C88E4  # GK/MF · wind
+id = "c06035500"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 220, technique = 166, pressure = 207, physical = 208, intelligence = 220, agility = 231, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do vento[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]風の守護者[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之守护者[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之守護者[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035500"
+head = "_face/06_GO3/c06035500/c06035500.g4tx"
+hair = "#A19958"
+face = "#C0DBD2"
+iris = "#B7643A"
+skin = "#C0DBD2"

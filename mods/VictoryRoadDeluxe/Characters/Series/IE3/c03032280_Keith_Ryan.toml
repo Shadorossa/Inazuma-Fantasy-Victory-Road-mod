@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032280"  # Keith Ryan
-moves = [
-  { move = 0x18019E0A, level = 1 },                         # Double Grenade
-  { move = 0x4D1E465C, level = 15 },                        # Fake Bomber
-  { move = 0x4CDC2C6B, level = 38 },                        # Shooting Star
-  { move = 0x66F2BE21, level = 52 },                        # Leaping Thunder
-]
+id = "keith_ryan"  # Keith Ryan
+
+[edit.moves]
+whs00540 = 1  # Double Grenade
+whd00330 = 15  # Fake Bomber
+whd00230 = 38  # Shooting Star
+whs00710 = 52  # Leaping Thunder
 
 [[edit.cards]]
-id = 0x98250377  # MF/FW · fire
+id = "c03032280"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 238, technique = 252, pressure = 197, physical = 186, intelligence = 238, agility = 184, freedom = 209 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Granada dupla[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]ダブルグレネード[C]\\n[CPASSIVE01]リトルギガント[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]双重手雷[C]\\n[CPASSIVE01]小巨人[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]雙重手雷[C]\\n[CPASSIVE01]小巨人[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032280"
+head = "_face/03_IE3/c03032280/c03032280.g4tx"
+hair = "#F9775B"
+face = "#B47543"
+iris = ""
+skin = "#B47543"

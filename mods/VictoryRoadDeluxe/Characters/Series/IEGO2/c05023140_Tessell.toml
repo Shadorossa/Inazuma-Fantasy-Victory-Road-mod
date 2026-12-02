@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023140"  # Tessell
-moves = [
-  { move = 0xF94FAAA7, level = 12 },                        # Decoy Deploy
-  { move = 0x5DA7EA06, level = 17 },                        # Boomerang Bluff
-  { move = 0x17110E3B, level = 41 },                        # Jumbo Sandwich
-  { move = 0x9B916289, level = 47 },                        # Jurassic Jaws
-]
+id = "tessell"  # Tessell
+
+[edit.moves]
+who01070 = 12  # Decoy Deploy
+who00760 = 17  # Boomerang Bluff
+whd00850 = 41  # Jumbo Sandwich
+whs01960 = 47  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0xD0DA89CD  # MF/DF · mountain
+id = "c05023140"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lanche traiçoeiro[C]\\nCom um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]油断ならない軽食[C]\\n[CPASSIVE01]ガル[C]の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-20％[C]"
 description.zh_hans = "[CPASSIVE01]暗藏玄机的点心[C]\\n场上有[CPASSIVE01]卡鲁队[C]的队友时：冷却时间[CPASSIVE01]-20%[C]"
 description.zh_hant = "[CPASSIVE01]暗藏玄機的點心[C]\\n場上有[CPASSIVE01]卡魯隊[C]的隊友時：冷卻時間[CPASSIVE01]-20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023140"
+head = "_face/05_GO2/c05023140/c05023140.g4tx"
+hair = "#E2ECEE"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

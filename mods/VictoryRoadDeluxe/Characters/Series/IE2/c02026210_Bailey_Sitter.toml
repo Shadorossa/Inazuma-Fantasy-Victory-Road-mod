@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026210"  # Bailey Sitter
-moves = [
-  { move = 0xB1FBC783, level = 22 },                        # Reflect Buster
-  { move = 0xB3BD79DA, level = 23 },                        # Patriot Shot
-  { move = 0x2A37FC88, level = 44 },                        # Revolution V
-  { move = 0x3F00EDE9, level = 49 },                        # Dash Storm
-]
+id = "bailey_sitter"  # Bailey Sitter
+
+[edit.moves]
+whs00280 = 22  # Reflect Buster
+whs00180 = 23  # Patriot Shot
+whs00560 = 44  # Revolution V
+who00220 = 49  # Dash Storm
 
 [[edit.cards]]
-id = 0x5D920D6D  # FW/MF · wind
+id = "c02026210"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Patada vaporosa[C]\\nSe não estiver a ganhar:\\np
 description.ja = "[CPASSIVE01]湯気の爪撃[C]\\n勝っていない間：[CR]ザ・タイフーン[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]蒸汽爪击[C]\\n未领先时：[CR]海洋飓风[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]蒸汽爪擊[C]\\n未領先時：[CR]海洋颶風[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026210"
+head = "_face/02_IE2/c02026210/c02026210.g4tx"
+hair = "#D3D9DC"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

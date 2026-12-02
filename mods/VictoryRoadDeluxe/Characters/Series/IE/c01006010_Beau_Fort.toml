@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006010"  # Beau Fort
-moves = [
-  { move = 0x19025F83, level = 15 },                        # Quick Draw
-  { move = 0x2B343D01, level = 26 },                        # Cyclone
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0xB7F1AED6, level = 38 },                        # Double Cyclone
-]
+id = "beau_fort"  # Beau Fort
+
+[edit.moves]
+whd00050 = 15  # Quick Draw
+whd00070 = 26  # Cyclone
+who00080 = 30  # Zigzag Spark
+whd00390 = 38  # Double Cyclone
 
 [[edit.cards]]
-id = 0x153E90FE  # DF/MF · wind
+id = "c01006010"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 188, technique = 165, pressure = 248, physical = 207, intelligence = 247, agility = 192, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cerca sólida[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]堅固な柵[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]坚实栅栏[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]堅實柵欄[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006010"
+head = "_face/01_IE1/c01006010/c01006010.g4tx"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#E0B635"
+skin = "#E7B06F"

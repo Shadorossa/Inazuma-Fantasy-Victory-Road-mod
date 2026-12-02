@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002310"  # Escott Aspen
-moves = [
-  { move = 0xB9A6C82E, level = 1 },                         # Triangle ZZ
-  { move = 0xEFFC6FA8, level = 17 },                        # Warhead
-  { move = 0x00A10ABD, level = 60 },                        # Ball Lightning
-  { move = 0xB60E3C60, level = 62 },                        # Plasma Cut
-]
+id = "escott_aspen"  # Escott Aspen
+
+[edit.moves]
+whs01550 = 1  # Triangle ZZ
+whs01530 = 17  # Warhead
+who00800 = 60  # Ball Lightning
+who01000 = 62  # Plasma Cut
 
 [[edit.cards]]
-id = 0xCA229657  # FW/MF · fire
+id = "c04002310"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Triângulo de álamo-tremedor[C]\\nPor cada colega
 description.ja = "[CPASSIVE01]アスペンのトライアングル[C]\\nピッチ上の同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]白杨三角[C]\\n场上每有1名同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]白楊三角[C]\\n場上每有1名同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002310"
+head = "_face/04_GO1/c04002310/c04002310.g4tx"
+hair = "#415759"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

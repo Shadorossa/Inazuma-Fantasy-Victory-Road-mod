@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003420"  # Candido Glow
-moves = [
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0xF626F557, level = 53 },                        # Electric Impedance
-  { move = 0x25276CB9, level = 55 },                        # Solar Surprise
-  { move = 0x7D6E9A87, level = 60 },                        # The Wall
-]
+id = "candido_glow"  # Candido Glow
+
+[edit.moves]
+who00730 = 1  # Hey Presto
+whd01130 = 53  # Electric Impedance
+whd00870 = 55  # Solar Surprise
+whd00010 = 60  # The Wall
 
 [[edit.cards]]
-id = 0x5CFCB474  # DF/MF · forest
+id = "c04003420"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 190, technique = 190, pressure = 269, physical = 236, intelligence = 294, agility = 207, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão ofuscante[C]\\nAo ganhar um bloqueio:\\nag
 description.ja = "[CPASSIVE01]目くらましの閃光[C]\\nブロック成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]致盲闪光[C]\\n拦截成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]致盲閃光[C]\\n攔截成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003420"
+head = "_face/04_GO1/c04003420/c04003420.g4tx"
+hair = "#A16D5E"
+face = "#F1B67B"
+iris = "#0F0901"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036560"  # Iwan Gahana
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0xCD6AEF2D, level = 30 },                        # All-Star
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-  { move = 0x41AEB4DF, level = 44 },                        # Crystal Barrier
-]
+id = "iwan_gahana"  # Iwan Gahana
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk00860 = 30  # All-Star
+whd00300 = 38  # Gravitation
+whk00790 = 44  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xDEB3808C  # GK/MF · fire
+id = "c06036560"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 203, technique = 192, pressure = 205, physical = 201, intelligence = 203, agility = 228, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de campeão[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]王者の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]冠军反应[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍反應[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036560"
+head = "_face/06_GO3/c06036560/c06036560.g4tx"
+hair = "#FFEBEC"
+face = "#E7E7E7"
+iris = "#32719C"
+skin = "#E7E7E7"

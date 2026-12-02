@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024090"  # Terracotta Warrior 9
-moves = [
-  { move = 0x4E22F64D, level = 5 },                         # Transporter Device
-  { move = 0xF626F557, level = 16 },                        # Electric Impedance
-  { move = 0x016DEA27, level = 35 },                        # Accelerator Gears
-  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
-]
+id = "terracotta_warrior_9"  # Terracotta Warrior 9
+
+[edit.moves]
+who00970 = 5  # Transporter Device
+whd01130 = 16  # Electric Impedance
+whs02090 = 35  # Accelerator Gears
+who00790 = 38  # Criss-Cross
 
 [[edit.cards]]
-id = 0xF961A50E  # MF/FW · fire
+id = "c05024090"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 251, technique = 246, pressure = 166, physical = 197, intelligence = 203, agility = 211, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Brasa do primeiro imperador[C]\\nSe estiver a perd
 description.ja = "[CPASSIVE01]始皇帝の燠火[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]始皇余烬[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]始皇餘燼[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024090"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

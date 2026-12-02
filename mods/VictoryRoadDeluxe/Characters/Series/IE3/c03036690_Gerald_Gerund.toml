@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036690"  # Gerald Gerund
-moves = [
-  { move = 0x8C382852, level = 3 },                         # God Hand
-  { move = 0xF08DB620, level = 21 },                        # Whirlwind
-  { move = 0x8FBCFC3C, level = 48 },                        # Blazing Knuckle
-  { move = 0xBD8A9EBE, level = 65 },                        # Infinite Wall
-]
+id = "gerald_gerund"  # Gerald Gerund
+
+[edit.moves]
+whk00010 = 3  # God Hand
+whk00140 = 21  # Whirlwind
+whk00210 = 48  # Blazing Knuckle
+whk00230 = 65  # Infinite Wall
 
 [[edit.cards]]
-id = 0x09550DBD  # GK/MF · mountain
+id = "c03036690"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 105, control = 215, technique = 157, pressure = 225, physical = 267, intelligence = 217, agility = 244, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pressão do líder da montanha[C]\\nSe estiver a g
 description.ja = "[CPASSIVE01]山の統率の圧[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之领袖压迫[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之領袖壓迫[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036690"
+head = "_face/03_IE3/c03036690/c03036690.g4tx"
+hair = "#5E6D73"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

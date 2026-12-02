@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029150"  # Argento Salvage
-moves = [
-  { move = 0x7EEA4EE9, level = 18 },                        # Blade Attack
-  { move = 0x4031A7F5, level = 28 },                        # Mole Fake
-  { move = 0xDD365E15, level = 37 },                        # Mole Shuffle
-  { move = 0x4CDC2C6B, level = 45 },                        # Shooting Star
-]
+id = "argento_salvage"  # Argento Salvage
+
+[edit.moves]
+whd00210 = 18  # Blade Attack
+who00170 = 28  # Mole Fake
+who00390 = 37  # Mole Shuffle
+whd00230 = 45  # Shooting Star
 
 [[edit.cards]]
-id = 0x63DB6666  # DF/MF · fire
+id = "c02029150"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 190, technique = 190, pressure = 227, physical = 254, intelligence = 266, agility = 203, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira abrasadora[C]\\nAo ganhar um bloqueio: 
 description.ja = "[CPASSIVE01]灼熱の塹壕[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]灼热战壕[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]灼熱戰壕[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029150"
+head = "_face/02_IE2/c02029150/c02029150.g4tx"
+hair = "#6B537F"
+face = ""
+iris = ""
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028970"  # Verne Spring
-moves = [
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0xB4B4D106, level = 40 },                        # Dragon Cannon
-  { move = 0x00D8C57C, level = 70 },                        # Fireball Storm
-  { move = 0xEAB3792D, level = 70 },                        # Grand Fire
-]
+id = "verne_spring"  # Verne Spring
+
+[edit.moves]
+whs00060 = 1  # Dragon Crash
+whs00580 = 40  # Dragon Cannon
+whs00450 = 70  # Fireball Storm
+whs01230 = 70  # Grand Fire
 
 [[edit.cards]]
-id = 0xE7423239  # MF/FW · fire
+id = "c02028970"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Primavera magnífica[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]華麗なる春[C]\\nピッチ上の[CPASSIVE01]華麗なる四人[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]华丽之春[C]\\n场上每有1名[CPASSIVE01]华丽四人组[C]的队友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]華麗之春[C]\\n場上每有1名[CPASSIVE01]華麗四人組[C]的隊友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028970"
+head = "_face/02_IE2/c02028970/c02028970.g4tx"
+hair = "#EFD99F"
+face = "#F0B57A"
+iris = "#376B5A"
+skin = "#F0B57A"

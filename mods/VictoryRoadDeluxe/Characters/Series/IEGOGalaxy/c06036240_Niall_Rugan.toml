@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036240"  # Niall Rugan
-moves = [
-  { move = 0xD8794890, level = 17 },                        # Kangaroo Kick
-  { move = 0x650FA58E, level = 27 },                        # Spin Out
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-  { move = 0x87BC8A8C, level = 43 },                        # Hydro Flow
-]
+id = "niall_rugan"  # Niall Rugan
+
+[edit.moves]
+who00490 = 17  # Kangaroo Kick
+who00940 = 27  # Spin Out
+who00950 = 38  # Tornado Tunnel
+who01220 = 43  # Hydro Flow
 
 [[edit.cards]]
-id = 0xE9CAF48B  # MF/DF · wind
+id = "c06036240"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do vento[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]風のリズム[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之节拍[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之節拍[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036240"
+head = "_face/06_GO3/c06036240/c06036240.g4tx"
+hair = "#2E90AD"
+face = "#B7DCE5"
+iris = ""
+skin = "#B7DCE5"

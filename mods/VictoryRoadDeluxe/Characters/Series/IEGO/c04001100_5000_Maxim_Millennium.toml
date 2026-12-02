@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001100_5000"  # Maxim Millennium
-moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x5DA7EA06, level = 27 },                        # Boomerang Bluff
-  { move = 0x15138722, level = 56 },                        # Will-o'-the-Wisp Shot
-  { move = 0x035C1112, level = 56 },                        # Gungnir
-]
+
+[edit.moves]
+whs01510 = 1  # Bouncing Bomb
+who00760 = 27  # Boomerang Bluff
+whs01590 = 56  # Will-o'-the-Wisp Shot
+whs00650 = 56  # Gungnir
 
 [[edit.cards]]
-id = 0xA37B74BE  # FW/MF · forest
+id = "c04001100_5000"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 269, technique = 336, pressure = 173, physical = 185, intelligence = 200, agility = 127, freedom = 221 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001100_5000"
+head = "_face/04_GO1/c04001100/c04001100.g4tx"
+hair = "#9D4754"
+face = "#F0CFB0"
+iris = "#743C6B"
+skin = "#F0CFB0"

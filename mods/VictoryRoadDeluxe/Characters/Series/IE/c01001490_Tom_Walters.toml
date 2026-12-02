@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001490"  # Tom Walters
-moves = [
-  { move = 0x0455B9CE, level = 1 },                         # Run Ball Run
-  { move = 0x259F08C6, level = 1 },                         # Whirlwind Twister
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0xD8794890, level = 48 },                        # Kangaroo Kick
-]
+id = "tom_walters"  # Tom Walters
+
+[edit.moves]
+whs00250 = 1  # Run Ball Run
+who00030 = 1  # Whirlwind Twister
+whs00300 = 30  # Shine Drive
+who00490 = 48  # Kangaroo Kick
 
 [[edit.cards]]
-id = 0x47398A93  # MF/FW · mountain
+id = "c01001490"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 215, technique = 208, pressure = 236, physical = 190, intelligence = 238, agility = 203, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Capataz[C]\\nSe estiver a ganhar:\\npoder de [CPAS
 description.ja = "[CPASSIVE01]現場監督[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]工头[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]工頭[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001490"
+head = "_face/01_IE1/c01001490/c01001490.g4tx"
+hair = "#898987"
+face = "#E7B06F"
+iris = ""
+skin = "#E9B06C"

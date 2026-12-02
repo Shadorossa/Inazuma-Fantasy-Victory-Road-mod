@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024100"  # Terracotta Warrior 10
-moves = [
-  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
-  { move = 0x585098FC, level = 15 },                        # Slice and Dice
-  { move = 0x016DEA27, level = 38 },                        # Accelerator Gears
-  { move = 0xB60E3C60, level = 48 },                        # Plasma Cut
-]
+id = "terracotta_warrior_10"  # Terracotta Warrior 10
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+whd00820 = 15  # Slice and Dice
+whs02090 = 38  # Accelerator Gears
+who01000 = 48  # Plasma Cut
 
 [[edit.cards]]
-id = 0x29617470  # MF/DF · fire
+id = "c05024100"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 262, technique = 236, pressure = 157, physical = 204, intelligence = 208, agility = 200, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Marcha do arsenal[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]武器庫の行進[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]军械库行军[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]軍械庫行軍[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024100"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

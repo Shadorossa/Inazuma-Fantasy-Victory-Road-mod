@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005940"  # Joe Rassock
-moves = [
-  { move = 0xC2BBD4A2, level = 10 },                        # Wild Claw
-  { move = 0xF14FDC17, level = 15 },                        # Shot Pocket
-  { move = 0x8FBCFC3C, level = 33 },                        # Blazing Knuckle
-  { move = 0x9765A74A, level = 62 },                        # Beast Fang
-]
+id = "joe_rassock"  # Joe Rassock
+
+[edit.moves]
+whk00160 = 10  # Wild Claw
+whk00040 = 15  # Shot Pocket
+whk00210 = 33  # Blazing Knuckle
+whk00300 = 62  # Beast Fang
 
 [[edit.cards]]
-id = 0x752DF0DA  # GK/FW · wind
+id = "c01005940"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira atenta[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]油断なき防壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]警觉屏障[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]警覺屏障[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005940"
+head = "_face/01_IE1/c01005940/c01005940.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

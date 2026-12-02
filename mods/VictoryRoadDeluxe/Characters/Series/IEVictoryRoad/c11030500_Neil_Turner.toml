@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11030500"  # Neil Turner
 birthday = { month = 11, day = 20 }
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xF26A225B, level = 20 },                        # RC Shot
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs01320 = 20  # RC Shot
+whs00270 = 30  # Utter Gutsiness Bat
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xA48F46C6  # FW/MF · fire
+id = "c11030500"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Tornado de fogo gelado[C]\\nQuando um colega «Gol
 description.ja = "[CPASSIVE01]氷炎の竜巻[C]\\n「ストライカー」の火属性の味方がボール保持中：\\nキック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冰焰龙卷[C]\\n「射手」的火属性的队友持球时：踢力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冰焰龍捲[C]\\n「射手」的火屬性的隊友持球時：踢力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030500"
+head = "_face/11_VICTORY/c11030500/c11030500.g4tx"
+hair = "#D18A81"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

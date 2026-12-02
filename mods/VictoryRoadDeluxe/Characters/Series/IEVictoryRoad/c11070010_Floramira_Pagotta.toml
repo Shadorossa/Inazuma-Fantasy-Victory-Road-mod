@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070010"  # Floramira Pagotta
-moves = [
-  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x7C6D5B0E, level = 30 },                        # Astro Break
-]
+id = "floramira_pagotta"  # Floramira Pagotta
+
+[edit.moves]
+who10070 = 13  # Ghoulish Glare
+whd00150 = 20  # Ghost Pull
+whd00840 = 30  # Spatial Portal
+whs00500 = 30  # Astro Break
 
 [[edit.cards]]
-id = 0x4EDF13AC  # MF/FW · wind
+id = "c11070010"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 244, technique = 273, pressure = 198, physical = 200, intelligence = 240, agility = 176, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Uivo da crista[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]尾根の遠吠え[C]\\nピッチ上の[CPASSIVE01]京前嵐山中[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山脊长嚎[C]\\n场上每有1名[CPASSIVE01]京前岚山[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山脊長嚎[C]\\n場上每有1名[CPASSIVE01]京前嵐山中學[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070010"
+head = "_face/11_VICTORY/c11070010/c11070010.g4tx"
+hair = "#3D3343"
+face = "#FEDACA"
+iris = "#625D63"
+skin = "#FBD8CC"

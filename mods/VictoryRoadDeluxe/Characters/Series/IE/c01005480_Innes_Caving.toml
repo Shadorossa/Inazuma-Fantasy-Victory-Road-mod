@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005480"  # Innes Caving
-moves = [
-  { move = 0xA7157B91, level = 10 },                        # Power Shield
-  { move = 0xEF5D458A, level = 13 },                        # Burnout
-  { move = 0xEBD03938, level = 38 },                        # Utter Gutsiness Catch
-  { move = 0xA6D711A6, level = 65 },                        # Full Power Shield
-]
+id = "innes_caving"  # Innes Caving
+
+[edit.moves]
+whk00020 = 10  # Power Shield
+whk00450 = 13  # Burnout
+whk00250 = 38  # Utter Gutsiness Catch
+whk00120 = 65  # Full Power Shield
 
 [[edit.cards]]
-id = 0xD1402C85  # GK/MF · fire
+id = "c01005480"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 212, technique = 184, pressure = 220, physical = 204, intelligence = 197, agility = 216, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte sólido[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]堅牢な砦[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚实堡垒[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅實堡壘[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005480"
+head = "_face/01_IE1/c01005480/c01005480.g4tx"
+hair = "#D1B866"
+face = "#E9B373"
+iris = "#000000"
+skin = "#E9B373"

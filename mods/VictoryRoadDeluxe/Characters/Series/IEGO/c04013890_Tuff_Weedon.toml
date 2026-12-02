@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013890"  # Tuff Weedon
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xDD0BA694, level = 53 },                        # Okehazama Ravine
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-]
+id = "tuff_weedon"  # Tuff Weedon
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+whd00810 = 30  # Pancake Defence
+whd01100 = 53  # Okehazama Ravine
+who00020 = 62  # Flurry Dash
 
 [[edit.cards]]
-id = 0x8B72BD6B  # DF/MF · forest
+id = "c04013890"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013890"
+head = "_face/04_GO1/c04013890/c04013890.g4tx"
+hair = "#99DBA9"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

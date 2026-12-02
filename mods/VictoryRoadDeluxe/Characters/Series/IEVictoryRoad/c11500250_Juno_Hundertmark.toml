@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500250"  # Juno Hundertmark
-moves = [
-  { move = 0x3A3634AD, level = 1 },                         # Excalibur
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+
+[edit.moves]
+whs00970 = 1  # Excalibur
+whd00280 = 20  # The Tower
+whd00120 = 30  # Hurricane Arrows
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xCBDA4F65  # DF/GK · wind
+id = "c11500250"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Torre Econômica[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]省エネの塔[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]节能之塔[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]節能之塔[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500250"
+head = "_face/11_VICTORY/c11500250/c11500250.g4tx"
+hair = "#B5C9C5"
+face = "#FFDCC9"
+iris = "#58504E"
+skin = "#FFDCC9"

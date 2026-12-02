@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000950"  # Clive Mooney
-moves = [
-  { move = 0xB3BD79DA, level = 1 },                         # Patriot Shot
-  { move = 0x5643C944, level = 24 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 36 },                        # Foul Offence
-  { move = 0x5506B694, level = 48 },                        # Utter Gutsiness Club
-]
+
+[edit.moves]
+whs00180 = 1  # Patriot Shot
+whd00020 = 24  # Killer Slide
+who00210 = 36  # Foul Offence
+whs00630 = 48  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0x5BE831A9  # FW/MF · fire
+id = "c01000950"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lançadeira[C]\\nCom um colega com [CR]Chute Patri
 description.ja = "[CPASSIVE01]シャトル[C]\\n[CR]パトリオットシュート[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]穿梭机[C]\\n场上有持有[CR]爱国者飞弹射门[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]穿梭機[C]\\n場上有持有[CR]愛國者飛彈射門[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000950"
+head = "_face/01_IE1/c01000950/c01000950.g4tx"
+hair = "#727238"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

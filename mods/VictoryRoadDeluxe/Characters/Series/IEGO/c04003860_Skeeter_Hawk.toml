@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003860"  # Skeeter Hawk
-moves = [
-  { move = 0xEF3DC416, level = 13 },                        # Skytree Hop
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0x6A66FA7E, level = 37 },                        # Killer Whale
-  { move = 0x6ADE9E01, level = 52 },                        # Illusory Ball
-]
+id = "skeeter_hawk"  # Skeeter Hawk
+
+[edit.moves]
+whd01120 = 13  # Skytree Hop
+whd00780 = 35  # Cyclone Sprint
+whd00800 = 37  # Killer Whale
+who00040 = 52  # Illusory Ball
 
 [[edit.cards]]
-id = 0x318A8814  # MF/DF · wind
+id = "c04003860"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voo rasante[C]\\nAo fazer um sprint:\\npoder de [C
 description.ja = "[CPASSIVE01]低空飛行[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]低空飞行[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]低空飛行[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003860"
+head = "_face/04_GO1/c04003860/c04003860.g4tx"
+hair = "#CF6B1F"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

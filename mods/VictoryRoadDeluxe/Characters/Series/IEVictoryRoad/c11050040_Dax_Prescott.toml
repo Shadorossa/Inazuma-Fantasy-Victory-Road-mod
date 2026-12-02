@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050040"  # Dax Prescott
-moves = [
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-  { move = 0x836E6360, level = 48 },                        # Stillness Drip
-]
+id = "dax_prescott"  # Dax Prescott
+
+[edit.moves]
+whk00760 = 13  # Combustion Catch
+whk00150 = 20  # Rocket Kobushi
+whk00880 = 38  # Capable Hands
+whk10030 = 48  # Stillness Drip
 
 [[edit.cards]]
-id = 0x4968B489  # GK/FW · wind
+id = "c11050040"  # GK/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 200, technique = 180, pressure = 242, physical = 247, intelligence = 225, agility = 252, freedom = 215 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contra as cordas, todos[C]\\nSe estiver a perder: 
 description.ja = "[CPASSIVE01]追い詰められても皆で[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]身陷绝境齐心协力[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]身陷絕境齊心協力[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050040"
+head = "_face/11_VICTORY/c11050040/c11050040.g4tx"
+hair = "#333733"
+face = "#FFBF99"
+iris = "#8E8FC7"
+skin = "#FFBF99"

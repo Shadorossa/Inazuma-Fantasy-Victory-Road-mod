@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038200"  # Orion Tearing
-moves = [
-  { move = 0x35E70F22, level = 6 },                         # Grenade Shot
-  { move = 0x33ED6677, level = 23 },                        # Doppelganger
-  { move = 0x49529150, level = 40 },                        # Snake Shot
-  { move = 0x121A2FFE, level = 53 },                        # Mirage Shot
-]
+id = "orion_tearing"  # Orion Tearing
+
+[edit.moves]
+whs00070 = 6  # Grenade Shot
+whd00160 = 23  # Doppelganger
+whs00120 = 40  # Snake Shot
+whs01190 = 53  # Mirage Shot
 
 [[edit.cards]]
-id = 0x3F41691B  # FW/DF · mountain
+id = "c03038200"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Miragem da rocha[C]\\nQuando um colega «Cérebro�
 description.ja = "[CPASSIVE01]岩の蜃気楼[C]\\n「頭脳派」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]岩石之海市蜃楼[C]\\n「智将」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]岩石之海市蜃樓[C]\\n「智將」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038200"
+head = "_face/03_IE3/c03038200/c03038200.g4tx"
+hair = "#FFD200"
+face = "#FABC71"
+iris = "#412B2B"
+skin = "#FABC71"

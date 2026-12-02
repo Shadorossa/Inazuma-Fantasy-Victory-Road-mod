@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110100"  # Elara Silvane
-moves = [
-  { move = 0xB5B7108F, level = 13 },                        # Shadow Stitch
-  { move = 0x530CDFC1, level = 20 },                        # Mystifying Mist
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
-]
+id = "elara_silvane"  # Elara Silvane
+
+[edit.moves]
+whd00090 = 13  # Shadow Stitch
+whd00720 = 20  # Mystifying Mist
+who00250 = 30  # Deceptor Dribble
+whd00840 = 38  # Spatial Portal
 
 [[edit.cards]]
-id = 0x121A6EDF  # DF/GK · fire
+id = "c11110100"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 178, technique = 182, pressure = 236, physical = 274, intelligence = 254, agility = 207, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bordado de sombras[C]\\nPor cada colega «Ilusioni
 description.ja = "[CPASSIVE01]影の刺繍[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影刺绣[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影刺繡[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110100"
+head = "_face/11_VICTORY/c11110100/c11110100.g4tx"
+hair = "#656364"
+face = "#FEE0D6"
+iris = ""
+skin = "#FEE0D6"

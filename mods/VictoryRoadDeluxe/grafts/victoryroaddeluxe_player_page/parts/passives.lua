@@ -4,7 +4,8 @@
 -- Event-driven: every row instance is painted (VRFW.paint) at its setup and painted again when the page, the sub-page,
 -- an editor's focused row or the game's fill of the row (UpdatePassiveLayer) changes. The sub-page key is the R3 row of
 -- the screen that shows the plate (retail CMD_FUNC6 -> CMD_FUNCTION, VictoryRoadDeluxe.PLATE_KEY_R3), relayed to this
--- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here.
+-- script by VictoryRoadDeluxe.on_plate_key (pointer_listen.lua): no key is polled here. While an editor focuses a row it
+-- owns the input: it asks VRFW.player_pages.next_row_page for the row of the next sub-page and focuses it.
   local G = VictoryRoadDeluxe.player_page   -- the page table of the block this piece joins
   G.PR = @crc:soccer11_20_formation_team_passive@
   G.PR_PLATE, G.PR_OL = 3143733656 --[[_passive_base01]], {2061463723, 3822461201}   -- the strip plate and its outlines
@@ -239,6 +240,17 @@
     return true
   end
 
+  -- For an editor that focuses a row (VRFW.player_pages.next_row_page): the first row of the sub-page after the one
+  -- that holds `row`, nil for a card with one sub-page. The editor focuses it and the page follows the focus.
+  function G.next_passive_page_row(row)
+    if not G.prShown or not G.passive_paged() then
+      return nil
+    end
+    local pages = G.passive_pages()
+    local n = G.passive_sub_page_of(row) or G.psub
+    return pages[(n + 1) % #pages + 1][1]
+  end
+
   -- The sub-page dots: instances 2 and up of the page dots copy, one per sub-page of the card, the shown one lit; none
   -- for a card with one sub-page.
   function G.passive_dots(on)
@@ -320,6 +332,7 @@
       end)
       VictoryRoadDeluxe.on_plate_key(G.PR_OWNER, VictoryRoadDeluxe.PLATE_KEY_R3, G.passive_sub_page_key)
       VRFW.player_pages.on_row_focus(G.PASSIVES_TYPE, G.PR_OWNER, G.passive_refresh)
+      VRFW.player_pages.on_next_row_page(G.PASSIVES_TYPE, G.PR_OWNER, G.next_passive_page_row)
     end)
     -- The game's fill of a row puts its own boxes and build mark back: the row is painted again after it.
     VRFW.host.on(G.H.name, "UpdatePassiveLayer", { id = "VictoryRoadDeluxe.player_page_passive_rows", phase = "around",

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005640"  # Theo Broma
-moves = [
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x7A67325B, level = 21 },                        # Flame Dance
-  { move = 0x6ADE9E01, level = 34 },                        # Illusory Ball
-  { move = 0x2A37FC88, level = 69 },                        # Revolution V
-]
+id = "theo_broma"  # Theo Broma
+
+[edit.moves]
+whd00030 = 8  # Coil Turn
+whd00410 = 21  # Flame Dance
+who00040 = 34  # Illusory Ball
+whs00560 = 69  # Revolution V
 
 [[edit.cards]]
-id = 0x7E71B7E7  # DF/MF · fire
+id = "c01005640"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça tenaz[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]粘り強い鎧[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]顽强铠甲[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]頑強鎧甲[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005640"
+head = "_face/01_IE1/c01005640/c01005640.g4tx"
+hair = "#D1B223"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

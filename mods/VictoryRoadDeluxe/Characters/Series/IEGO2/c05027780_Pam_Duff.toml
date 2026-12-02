@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027780"  # Pam Duff
-moves = [
-  { move = 0x822B79EA, level = 2 },                         # Somersault Stamp
-  { move = 0x58B5859E, level = 16 },                        # Whip Crack
-  { move = 0xC13F00CC, level = 26 },                        # Flower Power
-  { move = 0xF2CB0879, level = 44 },                        # Mugen the Hand
-]
+id = "pam_duff"  # Pam Duff
+
+[edit.moves]
+whk00810 = 2  # Somersault Stamp
+whk00780 = 16  # Whip Crack
+whk00360 = 26  # Flower Power
+whk00240 = 44  # Mugen the Hand
 
 [[edit.cards]]
-id = 0xF7802D24  # GK/MF · wind
+id = "c05027780"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 227, technique = 134, pressure = 228, physical = 209, intelligence = 225, agility = 230, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha adiantada II[C]\\nNo seu meio-campo: pressã
 description.ja = "[CPASSIVE01]高いライン II[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]高位防线 II[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]高位防線 II[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027780"
+head = "_face/05_GO2/c05027780/c05027780.g4tx"
+hair = "#C9A5A5"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B1"

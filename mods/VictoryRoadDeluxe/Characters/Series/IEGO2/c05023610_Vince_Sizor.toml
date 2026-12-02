@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023610"  # Vince Sizor
 moves = [
-  { move = 0x9AF2229C, level = 1 },                         # Gravity Point
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0xFC5DC53F, level = 65 },                        # Double God Hand
-  { move = 0xDCC9CCA3, level = 75 },                        # Tesla Coil
+  { move = "whk00900", level = 1 },                         # Gravity Point
+  { move = "whk00500", level = 38 },                        # Dimensional Hand
+  { move = "whk01090", level = 65 },                        # Double God Hand
+  { move = "whd01000", level = 75 },                        # Tesla Coil
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF1157066, level = 43 },                        # wkk00260
+  { move = "wkk00260", level = 43 },                        # wkk00260
 ]
 
 [[edit.cards]]
-id = 0xA8E26B0D  # GK/DF · forest
+id = "c05023610"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 209, technique = 238, pressure = 258, physical = 151, intelligence = 257, agility = 278, freedom = 217 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Gravidade da tumba[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]墓の重力[C]\\nピッチ上の[CPASSIVE01]ヴァンプティム[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]墓穴引力[C]\\n场上每有1名[CPASSIVE01]血色夜影[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]墓穴引力[C]\\n場上每有1名[CPASSIVE01]血色夜影[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023610"
+head = "_face/05_GO2/c05023610/c05023610.g4tx"
+hair = "#8F9092"
+face = "#B98D6B"
+iris = "#ECECA6"
+skin = "#B98D6B"

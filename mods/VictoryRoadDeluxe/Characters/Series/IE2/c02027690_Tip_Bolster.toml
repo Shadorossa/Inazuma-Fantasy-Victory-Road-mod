@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027690"  # Tip Bolster
-moves = [
-  { move = 0xDEB28A7B, level = 14 },                        # Monkey Turn
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-  { move = 0x2DFFFFEA, level = 58 },                        # Ground Quake
-]
+id = "tip_bolster"  # Tip Bolster
+
+[edit.moves]
+who00190 = 14  # Monkey Turn
+whd00040 = 30  # Earthquake
+who00170 = 38  # Mole Fake
+whd00570 = 58  # Ground Quake
 
 [[edit.cards]]
-id = 0x2AFE48DC  # DF/MF · fire
+id = "c02027690"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia da bancada[C]\\nTempo de recarga [CPASSIV
 description.ja = "[CPASSIVE01]スタンドの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]看台的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]看台的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027690"
+head = "_face/02_IE2/c02027690/c02027690.g4tx"
+hair = "#B3732C"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

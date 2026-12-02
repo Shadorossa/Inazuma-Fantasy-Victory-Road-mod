@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039180"  # Cedric Blossom
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0x8B90AAAC, level = 24 },                        # Fortissimo
-  { move = 0xADAFE047, level = 30 },                        # Dual Strike
-  { move = 0xD6649385, level = 34 },                        # Tusk Force
-]
+id = "cedric_blossom"  # Cedric Blossom
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whs01570 = 24  # Fortissimo
+whs00590 = 30  # Dual Strike
+whs02500 = 34  # Tusk Force
 
 [[edit.cards]]
-id = 0x1F5A1588  # FW/MF · forest
+id = "c06039180"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 254, technique = 224, pressure = 223, physical = 212, intelligence = 225, agility = 188, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trajetória ótima[C]\\nQuando um colega «Cérebr
 description.ja = "[CPASSIVE01]最適軌道[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最佳轨迹[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最佳軌跡[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039180"
+head = "_face/06_GO3/c06039180/c06039180.g4tx"
+hair = "#BF838B"
+face = "#FECA88"
+iris = "#71B1BA"
+skin = "#FFCA88"

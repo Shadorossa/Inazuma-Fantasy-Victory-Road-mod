@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004800"  # Romeo Montague
-moves = [
-  { move = 0xD824318D, level = 6 },                         # Swan Dive
-  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
-  { move = 0xC0FD6AFB, level = 18 },                        # Fireball Head
-  { move = 0xEBD03938, level = 55 },                        # Utter Gutsiness Catch
-]
+id = "romeo_montague"  # Romeo Montague
+
+[edit.moves]
+whk00370 = 6  # Swan Dive
+whk00110 = 14  # Toughness Block
+whk00260 = 18  # Fireball Head
+whk00250 = 55  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0xA83F388C  # GK/MF · fire
+id = "c01004800"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça atenta[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]油断なき鎧[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]警觉铠甲[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]警覺鎧甲[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004800"
+head = "_face/01_IE1/c01004800/c01004800.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

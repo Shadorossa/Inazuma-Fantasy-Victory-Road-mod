@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150100"  # Garci Stormdale
-moves = [
-  { move = 0x8C382852, level = 13 },                        # God Hand
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0xEE9F2FBD, level = 30 },                        # God Catch
-  { move = 0xFC5DC53F, level = 30 },                        # Double God Hand
-]
+id = "garci_stormdale"  # Garci Stormdale
+
+[edit.moves]
+whk00010 = 13  # God Hand
+whk00170 = 20  # Gigant Wall
+whk00550 = 30  # God Catch
+whk01090 = 30  # Double God Hand
 
 [[edit.cards]]
-id = 0xE79AC81F  # GK/DF · mountain
+id = "c11150100"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 201, technique = 194, pressure = 242, physical = 266, intelligence = 238, agility = 244, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Defender o marcador[C]\\nSe estiver a ganhar:\\npo
 description.ja = "[CPASSIVE01]スコアを守れ[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]守住比分[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]守住比分[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150100"
+head = "_face/11_VICTORY/c11150100/c11150100.g4tx"
+hair = "#173945"
+face = "#D3A898"
+iris = "#8B9266"
+skin = "#D3A898"

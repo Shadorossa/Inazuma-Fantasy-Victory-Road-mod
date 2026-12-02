@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002260"  # River Willows
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x650FA58E, level = 2 },                         # Spin Out
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0xCB79C825, level = 61 },                        # In-Line Stampede
-]
+id = "river_willows"  # River Willows
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+who00940 = 2  # Spin Out
+whs01130 = 20  # Megalodon
+who01050 = 61  # In-Line Stampede
 
 [[edit.cards]]
-id = 0x84A16AA7  # MF/FW · wind
+id = "c04002260"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Correnteza do rio[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]川の流れ[C]\\n[CPASSIVE01]木戸川清修中[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]河流[C]\\n所有[CPASSIVE01]木户川清修[C]的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]河流[C]\\n所有[CPASSIVE01]木戶川清修[C]的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002260"
+head = "_face/04_GO1/c04002260/c04002260.g4tx"
+hair = "#E5D176"
+face = "#F1B67C"
+iris = "#8B7A76"
+skin = "#F1B67C"

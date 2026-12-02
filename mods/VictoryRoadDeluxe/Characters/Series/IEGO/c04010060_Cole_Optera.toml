@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010060"  # Cole Optera
-moves = [
-  { move = 0xE196F1D1, level = 8 },                         # Burning Bomb
-  { move = 0xCF7FA2C4, level = 19 },                        # Gold Rush
-  { move = 0xD8794890, level = 34 },                        # Kangaroo Kick
-  { move = 0x6A66FA7E, level = 40 },                        # Killer Whale
-]
+id = "cole_optera"  # Cole Optera
+
+[edit.moves]
+who01160 = 8  # Burning Bomb
+whs02510 = 19  # Gold Rush
+who00490 = 34  # Kangaroo Kick
+whd00800 = 40  # Killer Whale
 
 [[edit.cards]]
-id = 0x104C5FF2  # FW/MF · mountain
+id = "c04010060"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010060"
+head = "_face/04_GO1/c04010060/c04010060.g4tx"
+hair = "#7C1A10"
+face = "#E4A363"
+iris = "#010101"
+skin = "#E4A363"

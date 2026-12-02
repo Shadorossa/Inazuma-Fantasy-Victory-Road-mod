@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005020"  # Dave Altair
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x259F08C6, level = 18 },                        # Whirlwind Twister
-  { move = 0xB7F1AED6, level = 33 },                        # Double Cyclone
-  { move = 0x8EDFBC29, level = 70 },                        # Double Jaw
-]
+id = "dave_altair"  # Dave Altair
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00030 = 18  # Whirlwind Twister
+whd00390 = 33  # Double Cyclone
+whs01270 = 70  # Double Jaw
 
 [[edit.cards]]
-id = 0x2CA66CD3  # FW/MF · wind
+id = "c01005020"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 244, technique = 221, pressure = 189, physical = 205, intelligence = 197, agility = 186, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar audaz[C]\\nPor cada colega «Goleador» em c
 description.ja = "[CPASSIVE01]大胆な眼差し[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大胆目光[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大膽目光[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005020"
+head = "_face/01_IE1/c01005020/c01005020.g4tx"
+hair = "#D3B962"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

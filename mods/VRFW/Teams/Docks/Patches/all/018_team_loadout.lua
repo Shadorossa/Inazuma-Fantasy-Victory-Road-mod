@@ -1,0 +1,1337 @@
+-- Internal:
+-- lua_patch.scope: used
+-- Team loadouts: each team keeps what its players carry; the team made active gets its own values back (docs/framework/team-loadout.md).
+if VRFW.team_loadout == nil then
+  local TL = { fields = {}, source = nil }
+  --- Advanced: State of the team loadout fields and their source.
+  VRFW.team_loadout = TL
+
+  local C = {
+    STATE = VRFW.commands.VRFW_TEAM_LOADOUT_STATE,
+    MEMBERS = VRFW.commands.VRFW_TEAM_LOADOUT_MEMBERS,
+    ACTIVATE = VRFW.commands.VRFW_TEAM_LOADOUT_ACTIVATE,
+    GET = VRFW.commands.VRFW_TEAM_LOADOUT_GET,
+    PUT = VRFW.commands.VRFW_TEAM_LOADOUT_PUT,
+    DROP = VRFW.commands.VRFW_TEAM_LOADOUT_DROP,
+    RELEASE = VRFW.commands.VRFW_TEAM_LOADOUT_RELEASE,
+    SHOW = VRFW.commands.VRFW_TEAM_LOADOUT_SHOW,
+    SHOWN = VRFW.commands.VRFW_TEAM_LOADOUT_SHOWN,
+    VIEW = VRFW.commands.VRFW_TEAM_LOADOUT_VIEW,
+    MENU_EXISTS = VRFW.commands.IS_EXIST_MENU_OBJECT,
+    KEEP_GONE = VRFW.commands.VRFW_TEAM_LOADOUT_KEEP_GONE,
+    VS_TEAM = VRFW.commands.GET_VS_USE_TEAM_SET,
+    REF_GET = VRFW.commands.VRFW_PLAYER_BUILD_REF_GET,
+    REF_PUT = VRFW.commands.VRFW_PLAYER_BUILD_REF_PUT,
+    EXTRA_CREATE = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_CREATE,
+    EXTRA_DELETE = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_DELETE,
+    EXTRA_FIND = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_FIND,
+    EXTRA_LIST = VRFW.commands.VRFW_PLAYER_BUILD_EXTRA_LIST,
+    RENAME = VRFW.commands.VRFW_PLAYER_BUILD_RENAME,
+    SET_CREATE = VRFW.commands.VRFW_PLAYER_SET_CREATE,
+    SET_DELETE = VRFW.commands.VRFW_PLAYER_SET_DELETE,
+    SET_LIST = VRFW.commands.VRFW_PLAYER_SET_LIST,
+    SET_PLACING = VRFW.commands.VRFW_PLAYER_SET_PLACING,
+    SHADOW_LIST = VRFW.commands.VRFW_SHADOW_LIST,
+    SHADOW_MAKE = VRFW.commands.VRFW_SHADOW_MAKE,
+    SHADOW_DROP = VRFW.commands.VRFW_SHADOW_DROP,
+    BUILD_FIELD = VRFW.commands.VRFW_PLAYER_BUILD_FIELD,
+    BUILD_GET = VRFW.commands.VRFW_PLAYER_BUILD_GET,
+    BUILD_PUT = VRFW.commands.VRFW_PLAYER_BUILD_PUT,
+    TEXT_GET = VRFW.commands.TEXT_GET,
+    CHARA_STATUS = VRFW.commands.CHARA_STATUS,
+    CHARA_NAME = VRFW.commands.CHARA_NAME,
+  }
+  local OWN_SIDE = 0 -- the side a team switch writes: the player's own team
+  --- Advanced: A field's apply answer: a part was refused because another player holds it (an item, a move copy).
+  TL.BLOCKED = "blocked"
+  local LINEUP = VRFW.name_ids.team_dock_formation_menu -- the lineup screen: the players wear the team it shows
+
+  local logger
+  local function log(...)
+    logger = logger or VRFW.logger.new("VRFW.team_loadout")
+    logger(...)
+  end
+  --- Advanced: Log function of the team loadout.
+  TL.log = log
+
+  local function call(id, ...)
+    return VRFW.host.command(id, ...)
+  end
+
+  local function hex(handle)
+    return string.format("%08X", VRFW.ids.unsigned_or(handle, 0))
+  end
+
+  local function handle_of(word)
+    return tonumber(word, 16)
+  end
+
+  local function split(text)
+    local out = {}
+    for w in tostring(text or ""):gmatch("[^,]+") do
+      out[#out + 1] = w
+    end
+    return out
+  end
+
+  --- Internal: Registers a mod's per-player field `key` = "<Mod>.<name>": spec.collect(member, team) gives the value (one line
+  --- of text or a number, nil = none), spec.apply(side, member, value, team) writes it, spec.default(member, team)
+  --- (optional) writes what a player gets in a team that has no value of him yet, spec.leave(member, team) (optional) writes
+  --- what a player carries once he left the active team for none of the new one. An online mod's team payload fields take the same shape.
+  --- spec.apply answers TL.BLOCKED when a part was refused because another player holds it (an item, a move copy).
+  --- spec.begin() / spec.finish() (optional) run once around every switch that writes a player (a batch: one read cache,
+  --- one refresh).
+  function TL.field(key, spec)
+    if type(key) ~= "string" or not key:find(".", 1, true) or type(spec) ~= "table" then
+      return false, "a field needs a key <Mod>.<name> and a spec table"
+    end
+    if type(spec.collect) ~= "function" or type(spec.apply) ~= "function" then
+      return false, "a field needs collect and apply functions"
+    end
+    if spec.default ~= nil and type(spec.default) ~= "function" then
+      return false, "a field's default must be a function"
+    end
+    for _, name in ipairs({ "leave", "begin", "finish" }) do
+      if spec[name] ~= nil and type(spec[name]) ~= "function" then
+        return false, "a field's " .. name .. " must be a function"
+      end
+    end
+    TL.fields[key] = { collect = spec.collect, apply = spec.apply, default = spec.default, leave = spec.leave,
+      begin = spec.begin, finish = spec.finish }
+    return true
+  end
+
+  --- Advanced: Sets the source of the teams: spec.key(team set) -> the team's stable key (nil = no team), spec.teams() -> every
+  --- team of the save as { { key, number, handles = { charaStHdl } } } (number = the dock the player sees it as, from 1),
+  --- spec.migrate() (optional) puts the source's own older per-team records in (TL.keep) before a switch. Optional for
+  --- the dock slots (section 6c of docs/framework/team-loadout.md): spec.capacity() -> how many docks the save keeps,
+  --- spec.name(number) -> a dock's team name, spec.emblem(number) -> its crest (emblem id), spec.prefix() -> the text every key of the source starts with. Without a
+  --- source a team is its team set.
+  function TL.set_source(spec)
+    if type(spec) ~= "table" or type(spec.key) ~= "function" then
+      return false, "a source needs a key function"
+    end
+    for _, name in ipairs({ "teams", "migrate", "capacity", "name", "emblem", "prefix" }) do
+      if spec[name] ~= nil and type(spec[name]) ~= "function" then
+        return false, "a source's " .. name .. " must be a function"
+      end
+    end
+    --- Internal: loadout source spec given to the module.
+    TL.source = spec
+    return true
+  end
+
+  local function field_keys()
+    local keys = {}
+    for k in pairs(TL.fields) do
+      keys[#keys + 1] = k
+    end
+    table.sort(keys)
+    return keys
+  end
+
+  --- Advanced: The stable key of the team in team set `set`; nil when that set holds no team.
+  function TL.team_key(set)
+    if type(set) ~= "number" or set < 0 then
+      return nil
+    end
+    if TL.source ~= nil then
+      local ok, key = pcall(TL.source.key, set)
+      if not ok then
+        log("team source failed for team set", set, tostring(key))
+        return nil
+      end
+      return type(key) == "string" and key ~= "" and key or nil
+    end
+    return "team_set" .. tostring(set)
+  end
+
+  --- Advanced: The member handles of team `team` (the playing team when nil) of team set `set`; nil when unreadable.
+  function TL.members(set, team)
+    local text = call(C.MEMBERS, set, team)
+    if type(text) ~= "string" then
+      return nil
+    end
+    local out = {}
+    for _, w in ipairs(split(text)) do
+      out[#out + 1] = handle_of(w)
+    end
+    return out
+  end
+
+  --- Advanced: The team set of the active team; nil when the game does not answer.
+  function TL.active_set()
+    local set = call(C.VS_TEAM)
+    return (type(set) == "number" and set >= 0) and set or nil
+  end
+
+  -- True while the lineup screen is up (this VM is the lineup's, or the menu object exists).
+  local function lineup_up()
+    return TL.in_lineup == true or VRFW.host.menu_command(C.MENU_EXISTS, LINEUP) == true
+  end
+
+  --- Advanced: The team set whose builds the players wear: the team the lineup screen shows while it is up (a dock that
+  --- is not the active one), else the active team; nil when the game does not answer. A shown team whose lineup is gone
+  --- is forgotten here.
+  function TL.playing_set()
+    local shown = tonumber(call(C.SHOWN))
+    if shown ~= nil and shown >= 0 then
+      if lineup_up() and TL.team_key(shown) ~= nil then
+        return shown
+      end
+      call(C.SHOW, -1)
+    end
+    return TL.active_set()
+  end
+
+  --- Internal: Every registered field's value of player `handle` as one record text ("<key>=<value>" lines); nil when none.
+  function TL.collect(handle, team)
+    local member, lines = { handle = handle }, {}
+    for _, key in ipairs(field_keys()) do
+      local ok, v = pcall(TL.fields[key].collect, member, team)
+      if not ok then
+        log("field", key, "collect failed for", hex(handle), tostring(v))
+      elseif v ~= nil then
+        local text = tostring(v)
+        if text:find("\n", 1, true) then
+          log("field", key, "value of", hex(handle), "has a line break: left out")
+        else
+          lines[#lines + 1] = key .. "=" .. text
+        end
+      end
+    end
+    return #lines > 0 and table.concat(lines, "\n") or nil
+  end
+
+  local function parse(record)
+    local values = {}
+    for line in tostring(record or ""):gmatch("[^\n]+") do
+      local key, value = line:match("^([^=]+)=(.*)$")
+      if key ~= nil then
+        values[key] = value
+      end
+    end
+    return values
+  end
+
+  --- Internal: Writes record `record` on player `handle` for `side` (0 = the player's team); a field the record lacks takes
+  --- its default when `fill` is true; a field whose value is the one of record `known` (what he wears now) is not
+  --- written. Answers true when a field was blocked (TL.BLOCKED).
+  function TL.apply(side, handle, record, team, fill, known)
+    local member, values, worn = { handle = handle }, parse(record), parse(known)
+    local blocked = false
+    for _, key in ipairs(field_keys()) do
+      local f, v = TL.fields[key], values[key]
+      local ok, e = true, nil
+      if v ~= nil then
+        if v ~= worn[key] then
+          ok, e = pcall(f.apply, side, member, v, team)
+          blocked = blocked or (ok and e == TL.BLOCKED)
+        end
+      elseif fill and f.default ~= nil then
+        ok, e = pcall(f.default, member, team)
+      end
+      if not ok then
+        log("field", key, "write failed for", hex(handle), tostring(e))
+      end
+    end
+    return blocked
+  end
+
+  -- Each field's optional `name` hook (begin / finish of a switch).
+  local function field_hooks(name)
+    for _, key in ipairs(field_keys()) do
+      local f = TL.fields[key][name]
+      if f ~= nil then
+        local ok, e = pcall(f)
+        if not ok then
+          log("field", key, name, "failed:", tostring(e))
+        end
+      end
+    end
+  end
+
+  -- A player who left the active team and plays in none of the new one: the fields' leave writes.
+  local function leave(handle, team)
+    local member = { handle = handle }
+    for _, key in ipairs(field_keys()) do
+      local f = TL.fields[key]
+      if f.leave ~= nil then
+        local ok, e = pcall(f.leave, member, team)
+        if not ok then
+          log("field", key, "leave failed for", hex(handle), tostring(e))
+        end
+      end
+    end
+  end
+
+  -- Keeps the current values of team slot (handle, appearance k) in teams `keys`; answers how many teams keep them and
+  -- the record kept (nil when none).
+  local function store(keys, handle, team, k)
+    local record = TL.collect(handle, team)
+    if record == nil then
+      return 0, nil
+    end
+    local n = call(C.PUT, table.concat(keys, ","), handle, record, k or 1)
+    return type(n) == "number" and n or 0, record
+  end
+
+  local function handles(text)
+    local list = {}
+    for _, w in ipairs(split(text)) do
+      list[#list + 1] = handle_of(w)
+    end
+    return list
+  end
+
+  -- The worn state: the team whose builds its members wear (key, set, members) and, while it is a shown team, the
+  -- active team whose other players still wear its builds (base = { key, members }).
+  local function state()
+    local usable, seeded, key, set, members, base_key, base_members = call(C.STATE)
+    if usable ~= true then
+      return nil
+    end
+    local base = nil
+    if type(base_key) == "string" and base_key ~= "" then
+      base = { key = base_key, members = handles(base_members) }
+    end
+    return { seeded = seeded == true, key = key ~= "" and key or nil, set = set, members = handles(members), base = base }
+  end
+
+  local function contains(list, handle)
+    for _, h in ipairs(list or {}) do
+      if h == handle then
+        return true
+      end
+    end
+    return false
+  end
+
+  -- The live shadow records as { [shadow handle] = the bank card it copies } (docs/framework/shadow-records.md).
+  local function shadow_cards()
+    local out = {}
+    for shadow, card in tostring(call(C.SHADOW_LIST) or ""):gmatch("(%x+):(%x+)") do out[handle_of(shadow)] = handle_of(card) end
+    return out
+  end
+
+  -- The bank card member handle `h` stands for: a shadow record's card, else `h` (`cards` = shadow_cards()).
+  local function card_of(h, cards)
+    return (cards or shadow_cards())[h] or h
+  end
+
+  --- Advanced: The team slots of member list `list` ({ charaStHdl }, a card once per appearance), in order:
+  --- { { handle, card, appearance } }; `card` = the bank card the member is (a shadow record's card), appearance k = the
+  --- k-th time that card stands in the list; `handle` = the member handle that plays it.
+  function TL.team_slots(list)
+    local seen, out, cards = {}, {}, shadow_cards()
+    for _, h in ipairs(list or {}) do
+      local card = card_of(h, cards)
+      seen[card] = (seen[card] or 0) + 1
+      out[#out + 1] = { handle = h, card = card, appearance = seen[card] }
+    end
+    return out
+  end
+
+  -- The team slots of `list` the game plays now: each member handle once (a card's later appearances play under shadow
+  -- records of their own, docs/framework/shadow-records.md); a handle the list repeats plays its first place only.
+  local function played_slots(list)
+    local out, seen = {}, {}
+    for _, s in ipairs(TL.team_slots(list)) do
+      if not seen[s.handle] then
+        seen[s.handle] = true
+        out[#out + 1] = s
+      end
+    end
+    return out
+  end
+
+  -- The member handle that plays team slot (card `handle`, appearance `k`) in member list `list`; nil when it is not in it.
+  local function slot_handle(list, handle, k)
+    for _, s in ipairs(played_slots(list)) do
+      if s.card == handle and s.appearance == (k or 1) then return s.handle end
+    end
+    return nil
+  end
+
+  -- Every team of the save with its members: the source's list, else the active team only.
+  local function all_teams(key, set)
+    if TL.source ~= nil and TL.source.teams ~= nil then
+      local ok, list = pcall(TL.source.teams)
+      if ok and type(list) == "table" then
+        return list
+      end
+      log("team source: the team list failed:", tostring(list))
+    end
+    return { { key = key, handles = TL.members(set) or {} } }
+  end
+
+  local function hex_list(list)
+    local out = {}
+    for _, h in ipairs(list) do
+      out[#out + 1] = hex(h)
+    end
+    return table.concat(out, ",")
+  end
+
+  -- The first run on a save: every player's current values become his record in every team he is in.
+  local function seed(key, set, members)
+    local teams_of, order = {}, {}
+    for _, t in ipairs(all_teams(key, set)) do
+      for _, s in ipairs(played_slots(t.handles)) do
+        local id = hex(s.handle) .. "#" .. s.appearance
+        if teams_of[id] == nil then
+          teams_of[id] = { slot = s, keys = {} }
+          order[#order + 1] = id
+        end
+        table.insert(teams_of[id].keys, t.key)
+      end
+    end
+    local records = 0
+    for _, id in ipairs(order) do
+      local e = teams_of[id]
+      records = records + store(e.keys, e.slot.handle, { key = e.keys[1] }, e.slot.appearance)
+    end
+    call(C.ACTIVATE, key, set, hex_list(members), true)
+    log("first run: the current values of", #order, "player(s) kept as", records, "team record(s); active team", key)
+  end
+
+  -- A team slot (handle, appearance k) that enters the active team: the record it plays there (its dock build, or the
+  -- extra build it names), else the defaults of a first time in it.
+  -- `known` = the record he wears now (its equal fields are not written again). Answers "record" / "default" and true
+  -- when a field was blocked.
+  local function enter(handle, team, k, known)
+    local record = call(C.GET, team.key, handle, k or 1)
+    if type(record) == "string" and record ~= "" then
+      return "record", TL.apply(OWN_SIDE, handle, record, team, true, known)
+    end
+    return "default", TL.apply(OWN_SIDE, handle, nil, team, true)
+  end
+
+  -- The team slots each card plays wears now: { [handle] = { key, set, appearance } } from worn state `st` (the worn
+  -- team's members, then the active team's other players while a team is shown), and the order they were met in.
+  local function worn_by(st)
+    local wear, order = {}, {}
+    local function add(list, key, set)
+      for _, s in ipairs(played_slots(list)) do
+        if wear[s.handle] == nil then
+          wear[s.handle] = { key = key, set = set, appearance = s.appearance }
+          order[#order + 1] = s.handle
+        end
+      end
+    end
+    if st.key ~= nil then add(st.members, st.key, st.set) end
+    if st.base ~= nil then add(st.base.members, st.base.key, nil) end
+    return wear, order
+  end
+
+  -- The team key card `handle` wears the build of now (team slot appearance 1); nil when none.
+  local function wears(st, handle)
+    if st == nil then
+      return nil
+    end
+    local w = worn_by(st)[handle]
+    return w ~= nil and w.key or nil
+  end
+
+  -- The active set holds no team (a story party, a mode's own party): the teams worn last keep their players' values,
+  -- they leave them (each field's leave), and no team is active until a team set is again.
+  local function release(why)
+    local st = state()
+    if st == nil or not st.seeded or st.key == nil then
+      return false
+    end
+    local wear, order = worn_by(st)
+    local kept = 0
+    field_hooks("begin")
+    for _, h in ipairs(order) do
+      local w = wear[h]
+      kept = kept + (store({ w.key }, h, w, w.appearance) > 0 and 1 or 0)
+    end
+    for _, h in ipairs(order) do
+      leave(h, wear[h])
+    end
+    field_hooks("finish")
+    call(C.RELEASE)
+    log(tostring(why) .. ":", "the active set holds no team: team", st.key, "released, kept", kept, "left", #order)
+    return true
+  end
+
+  --- Advanced: Makes the players carry the values of the team they wear (TL.playing_set: the team the lineup shows, else
+  --- the active one): the players of the team they wore keep theirs in it first. An active set that holds no team
+  --- releases the team active last (its players leave it). `why` names the trigger in the log. Off online and on a slot
+  --- a mode reserved.
+  function TL.sync(why)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+      return false
+    end
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    if key == nil then
+      if set ~= nil then
+        release(why)
+      end
+      return false
+    end
+    local st = state()
+    if st == nil then
+      return false
+    end
+    local now = TL.members(set)
+    if now == nil then
+      return false
+    end
+    if not st.seeded then
+      seed(key, set, now)
+    end
+    if TL.source ~= nil and TL.source.migrate ~= nil then
+      local ok, e = pcall(TL.source.migrate)
+      if not ok then
+        log("team source: the migration failed:", tostring(e))
+      end
+    end
+    if not st.seeded then
+      return true
+    end
+    -- What each card wears now and what he must wear: a member of the team the players wear (the shown one, else the
+    -- active one) wears its build; while a team is shown, the active team's other players keep wearing theirs (carried);
+    -- anyone else wears none. Only a card whose worn team changes is written: the team he wore keeps his values first
+    -- (all cards before any write, so a part one frees is free for the next), then he leaves it or enters the new one.
+    -- Each team slot the game plays is kept and written by its own appearance (played_slots).
+    local wear, worn_order = worn_by(st)
+    local target, order = {}, {}
+    for _, s in ipairs(played_slots(now)) do
+      target[s.handle] = { key = key, set = set, appearance = s.appearance }
+      order[#order + 1] = s.handle
+    end
+    local carried = {}
+    local active_set = TL.active_set()
+    local active_key = active_set ~= nil and active_set ~= set and TL.team_key(active_set) or nil
+    if active_key ~= nil and active_key ~= key then
+      for _, s in ipairs(played_slots(TL.members(active_set))) do
+        if target[s.handle] == nil then
+          target[s.handle] = { key = active_key, set = active_set, appearance = s.appearance, carried = true }
+          order[#order + 1] = s.handle
+          carried[#carried + 1] = s.handle
+        end
+      end
+    end
+    for _, h in ipairs(worn_order) do
+      if target[h] == nil then order[#order + 1] = h end
+    end
+    local function same(w, t)
+      return w ~= nil and t ~= nil and w.key == t.key and w.appearance == t.appearance
+    end
+    local changed = {}
+    for _, h in ipairs(order) do
+      if not same(wear[h], target[h]) then changed[#changed + 1] = h end
+    end
+    local kept, entered, defaults, gone, blocked = 0, 0, 0, 0, {}
+    if #changed > 0 then
+      field_hooks("begin")
+      local known = {}
+      for _, h in ipairs(changed) do
+        local w = wear[h]
+        if w ~= nil then
+          local n, record = store({ w.key }, h, w, w.appearance)
+          kept = kept + (n > 0 and 1 or 0)
+          known[h] = record
+        end
+      end
+      for _, h in ipairs(changed) do
+        if wear[h] ~= nil and target[h] == nil then
+          leave(h, wear[h])
+          gone = gone + 1
+        end
+      end
+      for _, h in ipairs(changed) do
+        local t = target[h]
+        if t ~= nil then
+          entered = entered + 1
+          local how, refused = enter(h, t, t.appearance, known[h])
+          if how == "default" then defaults = defaults + 1 end
+          if refused then blocked[#blocked + 1] = h end
+        end
+      end
+      -- A part the shown team gives is held by a carried player (an item, a move copy): the carried players keep their
+      -- values in the active team and leave it, then the refused cards are written again.
+      if #blocked > 0 and #carried > 0 then
+        for _, h in ipairs(carried) do
+          local t = target[h]
+          if same(wear[h], t) then
+            kept = kept + (store({ t.key }, h, t, t.appearance) > 0 and 1 or 0)
+          end
+        end
+        for _, h in ipairs(carried) do
+          leave(h, target[h])
+          target[h] = nil
+          gone = gone + 1
+        end
+        for _, h in ipairs(blocked) do
+          enter(h, target[h], target[h].appearance)
+        end
+        log(tostring(why) .. ":", #blocked, "card(s) refused a part a carried player held: the", #carried,
+          "carried player(s) left team", active_key)
+        carried = {}
+      end
+      field_hooks("finish")
+    end
+    local list = hex_list(now)
+    local base_key, base_list = "", ""
+    if #carried > 0 then
+      base_key, base_list = active_key, hex_list(carried)
+    end
+    local was_base = st.base ~= nil and st.base.key or ""
+    local was_list = st.base ~= nil and hex_list(st.base.members) or ""
+    if st.key ~= key or st.set ~= set or list ~= hex_list(st.members) or base_key ~= was_base or base_list ~= was_list then
+      call(C.ACTIVATE, key, set, list, false, base_key, base_list)
+    end
+    if #changed > 0 then
+      log(tostring(why) .. ":", "team", tostring(st.key), "->", key, "changed", #changed, "kept", kept, "written", entered,
+        "defaults", defaults, "left", gone, "carried", #carried)
+    end
+    return true
+  end
+
+  -- A member placed into a team set by the game's placement command (a swap of the formation screen, the bank's move to
+  -- the team): the active team's players carry that team's values at once, before anyone is edited, so a value set
+  -- after the swap is never replaced by an older record at the next sync. It runs at the frame after the placement, once
+  -- the whole swap is done, and only where this menu reads the active team as the stored state does (a field registered
+  -- and the same team key); elsewhere the next sync of a menu that does catches it.
+  local placed = false
+  -- Bank sets (docs/plans/bank-sets.md §4): the build a card placed from a set card plays in the team he is placed in
+  -- ({ [charaStHdl] = build slot }, TL.place_set), and the placements of such cards this frame ({ set, slot, handle }).
+  local place_sets, set_placements = {}, {}
+
+  --- Advanced: The next placement of card `handle` into a team (TEAM_PLACE: the bank's «add to team», a swap) makes
+  --- that team slot play build `slot` of his card (a set or an extra build); nil forgets it. The scripts' placement
+  --- checks read it too (VRFW.placing_set, CMND_VRFW_PLAYER_SET_PLACING).
+  function TL.place_set(handle, slot)
+    place_sets[handle] = slot
+    call(C.SET_PLACING, handle, slot or -1)
+  end
+
+  -- Team slot k of card `handle` in team set `set` whose member list index is `index` (0-based): his appearance there.
+  local function appearance_at(set, index, handle)
+    local k = 0
+    for i, h in ipairs(TL.members(set) or {}) do
+      if h == handle then k = k + 1 end
+      if i - 1 == index then return h == handle and k or nil end
+    end
+    return nil
+  end
+
+  -- The placements of cards placed from a set card: each team slot names its build before the sync writes him.
+  local function name_placed_sets()
+    for _, p in ipairs(set_placements) do
+      local key, k = TL.team_key(p.set), appearance_at(p.set, p.slot, p.handle)
+      if key ~= nil and k ~= nil and call(C.REF_PUT, key, p.handle, k, p.build) == true then
+        log("team slot", hex(p.handle), k, "in", key, "plays build", p.build, "(placed from its set card)")
+      else
+        log("team slot of", hex(p.handle), "in team set", tostring(p.set), "could not name build", p.build)
+      end
+    end
+    set_placements = {}
+  end
+
+  local function sync_placed()
+    if next(TL.fields) == nil then
+      return
+    end
+    local key, st = TL.team_key(TL.playing_set()), state()
+    if key == nil or st == nil or not st.seeded or st.key ~= key then
+      return
+    end
+    TL.sync("member placed")
+  end
+  if VRFW.host ~= nil and VRFW.commands.TEAM_PLACE ~= nil then
+    -- The command hook goes in at the first frame, because 085_command_hooks.lua defines hook_command after this file loads.
+    local hooked = false
+    -- frame-calls: hooks TEAM_PLACE at the first frame, then syncs only at the frame after a placement (placed)
+    VRFW.host.wrap("PostStep", function(orig)
+      return function(...)
+        local r = table.pack(orig(...))
+        if not hooked and VRFW.host.hook_command ~= nil then
+          hooked = true
+          VRFW.host.hook_command(VRFW.commands.TEAM_PLACE, function(nxt, cmd, set, slot, from, handle, ...)
+            local placed_result = table.pack(nxt(cmd, set, slot, from, handle, ...))
+            local build = handle ~= nil and place_sets[handle] or nil
+            if build ~= nil then
+              TL.place_set(handle, nil)
+              set_placements[#set_placements + 1] = { set = set, slot = slot, handle = handle, build = build }
+            end
+            placed = true
+            return table.unpack(placed_result, 1, placed_result.n)
+          end, "VRFW.team_loadout")
+        end
+        if placed then
+          placed = false
+          local named, why = pcall(name_placed_sets)
+          if not named then
+            log("member placed: naming the set failed", tostring(why))
+          end
+          local ok, e = pcall(sync_placed)
+          if not ok then
+            log("member placed: sync failed", tostring(e))
+          end
+        end
+        return table.unpack(r, 1, r.n)
+      end
+    end, { id = "VRFW.team_loadout.member_placed" })
+  end
+
+  --- Advanced: Makes the players wear the builds of team set `set` while the lineup screen shows it (nil = the active
+  --- team again): the team they wore keeps their values first, so an edit made meanwhile stays in the shown team only.
+  --- `why` names the trigger in the log. Off online.
+  function TL.show(set, why)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+      return false
+    end
+    local shown = tonumber(call(C.SHOWN))
+    local want = (type(set) == "number" and set >= 0) and set or -1
+    if shown ~= want then
+      call(C.SHOW, want)
+    end
+    return TL.sync(why)
+  end
+
+  --- Advanced: Makes team set `set` the team set in use while a team list shows it (nil = none: the worn team again):
+  --- the roster signal's scripts (the roles its staff slots give, its roster places) follow it; the players keep wearing
+  --- their builds. A lineup's shown team wins over it. Off online.
+  function TL.view(set)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+      return false
+    end
+    return call(C.VIEW, (type(set) == "number" and set >= 0) and set or -1) == true
+  end
+
+  --- Advanced: True when player `handle` plays in the team whose builds the players wear (TL.playing_set; a seeded save,
+  --- not online).
+  function TL.is_active_member(handle)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then
+      return false
+    end
+    local st = state()
+    local members = st ~= nil and st.seeded and TL.members(TL.playing_set()) or nil
+    return members ~= nil and contains(members, handle)
+  end
+
+  --- Advanced: True when team slot (player `handle`, appearance `k`, 1 when nil) has a record of its own in the team of
+  --- team set `set` (the team whose builds the players wear when nil).
+  function TL.has_record(handle, set, k)
+    local key = TL.team_key(set or TL.playing_set())
+    if key == nil or state() == nil then
+      return false
+    end
+    local record = call(C.GET, key, handle, k or 1)
+    return type(record) == "string" and record ~= ""
+  end
+
+  --- Advanced: Copies the current values of player `handle` to every other team he is in; answers how many teams got them.
+  function TL.copy_to_all(handle)
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    if key == nil or state() == nil then
+      return 0
+    end
+    local keys = {}
+    for _, t in ipairs(all_teams(key, set)) do
+      if t.key ~= key and contains(t.handles, handle) then
+        keys[#keys + 1] = t.key
+      end
+    end
+    if #keys == 0 then
+      return 0
+    end
+    local n = store(keys, handle, { key = key, set = set })
+    log("copy of", hex(handle), "from", key, "to", n, "team(s)")
+    return n
+  end
+
+  --- Advanced: Puts player `handle` back on the defaults of a first time in the team he wears (TL.playing_set) and drops
+  --- his record there (team slot appearance 1).
+  function TL.reset(handle)
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    if key == nil or state() == nil then
+      return false
+    end
+    local team = { key = key, set = set }
+    TL.apply(OWN_SIDE, handle, nil, team, true)
+    call(C.DROP, key, handle, 1)
+    log("defaults written for", hex(handle), "in", key)
+    return true
+  end
+
+  --- Advanced: Puts record text `record` ("<field key>=<value>" lines) under team `key` for team slot (player `handle`,
+  --- appearance `k`, 1 when nil); with `replace` false a record it already has there stays.
+  function TL.keep(key, handle, record, replace, k)
+    if type(key) ~= "string" or type(record) ~= "string" or record == "" or state() == nil then
+      return false
+    end
+    if not replace then
+      local now = call(C.GET, key, handle, k or 1)
+      if type(now) == "string" and now ~= "" then
+        return false
+      end
+    end
+    local n = call(C.PUT, key, handle, record, k or 1)
+    return type(n) == "number" and n > 0
+  end
+
+  --- Advanced: The build slot (a set or an extra build) team slot (player `handle`, appearance `k`) plays in team `key`
+  --- ("" or nil = the active team); nil when it names none yet.
+  function TL.build_ref(key, handle, k)
+    local slot = tonumber(call(C.REF_GET, key or "", handle, k or 1))
+    return (slot ~= nil and slot >= 0) and slot or nil
+  end
+
+  --- Advanced: Makes team slot (player `handle`, appearance `k`) of the team the players wear (TL.playing_set) play build
+  --- `slot` of his card, a set or an extra build (nil = a new empty set): his current values are kept first (in the
+  --- build he played), then the new build is written on him. Answers true when kept.
+  function TL.use_build(handle, k, slot)
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    if key == nil or state() == nil then
+      return false
+    end
+    local team = { key = key, set = set }
+    k = k or 1
+    local live = slot_handle(TL.members(set), handle, k)   -- the member (the card or a shadow record) that plays it
+    if live ~= nil then store({ key }, live, team, k) end
+    if call(C.REF_PUT, key, handle, k, slot or -1) ~= true then
+      return false
+    end
+    if live ~= nil then enter(live, team, k) end
+    log("team slot", hex(handle), k, "in", key, "plays", slot ~= nil and ("build " .. slot) or "a new empty set")
+    return true
+  end
+
+  -- Each team slot of card `card` in member list `list` as { [member handle] = appearance }.
+  local function appearances(list, card)
+    local out = {}
+    for _, s in ipairs(played_slots(list)) do
+      if s.card == card then out[s.handle] = s.appearance end
+    end
+    return out
+  end
+
+  --- Advanced: Places bank card `handle` once more in team `team` (0 when nil) of team set `set` at member place `place`,
+  --- as a shadow record of his own (docs/framework/shadow-records.md) that plays build `build` of his card (a set or an
+  --- extra build; nil = a new empty set). His other appearances there keep the builds they play (appearances count in
+  --- member order, so their records follow them to their new numbers). Answers the shadow's handle, or nil and why.
+  function TL.place_again(set, place, handle, build, team)
+    if type(VRFW.team_dock) == "table" and VRFW.team_dock.online() then return nil, "online" end
+    local key, recruit = TL.team_key(set), VRFW.recruit
+    if key == nil then return nil, "the team set holds no team" end
+    if recruit == nil then return nil, "the recruit service is not in this menu" end
+    team = team or 0
+    handle = card_of(handle)
+    TL.sync("before a card is placed again")
+    local before = TL.members(set, team)
+    if before == nil then return nil, "the team is unreadable" end
+    -- what each appearance of the card plays now, by its member handle
+    local kept = {}
+    for h, k in pairs(appearances(before, handle)) do
+      kept[h] = { record = call(C.GET, key, handle, k), build = TL.build_ref(key, handle, k) }
+    end
+    local shadow, why = call(C.SHADOW_MAKE, handle)
+    if type(shadow) ~= "number" then return nil, why end
+    local bank = recruit.TEAM_SET_BANK
+    local accepted, code = call(VRFW.commands.TEAM_PLACE_CHECK, shadow, set, place, bank, team)
+    if accepted ~= true then
+      call(C.SHADOW_DROP, shadow)
+      return nil, "the game refused the place (" .. tostring(code) .. ")"
+    end
+    call(VRFW.commands.TEAM_PLACE, set, place, bank, shadow, team)
+    local after = TL.members(set, team) or {}
+    local now = appearances(after, handle)
+    if now[shadow] == nil then
+      call(C.SHADOW_DROP, shadow)
+      return nil, "the game did not place the shadow"
+    end
+    -- the records follow their members to their new appearance numbers, then the new one names its build
+    for h, k in pairs(now) do
+      local was = kept[h]
+      if was ~= nil then
+        if was.build ~= nil then call(C.REF_PUT, key, handle, k, was.build) end
+        if type(was.record) == "string" and was.record ~= "" then call(C.PUT, key, handle, was.record, k) end
+      end
+    end
+    call(C.REF_PUT, key, handle, now[shadow], build or -1)
+    local worn, playing = state(), TL.members(set)
+    if worn ~= nil and worn.key == key and worn.set == set and playing ~= nil and contains(playing, shadow) then
+      -- the worn team: every member of the card wears the appearance he has now (the shadow first of all), and the worn
+      -- state names the new member list, so the sync after the game's placement finds nothing left to write
+      local own = { key = key, set = set }
+      field_hooks("begin")
+      for h, k in pairs(now) do enter(h, own, k, kept[h] and kept[h].record or nil) end
+      field_hooks("finish")
+      call(C.ACTIVATE, key, set, hex_list(playing), false, worn.base and worn.base.key or "", worn.base and hex_list(worn.base.members) or "")
+    end
+    log("card", hex(handle), "placed again in", key, "place", place, "as", hex(shadow), "appearance", now[shadow])
+    return shadow
+  end
+
+  --- Advanced: Makes a new set of player `handle`'s card after his highest set: the empty build, or build field text
+  --- `text` with `match` (docs/plans/bank-sets.md). Answers its slot, or nil and why.
+  function TL.set_create(handle, text, match)
+    local slot, how = call(C.SET_CREATE, handle, text or "", match or "")
+    slot = tonumber(slot)
+    if slot == nil or slot < 0 then
+      return nil, how
+    end
+    return slot, how
+  end
+
+  --- Advanced: Makes an extra build of player `handle`'s card: kind `kind` ("miximax" / "change"), partner card handle
+  --- `partner`, build field text `text` and `match` (docs/framework/build-store.md). One build per (kind, partner).
+  --- Answers its slot and "made" / "exists", or nil and why.
+  function TL.extra_create(handle, kind, partner, text, match)
+    local slot, how = call(C.EXTRA_CREATE, handle, kind, partner or 0, text, match or "")
+    slot = tonumber(slot)
+    if slot == nil or slot < 0 then
+      return nil, how
+    end
+    return slot, how
+  end
+
+  --- Advanced: The slot of the extra build of player `handle` of kind `kind` with partner card handle `partner`; nil when none.
+  function TL.extra_find(handle, kind, partner)
+    local slot = tonumber(call(C.EXTRA_FIND, handle, kind, partner or 0))
+    return (slot ~= nil and slot >= 0) and slot or nil
+  end
+
+  -- Deletes build `slot` of player `handle`'s card through store command `command` (EXTRA_DELETE or SET_DELETE); every
+  -- team slot that played it gets a new empty set (written on him at once when he plays it in the worn team). Answers
+  -- true and how many team slots got one.
+  local function delete_build(command, handle, slot)
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    local team = key ~= nil and { key = key, set = set } or nil
+    local playing = {}
+    if team ~= nil then
+      for _, s in ipairs(played_slots(TL.members(set))) do
+        if s.card == handle and TL.build_ref(key, handle, s.appearance) == slot then
+          playing[#playing + 1] = s
+          store({ key }, s.handle, team, s.appearance)
+        end
+      end
+    end
+    local deleted, renewed = call(command, handle, slot)
+    if deleted ~= true then
+      return false, 0
+    end
+    for _, s in ipairs(playing) do enter(s.handle, team, s.appearance) end
+    return true, tonumber(renewed) or 0
+  end
+
+  --- Advanced: Deletes extra build `slot` of player `handle`'s card (it undoes nothing of the fusion itself); every team
+  --- slot that played it gets a new empty set. Answers true and how many team slots got one.
+  function TL.extra_delete(handle, slot)
+    return delete_build(C.EXTRA_DELETE, handle, slot)
+  end
+
+  --- Advanced: Deletes set `slot` of player `handle`'s card; every team slot that played it gets a new empty set and
+  --- stays in its team (docs/plans/bank-sets.md §7 Q4). Answers true and how many team slots got one.
+  function TL.set_delete(handle, slot)
+    return delete_build(C.SET_DELETE, handle, slot)
+  end
+
+  -- Team slots "<key>\31<appearance>" joined by "\30" as { { key, appearance } }.
+  local function team_slots_of(text)
+    local out = {}
+    for entry in tostring(text or ""):gmatch("[^\30]+") do
+      local key, k = entry:match("^(.*)\31(%d+)$")
+      if key ~= nil then out[#out + 1] = { key = key, appearance = tonumber(k) } end
+    end
+    return out
+  end
+
+  -- The dock numbers of the teams that hold team slot list `slots` ({ { key, appearance } }) now, sorted, each once,
+  -- and the keys of those teams ({ [team key] = true }); `teams` = every team of the save with its members and numbers.
+  local function holding_docks(slots, teams)
+    local by_key, seen, out, keys = {}, {}, {}, {}
+    for _, team in ipairs(teams) do by_key[team.key] = team end
+    for _, s in ipairs(slots) do
+      local team = by_key[s.key]
+      local number = team ~= nil and tonumber(team.number) or nil
+      if number ~= nil and slot_handle(team.handles, s.handle, s.appearance) ~= nil then
+        keys[s.key] = true
+        if not seen[number] then
+          seen[number] = true
+          out[#out + 1] = number
+        end
+      end
+    end
+    table.sort(out)
+    return out, keys
+  end
+
+  -- The bank order of two builds (docs/plans/bank-sets.md answer 6, 11): sets some team holds by their lowest dock, then
+  -- sets no team holds by creation, then extra builds by slot.
+  local function bank_before(a, b)
+    if a.locked ~= b.locked then return not a.locked end
+    if a.locked then return a.slot < b.slot end
+    local da, db = a.teams[1], b.teams[1]
+    if (da ~= nil) ~= (db ~= nil) then return da ~= nil end
+    if da ~= nil and da ~= db then return da < db end
+    if a.made ~= b.made then return a.made < b.made end
+    return a.slot < b.slot
+  end
+
+  --- Advanced: Every team of the save with its members now ({ { key, number, handles } }, the team source's list): what
+  --- TL.sets reads the dock numbers of a set from.
+  function TL.teams_now()
+    local set = TL.active_set()
+    return all_teams(TL.team_key(set), set)
+  end
+
+  --- Advanced: The builds of player `handle`'s card in bank order (docs/plans/bank-sets.md): { { slot, kind, name,
+  --- made, teams = { dock numbers of the teams that hold a team slot playing it now }, keys = { [team key] = true } of
+  --- those teams, locked = true for an extra build
+  --- (miximax / change), partner = card id, partner_handle } } (name nil = the automatic one). `teams` (optional) is
+  --- TL.teams_now() read once by a caller that asks for many cards.
+  function TL.sets(handle, teams)
+    handle = card_of(handle)
+    local text = call(C.SET_LIST, handle)
+    teams = teams or TL.teams_now()
+    local out = {}
+    for line in tostring(text or ""):gmatch("[^\n]+") do
+      local slot, kind, name, made, slots, partner, partner_hex =
+        line:match("^(%d+)\t([^\t]*)\t([^\t]*)\t(%d+)\t([^\t]*)\t([^\t]*)\t(%x*)$")
+      if slot ~= nil then
+        local held = team_slots_of(slots)
+        for _, s in ipairs(held) do s.handle = handle end
+        local docks, keys = holding_docks(held, teams)
+        out[#out + 1] = { slot = tonumber(slot), kind = kind, name = name ~= "" and name or nil, made = tonumber(made),
+          teams = docks, keys = keys, locked = tonumber(made) == 0,
+          partner = partner ~= "" and partner or nil, partner_handle = partner_hex ~= "" and handle_of(partner_hex) or nil }
+      end
+    end
+    table.sort(out, bank_before)
+    return out
+  end
+
+  --- Advanced: The extra builds of player `handle`'s card from the lowest slot: { { slot, kind, partner = card id,
+  --- partner_handle, name } } (partner_handle nil when the partner is not in the bank, name nil = the automatic name).
+  function TL.extra_builds(handle)
+    local text = call(C.EXTRA_LIST, handle)
+    local out = {}
+    for line in tostring(text or ""):gmatch("[^\n]+") do
+      local slot, kind, partner, partner_hex, name = line:match("^(%d+)\t([^\t]*)\t([^\t]*)\t(%x*)\t(.*)$")
+      if slot ~= nil then
+        out[#out + 1] = { slot = tonumber(slot), kind = kind, partner = partner ~= "" and partner or nil,
+          partner_handle = partner_hex ~= "" and handle_of(partner_hex) or nil, name = name ~= "" and name or nil }
+      end
+    end
+    return out
+  end
+
+  --- Advanced: Names extra build `slot` of player `handle`'s card (`name` "" or nil = its automatic name). True when kept.
+  function TL.rename_build(handle, slot, name)
+    return call(C.RENAME, handle, slot, name or "") == true
+  end
+
+  -- The builds cards wear while a screen shows or edits them (TL.set_wear): { [charaStHdl] = { slot, field = the build
+  -- field's key, match = the build's, before = the build field value he wore, value = the build's value as written on
+  -- him } }.
+  local wearing = {}
+
+  -- Writes value `value` of build field `field` on card `handle` (only that field: the others stay as they are).
+  local function write_build(handle, field, value)
+    field_hooks("begin")
+    local blocked = TL.apply(OWN_SIDE, handle, field .. "=" .. value, nil, false, nil)
+    field_hooks("finish")
+    return blocked
+  end
+
+  -- Ends wear `w` of card `handle`: what he wears now goes into the build when it changed (an edit made while he wore
+  -- it), then he wears the value he wore before again (the build's new value when the team he wears plays that build).
+  local function wear_end(handle, w)
+    local now = parse(TL.collect(handle))[w.field]
+    local back = w.before
+    if now ~= nil and now ~= "" and now ~= w.value then
+      if call(C.BUILD_PUT, handle, w.slot, now, w.match or "") == true then
+        local key = wears(state(), handle)
+        if key ~= nil and TL.build_ref(key, handle, 1) == w.slot then
+          back = now
+        end
+        log("set wear", hex(handle), "build", w.slot, "kept the edits made while he wore it")
+      else
+        log("set wear", hex(handle), "build", w.slot, "refused the edits made while he wore it")
+      end
+    end
+    write_build(handle, w.field, back)
+    log("set wear", hex(handle), "build", w.slot, "ended")
+  end
+
+  --- Advanced: Makes card `handle` wear build `slot` of his card (a set or an extra build) while a screen shows or edits
+  --- it (docs/plans/bank-sets.md §3.2): his build field value is kept, the build's is written on him. `slot` nil ends
+  --- it: an edit made meanwhile goes into the build, then he wears what he wore before. A screen ends every wear it
+  --- began before it closes (a team switch meanwhile would keep the worn build as his team record). Answers true (and
+  --- TL.BLOCKED when a part was left out because another player holds it), or false and why.
+  function TL.set_wear(handle, slot)
+    local w = wearing[handle]
+    if slot == nil then
+      if w ~= nil then
+        wearing[handle] = nil
+        wear_end(handle, w)
+      end
+      return true
+    end
+    if w ~= nil and w.slot == slot then
+      return true
+    end
+    local field = call(C.BUILD_FIELD)
+    if type(field) ~= "string" or field == "" then
+      return false, "no build field"
+    end
+    local text, match = call(C.BUILD_GET, handle, slot)
+    if type(text) ~= "string" then
+      return false, "no build " .. tostring(slot)
+    end
+    if w ~= nil then
+      wearing[handle] = nil
+      wear_end(handle, w)
+    end
+    local before = parse(TL.collect(handle))[field]
+    if before == nil then
+      return false, "his build field reads nothing"
+    end
+    local blocked = write_build(handle, field, text)
+    wearing[handle] = { slot = slot, field = field, match = match, before = before,
+      value = parse(TL.collect(handle))[field] }
+    log("set wear", hex(handle), "wears build", slot, blocked and "(a part another player holds left out)" or "")
+    return true, blocked and TL.BLOCKED or nil
+  end
+
+  --- Advanced: The build slot card `handle` wears through TL.set_wear; nil when none.
+  function TL.worn_set(handle)
+    local w = wearing[handle]
+    return w ~= nil and w.slot or nil
+  end
+
+  -- The text keys of a set card (mods/VRFW/Teams/Docks/Texts/player_sets.toml); the automatic name of each extra build
+  -- kind is named by the mod that makes them (TL.extra_names).
+  local SET_TEXT = { NAME = "VRFW.PlayerSetName", TEAMS = "VRFW.PlayerSetTeams", NO_TEAM = "VRFW.PlayerSetNoTeam" }
+  local TEAM_SEPARATOR = " · "  -- between the dock numbers of a set card
+  local CHARA_FIELD = 1          -- CHARA_STATUS field: the card's character
+  local extra_name_keys = {}
+
+  --- Advanced: Names the text key of the automatic name of each extra build kind: `keys` = { [kind] = text key },
+  --- <PARTNER> in the text is the partner's name (TL.set_label).
+  function TL.extra_names(keys)
+    for kind, key in pairs(keys or {}) do
+      extra_name_keys[kind] = key
+    end
+  end
+
+  -- Text `key` in the game's language with every <KEY> of `values` replaced.
+  local function set_text(key, values)
+    local s = call(C.TEXT_GET, VRFW.crc32(key))
+    s = type(s) == "string" and s or ""
+    for k, v in pairs(values or {}) do
+      s = s:gsub("<" .. k .. ">", function() return v end)
+    end
+    return s
+  end
+
+  -- The automatic name of extra build `set`: its kind's text with the partner's name.
+  local function extra_name(set)
+    local partner = ""
+    if set.partner_handle ~= nil then
+      local n = call(C.CHARA_NAME, call(C.CHARA_STATUS, set.partner_handle, CHARA_FIELD))
+      partner = type(n) == "string" and n or ""
+    end
+    local key = extra_name_keys[set.kind]
+    return key ~= nil and set_text(key, { PARTNER = partner }) or partner
+  end
+
+  --- Advanced: The texts of a set card (docs/plans/bank-sets.md §4.2), shared by every screen that draws one: `set` is
+  --- an entry of TL.sets or { base = true } for the own card of a player without builds. Answers { name = its own
+  --- name, else «Set N» / its extra build kind's automatic name (nil for the base card), teams = its dock numbers as
+  --- «2 · 35» ("" when none), line = «In teams: 2 · 35» / «In no team» ("" for the base card) }.
+  function TL.set_label(set)
+    if set.base then
+      return { name = nil, teams = "", line = "" }
+    end
+    local name = set.name
+    if name == nil then
+      name = set.locked and extra_name(set) or set_text(SET_TEXT.NAME, { NUMBER = tostring(set.slot) })
+    end
+    local docks = {}
+    for i, n in ipairs(set.teams or {}) do
+      docks[i] = tostring(n)
+    end
+    local teams = table.concat(docks, TEAM_SEPARATOR)
+    return { name = name, teams = teams,
+      line = #docks > 0 and set_text(SET_TEXT.TEAMS, { TEAMS = teams }) or set_text(SET_TEXT.NO_TEAM) }
+  end
+
+  --- Advanced: The records of the players of team set `set`, { [charaStHdl] = record } (team slot appearance 1 of each
+  --- card): the current values of a player who wears that team's build now, the kept records for the others.
+  function TL.records_of(set)
+    local out = {}
+    TL.playing_set() -- forgets a shown team whose lineup is gone
+    local key, members, st = TL.team_key(set), TL.members(set), state()
+    if key == nil or members == nil or st == nil then
+      return out
+    end
+    local wear = worn_by(st)
+    for _, h in ipairs(members) do
+      local live = wear[h] ~= nil and wear[h].key == key
+      local record = live and TL.collect(h, { key = key, set = set }) or call(C.GET, key, h)
+      if type(record) == "string" and record ~= "" then
+        out[h] = record
+      end
+    end
+    return out
+  end
+
+  --- Advanced: `records` ({ [charaStHdl] = record }) as one text for a command: "<hex>\31<record>" joined by "\30".
+  function TL.pack(records)
+    local parts = {}
+    for h, record in pairs(records) do
+      parts[#parts + 1] = hex(h) .. "\31" .. record
+    end
+    table.sort(parts)
+    return table.concat(parts, "\30")
+  end
+
+  --- Advanced: The records of a TL.pack text.
+  function TL.unpack(text)
+    local out = {}
+    for entry in tostring(text or ""):gmatch("[^\30]+") do
+      local h, record = entry:match("^(%x+)\31(.*)$")
+      if h ~= nil and record ~= "" then
+        out[handle_of(h)] = record
+      end
+    end
+    return out
+  end
+
+  --- Internal: Drops every record of team `key` (a team that was replaced by a new one).
+  function TL.forget(key)
+    if type(key) ~= "string" then
+      return 0
+    end
+    local n = call(C.DROP, key, 0)
+    return type(n) == "number" and n or 0
+  end
+
+  -- The source's optional function `name` called with `...`; nil when there is none or it fails.
+  local function source_call(name, ...)
+    local f = TL.source ~= nil and TL.source[name] or nil
+    if f == nil then
+      return nil
+    end
+    local ok, value = pcall(f, ...)
+    if not ok then
+      log("team source:", name, "failed:", tostring(value))
+      return nil
+    end
+    return value
+  end
+
+  --- Advanced: The team name of dock `number` (the source's), nil when the source names none.
+  function TL.dock_name(number)
+    local name = source_call("name", number)
+    return type(name) == "string" and name ~= "" and name or nil
+  end
+
+  --- Advanced: The crest (emblem id) of dock `number` (the source's `emblem`), nil when it has none.
+  function TL.dock_emblem(number)
+    local emblem = tonumber(source_call("emblem", number))
+    return emblem ~= nil and emblem ~= 0 and emblem or nil
+  end
+
+  --- Advanced: The dock slots of player `handle`, slot N = dock N (docs/framework/team-loadout.md section 6c):
+  --- { capacity = how many docks, active = the dock whose builds the players wear (TL.playing_set) or nil, slots = {
+  --- { number, appearance, key, value, build } } } from the lowest dock, one per appearance of him in each dock; value =
+  --- the value of field `field` in the record that team slot plays (his current one in the team he wears), nil when it
+  --- has none there; build = the build slot it plays (a set or an extra build; nil = none yet). nil when no team is
+  --- usable.
+  function TL.dock_slots(handle, field)
+    if state() == nil or VRFW.dock_slots == nil then
+      return nil
+    end
+    local set = TL.playing_set()
+    local key = TL.team_key(set)
+    local teams = all_teams(key, set)
+    if TL.source == nil or TL.source.teams == nil then
+      teams[1].number = type(set) == "number" and set + 1 or nil   -- the active team set is the only dock known
+    end
+    local out = { slots = {}, capacity = tonumber(source_call("capacity")) or 0 }
+    for _, team in ipairs(teams) do
+      if team.key == key then
+        out.active = tonumber(team.number)
+      end
+    end
+    local worn = wears(state(), handle)
+    for _, slot in ipairs(VRFW.dock_slots.of_player(teams, handle)) do
+      -- the game holds one record per card: the first appearance in the team whose build he wears carries his current
+      -- values (the shown team, or the active one he is carried in meanwhile)
+      local live = slot.key == worn and slot.appearance == 1
+      local record = live and TL.collect(handle, { key = slot.key }) or call(C.GET, slot.key, handle, slot.appearance)
+      local value = parse(record)[field]
+      slot.value = value ~= "" and value or nil
+      slot.build = TL.build_ref(slot.key, handle, slot.appearance)
+      out.slots[#out.slots + 1] = slot
+      out.capacity = math.max(out.capacity, slot.number)
+    end
+    out.capacity = math.max(out.capacity, out.active or 0)
+    return out
+  end
+
+  --- Advanced: Teams of the source that are gone (a deleted or replaced dock: its key starts with the source's prefix and
+  --- no dock has it now) go; the sets their team slots played stay on the cards, and a value of field `field` a record
+  --- still holds becomes a set of the card (once per text; `no_build` = a value of the field that is no build, left
+  --- out). Answers how many values became sets and how many teams went.
+  function TL.keep_gone_teams(field, no_build)
+    if state() == nil or type(field) ~= "string" then
+      return 0, 0
+    end
+    local prefix, teams = source_call("prefix"), source_call("teams")
+    if type(prefix) ~= "string" or prefix == "" or type(teams) ~= "table" or #teams == 0 then
+      return 0, 0                          -- without the whole team list nothing can be called gone
+    end
+    local keys = {}
+    for _, team in ipairs(teams) do
+      keys[#keys + 1] = team.key
+    end
+    local kept, gone = call(C.KEEP_GONE, table.concat(keys, ","), prefix, field, no_build)
+    kept, gone = tonumber(kept) or 0, tonumber(gone) or 0
+    if gone > 0 then
+      log("gone teams:", gone, "dropped,", kept, "value(s) of", field, "kept in the build libraries")
+    end
+    return kept, gone
+  end
+
+  -- Runs the registrations of the lua_early mods' `_all` files, which load before this file.
+  local queue = rawget(VRFW, "team_loadout_queue")
+  rawset(VRFW, "team_loadout_queue", nil)
+  if type(queue) == "table" then
+    for _, register in ipairs(queue) do
+      local ok, err = pcall(register, TL)
+      if not ok then
+        log("queued registration failed:", tostring(err))
+      end
+    end
+  end
+
+  -- A bank page that is mounted, or given back, may hold another active team.
+  local function wire(TD)
+    TD.on("page_changed", "VRFW.team_loadout", function()
+      TL.sync("team page")
+    end)
+    TD.on("saved_page_changed", "VRFW.team_loadout", function()
+      TL.sync("lent team page")
+    end)
+  end
+  if type(VRFW.team_dock) == "table" then
+    wire(VRFW.team_dock)
+  else
+    VRFW.team_dock_queue = VRFW.team_dock_queue or {}
+    table.insert(VRFW.team_dock_queue, wire)
+  end
+end

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023040"  # Shirley Stevens
-moves = [
-  { move = 0x0710C61E, level = 1 },                         # Perimeter Zone
-  { move = 0x31ABD82E, level = 24 },                        # Circus Block
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x485150D9, level = 60 },                        # Body Shield
-]
+id = "shirley_stevens"  # Shirley Stevens
+
+[edit.moves]
+whd00440 = 1  # Perimeter Zone
+whd00260 = 24  # Circus Block
+whs00800 = 30  # Security Shot
+whd00430 = 60  # Body Shield
 
 [[edit.cards]]
-id = 0x14BFDD74  # DF/FW · forest
+id = "c02023040"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 189, technique = 188, pressure = 230, physical = 254, intelligence = 266, agility = 205, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escolta de rota[C]\\nSe estiver a ganhar:\\ntempo 
 description.ja = "[CPASSIVE01]ルート護衛[C]\\nリード中：[CPASSIVE01]ブロック[C]のリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]路线护卫[C]\\n领先时：[CPASSIVE01]拦截[C]的冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]路線護衛[C]\\n領先時：[CPASSIVE01]攔截[C]的冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023040"
+head = "_face/02_IE2/c02023040/c02023040.g4tx"
+hair = "#362E2B"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

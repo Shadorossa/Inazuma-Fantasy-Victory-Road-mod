@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021410"  # Eka
 moves = [
-  { move = 0x7BC5D9F0, level = 1 },                         # Rotary Sander
-  { move = 0x2E1BAA18, level = 37 },                        # Crocodile Crush
-  { move = 0x8B31808E, level = 42 },                        # Wormhole
-  { move = 0x4AF2F3E2, level = 56 },                        # Bridge to Nowhere
+  { move = "whk01060", level = 1 },                         # Rotary Sander
+  { move = "whk01200", level = 37 },                        # Crocodile Crush
+  { move = "whk00410", level = 42 },                        # Wormhole
+  { move = "whk00890", level = 56 },                        # Bridge to Nowhere
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xBC1258F8, level = 43 },                        # wkk00110
+  { move = "wkk00110", level = 43 },                        # wkk00110
 ]
 
 [[edit.cards]]
-id = 0x016F77E8  # GK/MF · wind
+id = "c05021410"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 193, technique = 174, pressure = 235, physical = 248, intelligence = 216, agility = 254, freedom = 375 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Primeiro da fila[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]列の先頭[C]\\nピッチ上の[CPASSIVE01]ザナーク・ドメイン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]排头兵[C]\\n场上每有1名[CPASSIVE01]扎纳克领域[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]排頭兵[C]\\n場上每有1名[CPASSIVE01]扎納克領域[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021410"
+head = "_face/05_GO2/c05021410/c05021410.g4tx"
+hair = "#DAD1A6"
+face = "#AC8864"
+iris = "#E19216"
+skin = "#AC8864"

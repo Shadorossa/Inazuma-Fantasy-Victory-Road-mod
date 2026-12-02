@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070070"  # Herman Waldon
 birthday = { month = 3, day = 11 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 20 },                        # Foul Offence
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0x2B343D01, level = 38 },                        # Cyclone
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00210 = 20  # Foul Offence
+whs00080 = 30  # Death Zone
+whd00070 = 38  # Cyclone
 
 [[edit.cards]]
-id = 0xB7FF818E  # MF/FW · wind
+id = "c07070070"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 270, technique = 304, pressure = 194, physical = 180, intelligence = 263, agility = 185, freedom = 213 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voz de comando[C]\\nInteligência [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]号令の声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]号令之声[C]\\n全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]號令之聲[C]\\n全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070070"
+head = "_face/01_IE1/c01000260/c01000260.g4tx"
+hair = "#9D7F75"
+face = "#FDC7A1"
+iris = "#D86820"
+skin = "#FDC7A1"

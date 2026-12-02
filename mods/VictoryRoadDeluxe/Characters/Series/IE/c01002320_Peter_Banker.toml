@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002320"  # Peter Banker
-moves = [
-  { move = 0x94E17324, level = 1 },                         # Tornado Catch
-  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
-  { move = 0xAB6422AC, level = 39 },                        # Phantom Shot
-  { move = 0xC5B27C7E, level = 44 },                        # Storm Rider
-]
+id = "peter_banker"  # Peter Banker
+
+[edit.moves]
+whk00100 = 1  # Tornado Catch
+whk00040 = 21  # Shot Pocket
+whs00090 = 39  # Phantom Shot
+whk00560 = 44  # Storm Rider
 
 [[edit.cards]]
-id = 0xB337EA33  # GK/FW · wind
+id = "c01002320"  # GK/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 193, technique = 170, pressure = 274, physical = 144, intelligence = 228, agility = 230, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro artilheiro[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]得点するGK[C]\\nピッチ上の[CPASSIVE01]傘美野中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进球门将[C]\\n场上每有1名[CPASSIVE01]伞美野中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進球門將[C]\\n場上每有1名[CPASSIVE01]傘美野中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002320"
+head = "_face/01_IE1/c01002320/c01002320.g4tx"
+hair = "#403850"
+face = "#E9B06D"
+iris = "#000000"
+skin = "#E9B06D"

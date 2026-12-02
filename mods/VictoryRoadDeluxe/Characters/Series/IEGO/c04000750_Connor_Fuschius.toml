@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000750"  # Connor Fuschius
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0xCF7FA2C4, level = 30 },                        # Gold Rush
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0x14D1ED15, level = 36 },                        # Jumping Jack
-]
+id = "connor_fuschius"  # Connor Fuschius
+
+[edit.moves]
+who00710 = 1  # Future Eye
+whs02510 = 30  # Gold Rush
+who00050 = 30  # Dash Accelerator
+whs01490 = 36  # Jumping Jack
 
 [[edit.cards]]
-id = 0x034E3304  # MF/FW · wind
+id = "c04000750"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 261, technique = 257, pressure = 171, physical = 153, intelligence = 177, agility = 154, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Febre do conhecimento[C]\\nAo fazer um sprint: té
 description.ja = "[CPASSIVE01]知識熱[C]\\nダッシュ時：テクニック[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]求知热[C]\\n冲刺时：技术[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]求知熱[C]\\n衝刺時：技術[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000750"
+head = "_face/04_GO1/c04000750/c04000750.g4tx"
+hair = "#E1E1D9"
+face = "#CA966B"
+iris = ""
+skin = "#CA966B"

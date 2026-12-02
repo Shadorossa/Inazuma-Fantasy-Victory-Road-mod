@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026950"  # Mei Gongzhu
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x93885A64, level = 25 },                        # Fire Drill
-  { move = 0xB37CD264, level = 26 },                        # Am-Bush
-  { move = 0xFA40689A, level = 62 },                        # Solar Nexus
-]
+id = "mei_gongzhu"  # Mei Gongzhu
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd01070 = 25  # Fire Drill
+whd00590 = 26  # Am-Bush
+whs02130 = 62  # Solar Nexus
 
 [[edit.cards]]
-id = 0xF00C1906  # MF/DF · fire
+id = "c05026950"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 235, technique = 313, pressure = 196, physical = 150, intelligence = 232, agility = 173, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Apoio na bola de ilusionista[C]\\nQuando um colega
 description.ja = "[CPASSIVE01]幻術師のボールサポート[C]\\n「頭脳派」の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]幻术师的持球支援[C]\\n「智将」的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]幻術師的持球支援[C]\\n「智將」的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026950"
+head = "_face/05_GO2/c05026950/c05026950.g4tx"
+hair = "#9D4724"
+face = "#FFE1B2"
+iris = "#CB5545"
+skin = "#FFE1B2"

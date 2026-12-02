@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003240_5100"  # Pentra Chek
-moves = [
-  { move = 0x3297683F, level = 12 },                        # Warp Step
-  { move = 0x9B916289, level = 45 },                        # Jurassic Jaws
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0x64CDCFB9, level = 60 },                        # Rising Dragon
-]
+
+[edit.moves]
+who00820 = 12  # Warp Step
+whs01960 = 45  # Jurassic Jaws
+whs01540 = 50  # Ballista Barrage
+who00840 = 60  # Rising Dragon
 
 [[edit.cards]]
-id = 0xF68F15FF  # MF/FW · mountain
+id = "c04003240_5100"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 194, technique = 266, pressure = 200, physical = 238, intelligence = 180, agility = 165, freedom = 339 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003240_5100"
+head = "_face/04_GO1/c04003240/c04003240.g4tx"
+hair = "#C8D2D4"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

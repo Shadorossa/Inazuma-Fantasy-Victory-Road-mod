@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # A48EBD2A スマートグローブ, GO/Chrono Stone/Galaxy
+id = "smart_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9395583"
+icon_png = "eq_mi9395583_Smart_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes elegantes"
+name.en = "Smart gloves"
+name.fr = "Gants tendance"
+name.de = "Genie-Handschuhe"
+name.it = "Guanti intelligenti"
+name.pt = "Luvas Elegantes"
+name.ja = "スマートグローブ"
+name.zh_hans = "知性手套"
+name.zh_hant = "智慧手套"
+description.es = "Estos guantes de diseño son tan\nmodernos que están en boca de todos."
+description.en = "These designer gloves are so avant-garde\nthey're bound to become a talking point."
+description.fr = "Des gants conçus par un designer de\nrenom, qui ont fait la une des magazines."
+description.de = "Ein smartes Modeaccessoire.\nDieses Duo erregt Aufsehen!"
+description.it = "Guanti dal design all'avanguardia,\ndiventeranno presto il nuovo standard."
+description.pt = "Estas luvas de design são tão vanguardistas\nque vão dar que falar."
+description.ja = "斬新すぎるデザインで、\n話題になること間違いなし。"
+description.zh_hans = "设计前卫得\n一定会成为话题的手套。"
+description.zh_hant = "設計前衛得\n一定會成為話題的手套。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 1.0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.smart_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.smart_gloves"
+price = 1
+currency = "tk_bb000001"

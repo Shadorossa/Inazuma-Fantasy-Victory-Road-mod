@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002730"  # Marshall Heart
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0xA8E0F6C2, level = 34 },                        # Kung Fu Header
-  { move = 0x2D3E5454, level = 46 },                        # Clone Shot
-  { move = 0xC42D6F54, level = 52 },                        # Aikido
-]
+id = "marshall_heart"  # Marshall Heart
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+whs00290 = 34  # Kung Fu Header
+whs00160 = 46  # Clone Shot
+who00380 = 52  # Aikido
 
 [[edit.cards]]
-id = 0xAD2573AE  # FW/MF · wind
+id = "c01002730"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Finalização lendária[C]\\nPoder de [CR]Multi-Ch
 description.ja = "[CPASSIVE01]伝説のフィニッシュ[C]\\nチーム全員の[CR]分身シュート[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]传奇终结[C]\\n全队[CR]分身射门[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]傳奇終結[C]\\n全隊[CR]分身射門[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002730"
+head = "_face/01_IE1/c01002730/c01002730.g4tx"
+hair = "#A99C70"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

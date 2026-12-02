@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010230"  # Sirius Buff
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xC6978232, level = 21 },                        # Dinosaur Roar
-  { move = 0x24E5068E, level = 43 },                        # Fractal Repeller
-  { move = 0x6B1CF436, level = 52 },                        # Bewildered
-]
+id = "sirius_buff"  # Sirius Buff
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whs01600 = 21  # Dinosaur Roar
+whd00970 = 43  # Fractal Repeller
+who00140 = 52  # Bewildered
 
 [[edit.cards]]
-id = 0x6EBF7FD9  # DF/MF · mountain
+id = "c04010230"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010230"
+head = "_face/04_GO1/c04010230/c04010230.g4tx"
+hair = "#FFBF4C"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

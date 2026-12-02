@@ -1,0 +1,133 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+# New synergy sp11005 (cloned from sp09003): Philip Star + Lucas Star.
+
+[[add]]
+id = "bond_of_the_stars"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sp09003"
+category = "synergy"
+icon_key = "sp11005"
+key_id = true
+name.es = "El lazo de las estrellas"
+name.en = "The Bond of the Stars"
+name.fr = "Le lien des étoiles"
+name.de = "Das Band der Sterne"
+name.it = "Il legame delle stelle"
+name.pt = "O laço das estrelas"
+name.ja = "[星/ほし]の[絆/きずな]"
+name.zh_hans = "星之羁绊"
+name.zh_hant = "星之羈絆"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyPool]]
+id = "philip_star"
+charas = ["c08010010", "c11908120"]
+
+[[add.embed.VRFW.SynergyPool]]
+id = "lucas_star"
+charas = ["c08010020", "c11908130", "c11908320"]
+
+[[add.embed.add]]
+key = "sp11005"
+slots = ["philip_star", "lucas_star"]  # both persons
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_stars_em080001"
+game = "#/menu/200_icon/01_icon_emblem/em080001.g4tx"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [42, 42] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_stars_star"
+game = "#/menu/200_icon/30_icon_synergy/icon_synergy.g4tx"
+sprite = "sp08001"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [28, 28] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_stars_em080001_rim"
+from = "syn_stars_em080001"
+ops = [{ op = "fill", rgb = [255, 255, 255] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "syn_bond_of_the_stars_icon"
+canvas = [56, 56]
+ops = [
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [22.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [23.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [24.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 23.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [25.0, 27.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 24.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 25.0] },
+  { op = "paste", image = "syn_stars_em080001_rim", centre = [26.0, 26.0] },
+  { op = "paste", image = "syn_stars_em080001", centre = [24.0, 25.0] },
+  { op = "paste", image = "syn_stars_star", centre = [42.0, 42.0] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sp11005"
+texture = "passives_synergies_icons"
+x = 720
+y = 0
+size = [56, 56]
+recipe = "syn_bond_of_the_stars_icon"
+
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+# In the retail synergy shop 0x5B032CEA for 10 cards of each of Philip Star + Lucas Star.
+[[add.embed.edit]]
+id = "0x5B032CEA"
+[[add.embed.edit.entry]]
+item = "bond_of_the_stars"
+stock = 1
+costs = [
+    { currency = "philip_star_card", count = 10 },
+    { currency = "lucas_star_card", count = 10 },
+  ]
+
+# In the Training Shop's synergy tab (the unified shops send 0x5B032CEA to the General Store).
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]
+item = "bond_of_the_stars"
+price = 1
+currency = "tk_bb000001"
+stock = 1
+
+[[VRFW.ItemCurrency]]
+id = "philip_star_card"
+spirit = 0x98ADA341  # chara_param of Philip Star c08010010
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "lucas_star_card"
+spirit = 0xB380F082  # chara_param of Lucas Star c08010020
+rarity = 4

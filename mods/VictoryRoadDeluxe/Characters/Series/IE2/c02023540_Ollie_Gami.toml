@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023540"  # Ollie Gami
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0x4B142F09, level = 28 },                        # Teleport Shot
-  { move = 0x2AF65736, level = 43 },                        # Bamboo Pattern
-]
+id = "ollie_gami"  # Ollie Gami
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+who00100 = 1  # Black Magic
+whs00220 = 28  # Teleport Shot
+whd00170 = 43  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x12741F9F  # DF/MF · forest
+id = "c02023540"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 197, technique = 203, pressure = 221, physical = 246, intelligence = 273, agility = 194, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Roda de ânimo[C]\\nNo início de cada parte: tens
 description.ja = "[CPASSIVE01]励ましの円陣[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]鼓劲围圈[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]鼓勁圍圈[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023540"
+head = "_face/02_IE2/c02023540/c02023540.g4tx"
+hair = "#F08E44"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

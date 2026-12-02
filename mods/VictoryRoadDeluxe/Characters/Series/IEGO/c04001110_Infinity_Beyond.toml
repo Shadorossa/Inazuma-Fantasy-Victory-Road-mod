@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001110"  # Infinity Beyond
-moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x5DA7EA06, level = 12 },                        # Boomerang Bluff
-  { move = 0xFB8202AD, level = 48 },                        # Gaussian Goal
-  { move = 0xF4A1E0B0, level = 60 },                        # Entropic Arrows
-]
+id = "infinity_beyond"  # Infinity Beyond
+
+[edit.moves]
+whs01510 = 1  # Bouncing Bomb
+who00760 = 12  # Boomerang Bluff
+whs02030 = 48  # Gaussian Goal
+whs01620 = 60  # Entropic Arrows
 
 [[edit.cards]]
-id = 0xDB13EDD7  # FW/MF · fire
+id = "c04001110"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 321, control = 262, technique = 221, pressure = 165, physical = 155, intelligence = 194, agility = 132, freedom = 393 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Além do infinito[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]無限の彼方へ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]超越无限[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]超越無限[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001110"
+head = "_face/04_GO1/c04001110/c04001110.g4tx"
+hair = "#3C4556"
+face = "#F8C89A"
+iris = "#33A3AE"
+skin = "#F8C89A"

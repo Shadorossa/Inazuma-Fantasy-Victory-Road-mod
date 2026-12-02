@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020050"  # Lee Bull-gae
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x3EC287DE, level = 20 },                        # Bubble Gum
-  { move = 0x6B97E265, level = 30 },                        # Bull Rush
-  { move = 0x087999EE, level = 38 },                        # Heel Drop
-]
+id = "lee_bull_gae"  # Lee Bull-gae
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+who00320 = 20  # Bubble Gum
+whs03200 = 30  # Bull Rush
+who00500 = 38  # Heel Drop
 
 [[edit.cards]]
-id = 0xBB611C95  # MF/GK · forest
+id = "c08020050"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 216, technique = 205, pressure = 205, physical = 163, intelligence = 201, agility = 190, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chifrada no contra-ataque[C]\\nPor cada adversári
 description.ja = "[CPASSIVE01]逆襲の角突き[C]\\nピッチ上の「ストライカー」の相手1人につき：\\nプレッシャー[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]反击顶角[C]\\n场上每有1名「射手」的对手：压迫[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]反擊頂角[C]\\n場上每有1名「射手」的對手：壓迫[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020050"
+head = "_face/08_ORION/c08020050/c08020050.g4tx"
+hair = "#484349"
+face = "#BA835A"
+iris = ""
+skin = "#BA835A"

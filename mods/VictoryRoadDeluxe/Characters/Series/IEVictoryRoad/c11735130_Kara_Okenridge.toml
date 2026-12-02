@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735130"  # Kara Okenridge
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "kara_okenridge"  # Kara Okenridge
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+who01060 = 20  # Easy Breezy Kid
+who00380 = 30  # Aikido
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xA2707D53  # MF/DF · wind
+id = "c11735130"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rebite Aéreo[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]空中リベット[C]\\n「スピードスター」の味方のダッシュ時：\\nテクニック[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空中铆钉[C]\\n「速度型」的队友冲刺时：技术[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空中鉚釘[C]\\n「速度型」的隊友衝刺時：技術[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735130"
+head = "_face/11_VICTORY/c11735130/c11735130.g4tx"
+hair = "#6EE5E1"
+face = "#D3A898"
+iris = "#936A8C"
+skin = "#D3A898"

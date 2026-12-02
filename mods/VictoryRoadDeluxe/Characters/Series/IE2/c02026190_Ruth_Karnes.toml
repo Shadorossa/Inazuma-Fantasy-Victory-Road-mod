@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026190"  # Ruth Karnes
-moves = [
-  { move = 0xAAA6489B, level = 14 },                        # Spiral Shot
-  { move = 0x6DD736DD, level = 30 },                        # Ribbon Shower
-  { move = 0xA7B451B3, level = 40 },                        # Paladin Strike
-  { move = 0x7A67325B, level = 42 },                        # Flame Dance
-]
+id = "ruth_karnes"  # Ruth Karnes
+
+[edit.moves]
+whs00190 = 14  # Spiral Shot
+who00440 = 30  # Ribbon Shower
+whs01140 = 40  # Paladin Strike
+whd00410 = 42  # Flame Dance
 
 [[edit.cards]]
-id = 0x970D393C  # MF/FW · forest
+id = "c02026190"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 227, technique = 215, pressure = 207, physical = 209, intelligence = 215, agility = 193, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Turbilhão do trilho[C]\\nQuando um colega da sua 
 description.ja = "[CPASSIVE01]小道のつむじ風[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]小径旋风[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]小徑旋風[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026190"
+head = "_face/02_IE2/c02026190/c02026190.g4tx"
+hair = "#719CC5"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

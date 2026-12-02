@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026670"  # Egon Timing
-moves = [
-  { move = 0x259F08C6, level = 14 },                        # Whirlwind Twister
-  { move = 0x34256515, level = 25 },                        # Dynamite Shot
-  { move = 0x3EC287DE, level = 34 },                        # Bubble Gum
-  { move = 0x8C990270, level = 48 },                        # Gunshot
-]
+id = "egon_timing"  # Egon Timing
+
+[edit.moves]
+who00030 = 14  # Whirlwind Twister
+whs00170 = 25  # Dynamite Shot
+who00320 = 34  # Bubble Gum
+whs01170 = 48  # Gunshot
 
 [[edit.cards]]
-id = 0x0CC10237  # MF/FW · mountain
+id = "c02026670"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 254, technique = 231, pressure = 193, physical = 174, intelligence = 204, agility = 182, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ritmo de granito[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]花崗岩のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]花岗岩节奏[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]花崗岩節奏[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026670"
+head = "_face/02_IE2/c02026670/c02026670.g4tx"
+hair = "#5A6D39"
+face = "#F1B67B"
+iris = "#573A07"
+skin = "#F1B67B"

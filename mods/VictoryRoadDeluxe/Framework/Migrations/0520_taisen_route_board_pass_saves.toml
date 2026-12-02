@@ -1,0 +1,149 @@
+type = "VRFW.Framework.Migration"
+# Taisen Route board pass (owner 2026-12-01: no empty tiles, no rank S lock counting one or two matches, no match
+# opening two chests, no two linked locks asking the same; docs/framework/chain-board.md §1): the tiles that left each
+# board leave each save's progress, rank marks and win counters (the later tiles' numbers go down). Each step runs only
+# on a progress string longer than the board's new tile count and no longer than its old one, so a save already in
+# the new layout (or of an older layout) is left as it is.
+schema = 1
+number = 520
+id = "VictoryRoadDeluxe.taisen_route_board_pass_saves"
+description = "Each save's Taisen Route progress follows the tiles taken out of the boards on 2026-12-01"
+phase = "saves"
+
+# go_maddie (12 tiles): p10 (a rank S lock counting one match)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "ranks"
+positions = [7]
+separator = ";"
+if_length = [12]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+part = "wins"
+positions = [7]
+separator = ";"
+if_length = [12]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_maddie"
+positions = [7]
+if_length = [12]
+
+# go_special (60 tiles): s2p10 (a rank S lock counting one match)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+part = "ranks"
+positions = [15]
+separator = ";"
+if_length = [60]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+part = "wins"
+positions = [15]
+separator = ";"
+if_length = [60]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+positions = [15]
+if_length = [60]
+
+# go_special_2 (58 tiles): sn_p14 (rank S after two matches), ar_s2c06 and ar_s2c07 (rewards into ar_s2c10: ar_m17 opens one chest), ar_s3p03 (the second of two linked rank S locks), ar_s3c16 (rewards into ar_s3c14: ar_m19 opens one chest); the board is no longer exempt
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "ranks"
+positions = [20, 48, 49, 52, 56]
+separator = ";"
+if_length = [54, 55, 56, 57, 58]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "wins"
+positions = [20, 48, 49, 52, 56]
+separator = ";"
+if_length = [54, 55, 56, 57, 58]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+positions = [20, 48, 49, 52, 56]
+if_length = [54, 55, 56, 57, 58]
+
+# ie2_coach_routes (27 tiles): m_lock (rank S after two matches)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "ranks"
+positions = [27]
+separator = ";"
+if_length = [27]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+part = "wins"
+positions = [27]
+separator = ";"
+if_length = [27]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_coach_routes"
+positions = [27]
+if_length = [27]
+
+# cs_main_routes_2 (29 tiles): hd_l01 (rank S, one match), ls_c25 and ls_c31 (rewards into ls_c22), ls_l30 (rank S, two matches), the empty fork ls_gate
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "ranks"
+positions = [8, 25, 26, 27, 29]
+separator = ";"
+if_length = [25, 26, 27, 28, 29]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+part = "wins"
+positions = [8, 25, 26, 27, 29]
+separator = ";"
+if_length = [25, 26, 27, 28, 29]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes_2"
+positions = [8, 25, 26, 27, 29]
+if_length = [25, 26, 27, 28, 29]
+
+# gx_earth_space (47 tiles): the empty path tiles s2c22, s4c01, s6c04 and the empty chests c_end1, c_end2, c_end3
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [23, 25, 38, 45, 46, 47]
+separator = ";"
+if_length = [42, 43, 44, 45, 46, 47]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "wins"
+positions = [23, 25, 38, 45, 46, 47]
+separator = ";"
+if_length = [42, 43, 44, 45, 46, 47]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [23, 25, 38, 45, 46, 47]
+if_length = [42, 43, 44, 45, 46, 47]

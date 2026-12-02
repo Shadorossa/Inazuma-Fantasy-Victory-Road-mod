@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500280"  # Blue Cleverley
-moves = [
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "blue_cleverley"  # Blue Cleverley
+
+[edit.moves]
+whk00040 = 20  # Shot Pocket
+whk01030 = 30  # Gyro-Blocker
+whd00900 = 30  # Mystic Mist
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x7E743128  # GK/DF · forest
+id = "c11500280"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jogada Fechada[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]封じ込めのプレー[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]封闭战术[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]封閉戰術[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500280"
+head = "_face/11_VICTORY/c11500280/c11500280.g4tx"
+hair = "#BA957A"
+face = "#FECBB8"
+iris = "#000000"
+skin = "#F9C8B4"

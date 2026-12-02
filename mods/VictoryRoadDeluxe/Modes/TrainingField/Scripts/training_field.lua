@@ -5,7 +5,7 @@ VictoryRoadDeluxe = VictoryRoadDeluxe or {}
 VictoryRoadDeluxe.TrainingField = VictoryRoadDeluxe.TrainingField or {}
 local info, warn = VRFW.logger("training_field")
 
--- The declaration types the part reads (Framework/DeclSchemas).
+-- The declaration types the part reads (Framework/Schemas).
 local ROOM_TYPE, MAZE_TYPE, LEVEL_TYPE = "VictoryRoadDeluxe.TrainingField.Room", "VictoryRoadDeluxe.TrainingField.Maze",
   "VictoryRoadDeluxe.TrainingField.Level"
 -- The keys of the part in the mod's save data, which every part of Victory Road Deluxe shares.
@@ -123,7 +123,7 @@ local function door_state(cell, maze, side, beaten)
   return to, "locked"
 end
 
--- The walkable rooms' rival of this visit (Modes/TrainingField/training_field_walk): a game of the level's rival games, picked
+-- The walkable rooms' rival of this visit (Modes/TrainingField/Patches): a game of the level's rival games, picked
 -- once and kept in the save, its team at the level's difficulty and the player who stands for it (the number 10, else
 -- the last field player of the roster). game, team, card; nil when the level has no rival games.
 local function walk_rival(level_no, level)
@@ -179,7 +179,7 @@ function VictoryRoadDeluxe.TrainingField.CommandRoom(id)
   end
   answer.spot = (spot ~= nil and spot.room == cell.id) and spot or nil
   answer.level = c.level
-  -- the walkable rooms (Modes/TrainingField/training_field_walk): the reception's entrance door leads to the level's first room
+  -- the walkable rooms (Modes/TrainingField/Patches): the reception's entrance door leads to the level's first room
   answer.walk_reception, answer.walk_room = walk_rooms(maze)
   answer.level_min = c.min or 1
   answer.level_max = c.max or 999
@@ -188,7 +188,7 @@ function VictoryRoadDeluxe.TrainingField.CommandRoom(id)
   answer.entry, answer.paid = ENTRY, VRFW.save.get(PAID_KEY, false) == true
   answer.rival_at = nil
   if level ~= nil then
-    -- the scout card: the walkable room's rival (Modes/TrainingField/training_field_walk)
+    -- the scout card: the walkable room's rival (Modes/TrainingField/Patches)
     answer.rival_games, answer.final_game, answer.scout = level.rivals, level.final, level.scout
     -- the walkable room's rival: the visit's game, its team and the player who stands for it
     answer.walk_game, answer.walk_team, answer.walk_card = walk_rival(c.level, level)

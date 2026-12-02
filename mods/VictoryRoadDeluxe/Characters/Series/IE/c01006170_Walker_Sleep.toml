@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006170"  # Walker Sleep
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0xBFCC20E7, level = 26 },                        # Wood Chopper
-  { move = 0xDBA0E5E3, level = 51 },                        # Gigant Wall
-]
+id = "walker_sleep"  # Walker Sleep
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00110 = 10  # Toughness Block
+whk00130 = 26  # Wood Chopper
+whk00170 = 51  # Gigant Wall
 
 [[edit.cards]]
-id = 0x42A65D4F  # GK/DF · mountain
+id = "c01006170"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião paciente[C]\\nPor cada colega de [CPASSIV
 description.ja = "[CPASSIVE01]忍耐の牙城[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]耐心据点[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]耐心據點[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006170"
+head = "_face/01_IE1/c01006170/c01006170.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

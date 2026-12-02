@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007060"  # Rip Winkle
-moves = [
-  { move = 0x4F58F805, level = 9 },                         # Coil Turn
-  { move = 0x09BBF3D9, level = 30 },                        # Dark Whirlwind
-  { move = 0x2AF65736, level = 44 },                        # Bamboo Pattern
-  { move = 0x58E8FC83, level = 59 },                        # Rolling Hell
-]
+id = "rip_winkle"  # Rip Winkle
+
+[edit.moves]
+whd00030 = 9  # Coil Turn
+who00400 = 30  # Dark Whirlwind
+whd00170 = 44  # Bamboo Pattern
+who00060 = 59  # Rolling Hell
 
 [[edit.cards]]
-id = 0xE2C3615C  # MF/DF · forest
+id = "c01007060"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 238, technique = 239, pressure = 205, physical = 201, intelligence = 230, agility = 192, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto paciente[C]\\nSe estiver a perder: custo 
 description.ja = "[CPASSIVE01]忍耐の本能[C]\\nビハインド中：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]耐心本能[C]\\n落后时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]耐心本能[C]\\n落後時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007060"
+head = "_face/01_IE1/c01007060/c01007060.g4tx"
+hair = "#655730"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

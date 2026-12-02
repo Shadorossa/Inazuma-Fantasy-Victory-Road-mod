@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009230"  # Mo Zarella
-moves = [
-  { move = 0x65B7C1F1, level = 7 },                         # Sumo Stomp
-  { move = 0x3D4653B0, level = 19 },                        # Poison Fog
-  { move = 0x4031A7F5, level = 37 },                        # Mole Fake
-  { move = 0xC16279D1, level = 55 },                        # Field of Force
-]
+id = "mo_zarella"  # Mo Zarella
+
+[edit.moves]
+whd00100 = 7  # Sumo Stomp
+who00120 = 19  # Poison Fog
+who00170 = 37  # Mole Fake
+who00480 = 55  # Field of Force
 
 [[edit.cards]]
-id = 0x7CEF3644  # MF/DF · forest
+id = "c01009230"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 243, technique = 248, pressure = 211, physical = 181, intelligence = 239, agility = 188, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coragem rebelde[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]反骨の勇気[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]叛逆勇气[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]叛逆勇氣[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009230"
+head = "_face/01_IE1/c01009230/c01009230.g4tx"
+hair = "#957D49"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

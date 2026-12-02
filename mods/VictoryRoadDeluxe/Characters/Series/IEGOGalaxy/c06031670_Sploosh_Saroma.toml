@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031670"  # Sploosh Saroma
-moves = [
-  { move = 0x87BC8A8C, level = 5 },                         # Hydro Flow
-  { move = 0xFD49C046, level = 18 },                        # Bubble Trouble
-  { move = 0xC79443BB, level = 30 },                        # Waterfall
-  { move = 0x04941270, level = 45 },                        # Vac Attack
-]
+id = "sploosh_saroma"  # Sploosh Saroma
+
+[edit.moves]
+who01220 = 5  # Hydro Flow
+whs02530 = 18  # Bubble Trouble
+whd01310 = 30  # Waterfall
+whd00640 = 45  # Vac Attack
 
 [[edit.cards]]
-id = 0x5839372D  # MF/DF · wind
+id = "c06031670"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gestão de energia[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]エネルギー管理[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]体能管理[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]體能管理[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031670"
+head = "_face/06_GO3/c06031670/c06031670.g4tx"
+hair = "#506D73"
+face = "#B8DCE6"
+iris = "#8C4284"
+skin = "#B8DCE6"

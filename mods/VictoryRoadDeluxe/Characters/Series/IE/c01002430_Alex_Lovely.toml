@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002430"  # Alex Lovely
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x259F08C6, level = 22 },                        # Whirlwind Twister
-  { move = 0x6ADE9E01, level = 34 },                        # Illusory Ball
-  { move = 0x2EBA803A, level = 45 },                        # Dirt Ball
-]
+id = "alex_lovely"  # Alex Lovely
+
+[edit.moves]
+who00300 = 1  # Double Touch
+who00030 = 22  # Whirlwind Twister
+who00040 = 34  # Illusory Ball
+whs00360 = 45  # Dirt Ball
 
 [[edit.cards]]
-id = 0xAF63CDF7  # DF/MF · wind
+id = "c01002430"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lama encantadora[C]\\nQuando uma colega feminina �
 description.ja = "[CPASSIVE01]魅惑の泥[C]\\n「キャプテン」の女性の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]迷人的泥浆[C]\\n「队长」的女性队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]迷人的泥漿[C]\\n「隊長」的女性隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002430"
+head = "_face/01_IE1/c01002430/c01002430.g4tx"
+hair = "#77380F"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

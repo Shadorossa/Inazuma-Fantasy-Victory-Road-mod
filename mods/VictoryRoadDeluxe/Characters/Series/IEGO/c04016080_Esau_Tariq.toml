@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016080"  # Esau Tariq
-moves = [
-  { move = 0x37601AC5, level = 7 },                         # Card Shark
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x15138722, level = 47 },                        # Will-o'-the-Wisp Shot
-  { move = 0x88D5D57C, level = 58 },                        # Judgment Ray
-]
+id = "esau_tariq"  # Esau Tariq
+
+[edit.moves]
+whd00760 = 7  # Card Shark
+who00040 = 20  # Illusory Ball
+whs01590 = 47  # Will-o'-the-Wisp Shot
+whd01360 = 58  # Judgment Ray
 
 [[edit.cards]]
-id = 0xABA42DA0  # MF/DF · forest
+id = "c04016080"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 238, technique = 319, pressure = 201, physical = 143, intelligence = 234, agility = 155, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016080"
+head = "_face/04_GO1/c04016080/c04016080.g4tx"
+hair = "#F3E2C8"
+face = "#F9C69D"
+iris = "#B9383C"
+skin = "#F9C69D"

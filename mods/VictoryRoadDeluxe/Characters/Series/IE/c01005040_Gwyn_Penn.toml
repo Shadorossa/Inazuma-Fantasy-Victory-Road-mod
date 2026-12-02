@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005040"  # Gwyn Penn
-moves = [
-  { move = 0x94E17324, level = 8 },                         # Tornado Catch
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 25 },                        # Wood Chopper
-  { move = 0x96A7CD7D, level = 55 },                        # Tsunami Wall
-]
+id = "gwyn_penn"  # Gwyn Penn
+
+[edit.moves]
+whk00100 = 8  # Tornado Catch
+whk00190 = 10  # Killer Blade
+whk00130 = 25  # Wood Chopper
+whk00200 = 55  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x7AFCCB55  # GK/DF · wind
+id = "c01005040"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso paciente[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]忍耐の脈[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]耐心脉搏[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]耐心脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005040"
+head = "_face/01_IE1/c01005040/c01005040.g4tx"
+hair = "#DAD7A0"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

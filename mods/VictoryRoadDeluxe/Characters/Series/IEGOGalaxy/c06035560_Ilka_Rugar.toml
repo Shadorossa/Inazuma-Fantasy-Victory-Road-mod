@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035560"  # Ilka Rugar
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0xF88DC090, level = 21 },                        # Z Slash
-  { move = 0x4A17EE80, level = 35 },                        # Hunter's Net
-  { move = 0xAB1367C0, level = 53 },                        # Giant Beanstalk
-]
+id = "ilka_rugar"  # Ilka Rugar
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+who01170 = 21  # Z Slash
+whd00730 = 35  # Hunter's Net
+whs02550 = 53  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0xCC062F62  # DF/MF · fire
+id = "c06035560"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque fino[C]\\nTécnica [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035560"
+head = "_face/06_GO3/c06035560/c06035560.g4tx"
+hair = "#596563"
+face = "#D1D196"
+iris = "#000000"
+skin = "#9DA2A7"

@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 801FCB97 トレジャーペンダント, Galaxy
+id = "treasure_pendant"
+base = "eq_ac0105201"
+category = "pendant"
+icon_key = "eq_ac9931802"
+icon_png = "eq_ac9931802_Treasure_Pendant.png"
+key_id = true
+affinity_position = "none"
+name.es = "Colgante Tesoro"
+name.en = "Treasure Pendant"
+name.fr = "Pendentif Trésor"
+name.de = "Schatz-Anhänger"
+name.it = "Collanina Tesoro"
+name.pt = "Pingente Tesouro"
+name.ja = "トレジャーペンダント"
+name.zh_hans = "宝藏吊坠"
+name.zh_hant = "寶藏吊墜"
+[add.scale_stats]
+kick = 0.1714
+control = 0.4143
+technique = 0
+pressure = 0.4143
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_ac0105201
+item = "VictoryRoadDeluxe.treasure_pendant"
+costs = [{ currency = "tk_si000001", count = 6 }, { currency = "tk_si000005", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_ac0105201
+item = "VictoryRoadDeluxe.treasure_pendant"
+price = 4
+currency = "tk_bb000001"

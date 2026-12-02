@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026230"  # Emma Barres
-moves = [
-  { move = 0x0CF4E55C, level = 16 },                        # Double Touch
-  { move = 0x55C71D2A, level = 22 },                        # About Face
-  { move = 0x28B0E96F, level = 27 },                        # Heavy Mettle
-  { move = 0x592A96B4, level = 36 },                        # Afterimage
-]
+id = "emma_barres"  # Emma Barres
 VRFW.MoveGrades = [
   { Move = 0x0CF4E55C, Grade = 1 },                         # Double Touch
 ]
 
+[edit.moves]
+who00300 = 16  # Double Touch
+whd00220 = 22  # About Face
+whd00270 = 27  # Heavy Mettle
+who00160 = 36  # Afterimage
+
 [[edit.cards]]
-id = 0x6FA46FEF  # DF/MF · wind
+id = "c02026230"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 194, technique = 176, pressure = 230, physical = 215, intelligence = 240, agility = 189, freedom = 385 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Inspiração do capitão[C]\\nTécnica [CPASSIVE01
 description.ja = "[CPASSIVE01]キャプテンの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026230"
+head = "_face/02_IE2/c02026230/c02026230.g4tx"
+hair = "#425869"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

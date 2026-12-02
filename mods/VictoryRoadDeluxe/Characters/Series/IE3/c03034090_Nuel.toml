@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034090"  # Nuel
-moves = [
-  { move = 0x6E53E2B3, level = 1 },                         # Angel Ball
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x8EDFBC29, level = 61 },                        # Double Jaw
-  { move = 0x47380F29, level = 69 },                        # Echo Ball
-]
+id = "nuel"  # Nuel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00610 = 1  # Racing Flame
+whs01270 = 61  # Double Jaw
+who00570 = 69  # Echo Ball
 
 [[edit.cards]]
-id = 0xA7D1B984  # MF/DF · forest
+id = "c03034090"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 259, technique = 285, pressure = 207, physical = 162, intelligence = 262, agility = 193, freedom = 213 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Coro de trombetas[C]\\nTécnica [CPASSIVE01]+6%[C]
 description.ja = "[CPASSIVE01]トランペットの合唱[C]\\n[CPASSIVE01]天空の使徒[C]の味方全員のテクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]号角合唱[C]\\n所有[CPASSIVE01]天空的使者[C]的队友的技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]號角合唱[C]\\n所有[CPASSIVE01]天空的使者[C]的隊友的技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034090"
+head = "_face/03_IE3/c03034090/c03034090.g4tx"
+hair = "#E9EBEA"
+face = "#FFE1B2"
+iris = "#483B2A"
+skin = "#FFE0B1"

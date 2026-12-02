@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002960"  # Mac Emake
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x05567847, level = 27 },                        # Runaway Train
-  { move = 0x179492C5, level = 28 },                        # Center Scythe Slice
-]
+id = "mac_emake"  # Mac Emake
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+who00670 = 22  # Pyrokinetic
+whd00740 = 27  # Runaway Train
+whd01280 = 28  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0x88F48546  # DF/MF · mountain
+id = "c04002960"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rocha de asteroide[C]\\nAo ganhar um bloqueio: pre
 description.ja = "[CPASSIVE01]小惑星の岩[C]\\nブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]小行星岩[C]\\n拦截成功时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]小行星岩[C]\\n攔截成功時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002960"
+head = "_face/04_GO1/c04002960/c04002960.g4tx"
+hair = "#4E5C4B"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

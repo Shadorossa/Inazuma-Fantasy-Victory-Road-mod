@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030230"  # Sonny Shore
-moves = [
-  { move = 0xD8794890, level = 5 },                         # Kangaroo Kick
-  { move = 0x78E027BC, level = 37 },                        # Shine Drive
-  { move = 0x4E9A9232, level = 40 },                        # Spinning Cut
-  { move = 0x025FD09B, level = 53 },                        # Volcano Cut
-]
+id = "sonny_shore"  # Sonny Shore
+
+[edit.moves]
+who00490 = 5  # Kangaroo Kick
+whs00300 = 37  # Shine Drive
+whd00130 = 40  # Spinning Cut
+whd00340 = 53  # Volcano Cut
 
 [[edit.cards]]
-id = 0xD1D81237  # DF/MF · fire
+id = "c03030230"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 193, technique = 196, pressure = 221, physical = 242, intelligence = 267, agility = 220, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto do canguru[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]カンガルージャンプ[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方のダッシュ時：アジリティ[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]袋鼠跳[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]袋鼠跳[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030230"
+head = "_face/03_IE3/c03030230/c03030230.g4tx"
+hair = "#BA9257"
+face = "#F7E5CB"
+iris = "#A44545"
+skin = "#F6E5CB"

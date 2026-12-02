@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032090"  # Lucan Stag
+id = "lucan_stag"  # Lucan Stag
 moves = [
-  { move = 0xAB1367C0, level = 4 },                         # Giant Beanstalk
-  { move = 0xD1E62D0A, level = 11 },                        # Mushroom Hop
-  { move = 0xF5A22139, level = 34 },                        # Bindweed
-  { move = 0xC9BAEA82, level = 53 },                        # Eye of the Storm
+  { move = "whs02550", level = 4 },                         # Giant Beanstalk
+  { move = "who01240", level = 11 },                        # Mushroom Hop
+  { move = "whd01330", level = 34 },                        # Bindweed
+  { move = "who00980", level = 53 },                        # Eye of the Storm
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x94DC0264, level = 20 },                        # wso000220
+  { move = "wso000220", level = 20 },                        # wso000220
 ]
 
 [[edit.cards]]
-id = 0xD082C9FF  # MF/DF · mountain
+id = "c06032090"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Chifres do escaravelho-veado[C]\\nPor cada aliado 
 description.ja = "[CPASSIVE01]クワガタの角[C]\\nピッチ上の[CPASSIVE01]ラトニークイレブン[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锹甲之角[C]\\n场上每有1名[CPASSIVE01]拉托尼克十一人[C]的队友：体格[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鍬甲之角[C]\\n場上每有1名[CPASSIVE01]拉托尼克十一人[C]的隊友：體格[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032090"
+head = "_face/06_GO3/c06032090/c06032090.g4tx"
+hair = "#FFFAE7"
+face = "#9DA2A8"
+iris = "#030303"
+skin = "#9DA2A8"

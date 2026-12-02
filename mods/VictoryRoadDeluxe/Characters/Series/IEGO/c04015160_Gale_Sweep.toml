@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015160"  # Gale Sweep
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x530CDFC1, level = 44 },                        # Mystifying Mist
-  { move = 0x62BE692D, level = 53 },                        # Whirlwind Force
-]
+id = "gale_sweep"  # Gale Sweep
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+whd00910 = 38  # Wall of Atlantis
+whd00720 = 44  # Mystifying Mist
+whd00500 = 53  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x2650C5F7  # DF/GK · wind
+id = "c04015160"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 176, technique = 213, pressure = 267, physical = 207, intelligence = 278, agility = 185, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015160"
+head = "_face/04_GO1/c04015160/c04015160.g4tx"
+hair = "#98BBC9"
+face = "#FFE1B1"
+iris = "#622D7B"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710020"  # Jensen Nariopoulos
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "jensen_nariopoulos"  # Jensen Nariopoulos
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00640 = 30  # Vac Attack
+who01060 = 30  # Easy Breezy Kid
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xF7B78577  # DF/MF · wind
+id = "c11710020"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Entrada em Cena[C]\\nQuando um colega de Vento faz
 description.ja = "[CPASSIVE01]華麗なる登場[C]\\n風属性の味方のダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]登场亮相[C]\\n风属性的队友冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]登場亮相[C]\\n風屬性的隊友衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710020"
+head = "_face/11_VICTORY/c11710020/c11710020.g4tx"
+hair = "#C2582E"
+face = "#FEDACA"
+iris = "#635E59"
+skin = "#FFDACA"

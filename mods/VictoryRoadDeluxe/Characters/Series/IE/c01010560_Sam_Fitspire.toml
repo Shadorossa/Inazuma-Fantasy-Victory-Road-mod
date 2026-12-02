@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010560"  # Sam Fitspire
-moves = [
-  { move = 0x94E17324, level = 15 },                        # Tornado Catch
-  { move = 0xA7157B91, level = 17 },                        # Power Shield
-  { move = 0xE9968761, level = 32 },                        # Rocket Kobushi
-  { move = 0xBA833662, level = 48 },                        # Million Hands
-]
+id = "sam_fitspire"  # Sam Fitspire
+
+[edit.moves]
+whk00100 = 15  # Tornado Catch
+whk00020 = 17  # Power Shield
+whk00150 = 32  # Rocket Kobushi
+whk00630 = 48  # Million Hands
 
 [[edit.cards]]
-id = 0x44BFB2BE  # GK/FW · forest
+id = "c01010560"  # GK/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça fechada da floresta[C]\\nQuando a sua equ
 description.ja = "[CPASSIVE01]森の閉ざされた鎧[C]\\n自チームのゴール時：獲得テンション[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]森之封闭铠甲[C]\\n己方进球时：获得的气势[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]森之封閉鎧甲[C]\\n己方進球時：獲得的氣勢[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010560"
+head = "_face/01_IE1/c01010560/c01010560.g4tx"
+hair = "#E09F8D"
+face = "#E7B06F"
+iris = "#81738D"
+skin = "#E7B06F"

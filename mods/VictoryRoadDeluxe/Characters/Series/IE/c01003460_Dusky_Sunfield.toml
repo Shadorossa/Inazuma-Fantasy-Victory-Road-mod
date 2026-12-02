@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003460"  # Dusky Sunfield
-moves = [
-  { move = 0x73C5AF40, level = 6 },                         # Dash Accelerator
-  { move = 0x6B1CF436, level = 12 },                        # Bewildered
-  { move = 0x4031A7F5, level = 20 },                        # Mole Fake
-  { move = 0xAE2B3429, level = 58 },                        # Atomic Flare
-]
+id = "dusky_sunfield"  # Dusky Sunfield
+
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+who00140 = 12  # Bewildered
+who00170 = 20  # Mole Fake
+whs00790 = 58  # Atomic Flare
 
 [[edit.cards]]
-id = 0x6AA85ED7  # MF/FW · wind
+id = "c01003460"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 271, technique = 289, pressure = 157, physical = 173, intelligence = 220, agility = 155, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque fluido[C]\\nAo ganhar um duelo: poder de [C
 description.ja = "[CPASSIVE01]流麗な技[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]流畅把戏[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]流暢把戲[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003460"
+head = "_face/01_IE1/c01003460/c01003460.g4tx"
+hair = "#615269"
+face = "#B97D49"
+iris = "#4A3850"
+skin = "#B97D49"

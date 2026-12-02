@@ -1,6 +1,6 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 # Twelve Victory Road players in their Inazuma Eleven Cross look (heads c90000360 to c90000470 of the Cross game, matched to
@@ -10,27 +10,37 @@ language = "en"
 # Each has a face icon of his Cross head, GameFiles/face/<row name>_l.g4tx.
 [[add]]
 id = "kelvin_steelborne_cross"  # Kelvin Steelborne (Cross)
-base = "c11010200"
+template = "c11010200"
 order = 80
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x6D9EF951  # crc32("c90000360")
-name = "c90000360"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010200 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010200 (the team of origin)
 
 [add.new_model]
-id = 0xC2CBB9DF  # crc32("c90000360_model")
-from = 0xEBD36B10  # model of c11010200
+from = "c11010200"  # model of c11010200
 order = 88
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000360/c90000360.g4md"
 
 [[add.cards]]
-id = 0x92F2D78E  # crc32("c90000360_card")
-from = 0xDB000323  # Kelvin Steelborne's first card (c11010200)
+from = "c11010200"  # Kelvin Steelborne's first card (c11010200)
 order = 85
 element = "mountain"
 position = "df"
 sub_position = "gk"
 growth_pattern = 0
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000360"  # kelvin_steelborne_cross
+id = "0x6D9EF951"
+head = "_face/90_CROSS/c90000360/c90000360.g4tx"
+hair = "#CCA4CC"
+face = "#FEE0D6"
+iris = "#A4569F"
+skin = "#FEE0D6"
+zones = { face = "c90000360_face.png", hair = "c90000360_hair.png" }

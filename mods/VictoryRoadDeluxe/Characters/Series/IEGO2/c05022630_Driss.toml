@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022630"  # Driss
-moves = [
-  { move = 0x5643C944, level = 2 },                         # Killer Slide
-  { move = 0x0BFD4D80, level = 15 },                        # Grand Slam
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x4A17EE80, level = 53 },                        # Hunter's Net
-]
+id = "driss"  # Driss
+
+[edit.moves]
+whd00020 = 2  # Killer Slide
+who00700 = 15  # Grand Slam
+whd00180 = 30  # Harvest
+whd00730 = 53  # Hunter's Net
 
 [[edit.cards]]
-id = 0x22686EEA  # DF/MF · forest
+id = "c05022630"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mata vigilante[C]\\nNo seu meio-campo: poder de [C
 description.ja = "[CPASSIVE01]見張る茂み[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]警觉密林[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]警覺密林[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022630"
+head = "_face/05_GO2/c05022630/c05022630.g4tx"
+hair = "#9BA3EB"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

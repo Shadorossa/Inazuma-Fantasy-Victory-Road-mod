@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704090"  # Edmund Boon
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x47657634, level = 20 },                        # Flame Breath
-  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-]
+id = "edmund_boon"  # Edmund Boon
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whk00290 = 20  # Flame Breath
+whk00840 = 30  # Shot Stopper
+whk00630 = 38  # Million Hands
 
 [[edit.cards]]
-id = 0xA641E25B  # GK/DF · fire
+id = "c11704090"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Economia Coletiva[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]みんなで節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]集体节约[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]集體節約[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704090"
+head = "_face/11_VICTORY/c11704090/c11704090.g4tx"
+hair = "#8A4885"
+face = "#F2C5A6"
+iris = "#D376C6"
+skin = "#F2C5A6"

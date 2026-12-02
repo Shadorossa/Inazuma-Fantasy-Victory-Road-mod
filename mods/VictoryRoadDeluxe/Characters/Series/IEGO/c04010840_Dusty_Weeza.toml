@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010840"  # Dusty Weeza
-moves = [
-  { move = 0x24E5068E, level = 14 },                        # Fractal Repeller
-  { move = 0x79E3E635, level = 24 },                        # Racing Flame
-  { move = 0xAA67E325, level = 31 },                        # Desert Blast
-  { move = 0x8917BF4B, level = 44 },                        # Willy-Willy
-]
+id = "dusty_weeza"  # Dusty Weeza
+
+[edit.moves]
+whd00970 = 14  # Fractal Repeller
+whd00610 = 24  # Racing Flame
+whd00580 = 31  # Desert Blast
+whd01260 = 44  # Willy-Willy
 
 [[edit.cards]]
-id = 0x2C696CC8  # DF/MF · fire
+id = "c04010840"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 186, technique = 234, pressure = 159, physical = 243, intelligence = 188, agility = 149, freedom = 242 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Linhagem do Fogo[C]\\nPoder de [CR]Broca de Fogo[C
 description.ja = "[CPASSIVE01]炎の系譜[C]\\nチーム全員の[CR]スクリュードライバー[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火之血统[C]\\n全队[CR]火焰回旋踢[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火之血統[C]\\n全隊[CR]火焰迴旋踢[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010840"
+head = "_face/04_GO1/c04010840/c04010840.g4tx"
+hair = "#5C544C"
+face = "#F2BC80"
+iris = ""
+skin = "#F2BC80"

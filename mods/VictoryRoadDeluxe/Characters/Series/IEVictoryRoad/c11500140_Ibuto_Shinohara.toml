@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500140"  # Ibuto Shinohara
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x3AB14410, level = 20 },                        # Swirly Shot
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x322F0C40, level = 38 },                        # Spider Web
-]
+id = "ibuto_shinohara"  # Ibuto Shinohara
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whs10050 = 20  # Swirly Shot
+who01010 = 30  # Swallow Counter
+whd00060 = 38  # Spider Web
 
 [[edit.cards]]
-id = 0xD087C07D  # MF/DF · fire
+id = "c11500140"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 248, technique = 261, pressure = 190, physical = 197, intelligence = 231, agility = 177, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Plano de jogo[C]\\nInteligência [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]ゲームプラン[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]比赛计划[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]比賽計畫[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500140"
+head = "_face/11_VICTORY/c11500140/c11500140.g4tx"
+hair = "#4A3542"
+face = "#C38C77"
+iris = "#3C676E"
+skin = "#C38C77"

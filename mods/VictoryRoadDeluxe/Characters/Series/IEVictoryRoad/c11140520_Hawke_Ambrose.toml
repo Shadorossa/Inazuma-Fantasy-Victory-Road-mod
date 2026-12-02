@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140520"  # Hawke Ambrose
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x2BF596BF, level = 30 },                        # Tsunami Boost
-  { move = 0xA2FB4736, level = 38 },                        # Flying Fish
-]
+id = "hawke_ambrose"  # Hawke Ambrose
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+who00630 = 20  # Ultra Moon
+whs00460 = 30  # Tsunami Boost
+whs01640 = 38  # Flying Fish
 
 [[edit.cards]]
-id = 0xEFC52BF1  # MF/GK · wind
+id = "c11140520"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chama sobre a água[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]水上の炎[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]水上之焰[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]水上之焰[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140520"
+head = "_face/11_VICTORY/c11140520/c11140520.g4tx"
+hair = "#41384B"
+face = "#FAC3AB"
+iris = "#80645E"
+skin = "#FAC3AB"

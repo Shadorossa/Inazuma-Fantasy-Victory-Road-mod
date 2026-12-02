@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027260"  # Cody Fink
-moves = [
-  { move = 0x79224D8B, level = 22 },                        # Freeze Shot
-  { move = 0xC7A9BB3A, level = 30 },                        # Whirlwind Cut
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-  { move = 0x4CDC2C6B, level = 52 },                        # Shooting Star
-]
+id = "cody_fink"  # Cody Fink
 VRFW.MoveGrades = [
   { Move = 0x79224D8B, Grade = 1 },                         # Freeze Shot
 ]
 
+[edit.moves]
+whs00200 = 22  # Freeze Shot
+who00180 = 30  # Whirlwind Cut
+who00220 = 38  # Dash Storm
+whd00230 = 52  # Shooting Star
+
 [[edit.cards]]
-id = 0xAA6FFCCF  # MF/FW · forest
+id = "c02027260"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cadência de ramo[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]枝のカデンツ[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树枝韵律[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹枝韻律[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027260"
+head = "_face/02_IE2/c02027260/c02027260.g4tx"
+hair = "#848D72"
+face = "#FECA88"
+iris = "#5C373F"
+skin = "#FFC987"

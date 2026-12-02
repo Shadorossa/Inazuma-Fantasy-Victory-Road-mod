@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036620"  # Uni & Sync
-moves = [
-  { move = 0x81FC5E34, level = 23 },                        # Driving Header
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0xEFFC6FA8, level = 36 },                        # Warhead
-  { move = 0x9FEEC7A9, level = 50 },                        # Gigaton Head
-]
+id = "uni_sync"  # Uni & Sync
+
+[edit.moves]
+whs02460 = 23  # Driving Header
+who00600 = 30  # Foul Offence 3
+whs01530 = 36  # Warhead
+whs02070 = 50  # Gigaton Head
 
 [[edit.cards]]
-id = 0xB899FBD1  # FW/MF · fire
+id = "c06036620"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 289, control = 246, technique = 213, pressure = 186, physical = 181, intelligence = 198, agility = 196, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036620"
+head = "_face/06_GO3/c06036620/c06036620.g4tx"
+hair = "#3F395F"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022250"  # Peter Mildred
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x18019E0A, level = 37 },                        # Double Grenade
-  { move = 0x17A96A44, level = 44 },                        # Clone Faker
-]
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+whd00140 = 1  # Defence Scan
+whs00540 = 37  # Double Grenade
+who00010 = 44  # Clone Faker
 
 [[edit.cards]]
-id = 0xB69C5F3E  # MF/DF · forest
+id = "c02022250"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto de treino[C]\\nTempo de recarga [CPASSIVE01]
 description.ja = "[CPASSIVE01]練習ジャンプ[C]\\n「アクロバット」の味方全員のリキャスト時間[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]训练跳跃[C]\\n所有「杂技型」的队友的冷却时间[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]訓練跳躍[C]\\n所有「雜技型」的隊友的冷卻時間[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022250"
+head = "_face/02_IE2/c02022250/c02022250.g4tx"
+hair = "#6C4838"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700730"  # Sadley Lonsom
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0xDB01CFC1, level = 20 },                        # Thunder Beast
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-]
+id = "sadley_lonsom"  # Sadley Lonsom
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs01010 = 20  # Thunder Beast
+who00380 = 30  # Aikido
+whs01130 = 30  # Megalodon
 
 [[edit.cards]]
-id = 0xD6838B03  # FW/MF · wind
+id = "c11700730"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Balada a solo[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]ソロバラード[C]\\nピッチ上の[CPASSIVE01]軽音楽部[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]独唱情歌[C]\\n场上每有1名[CPASSIVE01]轻音乐社[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]獨唱情歌[C]\\n場上每有1名[CPASSIVE01]輕音樂社[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700730"
+head = "_face/11_VICTORY/c11700730/c11700730.g4tx"
+hair = "#2E3339"
+face = "#FFDBCB"
+iris = "#488FE7"
+skin = "#FFDBCB"

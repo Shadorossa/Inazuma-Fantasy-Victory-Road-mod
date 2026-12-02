@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011220"  # Lynne Wildcat
-moves = [
-  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xD8794890, level = 20 },                        # Kangaroo Kick
-  { move = 0x332CCDC9, level = 27 },                        # Heel Kick
-]
+id = "lynne_wildcat"  # Lynne Wildcat
+
+[edit.moves]
+whs01520 = 12  # Headbanger
+who00700 = 19  # Grand Slam
+who00490 = 20  # Kangaroo Kick
+whs00570 = 27  # Heel Kick
 
 [[edit.cards]]
-id = 0xCF1829FD  # FW/MF · forest
+id = "c04011220"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 278, technique = 177, pressure = 143, physical = 224, intelligence = 171, agility = 205, freedom = 209 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Finalizador de Floresta[C]\\nPoder de [CPASSIVE01]
 description.ja = "[CPASSIVE01]林のストライカー[C]\\n林属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]林之射手[C]\\n所有林属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]林之射手[C]\\n所有林屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011220"
+head = "_face/04_GO1/c04011220/c04011220.g4tx"
+hair = "#92A7A9"
+face = "#F9EAD0"
+iris = "#3F5759"
+skin = "#F7E5CB"

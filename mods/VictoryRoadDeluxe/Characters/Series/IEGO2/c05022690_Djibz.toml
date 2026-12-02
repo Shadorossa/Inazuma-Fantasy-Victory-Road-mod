@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022690"  # Djibz
-moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0xF94FAAA7, level = 6 },                         # Decoy Deploy
-  { move = 0xE196F1D1, level = 48 },                        # Burning Bomb
-  { move = 0x0B011EBF, level = 56 },                        # Fireball Screw
-]
+id = "djibz"  # Djibz
+
+[edit.moves]
+whs02330 = 1  # Double Helix
+who01070 = 6  # Decoy Deploy
+who01160 = 48  # Burning Bomb
+whs01180 = 56  # Fireball Screw
 
 [[edit.cards]]
-id = 0xD8878660  # MF/FW · fire
+id = "c05022690"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brasas do guerreiro[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]戦士の残り火[C]\\n[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]战士余烬[C]\\n[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]戰士餘燼[C]\\n[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022690"
+head = "_face/05_GO2/c05022690/c05022690.g4tx"
+hair = "#F0B3C3"
+face = "#E4A363"
+iris = "#88B4A5"
+skin = "#E4A363"

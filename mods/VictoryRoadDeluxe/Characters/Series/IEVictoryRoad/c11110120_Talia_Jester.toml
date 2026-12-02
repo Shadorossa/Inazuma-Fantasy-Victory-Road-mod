@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110120"  # Talia Jester
-moves = [
-  { move = 0x47657634, level = 13 },                        # Flame Breath
-  { move = 0x5B3151F0, level = 20 },                        # Nitro Slap
-  { move = 0xC636A810, level = 30 },                        # Combustion Catch
-  { move = 0xEA12530F, level = 38 },                        # Double Rocket
-]
+id = "talia_jester"  # Talia Jester
+
+[edit.moves]
+whk00290 = 13  # Flame Breath
+whk00580 = 20  # Nitro Slap
+whk00760 = 30  # Combustion Catch
+whk00350 = 38  # Double Rocket
 
 [[edit.cards]]
-id = 0x202C0C5D  # GK/FW · fire
+id = "c11110120"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 204, technique = 178, pressure = 192, physical = 259, intelligence = 192, agility = 242, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fechar o jogo[C]\\nSe estiver a ganhar:\\npoder de
 description.ja = "[CPASSIVE01]試合を締める[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]锁定比赛[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鎖定比賽[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110120"
+head = "_face/11_VICTORY/c11110120/c11110120.g4tx"
+hair = "#EA664D"
+face = "#FEE0D6"
+iris = "#FFA686"
+skin = "#FEE0D6"

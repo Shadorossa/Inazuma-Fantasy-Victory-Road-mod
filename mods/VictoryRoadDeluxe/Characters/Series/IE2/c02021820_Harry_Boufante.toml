@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021820"  # Harry Boufante
-moves = [
-  { move = 0x37A1B17B, level = 25 },                        # Fire Rooster
-  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0xC5EF0563, level = 60 },                        # Three-Legged Rush
-]
+id = "harry_boufante"  # Harry Boufante
+
+[edit.moves]
+whs00370 = 25  # Fire Rooster
+whd00090 = 30  # Shadow Stitch
+whd00590 = 50  # Am-Bush
+who00280 = 60  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0xE6FFE3C1  # DF/MF · wind
+id = "c02021820"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 205, technique = 213, pressure = 228, physical = 243, intelligence = 286, agility = 198, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pássaro mensageiro[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]使いの鳥[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]信使之鸟[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]信使之鳥[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021820"
+head = "_face/02_IE2/c02021820/c02021820.g4tx"
+hair = "#736951"
+face = "#E1D3B8"
+iris = "#303E40"
+skin = "#D6A05A"

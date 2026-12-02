@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025910"  # Bob Jammen
-moves = [
-  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
-  { move = 0xDA628FD4, level = 21 },                        # Sliding Goal
-  { move = 0x5E7E4775, level = 38 },                        # Table-Turner
-  { move = 0xF2CB0879, level = 75 },                        # Mugen the Hand
-]
+id = "bob_jammen"  # Bob Jammen
+
+[edit.moves]
+whk00310 = 13  # Drill Smasher
+whk00070 = 21  # Sliding Goal
+whk00280 = 38  # Table-Turner
+whk00240 = 75  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x43724D62  # GK/MF · fire
+id = "c02025910"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 213, technique = 221, pressure = 205, physical = 251, intelligence = 230, agility = 236, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rede de forja[C]\\nPoder dos remates que sofre de 
 description.ja = "[CPASSIVE01]鍛冶場の網[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]熔炉之网[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]熔爐之網[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025910"
+head = "_face/02_IE2/c02025910/c02025910.g4tx"
+hair = "#D4C4AB"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

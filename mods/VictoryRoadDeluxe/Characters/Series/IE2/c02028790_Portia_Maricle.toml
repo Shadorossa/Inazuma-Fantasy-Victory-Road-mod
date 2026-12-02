@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028790"  # Portia Maricle
-moves = [
-  { move = 0x18C035B4, level = 10 },                        # Ghost Pull
-  { move = 0xAA67E325, level = 22 },                        # Desert Blast
-  { move = 0x4D1E465C, level = 32 },                        # Fake Bomber
-  { move = 0x34256515, level = 45 },                        # Dynamite Shot
-]
+id = "portia_maricle"  # Portia Maricle
+
+[edit.moves]
+whd00150 = 10  # Ghost Pull
+whd00580 = 22  # Desert Blast
+whd00330 = 32  # Fake Bomber
+whs00170 = 45  # Dynamite Shot
 
 [[edit.cards]]
-id = 0x735F32BD  # MF/DF · forest
+id = "c02028790"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Batuta de ramo[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]枝のタクト[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树枝指挥棒[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹枝指揮棒[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028790"
+head = "_face/02_IE2/c02028790/c02028790.g4tx"
+hair = "#965A62"
+face = "#FFE1B1"
+iris = "#5A7596"
+skin = "#FFE1B1"

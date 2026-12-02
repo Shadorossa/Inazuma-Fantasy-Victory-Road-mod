@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700690"  # Marcel Leapman
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "marcel_leapman"  # Marcel Leapman
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00630 = 30  # Ultra Moon
+whd00840 = 30  # Spatial Portal
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x2DAE09BE  # MF/DF · forest
+id = "c11700690"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Bola do Diabo[C]\\nAo ganhar com [CR]Bola Diabóli
 description.ja = "[CPASSIVE01]悪魔のボール[C]\\n[CR]デビルボール[C]の成功時：テクニック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]恶魔之球[C]\\n[CR]恶魔球[C]成功时：技术[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]惡魔之球[C]\\n[CR]惡魔之球[C]成功時：技術[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700690"
+head = "_face/11_VICTORY/c11700690/c11700690.g4tx"
+hair = "#8B6737"
+face = "#F6C6A2"
+iris = "#5D4447"
+skin = "#F6C6A2"

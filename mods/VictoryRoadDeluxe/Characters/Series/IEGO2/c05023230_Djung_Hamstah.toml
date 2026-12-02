@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023230"  # Djung Hamstah
 moves = [
-  { move = 0xB9676390, level = 10 },                        # Particle Accelerator
-  { move = 0xDCC9CCA3, level = 21 },                        # Tesla Coil
-  { move = 0x5739C70C, level = 47 },                        # Guided Collide
-  { move = 0x4A17EE80, level = 65 },                        # Hunter's Net
+  { move = "whd01140", level = 10 },                        # Particle Accelerator
+  { move = "whd01000", level = 21 },                        # Tesla Coil
+  { move = "who00960", level = 47 },                        # Guided Collide
+  { move = "whd00730", level = 65 },                        # Hunter's Net
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1958F3F2, level = 43 },                        # wkd00270
+  { move = "wkd00270", level = 43 },                        # wkd00270
 ]
 
 [[edit.cards]]
-id = 0x9DDDA153  # DF/MF · forest
+id = "c05023230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Roda sem freio[C]\\nQuando um colega «Velocista»
 description.ja = "[CPASSIVE01]止まらない回し車[C]\\n「スピードスター」の味方のダッシュ時：\\nプレッシャー[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无刹车滚轮[C]\\n「速度型」的队友冲刺时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無剎車滾輪[C]\\n「速度型」的隊友衝刺時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023230"
+head = "_face/05_GO2/c05023230/c05023230.g4tx"
+hair = "#D7CFE6"
+face = "#E4A363"
+iris = "#7C0100"
+skin = "#E4A363"

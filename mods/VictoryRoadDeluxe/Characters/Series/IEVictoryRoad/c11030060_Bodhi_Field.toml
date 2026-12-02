@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030060"  # Bodhi Field
-moves = [
-  { move = 0x7238D1B5, level = 13 },                        # Foil Formula
-  { move = 0xA8E0F6C2, level = 20 },                        # Kung Fu Header
-  { move = 0x0CF4E55C, level = 30 },                        # Double Touch
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-]
+id = "bodhi_field"  # Bodhi Field
+
+[edit.moves]
+whd10030 = 13  # Foil Formula
+whs00290 = 20  # Kung Fu Header
+who00300 = 30  # Double Touch
+whd00230 = 30  # Shooting Star
 
 [[edit.cards]]
-id = 0xF41E23AB  # MF/DF · mountain
+id = "c11030060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estrela cadente[C]\\nTempo de recarga [CPASSIVE01]
 description.ja = "[CPASSIVE01]流れ星[C]\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]流星[C]\\n冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]流星[C]\\n冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030060"
+head = "_face/11_VICTORY/c11030060/c11030060.g4tx"
+hair = "#C38C77"
+face = "#C38C77"
+iris = "#1E3F34"
+skin = "#C38C77"

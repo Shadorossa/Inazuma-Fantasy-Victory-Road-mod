@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009860"  # John Baird
-moves = [
-  { move = 0xDEB28A7B, level = 14 },                        # Monkey Turn
-  { move = 0x5B6C28ED, level = 23 },                        # Invisible Fake
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-  { move = 0x7B64F3D2, level = 47 },                        # Hawk Shot
-]
+id = "john_baird"  # John Baird
+
+[edit.moves]
+who00190 = 14  # Monkey Turn
+who00260 = 23  # Invisible Fake
+who00170 = 38  # Mole Fake
+whs00100 = 47  # Hawk Shot
 
 [[edit.cards]]
-id = 0x0C0F47D7  # MF/FW · mountain
+id = "c01009860"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 234, technique = 227, pressure = 219, physical = 182, intelligence = 230, agility = 194, freedom = 259 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Visão equilibrada[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]均衡の視野[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]均衡视野[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：技术[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]均衡視野[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：技術[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009860"
+head = "_face/01_IE1/c01009860/c01009860.g4tx"
+hair = "#645631"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

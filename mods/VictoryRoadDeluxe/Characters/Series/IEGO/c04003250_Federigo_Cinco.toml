@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003250"  # Federigo Cinco
 moves = [
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0x035C1112, level = 22 },                        # Gungnir
-  { move = 0x900C8E0A, level = 53 },                        # Maestro's Call
-  { move = 0xDD0BA694, level = 61 },                        # Okehazama Ravine
+  { move = "who00730", level = 1 },                         # Hey Presto
+  { move = "whs00650", level = 22 },                        # Gungnir
+  { move = "whd01270", level = 53 },                        # Maestro's Call
+  { move = "whd01100", level = 61 },                        # Okehazama Ravine
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x56196535, level = 20 },                        # wkd00200
+  { move = "wkd00200", level = 20 },                        # wkd00200
 ]
 
 [[edit.cards]]
-id = 0x17305E01  # MF/DF · forest
+id = "c04003250"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003250"
+head = "_face/04_GO1/c04003250/c04003250.g4tx"
+hair = "#C7D1D3"
+face = "#F0B57B"
+iris = "#000000"
+skin = "#EFB57A"

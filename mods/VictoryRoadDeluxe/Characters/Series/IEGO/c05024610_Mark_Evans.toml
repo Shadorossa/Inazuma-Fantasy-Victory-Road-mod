@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024610"  # Mark Evans
 birthday = { month = 8, day = 22 }
-moves = [
-  { move = 0xF64674CB, level = 1 },                         # Fist of Justice
-  { move = 0x93E8DBF8, level = 40 },                        # Dimensional Hand
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-  { move = 0xEE9F2FBD, level = 60 },                        # God Catch
-]
 VRFW.MoveGrades = [
   { Move = 0xF64674CB, Grade = 1 },                         # Fist of Justice
 ]
 celebrations = ["VictoryRoadDeluxe.cross_endo"]
 celebration_auto = "VictoryRoadDeluxe.cross_endo"
 
+[edit.moves]
+whk00440 = 1  # Fist of Justice
+whk00500 = 40  # Dimensional Hand
+whk00510 = 42  # Hammer of Fury
+whk00550 = 60  # God Catch
+
 [[edit.cards]]
-id = 0x353553B4  # GK/FW · mountain
+id = "c05024610"  # GK/FW · mountain
 growth = "normal"
 stats = { kick = 221, control = 225, technique = 167, pressure = 259, physical = 225, intelligence = 258, agility = 279, freedom = 225 }
 cells = { rogue_rarity = 5 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Fôlego da arquibancada[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]スタンドの声援[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的助威[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的助威[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024610"
+head = "_face/05_GO2/c05024610/c05024610.g4tx"
+hair = "#5D4135"
+face = "#D69D66"
+iris = "#2C1A10"
+skin = "#D69D66"

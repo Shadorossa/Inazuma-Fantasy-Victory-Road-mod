@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031610"  # Gigi Blasi
-moves = [
-  { move = 0xA3980723, level = 1 },                         # Colosseum Guard
-  { move = 0xDBA0E5E3, level = 42 },                        # Gigant Wall
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0xED1BFBD3, level = 56 },                        # Fingers of Gaia
-]
+id = "gigi_blasi"  # Gigi Blasi
 VRFW.MoveGrades = [
   { Move = 0xA3980723, Grade = 1 },                         # Colosseum Guard
 ]
 
+[edit.moves]
+whk00620 = 1  # Colosseum Guard
+whk00170 = 42  # Gigant Wall
+whk00790 = 43  # Crystal Barrier
+whk00750 = 56  # Fingers of Gaia
+
 [[edit.cards]]
-id = 0x5C5BBF0C  # GK/MF · wind
+id = "c03031610"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Capitão do Coliseu[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]コロッセオの主将[C]\\nピッチ上の[CPASSIVE01]オルフェウス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]斗兽场队长[C]\\n场上每有1名[CPASSIVE01]吟游诗人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鬥獸場隊長[C]\\n場上每有1名[CPASSIVE01]吟遊詩人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031610"
+head = "_face/03_IE3/c03031610/c03031610.g4tx"
+hair = "#4F4B42"
+face = "#C9966B"
+iris = "#213438"
+skin = "#C9966B"

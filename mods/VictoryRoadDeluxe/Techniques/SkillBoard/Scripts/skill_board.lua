@@ -372,6 +372,56 @@ function Board.Place(handle, slot, move)
   return true, ""
 end
 
+-- whether `a` and `b` hold the same six moves (empty slots included), in any order
+local function same_moves(a, b)
+  local count = {}
+  for slot = 1, Rules.MOVE_SLOTS do
+    local m = u32(a[slot] or 0)
+    count[m] = (count[m] or 0) + 1
+  end
+  for slot = 1, Rules.MOVE_SLOTS do
+    local m = u32(b[slot] or 0)
+    if (count[m] or 0) == 0 then return false end
+    count[m] = count[m] - 1
+  end
+  return true
+end
+
+--- CMND_SET_SKILL (after; [[VRFW.CommandFilter]] of Features_skill_board.toml): the game's reorder of a saved player's
+--- moves (the plate's move screen swaps two positions of his match list) is written into his board entry. The command
+--- writes only the game's list, while the board owns his six slots: the plate draws its rows from his entry and every
+--- rebuild of the list holds the entry back, so until 2026-12-01 a reorder never showed and was undone (owner bug). Only
+--- a reorder is taken: the list holds the entry's six moves, each move on a slot open at his level (the placement rule's
+--- "locked"); any other write (a move the board did not place, or a match's own list) changes nothing here, and the
+--- next rebuild gives his board's moves back.
+function Board.AfterSetSkill(args)
+  local hdl = VRFW.card_moves.book.saved_handle(handle_arg(type(args) == "table" and args[1] or 0))
+  if hdl == 0 or not VRFW.card_moves.is_held(hdl) then return nil end
+  local card, level = player(hdl)
+  local e = card and BOOK:entry(hdl)
+  local list = e and VRFW.card_moves.list(hdl)
+  if not list then return nil end
+  local reordered = false
+  for slot = 1, Rules.MOVE_SLOTS do
+    if u32(list[slot] or 0) ~= u32(e.moves[slot] or 0) then reordered = true end
+  end
+  if not reordered or not same_moves(list, e.moves) then return nil end
+  for slot = 1, Rules.MOVE_SLOTS do
+    local need = Rules.slot_level(card, slot, hdl)
+    if u32(list[slot] or 0) ~= 0 and (need == nil or level < need) then
+      warn(string.format("player %s: reorder %s not kept (slot %d is locked)", hex(hdl), table.concat(list, " "), slot))
+      return nil
+    end
+  end
+  local ok, why = BOOK:set_moves(hdl, list)
+  if not ok then
+    warn(string.format("player %s: reorder %s not kept (%s)", hex(hdl), table.concat(list, " "), tostring(why)))
+    return nil
+  end
+  info(string.format("player %s: moves reordered %s -> %s", hex(hdl), table.concat(e.moves, " "), table.concat(list, " ")))
+  return nil
+end
+
 --- CMND_VICTORYROADDELUXE_BOARD_RESET(handle, slot 1..8) -> ok, reason (a move slot takes its start move back, the Spirit and Mix rows the first base move of their kind; empty when there is none or another slot of his holds it)
 function Board.Reset(handle, slot)
   local hdl = handle_arg(handle)

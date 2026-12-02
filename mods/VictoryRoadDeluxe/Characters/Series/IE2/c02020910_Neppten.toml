@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02020910"  # Neppten
-moves = [
-  { move = 0x7FE98F60, level = 1 },                         # Ganymede Ray
-  { move = 0x30A819A7, level = 1 },                         # Twin Boost F
-  { move = 0x5FE1545F, level = 1 },                         # Flame Veil
-  { move = 0xAE2B3429, level = 50 },                        # Atomic Flare
-]
+id = "neppten"  # Neppten
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 248, technique = 246, pressure = 215, physical = 181, intelligence = 228, agility = 180, freedom = 238 }
 
+[edit.moves]
+whs00700 = 1  # Ganymede Ray
+whs00770 = 1  # Twin Boost F
+who00460 = 1  # Flame Veil
+whs00790 = 50  # Atomic Flare
+
 [[edit.cards]]
-id = 0x74ACBD50  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c02020910"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 2 }
 
 [[edit.embed]]
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Neptuno incandescente[C]\\nPoder de [CR]Brilho At�
 description.ja = "[CPASSIVE01]灼熱のネプチューン[C]\\n「宇宙」の味方全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]炽热海王星[C]\\n所有「宇宙」的队友的[CR]原子风暴[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱海王星[C]\\n所有「宇宙」的隊友的[CR]原子風暴[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020910"
+head = "_face/02_IE2/c02020910/c02020910.g4tx"
+hair = "#766619"
+face = "#FDC7A1"
+iris = "#20486C"
+skin = "#FCC7A1"

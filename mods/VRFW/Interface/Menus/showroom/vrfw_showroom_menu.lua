@@ -2,7 +2,7 @@
 -- docs/framework/showroom.md §4), a «collection in rooms» a mod declares (VRFW.Menu.Showroom): one tab per group of the
 -- source's entries, the group cut into rooms of one place per declared place, a detail panel of the focused entry, a
 -- filter and sort panel (Y, the list panel with groups) and claims (Accept, X to the next one waiting). The maths are
--- the Rust CMND_VRFW_SHOWROOM_* commands, the declaration and its layout come from Framework/Scripts/showroom.lua
+-- the Rust CMND_VRFW_SHOWROOM_* commands, the declaration and its layout come from Interface/Showroom/Scripts/showroom.lua
 -- (CMND_VRFW_SHOWROOM_DECL), the entries from the declaration's source command; this script only draws and routes the
 -- pad. Every picture is a quad of the plate pool at its own draw priority (the layout's painter's order): a screen art
 -- role of the declaration's `art` (a plain shape when nobody declares it) or an entry's sprite.
@@ -32,7 +32,7 @@ local DOT_ROLE = {[0] = "dot_none", [1] = "dot_earned", [2] = "dot_claim"}
 -- The pad glyphs drawn by the text markup.
 local GLYPH = {l1 = "<CMD_FUNCL1>", r1 = "<CMD_FUNCR1>", l2 = "<CMD_FUNCL2>", r2 = "<CMD_FUNCR2>"}
 
--- The text rows the screen reads (mods/VRFW/Framework/Texts/showroom.toml); FILTER and SORT take the word after them.
+-- The text rows the screen reads (mods/VRFW/Interface/Showroom/Texts/showroom.toml); FILTER and SORT take the word after them.
 local T = {
   DOOR_PREV = "vrfw_showroom_door_prev", DOOR_NEXT = "vrfw_showroom_door_next",
   DOOR_START = "vrfw_showroom_door_start", DOOR_END = "vrfw_showroom_door_end", PILL = "vrfw_showroom_pill",

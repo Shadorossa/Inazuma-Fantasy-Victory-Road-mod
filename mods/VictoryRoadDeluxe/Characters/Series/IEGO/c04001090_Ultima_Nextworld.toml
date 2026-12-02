@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001090"  # Ultima Nextworld
-moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x5DA7EA06, level = 12 },                        # Boomerang Bluff
-  { move = 0x9349F1DA, level = 23 },                        # Zephyr Shot
-  { move = 0x650FA58E, level = 35 },                        # Spin Out
-]
+id = "ultima_nextworld"  # Ultima Nextworld
+
+[edit.moves]
+whs01510 = 1  # Bouncing Bomb
+who00760 = 12  # Boomerang Bluff
+whs01460 = 23  # Zephyr Shot
+who00940 = 35  # Spin Out
 
 [[edit.cards]]
-id = 0x12080DE8  # FW/MF · wind
+id = "c04001090"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Próximo mundo[C]\\nAo fazer um sprint:\\npoder de
 description.ja = "[CPASSIVE01]次なる世界[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]下一个世界[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]下一個世界[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001090"
+head = "_face/04_GO1/c04001090/c04001090.g4tx"
+hair = "#CBD7CD"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67A"

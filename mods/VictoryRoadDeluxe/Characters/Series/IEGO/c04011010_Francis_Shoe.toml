@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011010"  # Francis Shoe
-moves = [
-  { move = 0x3663DB4C, level = 22 },                        # Utter Gutsiness Bat
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0x9FEEC7A9, level = 51 },                        # Gigaton Head
-  { move = 0xD6649385, level = 55 },                        # Tusk Force
-]
+id = "francis_shoe"  # Francis Shoe
+
+[edit.moves]
+whs00270 = 22  # Utter Gutsiness Bat
+whs01530 = 34  # Warhead
+whs02070 = 51  # Gigaton Head
+whs02500 = 55  # Tusk Force
 
 [[edit.cards]]
-id = 0xE7B1AE50  # FW/MF · mountain
+id = "c04011010"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011010"
+head = "_face/04_GO1/c04011010/c04011010.g4tx"
+hair = "#98968D"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

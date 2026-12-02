@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003840"  # Gadish Oldman
-moves = [
-  { move = 0xED7B7A4F, level = 7 },                         # Defence Equation
-  { move = 0x0F4DC9B3, level = 42 },                        # Logicstical Sync
-  { move = 0xC4D13C6B, level = 43 },                        # Katana Kick
-  { move = 0xBA662B00, level = 56 },                        # Pterrordactyl Swoop
-]
+id = "gadish_oldman"  # Gadish Oldman
+
+[edit.moves]
+whd01220 = 7  # Defence Equation
+whd01390 = 42  # Logicstical Sync
+whs01500 = 43  # Katana Kick
+whd00990 = 56  # Pterrordactyl Swoop
 
 [[edit.cards]]
-id = 0x03BCEA96  # DF/MF · mountain
+id = "c04003840"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 231, technique = 185, pressure = 204, physical = 213, intelligence = 243, agility = 167, freedom = 359 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mais cinco minutos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]あと5分[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]再来五分钟[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]再來五分鐘[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003840"
+head = "_face/04_GO1/c04003840/c04003840.g4tx"
+hair = "#ECD3D3"
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

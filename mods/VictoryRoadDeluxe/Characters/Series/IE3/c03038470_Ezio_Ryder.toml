@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038470"  # Ezio Ryder
-moves = [
-  { move = 0xB633C4E1, level = 14 },                        # Photon Crash
-  { move = 0x17A96A44, level = 26 },                        # Clone Faker
-  { move = 0x4D1E465C, level = 44 },                        # Fake Bomber
-  { move = 0x52CEB5F6, level = 46 },                        # Iron Wall
-]
+id = "ezio_ryder"  # Ezio Ryder
+
+[edit.moves]
+whd00290 = 14  # Photon Crash
+who00010 = 26  # Clone Faker
+whd00330 = 44  # Fake Bomber
+whd00620 = 46  # Iron Wall
 
 [[edit.cards]]
-id = 0x748D836E  # DF/MF · wind
+id = "c03038470"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 193, technique = 186, pressure = 227, physical = 213, intelligence = 255, agility = 201, freedom = 332 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Máscara da brisa[C]\\nQuando um colega «Cérebro
 description.ja = "[CPASSIVE01]微風の仮面[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]微风之面具[C]\\n「智将」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]微風之面具[C]\\n「智將」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038470"
+head = "_face/03_IE3/c03038470/c03038470.g4tx"
+hair = "#8091A6"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010810"  # Duane Jerus
-moves = [
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0xDCC9CCA3, level = 15 },                        # Tesla Coil
-  { move = 0xB0BC314A, level = 35 },                        # Spin Meister
-  { move = 0xBA221C40, level = 47 },                        # Dragon's Tail
-]
+id = "duane_jerus"  # Duane Jerus
+
+[edit.moves]
+who00730 = 1  # Hey Presto
+whd01000 = 15  # Tesla Coil
+whs01950 = 35  # Spin Meister
+whs01750 = 47  # Dragon's Tail
 
 [[edit.cards]]
-id = 0x511E988D  # FW/MF · wind
+id = "c04010810"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010810"
+head = "_face/04_GO1/c04010810/c04010810.g4tx"
+hair = "#E4D9EB"
+face = "#BA8D6C"
+iris = "#B6CBF6"
+skin = "#BA8D6C"

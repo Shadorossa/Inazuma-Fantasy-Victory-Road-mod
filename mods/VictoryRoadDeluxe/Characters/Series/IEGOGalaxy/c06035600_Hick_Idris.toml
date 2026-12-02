@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035600"  # Hick Idris
-moves = [
-  { move = 0xE196F1D1, level = 1 },                         # Burning Bomb
-  { move = 0x3A4FFB6C, level = 20 },                        # The Ikaros
-  { move = 0xAF150D21, level = 35 },                        # Swallow Counter
-  { move = 0xB2085681, level = 48 },                        # Volcanic Rock
-]
+id = "hick_idris"  # Hick Idris
+
+[edit.moves]
+who01160 = 1  # Burning Bomb
+who00520 = 20  # The Ikaros
+who01010 = 35  # Swallow Counter
+whs02540 = 48  # Volcanic Rock
 
 [[edit.cards]]
-id = 0x981A36BD  # MF/FW · fire
+id = "c06035600"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mudança de ritmo[C]\\nQuando um colega faz um spr
 description.ja = "[CPASSIVE01]緩急の切り替え[C]\\n味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]变速[C]\\n队友冲刺时：敏捷[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]變速[C]\\n隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035600"
+head = "_face/06_GO3/c06035600/c06035600.g4tx"
+hair = "#784F4D"
+face = ""
+iris = ""
+skin = "#9DA2A7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190070"  # Lev Langvil
-moves = [
-  { move = 0x19C3F43D, level = 13 },                        # Eternal Blizzard
-  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "lev_langvil"  # Lev Langvil
+
+[edit.moves]
+whs00440 = 13  # Eternal Blizzard
+whs01710 = 30  # Snowstorm Leopard
+who00630 = 30  # Ultra Moon
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x6CE9D9EE  # FW/MF · forest
+id = "c11190070"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leopardo da Neve[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]雪豹[C]\\n[CPASSIVE01]白恋中[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]雪豹[C]\\n[CPASSIVE01]白恋[C]的队友进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雪豹[C]\\n[CPASSIVE01]白戀[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190070"
+head = "_face/11_VICTORY/c11190070/c11190070.g4tx"
+hair = "#28738A"
+face = "#FECBB8"
+iris = "#6B74A4"
+skin = "#FECBB8"

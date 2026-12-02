@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037270"  # Phil Debonair
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xE8F5C774, level = 51 },                        # Megalodon
-]
+id = "phil_debonair"  # Phil Debonair
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+who00210 = 30  # Foul Offence
+who00380 = 30  # Aikido
+whs01130 = 51  # Megalodon
 
 [[edit.cards]]
-id = 0x2863EF8A  # MF/FW · wind
+id = "c03037270"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 239, technique = 217, pressure = 207, physical = 192, intelligence = 209, agility = 198, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visão da brisa[C]\\nQuando um colega «Nobre» ga
 description.ja = "[CPASSIVE01]微風の先見[C]\\n「貴族」の味方のデュエル勝利時：テクニック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]微风之视野[C]\\n「贵族」的队友赢得对决时：技术[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]微風之視野[C]\\n「貴族」的隊友贏得對決時：技術[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037270"
+head = "_face/03_IE3/c03037270/c03037270.g4tx"
+hair = "#335164"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

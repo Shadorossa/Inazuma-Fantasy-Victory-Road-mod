@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010830"  # Riff Ormd
-moves = [
-  { move = 0x12E67CC1, level = 4 },                         # Future Eye
-  { move = 0xD6649385, level = 18 },                        # Tusk Force
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xAC91D94F, level = 35 },                        # Major Miner
-]
+id = "riff_ormd"  # Riff Ormd
+
+[edit.moves]
+who00710 = 4  # Future Eye
+whs02500 = 18  # Tusk Force
+who00700 = 19  # Grand Slam
+who01210 = 35  # Major Miner
 
 [[edit.cards]]
-id = 0x6328FA0F  # MF/FW · wind
+id = "c04010830"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Análise de chute[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]シュート分析[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]射门分析[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]射門分析[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010830"
+head = "_face/04_GO1/c04010830/c04010830.g4tx"
+hair = "#6D838A"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

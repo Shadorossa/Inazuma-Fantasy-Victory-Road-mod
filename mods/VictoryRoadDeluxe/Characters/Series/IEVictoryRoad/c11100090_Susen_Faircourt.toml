@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100090"  # Susen Faircourt
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x2B343D01, level = 20 },                        # Cyclone
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-]
+id = "susen_faircourt"  # Susen Faircourt
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00070 = 20  # Cyclone
+who00220 = 30  # Dash Storm
+who00630 = 38  # Ultra Moon
 
 [[edit.cards]]
-id = 0xFF7A9611  # DF/MF · wind
+id = "c11100090"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 192, technique = 193, pressure = 209, physical = 267, intelligence = 248, agility = 201, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cortesia do Vendaval[C]\\nQuando um colega de Vent
 description.ja = "[CPASSIVE01]疾風の計らい[C]\\n風属性の味方のブロック成功時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烈风的馈赠[C]\\n风属性的队友拦截成功时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]烈風的饋贈[C]\\n風屬性的隊友攔截成功時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100090"
+head = "_face/11_VICTORY/c11100090/c11100090.g4tx"
+hair = "#2A344F"
+face = "#DE9572"
+iris = "#5F9DCC"
+skin = "#DE9572"

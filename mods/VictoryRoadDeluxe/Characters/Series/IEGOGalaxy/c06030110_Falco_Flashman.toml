@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030110"  # Falco Flashman
 moves = [
-  { move = 0xB3CA3CB6, level = 13 },                        # Parkour Power
-  { move = 0x568262FA, level = 30 },                        # Dark Tornado
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0x9B63BB1B, level = 47 },                        # Black Dawn
+  { move = "whs02440", level = 13 },                        # Parkour Power
+  { move = "whs00430", level = 30 },                        # Dark Tornado
+  { move = "who00590", level = 30 },                        # Air Ride
+  { move = "whs02670", level = 47 },                        # Black Dawn
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2E3D11F1, level = 20 },                        # wss000030
+  { move = "wss000030", level = 20 },                        # wss000030
 ]
 
 [[edit.cards]]
-id = 0xB390E14B  # FW/MF · wind
+id = "c06030110"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 312, control = 239, technique = 201, pressure = 184, physical = 204, intelligence = 192, agility = 211, freedom = 305 }
 cells = { rogue_rarity = 5 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Falcão negro[C]\\nPor cada colega «Velocista» e
 description.ja = "[CPASSIVE01]黒き鷹[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑鹰[C]\\n场上每有1名「速度型」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑鷹[C]\\n場上每有1名「速度型」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030110"
+head = "_face/06_GO3/c06030110/c06030110.g4tx"
+hair = "#5D574B"
+face = "#E4A363"
+iris = "#D1C1A3"
+skin = "#E4A363"

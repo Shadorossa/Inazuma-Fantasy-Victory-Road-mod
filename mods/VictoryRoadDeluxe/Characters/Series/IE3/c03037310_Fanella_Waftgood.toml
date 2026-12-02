@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037310"  # Fanella Waftgood
-moves = [
-  { move = 0x15EFD41D, level = 9 },                         # Dual Pass
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x2F78EA0D, level = 33 },                        # Triangle Z
-  { move = 0x514A6198, level = 45 },                        # Asteroid Belt
-]
+id = "fanella_waftgood"  # Fanella Waftgood
+
+[edit.moves]
+who00310 = 9  # Dual Pass
+who00040 = 13  # Illusory Ball
+whs00260 = 33  # Triangle Z
+whd00420 = 45  # Asteroid Belt
 
 [[edit.cards]]
-id = 0x7FFB223B  # MF/DF · forest
+id = "c03037310"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 203, technique = 163, pressure = 258, physical = 171, intelligence = 209, agility = 247, freedom = 293 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cálculo da serapilheira[C]\\nQuando um colega «G
 description.ja = "[CPASSIVE01]落ち葉の計算[C]\\n「ストライカー」の味方がボール保持中：\\nテクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]落叶之计算[C]\\n「射手」的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]落葉之計算[C]\\n「射手」的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037310"
+head = "_face/03_IE3/c03037310/c03037310.g4tx"
+hair = "#3D3540"
+face = "#FFD6BA"
+iris = ""
+skin = "#FFD6BA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160020"  # Chat Baltauk
-moves = [
-  { move = 0x2D9F7E76, level = 13 },                        # Breath Taker
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "chat_baltauk"  # Chat Baltauk
+
+[edit.moves]
+whk01000 = 13  # Breath Taker
+whk00170 = 20  # Gigant Wall
+whk00800 = 30  # Shadow Catch
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x93CEBA7A  # GK/DF · forest
+id = "c11160020"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 198, technique = 169, pressure = 234, physical = 259, intelligence = 216, agility = 263, freedom = 250 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Guardião do palácio[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]宮殿の守護者[C]\\nピッチ上の[CPASSIVE01]偉仁銘文堂[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]宫殿守护者[C]\\n场上每有1名[CPASSIVE01]伟仁铭文堂[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]宮殿守護者[C]\\n場上每有1名[CPASSIVE01]偉仁銘文堂[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160020"
+head = "_face/11_VICTORY/c11160020/c11160020.g4tx"
+hair = "#4599C7"
+face = "#FECBB8"
+iris = "#D89D90"
+skin = "#FDCBB8"

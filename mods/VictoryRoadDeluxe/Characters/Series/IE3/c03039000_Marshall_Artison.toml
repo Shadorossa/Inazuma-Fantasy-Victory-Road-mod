@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039000"  # Marshall Artison
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x332CCDC9, level = 38 },                        # Heel Kick
-  { move = 0x574008CD, level = 48 },                        # Kung Fu Fighting
-  { move = 0x232D05EC, level = 68 },                        # Tiger Drive
-]
+id = "marshall_artison"  # Marshall Artison
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00570 = 38  # Heel Kick
+whs00530 = 48  # Kung Fu Fighting
+whs00960 = 68  # Tiger Drive
 
 [[edit.cards]]
-id = 0x8479DA10  # MF/FW · fire
+id = "c03039000"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 205, technique = 196, pressure = 246, physical = 178, intelligence = 258, agility = 219, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Relâmpago do fogo[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]炎の稲妻[C]\\n火属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之闪电[C]\\n所有火属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之閃電[C]\\n所有火屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039000"
+head = "_face/03_IE3/c03039000/c03039000.g4tx"
+hair = "#45484C"
+face = "#ECB990"
+iris = ""
+skin = "#EBB88F"

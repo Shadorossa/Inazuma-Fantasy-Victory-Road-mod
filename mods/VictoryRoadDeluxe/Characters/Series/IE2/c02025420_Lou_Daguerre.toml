@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025420"  # Lou Daguerre
-moves = [
-  { move = 0x55C71D2A, level = 22 },                        # About Face
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x17A96A44, level = 44 },                        # Clone Faker
-  { move = 0x5B6C28ED, level = 55 },                        # Invisible Fake
-]
+id = "lou_daguerre"  # Lou Daguerre
+
+[edit.moves]
+whd00220 = 22  # About Face
+whd00070 = 33  # Cyclone
+who00010 = 44  # Clone Faker
+who00260 = 55  # Invisible Fake
 
 [[edit.cards]]
-id = 0x60878DF2  # DF/MF · mountain
+id = "c02025420"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 203, technique = 186, pressure = 185, physical = 254, intelligence = 219, agility = 181, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Corte da cordilheira[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山脈の切り込み[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山脉切入[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山脈切入[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025420"
+head = "_face/02_IE2/c02025420/c02025420.g4tx"
+hair = "#CE9C91"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

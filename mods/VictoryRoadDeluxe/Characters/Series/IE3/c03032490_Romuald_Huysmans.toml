@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032490"  # Romuald Huysmans
-moves = [
-  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
-  { move = 0x4683AADF, level = 20 },                        # Space Penguin
-  { move = 0xB633C4E1, level = 29 },                        # Photon Crash
-  { move = 0xB6F26F5F, level = 55 },                        # Tri-Pegasus
-]
+id = "romuald_huysmans"  # Romuald Huysmans
+
+[edit.moves]
+whs01140 = 20  # Paladin Strike
+whs00820 = 20  # Space Penguin
+whd00290 = 29  # Photon Crash
+whs00680 = 55  # Tri-Pegasus
 
 [[edit.cards]]
-id = 0x85B34E84  # MF/FW · wind
+id = "c03032490"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 277, technique = 302, pressure = 167, physical = 150, intelligence = 238, agility = 163, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cavaleiro da rosa[C]\\nQuando um colega «Nobre» 
 description.ja = "[CPASSIVE01]薔薇の騎士[C]\\n「貴族」の味方がボール保持中：\\n[CR]パラディンストライク[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]玫瑰骑士[C]\\n「贵族」的队友持球时：[CR]圣骑士强袭[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]玫瑰騎士[C]\\n「貴族」的隊友持球時：[CR]聖騎士強襲[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032490"
+head = "_face/03_IE3/c03032490/c03032490.g4tx"
+hair = "#7A5862"
+face = "#FFE1B1"
+iris = "#4A6956"
+skin = "#FFE1B1"

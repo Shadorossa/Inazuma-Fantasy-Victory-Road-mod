@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039160"  # Norman Zeus
-moves = [
-  { move = 0x5643C944, level = 5 },                         # Killer Slide
-  { move = 0x74CC079C, level = 10 },                        # Big Fan
-  { move = 0x259F08C6, level = 53 },                        # Whirlwind Twister
-  { move = 0x7FE98F60, level = 62 },                        # Ganymede Ray
-]
+id = "norman_zeus"  # Norman Zeus
+
+[edit.moves]
+whd00020 = 5  # Killer Slide
+who00450 = 10  # Big Fan
+who00030 = 53  # Whirlwind Twister
+whs00700 = 62  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xD3E117A1  # MF/DF · mountain
+id = "c03039160"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 239, technique = 227, pressure = 192, physical = 188, intelligence = 209, agility = 194, freedom = 311 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Leitura da rocha[C]\\nPor cada adversário «Ilusi
 description.ja = "[CPASSIVE01]岩の読み[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]岩石之洞察[C]\\n场上每有1名「幻术师」的对手：对方全队技术[CPASSIVE01]-4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]岩石之洞察[C]\\n場上每有1名「幻術師」的對手：對方全隊技術[CPASSIVE01]-4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039160"
+head = "_face/03_IE3/c03039160/c03039160.g4tx"
+hair = "#B58105"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

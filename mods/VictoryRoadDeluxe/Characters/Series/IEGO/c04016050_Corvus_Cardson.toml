@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016050"  # Corvus Cardson
-moves = [
-  { move = 0x37601AC5, level = 1 },                         # Card Shark
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0xA0BDF96F, level = 60 },                        # Ballista Barrage
-  { move = 0xD32B8500, level = 62 },                        # Atomic Spin
-]
+id = "corvus_cardson"  # Corvus Cardson
+
+[edit.moves]
+whd00760 = 1  # Card Shark
+whd00810 = 20  # Pancake Defence
+whs01540 = 60  # Ballista Barrage
+whs02200 = 62  # Atomic Spin
 
 [[edit.cards]]
-id = 0x1E0A53ED  # FW/DF · mountain
+id = "c04016050"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 301, control = 220, technique = 258, pressure = 178, physical = 231, intelligence = 169, agility = 184, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bateria de artilharia[C]\\nPor cada colega «Canho
 description.ja = "[CPASSIVE01]砲兵隊[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炮兵阵地[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]炮兵陣地[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016050"
+head = "_face/04_GO1/c04016050/c04016050.g4tx"
+hair = "#8E373D"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

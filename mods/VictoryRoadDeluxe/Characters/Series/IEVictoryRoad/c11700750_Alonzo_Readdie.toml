@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700750"  # Alonzo Readdie
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x4C1D87D5, level = 20 },                        # Bed of Roses
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "alonzo_readdie"  # Alonzo Readdie
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00620 = 20  # Bed of Roses
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x80D92C85  # FW/MF · forest
+id = "c11700750"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Braçada de seda[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]絹のストローク[C]\\nピッチ上の[CPASSIVE01]水泳部[C]の味方1人につき：コントロール[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]丝滑划水[C]\\n场上每有1名[CPASSIVE01]游泳社[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]絲滑划水[C]\\n場上每有1名[CPASSIVE01]游泳社[C]的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700750"
+head = "_face/11_VICTORY/c11700750/c11700750.g4tx"
+hair = "#1C243B"
+face = "#FED8C1"
+iris = "#67534F"
+skin = "#FED8C1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027390"  # Hugo Sauvage
-moves = [
-  { move = 0x035C1112, level = 7 },                         # Gungnir
-  { move = 0x15138722, level = 18 },                        # Will-o'-the-Wisp Shot
-  { move = 0x2296A01A, level = 36 },                        # Southern Cross
-  { move = 0x8D5B6847, level = 50 },                        # Odin Sword
-]
+id = "hugo_sauvage"  # Hugo Sauvage
+
+[edit.moves]
+whs00650 = 7  # Gungnir
+whs01590 = 18  # Will-o'-the-Wisp Shot
+who00430 = 36  # Southern Cross
+whs01070 = 50  # Odin Sword
 
 [[edit.cards]]
-id = 0xE992B4B9  # FW/MF · forest
+id = "c05027390"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 275, technique = 231, pressure = 170, physical = 192, intelligence = 213, agility = 231, freedom = 335 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Instinto de caça divino[C]\\nPor cada adversário
 description.ja = "[CPASSIVE01]神の狩猟本能[C]\\nピッチ上の「神秘」の相手1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]神圣狩猎本能[C]\\n场上每有1名「神秘」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]神聖狩獵本能[C]\\n場上每有1名「神秘」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027390"
+head = "_face/05_GO2/c05027390/c05027390.g4tx"
+hair = "#DB8D8D"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

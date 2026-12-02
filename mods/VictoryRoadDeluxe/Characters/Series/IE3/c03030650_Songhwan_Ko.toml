@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030650"  # Songhwan Ko
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x3663DB4C, level = 16 },                        # Utter Gutsiness Bat
-  { move = 0x316A7390, level = 30 },                        # Land Dragon
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-]
+id = "songhwan_ko"  # Songhwan Ko
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whs00270 = 16  # Utter Gutsiness Bat
+whs00670 = 30  # Land Dragon
+whd00120 = 30  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x808B1D6D  # DF/FW · forest
+id = "c03030650"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 178, technique = 167, pressure = 286, physical = 198, intelligence = 285, agility = 216, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garra inquebrantável[C]\\nSe estiver a perder: po
 description.ja = "[CPASSIVE01]不屈の根性[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]不屈的胆魄[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]不屈的膽魄[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030650"
+head = "_face/03_IE3/c03030650/c03030650.g4tx"
+hair = "#18476C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

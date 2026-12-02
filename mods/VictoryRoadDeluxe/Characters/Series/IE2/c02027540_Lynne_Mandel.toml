@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027540"  # Lynne Mandel
-moves = [
-  { move = 0x4B142F09, level = 1 },                         # Teleport Shot
-  { move = 0x6DD736DD, level = 19 },                        # Ribbon Shower
-  { move = 0x74CC079C, level = 33 },                        # Big Fan
-  { move = 0x64B40078, level = 45 },                        # The Phoenix
-]
+id = "lynne_mandel"  # Lynne Mandel
+
+[edit.moves]
+whs00220 = 1  # Teleport Shot
+who00440 = 19  # Ribbon Shower
+who00450 = 33  # Big Fan
+whs00410 = 45  # The Phoenix
 
 [[edit.cards]]
-id = 0x9D1688C8  # MF/FW · mountain
+id = "c02027540"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 262, technique = 263, pressure = 201, physical = 166, intelligence = 235, agility = 161, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último empurrão da bancada[C]\\nNo último terç
 description.ja = "[CPASSIVE01]スタンドの最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027540"
+head = "_face/02_IE2/c02027540/c02027540.g4tx"
+hair = "#A087A2"
+face = "#FFE1B1"
+iris = "#407275"
+skin = "#FFE1B1"

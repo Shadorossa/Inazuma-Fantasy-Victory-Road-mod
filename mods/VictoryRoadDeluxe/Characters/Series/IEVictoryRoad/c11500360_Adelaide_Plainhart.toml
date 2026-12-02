@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500360"  # Adelaide Plainhart
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "adelaide_plainhart"  # Adelaide Plainhart
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00690 = 20  # Big Ball Trick
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xE1357691  # MF/FW · forest
+id = "c11500360"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pausa que repõe[C]\\nRecuperação de fôlego [CP
 description.ja = "[CPASSIVE01]回復のひと休み[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]恢复性暂停[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]恢復性暫停[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500360"
+head = "_face/11_VICTORY/c11500360/c11500360.g4tx"
+hair = "#885B49"
+face = "#F4D7C5"
+iris = "#3D2733"
+skin = "#F4D7C5"

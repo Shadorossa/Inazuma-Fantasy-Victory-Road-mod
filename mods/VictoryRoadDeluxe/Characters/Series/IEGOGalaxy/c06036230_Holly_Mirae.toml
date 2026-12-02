@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036230"  # Holly Mirae
-moves = [
-  { move = 0xBBE07677, level = 15 },                        # Sidewinder
-  { move = 0x54C4DCA3, level = 28 },                        # Butterfly Trance
-  { move = 0xD8851BAF, level = 30 },                        # Unicorn Boost
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-]
+id = "holly_mirae"  # Holly Mirae
+
+[edit.moves]
+whs01650 = 15  # Sidewinder
+whs00730 = 28  # Butterfly Trance
+whs01210 = 30  # Unicorn Boost
+whd01340 = 38  # Stealth Step
 
 [[edit.cards]]
-id = 0xA68B624C  # FW/MF · mountain
+id = "c06036230"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 246, technique = 150, pressure = 123, physical = 232, intelligence = 128, agility = 154, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da montanha[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]山のシュート[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射门[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射門[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036230"
+head = "_face/06_GO3/c06036230/c06036230.g4tx"
+hair = "#8F4B36"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C79C"

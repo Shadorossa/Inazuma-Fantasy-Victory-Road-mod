@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700630"  # Fenric Wulfgang
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x4741C0E8, level = 30 },                        # Steeple Shot
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "fenric_wulfgang"  # Fenric Wulfgang
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whs00920 = 30  # Steeple Shot
+whs01180 = 38  # Fireball Screw
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xD741E134  # FW/MF · fire
+id = "c11700630"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 323, control = 246, technique = 223, pressure = 167, physical = 215, intelligence = 190, agility = 184, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa e fogo[C]\\nSe estiver a perder: poder de [C
 description.ja = "[CPASSIVE01]牙と炎[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]獠牙与烈火[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]獠牙與烈火[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700630"
+head = "_face/11_VICTORY/c11700630/c11700630.g4tx"
+hair = "#B9D1D1"
+face = "#FEE0D6"
+iris = "#5D7482"
+skin = "#FEE0D6"

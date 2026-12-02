@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003750"  # Phil Anthropic
-moves = [
-  { move = 0x3D4653B0, level = 17 },                        # Poison Fog
-  { move = 0x574008CD, level = 20 },                        # Kung Fu Fighting
-  { move = 0x09BBF3D9, level = 30 },                        # Dark Whirlwind
-  { move = 0x316A7390, level = 53 },                        # Land Dragon
-]
+id = "phil_anthropic"  # Phil Anthropic
+
+[edit.moves]
+who00120 = 17  # Poison Fog
+whs00530 = 20  # Kung Fu Fighting
+who00400 = 30  # Dark Whirlwind
+whs00670 = 53  # Land Dragon
 
 [[edit.cards]]
-id = 0x43C3B34D  # FW/MF · mountain
+id = "c01003750"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute certeiro[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]的確なシュート[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]精准射门[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]精準射門[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003750"
+head = "_face/01_IE1/c01003750/c01003750.g4tx"
+hair = "#938B61"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

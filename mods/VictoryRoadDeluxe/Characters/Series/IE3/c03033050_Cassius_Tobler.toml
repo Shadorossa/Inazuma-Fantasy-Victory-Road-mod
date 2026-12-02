@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033050"  # Cassius Tobler
-moves = [
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x0B011EBF, level = 48 },                        # Fireball Screw
-]
+id = "cassius_tobler"  # Cassius Tobler
+
+[edit.moves]
+whd00060 = 1  # Spider Web
+whd00110 = 1  # Horn Train
+whs00500 = 13  # Astro Break
+whs01180 = 48  # Fireball Screw
 
 [[edit.cards]]
-id = 0x96B3CE31  # DF/FW · forest
+id = "c03033050"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa da savana[C]\\nPor cada colega «Fera» em c
 description.ja = "[CPASSIVE01]サバンナの牙[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]草原之牙[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]草原之牙[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033050"
+head = "_face/03_IE3/c03033050/c03033050.g4tx"
+hair = "#1A5579"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

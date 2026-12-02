@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001340"  # Cal Trops
-moves = [
-  { move = 0x4E5B398C, level = 1 },                         # Acrobat Bomber
-  { move = 0x4890FB67, level = 42 },                        # Twin Boost
-  { move = 0xAD6E4BF9, level = 65 },                        # Harvest
-  { move = 0x58E8FC83, level = 79 },                        # Rolling Hell
-]
+id = "cal_trops"  # Cal Trops
+
+[edit.moves]
+whs00520 = 1  # Acrobat Bomber
+whs00020 = 42  # Twin Boost
+whd00180 = 65  # Harvest
+who00060 = 79  # Rolling Hell
 
 [[edit.cards]]
-id = 0xF7D8E25B  # MF/FW · forest
+id = "c01001340"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Abrolhos[C]\\nPoder de [CR]Colheita[C] [CPASSIVE01
 description.ja = "[CPASSIVE01]まきびし[C]\\nチーム全員の[CR]ハーヴェスト[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]铁蒺藜[C]\\n全队[CR]收割滑铲[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鐵蒺藜[C]\\n全隊[CR]收割鏟球[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001340"
+head = "_face/01_IE1/c01001340/c01001340.g4tx"
+hair = "#5F5C31"
+face = "#EEAC6A"
+iris = "#000000"
+skin = "#EEAC6A"

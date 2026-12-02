@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702090"  # Ferron Rockfort
-moves = [
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "ferron_rockfort"  # Ferron Rockfort
+
+[edit.moves]
+whd00670 = 20  # Stone Prison
+whd01110 = 30  # Acrobotics
+who01020 = 30  # Black Tide Ride
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x832ABD87  # DF/MF · mountain
+id = "c11702090"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Pivô de Rocha[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]岩のピボット[C]\\nピッチ上の「壁」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]岩石枢轴[C]\\n场上每有1名「铁壁」的队友：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]岩石樞軸[C]\\n場上每有1名「鐵壁」的隊友：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702090"
+head = "_face/11_VICTORY/c11702090/c11702090.g4tx"
+hair = "#3A394B"
+face = "#B3705D"
+iris = ""
+skin = "#B26F5C"

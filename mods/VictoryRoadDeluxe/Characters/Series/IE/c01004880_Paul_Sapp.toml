@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004880"  # Paul Sapp
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x0CF4E55C, level = 12 },                        # Double Touch
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x4D1E465C, level = 40 },                        # Fake Bomber
-]
+id = "paul_sapp"  # Paul Sapp
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+who00300 = 12  # Double Touch
+whd00240 = 25  # Land of Ice
+whd00330 = 40  # Fake Bomber
 
 [[edit.cards]]
-id = 0x60E6B284  # MF/DF · mountain
+id = "c01004880"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 215, technique = 189, pressure = 220, physical = 203, intelligence = 208, agility = 198, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mira paciente[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]忍耐の狙い[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]耐心瞄准[C]\\n队友赢得对决时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]耐心瞄準[C]\\n隊友贏得對決時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004880"
+head = "_face/01_IE1/c01004880/c01004880.g4tx"
+hair = "#EADDBA"
+face = "#F2CD96"
+iris = "#000000"
+skin = "#F2CD96"

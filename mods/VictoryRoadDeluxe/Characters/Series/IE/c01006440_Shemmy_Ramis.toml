@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006440"  # Shemmy Ramis
-moves = [
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0x74CC079C, level = 31 },                        # Big Fan
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x4E5B398C, level = 41 },                        # Acrobat Bomber
-]
+id = "shemmy_ramis"  # Shemmy Ramis
+
+[edit.moves]
+who00140 = 15  # Bewildered
+who00450 = 31  # Big Fan
+whd00070 = 33  # Cyclone
+whs00520 = 41  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x6F40CC67  # MF/DF · mountain
+id = "c01006440"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 250, technique = 255, pressure = 196, physical = 186, intelligence = 231, agility = 182, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Truque versátil[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]万能の小技[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]万能把戏[C]\\n落后时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]萬能把戲[C]\\n落後時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006440"
+head = "_face/01_IE1/c01006440/c01006440.g4tx"
+hair = "#CACB92"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7AF6F"

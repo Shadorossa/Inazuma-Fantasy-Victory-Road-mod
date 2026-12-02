@@ -1,0 +1,19 @@
+type = "VRFW.Framework.Migration"
+# The cache folder is flat: the framework's folders sit directly in `cache\` and the files each mod serves itself in
+# `cache\served\<mod>\` (vrfw_base::mods::paths). The former `cache\VRFW\` and `cache\mods\` are removed once, without a
+# backup and without moving their contents: everything in them is generated again by the next start.
+schema = 1
+number = 27
+id = "VRFW.flat_cache"
+description = "The former cache folders cache\\VRFW and cache\\mods are removed: the cache is rebuilt in its flat layout"
+phase = "data"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/VRFW"
+cache = true
+
+[[VRFW.Framework.MigrationStep]]
+kind = "delete_folder"
+path = "{data}/cache/mods"
+cache = true

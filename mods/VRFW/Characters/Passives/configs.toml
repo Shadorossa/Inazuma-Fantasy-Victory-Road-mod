@@ -57,3 +57,10 @@ rarities = [8]
 [[VRFW.Passive.ConfigCard]]
 kind = "prime"
 rarities = [10]
+
+# The title: after a game reset the title is entered while the game still reads the save, so the saved players are the
+# reset's leftovers (loader.log 2026-12-01 23:49:14: 3531 players swept at the title's mode:enter, 3625 after the load,
+# every one written twice at 43 fps). The save:slot_load that follows sweeps them, a new game's next mode:enter too.
+[[VRFW.Passive.ConfigNoSweepMode]]
+mode = "title"
+reason = "the game holds no loaded save: the title reads it after its mode:enter"

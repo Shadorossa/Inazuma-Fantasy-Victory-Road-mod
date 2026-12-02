@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030890"  # Eric Purpleton
-moves = [
-  { move = 0xA7B451B3, level = 1 },                         # Paladin Strike
-  { move = 0x49529150, level = 8 },                         # Snake Shot
-  { move = 0xB1FBC783, level = 28 },                        # Reflect Buster
-  { move = 0x43B5739B, level = 49 },                        # Lightning Bolt
-]
+id = "eric_purpleton"  # Eric Purpleton
+
+[edit.moves]
+whs01140 = 1  # Paladin Strike
+whs00120 = 8  # Snake Shot
+whs00280 = 28  # Reflect Buster
+who00370 = 49  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x26A07F6B  # MF/FW · fire
+id = "c03030890"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 230, technique = 221, pressure = 186, physical = 182, intelligence = 205, agility = 197, freedom = 325 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Capa de púrpura[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]紫のマント[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方がボール保持中：\\nコントロール[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]紫色披风[C]\\n[CPASSIVE01]女王骑士[C]的队友持球时：控球[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]紫色披風[C]\\n[CPASSIVE01]女王騎士[C]的隊友持球時：控球[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030890"
+head = "_face/03_IE3/c03030890/c03030890.g4tx"
+hair = "#716456"
+face = "#FFE1B1"
+iris = "#7DABAF"
+skin = "#FFE1B1"

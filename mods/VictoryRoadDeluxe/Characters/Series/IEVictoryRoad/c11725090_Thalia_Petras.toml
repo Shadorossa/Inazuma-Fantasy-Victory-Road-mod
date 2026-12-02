@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725090"  # Thalia Petras
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "thalia_petras"  # Thalia Petras
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00550 = 20  # Matador Feint
+whs01200 = 30  # Pegasus Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x643DD65E  # MF/FW · forest
+id = "c11725090"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Corrida de máscaras[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]仮面のレース[C]\\nピッチ上の[CPASSIVE01]陸上部[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]假面赛跑[C]\\n场上每有1名[CPASSIVE01]田径社[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]假面賽跑[C]\\n場上每有1名[CPASSIVE01]田徑社[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725090"
+head = "_face/11_VICTORY/c11725090/c11725090.g4tx"
+hair = "#3E4148"
+face = "#FEE0D6"
+iris = "#8C8CC2"
+skin = "#FDE0D6"

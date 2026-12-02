@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022260"  # Josh Nathaniel
-moves = [
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0x7EEA4EE9, level = 34 },                        # Blade Attack
-  { move = 0x7A67325B, level = 34 },                        # Flame Dance
-]
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00270 = 1  # Utter Gutsiness Bat
+whd00210 = 34  # Blade Attack
+whd00410 = 34  # Flame Dance
 
 [[edit.cards]]
-id = 0x9DB10CFD  # MF/DF · forest
+id = "c02022260"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Caderno de jogadas[C]\\nControlo [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]作戦ノート[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]战术笔记[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]戰術筆記[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022260"
+head = "_face/02_IE2/c02022260/c02022260.g4tx"
+hair = "#27322E"
+face = "#FABC71"
+iris = "#D69052"
+skin = "#FABC71"

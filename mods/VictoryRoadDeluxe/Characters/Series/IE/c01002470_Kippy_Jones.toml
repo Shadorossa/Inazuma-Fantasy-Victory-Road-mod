@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002470"  # Kippy Jones
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x3C843987, level = 25 },                        # Flurry Dash
-  { move = 0xACAC21CE, level = 37 },                        # Fake Ball
-  { move = 0x6C6C932B, level = 51 },                        # Megaton Head
-]
+id = "kippy_jones"  # Kippy Jones
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00020 = 25  # Flurry Dash
+whd00080 = 37  # Fake Ball
+whs00910 = 51  # Megaton Head
 
 [[edit.cards]]
-id = 0xCB0F08F3  # MF/DF · forest
+id = "c01002470"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sócio do lojista[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]店主の相棒[C]\\nピッチ上の[CPASSIVE01]一番街サリーズ[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]店主的搭档[C]\\n场上每有1名[CPASSIVE01]一号街沙理队[C]的队友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]店主的搭檔[C]\\n場上每有1名[CPASSIVE01]一號街沙理隊[C]的隊友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002470"
+head = "_face/01_IE1/c01002470/c01002470.g4tx"
+hair = "#D9CAB5"
+face = "#ECAE75"
+iris = ""
+skin = "#ECAE75"

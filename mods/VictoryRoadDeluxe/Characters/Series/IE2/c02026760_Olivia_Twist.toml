@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026760"  # Olivia Twist
-moves = [
-  { move = 0x4C1D87D5, level = 28 },                        # Bed of Roses
-  { move = 0xDCF43422, level = 28 },                        # Aurora Dribble
-  { move = 0x63BDA8A4, level = 41 },                        # Inazuma Drop
-  { move = 0x2354CA2D, level = 52 },                        # Wind God's Dance
-]
+id = "olivia_twist"  # Olivia Twist
+
+[edit.moves]
+whs00620 = 28  # Bed of Roses
+who00290 = 28  # Aurora Dribble
+whs00010 = 41  # Inazuma Drop
+who00530 = 52  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x14185941  # FW/MF · wind
+id = "c02026760"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 236, technique = 212, pressure = 180, physical = 190, intelligence = 186, agility = 177, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Faísca do poente[C]\\nQuando um colega «Canhonei
 description.ja = "[CPASSIVE01]西風の火花[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]西风火花[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]西風火花[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026760"
+head = "_face/02_IE2/c02026760/c02026760.g4tx"
+hair = "#82C5B8"
+face = "#FFE1B1"
+iris = "#D87B02"
+skin = "#FFE1B1"

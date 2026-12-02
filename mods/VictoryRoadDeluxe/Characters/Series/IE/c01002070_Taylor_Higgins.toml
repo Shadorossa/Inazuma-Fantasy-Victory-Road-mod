@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002070"  # Taylor Higgins
-moves = [
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x4F58F805, level = 17 },                        # Coil Turn
-  { move = 0xB13A6C3D, level = 37 },                        # Zigzag Flame
-  { move = 0x4F9953BB, level = 45 },                        # Baby Corodragon
-]
+id = "taylor_higgins"  # Taylor Higgins
+
+[edit.moves]
+who00090 = 7  # Rodeo Clown
+whd00030 = 17  # Coil Turn
+whd00690 = 37  # Zigzag Flame
+whs00420 = 45  # Baby Corodragon
 
 [[edit.cards]]
-id = 0xCC06A02F  # MF/DF · wind
+id = "c01002070"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 288, technique = 269, pressure = 189, physical = 154, intelligence = 215, agility = 159, freedom = 424 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Faíscas em dupla[C]\\nQuando um colega da sua pr�
 description.ja = "[CPASSIVE01]ペアの火花[C]\\n同じチームの味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]双人火花[C]\\n同队的队友的[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]雙人火花[C]\\n同隊的隊友的[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002070"
+head = "_face/01_IE1/c01002070/c01002070.g4tx"
+hair = "#D6C5B5"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

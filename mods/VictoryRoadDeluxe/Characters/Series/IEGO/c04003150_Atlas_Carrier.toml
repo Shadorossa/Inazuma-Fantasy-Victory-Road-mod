@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003150"  # Atlas Carrier
-moves = [
-  { move = 0xE196F1D1, level = 18 },                        # Burning Bomb
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x4E9A9232, level = 42 },                        # Spinning Cut
-  { move = 0xA0BDF96F, level = 57 },                        # Ballista Barrage
-]
+id = "atlas_carrier"  # Atlas Carrier
+
+[edit.moves]
+who01160 = 18  # Burning Bomb
+who00700 = 19  # Grand Slam
+whd00130 = 42  # Spinning Cut
+whs01540 = 57  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x1576E058  # FW/MF · mountain
+id = "c04003150"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Carregar o mundo[C]\\nSe estiver a perder: físico
 description.ja = "[CPASSIVE01]世界を背負う[C]\\nビハインド中：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]背负世界[C]\\n落后时：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]背負世界[C]\\n落後時：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003150"
+head = "_face/04_GO1/c04003150/c04003150.g4tx"
+hair = "#D9D6AB"
+face = "#F8C89A"
+iris = "#5F6397"
+skin = "#F8C89A"

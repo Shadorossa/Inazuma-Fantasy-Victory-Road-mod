@@ -1,6 +1,7 @@
 type = "VRFW.Game.Text"
 read_order = "Spirit"
-# The lock notice of each pairing system (its lock_notice key), with <NAME> the locked partner and <BASE> his base.
+# The lock notice of each pairing system (its lock_notice key), with <NAME> the locked partner and <BASE> his base, and
+# the button that undoes the pair (its revoke_button key).
 schema = 2
 table = "menu_text"
 
@@ -27,3 +28,16 @@ text.pt = "<NAME> é o parceiro de mudança de modo de <BASE>."
 text.ja = "<NAME>は<BASE>のモードチェンジのパートナーです。"
 text.zh_hans = "<NAME>是<BASE>的模式切换搭档。"
 text.zh_hant = "<NAME>是<BASE>的模式切換搭檔。"
+
+# The lock notice's second button, right of «Yes»: undoes the miximax (lock notice of a system with `revoke`).
+[[add]]
+id = "VictoryRoadDeluxe.partner_lock_revoke_miximax"
+text.en = "Revoke miximax"
+text.es = "Revocar miximax"
+text.fr = "Révoquer le miximax"
+text.de = "Miximax aufheben"
+text.it = "Revoca miximax"
+text.pt = "Revogar miximax"
+text.ja = "ミキシマックス解除"
+text.zh_hans = "解除混合最大化"
+text.zh_hant = "解除混合最大化"

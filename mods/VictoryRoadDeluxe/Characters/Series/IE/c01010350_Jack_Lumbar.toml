@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010350"  # Jack Lumbar
-moves = [
-  { move = 0xBE0E4AD0, level = 14 },                        # Fireball Knuckle
-  { move = 0x94E17324, level = 22 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 38 },                        # Whirlwind
-  { move = 0xC4701649, level = 42 },                        # Ice Block
-]
+id = "jack_lumbar"  # Jack Lumbar
+
+[edit.moves]
+whk00030 = 14  # Fireball Knuckle
+whk00100 = 22  # Tornado Catch
+whk00140 = 38  # Whirlwind
+whk00460 = 42  # Ice Block
 
 [[edit.cards]]
-id = 0x6B1F9DCF  # GK/MF · wind
+id = "c01010350"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Saída contundente[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]強烈な出だし[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]重击出击[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]重擊出擊[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010350"
+head = "_face/01_IE1/c01010350/c01010350.g4tx"
+hair = "#A94B15"
+face = "#A68768"
+iris = "#69A782"
+skin = "#A68768"

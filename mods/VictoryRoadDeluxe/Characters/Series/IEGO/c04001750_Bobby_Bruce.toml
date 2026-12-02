@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001750"  # Bobby Bruce
-moves = [
-  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
-  { move = 0x332CCDC9, level = 12 },                        # Heel Kick
-  { move = 0x05567847, level = 20 },                        # Runaway Train
-  { move = 0xADD8A52B, level = 40 },                        # Matchlock Bullet
-]
+id = "bobby_bruce"  # Bobby Bruce
+
+[edit.moves]
+whs01520 = 12  # Headbanger
+whs00570 = 12  # Heel Kick
+whd00740 = 20  # Runaway Train
+whs02050 = 40  # Matchlock Bullet
 
 [[edit.cards]]
-id = 0xBBF25461  # FW/DF · fire
+id = "c04001750"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salva de arcabuzes[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]火縄銃の一斉射撃[C]\\nピッチ上の[CPASSIVE01]月山国光中[C]の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火绳枪齐射[C]\\n场上每有1名[CPASSIVE01]月山国光[C]的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火繩槍齊射[C]\\n場上每有1名[CPASSIVE01]月山國光[C]的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001750"
+head = "_face/04_GO1/c04001750/c04001750.g4tx"
+hair = "#4F3744"
+face = "#F1B67B"
+iris = "#7C0032"
+skin = "#F1B67B"

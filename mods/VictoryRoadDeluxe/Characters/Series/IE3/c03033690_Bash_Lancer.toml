@@ -1,62 +1,47 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03033690"  # Bash Lancer
 
 [[edit.cards]]
-id = 0x8033C66B  # special card, list of card 0x3E8BFD8F
-moves = [
-    { move = 0xDC08671D, level = 1 },                       # Doom Break
-    { move = 0xC513565C, level = 1 },                       # Doom Spear
-    { move = 0xF4A1E0B0, level = 50 },                      # Entropic Arrows
-    { move = 0xC16279D1, level = 63 },                      # Field of Force
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03033690@hero5"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
 
 [[edit.cards]]
-id = 0xA9FB7299  # special card, list of card 0x3E8BFD8F
-moves = [
-    { move = 0xDC08671D, level = 1 },                       # Doom Break
-    { move = 0xC513565C, level = 1 },                       # Doom Spear
-    { move = 0xF4A1E0B0, level = 50 },                      # Entropic Arrows
-    { move = 0xC16279D1, level = 63 },                      # Field of Force
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03033690@hero7"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
 
 [[edit.cards]]
-id = 0xB21F1932  # special card, list of card 0x3E8BFD8F
-moves = [
-    { move = 0xDC08671D, level = 1 },                       # Doom Break
-    { move = 0xC513565C, level = 1 },                       # Doom Spear
-    { move = 0xF4A1E0B0, level = 50 },                      # Entropic Arrows
-    { move = 0xC16279D1, level = 63 },                      # Field of Force
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03033690@fabled"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
 
 [[edit.cards]]
-id = 0x3E8BFD8F  # FW/MF · forest
-moves = [
-    { move = 0xDC08671D, level = 1 },                       # Doom Break
-    { move = 0xC513565C, level = 1 },                       # Doom Spear
-    { move = 0xF4A1E0B0, level = 50 },                      # Entropic Arrows
-    { move = 0xC16279D1, level = 63 },                      # Field of Force
-  ]
+id = "c03033690"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 370, control = 239, technique = 257, pressure = 198, physical = 180, intelligence = 211, agility = 171, freedom = 217 }
 cells = { rogue_rarity = 5 }
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -112,3 +97,15 @@ description.pt = "[CPASSIVE01]Lança destruidora[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]砕きの槍[C]\\n[CPASSIVE01]王牙学園[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]碎裂之枪[C]\\n[CPASSIVE01]王牙[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]碎裂之槍[C]\\n[CPASSIVE01]王牙[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033690"
+head = "_face/03_IE3/c03033690/c03033690.g4tx"
+hair = "#BABBBD"
+face = "#B37640"
+iris = "#972B33"
+skin = "#B37640"

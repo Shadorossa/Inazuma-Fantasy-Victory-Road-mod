@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036110"  # Salicy Lic
-moves = [
-  { move = 0x37601AC5, level = 8 },                         # Card Shark
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0xB58AE80E, level = 35 },                        # Silk Road
-  { move = 0x43B5739B, level = 52 },                        # Lightning Bolt
-]
+id = "salicy_lic"  # Salicy Lic
+
+[edit.moves]
+whd00760 = 8  # Card Shark
+whd01070 = 13  # Fire Drill
+who01200 = 35  # Silk Road
+who00370 = 52  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x96FBBE97  # MF/DF · fire
+id = "c06036110"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036110"
+head = "_face/06_GO3/c06036110/c06036110.g4tx"
+hair = "#917399"
+face = "#EFCFB0"
+iris = "#000000"
+skin = "#EFCEB0"

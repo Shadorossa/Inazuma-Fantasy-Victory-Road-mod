@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733070"  # Minna Smallwood
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "minna_smallwood"  # Minna Smallwood
+
+[edit.moves]
+whd00010 = 13  # The Wall
+who00280 = 20  # Three-Legged Rush
+whd00810 = 30  # Pancake Defence
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xE2B58DBC  # MF/DF · mountain
+id = "c11733070"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno grande corpo[C]\\nSe estiver a ganhar: fí
 description.ja = "[CPASSIVE01]小さな巨体[C]\\nリード中：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]小身板大力量[C]\\n领先时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]小身板大力量[C]\\n領先時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733070"
+head = "_face/11_VICTORY/c11733070/c11733070.g4tx"
+hair = "#B783CD"
+face = "#FEDACA"
+iris = "#D3D455"
+skin = "#FFDACA"

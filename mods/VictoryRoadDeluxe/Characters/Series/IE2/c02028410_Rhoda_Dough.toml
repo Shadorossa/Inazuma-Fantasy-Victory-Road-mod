@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028410"  # Rhoda Dough
-moves = [
-  { move = 0x7EEA4EE9, level = 18 },                        # Blade Attack
-  { move = 0x3C843987, level = 22 },                        # Flurry Dash
-  { move = 0x427719AC, level = 25 },                        # Gale Dash
-  { move = 0xBDAE2862, level = 44 },                        # Hellfire
-]
+id = "rhoda_dough"  # Rhoda Dough
+
+[edit.moves]
+whd00210 = 18  # Blade Attack
+who00020 = 22  # Flurry Dash
+who00270 = 25  # Gale Dash
+whs00980 = 44  # Hellfire
 
 [[edit.cards]]
-id = 0xB9C006EC  # DF/MF · forest
+id = "c02028410"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 185, technique = 177, pressure = 220, physical = 242, intelligence = 246, agility = 188, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passada de seiva[C]\\nAo ganhar um bloqueio: tens�
 description.ja = "[CPASSIVE01]樹液の一歩[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]树液大步[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]樹液大步[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028410"
+head = "_face/02_IE2/c02028410/c02028410.g4tx"
+hair = "#A0B944"
+face = "#FFE1B1"
+iris = "#EDAA82"
+skin = "#FFE1B1"

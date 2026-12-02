@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033010"  # Strem Goozer
+id = "strem_goozer"  # Strem Goozer
 moves = [
-  { move = 0x2FD9C02F, level = 8 },                         # Bastion Block
-  { move = 0x91CEE43D, level = 38 },                        # Phalanx
-  { move = 0xDBA0E5E3, level = 43 },                        # Gigant Wall
-  { move = 0x53E9C2A3, level = 56 },                        # Capable Hands
+  { move = "whk01300", level = 8 },                         # Bastion Block
+  { move = "whd01370", level = 38 },                        # Phalanx
+  { move = "whk00170", level = 43 },                        # Gigant Wall
+  { move = "whk00880", level = 56 },                        # Capable Hands
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x370BEBC6, level = 20 },                        # wsk000340
+  { move = "wsk000340", level = 20 },                        # wsk000340
 ]
 
 [[edit.cards]]
-id = 0xA0E72492  # GK/MF · fire
+id = "c06033010"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 221, technique = 224, pressure = 221, physical = 205, intelligence = 250, agility = 275, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Guarda-redes estrela[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]スターキーパー[C]\\nピッチ上の[CPASSIVE01]ビッグバン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]明星门将[C]\\n场上每有1名[CPASSIVE01]大爆炸[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]明星門將[C]\\n場上每有1名[CPASSIVE01]大霹靂[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033010"
+head = "_face/06_GO3/c06033010/c06033010.g4tx"
+hair = "#BD93A1"
+face = "#F7E5CB"
+iris = "#645587"
+skin = "#F7E5CB"

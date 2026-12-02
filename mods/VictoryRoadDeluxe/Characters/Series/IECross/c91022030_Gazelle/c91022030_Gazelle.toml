@@ -1,101 +1,100 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "gazelle"  # Gazelle
-base = "c02020890"  # template: Gazelle
+template = "c02020890"  # template: Gazelle
 order = 66
 celebrations = ["VictoryRoadDeluxe.cross_gazel"]
 celebration_auto = "VictoryRoadDeluxe.cross_gazel"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c02020890"
 
 [add.base_row]
-id = 0x47850485
-name = "c91022030"
-voice_bank = 0x1443531D
-team_1 = 0x654AA7B3  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
-team_2 = 0xA4F89470  # the template's team_1 (the team of origin)
-team_3 = 0x00000000
+id = "gazelle"
+team_2 = "the_template_s_team_1_2"  # the template's team_1 (the team of origin)
+team_3 = 0
 in_ie2 = 0
 in_ie3 = 1
 
 [add.new_model]
-id = 0xA02A0B4D
-from = 0x8D64355C  # model of Gazelle (c02020890)
+id = "c91022030_model"
+from = "c02020890"  # model of Gazelle (c02020890)
 order = 9
 [add.new_model.cells]
-clothes = 0x13BF9DAB
+clothes = "u90000140_10"
 shoes = 0xFC82384B
 head_mesh_path = "_face/12_CROSS/c91000140/c91000140.g4md"
 
 [[add.cards]]
-id = 0x87162CB7  # FW/MF · wind
-from = 0xBDB75D6F  # template: Gazelle (c02020890)
+id = "gazelle_card"  # FW/MF · wind
+from = "c02020890"  # template: Gazelle (c02020890)
 order = 78
-moves = [
-    { move = 0x6B455865, level = 1 },                     # Chaos Illusion
-    { move = 0x5E5AF1A9, level = 13 },                    # Northern Impact
-    { move = 0x09C23C18, level = 20 },                    # Fire Blizzard
-    { move = 0x46FA651E, level = 30 },                    # Water Veil
-    { move = 0xA2BF7076, level = 38 },                    # Side Swipe
-    { move = 0x3297683F, level = 43 },                    # Warp Step
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-  ]
+
+[add.cards.moves]
+whs95030 = 1  # Chaos Illusion
+whs00930 = 13  # Northern Impact
+whs00850 = 20  # Fire Blizzard
+who00470 = 30  # Water Veil
+whd00880 = 38  # Side Swipe
+who00820 = 43  # Warp Step
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91022030"  # gazelle
+id = "0x47850485"
+head = "_face/12_CROSS/c91000140/c91000140.g4tx"
+hair = "#CFD8D3"
+face = "#F1B67C"
+iris = "#599085"
+skin = "#F1B67C"
+zones = { face = "c91000140_face.png" }
 
 # Gazelle: Fire Blizzard — his shot power +6 % while a Prominence teammate is on the pitch
 [[edit]]
 id = "VictoryRoadDeluxe.gazelle"
 
 [[edit.cards]]
-id = 0x87162CB7
+id = "gazelle_card"
 growth = "normal"
 stats = { kick = 339, control = 257, technique = 263, pressure = 193, physical = 188, intelligence = 234, agility = 165, freedom = 213 }  # own stats: copy of c02020890 (model)
 
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "fire_blizzard"
+name.en = "Fire Blizzard"
+name.es = "Ventisca de fuego"
+name.fr = "Blizzard de feu"
+name.de = "Feuerblizzard"
+name.it = "Bufera di fuoco"
+name.pt = "Nevasca de fogo"
+name.ja = "ファイアブリザード"
+name.zh_hans = "火焰暴风雪"
+name.zh_hant = "火焰暴風雪"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:VictoryRoadDeluxe.alius_prominence"
+shot_power = "+6%"
+names."VictoryRoadDeluxe.alius_prominence".en = "Prominence"
+names."VictoryRoadDeluxe.alius_prominence".es = "de |Prominence"
+names."VictoryRoadDeluxe.alius_prominence".fr = "de |Prominence"
+names."VictoryRoadDeluxe.alius_prominence".de = "Prominence"
+names."VictoryRoadDeluxe.alius_prominence".it = "di |Prominence"
+names."VictoryRoadDeluxe.alius_prominence".pt = "de |Proeminência"
+names."VictoryRoadDeluxe.alius_prominence".ja = "プロミネンス"
+names."VictoryRoadDeluxe.alius_prominence".zh_hans = "太阳火焰"
+names."VictoryRoadDeluxe.alius_prominence".zh_hant = "太陽火焰"
+
+# his archetype tags
 [[edit.embed]]
 type = "VRFW.Passive"
 schema = 1
 if_option = "own_passives"
 
-[[edit.embed.add]]
-id = "c91022030_fire_blizzard"
-blocks = ["cross_present_alius_prominence_team", "cross_techniquepower_self_shoot_6", "cross_card_c91022030"]
-icon = "VictoryRoadDeluxe.passive_shoot_self_present"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
+[[edit.embed.VRFW.CharacterTags]]
 character = "VictoryRoadDeluxe.gazelle"
-passive = "c91022030_fire_blizzard"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cross_card_c91022030"
-passive = "own_c91022030"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "own_c91022030"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Fire Blizzard[C]\\nWith a teammate from [CPASSIVE01]Prominence[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
-description.es = "[CPASSIVE01]Ventisca de fuego[C]\\nCon un aliado de [CPASSIVE01]Prominence[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
-description.fr = "[CPASSIVE01]Blizzard de feu[C]\\nAvec un allié de [CPASSIVE01]Prominence[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
-description.de = "[CPASSIVE01]Feuerblizzard[C]\\nMit einem Mitspieler von [CPASSIVE01]Prominence[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
-description.it = "[CPASSIVE01]Bufera di fuoco[C]\\nCon un alleato di [CPASSIVE01]Prominence[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
-description.pt = "[CPASSIVE01]Nevasca de fogo[C]\\nCom um aliado de [CPASSIVE01]Proeminência[C] em campo:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+6%[C]"
-description.ja = "[CPASSIVE01]ファイアブリザード[C]\\n[CPASSIVE01]プロミネンス[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
-description.zh_hans = "[CPASSIVE01]火焰暴风雪[C]\\n场上有[CPASSIVE01]太阳火焰[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
-description.zh_hant = "[CPASSIVE01]火焰暴風雪[C]\\n場上有[CPASSIVE01]太陽火焰[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+tags = ["noble", "striker"]

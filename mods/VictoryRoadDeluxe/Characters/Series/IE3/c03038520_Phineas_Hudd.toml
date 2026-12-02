@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038520"  # Phineas Hudd
-moves = [
-  { move = 0x2EBA803A, level = 18 },                        # Dirt Ball
-  { move = 0x7FE98F60, level = 25 },                        # Ganymede Ray
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-  { move = 0x47380F29, level = 40 },                        # Echo Ball
-]
+id = "phineas_hudd"  # Phineas Hudd
+
+[edit.moves]
+whs00360 = 18  # Dirt Ball
+whs00700 = 25  # Ganymede Ray
+whs00320 = 38  # Back Tornado
+who00570 = 40  # Echo Ball
 
 [[edit.cards]]
-id = 0x08381D1C  # FW/MF · wind
+id = "c03038520"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estocada do vendaval[C]\\nQuando um colega de Vent
 description.ja = "[CPASSIVE01]突風の突き[C]\\n風属性の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]狂风之突刺[C]\\n风属性的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]狂風之突刺[C]\\n風屬性的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038520"
+head = "_face/03_IE3/c03038520/c03038520.g4tx"
+hair = "#295B8E"
+face = "#DAC7A9"
+iris = ""
+skin = "#DAC7A9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016160"  # Bill Ingsgate
-moves = [
-  { move = 0x9B916289, level = 18 },                        # Jurassic Jaws
-  { move = 0xA2FB4736, level = 23 },                        # Flying Fish
-  { move = 0x39CB2F02, level = 25 },                        # Dragster
-  { move = 0xC4D13C6B, level = 52 },                        # Katana Kick
-]
+id = "bill_ingsgate"  # Bill Ingsgate
+
+[edit.moves]
+whs01960 = 18  # Jurassic Jaws
+whs01640 = 23  # Flying Fish
+who00720 = 25  # Dragster
+whs01500 = 52  # Katana Kick
 
 [[edit.cards]]
-id = 0x34E56A19  # FW/MF · mountain
+id = "c04016160"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 236, technique = 234, pressure = 209, physical = 196, intelligence = 209, agility = 207, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016160"
+head = "_face/04_GO1/c04016160/c04016160.g4tx"
+hair = "#373741"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

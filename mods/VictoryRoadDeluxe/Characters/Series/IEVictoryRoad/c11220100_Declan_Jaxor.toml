@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220100"  # Declan Jaxor
-moves = [
-  { move = 0xF7E49F60, level = 13 },                        # Magnetism
-  { move = 0x93885A64, level = 20 },                        # Fire Drill
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
-]
+
+[edit.moves]
+whd01030 = 13  # Magnetism
+whd01070 = 20  # Fire Drill
+who01010 = 30  # Swallow Counter
+whs01590 = 38  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0xD32E66A1  # MF/GK · wind
+id = "c11220100"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 234, technique = 259, pressure = 213, physical = 204, intelligence = 244, agility = 182, freedom = 239 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ímã da Retaguarda[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]後衛の磁石[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]后卫的磁石[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]後衛的磁石[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220100"
+head = "_face/11_VICTORY/c11220100/c11220100.g4tx"
+hair = "#443C46"
+face = "#DEB09A"
+iris = "#2A1F2C"
+skin = "#DEB09A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023080"  # Tahk
-moves = [
-  { move = 0xF94FAAA7, level = 12 },                        # Decoy Deploy
-  { move = 0x24E5068E, level = 19 },                        # Fractal Repeller
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0xA0BDF96F, level = 54 },                        # Ballista Barrage
-]
+id = "tahk"  # Tahk
+
+[edit.moves]
+who01070 = 12  # Decoy Deploy
+whd00970 = 19  # Fractal Repeller
+whd00200 = 38  # Mega Quake
+whs01540 = 54  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x7DADACF6  # MF/DF · mountain
+id = "c05023080"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Armadilha da encosta[C]\\nNo seu meio-campo: press
 description.ja = "[CPASSIVE01]斜面の罠[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山坡陷阱[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山坡陷阱[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023080"
+head = "_face/05_GO2/c05023080/c05023080.g4tx"
+hair = "#FE8345"
+face = "#DAC6A8"
+iris = "#FFE38F"
+skin = "#DAC6A8"

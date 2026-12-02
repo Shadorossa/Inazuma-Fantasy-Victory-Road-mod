@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C44934CF ストライプグローブ, GO/Chrono Stone/Galaxy
+id = "stripe_gloves"
+base = "eq_mi0102101"
+category = "gloves"
+icon_key = "eq_mi9844554"
+icon_png = "eq_mi9844554_Stripe_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes de barras"
+name.en = "Stripe gloves"
+name.fr = "Gants rayés"
+name.de = "Streifenhandschuhe"
+name.it = "Guanti striati"
+name.pt = "Luvas Listradas"
+name.ja = "ストライプグローブ"
+name.zh_hans = "条纹手套"
+name.zh_hant = "條紋手套"
+description.es = "Puede que estos guantes no sean muy\nllamativos, pero se venden muy bien."
+description.en = "These gloves may not be very flashy, but\nthey have a deceptively wide fanbase."
+description.fr = "Ces gants ne paient pas de mine, mais\nleurs amateurs sont légion."
+description.de = "Gewinnen keine Design-Preise, erfreuen\nsich aber trotzdem großer Beliebtheit."
+description.it = "Guanti dal design semplice, per chi\nantepone le prestazioni alle apparenze."
+description.pt = "Estas luvas podem não ser muito vistosas,\nmas têm uma base de fãs surpreendentemente vasta."
+description.ja = "派手さはないが、\n意外にも幅広いファンがいる。"
+description.zh_hans = "虽然不太华丽，\n却意外地拥有广泛的粉丝。"
+description.zh_hant = "雖然不太華麗，\n卻意外地擁有廣泛的粉絲。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.3286
+physical = 0
+intelligence = 0.6714
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.stripe_gloves"
+costs = [{ currency = "tk_vi000002", count = 3 }, { currency = "tk_vi000003", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102101
+item = "VictoryRoadDeluxe.stripe_gloves"
+price = 3
+currency = "tk_bb000001"

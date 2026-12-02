@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719050"  # Olan Ackroyd
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0x78E027BC, level = 20 },                        # Shine Drive
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "olan_ackroyd"  # Olan Ackroyd
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+whs00300 = 20  # Shine Drive
+whs01530 = 30  # Warhead
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xC5FE5C3A  # FW/DF · fire
+id = "c11719050"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corte Cortante[C]\\nAo cometer falta: poder de [CP
 description.ja = "[CPASSIVE01]切り裂くカット[C]\\nファウル時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]锋利切削[C]\\n犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]鋒利切削[C]\\n犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719050"
+head = "_face/11_VICTORY/c11719050/c11719050.g4tx"
+hair = "#C5404B"
+face = "#B3705D"
+iris = "#E1A028"
+skin = "#B3705D"

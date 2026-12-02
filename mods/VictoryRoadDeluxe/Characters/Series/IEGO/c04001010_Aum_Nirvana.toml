@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001010"  # Aum Nirvana
 moves = [
-  { move = 0xA9062A29, level = 1 },                         # Ultrasonic
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x37009B59, level = 43 },                        # Burnout Burst
-  { move = 0x4AF2F3E2, level = 62 },                        # Bridge to Nowhere
+  { move = "whk00820", level = 1 },                         # Ultrasonic
+  { move = "whk00790", level = 43 },                        # Crystal Barrier
+  { move = "whk01210", level = 43 },                        # Burnout Burst
+  { move = "whk00890", level = 62 },                        # Bridge to Nowhere
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF353CE3F, level = 20 },                        # wkk00160
+  { move = "wkk00160", level = 20 },                        # wkk00160
 ]
 
 [[edit.cards]]
-id = 0xDAD187E0  # GK/MF · wind
+id = "c04001010"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 215, technique = 208, pressure = 220, physical = 196, intelligence = 219, agility = 255, freedom = 367 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001010"
+head = "_face/04_GO1/c04001010/c04001010.g4tx"
+hair = "#61B795"
+face = "#AB8764"
+iris = "#000000"
+skin = "#AB8764"

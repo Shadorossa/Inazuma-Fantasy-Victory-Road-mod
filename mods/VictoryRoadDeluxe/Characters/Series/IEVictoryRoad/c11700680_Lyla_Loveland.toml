@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700680"  # Lyla Loveland
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "lyla_loveland"  # Lyla Loveland
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+who00010 = 20  # Clone Faker
+who00630 = 30  # Ultra Moon
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x34B538FF  # MF/GK · forest
+id = "c11700680"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Campo de força[C]\\nSe estiver a ganhar: poder de
 description.ja = "[CPASSIVE01]フォースフィールド[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]力场[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]力場[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700680"
+head = "_face/11_VICTORY/c11700680/c11700680.g4tx"
+hair = "#7FA7E4"
+face = "#FFDAC7"
+iris = "#43699A"
+skin = "#FFDAC7"

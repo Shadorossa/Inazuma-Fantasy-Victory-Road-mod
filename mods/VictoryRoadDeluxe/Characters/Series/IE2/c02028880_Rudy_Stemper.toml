@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028880"  # Rudy Stemper
-moves = [
-  { move = 0x29B328E6, level = 24 },                        # Spectacle Crash
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0x74CC079C, level = 36 },                        # Big Fan
-  { move = 0x6730D416, level = 75 },                        # Emperor Penguin No. 1
-]
+id = "rudy_stemper"  # Rudy Stemper
+
+[edit.moves]
+whs00760 = 24  # Spectacle Crash
+whs00270 = 30  # Utter Gutsiness Bat
+who00450 = 36  # Big Fan
+whs00610 = 75  # Emperor Penguin No. 1
 
 [[edit.cards]]
-id = 0x611844C1  # MF/FW · forest
+id = "c02028880"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 205, technique = 167, pressure = 185, physical = 189, intelligence = 167, agility = 196, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso de raiz[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]根の拍子[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]树根节拍[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]樹根節拍[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028880"
+head = "_face/02_IE2/c02028880/c02028880.g4tx"
+hair = "#575872"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

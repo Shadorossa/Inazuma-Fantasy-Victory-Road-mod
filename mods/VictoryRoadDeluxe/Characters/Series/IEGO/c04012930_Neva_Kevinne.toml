@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012930"  # Neva Kevinne
-moves = [
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x768AB9C5, level = 45 },                        # Frosticle
-  { move = 0x039DBAAC, level = 51 },                        # Land of Ice
-]
+id = "neva_kevinne"  # Neva Kevinne
+
+[edit.moves]
+whd00730 = 20  # Hunter's Net
+whd00900 = 30  # Mystic Mist
+who00750 = 45  # Frosticle
+whd00240 = 51  # Land of Ice
 
 [[edit.cards]]
-id = 0xC8E358B3  # DF/MF · forest
+id = "c04012930"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012930"
+head = "_face/04_GO1/c04012930/c04012930.g4tx"
+hair = "#AAD6DD"
+face = "#F7E5CB"
+iris = "#D55192"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037140"  # Monty Tasker
-moves = [
-  { move = 0x0F703132, level = 15 },                        # Black Magic
-  { move = 0x73C5AF40, level = 27 },                        # Dash Accelerator
-  { move = 0x4741C0E8, level = 38 },                        # Steeple Shot
-  { move = 0x62BE692D, level = 43 },                        # Whirlwind Force
-]
+id = "monty_tasker"  # Monty Tasker
+
+[edit.moves]
+who00100 = 15  # Black Magic
+who00050 = 27  # Dash Accelerator
+whs00920 = 38  # Steeple Shot
+whd00500 = 43  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x01080210  # DF/MF · fire
+id = "c03037140"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fintas da brasa[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]熾火のフェイント[C]\\n「トリックスター」の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之假动作[C]\\n「幻术师」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之假動作[C]\\n「幻術師」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037140"
+head = "_face/03_IE3/c03037140/c03037140.g4tx"
+hair = "#71547C"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

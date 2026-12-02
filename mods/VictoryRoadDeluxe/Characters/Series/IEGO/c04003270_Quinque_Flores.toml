@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003270"  # Quinque Flores
 moves = [
-  { move = 0xF4A1E0B0, level = 6 },                         # Entropic Arrows
-  { move = 0xD0AF516E, level = 27 },                        # Asteride
-  { move = 0x3297683F, level = 45 },                        # Warp Step
-  { move = 0xB60E3C60, level = 56 },                        # Plasma Cut
+  { move = "whs01620", level = 6 },                         # Entropic Arrows
+  { move = "whs02000", level = 27 },                        # Asteride
+  { move = "who00820", level = 45 },                        # Warp Step
+  { move = "who01000", level = 56 },                        # Plasma Cut
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x25063C83  # FW/MF · fire
+id = "c04003270"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 232, technique = 200, pressure = 193, physical = 166, intelligence = 189, agility = 185, freedom = 313 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Picada de abelhas[C]\\nAo fazer um sprint:\\npoder
 description.ja = "[CPASSIVE01]蜂のひと刺し[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]蜂刺[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]蜂刺[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003270"
+head = "_face/04_GO1/c04003270/c04003270.g4tx"
+hair = "#D9D0D4"
+face = "#F0CFB0"
+iris = "#8A618B"
+skin = "#EFCFB0"

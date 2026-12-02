@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011860"  # Amanda Jurr
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0xC2E6ADBF, level = 9 },                         # Log Roll
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x2C3D95DD, level = 45 },                        # Sleeping Dust
-]
+id = "amanda_jurr"  # Amanda Jurr
+
+[edit.moves]
+who00710 = 6  # Future Eye
+who00680 = 9  # Log Roll
+who00320 = 21  # Bubble Gum
+whd00470 = 45  # Sleeping Dust
 
 [[edit.cards]]
-id = 0xA6E3692F  # MF/DF · forest
+id = "c04011860"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Leitura de jogo[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]試合を読む力[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]比赛阅读[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]比賽閱讀[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011860"
+head = "_face/04_GO1/c04011860/c04011860.g4tx"
+hair = "#A42C4B"
+face = "#FFE1B1"
+iris = "#82ADBA"
+skin = "#FFE1B1"

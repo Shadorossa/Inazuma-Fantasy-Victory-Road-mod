@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004580"  # Randolf Finn
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xBFCC20E7, level = 19 },                        # Wood Chopper
-  { move = 0xDA628FD4, level = 24 },                        # Sliding Goal
-  { move = 0x96A7CD7D, level = 40 },                        # Tsunami Wall
-]
+id = "randolf_finn"  # Randolf Finn
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00130 = 19  # Wood Chopper
+whk00070 = 24  # Sliding Goal
+whk00200 = 40  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x683E21D7  # GK/DF · mountain
+id = "c01004580"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rocha vigilante[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]見張りの岩[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]戒备岩石[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]戒備岩石[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004580"
+head = "_face/01_IE1/c01004580/c01004580.g4tx"
+hair = "#947D49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

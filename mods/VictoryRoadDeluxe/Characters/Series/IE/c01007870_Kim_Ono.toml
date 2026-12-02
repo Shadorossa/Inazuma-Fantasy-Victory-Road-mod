@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007870"  # Kim Ono
-moves = [
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0xAC6D8A70, level = 26 },                        # Rainbow Arc
-  { move = 0xDD365E15, level = 34 },                        # Mole Shuffle
-  { move = 0x2B343D01, level = 39 },                        # Cyclone
-]
+id = "kim_ono"  # Kim Ono
+
+[edit.moves]
+who00140 = 15  # Bewildered
+whs00490 = 26  # Rainbow Arc
+who00390 = 34  # Mole Shuffle
+whd00070 = 39  # Cyclone
 
 [[edit.cards]]
-id = 0xF5CB01A5  # FW/MF · mountain
+id = "c01007870"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso contagiante[C]\\nA cada 60 s: tensão da s
 description.ja = "[CPASSIVE01]伝染する推進力[C]\\n60秒ごと：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]感染推进力[C]\\n每60秒：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]感染推進力[C]\\n每60秒：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007870"
+head = "_face/01_IE1/c01007870/c01007870.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

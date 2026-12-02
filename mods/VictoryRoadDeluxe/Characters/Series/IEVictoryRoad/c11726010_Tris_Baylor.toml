@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726010"  # Tris Baylor
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0xB13A6C3D, level = 20 },                        # Zigzag Flame
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "tris_baylor"  # Tris Baylor
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whd00690 = 20  # Zigzag Flame
+who00790 = 30  # Criss-Cross
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xBE51F3B8  # DF/MF · fire
+id = "c11726010"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Relâmpago da Pista[C]\\nQuando um colega faz um s
 description.ja = "[CPASSIVE01]トラックの稲妻[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]赛道闪电[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]賽道閃電[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726010"
+head = "_face/11_VICTORY/c11726010/c11726010.g4tx"
+hair = "#A9B7B7"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

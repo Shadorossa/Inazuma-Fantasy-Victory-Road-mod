@@ -159,7 +159,6 @@ VRFW.route_board.PIECE_LAYER = 4002479583 --[[vsroute00_05_town_map_piece]]
 VRFW.route_board.BALLOON_LAYER = 1632548965 --[[vsroute00_07_town_map_piece_atc_chara]]
 VRFW.route_board.CLEAR_ICON_LAYER = 2638032167 --[[vsroute01_06c_town_map_piece_clear_icon]]
 VRFW.route_board.ROUTE_OPEN = 2     -- the difficulty whose clear opens the route
-VRFW.route_board.MAX_PIECES = 4096
 VRFW.route_board.OPENERS = nil      -- piece -> the pieces whose unlock links reach it
 
 function VRFW.route_board.log(...)
@@ -174,8 +173,8 @@ function VRFW.route_board.locked_links(piece)
   for i = 1, #idxs do
     local idx = idxs[i]
     if idx ~= 0 then
-      local ok, slot = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, idx, 6)
-      local node = ok and VRFW.route_nodes ~= nil and VRFW.route_nodes.by_slot(slot) or nil
+      local slot = VRFW.route_slots.board_pieces().slot[idx]
+      local node = slot ~= nil and VRFW.route_nodes ~= nil and VRFW.route_nodes.by_slot(slot) or nil
       if node == nil or VRFW.route_nodes.ready(node) then
         kept[#kept + 1] = idx
       end
@@ -286,8 +285,8 @@ function VRFW.route_board.key_won(id)
   if not ok then
     return false
   end
-  local okS, slot = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, idx, 6)
-  return okS and funcLuaCommand(VRFW.route_board.CMD_GET_CLEAR, slot, VRFW.route_board.ROUTE_OPEN) == true
+  local slot = VRFW.route_slots.board_pieces().slot[idx]
+  return slot ~= nil and funcLuaCommand(VRFW.route_board.CMD_GET_CLEAR, slot, VRFW.route_board.ROUTE_OPEN) == true
 end
 
 -- A declared lock's key questions: piece info field 11 of the lock, and the global bit flags of its key tokens.
@@ -339,11 +338,8 @@ function VRFW.route_board.open_gate(piece)
     return 0
   end
   local ok, gate = funcLuaCommand(VRFW.route_board.CMD_PIECE_IDX, gate_id)
-  local okS, gate_slot = false, nil
-  if ok then
-    okS, gate_slot = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, gate, 6)
-  end
-  if not okS then
+  local gate_slot = ok and VRFW.route_slots.board_pieces().slot[gate] or nil
+  if gate_slot == nil then
     return 0
   end
   local written, every_key = 0, true
@@ -385,11 +381,9 @@ end
 -- Opens what every won route-open clear opens and an interrupted effect left closed (derived from the clear bits, at OnInit).
 function VRFW.route_board.repair_routes()
   local repaired = 0
-  for piece = 0, VRFW.route_board.MAX_PIECES - 1 do
-    local ok, slot = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, piece, 6)
-    if not ok then
-      break
-    end
+  local board = VRFW.route_slots.board_pieces()
+  for piece = 0, board.count - 1 do
+    local slot = board.slot[piece]
     if funcLuaCommand(VRFW.route_board.CMD_GET_CLEAR, slot, VRFW.route_board.ROUTE_OPEN) == true then
       local written = VRFW.route_board.open_route(piece)
       if written > 0 then
@@ -405,10 +399,7 @@ end
 function VRFW.route_board.openers(piece)
   if VRFW.route_board.OPENERS == nil then
     local map = {}
-    for from = 0, VRFW.route_board.MAX_PIECES - 1 do
-      if not funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, from, 6) then
-        break
-      end
+    for from = 0, VRFW.route_slots.board_pieces().count - 1 do
       local ok, count, ids = funcLuaCommand(VRFW.route_board.CMD_PIECE_INFO, from, 7)
       for i = 1, ok and type(count) == "number" and count or 0 do
         local okI, to = false, nil

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036210"  # Shiro Hatch
-moves = [
-  { move = 0x4031A7F5, level = 1 },                         # Mole Fake
-  { move = 0x56FBAD3B, level = 20 },                        # Seal Matrix
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0xAC91D94F, level = 46 },                        # Major Miner
-]
+id = "shiro_hatch"  # Shiro Hatch
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+who00860 = 20  # Seal Matrix
+who00870 = 30  # Acrobatic Keep
+who01210 = 46  # Major Miner
 
 [[edit.cards]]
-id = 0x94BD00CE  # MF/DF · mountain
+id = "c06036210"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 198, technique = 244, pressure = 177, physical = 230, intelligence = 169, agility = 230, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visão de jogo[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]ゲームビジョン[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]比赛视野[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]比賽視野[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036210"
+head = "_face/06_GO3/c06036210/c06036210.g4tx"
+hair = "#E78E54"
+face = "#B7DCE5"
+iris = "#69373A"
+skin = "#B7DCE5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180090"  # Bren Techner
-moves = [
-  { move = 0xF14FDC17, level = 13 },                        # Shot Pocket
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0xA7157B91, level = 30 },                        # Power Shield
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "bren_techner"  # Bren Techner
+
+[edit.moves]
+whk00040 = 13  # Shot Pocket
+whk00410 = 20  # Wormhole
+whk00020 = 30  # Power Shield
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0xCF0ADDD0  # GK/FW · mountain
+id = "c11180090"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Portal sem Retorno[C]\\nAo fazer uma defesa: tens�
 description.ja = "[CPASSIVE01]帰らざるゲート[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不归之门[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不歸之門[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180090"
+head = "_face/11_VICTORY/c11180090/c11180090.g4tx"
+hair = "#FF9C50"
+face = "#F2C5A6"
+iris = "#5E4C1C"
+skin = "#F2C5A6"

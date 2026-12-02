@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120110"  # Vera Presswell
-moves = [
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0xA9E3374B, level = 20 },                        # Cyclone Sprint
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-]
+id = "vera_presswell"  # Vera Presswell
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whd00780 = 20  # Cyclone Sprint
+whd00390 = 30  # Double Cyclone
+whs00320 = 38  # Back Tornado
 
 [[edit.cards]]
-id = 0x4CA1254E  # MF/FW · wind
+id = "c11120110"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 243, technique = 234, pressure = 188, physical = 203, intelligence = 216, agility = 176, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Edição de última hora[C]\\nPor cada colega da s
 description.ja = "[CPASSIVE01]号外[C]\\nピッチ上の同じシリーズの味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]号外[C]\\n场上每有1名同系列的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]號外[C]\\n場上每有1名同系列的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120110"
+head = "_face/11_VICTORY/c11120110/c11120110.g4tx"
+hair = "#4A5760"
+face = "#FEE0D6"
+iris = "#95B6BF"
+skin = "#FDE0D6"

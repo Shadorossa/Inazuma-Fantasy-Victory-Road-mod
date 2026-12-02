@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020330"  # Guan Yu
-moves = [
-  { move = 0xBBA44137, level = 1 },                         # Great Wall
-  { move = 0x0E0A3F7A, level = 14 },                        # Spatial Portal
-  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
-  { move = 0x25276CB9, level = 55 },                        # Solar Surprise
-]
+id = "guan_yu"  # Guan Yu
+
+[edit.moves]
+whd00890 = 1  # Great Wall
+whd00840 = 14  # Spatial Portal
+who00790 = 38  # Criss-Cross
+whd00870 = 55  # Solar Surprise
 
 [[edit.cards]]
-id = 0x8EAA648A  # DF/MF · forest
+id = "c05020330"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 200, technique = 209, pressure = 261, physical = 246, intelligence = 311, agility = 189, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fortaleza do irmão mais velho[C]\\nQuando um cole
 description.ja = "[CPASSIVE01]長兄の堅さ[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]长兄之坚[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]長兄之堅[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020330"
+head = "_face/05_GO2/c05020330/c05020330.g4tx"
+hair = "#2E2F43"
+face = "#BB8652"
+iris = "#B95243"
+skin = "#BB8652"

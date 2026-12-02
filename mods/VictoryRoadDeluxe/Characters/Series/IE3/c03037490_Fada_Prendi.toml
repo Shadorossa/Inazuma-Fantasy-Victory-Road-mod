@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037490"  # Fada Prendi
-moves = [
-  { move = 0xDF8CB373, level = 5 },                         # Sonic Shot
-  { move = 0xB633C4E1, level = 14 },                        # Photon Crash
-  { move = 0x4C1D87D5, level = 16 },                        # Bed of Roses
-  { move = 0x47380F29, level = 39 },                        # Echo Ball
-]
+id = "fada_prendi"  # Fada Prendi
+
+[edit.moves]
+whs01610 = 5  # Sonic Shot
+whd00290 = 14  # Photon Crash
+whs00620 = 16  # Bed of Roses
+who00570 = 39  # Echo Ball
 
 [[edit.cards]]
-id = 0xB26DBEB6  # FW/MF · wind
+id = "c03037490"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 248, technique = 216, pressure = 192, physical = 163, intelligence = 200, agility = 182, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ponta da brisa[C]\\nCom um colega «Velocista» em
 description.ja = "[CPASSIVE01]そよ風の切っ先[C]\\n「スピードスター」の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]微风之锋芒[C]\\n场上有「速度型」的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]微風之鋒芒[C]\\n場上有「速度型」的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037490"
+head = "_face/03_IE3/c03037490/c03037490.g4tx"
+hair = "#E0C68B"
+face = "#F9C69D"
+iris = "#346676"
+skin = "#F9C69D"

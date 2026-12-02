@@ -193,6 +193,10 @@ function VRFW.route_chains.after_match()
   VRFW.chain.clear_pending()
   local back = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, 1388584433)
   local won = funcLuaCommand(@crc:CMND_GET_TEMP_BIT_FLAG@, 2046383450)
+  -- the result is the chain's, never the node piece's: the retail result handling after this call takes a set «won»
+  -- bit as a win of the piece's row (its clear, VRFW.route_board.clear, the route rank), so it goes off before
+  -- anything below can return or fail (owner log 2026-12-02: a chain tile's rank S cleared the node's Heroic row)
+  funcLuaCommand(@crc:CMND_SET_TEMP_BIT_FLAG@, 2046383450, false)
   local n = VRFW.route_chains.load()[slot]
   local b = (n ~= nil and n.board.key == key) and n.board or VRFW.chain.by_key(key)   -- a hub: the pending tile's chain
   if not back or b == nil or b.tiles[t] == nil then
@@ -212,7 +216,6 @@ function VRFW.route_chains.after_match()
     rank = list[#list] and list[#list].id or "B"
   end
   local best = VRFW.chain.win(b, t, rank)
-  funcLuaCommand(@crc:CMND_SET_TEMP_BIT_FLAG@, 2046383450, false)
   local complete = VRFW.chain.complete(b)
   VRFW.route_chains.log("result", key, b.tiles[t].id, "score", f, a, "rank", rank, "best", best, "complete", complete, "chain rank", VRFW.chain.average(b))
   if n ~= nil and n.hub ~= nil then
@@ -225,6 +228,56 @@ function VRFW.route_chains.after_match()
       VRFW.route_chains.log("chain cleared: node slot", n.slot, "difficulty", d)
     end
   end
+end
+
+-- Save repair, once per save (chain-board.md §5c): before 2026-12-02 a chain match's result could reach the retail
+-- result handling as a win of the node piece (after_match turned the «won» bit off too late), which cleared the node's
+-- row while its chain was not complete and recorded a route rank for the node. A chain node has no route rank of its
+-- own (its badge is its chain's average) and its clear is set only by after_match once the chain is complete, so on
+-- every chain node: the keys route_rank.<slot>.<difficulty> go, and the clear of each of its difficulties goes while its
+-- chain (a hub: every chain of it) is not complete. A Lua step, not a data migration: the chain nodes' slots exist only
+-- at run time (VRFW.route_chains.load, from the build's route nodes), and the clear lives in the game's save, which only
+-- the game's commands reach (owner 2026-12-02). The done mark, the key deletions and the clears are committed together
+-- with the game's next save, so a session left without saving runs it again.
+VRFW.route_chains.REPAIR_KEY = "route_chains.node_clears_repaired"
+
+function VRFW.route_chains.repair_nodes()
+  if VRFW.chain == nil or VRFW.route_rank == nil then
+    return
+  end
+  local C = VRFW.commands
+  local logger = VRFW.logger.new("VRFW route_chains repair")
+  local ok, done = VRFW.host.try_command(C.VRFW_SAVE_GET, "VRFW", VRFW.route_chains.REPAIR_KEY, "")
+  if not ok then
+    logger.warn("save service not answering: the chain node repair waits for the next board open", tostring(done))
+    return
+  end
+  if done == "1" then
+    return
+  end
+  local ranks, clears = 0, 0
+  for slot, n in pairs(VRFW.route_chains.load()) do
+    local complete
+    if n.hub ~= nil then
+      complete = VRFW.chain.hub_complete(n.hub)
+    else
+      complete = VRFW.chain.complete(n.board)
+    end
+    for _, d in ipairs(n.diffs or {}) do
+      local key = VRFW.route_rank.key(slot, d)
+      if key ~= nil and funcLuaCommand(C.VRFW_SAVE_DEL, "VRFW", key) == true then
+        ranks = ranks + 1
+        logger("node slot", slot, "difficulty", d, "route rank removed (", key, ")")
+      end
+      if not complete and funcLuaCommand(@crc:CMND_GET_CHRONICLE_CLEAR_STATUS@, slot, d) then
+        funcLuaCommand(@crc:CMND_SET_CHRONICLE_CLEAR_STATUS@, slot, false, d)
+        clears = clears + 1
+        logger("node slot", slot, "difficulty", d, "clear removed: chain", n.board.key, "not complete")
+      end
+    end
+  end
+  funcLuaCommand(C.VRFW_SAVE_SET, "VRFW", VRFW.route_chains.REPAIR_KEY, "1", 0)
+  logger("chain nodes repaired:", ranks, "route rank(s) and", clears, "clear(s) removed; done for this save")
 end
 
 -- Reopening the chain board after a chain match (chain-board.md §5b): armed by after_match, run from Step once the

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080140"  # Riggs Fornstrut
-moves = [
-  { move = 0x0F4F25F0, level = 13 },                        # The Stronghold
-  { move = 0xFB0BF8BD, level = 20 },                        # Marshal's Light
-  { move = 0x05567847, level = 30 },                        # Runaway Train
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+id = "riggs_fornstrut"  # Riggs Fornstrut
+
+[edit.moves]
+whd10060 = 13  # The Stronghold
+who10080 = 20  # Marshal's Light
+whd00740 = 30  # Runaway Train
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0xB03A1A0F  # MF/GK · mountain
+id = "c11080140"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 227, technique = 225, pressure = 211, physical = 223, intelligence = 223, agility = 180, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estratégia de quadro[C]\\nInteligência [CPASSIVE
 description.ja = "[CPASSIVE01]黒板の作戦[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]黑板战术[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]黑板戰術[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080140"
+head = "_face/11_VICTORY/c11080140/c11080140.g4tx"
+hair = "#43435B"
+face = "#B3775D"
+iris = "#26283D"
+skin = "#B3775D"

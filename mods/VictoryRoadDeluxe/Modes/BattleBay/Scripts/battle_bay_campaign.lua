@@ -242,9 +242,8 @@ local function start_without_difficulty()
     warn("difficulty start: button buffer not writable: nothing started")
     return false
   end
-  decide_pre(menu, button)
-  local ok, why = pcall(VRFW.call, "BattleBay.EnjoyMenuDecide", menu, button, 0)
-  decide_post(menu)
+  -- the menu's own Decide: every script's BattleBayDecide handlers run (the Tournament's start among them), this one's too
+  local ok, why = Grid.decide(menu, button, 0)
   if not ok then
     warn("difficulty start: the game's start failed: " .. tostring(why))
     return false

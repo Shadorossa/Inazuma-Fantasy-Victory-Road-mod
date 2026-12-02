@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004630"  # Anthony Coyne
-moves = [
-  { move = 0x5405771D, level = 12 },                        # Supreme Spin
-  { move = 0x4031A7F5, level = 24 },                        # Mole Fake
-  { move = 0x025FD09B, level = 33 },                        # Volcano Cut
-  { move = 0x427719AC, level = 55 },                        # Gale Dash
-]
+id = "anthony_coyne"  # Anthony Coyne
+
+[edit.moves]
+whd00320 = 12  # Supreme Spin
+who00170 = 24  # Mole Fake
+whd00340 = 33  # Volcano Cut
+who00270 = 55  # Gale Dash
 
 [[edit.cards]]
-id = 0x898C4645  # DF/MF · fire
+id = "c01004630"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 189, technique = 177, pressure = 231, physical = 224, intelligence = 250, agility = 204, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha incansável[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]不屈の岩[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不倦岩石[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不倦岩石[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004630"
+head = "_face/01_IE1/c01004630/c01004630.g4tx"
+hair = "#5F5C31"
+face = "#E9B06D"
+iris = "#E2D050"
+skin = "#E9B06D"

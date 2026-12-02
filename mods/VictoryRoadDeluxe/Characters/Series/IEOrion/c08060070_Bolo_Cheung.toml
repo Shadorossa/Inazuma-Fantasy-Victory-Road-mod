@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060070"  # Bolo Cheung
-moves = [
-  { move = 0x8917BF4B, level = 13 },                        # Willy-Willy
-  { move = 0x58E8FC83, level = 20 },                        # Rolling Hell
-  { move = 0x485150D9, level = 30 },                        # Body Shield
-  { move = 0x7EEA4EE9, level = 38 },                        # Blade Attack
-]
+id = "bolo_cheung"  # Bolo Cheung
+
+[edit.moves]
+whd01260 = 13  # Willy-Willy
+who00060 = 20  # Rolling Hell
+whd00430 = 30  # Body Shield
+whd00210 = 38  # Blade Attack
 
 [[edit.cards]]
-id = 0x7CD7D8D7  # MF/GK · mountain
+id = "c08060070"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 215, technique = 212, pressure = 204, physical = 182, intelligence = 207, agility = 184, freedom = 251 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Escudo de carne[C]\\nPor cada jogador «Fera» em 
 description.ja = "[CPASSIVE01]肉の盾[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]血肉之盾[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]血肉之盾[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060070"
+head = "_face/08_ORION/c08060070/c08060070.g4tx"
+hair = "#FFEBB8"
+face = "#AE8066"
+iris = "#B54830"
+skin = "#AE8066"

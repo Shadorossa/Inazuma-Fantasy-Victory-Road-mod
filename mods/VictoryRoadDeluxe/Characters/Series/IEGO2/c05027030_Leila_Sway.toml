@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027030"  # Leila Sway
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x585098FC, level = 18 },                        # Slice and Dice
-  { move = 0x414BA9BD, level = 44 },                        # Pincer Pinch
-]
+id = "leila_sway"  # Leila Sway
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whd01070 = 13  # Fire Drill
+whd00820 = 18  # Slice and Dice
+whd00830 = 44  # Pincer Pinch
 
 [[edit.cards]]
-id = 0x113BE26A  # DF/MF · fire
+id = "c05027030"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 201, technique = 178, pressure = 215, physical = 275, intelligence = 255, agility = 219, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mãos seguras II[C]\\nPoder de [CPASSIVE01]defesa[
 description.ja = "[CPASSIVE01]確かな手 II[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥之手 II[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥之手 II[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027030"
+head = "_face/05_GO2/c05027030/c05027030.g4tx"
+hair = "#343B55"
+face = "#E4A363"
+iris = "#3897B3"
+skin = "#E4A363"

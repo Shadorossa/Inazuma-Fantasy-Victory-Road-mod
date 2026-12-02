@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724130"  # Ava Ehrenreich
-moves = [
-  { move = 0x18019E0A, level = 20 },                        # Double Grenade
-  { move = 0x4741C0E8, level = 30 },                        # Steeple Shot
-  { move = 0x86F5F6E8, level = 38 },                        # Cupid's Arrow
-  { move = 0x0BC0B501, level = 48 },                        # Last Lion of Defence
-]
+id = "ava_ehrenreich"  # Ava Ehrenreich
+
+[edit.moves]
+whs00540 = 20  # Double Grenade
+whs00920 = 30  # Steeple Shot
+whs02060 = 38  # Cupid's Arrow
+whd01590 = 48  # Last Lion of Defence
 
 [[edit.cards]]
-id = 0x27AC3386  # FW/GK · fire
+id = "c11724130"  # FW/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Canhão da linha de fundo[C]\\nCom um aliado de [C
 description.ja = "[CPASSIVE01]ベースラインの大砲[C]\\n[CPASSIVE01]テニス部[C]の味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]底线重炮[C]\\n场上有[CPASSIVE01]网球社[C]的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]底線重砲[C]\\n場上有[CPASSIVE01]網球社[C]的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724130"
+head = "_face/11_VICTORY/c11724130/c11724130.g4tx"
+hair = "#D9CAA9"
+face = "#FEDACA"
+iris = "#51896E"
+skin = "#FFDACA"

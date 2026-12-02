@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001650"  # Arty Xerxes
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x5739C70C, level = 30 },                        # Guided Collide
-  { move = 0xDCC9CCA3, level = 34 },                        # Tesla Coil
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-]
+id = "arty_xerxes"  # Arty Xerxes
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+who00960 = 30  # Guided Collide
+whd01000 = 34  # Tesla Coil
+who00040 = 47  # Illusory Ball
 
 [[edit.cards]]
-id = 0xBA303E56  # DF/MF · forest
+id = "c04001650"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estratagema persa[C]\\nQuando alguém da sua equip
 description.ja = "[CPASSIVE01]ペルシャの策略[C]\\n自チームの選手のシュートブロック時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]波斯计谋[C]\\n己方球员封堵射门时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]波斯計謀[C]\\n己方球員封堵射門時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001650"
+head = "_face/04_GO1/c04001650/c04001650.g4tx"
+hair = "#433A4F"
+face = "#DCC7AA"
+iris = ""
+skin = "#DAC6A8"

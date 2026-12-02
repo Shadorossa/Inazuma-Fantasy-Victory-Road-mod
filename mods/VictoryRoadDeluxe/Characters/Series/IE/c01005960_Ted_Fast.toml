@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005960"  # Ted Fast
-moves = [
-  { move = 0xE9968761, level = 15 },                        # Rocket Kobushi
-  { move = 0xE854ED56, level = 16 },                        # Warp Space
-  { move = 0x8FBCFC3C, level = 32 },                        # Blazing Knuckle
-  { move = 0x91AE65A1, level = 56 },                        # Giant Spider
-]
+id = "ted_fast"  # Ted Fast
+
+[edit.moves]
+whk00150 = 15  # Rocket Kobushi
+whk00050 = 16  # Warp Space
+whk00210 = 32  # Blazing Knuckle
+whk00600 = 56  # Giant Spider
 
 [[edit.cards]]
-id = 0x471B9258  # GK/DF · forest
+id = "c01005960"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Parede segura[C]\\nSe estiver a ganhar:\\npoder de
 description.ja = "[CPASSIVE01]確かな壁面[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固墙壁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固牆壁[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005960"
+head = "_face/01_IE1/c01005960/c01005960.g4tx"
+hair = "#43586D"
+face = "#C89150"
+iris = "#78AAA1"
+skin = "#C89150"

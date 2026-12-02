@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010440"  # Tawny Screech
-moves = [
-  { move = 0x13D845C9, level = 9 },                         # Samba Strike
-  { move = 0x20D01E43, level = 14 },                        # Hey Presto
-  { move = 0x4E22F64D, level = 35 },                        # Transporter Device
-  { move = 0xBA662B00, level = 64 },                        # Pterrordactyl Swoop
-]
+id = "tawny_screech"  # Tawny Screech
+
+[edit.moves]
+whs01090 = 9  # Samba Strike
+who00730 = 14  # Hey Presto
+who00970 = 35  # Transporter Device
+whd00990 = 64  # Pterrordactyl Swoop
 
 [[edit.cards]]
-id = 0x257395AC  # DF/MF · wind
+id = "c04010440"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 173, technique = 221, pressure = 265, physical = 173, intelligence = 230, agility = 177, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010440"
+head = "_face/04_GO1/c04010440/c04010440.g4tx"
+hair = "#7D3F6C"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

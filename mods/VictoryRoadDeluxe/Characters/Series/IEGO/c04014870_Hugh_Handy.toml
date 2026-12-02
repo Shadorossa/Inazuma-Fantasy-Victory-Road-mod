@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014870"  # Hugh Handy
-moves = [
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0xB0BC314A, level = 38 },                        # Spin Meister
-  { move = 0xDBFD9CFE, level = 46 },                        # Big Ball Trick
-  { move = 0xD16D3B59, level = 59 },                        # Supermassive Shot
-]
+id = "hugh_handy"  # Hugh Handy
+
+[edit.moves]
+who00140 = 25  # Bewildered
+whs01950 = 38  # Spin Meister
+who00690 = 46  # Big Ball Trick
+whs02100 = 59  # Supermassive Shot
 
 [[edit.cards]]
-id = 0x8826A85C  # FW/MF · wind
+id = "c04014870"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 248, technique = 216, pressure = 194, physical = 161, intelligence = 178, agility = 188, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014870"
+head = "_face/04_GO1/c04014870/c04014870.g4tx"
+hair = "#79C3BD"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

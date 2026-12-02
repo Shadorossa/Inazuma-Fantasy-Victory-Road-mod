@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700370"  # Trix Rosenblum
-moves = [
-  { move = 0x39CB2F02, level = 13 },                        # Dragster
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0x4AD6453E, level = 30 },                        # Back Tornado
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "trix_rosenblum"  # Trix Rosenblum
+
+[edit.moves]
+who00720 = 13  # Dragster
+whs01130 = 20  # Megalodon
+whs00320 = 30  # Back Tornado
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xB5E6E6DB  # FW/MF · wind
+id = "c11700370"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Truque do Tornado[C]\\nPoder de [CR]Furacão em Re
 description.ja = "[CPASSIVE01]トルネードの奇術[C]\\nチーム全員の[CR]バックトルネード[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]龙卷风之戏法[C]\\n全队[CR]逆向龙卷风[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]龍捲風之戲法[C]\\n全隊[CR]逆向龍捲風[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700370"
+head = "_face/11_VICTORY/c11700370/c11700370.g4tx"
+hair = "#682046"
+face = "#FEDCD0"
+iris = "#1E2444"
+skin = "#FDDCD0"

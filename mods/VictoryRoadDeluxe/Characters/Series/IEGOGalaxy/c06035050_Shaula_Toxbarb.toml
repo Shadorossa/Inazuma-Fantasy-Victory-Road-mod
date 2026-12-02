@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035050"  # Shaula Toxbarb
-moves = [
-  { move = 0x86F5F6E8, level = 1 },                         # Cupid's Arrow
-  { move = 0x56FBAD3B, level = 18 },                        # Seal Matrix
-  { move = 0xAC91D94F, level = 30 },                        # Major Miner
-  { move = 0xAC1ACF1C, level = 39 },                        # Flower Plower
-]
+id = "shaula_toxbarb"  # Shaula Toxbarb
+
+[edit.moves]
+whs02060 = 1  # Cupid's Arrow
+who00860 = 18  # Seal Matrix
+who01210 = 30  # Major Miner
+whs02150 = 39  # Flower Plower
 
 [[edit.cards]]
-id = 0xE1E0BE4A  # FW/MF · mountain
+id = "c06035050"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 242, technique = 231, pressure = 196, physical = 204, intelligence = 211, agility = 198, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035050"
+head = "_face/06_GO3/c06035050/c06035050.g4tx"
+hair = "#D56F6B"
+face = "#BA8D6C"
+iris = "#A3657A"
+skin = "#BA8D6C"

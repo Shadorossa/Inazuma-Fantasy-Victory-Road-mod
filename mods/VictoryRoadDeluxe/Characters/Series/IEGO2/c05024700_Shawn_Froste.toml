@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024700"  # Shawn Froste
 birthday = { month = 12, day = 22 }
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0x7E2BE557, level = 1 },                         # Legendary Wolf
-  { move = 0x1FC99D68, level = 38 },                        # Snow Angel
-]
 celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
 celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
 
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
 [[edit.cards]]
-id = 0x2DEC08C2  # FW/MF · wind
+id = "c05024700"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 342, control = 274, technique = 216, pressure = 239, physical = 149, intelligence = 255, agility = 173, freedom = 213 }
 cells = { rogue_rarity = 5 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Inverno sem fim[C]\\nQuando um colega da sua saga 
 description.ja = "[CPASSIVE01]終わらない冬[C]\\n同じシリーズの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无尽寒冬[C]\\n同系列的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無盡寒冬[C]\\n同系列的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024700"
+head = "_face/05_GO2/c05024700/c05024700.g4tx"
+hair = "#9E9BB0"
+face = "#F0CFB0"
+iris = "#546666"
+skin = "#F0CFB0"

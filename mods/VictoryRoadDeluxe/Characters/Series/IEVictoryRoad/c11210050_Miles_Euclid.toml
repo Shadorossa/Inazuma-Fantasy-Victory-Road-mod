@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210050"  # Miles Euclid
-moves = [
-  { move = 0xEEFFAE21, level = 13 },                        # Jungle Jam
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xA3392D01, level = 30 },                        # Rainbow Bubble Burst
-  { move = 0x24E5068E, level = 38 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whd01020 = 13  # Jungle Jam
+who00810 = 20  # Dance on Air
+whs01740 = 30  # Rainbow Bubble Burst
+whd00970 = 38  # Fractal Repeller
 
 [[edit.cards]]
-id = 0xE83B8203  # DF/FW · forest
+id = "c11210050"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 193, technique = 200, pressure = 242, physical = 254, intelligence = 289, agility = 197, freedom = 238 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Teorema da floresta[C]\\nCom um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]森の定理[C]\\n[CPASSIVE01]プラトス[C]の味方がピッチにいる間：\\nインテリジェンス[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]森林定理[C]\\n场上有[CPASSIVE01]普拉托斯[C]的队友时：智力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]森林定理[C]\\n場上有[CPASSIVE01]普拉托斯[C]的隊友時：智力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210050"
+head = "_face/11_VICTORY/c11210050/c11210050.g4tx"
+hair = "#D1F18E"
+face = "#FEDACA"
+iris = "#1E86BB"
+skin = "#FFDACA"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07050140"  # Jodi Green
+id = "jodi_green"  # Jodi Green
 birthday = { month = 10, day = 17 }
-moves = [
-  { move = 0x5781A373, level = 13 },                        # Hurricane Arrows
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x7207C577, level = 30 },                        # Boost Glider
-  { move = 0xD1E62D0A, level = 38 },                        # Mushroom Hop
-]
+
+[edit.moves]
+whd00120 = 13  # Hurricane Arrows
+whd00230 = 20  # Shooting Star
+who00150 = 30  # Boost Glider
+who01240 = 38  # Mushroom Hop
 
 [[edit.cards]]
-id = 0xE7D0EB1A  # DF/FW · fire
+id = "c07050140"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Estrela cadente[C]\\nQuando um colega faz um sprin
 description.ja = "[CPASSIVE01]流れ星[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]流星[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]流星[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050140"
+head = "_face/07_ARES/c07050140/c07050140.g4tx"
+hair = "#663E36"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

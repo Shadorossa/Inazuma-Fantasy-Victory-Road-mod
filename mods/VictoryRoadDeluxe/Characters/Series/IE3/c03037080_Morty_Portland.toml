@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037080"  # Morty Portland
-moves = [
-  { move = 0x01DB04F5, level = 19 },                        # Defence Scan
-  { move = 0xAA67E325, level = 29 },                        # Desert Blast
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x52CEB5F6, level = 32 },                        # Iron Wall
-]
+id = "morty_portland"  # Morty Portland
+
+[edit.moves]
+whd00140 = 19  # Defence Scan
+whd00580 = 29  # Desert Blast
+whd00400 = 30  # No Escape
+whd00620 = 32  # Iron Wall
 
 [[edit.cards]]
-id = 0xAC7F272B  # MF/DF · mountain
+id = "c03037080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 250, technique = 238, pressure = 180, physical = 205, intelligence = 203, agility = 207, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo da rocha[C]\\nQuando um colega «Nobre» 
 description.ja = "[CPASSIVE01]岩の計算[C]\\n「貴族」の味方のデュエル勝利時：テクニック[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩之计算[C]\\n「贵族」的队友赢得对决时：技术[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩之計算[C]\\n「貴族」的隊友贏得對決時：技術[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037080"
+head = "_face/03_IE3/c03037080/c03037080.g4tx"
+hair = "#848D71"
+face = "#FFE1B1"
+iris = "#C9956B"
+skin = "#FFE1B1"

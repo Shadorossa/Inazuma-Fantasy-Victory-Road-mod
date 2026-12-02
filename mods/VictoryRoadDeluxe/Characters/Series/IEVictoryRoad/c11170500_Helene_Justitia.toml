@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170500"  # Helene Justitia
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x72BFA108, level = 20 },                        # Wall of Atlantis
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x585098FC, level = 38 },                        # Slice and Dice
-]
+id = "helene_justitia"  # Helene Justitia
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whd00910 = 20  # Wall of Atlantis
+whd00340 = 30  # Volcano Cut
+whd00820 = 38  # Slice and Dice
 
 [[edit.cards]]
-id = 0x9A5333A3  # DF/GK · fire
+id = "c11170500"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Justiça Sem Trégua[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]容赦なき正義[C]\\n[CPASSIVE01]法令館中[C]の味方がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]不休正义[C]\\n[CPASSIVE01]法令馆中学[C]的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]不休正義[C]\\n[CPASSIVE01]法令館中學[C]的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170500"
+head = "_face/11_VICTORY/c11170500/c11170500.g4tx"
+hair = "#453526"
+face = "#FFDCC9"
+iris = "#D8B952"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035310"  # Hatara Tehaze
-moves = [
-  { move = 0x828A53C8, level = 3 },                         # Plasma Ball
-  { move = 0xD9BB22A7, level = 25 },                        # Air Ride
-  { move = 0x4683AADF, level = 38 },                        # Space Penguin
-  { move = 0x1C097E46, level = 50 },                        # Dragon Drive
-]
+id = "hatara_tehaze"  # Hatara Tehaze
+
+[edit.moves]
+whs01970 = 3  # Plasma Ball
+who00590 = 25  # Air Ride
+whs00820 = 38  # Space Penguin
+whs01990 = 50  # Dragon Drive
 
 [[edit.cards]]
-id = 0x87CAC517  # FW/MF · wind
+id = "c06035310"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 248, technique = 252, pressure = 184, physical = 131, intelligence = 200, agility = 198, freedom = 351 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035310"
+head = "_face/06_GO3/c06035310/c06035310.g4tx"
+hair = "#FBECF1"
+face = "#B7DCE5"
+iris = "#6DBB70"
+skin = "#B7DCE5"

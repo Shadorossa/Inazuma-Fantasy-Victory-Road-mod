@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039020"  # Ian Bick
-moves = [
-  { move = 0xDF70E04C, level = 11 },                        # Rodeo Clown
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x3D4653B0, level = 47 },                        # Poison Fog
-  { move = 0x592A96B4, level = 58 },                        # Afterimage
-]
+id = "ian_bick"  # Ian Bick
+
+[edit.moves]
+who00090 = 11  # Rodeo Clown
+who00200 = 20  # Heaven's Time
+who00120 = 47  # Poison Fog
+who00160 = 58  # Afterimage
 
 [[edit.cards]]
-id = 0xB64FB892  # DF/MF · wind
+id = "c03039020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 207, technique = 193, pressure = 197, physical = 234, intelligence = 234, agility = 181, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha da brisa[C]\\nQuando um colega de Vento ga
 description.ja = "[CPASSIVE01]微風の城壁[C]\\n風属性の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]微风之城墙[C]\\n风属性的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]微風之城牆[C]\\n風屬性的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039020"
+head = "_face/03_IE3/c03039020/c03039020.g4tx"
+hair = "#D15B34"
+face = "#FFE1B1"
+iris = "#B66B01"
+skin = "#FFE1B1"

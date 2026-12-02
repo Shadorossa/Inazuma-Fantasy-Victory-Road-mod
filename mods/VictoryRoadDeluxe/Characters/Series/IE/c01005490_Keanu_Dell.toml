@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005490"  # Keanu Dell
-moves = [
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0x53CD747F, level = 20 },                        # Tarzan Kick
-  { move = 0x67F17FA8, level = 27 },                        # Mega Quake
-  { move = 0x5506B694, level = 40 },                        # Utter Gutsiness Club
-]
+id = "keanu_dell"  # Keanu Dell
+
+[edit.moves]
+whd00360 = 1  # Super Sumo Stomp
+whs00330 = 20  # Tarzan Kick
+whd00200 = 27  # Mega Quake
+whs00630 = 40  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0xC85B1DC4  # FW/DF · fire
+id = "c01005490"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 296, technique = 286, pressure = 174, physical = 170, intelligence = 220, agility = 171, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço afiado[C]\\nQuando a sua equipa marca:\\n
 description.ja = "[CPASSIVE01]鋭い呪文[C]\\n自チームのゴール時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]锐利咒语[C]\\n己方进球时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]銳利咒語[C]\\n己方進球時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005490"
+head = "_face/01_IE1/c01005490/c01005490.g4tx"
+hair = "#A9310C"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

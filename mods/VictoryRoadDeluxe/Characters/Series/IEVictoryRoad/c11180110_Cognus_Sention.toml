@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180110"  # Cognus Sention
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "cognus_sention"  # Cognus Sention
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+whd00750 = 30  # Whirlpool
+who00530 = 38  # Wind God's Dance
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x06113DEF  # DF/MF · wind
+id = "c11180110"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Túnel entre Dois Ventos[C]\\nAo fazer um sprint:\
 description.ja = "[CPASSIVE01]二つの風の間のトンネル[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]双风之间的隧道[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雙風之間的隧道[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180110"
+head = "_face/11_VICTORY/c11180110/c11180110.g4tx"
+hair = "#AEE6E5"
+face = "#FDC0A1"
+iris = "#0F3651"
+skin = "#FCC0A1"

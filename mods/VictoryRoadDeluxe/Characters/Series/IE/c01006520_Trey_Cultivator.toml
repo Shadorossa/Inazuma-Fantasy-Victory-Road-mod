@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006520"  # Trey Cultivator
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0x55C71D2A, level = 14 },                        # About Face
-  { move = 0xB37CD264, level = 42 },                        # Am-Bush
-  { move = 0x5781A373, level = 60 },                        # Hurricane Arrows
-]
+id = "trey_cultivator"  # Trey Cultivator
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+whd00220 = 14  # About Face
+whd00590 = 42  # Am-Bush
+whd00120 = 60  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0x38D801D6  # DF/MF · forest
+id = "c01006520"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 228, technique = 242, pressure = 182, physical = 236, intelligence = 273, agility = 170, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fúria aguerrida[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]歴戦の怒り[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]百战狂怒[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]百戰狂怒[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006520"
+head = "_face/01_IE1/c01006520/c01006520.g4tx"
+hair = "#F8D8AF"
+face = "#C89053"
+iris = "#000000"
+skin = "#C89053"

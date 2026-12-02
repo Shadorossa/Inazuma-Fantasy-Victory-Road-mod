@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807280"  # Seth Nichols
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+whd00280 = 20  # The Tower
+whd00120 = 30  # Hurricane Arrows
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x5F3D1A4F  # DF/FW · wind
+id = "c11807280"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 203, technique = 193, pressure = 220, physical = 221, intelligence = 267, agility = 197, freedom = 238 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Segunda torre[C]\\nQuando um colega com [CR]Furac�
 description.ja = "[CPASSIVE01]第二の塔[C]\\n[CR]ファイアトルネード[C]を持つの味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]第二座塔[C]\\n持有[CR]烈焰龙卷风[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]第二座塔[C]\\n持有[CR]烈焰龍捲風[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807280"
+head = "_face/11_VICTORY/c11801120/c11801120.g4tx"
+hair = "#3E4055"
+face = "#D29B5D"
+iris = "#2D1E22"
+skin = "#D29B5D"

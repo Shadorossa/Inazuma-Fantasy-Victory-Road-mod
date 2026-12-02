@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039030"  # Jib Spinaker
-moves = [
-  { move = 0x5049A011, level = 25 },                        # Spinning Shot
-  { move = 0x18019E0A, level = 25 },                        # Double Grenade
-  { move = 0x35E70F22, level = 38 },                        # Grenade Shot
-  { move = 0xE8F5C774, level = 42 },                        # Megalodon
-]
+id = "jib_spinaker"  # Jib Spinaker
+
+[edit.moves]
+whs00130 = 25  # Spinning Shot
+whs00540 = 25  # Double Grenade
+whs00070 = 38  # Grenade Shot
+whs01130 = 42  # Megalodon
 
 [[edit.cards]]
-id = 0xAF5489D3  # FW/MF · forest
+id = "c03039030"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 251, technique = 225, pressure = 163, physical = 165, intelligence = 180, agility = 167, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Força do duelo do matagal[C]\\nQuando um colega g
 description.ja = "[CPASSIVE01]茂みのデュエルの力[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]密林之对决之力[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]密林之對決之力[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039030"
+head = "_face/03_IE3/c03039030/c03039030.g4tx"
+hair = "#596D61"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

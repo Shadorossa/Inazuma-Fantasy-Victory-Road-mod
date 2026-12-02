@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729120"  # Timmit Bower
-moves = [
-  { move = 0x5F989B9E, level = 1 },                         # Wyvern Crash
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "timmit_bower"  # Timmit Bower
+
+[edit.moves]
+whs00830 = 1  # Wyvern Crash
+whd00060 = 20  # Spider Web
+whd00840 = 30  # Spatial Portal
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xCCDDDA1A  # DF/GK · forest
+id = "c11729120"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Teia do fundo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]水底の蜘蛛の巣[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]水底蛛网[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]水底蛛網[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729120"
+head = "_face/11_VICTORY/c11729120/c11729120.g4tx"
+hair = "#5C4653"
+face = "#FECBB8"
+iris = "#A05381"
+skin = "#FDCBB8"

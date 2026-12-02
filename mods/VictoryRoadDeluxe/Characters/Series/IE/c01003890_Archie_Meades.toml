@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003890"  # Archie Meades
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0x5AF33BC7, level = 20 },                        # God Hand
-  { move = 0xEE9F2FBD, level = 75 },                        # God Catch
-]
+id = "archie_meades"  # Archie Meades
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00190 = 10  # Killer Blade
+whk00480 = 20  # God Hand
+whk00550 = 75  # God Catch
 
 [[edit.cards]]
-id = 0xE42ABB7C  # GK/DF · forest
+id = "c01003890"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fortaleza intransponível[C]\\nCom um colega guard
 description.ja = "[CPASSIVE01]越えられぬ要害[C]\\n林属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]难越要塞[C]\\n场上有林属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]難越要塞[C]\\n場上有林屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003890"
+head = "_face/01_IE1/c01003890/c01003890.g4tx"
+hair = "#C16E6B"
+face = "#E7AF72"
+iris = "#000000"
+skin = "#E7AF72"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011130"  # Queenie Blackcrown
-moves = [
-  { move = 0x0CF4E55C, level = 17 },                        # Double Touch
-  { move = 0xC324C788, level = 27 },                        # Blast Mine
-  { move = 0x900C8E0A, level = 47 },                        # Maestro's Call
-  { move = 0xAE2B3429, level = 55 },                        # Atomic Flare
-]
+id = "queenie_blackcrown"  # Queenie Blackcrown
+
+[edit.moves]
+who00300 = 17  # Double Touch
+who00780 = 27  # Blast Mine
+whd01270 = 47  # Maestro's Call
+whs00790 = 55  # Atomic Flare
 
 [[edit.cards]]
-id = 0xD445A6E5  # FW/MF · fire
+id = "c04011130"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 239, technique = 244, pressure = 221, physical = 204, intelligence = 216, agility = 142, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011130"
+head = "_face/04_GO1/c04011130/c04011130.g4tx"
+hair = "#3E3B3E"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

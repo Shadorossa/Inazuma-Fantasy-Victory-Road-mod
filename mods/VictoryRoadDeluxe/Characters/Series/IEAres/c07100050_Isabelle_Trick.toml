@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100050"  # Isabelle Trick
+id = "isabelle_trick"  # Isabelle Trick
 birthday = { month = 7, day = 16 }
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0x6DAEF91C, level = 38 },                        # Supernova
-]
 celebrations = ["VictoryRoadDeluxe.cross_ulvida"]
 celebration_auto = "VictoryRoadDeluxe.cross_ulvida"
 
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00420 = 20  # Meteor Shower
+whs00820 = 30  # Space Penguin
+whs00810 = 38  # Supernova
+
 [[edit.cards]]
-id = 0xFCB5ECB9  # MF/FW · wind
+id = "c07100050"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 223, technique = 261, pressure = 203, physical = 149, intelligence = 212, agility = 171, freedom = 325 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Superelástico[C]\\nAo ganhar com uma supertécnic
 description.ja = "[CPASSIVE01]スーパーエラスティック[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]超级弹性[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]超級彈性[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100050"
+head = "_face/07_ARES/c07100050/c07100050.g4tx"
+hair = "#4284B4"
+face = "#FDC7A1"
+iris = "#BF7D66"
+skin = "#FCC79F"

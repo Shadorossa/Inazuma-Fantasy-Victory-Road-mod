@@ -1,66 +1,51 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031700"  # Paolo Bianchi
+id = "paolo_bianchi"  # Paolo Bianchi
 
 [[edit.cards]]
-id = 0x4482E47A  # FW/MF · forest
-moves = [
-    { move = 0x8D5B6847, level = 1 },                       # Odin Sword
-    { move = 0x0CF4E55C, level = 1 },                       # Double Touch
-    { move = 0x6F918884, level = 12 },                      # Easy Breezy
-    { move = 0x61FB16FD, level = 42 },                      # Divine Arrows
-  ]
+id = "c03031700"  # FW/MF · forest
 VRFW.MoveGrades = [
-  { Move = 0x8D5B6847, Grade = 1 },                         # Odin Sword
+  { Move = "whs01070", Grade = 1 },                         # Odin Sword
 ]
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 278, technique = 286, pressure = 126, physical = 212, intelligence = 211, agility = 178, freedom = 279 }
 cells = { rogue_rarity = 4 }
 
-[[edit.cards]]
-id = 0xFA3ADF9E  # special card, list of card 0x4482E47A
-moves = [
-    { move = 0x8D5B6847, level = 1 },                       # Odin Sword
-    { move = 0x0CF4E55C, level = 1 },                       # Double Touch
-    { move = 0x6F918884, level = 12 },                      # Easy Breezy
-    { move = 0x61FB16FD, level = 42 },                      # Divine Arrows
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs01070 = 1  # Odin Sword
+who00300 = 1  # Double Touch
+who00740 = 12  # Easy Breezy
+whs00310 = 42  # Divine Arrows
 
 [[edit.cards]]
-id = 0xD3F26B6C  # special card, list of card 0x4482E47A
-moves = [
-    { move = 0x8D5B6847, level = 1 },                       # Odin Sword
-    { move = 0x0CF4E55C, level = 1 },                       # Double Touch
-    { move = 0x6F918884, level = 12 },                      # Easy Breezy
-    { move = 0x61FB16FD, level = 42 },                      # Divine Arrows
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03031700@hero5"  # special card, list of card 0x4482E47A
+
+[edit.cards.moves]
+whs01070 = 1  # Odin Sword
+who00300 = 1  # Double Touch
+who00740 = 12  # Easy Breezy
+whs00310 = 42  # Divine Arrows
 
 [[edit.cards]]
-id = 0xC81600C7  # special card, list of card 0x4482E47A
-moves = [
-    { move = 0x8D5B6847, level = 1 },                       # Odin Sword
-    { move = 0x0CF4E55C, level = 1 },                       # Double Touch
-    { move = 0x6F918884, level = 12 },                      # Easy Breezy
-    { move = 0x61FB16FD, level = 42 },                      # Divine Arrows
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c03031700@hero6"  # special card, list of card 0x4482E47A
+
+[edit.cards.moves]
+whs01070 = 1  # Odin Sword
+who00300 = 1  # Double Touch
+who00740 = 12  # Easy Breezy
+whs00310 = 42  # Divine Arrows
+
+[[edit.cards]]
+id = "c03031700@fabled"  # special card, list of card 0x4482E47A
+
+[edit.cards.moves]
+whs01070 = 1  # Odin Sword
+who00300 = 1  # Double Touch
+who00740 = 12  # Easy Breezy
+whs00310 = 42  # Divine Arrows
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -117,3 +102,15 @@ description.pt = "[CPASSIVE01]Espada de prata[C]\\nSe não estiver a perder:\\np
 description.ja = "[CPASSIVE01]銀の剣[C]\\n負けていない間：[CR]オーディンソード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]银剑[C]\\n未落后时：[CR]奥丁神剑[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]銀劍[C]\\n未落後時：[CR]奧丁神劍[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031700"
+head = "_face/03_IE3/c03031700/c03031700.g4tx"
+hair = "#4D4017"
+face = "#F7BF9A"
+iris = "#2F405A"
+skin = "#F7BF9A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700350"  # Faris Creed
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "faris_creed"  # Faris Creed
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00870 = 20  # Acrobatic Keep
+who00840 = 30  # Rising Dragon
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x87D08459  # MF/DF · mountain
+id = "c11700350"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Peão na Montanha[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]山上の歩[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山上的卒[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山上的卒[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700350"
+head = "_face/11_VICTORY/c11700350/c11700350.g4tx"
+hair = "#313237"
+face = "#FDC7A1"
+iris = "#8284B7"
+skin = "#FDC7A1"

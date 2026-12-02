@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703040"  # Codey Presto
-moves = [
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "codey_presto"  # Codey Presto
+
+[edit.moves]
+whd01100 = 20  # Okehazama Ravine
+whd00400 = 30  # No Escape
+whd00200 = 38  # Mega Quake
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x8E38A4AF  # DF/MF · mountain
+id = "c11703040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desfiladeiro de Okehazama[C]\\nPor cada adversári
 description.ja = "[CPASSIVE01]桶狭間の谷[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]桶狭间峡谷[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]桶狹間峽谷[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703040"
+head = "_face/11_VICTORY/c11703040/c11703040.g4tx"
+hair = "#6B6855"
+face = "#FECBB8"
+iris = "#2C2A37"
+skin = "#FECBB8"

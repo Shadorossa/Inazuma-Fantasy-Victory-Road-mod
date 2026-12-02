@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036850"  # Helmut Hoarder
-moves = [
-  { move = 0x7CACF0B0, level = 9 },                         # Horn Train
-  { move = 0x6C6C932B, level = 17 },                        # Megaton Head
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x750E6DAB, level = 50 },                        # Matador Feint
-]
+id = "helmut_hoarder"  # Helmut Hoarder
+
+[edit.moves]
+whd00110 = 9  # Horn Train
+whs00910 = 17  # Megaton Head
+whs01200 = 30  # Pegasus Shot
+who00550 = 50  # Matador Feint
 
 [[edit.cards]]
-id = 0xAF7E6FBB  # FW/MF · forest
+id = "c03036850"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Grito de guerra[C]\\nDurante a [CPASSIVE01]Fase de
 description.ja = "[CPASSIVE01]雄叫び[C]\\nチームの[CPASSIVE01]ヒーロータイム[C]中：\\nチーム全員の必殺技のテンション消費[CPASSIVE01]-20％[C]（重複しない）"
 description.zh_hans = "[CPASSIVE01]战吼[C]\\n队伍的[CPASSIVE01]怒火时刻[C]期间：\\n全队必杀技的气势消耗[CPASSIVE01]-20%[C]（不叠加）"
 description.zh_hant = "[CPASSIVE01]戰吼[C]\\n隊伍的[CPASSIVE01]怒火時刻[C]期間：\\n全隊必殺技的氣勢消耗[CPASSIVE01]-20%[C]（不疊加）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036850"
+head = "_face/03_IE3/c03036850/c03036850.g4tx"
+hair = "#A59E76"
+face = "#F1B57D"
+iris = "#88B4A5"
+skin = "#F1B57D"

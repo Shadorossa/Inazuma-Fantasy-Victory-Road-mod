@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032020"  # Romborina Drohn
-moves = [
-  { move = 0xF5A22139, level = 8 },                         # Bindweed
-  { move = 0xD1E62D0A, level = 30 },                        # Mushroom Hop
-  { move = 0x5739C70C, level = 31 },                        # Guided Collide
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-]
+id = "romborina_drohn"  # Romborina Drohn
+
+[edit.moves]
+whd01330 = 8  # Bindweed
+who01240 = 30  # Mushroom Hop
+who00960 = 31  # Guided Collide
+whd00590 = 50  # Am-Bush
 
 [[edit.cards]]
-id = 0x33761034  # DF/MF · forest
+id = "c06032020"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trepadeira sem fim[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]果てしない蔓[C]\\n3m以内の相手の移動速度[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]无尽藤蔓[C]\\n3米内对手的移动速度[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]無盡藤蔓[C]\\n3米內對手的移動速度[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032020"
+head = "_face/06_GO3/c06032020/c06032020.g4tx"
+hair = "#9C4764"
+face = "#88B4A5"
+iris = "#050505"
+skin = "#88B4A5"

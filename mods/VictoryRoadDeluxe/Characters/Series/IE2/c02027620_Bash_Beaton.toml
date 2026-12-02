@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027620"  # Bash Beaton
-moves = [
-  { move = 0x1ECA5CE1, level = 19 },                        # Wrath Shot
-  { move = 0x3663DB4C, level = 26 },                        # Utter Gutsiness Bat
-  { move = 0x71831119, level = 38 },                        # Foul Offence 2
-  { move = 0xA6763B84, level = 56 },                        # Gladius Arch
-]
+id = "bash_beaton"  # Bash Beaton
+
+[edit.moves]
+whs00040 = 19  # Wrath Shot
+whs00270 = 26  # Utter Gutsiness Bat
+who00350 = 38  # Foul Offence 2
+whs01040 = 56  # Gladius Arch
 
 [[edit.cards]]
-id = 0xC90A9117  # FW/MF · mountain
+id = "c02027620"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 254, technique = 248, pressure = 207, physical = 205, intelligence = 230, agility = 207, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Patada do penhasco[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]崖の爪撃[C]\\nチーム全員の[CPASSIVE01]百烈ショット[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖爪击[C]\\n全队[CPASSIVE01]百烈踢[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖爪擊[C]\\n全隊[CPASSIVE01]百烈踢[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027620"
+head = "_face/02_IE2/c02027620/c02027620.g4tx"
+hair = "#88B4A5"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

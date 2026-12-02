@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735110"  # Jayce Chorden
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x65766A4F, level = 38 },                        # Meteor Blade
-]
+id = "jayce_chorden"  # Jayce Chorden
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whs00270 = 20  # Utter Gutsiness Bat
+whs00020 = 30  # Twin Boost
+whs00510 = 38  # Meteor Blade
 
 [[edit.cards]]
-id = 0x90461FD1  # FW/DF · fire
+id = "c11735110"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chama de Soldador[C]\\nQuando um colega de Fogo fa
 description.ja = "[CPASSIVE01]溶接工の炎[C]\\n火属性の味方のダッシュ時：キック[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]焊工之焰[C]\\n火属性的队友冲刺时：踢力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]焊工之焰[C]\\n火屬性的隊友衝刺時：踢力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735110"
+head = "_face/11_VICTORY/c11735110/c11735110.g4tx"
+hair = "#3F6B5C"
+face = "#B3775D"
+iris = "#439797"
+skin = "#B2765C"

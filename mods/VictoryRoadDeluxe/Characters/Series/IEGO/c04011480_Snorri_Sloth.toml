@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011480"  # Snorri Sloth
-moves = [
-  { move = 0x530CDFC1, level = 5 },                         # Mystifying Mist
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xDD0BA694, level = 34 },                        # Okehazama Ravine
-  { move = 0x6A66FA7E, level = 40 },                        # Killer Whale
-]
+id = "snorri_sloth"  # Snorri Sloth
+
+[edit.moves]
+whd00720 = 5  # Mystifying Mist
+whd00810 = 30  # Pancake Defence
+whd01100 = 34  # Okehazama Ravine
+whd00800 = 40  # Killer Whale
 
 [[edit.cards]]
-id = 0x317ABDC5  # DF/MF · mountain
+id = "c04011480"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011480"
+head = "_face/04_GO1/c04011480/c04011480.g4tx"
+hair = "#A48A77"
+face = "#F7E5CB"
+iris = ""
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007660"  # Cruz Ligner
-moves = [
-  { move = 0xC66BD10D, level = 12 },                        # Zigzag Spark
-  { move = 0x60397CCA, level = 24 },                        # Cross Drive
-  { move = 0x2F78EA0D, level = 32 },                        # Triangle Z
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-]
+id = "cruz_ligner"  # Cruz Ligner
+
+[edit.moves]
+who00080 = 12  # Zigzag Spark
+whs00210 = 24  # Cross Drive
+whs00260 = 32  # Triangle Z
+whd00090 = 38  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xE64E1DEE  # MF/FW · mountain
+id = "c01007660"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 238, technique = 225, pressure = 207, physical = 167, intelligence = 219, agility = 174, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Empurrão vibrante[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]脈打つ押し込み[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]热烈猛推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]熱烈猛推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007660"
+head = "_face/01_IE1/c01007660/c01007660.g4tx"
+hair = "#DAD7A1"
+face = "#E6B267"
+iris = "#000000"
+skin = "#E6B267"

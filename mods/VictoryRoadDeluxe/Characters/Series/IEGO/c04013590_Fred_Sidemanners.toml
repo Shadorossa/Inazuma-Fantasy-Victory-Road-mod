@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013590"  # Fred Sidemanners
-moves = [
-  { move = 0xEBD03938, level = 9 },                         # Utter Gutsiness Catch
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xFD9FAF08, level = 43 },                        # Twist 'n' Clout
-  { move = 0x9AF2229C, level = 58 },                        # Gravity Point
-]
+id = "fred_sidemanners"  # Fred Sidemanners
+
+[edit.moves]
+whk00250 = 9  # Utter Gutsiness Catch
+whk00780 = 12  # Whip Crack
+whk01190 = 43  # Twist 'n' Clout
+whk00900 = 58  # Gravity Point
 
 [[edit.cards]]
-id = 0x83AA2E38  # GK/MF · forest
+id = "c04013590"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 223, technique = 234, pressure = 154, physical = 209, intelligence = 149, agility = 246, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013590"
+head = "_face/04_GO1/c04013590/c04013590.g4tx"
+hair = "#A74200"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250140"  # Lars Luceafăr
 moves = [
-  { move = 0x5977EFA9, level = 1 },                         # High Voltage
-  { move = 0xBB415C55, level = 13 },                        # Needle Hammer
-  { move = 0x906C0F96, level = 20 },                        # Electric Trap
-  { move = 0x4AF2F3E2, level = 30 },                        # Bridge to Nowhere
+  { move = "whk00680", level = 1 },                         # High Voltage
+  { move = "whk00730", level = 13 },                        # Needle Hammer
+  { move = "whk00700", level = 20 },                        # Electric Trap
+  { move = "whk00890", level = 30 },                        # Bridge to Nowhere
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xBC1258F8, level = 43 },                        # wkk00110
+  { move = "wkk00110", level = 43 },                        # wkk00110
 ]
 VRFW.MoveGrades = [
   { Move = 0x5977EFA9, Grade = 2 },                         # High Voltage
@@ -21,7 +21,7 @@ VRFW.MoveGrades = [
 ]
 
 [[edit.cards]]
-id = 0x05627FB5  # GK/MF · mountain
+id = "c11250140"  # GK/MF · mountain
 growth = "normal"
 stats = { kick = 182, control = 198, technique = 194, pressure = 274, physical = 227, intelligence = 250, agility = 271, freedom = 325 }
 cells = { rogue_rarity = 4 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Gigante que Pega Raios[C]\\nSe estiver a perder:\\
 description.ja = "[CPASSIVE01]雷を掴む巨人[C]\\nビハインド中：\\n[CR]ハイボルテージ[C]と[CR]エレキトラップ[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]擒雷巨人[C]\\n落后时：[CR]高压电障[C]和[CR]电流陷阱[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]擒雷巨人[C]\\n落後時：[CR]高壓電障[C]和[CR]電流陷阱[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250140"
+head = "_face/11_VICTORY/c11250140/c11250140.g4tx"
+hair = "#9DC2BB"
+face = "#C77454"
+iris = "#A50054"
+skin = "#C77354"

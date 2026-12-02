@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031960"  # Grillo Santos
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x011AAF4B, level = 1 },                         # Gyro Head
-  { move = 0x3EC287DE, level = 39 },                        # Bubble Gum
-  { move = 0x5E233E68, level = 60 },                        # Super Elastico
-]
+id = "grillo_santos"  # Grillo Santos
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+whs00550 = 1  # Gyro Head
+who00320 = 39  # Bubble Gum
+who00560 = 60  # Super Elastico
 
 [[edit.cards]]
-id = 0x18466EF6  # FW/MF · forest
+id = "c03031960"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 250, technique = 235, pressure = 185, physical = 163, intelligence = 205, agility = 184, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Canto do grilo[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]コオロギの歌[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]ザ・キングダム[C]の味方全員のアジリティ[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]蟋蟀之歌[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]足球帝国[C]的队友的敏捷[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]蟋蟀之歌[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]足球帝國[C]的隊友的敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031960"
+head = "_face/03_IE3/c03031960/c03031960.g4tx"
+hair = "#9F253F"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

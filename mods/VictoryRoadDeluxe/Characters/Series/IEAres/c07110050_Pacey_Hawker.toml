@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110050"  # Pacey Hawker
+id = "pacey_hawker"  # Pacey Hawker
 birthday = { month = 8, day = 9 }
-moves = [
-  { move = 0x0EBCD1A8, level = 13 },                        # Heavenly Tianlong
-  { move = 0x427719AC, level = 20 },                        # Gale Dash
-  { move = 0x17A96A44, level = 30 },                        # Clone Faker
-  { move = 0x316A7390, level = 38 },                        # Land Dragon
-]
+
+[edit.moves]
+whs02990 = 13  # Heavenly Tianlong
+who00270 = 20  # Gale Dash
+who00010 = 30  # Clone Faker
+whs00670 = 38  # Land Dragon
 
 [[edit.cards]]
-id = 0xC1D5C509  # FW/GK · forest
+id = "c07110050"  # FW/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cadeado tático[C]\\nTensão ganha [CPASSIVE01]-5%
 description.ja = "[CPASSIVE01]戦術ロック[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]战术枷锁[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]戰術枷鎖[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110050"
+head = "_face/07_ARES/c07110050/c07110050.g4tx"
+hair = "#257F38"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039150"  # Chip Flashman
-moves = [
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0x9349F1DA, level = 30 },                        # Zephyr Shot
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-]
+id = "chip_flashman"  # Chip Flashman
+
+[edit.moves]
+whs01610 = 13  # Sonic Shot
+whs01460 = 30  # Zephyr Shot
+who00200 = 30  # Heaven's Time
+who00220 = 38  # Dash Storm
 
 [[edit.cards]]
-id = 0xAAF46BC5  # FW/MF · wind
+id = "c06039150"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 243, technique = 178, pressure = 205, physical = 180, intelligence = 190, agility = 196, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Zéfiro menor[C]\\nAo fazer um sprint:\\npoder de 
 description.ja = "[CPASSIVE01]小さなそよ風[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]小西风[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]小西風[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039150"
+head = "_face/06_GO3/c06039150/c06039150.g4tx"
+hair = "#362812"
+face = "#E4A363"
+iris = "#C3B39B"
+skin = "#E4A363"

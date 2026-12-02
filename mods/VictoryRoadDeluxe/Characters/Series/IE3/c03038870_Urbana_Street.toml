@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038870"  # Urbana Street
-moves = [
-  { move = 0x2EBA803A, level = 39 },                        # Dirt Ball
-  { move = 0x6DD736DD, level = 39 },                        # Ribbon Shower
-  { move = 0xAF28F5A0, level = 43 },                        # The Tower
-  { move = 0x49529150, level = 51 },                        # Snake Shot
-]
+id = "urbana_street"  # Urbana Street
+
+[edit.moves]
+whs00360 = 39  # Dirt Ball
+who00440 = 39  # Ribbon Shower
+whd00280 = 43  # The Tower
+whs00120 = 51  # Snake Shot
 
 [[edit.cards]]
-id = 0x7D977A0A  # FW/MF · mountain
+id = "c03038870"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cabeça fria da rocha[C]\\nNo primeiro terço de c
 description.ja = "[CPASSIVE01]岩の冷静な頭脳[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之冷静头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之冷靜頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038870"
+head = "_face/03_IE3/c03038870/c03038870.g4tx"
+hair = "#DD7896"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

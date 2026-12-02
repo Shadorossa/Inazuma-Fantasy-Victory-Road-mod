@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024430"  # Hellen Hearth
-moves = [
-  { move = 0x27D9B69F, level = 1 },                         # Prima Donna
-  { move = 0x2C3D95DD, level = 1 },                         # Sleeping Dust
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0x0D368F6B, level = 47 },                        # Heaven's Time
-]
+id = "hellen_hearth"  # Hellen Hearth
+
+[edit.moves]
+who00330 = 1  # Prima Donna
+whd00470 = 1  # Sleeping Dust
+whs00620 = 1  # Bed of Roses
+who00200 = 47  # Heaven's Time
 
 [[edit.cards]]
-id = 0xC120DBD6  # DF/MF · forest
+id = "c02024430"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 200, technique = 200, pressure = 212, physical = 212, intelligence = 261, agility = 176, freedom = 275 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Leito celestial[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]天空の寝床[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]天之卧榻[C]\\n全队体力恢复[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]天之臥榻[C]\\n全隊體力恢復[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024430"
+head = "_face/02_IE2/c02024430/c02024430.g4tx"
+hair = "#C1706C"
+face = "#FADCAF"
+iris = "#000000"
+skin = "#FADCAF"

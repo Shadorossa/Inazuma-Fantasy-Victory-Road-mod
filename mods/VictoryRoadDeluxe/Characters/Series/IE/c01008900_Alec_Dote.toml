@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008900"  # Alec Dote
-moves = [
-  { move = 0xBE0E4AD0, level = 14 },                        # Fireball Knuckle
-  { move = 0x44E1A25A, level = 21 },                        # Pressure Punch
-  { move = 0xE9968761, level = 28 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 41 },                        # Blazing Knuckle
-]
+id = "alec_dote"  # Alec Dote
+
+[edit.moves]
+whk00030 = 14  # Fireball Knuckle
+whk00090 = 21  # Pressure Punch
+whk00150 = 28  # Rocket Kobushi
+whk00210 = 41  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0xE32BED03  # GK/MF · wind
+id = "c01008900"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião vigilante do ar[C]\\nQuando a sua equipa 
 description.ja = "[CPASSIVE01]空の警戒の牙城[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]空之警戒据点[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]空之警戒據點[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008900"
+head = "_face/01_IE1/c01008900/c01008900.g4tx"
+hair = "#645631"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

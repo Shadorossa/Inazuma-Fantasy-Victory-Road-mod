@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030440"  # Jamila Wali
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0xB7F1AED6, level = 1 },                         # Double Cyclone
-  { move = 0x142DBE2A, level = 22 },                        # Foul Offence
-  { move = 0x60397CCA, level = 34 },                        # Cross Drive
-]
+id = "jamila_wali"  # Jamila Wali
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00390 = 1  # Double Cyclone
+who00210 = 22  # Foul Offence
+whs00210 = 34  # Cross Drive
 
 [[edit.cards]]
-id = 0x9A14F842  # DF/MF · mountain
+id = "c03030440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Garra de leoa[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]雌ライオンの爪[C]\\n[CPASSIVE01]デザートライオン[C]の味方のデュエル勝利時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]母狮之爪[C]\\n[CPASSIVE01]沙漠之狮[C]的队友赢得对决时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]母獅之爪[C]\\n[CPASSIVE01]沙漠之獅[C]的隊友贏得對決時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030440"
+head = "_face/03_IE3/c03030440/c03030440.g4tx"
+hair = "#8D4336"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

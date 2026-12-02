@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028100"  # Wally Cooper
-moves = [
-  { move = 0x3D4653B0, level = 23 },                        # Poison Fog
-  { move = 0x73C5AF40, level = 23 },                        # Dash Accelerator
-  { move = 0x18019E0A, level = 32 },                        # Double Grenade
-  { move = 0x4683AADF, level = 55 },                        # Space Penguin
-]
+id = "wally_cooper"  # Wally Cooper
+
+[edit.moves]
+who00120 = 23  # Poison Fog
+who00050 = 23  # Dash Accelerator
+whs00540 = 32  # Double Grenade
+whs00820 = 55  # Space Penguin
 
 [[edit.cards]]
-id = 0xA610F546  # DF/MF · forest
+id = "c02028100"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contenção da folhagem[C]\\nPor cada colega com u
 description.ja = "[CPASSIVE01]茂みの封じ込め[C]\\nピッチ上の[CPASSIVE01]皇帝ペンギン[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]枝叶遏制[C]\\n场上每有1名持有[CPASSIVE01]皇帝企鹅[C]系技能的队友：\\n[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]枝葉遏制[C]\\n場上每有1名持有[CPASSIVE01]皇帝企鵝[C]系技能的隊友：\\n[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028100"
+head = "_face/02_IE2/c02028100/c02028100.g4tx"
+hair = "#615C56"
+face = "#F8C89A"
+iris = "#8C6793"
+skin = "#F8C89A"

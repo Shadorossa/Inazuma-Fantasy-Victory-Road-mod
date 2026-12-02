@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000880"  # Samuel Buster
-moves = [
-  { move = 0x34256515, level = 1 },                         # Dynamite Shot
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
-  { move = 0x7FE98F60, level = 45 },                        # Ganymede Ray
-]
+
+[edit.moves]
+whs00170 = 1  # Dynamite Shot
+who00350 = 1  # Foul Offence 2
+whd00140 = 25  # Defence Scan
+whs00700 = 45  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xEF8425D3  # MF/FW · fire
+id = "c01000880"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 250, technique = 242, pressure = 162, physical = 204, intelligence = 193, agility = 203, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Detonador[C]\\nPoder de [CR]Chute Explosivo[C] [CP
 description.ja = "[CPASSIVE01]起爆装置[C]\\nチーム全員の[CR]グレネードショット[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]引爆器[C]\\n全队[CR]榴弹爆射[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]引爆器[C]\\n全隊[CR]榴彈爆射[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000880"
+head = "_face/01_IE1/c01000880/c01000880.g4tx"
+hair = "#817384"
+face = "#C1975D"
+iris = "#000000"
+skin = "#BC9349"

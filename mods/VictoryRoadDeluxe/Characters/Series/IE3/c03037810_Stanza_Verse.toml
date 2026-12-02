@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037810"  # Stanza Verse
-moves = [
-  { move = 0x01DB04F5, level = 11 },                        # Defence Scan
-  { move = 0x4C1D87D5, level = 18 },                        # Bed of Roses
-  { move = 0x54C4DCA3, level = 45 },                        # Butterfly Trance
-  { move = 0x7EEA4EE9, level = 48 },                        # Blade Attack
-]
+id = "stanza_verse"  # Stanza Verse
 VRFW.MoveGrades = [
   { Move = 0x4C1D87D5, Grade = 2 },                         # Bed of Roses
 ]
 
+[edit.moves]
+whd00140 = 11  # Defence Scan
+whs00620 = 18  # Bed of Roses
+whs00730 = 45  # Butterfly Trance
+whd00210 = 48  # Blade Attack
+
 [[edit.cards]]
-id = 0x73AECDDA  # MF/FW · mountain
+id = "c03037810"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Elegância da montanha[C]\\nQuando um colega «Cé
 description.ja = "[CPASSIVE01]山の優雅[C]\\n「頭脳派」の味方のパス成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之优雅[C]\\n「智将」的队友传球成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之優雅[C]\\n「智將」的隊友傳球成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037810"
+head = "_face/03_IE3/c03037810/c03037810.g4tx"
+hair = "#552702"
+face = "#C9956B"
+iris = "#010101"
+skin = "#C9956B"

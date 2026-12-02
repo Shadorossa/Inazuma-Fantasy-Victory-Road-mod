@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003810"  # Barry Straw
-moves = [
-  { move = 0x3C843987, level = 12 },                        # Flurry Dash
-  { move = 0x1F0836D6, level = 18 },                        # Comet Shot
-  { move = 0x60397CCA, level = 27 },                        # Cross Drive
-  { move = 0xC66BD10D, level = 33 },                        # Zigzag Spark
-]
+id = "barry_straw"  # Barry Straw
+
+[edit.moves]
+who00020 = 12  # Flurry Dash
+whs00140 = 18  # Comet Shot
+whs00210 = 27  # Cross Drive
+who00080 = 33  # Zigzag Spark
 
 [[edit.cards]]
-id = 0x2CF33174  # FW/MF · wind
+id = "c01003810"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 274, technique = 230, pressure = 149, physical = 220, intelligence = 162, agility = 212, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sprint afiado[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]鋭いスプリント[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]锐利冲刺[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]銳利衝刺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003810"
+head = "_face/01_IE1/c01003810/c01003810.g4tx"
+hair = "#947D49"
+face = "#F1CE98"
+iris = "#403236"
+skin = "#F1CE98"

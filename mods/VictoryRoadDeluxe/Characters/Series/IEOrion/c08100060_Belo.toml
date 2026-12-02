@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100060"  # Belo
-moves = [
-  { move = 0x21127474, level = 13 },                        # Ultra Moon
-  { move = 0x5E233E68, level = 20 },                        # Super Elastico
-  { move = 0x25276CB9, level = 30 },                        # Solar Surprise
-  { move = 0x2752A0CC, level = 38 },                        # Capoeira Kick
-]
+id = "belo"  # Belo
+
+[edit.moves]
+who00630 = 13  # Ultra Moon
+who00560 = 20  # Super Elastico
+whd00870 = 30  # Solar Surprise
+whs03070 = 38  # Capoeira Kick
 
 [[edit.cards]]
-id = 0x21D0CF93  # MF/FW · mountain
+id = "c08100060"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Noite de carnaval[C]\\nQuando a sua equipa marca: 
 description.ja = "[CPASSIVE01]カーニバルの夜[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]狂欢之夜[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]狂歡之夜[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100060"
+head = "_face/08_ORION/c08100060/c08100060.g4tx"
+hair = "#FCCE3D"
+face = "#BE8E68"
+iris = "#79658A"
+skin = "#BE8E68"

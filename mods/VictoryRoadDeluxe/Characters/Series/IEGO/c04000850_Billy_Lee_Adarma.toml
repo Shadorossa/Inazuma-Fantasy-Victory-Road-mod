@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000850"  # Billy-Lee Adarma
-moves = [
-  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x44BCDB47, level = 46 },                        # Pyroclastic
-]
+id = "billy_lee_adarma"  # Billy-Lee Adarma
+
+[edit.moves]
+who00700 = 1  # Grand Slam
+whd00850 = 20  # Jumbo Sandwich
+who00070 = 30  # Scorching Tackle
+who00770 = 46  # Pyroclastic
 
 [[edit.cards]]
-id = 0x08127439  # MF/DF · fire
+id = "c04000850"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Motor de dobra[C]\\nQuando alguém da sua equipa r
 description.ja = "[CPASSIVE01]ワープドライブ[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]曲速引擎[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]曲速引擎[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000850"
+head = "_face/04_GO1/c04000850/c04000850.g4tx"
+hair = "#8E132F"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

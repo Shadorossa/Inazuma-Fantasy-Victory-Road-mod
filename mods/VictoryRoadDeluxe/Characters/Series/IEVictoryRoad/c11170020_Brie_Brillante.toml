@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170020"  # Brie Brillante
-moves = [
-  { move = 0xC13F00CC, level = 13 },                        # Flower Power
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0xC4701649, level = 30 },                        # Ice Block
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "brie_brillante"  # Brie Brillante
+
+[edit.moves]
+whk00360 = 13  # Flower Power
+whk00040 = 20  # Shot Pocket
+whk00460 = 30  # Ice Block
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xAEAE93CA  # GK/MF · forest
+id = "c11170020"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Flor do Tribunal[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]法廷の華[C]\\nピッチ上の[CPASSIVE01]法令館中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]法庭之花[C]\\n场上每有1名[CPASSIVE01]法令馆中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]法庭之花[C]\\n場上每有1名[CPASSIVE01]法令館中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170020"
+head = "_face/11_VICTORY/c11170020/c11170020.g4tx"
+hair = "#D3D5C0"
+face = "#F2C5A6"
+iris = "#605F7E"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026090"  # Sadey Stewer
-moves = [
-  { move = 0x4B142F09, level = 12 },                        # Teleport Shot
-  { move = 0x09BBF3D9, level = 26 },                        # Dark Whirlwind
-  { move = 0x322F0C40, level = 36 },                        # Spider Web
-  { move = 0x79E3E635, level = 40 },                        # Racing Flame
-]
+id = "sadey_stewer"  # Sadey Stewer
+
+[edit.moves]
+whs00220 = 12  # Teleport Shot
+who00400 = 26  # Dark Whirlwind
+whd00060 = 36  # Spider Web
+whd00610 = 40  # Racing Flame
 
 [[edit.cards]]
-id = 0x96CF530B  # MF/DF · forest
+id = "c02026090"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Ligação de folhagem[C]\\nPoder das supertécnica
 description.ja = "[CPASSIVE01]落ち葉の連携[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]落叶联动[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]落葉聯動[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026090"
+head = "_face/02_IE2/c02026090/c02026090.g4tx"
+hair = "#625151"
+face = "#F1B67B"
+iris = "#362324"
+skin = "#F1B67A"

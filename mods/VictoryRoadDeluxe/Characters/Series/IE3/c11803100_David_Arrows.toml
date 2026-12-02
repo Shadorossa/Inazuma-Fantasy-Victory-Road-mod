@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803100"  # David Arrows
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0xF5C2A0A5, level = 30 },                        # Capoeira Grab
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-]
+id = "david_arrows"  # David Arrows
+
+[edit.moves]
+whk00010 = 1  # God Hand
+whk00460 = 13  # Ice Block
+whk00640 = 30  # Capoeira Grab
+whk00230 = 38  # Infinite Wall
 
 [[edit.cards]]
-id = 0x1AC0B949  # GK/DF · mountain
+id = "c11803100"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 208, technique = 201, pressure = 197, physical = 242, intelligence = 201, agility = 254, freedom = 242 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Flecha no alvo[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]的を射る矢[C]\\nFWの相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]正中靶心的箭[C]\\n所受前锋的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]正中靶心的箭[C]\\n所受前鋒的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803100"
+head = "_face/06_GO3/c06039010/c06039010.g4tx"
+hair = "#B3AEAA"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

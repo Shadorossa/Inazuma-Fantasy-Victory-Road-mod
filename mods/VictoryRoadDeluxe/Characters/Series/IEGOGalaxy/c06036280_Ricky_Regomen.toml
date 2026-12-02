@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036280"  # Ricky Regomen
+id = "ricky_regomen"  # Ricky Regomen
 moves = [
-  { move = 0xA9062A29, level = 1 },                         # Ultrasonic
-  { move = 0xFD9FAF08, level = 23 },                        # Twist 'n' Clout
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
+  { move = "whk00820", level = 1 },                         # Ultrasonic
+  { move = "whk01190", level = 23 },                        # Twist 'n' Clout
+  { move = "whk00800", level = 30 },                        # Shadow Catch
+  { move = "whk00500", level = 38 },                        # Dimensional Hand
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7CC701B3, level = 20 },                        # wsk000530
+  { move = "wsk000530", level = 20 },                        # wsk000530
 ]
 
 [[edit.cards]]
-id = 0x457FBB87  # GK/MF · forest
+id = "c06036280"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 208, technique = 181, pressure = 200, physical = 216, intelligence = 197, agility = 216, freedom = 375 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Guardião da floresta[C]\\nPor cada colega de Flor
 description.ja = "[CPASSIVE01]森の守護者[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林守护者[C]\\n场上每有1名林属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林守護者[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036280"
+head = "_face/06_GO3/c06036280/c06036280.g4tx"
+hair = "#88B4A5"
+face = "#EFEFCD"
+iris = "#E9AA8B"
+skin = "#88B4A5"

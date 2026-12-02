@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722080"  # Ponny Grace
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "ponny_grace"  # Ponny Grace
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whd00750 = 20  # Whirlpool
+who00380 = 30  # Aikido
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xE0F1DFA6  # DF/MF · wind
+id = "c11722080"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Golpe de brisa[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]そよ風の一打[C]\\n各ハーフの最後の3分の1：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]微风一击[C]\\n每个半场的最后三分之一：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]微風一擊[C]\\n每個半場的最後三分之一：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722080"
+head = "_face/11_VICTORY/c11722080/c11722080.g4tx"
+hair = "#4A7699"
+face = "#F1B787"
+iris = "#283756"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025410"  # Gem Shorn
-moves = [
-  { move = 0x46A71C03, level = 1 },                         # Black Hole
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0x93E8DBF8, level = 40 },                        # Dimensional Hand
-  { move = 0xA01CD34D, level = 50 },                        # Temporal Wall
-]
+id = "gem_shorn"  # Gem Shorn
+
+[edit.moves]
+whk00390 = 1  # Black Hole
+whk00110 = 30  # Toughness Block
+whk00500 = 40  # Dimensional Hand
+whk00420 = 50  # Temporal Wall
 
 [[edit.cards]]
-id = 0x4BAADE31  # GK/MF · mountain
+id = "c02025410"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 217, technique = 228, pressure = 215, physical = 243, intelligence = 242, agility = 250, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garras do glaciar[C]\\nPor cada colega com uma sup
 description.ja = "[CPASSIVE01]氷河の爪[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰川之爪[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰川之爪[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025410"
+head = "_face/02_IE2/c02025410/c02025410.g4tx"
+hair = "#C87028"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

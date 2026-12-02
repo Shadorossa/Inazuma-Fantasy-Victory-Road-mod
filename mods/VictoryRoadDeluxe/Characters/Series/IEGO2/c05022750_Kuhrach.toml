@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022750"  # Kuhrach
-moves = [
-  { move = 0x518BCA26, level = 5 },                         # Fire Tornado
-  { move = 0x0B011EBF, level = 12 },                        # Fireball Screw
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-  { move = 0x910F4F83, level = 53 },                        # Fire Tornado DD
-]
+id = "kuhrach"  # Kuhrach
+
+[edit.moves]
+whs00030 = 5  # Fire Tornado
+whs01180 = 12  # Fireball Screw
+whs01510 = 38  # Bouncing Bomb
+whs01760 = 53  # Fire Tornado DD
 
 [[edit.cards]]
-id = 0x75F0A35B  # MF/FW · fire
+id = "c05022750"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brasa insistente[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]しつこい燠火[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]顽固余火[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]頑固餘火[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022750"
+head = "_face/05_GO2/c05022750/c05022750.g4tx"
+hair = "#E4E4E6"
+face = "#E4A362"
+iris = "#73AFFE"
+skin = "#E4A362"

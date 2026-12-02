@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037480"  # Bombasta Flamboyanzi
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x41F3CDC2, level = 28 },                        # Scorching Tackle
-  { move = 0xB13A6C3D, level = 45 },                        # Zigzag Flame
-  { move = 0x13D845C9, level = 69 },                        # Samba Strike
-]
+id = "bombasta_flamboyanzi"  # Bombasta Flamboyanzi
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+who00070 = 28  # Scorching Tackle
+whd00690 = 45  # Zigzag Flame
+whs01090 = 69  # Samba Strike
 
 [[edit.cards]]
-id = 0xAB768FF7  # FW/MF · fire
+id = "c03037480"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Giro da brasa[C]\\nPoder de [CPASSIVE01]remate enc
 description.ja = "[CPASSIVE01]熾火の回転[C]\\n「アクロバット」の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之回旋[C]\\n所有「杂技型」的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之迴旋[C]\\n所有「雜技型」的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037480"
+head = "_face/03_IE3/c03037480/c03037480.g4tx"
+hair = "#474440"
+face = "#845238"
+iris = "#3F7982"
+skin = "#845238"

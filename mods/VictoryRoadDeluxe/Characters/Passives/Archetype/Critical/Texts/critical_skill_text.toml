@@ -5,7 +5,7 @@ schema = 2
 table = "skill_text"
 
 [[edit]]
-id = 0xA5A1BA12  # team breach rate +X % -> his own critical rate x1.5 («Lance crítico»)
+id = [0xA5A1BA12, 0xD2A68A84, 0x0BF7AFFC]  # team breach rate +X % / up X % -> his own critical rate x1.5 («Lance crítico»)
 kind = "noun"
 text.en = "Own Critical Rate [CPASSIVE01]+50%[C]"
 text.es = "Tasa de crítico propia [CPASSIVE01]+50 %[C]"
@@ -18,46 +18,7 @@ text.zh_hans = "自身暴击率[CPASSIVE01]+50%[C]"
 text.zh_hant = "自身暴擊率[CPASSIVE01]+50%[C]"
 
 [[edit]]
-id = 0xD2A68A84  # team breach rate +X % -> his own critical rate x1.5 («Lance crítico»)
-kind = "noun"
-text.en = "Own Critical Rate [CPASSIVE01]+50%[C]"
-text.es = "Tasa de crítico propia [CPASSIVE01]+50 %[C]"
-text.fr = "Taux de critique personnel [CPASSIVE01]+50 %[C]"
-text.de = "Eigene kritische Trefferrate [CPASSIVE01]+50 %[C]"
-text.it = "Probabilità di critico personale [CPASSIVE01]+50%[C]"
-text.pt = "Taxa de crítico própria [CPASSIVE01]+50%[C]"
-text.ja = "[自分/じぶん]のクリティカル[率/りつ][CPASSIVE01]＋50％[C]"
-text.zh_hans = "自身暴击率[CPASSIVE01]+50%[C]"
-text.zh_hant = "自身暴擊率[CPASSIVE01]+50%[C]"
-
-[[edit]]
-id = 0x0BF7AFFC  # team breach rate up X % -> his own critical rate x1.5
-kind = "noun"
-text.en = "Own Critical Rate [CPASSIVE01]+50%[C]"
-text.es = "Tasa de crítico propia [CPASSIVE01]+50 %[C]"
-text.fr = "Taux de critique personnel [CPASSIVE01]+50 %[C]"
-text.de = "Eigene kritische Trefferrate [CPASSIVE01]+50 %[C]"
-text.it = "Probabilità di critico personale [CPASSIVE01]+50%[C]"
-text.pt = "Taxa de crítico própria [CPASSIVE01]+50%[C]"
-text.ja = "[自分/じぶん]のクリティカル[率/りつ][CPASSIVE01]50％[C]"
-text.zh_hans = "自身暴击率[CPASSIVE01]50%[C]"
-text.zh_hant = "自身暴擊率[CPASSIVE01]50%[C]"
-
-[[edit]]
-id = 0x4CC21F27  # level or behind: team breach rate -> critical rate
-kind = "noun"
-text.en = "When tied or behind in goals, \\nTeam Critical Rate [CPASSIVE01]+6%[C]"
-text.es = "Cuando se tienen los mismos goles o menos, \\ntasa de crítico del equipo [CPASSIVE01]+6 %[C]"
-text.fr = "Quand à égalité ou en retard, \\ntaux de critique de l'équipe [CPASSIVE01]+6 %[C]"
-text.de = "Mannschaft: kritische Trefferrate bei Gleichstand \\noder Tor-Rückstand [CPASSIVE01]+6 %[C]"
-text.it = "Probabilità di critico di squadra [CPASSIVE01]+6%[C] \\nquando in parità o in svantaggio"
-text.pt = "Quando empatado ou perdendo em gols, \\no time recebe taxa de crítico [CPASSIVE01]+6%[C]"
-text.ja = "[同点/どうてん]または[不利時/ふりじ]\\nチームのクリティカル[率/りつ][CPASSIVE01]＋6％[C]"
-text.zh_hans = "平手或落后时，本队球员暴击率[CPASSIVE01]+6%[C]"
-text.zh_hant = "同分或不利時，隊伍暴擊率[CPASSIVE01]+6%[C]"
-
-[[edit]]
-id = 0x3BC52FB1  # level or behind: team breach rate -> critical rate
+id = [0x4CC21F27, 0x3BC52FB1]  # level or behind: team breach rate -> critical rate
 kind = "noun"
 text.en = "When tied or behind in goals, \\nTeam Critical Rate [CPASSIVE01]+6%[C]"
 text.es = "Cuando se tienen los mismos goles o menos, \\ntasa de crítico del equipo [CPASSIVE01]+6 %[C]"
@@ -136,20 +97,7 @@ text.zh_hant = "流派增益每提升1階段，\\n暴擊率+10%，門將暴擊�
 
 # ps10056 / ps10057 (per rank: castle wall pierce) -> critical power per rank (config power_per_rank)
 [[edit]]
-id = 0xA2CC7E0B  # per rank wall pierce -> critical power
-kind = "noun"
-text.en = "For each Charge Rank with Critical Team\\nBuild, Team Critical Power [CPASSIVE01]+2%[C]"
-text.es = "Por cada rango de Conf. Crítico,\\npoder de los críticos del equipo [CPASSIVE01]+2 %[C]"
-text.fr = "À chaque augmentation du build Critique,\\npuissance des coups critiques [CPASSIVE01]+2%[C]"
-text.de = "Jeder Kritisch-Stilrangaufstieg,\\nStärke kritischer Treffer [CPASSIVE01]+2 %[C]"
-text.it = "A ogni aumento grado della costruzione\\nCritico, potenza dei critici di squadra [CPASSIVE01]+2%[C]"
-text.pt = "Montagem: Crítico: Poder dos golpes\\ncríticos do time [CPASSIVE01]+2%[C] por ranque"
-text.ja = "クリティカルビルドチャージ１ごとに\\nチームのクリティカル[威力/いりょく][CPASSIVE01]＋2％[C]"
-text.zh_hans = "暴击流派增益每提升1阶段，\\n球队的暴击威力[CPASSIVE01]+2%[C]"
-text.zh_hant = "暴擊隊伍流派增益每提升1階段，\\n隊伍的暴擊威力[CPASSIVE01]+2%[C]"
-
-[[edit]]
-id = 0xD5CB4E9D  # per rank wall pierce -> critical power
+id = [0xA2CC7E0B, 0xD5CB4E9D]  # per rank wall pierce -> critical power
 kind = "noun"
 text.en = "For each Charge Rank with Critical Team\\nBuild, Team Critical Power [CPASSIVE01]+2%[C]"
 text.es = "Por cada rango de Conf. Crítico,\\npoder de los críticos del equipo [CPASSIVE01]+2 %[C]"
@@ -176,20 +124,7 @@ text.zh_hant = "暴擊隊伍流派增益每提升1階段，\\n隊伍的暴擊威
 
 # ps10058 / ps10059 (tension needed for a breach -X %) -> tension back on a team critical (config crit_tension)
 [[edit]]
-id = 0x4574530C  # tension breach cost -> tension on a critical
-kind = "noun"
-text.en = "Team Tension regained on a Critical Hit [CPASSIVE01]+<VALUE>%[C]"
-text.es = "Tensión recuperada al lograr un crítico [CPASSIVE01]+<VALUE> %[C]"
-text.fr = "Tension regagnée sur un coup critique [CPASSIVE01]+<VALUE> %[C]"
-text.de = "Spannung zurück bei kritischem Treffer [CPASSIVE01]+<VALUE> %[C]"
-text.it = "Tensione recuperata con un colpo critico [CPASSIVE01]+<VALUE>%[C]"
-text.pt = "Tensão recuperada ao conseguir\\num golpe crítico [CPASSIVE01]+<VALUE>%[C]"
-text.ja = "クリティカルでチームのテンション[CPASSIVE01]＋<VALUE>％[C]"
-text.zh_hans = "打出暴击时恢复士气[CPASSIVE01]+<VALUE>%[C]"
-text.zh_hant = "打出暴擊時恢復士氣[CPASSIVE01]+<VALUE>%[C]"
-
-[[edit]]
-id = 0x3273639A  # tension breach cost -> tension on a critical
+id = [0x4574530C, 0x3273639A]  # tension breach cost -> tension on a critical
 kind = "noun"
 text.en = "Team Tension regained on a Critical Hit [CPASSIVE01]+<VALUE>%[C]"
 text.es = "Tensión recuperada al lograr un crítico [CPASSIVE01]+<VALUE> %[C]"

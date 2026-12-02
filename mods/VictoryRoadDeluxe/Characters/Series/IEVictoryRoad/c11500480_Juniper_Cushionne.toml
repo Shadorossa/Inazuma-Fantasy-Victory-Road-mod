@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500480"  # Juniper Cushionne
-moves = [
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "juniper_cushionne"  # Juniper Cushionne
+
+[edit.moves]
+whs01950 = 13  # Spin Meister
+who01060 = 20  # Easy Breezy Kid
+who00380 = 30  # Aikido
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0x7AF94D9A  # MF/FW · wind
+id = "c11500480"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sopro de almofada[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]クッションのひと吹き[C]\\nピッチ上の[CPASSIVE01]吹奏楽部[C]の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]软垫轻吹[C]\\n场上每有1名[CPASSIVE01]管乐社[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]軟墊輕吹[C]\\n場上每有1名[CPASSIVE01]管樂社[C]的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500480"
+head = "_face/11_VICTORY/c11500480/c11500480.g4tx"
+hair = "#A67E3B"
+face = "#F2CFB9"
+iris = "#1F1916"
+skin = "#F2CFB9"

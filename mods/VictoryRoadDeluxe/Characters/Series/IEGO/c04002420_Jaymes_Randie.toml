@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002420"  # Jaymes Randie
-moves = [
-  { move = 0x0E0A3F7A, level = 1 },                         # Spatial Portal
-  { move = 0x179492C5, level = 42 },                        # Center Scythe Slice
-  { move = 0x6BA49049, level = 43 },                        # Mystic Mist
-  { move = 0x660EED1E, level = 52 },                        # Low Scythe Slice
-]
+id = "jaymes_randie"  # Jaymes Randie
+
+[edit.moves]
+whd00840 = 1  # Spatial Portal
+whd01280 = 42  # Center Scythe Slice
+whd00900 = 43  # Mystic Mist
+who01190 = 52  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0xE440D311  # DF/MF · forest
+id = "c04002420"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Alçapão[C]\\nAo ganhar um bloqueio:\\nagilidade 
 description.ja = "[CPASSIVE01]落とし扉[C]\\nブロック成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]活板门[C]\\n拦截成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]活板門[C]\\n攔截成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002420"
+head = "_face/04_GO1/c04002420/c04002420.g4tx"
+hair = "#3C3A3B"
+face = "#FFE2B3"
+iris = "#B08CCA"
+skin = "#FFE1B1"

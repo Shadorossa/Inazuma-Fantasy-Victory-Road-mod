@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120080"  # Sam Kincaid
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x35E70F22, level = 20 },                        # Grenade Shot
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x4890FB67, level = 38 },                        # Twin Boost
-]
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whs00070 = 20  # Grenade Shot
+whd00070 = 30  # Cyclone
+whs00020 = 38  # Twin Boost
 
 [[edit.cards]]
-id = 0x33DBC194  # MF/DF · fire
+id = "c07120080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pernas de ferro[C]\\nFísico [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]鉄の脚[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120080"
+head = "_face/01_IE1/c01000080/c01000080.g4tx"
+hair = "#CC6D27"
+face = "#FDC7A1"
+iris = ""
+skin = "#FCC7A1"

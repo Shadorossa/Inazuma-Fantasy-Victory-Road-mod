@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012360"  # Andy Kareem
-moves = [
-  { move = 0x737DCB3F, level = 13 },                        # Pancake Defence
-  { move = 0xA9E3374B, level = 17 },                        # Cyclone Sprint
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0x8917BF4B, level = 31 },                        # Willy-Willy
-]
+id = "andy_kareem"  # Andy Kareem
+
+[edit.moves]
+whd00810 = 13  # Pancake Defence
+whd00780 = 17  # Cyclone Sprint
+whd00720 = 19  # Mystifying Mist
+whd01260 = 31  # Willy-Willy
 
 [[edit.cards]]
-id = 0xB8032920  # DF/MF · mountain
+id = "c04012360"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 211, technique = 188, pressure = 223, physical = 219, intelligence = 279, agility = 176, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012360"
+head = "_face/04_GO1/c04012360/c04012360.g4tx"
+hair = "#CA933B"
+face = "#FFE1B1"
+iris = "#008C88"
+skin = "#FFE1B1"

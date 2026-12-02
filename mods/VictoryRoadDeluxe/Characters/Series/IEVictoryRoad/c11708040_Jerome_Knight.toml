@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11708040"  # Jerome Knight
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "jerome_knight"  # Jerome Knight
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who01010 = 20  # Swallow Counter
+whs01530 = 30  # Warhead
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x593923AE  # MF/FW · fire
+id = "c11708040"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torre de Assalto[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]突撃のルーク[C]\\nビハインド中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]突击之车[C]\\n落后时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]突擊之車[C]\\n落後時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708040"
+head = "_face/11_VICTORY/c11708040/c11708040.g4tx"
+hair = "#781824"
+face = "#D3A898"
+iris = "#543F42"
+skin = "#D3A898"

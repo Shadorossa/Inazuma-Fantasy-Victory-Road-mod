@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130080"  # Drake Dynamo
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x67F17FA8, level = 20 },                        # Mega Quake
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00200 = 20  # Mega Quake
+who00080 = 30  # Zigzag Spark
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF8F398CD  # DF/GK · wind
+id = "c08130080"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Punho da justiça[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]正義の拳[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]正义之拳[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]正義之拳[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130080"
+head = "_face/03_IE3/c03031440/c03031440.g4tx"
+hair = "#5D5651"
+face = "#835138"
+iris = "#000000"
+skin = "#835138"

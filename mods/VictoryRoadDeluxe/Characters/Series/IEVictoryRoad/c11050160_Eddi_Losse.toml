@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050160"  # Eddi Losse
-moves = [
-  { move = 0xBFCC20E7, level = 13 },                        # Wood Chopper
-  { move = 0xC5B27C7E, level = 20 },                        # Storm Rider
-  { move = 0x0455B9CE, level = 30 },                        # Run Ball Run
-  { move = 0x822B79EA, level = 38 },                        # Somersault Stamp
-]
+id = "eddi_losse"  # Eddi Losse
+
+[edit.moves]
+whk00130 = 13  # Wood Chopper
+whk00560 = 20  # Storm Rider
+whs00250 = 30  # Run Ball Run
+whk00810 = 38  # Somersault Stamp
 
 [[edit.cards]]
-id = 0x7A9CBC3C  # GK/DF · wind
+id = "c11050160"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 205, technique = 182, pressure = 201, physical = 257, intelligence = 197, agility = 243, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lenhador da quinta[C]\\nAo fazer uma defesa: tens�
 description.ja = "[CPASSIVE01]屋敷の木こり[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]庄园樵夫[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]莊園樵夫[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050160"
+head = "_face/11_VICTORY/c11050160/c11050160.g4tx"
+hair = "#8E795C"
+face = "#FDC0A1"
+iris = "#D7957E"
+skin = "#FCC0A1"

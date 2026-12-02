@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008740"  # Pace Storey
-moves = [
-  { move = 0x35E70F22, level = 8 },                         # Grenade Shot
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+id = "pace_storey"  # Pace Storey
+
+[edit.moves]
+whs00070 = 8  # Grenade Shot
+who00030 = 13  # Whirlwind Twister
+whs00540 = 30  # Double Grenade
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x8DD9050D  # FW/MF · fire
+id = "c01008740"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 270, technique = 250, pressure = 194, physical = 159, intelligence = 215, agility = 163, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa certeira[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]的確な牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精确獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]精確獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008740"
+head = "_face/01_IE1/c01008740/c01008740.g4tx"
+hair = "#D5781B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013810"  # Melody Fayre
-moves = [
-  { move = 0x13D845C9, level = 15 },                        # Samba Strike
-  { move = 0x14D1ED15, level = 19 },                        # Jumping Jack
-  { move = 0x2A4E3349, level = 37 },                        # Heart Beat
-  { move = 0xB7474004, level = 47 },                        # Dough Ray Me
-]
+id = "melody_fayre"  # Melody Fayre
+
+[edit.moves]
+whs01090 = 15  # Samba Strike
+whs01490 = 19  # Jumping Jack
+who00930 = 37  # Heart Beat
+whs02240 = 47  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x43AB3763  # FW/MF · fire
+id = "c04013810"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 244, technique = 217, pressure = 200, physical = 189, intelligence = 205, agility = 188, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rebote ágil[C]\\nQuando um adversário bloqueia u
 description.ja = "[CPASSIVE01]身軽なリバウンド[C]\\n相手のシュートブロック時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷反弹[C]\\n对手封堵射门时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷反彈[C]\\n對手封堵射門時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013810"
+head = "_face/04_GO1/c04013810/c04013810.g4tx"
+hair = "#DCCF6D"
+face = "#F8C89A"
+iris = "#42A6AA"
+skin = "#F8C89A"

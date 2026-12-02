@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011910"  # Fishel Bucket
-moves = [
-  { move = 0x530CDFC1, level = 15 },                        # Mystifying Mist
-  { move = 0x660EED1E, level = 29 },                        # Low Scythe Slice
-  { move = 0x737DCB3F, level = 39 },                        # Pancake Defence
-  { move = 0x82788A5A, level = 45 },                        # Straight Counter
-]
+id = "fishel_bucket"  # Fishel Bucket
+
+[edit.moves]
+whd00720 = 15  # Mystifying Mist
+who01190 = 29  # Low Scythe Slice
+whd00810 = 39  # Pancake Defence
+whs02660 = 45  # Straight Counter
 
 [[edit.cards]]
-id = 0xE86095DF  # DF/MF · forest
+id = "c04011910"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Defesa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の守り[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之防守[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之防守[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011910"
+head = "_face/04_GO1/c04011910/c04011910.g4tx"
+hair = "#2E4649"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

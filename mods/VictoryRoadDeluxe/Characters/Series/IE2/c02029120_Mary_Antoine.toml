@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029120"  # Mary Antoine
-moves = [
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x27D9B69F, level = 42 },                        # Prima Donna
-  { move = 0x2C3D95DD, level = 42 },                        # Sleeping Dust
-  { move = 0x3A4FFB6C, level = 65 },                        # The Ikaros
-]
+id = "mary_antoine"  # Mary Antoine
+
+[edit.moves]
+who00480 = 38  # Field of Force
+who00330 = 42  # Prima Donna
+whd00470 = 42  # Sleeping Dust
+who00520 = 65  # The Ikaros
 
 [[edit.cards]]
-id = 0x2C9AF0A1  # MF/DF · forest
+id = "c02029120"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ponte da folhagem[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]茂みの橋[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]枝叶之桥[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]枝葉之橋[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029120"
+head = "_face/02_IE2/c02029120/c02029120.g4tx"
+hair = "#FE8F40"
+face = "#FFE1B1"
+iris = "#6D9A7E"
+skin = "#FFDEAD"

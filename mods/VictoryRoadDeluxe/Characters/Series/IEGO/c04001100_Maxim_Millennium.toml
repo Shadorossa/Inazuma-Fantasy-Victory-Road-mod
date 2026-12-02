@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001100"  # Maxim Millennium
 moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x5DA7EA06, level = 27 },                        # Boomerang Bluff
-  { move = 0x15138722, level = 56 },                        # Will-o'-the-Wisp Shot
-  { move = 0x035C1112, level = 56 },                        # Gungnir
+  { move = "whs01510", level = 1 },                         # Bouncing Bomb
+  { move = "who00760", level = 27 },                        # Boomerang Bluff
+  { move = "whs01590", level = 56 },                        # Will-o'-the-Wisp Shot
+  { move = "whs00650", level = 56 },                        # Gungnir
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2EE02C4B, level = 20 },                        # wks00140
+  { move = "wks00140", level = 20 },                        # wks00140
 ]
 
 [[edit.cards]]
-id = 0xC208DC96  # FW/MF · forest
+id = "c04001100"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 269, technique = 336, pressure = 173, physical = 185, intelligence = 200, agility = 127, freedom = 221 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Bumerangue de Mannouzaka[C]\\nAo ganhar com uma su
 description.ja = "[CPASSIVE01]万能坂のブーメラン[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]万能坂回旋镖[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]萬能坂迴旋鏢[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001100"
+head = "_face/04_GO1/c04001100/c04001100.g4tx"
+hair = "#9D4754"
+face = "#F0CFB0"
+iris = "#743C6B"
+skin = "#F0CFB0"

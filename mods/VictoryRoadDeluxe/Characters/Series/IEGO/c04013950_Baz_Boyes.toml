@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013950"  # Baz Boyes
-moves = [
-  { move = 0xE8F5C774, level = 13 },                        # Megalodon
-  { move = 0x900C8E0A, level = 24 },                        # Maestro's Call
-  { move = 0x6B1CF436, level = 37 },                        # Bewildered
-  { move = 0xB3CA3CB6, level = 46 },                        # Parkour Power
-]
+id = "baz_boyes"  # Baz Boyes
+
+[edit.moves]
+whs01130 = 13  # Megalodon
+whd01270 = 24  # Maestro's Call
+who00140 = 37  # Bewildered
+whs02440 = 46  # Parkour Power
 
 [[edit.cards]]
-id = 0x26059850  # MF/FW · wind
+id = "c04013950"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013950"
+head = "_face/04_GO1/c04013950/c04013950.g4tx"
+hair = "#4F9DA3"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

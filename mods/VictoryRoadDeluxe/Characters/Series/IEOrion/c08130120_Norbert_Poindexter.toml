@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130120"  # Norbert Poindexter
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00630 = 30  # Ultra Moon
+whd00410 = 30  # Flame Dance
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x03DE1A70  # FW/DF · fire
+id = "c08130120"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 269, technique = 265, pressure = 190, physical = 188, intelligence = 225, agility = 184, freedom = 251 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Chute em espiral[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]スパイラルショット[C]\\nビハインド中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]螺旋射门[C]\\n落后时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]螺旋射門[C]\\n落後時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130120"
+head = "_face/03_IE3/c03031560/c03031560.g4tx"
+hair = "#C8A85D"
+face = "#FECAA5"
+iris = "#242424"
+skin = "#FDC9A5"

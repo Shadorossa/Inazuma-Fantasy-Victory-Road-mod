@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032450"  # Pierre Godin
-moves = [
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0x7A67325B, level = 16 },                        # Flame Dance
-  { move = 0xB633C4E1, level = 24 },                        # Photon Crash
-  { move = 0x2F78EA0D, level = 62 },                        # Triangle Z
-]
+id = "pierre_godin"  # Pierre Godin
+
+[edit.moves]
+whs00620 = 1  # Bed of Roses
+whd00410 = 16  # Flame Dance
+whd00290 = 24  # Photon Crash
+whs00260 = 62  # Triangle Z
 
 [[edit.cards]]
-id = 0x29060188  # DF/FW · wind
+id = "c03032450"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 227, technique = 250, pressure = 200, physical = 197, intelligence = 302, agility = 177, freedom = 293 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Leito de rosas[C]\\nControlo [CPASSIVE01]+8%[C] pa
 description.ja = "[CPASSIVE01]バラの寝床[C]\\n[CPASSIVE01]ローズグリフォン[C]の味方全員のコントロール[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]玫瑰花床[C]\\n所有[CPASSIVE01]玫瑰狮鹫[C]的队友的控球[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]玫瑰花床[C]\\n所有[CPASSIVE01]玫瑰葛利芬[C]的隊友的控球[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032450"
+head = "_face/03_IE3/c03032450/c03032450.g4tx"
+hair = "#77AB96"
+face = "#FFD6BA"
+iris = "#B25F24"
+skin = "#FFD6BA"

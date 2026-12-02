@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210350"  # Gilia Dandrel
-moves = [
-  { move = 0x2354CA2D, level = 13 },                        # Wind God's Dance
-  { move = 0xB8A509A7, level = 20 },                        # Asterocks
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
-]
+
+[edit.moves]
+who00530 = 13  # Wind God's Dance
+whd01040 = 20  # Asterocks
+whd00790 = 30  # Ozone Flayer
+whd00840 = 38  # Spatial Portal
 
 [[edit.cards]]
-id = 0xEA7D3C5A  # MF/DF · fire
+id = "c11210350"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 240, technique = 263, pressure = 197, physical = 208, intelligence = 239, agility = 178, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Treino conjunto[C]\\nTempo de recarga [CPASSIVE01]
 description.ja = "[CPASSIVE01]合同練習[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]联合训练[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]聯合訓練[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210350"
+head = "_face/11_VICTORY/c11210350/c11210350.g4tx"
+hair = "#A766AA"
+face = "#FFDECD"
+iris = "#FF70F6"
+skin = "#FFDECD"

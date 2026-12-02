@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110020"  # Domenico Barberini
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x25141E95, level = 20 },                        # Twin Gallop
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-  { move = 0xA5F2EFEA, level = 38 },                        # Brave Shot
-]
+id = "domenico_barberini"  # Domenico Barberini
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+whs03370 = 20  # Twin Gallop
+who00230 = 30  # Moonsault
+whs01240 = 38  # Brave Shot
 
 [[edit.cards]]
-id = 0x78DC2327  # FW/MF · wind
+id = "c08110020"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Galope gêmeo[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]双子のギャロップ[C]\\n[CPASSIVE01]ガーディアンズオブクイーン[C]の味方のダッシュ時：\\n移動速度[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]双子疾驰[C]\\n[CPASSIVE01]女王守护者[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雙子疾馳[C]\\n[CPASSIVE01]女王守護者[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110020"
+head = "_face/08_ORION/c08110020/c08110020.g4tx"
+hair = "#000000"
+face = "#FFD3B4"
+iris = "#8B143A"
+skin = "#FFD3B4"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008430"  # Roy Plimsole
-moves = [
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0xEBD03938, level = 38 },                        # Utter Gutsiness Catch
-  { move = 0xA6D711A6, level = 40 },                        # Full Power Shield
-]
+id = "roy_plimsole"  # Roy Plimsole
+
+[edit.moves]
+whk00020 = 15  # Power Shield
+whk00040 = 20  # Shot Pocket
+whk00250 = 38  # Utter Gutsiness Catch
+whk00120 = 40  # Full Power Shield
 
 [[edit.cards]]
-id = 0xC0DE2D93  # GK/DF · wind
+id = "c01008430"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 220, technique = 204, pressure = 200, physical = 215, intelligence = 203, agility = 221, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha imperturbável do ar[C]\\nCom um colega gu
 description.ja = "[CPASSIVE01]空の動じない城壁[C]\\n風属性のGKの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]空之沉稳城墙[C]\\n场上有风属性的门将的队友时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]空之沉穩城牆[C]\\n場上有風屬性的門將的隊友時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008430"
+head = "_face/01_IE1/c01008430/c01008430.g4tx"
+hair = "#355F49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130080"  # Anson Barker
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "anson_barker"  # Anson Barker
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00500 = 20  # Heel Drop
+whd00400 = 30  # No Escape
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xA1C1DD80  # MF/DF · mountain
+id = "c11130080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 238, technique = 212, pressure = 185, physical = 228, intelligence = 204, agility = 188, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Terra de Ninguém[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]無人地帯[C]\\nピッチ上の[CPASSIVE01]路地裏バックキックス[C]の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无人之地[C]\\n场上每有1名[CPASSIVE01]后街狂徒[C]的队友：对方全队体格[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無人之地[C]\\n場上每有1名[CPASSIVE01]後街爆踢隊[C]的隊友：對方全隊體格[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130080"
+head = "_face/11_VICTORY/c11130080/c11130080.g4tx"
+hair = "#929292"
+face = "#B3775D"
+iris = "#000000"
+skin = "#B3775D"

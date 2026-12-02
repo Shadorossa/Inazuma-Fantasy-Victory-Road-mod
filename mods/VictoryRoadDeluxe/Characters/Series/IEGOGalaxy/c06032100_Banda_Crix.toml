@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032100"  # Banda Crix
-moves = [
-  { move = 0xD1E62D0A, level = 5 },                         # Mushroom Hop
-  { move = 0xAB1367C0, level = 16 },                        # Giant Beanstalk
-  { move = 0x2CFC3E63, level = 36 },                        # Dragon Crash
-  { move = 0xFB8202AD, level = 49 },                        # Gaussian Goal
-]
+id = "banda_crix"  # Banda Crix
+
+[edit.moves]
+who01240 = 5  # Mushroom Hop
+whs02550 = 16  # Giant Beanstalk
+whs00060 = 36  # Dragon Crash
+whs02030 = 49  # Gaussian Goal
 
 [[edit.cards]]
-id = 0x00821881  # MF/FW · wind
+id = "c06032100"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cavalgada de caules[C]\\nQuando um colega marca: p
 description.ja = "[CPASSIVE01]茎の騎行[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]茎秆奔腾[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]莖稈奔騰[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032100"
+head = "_face/06_GO3/c06032100/c06032100.g4tx"
+hair = "#403F69"
+face = "#9EA1A8"
+iris = "#D02E55"
+skin = "#9DA1A7"

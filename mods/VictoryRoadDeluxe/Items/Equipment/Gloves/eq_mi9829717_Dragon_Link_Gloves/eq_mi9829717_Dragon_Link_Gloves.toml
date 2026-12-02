@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 2CE8FBCD ドラゴングローブ, GO/Chrono Stone/Galaxy
+id = "dragon_link_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9829717"
+icon_png = "eq_mi9829717_Dragon_Link_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Dragon Link"
+name.en = "Dragon Link gloves"
+name.fr = "Gants du dragon"
+name.de = "Dragon-Handschuhe"
+name.it = "Guanti Dragon Link"
+name.pt = "Luvas Elo do Dragão"
+name.ja = "ドラゴングローブ"
+name.zh_hans = "巨龙联队手套"
+name.zh_hant = "巨龍聯隊手套"
+description.es = "Los guantes del Dragon Link paran\ncualquier tiro con la fuerza de un dragón."
+description.en = "Dragon Link's gloves resemble savage\ndragons when they catch the ball."
+description.fr = "Des gants qui évoquent un dragon\nfurieux, utilisés par l'Alliance du dragon."
+description.de = "Erscheinen in intensiven Spielmomenten\nwie scharfe Drachenklauen! Na so was!"
+description.it = "Guanti della Dragon Link, quando afferra-\nno il pallone assomigliano a draghi."
+description.pt = "As luvas do Dragon Link parecem dragões\nselvagens quando seguram a bola."
+description.ja = "ドラゴンリンクのグローブは\nボールを掴むと獰猛な竜のよう。"
+description.zh_hans = "龙之连结的手套，\n接球时宛如凶猛的巨龙。"
+description.zh_hant = "龍之連結的手套，\n接球時宛如兇猛的巨龍。"
+[add.scale_stats]
+kick = 0
+control = 0.2143
+technique = 0
+pressure = 0
+physical = -0.1429
+intelligence = 0.6429
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.dragon_link_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.dragon_link_gloves"
+price = 1
+currency = "tk_bb000001"

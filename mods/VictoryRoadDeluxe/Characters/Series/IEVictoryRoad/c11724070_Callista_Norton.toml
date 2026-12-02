@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724070"  # Callista Norton
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0x232D05EC, level = 20 },                        # Tiger Drive
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "callista_norton"  # Callista Norton
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whs00960 = 20  # Tiger Drive
+whs02080 = 38  # Disaster Strike
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x42029CB5  # FW/MF · mountain
+id = "c11724070"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Bumerangue do tigre[C]\\nPoder de [CR]Drible Bumer
 description.ja = "[CPASSIVE01]虎のブーメラン[C]\\n[CR]ブーメランフェイント[C]と[CR]タイガードライブ[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]猛虎回旋镖[C]\\n[CR]虚晃回旋镖[C]和[CR]猛虎驱动[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]猛虎迴旋鏢[C]\\n[CR]迴力穿越[C]和[CR]猛虎勁馳[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724070"
+head = "_face/11_VICTORY/c11724070/c11724070.g4tx"
+hair = "#DBD9E7"
+face = "#FEE0D6"
+iris = "#993C61"
+skin = "#FEE0D6"

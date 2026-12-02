@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001420"  # Seward Hayseed
-moves = [
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x322F0C40, level = 34 },                        # Spider Web
-  { move = 0xA8E0F6C2, level = 37 },                        # Kung Fu Header
-  { move = 0x637C031A, level = 42 },                        # No Escape
-]
+id = "seward_hayseed"  # Seward Hayseed
+
+[edit.moves]
+whd00220 = 1  # About Face
+whd00060 = 34  # Spider Web
+whs00290 = 37  # Kung Fu Header
+whd00400 = 42  # No Escape
 
 [[edit.cards]]
-id = 0xA4CD5358  # DF/FW · mountain
+id = "c01001420"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 85, control = 177, technique = 167, pressure = 304, physical = 265, intelligence = 301, agility = 227, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Colheita garantida[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]約束された収穫[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳妥的丰收[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩妥的豐收[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001420"
+head = "_face/01_IE1/c01001420/c01001420.g4tx"
+hair = "#52412F"
+face = "#BC7A49"
+iris = "#000000"
+skin = "#BC7A49"

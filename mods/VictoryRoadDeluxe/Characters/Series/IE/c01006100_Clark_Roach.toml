@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006100"  # Clark Roach
-moves = [
-  { move = 0xDEB28A7B, level = 12 },                        # Monkey Turn
-  { move = 0x4031A7F5, level = 25 },                        # Mole Fake
-  { move = 0x31ABD82E, level = 44 },                        # Circus Block
-  { move = 0x58E8FC83, level = 70 },                        # Rolling Hell
-]
+id = "clark_roach"  # Clark Roach
+
+[edit.moves]
+who00190 = 12  # Monkey Turn
+who00170 = 25  # Mole Fake
+whd00260 = 44  # Circus Block
+who00060 = 70  # Rolling Hell
 
 [[edit.cards]]
-id = 0x0DE7CB88  # MF/DF · mountain
+id = "c01006100"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 244, technique = 243, pressure = 197, physical = 174, intelligence = 224, agility = 171, freedom = 366 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquadra limpa[C]\\nControlo [CPASSIVE01]+3%[C] pa
 description.ja = "[CPASSIVE01]澄んだ小隊[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]干净小队[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]乾淨小隊[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006100"
+head = "_face/01_IE1/c01006100/c01006100.g4tx"
+hair = "#F5D8B0"
+face = "#E9B375"
+iris = "#000000"
+skin = "#E9B375"

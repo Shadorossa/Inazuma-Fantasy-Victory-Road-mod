@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024670"  # Bob Daruma
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0x0455B9CE, level = 27 },                        # Run Ball Run
-  { move = 0x68982058, level = 45 },                        # Armadillo Circus
-  { move = 0x65766A4F, level = 59 },                        # Meteor Blade
-]
+id = "bob_daruma"  # Bob Daruma
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00250 = 27  # Run Ball Run
+who00340 = 45  # Armadillo Circus
+whs00510 = 59  # Meteor Blade
 
 [[edit.cards]]
-id = 0xA6C8CABC  # MF/FW · mountain
+id = "c02024670"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 227, technique = 211, pressure = 176, physical = 220, intelligence = 189, agility = 162, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fio do penhasco[C]\\nQuando um colega «Goleador»
 description.ja = "[CPASSIVE01]崖の糸[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖之丝[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖之絲[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024670"
+head = "_face/02_IE2/c02024670/c02024670.g4tx"
+hair = "#BF333A"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

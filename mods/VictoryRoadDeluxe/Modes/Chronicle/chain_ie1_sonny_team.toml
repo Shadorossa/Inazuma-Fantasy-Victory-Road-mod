@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "es"
 
 [[VRFW.RouteNode]]
@@ -86,10 +86,6 @@ Pos = [1, 4]
 Links = ["u02"]
 Team = "tm_cro_legend_ie1_11"
 Level = 40
-[[VRFW.Chain.Tile.Reward]]  # Magic -> Magic
-Item = 0x695A4A6F
-[[VRFW.Chain.Tile.Reward]]  # Eagle Buster -> Eagle Buster
-Item = 0x4DDFEDE2
 [[VRFW.Chain.Tile.Drop]]  # «Eagle Buster» (original drop)
 Item = "whs00720"
 Chance = 50
@@ -199,8 +195,6 @@ Pos = [5, 4]
 Links = ["u06"]
 Team = "tm_cro_legend_ie1_08"
 Level = 60
-[[VRFW.Chain.Tile.Reward]]  # Majin The Hand -> Majin the Hand
-Item = 0xA491AFFF
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -228,8 +222,6 @@ Pos = [6, 4]
 Links = ["u07"]
 Team = "tm_cro_legend_ie1_04"
 Level = 65
-[[VRFW.Chain.Tile.Reward]]  # Inazuma-1 -> Inazuma-1
-Item = 0x07D16DA0
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -258,10 +250,6 @@ Links = ["u08"]
 Team = "VictoryRoadDeluxe.ie1_sonny_u07"
 Level = 72
 Challenge = "VictoryRoadDeluxe.OnlyWood"  # The Fires (fire) beats wood: a squad of wood only
-[[VRFW.Chain.Tile.Reward]]  # Fire Tornado -> Fire Tornado
-Item = 0x518BCA26
-[[VRFW.Chain.Tile.Reward]]  # Fire Rooster -> Fire Rooster
-Item = 0x37A1B17B
 [[VRFW.Chain.Tile.Drop]]  # «Fire Rooster» (original drop)
 Item = "whs00370"
 Chance = 5
@@ -289,8 +277,6 @@ Pos = [6, 2]
 Links = ["u09"]
 Team = "VictoryRoadDeluxe.ie1_sonny_u08"
 Level = 75
-[[VRFW.Chain.Tile.Reward]]  # Infinite Wall -> Infinite Wall
-Item = 0xBD8A9EBE
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -352,10 +338,6 @@ Pos = [1, 2]
 Links = ["l02", "start"]
 Team = "tm_cro_legend_ie1_05"
 Level = 35
-[[VRFW.Chain.Tile.Reward]]  # God Hand -> God Hand
-Item = 0x8C382852
-[[VRFW.Chain.Tile.Reward]]  # Fake Bomber -> Fake Bomber
-Item = 0x4D1E465C
 [[VRFW.Chain.Tile.Drop]]  # «Fake Bomber» (original drop)
 Item = "whd00330"
 Chance = 50
@@ -437,8 +419,6 @@ Pos = [2, 2]
 Links = ["l05"]
 Team = "VictoryRoadDeluxe.ie1_sonny_l04"
 Level = 50
-[[VRFW.Chain.Tile.Reward]]  # Triangle Z -> Triangle Z
-Item = 0x2F78EA0D
 [[VRFW.Chain.Tile.Drop]]  # «Triangle Z» (original drop)
 Item = "whs00260"
 Chance = 5
@@ -466,10 +446,6 @@ Pos = [2, 3]
 Links = ["l06"]
 Team = "tm_cro_legend_ie1_12"
 Level = 55
-[[VRFW.Chain.Tile.Reward]]  # Dragon Tornado -> Dragon Tornado
-Item = 0x0597D3F9
-[[VRFW.Chain.Tile.Reward]]  # Eagle Buster -> Eagle Buster
-Item = 0x4DDFEDE2
 [[VRFW.Chain.Tile.Drop]]  # «Eagle Buster» (original drop)
 Item = "whs00720"
 Chance = 50
@@ -497,8 +473,6 @@ Pos = [3, 3]
 Links = ["l07"]
 Team = "VictoryRoadDeluxe.ie1_sonny_l06"
 Level = 60
-[[VRFW.Chain.Tile.Reward]]  # Inazuma Drop -> Inazuma Drop
-Item = 0x63BDA8A4
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -527,10 +501,6 @@ Links = ["l08"]
 Team = "VictoryRoadDeluxe.ie1_sonny_l07"
 Level = 65
 Challenge = "VictoryRoadDeluxe.OnlyFire"  # The Mountains (earth) beats fire: a squad of fire only
-[[VRFW.Chain.Tile.Reward]]  # Divine Stamp -> Divine Stamp
-Item = 0xB4757AB8
-[[VRFW.Chain.Tile.Reward]]  # Triple Defence -> Triple Defence
-Item = 0x5DFA931B
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -558,8 +528,6 @@ Pos = [4, 2]
 Links = ["l09"]
 Team = "VictoryRoadDeluxe.ie1_sonny_l08"
 Level = 70
-[[VRFW.Chain.Tile.Reward]]  # Inazuma Break -> Inazuma Break
-Item = 0xB039ADB4
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -587,8 +555,6 @@ Pos = [4, 1]
 Links = ["l_new2"]
 Team = "VictoryRoadDeluxe.ie1_sonny_l09"
 Level = 75
-[[VRFW.Chain.Tile.Reward]]  # The Phoenix -> The Phoenix
-Item = 0x64B40078
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
 Item = "btl_re000003"
 Chance = 50
@@ -624,7 +590,7 @@ Kind = "blocked"
 Pos = [5, 1]
 Links = ["u09", "u_chest"]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.ie1_sonny_l09"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.ie1_sonny_l09": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
   # a new lock before the chest l_chest: opens with a rival of another branch (u09)
 [[VRFW.Chain.Tile]]
@@ -632,7 +598,7 @@ Id = "l_new2"
 Kind = "blocked"
 Pos = [3, 1]
 [[VRFW.Chain.Tile.Requires]]
-Win = "tm_cro_legend_ie1_09"
+PreviousRank = "S"  # was Win = "tm_cro_legend_ie1_09": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.OnlyEarth"

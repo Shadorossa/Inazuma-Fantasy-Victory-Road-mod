@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11723020"  # Greef Lonbrusch
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "greef_lonbrusch"  # Greef Lonbrusch
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd00340 = 20  # Volcano Cut
+whd00820 = 30  # Slice and Dice
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xA2A25049  # DF/MF · fire
+id = "c11723020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pincelada do Coração[C]\\nPor cada colega de [CP
 description.ja = "[CPASSIVE01]心の一筆[C]\\nピッチ上の[CPASSIVE01]美術部[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]用心一笔[C]\\n场上每有1名[CPASSIVE01]美术社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]用心一筆[C]\\n場上每有1名[CPASSIVE01]美術社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11723020"
+head = "_face/11_VICTORY/c11723020/c11723020.g4tx"
+hair = "#D87A56"
+face = "#FECBB8"
+iris = "#2A6545"
+skin = "#FECBB8"

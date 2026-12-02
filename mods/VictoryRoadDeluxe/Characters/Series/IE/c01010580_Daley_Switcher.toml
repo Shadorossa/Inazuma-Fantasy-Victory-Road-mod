@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010580"  # Daley Switcher
-moves = [
-  { move = 0x5405771D, level = 23 },                        # Supreme Spin
-  { move = 0x53CD747F, level = 28 },                        # Tarzan Kick
-  { move = 0x1E0BF75F, level = 35 },                        # Mega Wall
-  { move = 0x3069B219, level = 45 },                        # Super Sumo Stomp
-]
+id = "daley_switcher"  # Daley Switcher
+
+[edit.moves]
+whd00320 = 23  # Supreme Spin
+whs00330 = 28  # Tarzan Kick
+whd00450 = 35  # Mega Wall
+whd00360 = 45  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0xDA3C9F30  # MF/DF · mountain
+id = "c01010580"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 251, technique = 259, pressure = 201, physical = 186, intelligence = 239, agility = 193, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Miragem astuta[C]\\nPor cada colega «Ilusionista�
 description.ja = "[CPASSIVE01]狡猾な蜃気楼[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]狡黠海市蜃楼[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]狡黠海市蜃樓[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010580"
+head = "_face/01_IE1/c01010580/c01010580.g4tx"
+hair = "#947D47"
+face = "#E9AF65"
+iris = ""
+skin = "#E9AF65"

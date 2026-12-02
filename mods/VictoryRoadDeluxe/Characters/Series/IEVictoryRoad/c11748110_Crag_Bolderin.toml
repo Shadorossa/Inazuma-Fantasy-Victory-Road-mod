@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748110"  # Crag Bolderin
-moves = [
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "crag_bolderin"  # Crag Bolderin
+
+[edit.moves]
+whd00630 = 1  # Power Charge
+who00190 = 13  # Monkey Turn
+who00170 = 30  # Mole Fake
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xD00C1B1C  # MF/GK · mountain
+id = "c11748110"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 221, technique = 211, pressure = 190, physical = 227, intelligence = 192, agility = 190, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar de liberdade[C]\\nFísico [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]自由の風[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]自由气息[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]自由氣息[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748110"
+head = "_face/11_VICTORY/c11748110/c11748110.g4tx"
+hair = "#574D44"
+face = "#B3775D"
+iris = ""
+skin = "#B3775D"

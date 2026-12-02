@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150060"  # Kazimir Stormblade
-moves = [
-  { move = 0x04941270, level = 13 },                        # Vac Attack
-  { move = 0x8D5B6847, level = 20 },                        # Odin Sword
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0xA6763B84, level = 38 },                        # Gladius Arch
-]
+id = "kazimir_stormblade"  # Kazimir Stormblade
+
+[edit.moves]
+whd00640 = 13  # Vac Attack
+whs01070 = 20  # Odin Sword
+who00800 = 30  # Ball Lightning
+whs01040 = 38  # Gladius Arch
 
 [[edit.cards]]
-id = 0xB00205AE  # FW/MF · wind
+id = "c11150060"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 250, technique = 250, pressure = 194, physical = 198, intelligence = 216, agility = 170, freedom = 217 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Lâmina de Odin[C]\\nSe estiver empatado:\\npoder 
 description.ja = "[CPASSIVE01]オーディンの刃[C]\\n同点時：\\n[CR]オーディンソード[C]と[CR]グラディウスアーチ[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]奥丁之刃[C]\\n平局时：[CR]奥丁神剑[C]和[CR]罗马剑阵[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]奧丁之刃[C]\\n平局時：[CR]奧丁神劍[C]和[CR]羅馬劍陣[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150060"
+head = "_face/11_VICTORY/c11150060/c11150060.g4tx"
+hair = "#213B56"
+face = "#FDC0A1"
+iris = "#7C8ABB"
+skin = "#FDC0A1"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021880"  # Cee Eff
 moves = [
-  { move = 0xCB79C825, level = 10 },                        # In-Line Stampede
-  { move = 0x530CDFC1, level = 15 },                        # Mystifying Mist
-  { move = 0xDF8CB373, level = 23 },                        # Sonic Shot
-  { move = 0x7F15DC5F, level = 52 },                        # Desert Drift
+  { move = "who01050", level = 10 },                        # In-Line Stampede
+  { move = "whd00720", level = 15 },                        # Mystifying Mist
+  { move = "whs01610", level = 23 },                        # Sonic Shot
+  { move = "who01180", level = 52 },                        # Desert Drift
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 20 },                        # wko00721
+  { move = "wko00721", level = 20 },                        # wko00721
 ]
 
 [[edit.cards]]
-id = 0xD9B735C5  # MF/DF · mountain
+id = "c05021880"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Sensor do deserto[C]\\nTempo de recarga [CPASSIVE0
 description.ja = "[CPASSIVE01]砂漠のセンサー[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沙漠传感器[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沙漠感測器[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021880"
+head = "_face/05_GO2/c05021880/c05021880.g4tx"
+hair = "#D0A972"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F7E6CC"

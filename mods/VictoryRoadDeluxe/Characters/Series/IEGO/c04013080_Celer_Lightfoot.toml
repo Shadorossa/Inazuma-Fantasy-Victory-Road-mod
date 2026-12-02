@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013080"  # Celer Lightfoot
-moves = [
-  { move = 0x39CB2F02, level = 8 },                         # Dragster
-  { move = 0x9349F1DA, level = 42 },                        # Zephyr Shot
-  { move = 0x7C1494CF, level = 52 },                        # Tornado Tunnel
-  { move = 0x518BCA26, level = 55 },                        # Fire Tornado
-]
+id = "celer_lightfoot"  # Celer Lightfoot
+
+[edit.moves]
+who00720 = 8  # Dragster
+whs01460 = 42  # Zephyr Shot
+who00950 = 52  # Tornado Tunnel
+whs00030 = 55  # Fire Tornado
 
 [[edit.cards]]
-id = 0x9C7ADD92  # FW/MF · wind
+id = "c04013080"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 285, technique = 186, pressure = 119, physical = 209, intelligence = 181, agility = 190, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013080"
+head = "_face/04_GO1/c04013080/c04013080.g4tx"
+hair = "#374467"
+face = "#F1B67C"
+iris = "#B6332E"
+skin = "#F1B67C"

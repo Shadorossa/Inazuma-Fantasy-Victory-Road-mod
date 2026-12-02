@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036080"  # Brom Hexine
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x066442FB, level = 18 },                        # Gusher Crusher
-  { move = 0xB2085681, level = 34 },                        # Volcanic Rock
-  { move = 0x803E3403, level = 50 },                        # Overclock Spiral
-]
+id = "brom_hexine"  # Brom Hexine
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+whs02490 = 18  # Gusher Crusher
+whs02540 = 34  # Volcanic Rock
+whs02560 = 50  # Overclock Spiral
 
 [[edit.cards]]
-id = 0x46FB6FE9  # FW/MF · fire
+id = "c06036080"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 309, technique = 143, pressure = 140, physical = 207, intelligence = 212, agility = 126, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última bala[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]最後の弾丸[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后一颗子弹[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後一顆子彈[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036080"
+head = "_face/06_GO3/c06036080/c06036080.g4tx"
+hair = "#593543"
+face = "#DBC6A9"
+iris = "#67784E"
+skin = "#DBC6A9"

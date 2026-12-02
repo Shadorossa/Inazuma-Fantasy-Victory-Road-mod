@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032130"  # Ian C. Wincy
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
-  { move = 0x6633159F, level = 40 },                        # Gravitation
-]
+id = "ian_c_wincy"  # Ian C. Wincy
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whd00060 = 1  # Spider Web
+whs01940 = 1  # Bouncing Bunny
+whd00300 = 40  # Gravitation
 
 [[edit.cards]]
-id = 0x799764E5  # DF/GK · forest
+id = "c03032130"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 180, technique = 177, pressure = 274, physical = 292, intelligence = 292, agility = 242, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Teia de aranha[C]\\nPor cada adversário «Velocis
 description.ja = "[CPASSIVE01]クモの巣[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]蛛网[C]\\n场上每有1名「速度型」的对手：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]蛛網[C]\\n場上每有1名「速度型」的對手：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032130"
+head = "_face/03_IE3/c03032130/c03032130.g4tx"
+hair = "#902C44"
+face = "#DAC6A8"
+iris = "#0C493B"
+skin = "#DAC6A8"

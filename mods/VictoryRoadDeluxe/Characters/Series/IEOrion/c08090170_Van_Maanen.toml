@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090170"  # Van Maanen
-moves = [
-  { move = 0x316A7390, level = 13 },                        # Land Dragon
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0xC6978232, level = 30 },                        # Dinosaur Roar
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "van_maanen"  # Van Maanen
+
+[edit.moves]
+whs00670 = 13  # Land Dragon
+who00750 = 20  # Frosticle
+whs01600 = 30  # Dinosaur Roar
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0xFF452531  # FW/DF · mountain
+id = "c08090170"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Terra do dragão[C]\\nCom um adversário guarda-re
 description.ja = "[CPASSIVE01]龍の大地[C]\\nGKの[CPASSIVE01]帝国学園[C]の相手がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]龙之大地[C]\\n场上有门将的[CPASSIVE01]帝国[C]的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]龍之大地[C]\\n場上有門將的[CPASSIVE01]帝國[C]的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090170"
+head = "_face/08_ORION/c08090170/c08090170.g4tx"
+hair = "#E8E6F3"
+face = "#FDC7A1"
+iris = "#6A50A4"
+skin = "#FDC7A1"

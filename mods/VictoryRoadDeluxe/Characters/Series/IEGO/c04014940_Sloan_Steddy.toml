@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014940"  # Sloan Steddy
-moves = [
-  { move = 0x3EC287DE, level = 7 },                         # Bubble Gum
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x5DA7EA06, level = 14 },                        # Boomerang Bluff
-  { move = 0xAC1ACF1C, level = 50 },                        # Flower Plower
-]
+id = "sloan_steddy"  # Sloan Steddy
+
+[edit.moves]
+who00320 = 7  # Bubble Gum
+who00700 = 12  # Grand Slam
+who00760 = 14  # Boomerang Bluff
+whs02150 = 50  # Flower Plower
 
 [[edit.cards]]
-id = 0xA2C991A8  # MF/FW · mountain
+id = "c04014940"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Montanha[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]山の霧[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之雾[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之霧[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014940"
+head = "_face/04_GO1/c04014940/c04014940.g4tx"
+hair = "#50453F"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

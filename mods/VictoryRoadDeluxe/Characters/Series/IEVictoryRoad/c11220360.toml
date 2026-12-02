@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220360"  # Zyphar Doar
-moves = [
-  { move = 0xC9BAEA82, level = 13 },                        # Eye of the Storm
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0xB8A509A7, level = 30 },                        # Asterocks
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whd01140 = 20  # Particle Accelerator
+whd01040 = 30  # Asterocks
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x86F01549  # DF/MF · mountain
+id = "c11220360"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 182, technique = 166, pressure = 238, physical = 285, intelligence = 262, agility = 207, freedom = 305 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Olho do Vórtice[C]\\nPor cada adversário «Veloc
 description.ja = "[CPASSIVE01]渦の目[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]漩涡之眼[C]\\n场上每有1名「速度型」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]漩渦之眼[C]\\n場上每有1名「速度型」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220360"
+head = "_face/11_VICTORY/c11220360/c11220360.g4tx"
+hair = "#EFABAA"
+face = "#DBA18D"
+iris = "#FA00AA"
+skin = "#DBA18D"

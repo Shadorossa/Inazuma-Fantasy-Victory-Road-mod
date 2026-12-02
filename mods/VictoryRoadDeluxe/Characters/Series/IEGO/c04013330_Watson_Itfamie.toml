@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013330"  # Watson Itfamie
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0x2E7B2B84, level = 9 },                         # Thief's Eye
-  { move = 0xF6E75EE9, level = 28 },                        # Headbanger
-  { move = 0x0BFD4D80, level = 29 },                        # Grand Slam
-]
+id = "watson_itfamie"  # Watson Itfamie
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whd00770 = 9  # Thief's Eye
+whs01520 = 28  # Headbanger
+who00700 = 29  # Grand Slam
 
 [[edit.cards]]
-id = 0x7DC8BA00  # FW/DF · wind
+id = "c04013330"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 239, technique = 246, pressure = 194, physical = 182, intelligence = 194, agility = 181, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013330"
+head = "_face/04_GO1/c04013330/c04013330.g4tx"
+hair = "#554A78"
+face = "#F7E5CB"
+iris = "#C4565C"
+skin = "#F6E5CB"

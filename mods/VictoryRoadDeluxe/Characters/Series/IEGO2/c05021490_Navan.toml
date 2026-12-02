@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021490"  # Navan
 moves = [
-  { move = 0xC8760A18, level = 13 },                        # Falling Planet
-  { move = 0x04941270, level = 20 },                        # Vac Attack
-  { move = 0x2CFC3E63, level = 48 },                        # Dragon Crash
-  { move = 0x89D614F5, level = 62 },                        # White Hurricane
+  { move = "whs02110", level = 13 },                        # Falling Planet
+  { move = "whd00640", level = 20 },                        # Vac Attack
+  { move = "whs00060", level = 48 },                        # Dragon Crash
+  { move = "whs01670", level = 62 },                        # White Hurricane
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x555C1AE5, level = 43 },                        # wks00410
+  { move = "wks00410", level = 43 },                        # wks00410
 ]
 
 [[edit.cards]]
-id = 0xC9B6FDE0  # FW/DF · wind
+id = "c05021490"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 270, technique = 239, pressure = 176, physical = 196, intelligence = 212, agility = 192, freedom = 355 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Nove dragões[C]\\nPoder das supertécnicas [CPASS
 description.ja = "[CPASSIVE01]九頭の竜[C]\\n[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]九龙[C]\\n[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]九龍[C]\\n[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021490"
+head = "_face/05_GO2/c05021490/c05021490.g4tx"
+hair = "#E7E1E1"
+face = "#F1B67C"
+iris = "#C19D4C"
+skin = "#F1B67C"

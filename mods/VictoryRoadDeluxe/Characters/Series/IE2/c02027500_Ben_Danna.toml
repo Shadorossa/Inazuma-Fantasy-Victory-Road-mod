@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027500"  # Ben Danna
-moves = [
-  { move = 0x65B7C1F1, level = 12 },                        # Sumo Stomp
-  { move = 0xB3BD79DA, level = 20 },                        # Patriot Shot
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-  { move = 0x74CC079C, level = 30 },                        # Big Fan
-]
+id = "ben_danna"  # Ben Danna
+
+[edit.moves]
+whd00100 = 12  # Sumo Stomp
+whs00180 = 20  # Patriot Shot
+whd00330 = 30  # Fake Bomber
+who00450 = 30  # Big Fan
 
 [[edit.cards]]
-id = 0xF97A4DCC  # FW/MF · fire
+id = "c02027500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 230, technique = 208, pressure = 236, physical = 212, intelligence = 224, agility = 219, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pólvora de fumo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]煙の火薬[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]烟之火药[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]煙之火藥[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027500"
+head = "_face/02_IE2/c02027500/c02027500.g4tx"
+hair = "#334E45"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

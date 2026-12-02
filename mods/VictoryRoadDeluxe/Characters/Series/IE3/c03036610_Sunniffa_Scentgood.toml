@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036610"  # Sunniffa Scentgood
-moves = [
-  { move = 0x2B343D01, level = 7 },                         # Cyclone
-  { move = 0x2C3D95DD, level = 21 },                        # Sleeping Dust
-  { move = 0x60397CCA, level = 27 },                        # Cross Drive
-  { move = 0xC21AFE80, level = 55 },                        # Whirlwind Drop
-]
+id = "sunniffa_scentgood"  # Sunniffa Scentgood
+
+[edit.moves]
+whd00070 = 7  # Cyclone
+whd00470 = 21  # Sleeping Dust
+whs00210 = 27  # Cross Drive
+whs01000 = 55  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0xC18C87B5  # FW/MF · forest
+id = "c03036610"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 225, technique = 217, pressure = 198, physical = 197, intelligence = 180, agility = 166, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Garra de virada da floresta[C]\\nSe estiver a perd
 description.ja = "[CPASSIVE01]森の逆転の闘志[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之逆转斗志[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之逆轉鬥志[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036610"
+head = "_face/03_IE3/c03036610/c03036610.g4tx"
+hair = "#7C2D42"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

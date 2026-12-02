@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002260"  # Bruce Chaney
-moves = [
-  { move = 0x35E70F22, level = 10 },                        # Grenade Shot
-  { move = 0x34256515, level = 24 },                        # Dynamite Shot
-  { move = 0x568262FA, level = 41 },                        # Dark Tornado
-  { move = 0x4AD6453E, level = 53 },                        # Back Tornado
-]
+id = "bruce_chaney"  # Bruce Chaney
+
+[edit.moves]
+whs00070 = 10  # Grenade Shot
+whs00170 = 24  # Dynamite Shot
+whs00430 = 41  # Dark Tornado
+whs00320 = 53  # Back Tornado
 
 [[edit.cards]]
-id = 0xD6994500  # MF/FW · forest
+id = "c01002260"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 258, technique = 254, pressure = 169, physical = 177, intelligence = 204, agility = 167, freedom = 312 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rebatida distante[C]\\nCom um colega médio de Ven
 description.ja = "[CPASSIVE01]遠距離打撃[C]\\n風属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]远击[C]\\n场上有风属性的中场的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]遠擊[C]\\n場上有風屬性的中場的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002260"
+head = "_face/01_IE1/c01002260/c01002260.g4tx"
+hair = "#4F6070"
+face = "#C7974E"
+iris = "#000000"
+skin = "#C1944E"

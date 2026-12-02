@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008890"  # Wes Abbey
-moves = [
-  { move = 0x166B0073, level = 16 },                        # Super Armadillo
-  { move = 0x2EBA803A, level = 26 },                        # Dirt Ball
-  { move = 0x4AD6453E, level = 36 },                        # Back Tornado
-  { move = 0xE8F5C774, level = 45 },                        # Megalodon
-]
+id = "wes_abbey"  # Wes Abbey
+
+[edit.moves]
+who00110 = 16  # Super Armadillo
+whs00360 = 26  # Dirt Ball
+whs00320 = 36  # Back Tornado
+whs01130 = 45  # Megalodon
 
 [[edit.cards]]
-id = 0x332B3C7D  # FW/MF · forest
+id = "c01008890"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Disparo voraz[C]\\nPor cada colega «Goleador» em
 description.ja = "[CPASSIVE01]貪欲なシュート[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nその全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]贪婪射门[C]\\n场上每有1名「射手」的队友：\\n其中每人的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]貪婪射門[C]\\n場上每有1名「射手」的隊友：\\n其中每人的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008890"
+head = "_face/01_IE1/c01008890/c01008890.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

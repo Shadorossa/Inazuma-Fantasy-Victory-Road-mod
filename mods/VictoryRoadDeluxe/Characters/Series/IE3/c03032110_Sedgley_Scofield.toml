@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032110"  # Sedgley Scofield
-moves = [
-  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
-  { move = 0x22EF6FDB, level = 35 },                        # Dark Phoenix
-  { move = 0x17A96A44, level = 44 },                        # Clone Faker
-  { move = 0x7FE98F60, level = 58 },                        # Ganymede Ray
-]
+id = "sedgley_scofield"  # Sedgley Scofield
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+whs00860 = 35  # Dark Phoenix
+who00010 = 44  # Clone Faker
+whs00700 = 58  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x4BA10667  # FW/MF · forest
+id = "c03032110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 346, control = 228, technique = 198, pressure = 181, physical = 216, intelligence = 180, agility = 219, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fênix sombria[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]ダークフェニックス[C]\\n[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]黑暗凤凰[C]\\n[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]黑暗鳳凰[C]\\n[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032110"
+head = "_face/03_IE3/c03032110/c03032110.g4tx"
+hair = "#9FC6B5"
+face = "#AC8C75"
+iris = "#165B6B"
+skin = "#AC8C75"

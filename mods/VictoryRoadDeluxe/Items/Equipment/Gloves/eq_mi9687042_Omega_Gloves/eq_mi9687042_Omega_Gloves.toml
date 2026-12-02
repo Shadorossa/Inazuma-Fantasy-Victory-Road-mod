@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 311ADAFB オメガグローブ, Chrono Stone/Galaxy
+id = "omega_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9687042"
+icon_png = "eq_mi9687042_Omega_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Omega"
+name.en = "Omega gloves"
+name.fr = "Gants Omega"
+name.de = "Omega-Handschuhe"
+name.it = "Guanti Omega"
+name.pt = "Luvas Ômega"
+name.ja = "オメガグローブ"
+name.zh_hans = "欧米伽手套"
+name.zh_hant = "歐米伽手套"
+description.es = "Los guantes del Protocolo Omega te\npermitirán controlar el futuro del fútbol."
+description.en = "Protocol Omega's gloves have a strong\nenough grip to hold the future of football."
+description.fr = "Les gants du Protocole Omega prennent\ntout en main, même le futur du football."
+description.de = "Mit Protokoll Omegas Greifern fällt die\nZukunft des Balls in die besten Hände."
+description.it = "I guanti della Protocollo Omega possono\nfar presa sul futuro stesso del calcio."
+description.pt = "As luvas do Protocol Omega têm uma pega forte\no bastante para segurar o futuro do futebol."
+description.ja = "プロトコル・オメガのグローブは\nサッカーの未来を握る強さがある。"
+description.zh_hans = "欧米茄协议的手套，\n强到足以握住足球的未来。"
+description.zh_hant = "歐米茄協議的手套，\n強到足以握住足球的未來。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 1.0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.omega_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.omega_gloves"
+price = 1
+currency = "tk_bb000001"

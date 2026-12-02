@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210250"  # Miles Euclid
-moves = [
-  { move = 0xEEFFAE21, level = 13 },                        # Jungle Jam
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xA3392D01, level = 30 },                        # Rainbow Bubble Burst
-  { move = 0x24E5068E, level = 38 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whd01020 = 13  # Jungle Jam
+who00810 = 20  # Dance on Air
+whs01740 = 30  # Rainbow Bubble Burst
+whd00970 = 38  # Fractal Repeller
 
 [[edit.cards]]
-id = 0xEBBF566D  # DF/FW · forest
+id = "c11210250"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 190, technique = 204, pressure = 247, physical = 251, intelligence = 294, agility = 193, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Floresta de equações[C]\\nPor cada adversário d
 description.ja = "[CPASSIVE01]方程式の森[C]\\nピッチ上のGalaxyシリーズの相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]方程之林[C]\\n场上每有1名Galaxy系列的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]方程之林[C]\\n場上每有1名Galaxy系列的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210250"
+head = "_face/11_VICTORY/c11210250/c11210250.g4tx"
+hair = "#D1F18E"
+face = "#FEDACA"
+iris = "#FF0BB6"
+skin = "#FFDACA"

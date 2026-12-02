@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020060"  # Viorain Maleby
-moves = [
-  { move = 0x0E0A3F7A, level = 13 },                        # Spatial Portal
-  { move = 0xDCC9CCA3, level = 20 },                        # Tesla Coil
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "viorain_maleby"  # Viorain Maleby
+
+[edit.moves]
+whd00840 = 13  # Spatial Portal
+whd01000 = 20  # Tesla Coil
+whd00540 = 38  # Diabolical Cut
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xC97E0A1B  # DF/MF · forest
+id = "c11020060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Poupança final[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]終盤の節約[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]终局节省[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]終局節省[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020060"
+head = "_face/11_VICTORY/c11020060/c11020060.g4tx"
+hair = "#262E51"
+face = "#ECD3C3"
+iris = "#7B76B6"
+skin = "#ECD3C3"

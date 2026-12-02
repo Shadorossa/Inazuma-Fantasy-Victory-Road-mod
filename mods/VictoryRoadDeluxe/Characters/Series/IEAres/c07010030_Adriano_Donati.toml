@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010030"  # Adriano Donati
+id = "adriano_donati"  # Adriano Donati
 birthday = { month = 9, day = 24 }
-moves = [
-  { move = 0xA3CBF493, level = 13 },                        # Fire Lemonade
-  { move = 0x35E70F22, level = 20 },                        # Grenade Shot
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0x427719AC, level = 30 },                        # Gale Dash
-]
+
+[edit.moves]
+whs02850 = 13  # Fire Lemonade
+whs00070 = 20  # Grenade Shot
+whs00270 = 30  # Utter Gutsiness Bat
+who00270 = 30  # Gale Dash
 
 [[edit.cards]]
-id = 0x5CD3B12A  # FW/MF · fire
+id = "c07010030"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Limonada explosiva[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]爆発レモネード[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]爆炸柠檬水[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]爆炸檸檬水[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010030"
+head = "_face/07_ARES/c07010030/c07010030.g4tx"
+hair = "#6C658F"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

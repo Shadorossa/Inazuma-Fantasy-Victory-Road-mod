@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010500"  # Austin Tayssus
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x261BDCA8, level = 25 },                        # Moonsault
-  { move = 0xAC6D8A70, level = 36 },                        # Rainbow Arc
-  { move = 0xDCF43422, level = 47 },                        # Aurora Dribble
-]
+id = "austin_tayssus"  # Austin Tayssus
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+who00230 = 25  # Moonsault
+whs00490 = 36  # Rainbow Arc
+who00290 = 47  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x12E51538  # MF/FW · forest
+id = "c01010500"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 282, technique = 300, pressure = 153, physical = 185, intelligence = 221, agility = 157, freedom = 366 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Conexão medida[C]\\nControlo [CPASSIVE01]+3%[C] p
 description.ja = "[CPASSIVE01]計算された連携[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]从容连线[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]從容連線[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010500"
+head = "_face/01_IE1/c01010500/c01010500.g4tx"
+hair = "#77924B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

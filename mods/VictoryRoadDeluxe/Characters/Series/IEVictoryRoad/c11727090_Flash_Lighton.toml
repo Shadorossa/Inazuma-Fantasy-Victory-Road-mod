@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727090"  # Flash Lighton
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "flash_lighton"  # Flash Lighton
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who01060 = 20  # Easy Breezy Kid
+who00220 = 30  # Dash Storm
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xCE341ED5  # MF/DF · wind
+id = "c11727090"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lampejo Veloz[C]\\nPor cada colega «Velocista» e
 description.ja = "[CPASSIVE01]疾風の閃光[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]迅捷闪光[C]\\n场上每有1名「速度型」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]迅捷閃光[C]\\n場上每有1名「速度型」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727090"
+head = "_face/11_VICTORY/c11727090/c11727090.g4tx"
+hair = "#5C5694"
+face = "#B3705D"
+iris = "#B5523D"
+skin = "#B3705D"

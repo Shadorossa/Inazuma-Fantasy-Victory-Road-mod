@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025520"  # Will Ramin
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x2B343D01, level = 35 },                        # Cyclone
-  { move = 0x025FD09B, level = 39 },                        # Volcano Cut
-  { move = 0x3526A49C, level = 45 },                        # Road Roller
-]
+id = "will_ramin"  # Will Ramin
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+whd00070 = 35  # Cyclone
+whd00340 = 39  # Volcano Cut
+whd00460 = 45  # Road Roller
 
 [[edit.cards]]
-id = 0x6145E7C5  # DF/MF · fire
+id = "c02025520"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 116, control = 196, technique = 184, pressure = 224, physical = 262, intelligence = 248, agility = 205, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marcação em brasa[C]\\nAo ganhar um bloqueio: te
 description.ja = "[CPASSIVE01]真っ赤なマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]炽红盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]熾紅盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025520"
+head = "_face/02_IE2/c02025520/c02025520.g4tx"
+hair = "#58423C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035010"  # Jabhat Graffias
-moves = [
-  { move = 0x4B3099D5, level = 1 },                         # Stomper Stopper
-  { move = 0xEBD03938, level = 16 },                        # Utter Gutsiness Catch
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0x5B3151F0, level = 40 },                        # Nitro Slap
-]
+id = "jabhat_graffias"  # Jabhat Graffias
+
+[edit.moves]
+whk00990 = 1  # Stomper Stopper
+whk00250 = 16  # Utter Gutsiness Catch
+whk00500 = 38  # Dimensional Hand
+whk00580 = 40  # Nitro Slap
 
 [[edit.cards]]
-id = 0x858C7B4E  # GK/MF · forest
+id = "c06035010"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 186, technique = 208, pressure = 196, physical = 192, intelligence = 173, agility = 200, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião da floresta[C]\\nPor cada colega de Flor
 description.ja = "[CPASSIVE01]森の守護者[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林守护者[C]\\n场上每有1名林属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林守護者[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035010"
+head = "_face/06_GO3/c06035010/c06035010.g4tx"
+hair = "#69AF56"
+face = "#DCC251"
+iris = "#000000"
+skin = "#DCC251"

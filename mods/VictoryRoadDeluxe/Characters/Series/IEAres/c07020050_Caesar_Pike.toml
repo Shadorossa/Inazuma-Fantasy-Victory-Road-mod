@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020050"  # Caesar Pike
+id = "caesar_pike"  # Caesar Pike
 birthday = { month = 3, day = 15 }
-moves = [
-  { move = 0x0A02DF36, level = 13 },                        # Containment Field
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+
+[edit.moves]
+whd01490 = 13  # Containment Field
+whs01130 = 20  # Megalodon
+whd00810 = 30  # Pancake Defence
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x4D296C7C  # MF/DF · mountain
+id = "c07020050"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 251, technique = 248, pressure = 201, physical = 194, intelligence = 239, agility = 185, freedom = 301 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Campo de contenção[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]封じ込めフィールド[C]\\nピッチ上の[CPASSIVE01]星章学園[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]遏制力场[C]\\n场上每有1名[CPASSIVE01]星章[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]遏制力場[C]\\n場上每有1名[CPASSIVE01]星章[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020050"
+head = "_face/07_ARES/c07020050/c07020050.g4tx"
+hair = "#364042"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

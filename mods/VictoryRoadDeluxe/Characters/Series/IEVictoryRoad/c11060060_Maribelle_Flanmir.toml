@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060060"  # Maribelle Flanmir
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x613ABD43, level = 30 },                        # Dawnrise
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "maribelle_flanmir"  # Maribelle Flanmir
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00810 = 20  # Dance on Air
+whd00700 = 30  # Dawnrise
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x3CFEACDB  # MF/FW · wind
+id = "c11060060"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pétalas Antes do Pontapé Inicial[C]\\nNo início
 description.ja = "[CPASSIVE01]キックオフ前の花びら[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]开球前的花瓣[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]開球前的花瓣[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060060"
+head = "_face/11_VICTORY/c11060060/c11060060.g4tx"
+hair = "#CE694E"
+face = "#6F5C56"
+iris = "#348A91"
+skin = "#6E5C55"

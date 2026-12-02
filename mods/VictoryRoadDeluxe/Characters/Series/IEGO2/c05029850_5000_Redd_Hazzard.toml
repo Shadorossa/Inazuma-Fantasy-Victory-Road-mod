@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029850_5000"  # Redd Hazzard
-moves = [
-  { move = 0xFA40689A, level = 8 },                         # Solar Nexus
-  { move = 0xDA3FF6C9, level = 13 },                        # Criss-Cross
-  { move = 0xAE2B3429, level = 42 },                        # Atomic Flare
-  { move = 0xAE5C7145, level = 55 },                        # Fangtasmagoria
-]
+
+[edit.moves]
+whs02130 = 8  # Solar Nexus
+who00790 = 13  # Criss-Cross
+whs00790 = 42  # Atomic Flare
+whs02250 = 55  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0xCA847E78  # FW/MF · fire
+id = "c05029850_5000"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 308, control = 255, technique = 277, pressure = 163, physical = 192, intelligence = 197, agility = 174, freedom = 230 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029850_5000"
+head = "_face/05_GO2/c05029850/c05029850.g4tx"
+hair = "#AA2E53"
+face = "#DAC7A9"
+iris = "#CC5A8D"
+skin = "#DAC7A9"

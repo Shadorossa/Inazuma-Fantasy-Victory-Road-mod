@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001120"  # Ham Signalman
-moves = [
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x4F58F805, level = 22 },                        # Coil Turn
-  { move = 0x2FB941B3, level = 34 },                        # Stone Prison
-  { move = 0xB3BD79DA, level = 48 },                        # Patriot Shot
-]
+id = "ham_signalman"  # Ham Signalman
+
+[edit.moves]
+who00140 = 1  # Bewildered
+whd00030 = 22  # Coil Turn
+whd00670 = 34  # Stone Prison
+whs00180 = 48  # Patriot Shot
 
 [[edit.cards]]
-id = 0xA20691B3  # MF/DF · wind
+id = "c01001120"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 252, technique = 254, pressure = 176, physical = 161, intelligence = 213, agility = 176, freedom = 267 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Sinal em bobina[C]\\nPoder de [CR]Mil Voltas[C] [C
 description.ja = "[CPASSIVE01]コイルの信号[C]\\nチーム全員の[CR]コイルターン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]线圈信号[C]\\n全队[CR]回旋防御[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]線圈信號[C]\\n全隊[CR]迴旋防禦[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001120"
+head = "_face/01_IE1/c01001120/c01001120.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

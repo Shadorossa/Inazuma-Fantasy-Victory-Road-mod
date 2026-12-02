@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11040040"  # Eamon Cattrall
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0xDBFD9CFE, level = 30 },                        # Big Ball Trick
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00630 = 20  # Ultra Moon
+who00690 = 30  # Big Ball Trick
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x74089D39  # MF/FW · forest
+id = "c11040040"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chute Fantasma[C]\\nQuando um colega «Místico» 
 description.ja = "[CPASSIVE01]ファントムショット[C]\\n「神秘」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]幽灵射门[C]\\n「神秘」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]幽靈射門[C]\\n「神秘」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040040"
+head = "_face/11_VICTORY/c11040040/c11040040.g4tx"
+hair = "#505A4E"
+face = "#E6C399"
+iris = "#C5AF5A"
+skin = "#E6C399"

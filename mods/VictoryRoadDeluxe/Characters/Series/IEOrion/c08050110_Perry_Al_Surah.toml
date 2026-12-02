@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050110"  # Perry Al-Surah
+id = "perry_al_surah"  # Perry Al-Surah
 birthday = { month = 8, day = 30 }
-moves = [
-  { move = 0x457EB170, level = 13 },                        # Pyrokinetic
-  { move = 0xB813E775, level = 20 },                        # Flaming Firebird
-  { move = 0x12DB8440, level = 30 },                        # Red Hot Shower
-  { move = 0xAE2B3429, level = 38 },                        # Atomic Flare
-]
+
+[edit.moves]
+who00670 = 13  # Pyrokinetic
+whs03190 = 20  # Flaming Firebird
+whd01580 = 30  # Red Hot Shower
+whs00790 = 38  # Atomic Flare
 
 [[edit.cards]]
-id = 0x6CEF6FB6  # FW/DF · fire
+id = "c08050110"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 373, control = 236, technique = 219, pressure = 176, physical = 162, intelligence = 189, agility = 173, freedom = 234 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Mente em chamas[C]\\nPoder de [CR]Brilho Atômico[
 description.ja = "[CPASSIVE01]燃える心[C]\\n火属性のFWの味方全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]燃烧之心[C]\\n所有火属性的前锋的队友的[CR]原子风暴[C]的威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]燃燒之心[C]\\n所有火屬性的前鋒的隊友的[CR]原子風暴[C]的威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050110"
+head = "_face/08_ORION/c08050110/c08050110.g4tx"
+hair = "#DF8684"
+face = "#BA835A"
+iris = "#0073BA"
+skin = "#BA835A"

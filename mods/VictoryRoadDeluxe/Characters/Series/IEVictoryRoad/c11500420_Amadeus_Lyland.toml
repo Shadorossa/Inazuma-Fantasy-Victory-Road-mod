@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500420"  # Amadeus Lyland
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x4AD6453E, level = 20 },                        # Back Tornado
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x95823331, level = 30 },                        # The Tube
-]
+id = "amadeus_lyland"  # Amadeus Lyland
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whs00320 = 20  # Back Tornado
+who00200 = 30  # Heaven's Time
+whs01160 = 30  # The Tube
 
 [[edit.cards]]
-id = 0x8016A510  # FW/MF · wind
+id = "c11500420"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Crista do tubo[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]チューブの頂[C]\\nピッチ上の[CPASSIVE01]サーフィン部[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]浪管之巅[C]\\n场上每有1名[CPASSIVE01]冲浪社[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]浪管之巔[C]\\n場上每有1名[CPASSIVE01]衝浪社[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500420"
+head = "_face/11_VICTORY/c11500420/c11500420.g4tx"
+hair = "#D19A41"
+face = "#FDC0A1"
+iris = "#45351C"
+skin = "#FCC0A1"

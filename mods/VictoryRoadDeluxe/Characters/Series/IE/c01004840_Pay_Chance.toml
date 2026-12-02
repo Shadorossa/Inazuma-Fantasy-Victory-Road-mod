@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004840"  # Pay Chance
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
-  { move = 0x5E7E4775, level = 40 },                        # Table-Turner
-  { move = 0x5B3151F0, level = 46 },                        # Nitro Slap
-]
+id = "pay_chance"  # Pay Chance
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00110 = 14  # Toughness Block
+whk00280 = 40  # Table-Turner
+whk00580 = 46  # Nitro Slap
 
 [[edit.cards]]
-id = 0xCC53FD88  # GK/DF · fire
+id = "c01004840"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda intransponível[C]\\nPor cada colega «Mura
 description.ja = "[CPASSIVE01]越えられぬ守り[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]难越守卫[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]難越守衛[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004840"
+head = "_face/01_IE1/c01004840/c01004840.g4tx"
+hair = "#77924B"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

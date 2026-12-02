@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005360"  # Odo Cologne
-moves = [
-  { move = 0x3D4653B0, level = 8 },                         # Poison Fog
-  { move = 0x09BBF3D9, level = 20 },                        # Dark Whirlwind
-  { move = 0xB5B7108F, level = 32 },                        # Shadow Stitch
-  { move = 0x31ABD82E, level = 50 },                        # Circus Block
-]
+id = "odo_cologne"  # Odo Cologne
+
+[edit.moves]
+who00120 = 8  # Poison Fog
+who00400 = 20  # Dark Whirlwind
+whd00090 = 32  # Shadow Stitch
+whd00260 = 50  # Circus Block
 
 [[edit.cards]]
-id = 0x4A8C178E  # MF/DF · wind
+id = "c01005360"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 252, technique = 239, pressure = 207, physical = 154, intelligence = 223, agility = 192, freedom = 393 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Intuição astuta[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]狡猾な直感[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]狡黠直觉[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]狡黠直覺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005360"
+head = "_face/01_IE1/c01005360/c01005360.g4tx"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

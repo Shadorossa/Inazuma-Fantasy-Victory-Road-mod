@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028260"  # Rayce Sprinton
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x0455B9CE, level = 24 },                        # Run Ball Run
-  { move = 0x6B1CF436, level = 35 },                        # Bewildered
-  { move = 0x427719AC, level = 48 },                        # Gale Dash
-]
+id = "rayce_sprinton"  # Rayce Sprinton
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whs00250 = 24  # Run Ball Run
+who00140 = 35  # Bewildered
+who00270 = 48  # Gale Dash
 
 [[edit.cards]]
-id = 0xF20CEC99  # MF/FW · wind
+id = "c02028260"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 278, technique = 289, pressure = 161, physical = 182, intelligence = 220, agility = 162, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento de vendaval[C]\\nPor cada colega de Ve
 description.ja = "[CPASSIVE01]疾風のリレー[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]狂风接力[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]狂風接力[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028260"
+head = "_face/02_IE2/c02028260/c02028260.g4tx"
+hair = "#C96504"
+face = "#D6A05A"
+iris = "#060403"
+skin = "#D6A05A"

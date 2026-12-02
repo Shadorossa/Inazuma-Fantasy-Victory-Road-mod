@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009080"  # Reagan Boneman
-moves = [
-  { move = 0x259F08C6, level = 5 },                         # Whirlwind Twister
-  { move = 0x0F703132, level = 13 },                        # Black Magic
-  { move = 0xACAC21CE, level = 26 },                        # Fake Ball
-  { move = 0x2296A01A, level = 63 },                        # Southern Cross
-]
+id = "reagan_boneman"  # Reagan Boneman
+
+[edit.moves]
+who00030 = 5  # Whirlwind Twister
+who00100 = 13  # Black Magic
+whd00080 = 26  # Fake Ball
+who00430 = 63  # Southern Cross
 
 [[edit.cards]]
-id = 0x9C9F3BE1  # MF/DF · forest
+id = "c01009080"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 238, technique = 230, pressure = 211, physical = 185, intelligence = 225, agility = 186, freedom = 325 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orgulho teimoso[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]意地っ張りな誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009080"
+head = "_face/01_IE1/c01009080/c01009080.g4tx"
+hair = "#827485"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

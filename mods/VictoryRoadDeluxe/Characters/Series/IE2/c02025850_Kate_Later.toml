@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025850"  # Kate Later
-moves = [
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0x3EC287DE, level = 24 },                        # Bubble Gum
-  { move = 0x4D1E465C, level = 34 },                        # Fake Bomber
-  { move = 0x7DAF3139, level = 48 },                        # Emperor Penguin No. 2
-]
+id = "kate_later"  # Kate Later
+
+[edit.moves]
+whs00620 = 1  # Bed of Roses
+who00320 = 24  # Bubble Gum
+whd00330 = 34  # Fake Bomber
+whs00400 = 48  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x26DCE251  # DF/FW · fire
+id = "c02025850"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 227, technique = 238, pressure = 157, physical = 252, intelligence = 250, agility = 171, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção do lume[C]\\nPor cada colega com uma s
 description.ja = "[CPASSIVE01]炉火の封じ込め[C]\\nピッチ上の[CPASSIVE01]皇帝ペンギン[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炉火遏制[C]\\n场上每有1名持有[CPASSIVE01]皇帝企鹅[C]系技能的队友：\\n[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]爐火遏制[C]\\n場上每有1名持有[CPASSIVE01]皇帝企鵝[C]系技能的隊友：\\n[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025850"
+head = "_face/02_IE2/c02025850/c02025850.g4tx"
+hair = "#FFCEB2"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

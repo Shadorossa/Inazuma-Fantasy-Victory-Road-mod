@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026470"  # Robyn Weaver
-moves = [
-  { move = 0xC13F00CC, level = 12 },                        # Flower Power
-  { move = 0x4523C86D, level = 16 },                        # Killer Blade
-  { move = 0x88B554E0, level = 38 },                        # Galatyn
-  { move = 0xF2CB0879, level = 55 },                        # Mugen the Hand
-]
+id = "robyn_weaver"  # Robyn Weaver
 VRFW.MoveGrades = [
   { Move = 0xC13F00CC, Grade = 2 },                         # Flower Power
 ]
 
+[edit.moves]
+whk00360 = 12  # Flower Power
+whk00190 = 16  # Killer Blade
+whk00610 = 38  # Galatyn
+whk00240 = 55  # Mugen the Hand
+
 [[edit.cards]]
-id = 0x0F45D659  # GK/MF · mountain
+id = "c02026470"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Vedação do glaciar[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]氷河の柵[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]冰川围栏[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]冰川圍欄[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026470"
+head = "_face/02_IE2/c02026470/c02026470.g4tx"
+hair = "#EFA021"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

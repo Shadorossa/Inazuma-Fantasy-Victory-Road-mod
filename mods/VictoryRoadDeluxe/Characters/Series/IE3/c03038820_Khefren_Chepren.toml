@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038820"  # Khefren Chepren
-moves = [
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0xEE3E059F, level = 38 },                        # Celestial Smash
-  { move = 0x79E3E635, level = 60 },                        # Racing Flame
-]
+id = "khefren_chepren"  # Khefren Chepren
+
+[edit.moves]
+whd00230 = 20  # Shooting Star
+whs00270 = 30  # Utter Gutsiness Bat
+whs01430 = 38  # Celestial Smash
+whd00610 = 60  # Racing Flame
 
 [[edit.cards]]
-id = 0x00E08E4F  # FW/DF · fire
+id = "c03038820"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 247, technique = 216, pressure = 196, physical = 169, intelligence = 200, agility = 193, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Descarga do fogo[C]\\nCom um colega «Capitão» e
 description.ja = "[CPASSIVE01]炎の放電[C]\\n「キャプテン」の味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之放电[C]\\n场上有「队长」的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之放電[C]\\n場上有「隊長」的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038820"
+head = "_face/03_IE3/c03038820/c03038820.g4tx"
+hair = "#D7BF4D"
+face = "#B17843"
+iris = ""
+skin = "#B47641"

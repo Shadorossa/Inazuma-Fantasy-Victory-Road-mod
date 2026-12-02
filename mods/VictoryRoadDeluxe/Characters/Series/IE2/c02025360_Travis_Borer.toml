@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025360"  # Travis Borer
-moves = [
-  { move = 0x65B7C1F1, level = 11 },                        # Sumo Stomp
-  { move = 0x41F3CDC2, level = 19 },                        # Scorching Tackle
-  { move = 0x2FB941B3, level = 35 },                        # Stone Prison
-  { move = 0x427719AC, level = 39 },                        # Gale Dash
-]
+id = "travis_borer"  # Travis Borer
+
+[edit.moves]
+whd00100 = 11  # Sumo Stomp
+who00070 = 19  # Scorching Tackle
+whd00670 = 35  # Stone Prison
+who00270 = 39  # Gale Dash
 
 [[edit.cards]]
-id = 0x01A45E73  # MF/DF · wind
+id = "c02025360"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 259, technique = 274, pressure = 217, physical = 181, intelligence = 258, agility = 196, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso do nortada[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]北風の拍子[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]北风节拍[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]北風節拍[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025360"
+head = "_face/02_IE2/c02025360/c02025360.g4tx"
+hair = "#787155"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032860"  # Theodor Ulrich
-moves = [
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0x8C990270, level = 1 },                         # Gunshot
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x52CEB5F6, level = 52 },                        # Iron Wall
-]
+id = "theodor_ulrich"  # Theodor Ulrich
+
+[edit.moves]
+who00070 = 1  # Scorching Tackle
+whs01170 = 1  # Gunshot
+whd00670 = 20  # Stone Prison
+whd00620 = 52  # Iron Wall
 
 [[edit.cards]]
-id = 0x0B31AB2F  # MF/DF · mountain
+id = "c03032860"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 250, technique = 261, pressure = 188, physical = 197, intelligence = 231, agility = 213, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Parede de ferro[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]鉄壁[C]\\n[CPASSIVE01]ブロッケンボーグ[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]铁壁[C]\\n所有[CPASSIVE01]布罗肯堡[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鐵壁[C]\\n所有[CPASSIVE01]布洛肯要塞[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032860"
+head = "_face/03_IE3/c03032860/c03032860.g4tx"
+hair = "#7B6947"
+face = "#F1B67B"
+iris = "#019FBD"
+skin = "#F1B67A"

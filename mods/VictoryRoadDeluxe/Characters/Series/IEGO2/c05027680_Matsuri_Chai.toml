@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027680"  # Matsuri Chai
-moves = [
-  { move = 0xA9E3374B, level = 5 },                         # Cyclone Sprint
-  { move = 0x2C3D95DD, level = 23 },                        # Sleeping Dust
-  { move = 0x24E5068E, level = 35 },                        # Fractal Repeller
-  { move = 0x04941270, level = 49 },                        # Vac Attack
-]
+id = "matsuri_chai"  # Matsuri Chai
+
+[edit.moves]
+whd00780 = 5  # Cyclone Sprint
+whd00470 = 23  # Sleeping Dust
+whd00970 = 35  # Fractal Repeller
+whd00640 = 49  # Vac Attack
 
 [[edit.cards]]
-id = 0xF6424713  # DF/MF · mountain
+id = "c05027680"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jogo de cintura II[C]\\nPoder de [CPASSIVE01]dribl
 description.ja = "[CPASSIVE01]腰のフェイント II[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]腰部假动作 II[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]腰部假動作 II[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027680"
+head = "_face/05_GO2/c05027680/c05027680.g4tx"
+hair = "#525C53"
+face = "#F8C89A"
+iris = "#C67A22"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036660"  # Sue Accharin
-moves = [
-  { move = 0xD3A09353, level = 3 },                         # Hoopsie-Daisy
-  { move = 0xA23AEC88, level = 14 },                        # Copy Cut
-  { move = 0x6DD736DD, level = 26 },                        # Ribbon Shower
-  { move = 0x8B90AAAC, level = 42 },                        # Fortissimo
-]
+id = "sue_accharin"  # Sue Accharin
+
+[edit.moves]
+who01140 = 3  # Hoopsie-Daisy
+whd01250 = 14  # Copy Cut
+who00440 = 26  # Ribbon Shower
+whs01570 = 42  # Fortissimo
 
 [[edit.cards]]
-id = 0x8ECD1172  # DF/MF · mountain
+id = "c03036660"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do cume[C]\\nQuando um colega «Fera» gan
 description.ja = "[CPASSIVE01]頂の城壁[C]\\n「野獣」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]巅之城墙[C]\\n「野兽」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]巔之城牆[C]\\n「野獸」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036660"
+head = "_face/03_IE3/c03036660/c03036660.g4tx"
+hair = "#D1B257"
+face = "#FFE1B2"
+iris = "#35629E"
+skin = "#FFE1B2"

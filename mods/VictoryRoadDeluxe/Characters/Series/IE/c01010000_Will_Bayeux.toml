@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010000"  # Will Bayeux
-moves = [
-  { move = 0x4523C86D, level = 13 },                        # Killer Blade
-  { move = 0xA7157B91, level = 22 },                        # Power Shield
-  { move = 0x5C38F92C, level = 31 },                        # Mistral
-  { move = 0x922AB1CF, level = 32 },                        # Safety First
-]
+id = "will_bayeux"  # Will Bayeux
+
+[edit.moves]
+whk00190 = 13  # Killer Blade
+whk00020 = 22  # Power Shield
+whk00180 = 31  # Mistral
+whk00400 = 32  # Safety First
 
 [[edit.cards]]
-id = 0x142ED7D3  # GK/MF · mountain
+id = "c01010000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 209, technique = 194, pressure = 219, physical = 215, intelligence = 209, agility = 243, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Arranque decidido[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]決然たる始動[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]果断启动[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]果斷啟動[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010000"
+head = "_face/01_IE1/c01010000/c01010000.g4tx"
+hair = "#C97128"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

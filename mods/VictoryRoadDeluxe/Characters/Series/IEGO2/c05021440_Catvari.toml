@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021440"  # Catvari
-moves = [
-  { move = 0x93885A64, level = 1 },                         # Fire Drill
-  { move = 0x7D6E9A87, level = 19 },                        # The Wall
-  { move = 0xB8A509A7, level = 51 },                        # Asterocks
-  { move = 0x72BFA108, level = 52 },                        # Wall of Atlantis
-]
+id = "catvari"  # Catvari
+
+[edit.moves]
+whd01070 = 1  # Fire Drill
+whd00010 = 19  # The Wall
+whd01040 = 51  # Asterocks
+whd00910 = 52  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x7C1883AD  # DF/MF · mountain
+id = "c05021440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Quatro muros[C]\\nPor cada aliado de [CPASSIVE01]D
 description.ja = "[CPASSIVE01]四つの壁[C]\\nピッチ上の[CPASSIVE01]ザナーク・ドメイン[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]四面墙[C]\\n场上每有1名[CPASSIVE01]扎纳克领域[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]四面牆[C]\\n場上每有1名[CPASSIVE01]扎納克領域[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021440"
+head = "_face/05_GO2/c05021440/c05021440.g4tx"
+hair = "#495958"
+face = "#DBC6A9"
+iris = "#924438"
+skin = "#DBC6A9"

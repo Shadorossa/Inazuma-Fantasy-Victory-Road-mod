@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004780"  # Cole Coaker
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xC0FD6AFB, level = 12 },                        # Fireball Head
-  { move = 0x5DFA931B, level = 31 },                        # Triple Defence
-  { move = 0x5FBC2D42, level = 60 },                        # Triple God Hand
-]
+id = "cole_coaker"  # Cole Coaker
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00260 = 12  # Fireball Head
+whk00080 = 31  # Triple Defence
+whk00380 = 60  # Triple God Hand
 
 [[edit.cards]]
-id = 0x6BBAF5B9  # GK/DF · forest
+id = "c01004780"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça segura[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]確実な鎧[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥铠甲[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥鎧甲[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004780"
+head = "_face/01_IE1/c01004780/c01004780.g4tx"
+hair = "#605E2E"
+face = "#E7B06F"
+iris = "#69948F"
+skin = "#E7B06F"

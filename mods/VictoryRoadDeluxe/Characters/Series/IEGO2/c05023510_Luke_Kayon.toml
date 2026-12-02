@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023510"  # Luke Kayon
 moves = [
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0xC513565C, level = 51 },                        # Doom Spear
-  { move = 0x02E93E49, level = 71 },                        # Werewolf Howl
+  { move = "whs01580", level = 1 },                         # Doom Dive Drive
+  { move = "who00840", level = 20 },                        # Rising Dragon
+  { move = "whs01400", level = 51 },                        # Doom Spear
+  { move = "whs02290", level = 71 },                        # Werewolf Howl
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x13077546, level = 43 },                        # wks00860
+  { move = "wks00860", level = 43 },                        # wks00860
 ]
 
 [[edit.cards]]
-id = 0xAAA4D554  # FW/MF · mountain
+id = "c05023510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 347, control = 259, technique = 288, pressure = 216, physical = 169, intelligence = 242, agility = 171, freedom = 247 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Lança da noite[C]\\nNo meio-campo adversário: po
 description.ja = "[CPASSIVE01]夜の槍[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]夜之枪[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]夜之槍[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023510"
+head = "_face/05_GO2/c05023510/c05023510.g4tx"
+hair = "#FFEDD5"
+face = "#DAC7A9"
+iris = "#5B54BC"
+skin = "#DAC7A9"

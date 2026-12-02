@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180010"  # Talim Muskel
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0xF626F557, level = 38 },                        # Electric Impedance
-]
+id = "talim_muskel"  # Talim Muskel
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who00080 = 20  # Zigzag Spark
+whd00850 = 30  # Jumbo Sandwich
+whd01130 = 38  # Electric Impedance
 
 [[edit.cards]]
-id = 0x07D357D8  # DF/GK · wind
+id = "c11180010"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 180, technique = 176, pressure = 231, physical = 275, intelligence = 247, agility = 203, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Firewall Humano[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]人間ファイアウォール[C]\\nピッチ上の[CPASSIVE01]英愛学園[C]の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]人肉防火墙[C]\\n场上每有1名[CPASSIVE01]英爱学园[C]的队友：对方全队技术[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]人肉防火牆[C]\\n場上每有1名[CPASSIVE01]英愛學園[C]的隊友：對方全隊技術[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180010"
+head = "_face/11_VICTORY/c11180010/c11180010.g4tx"
+hair = "#2DA28F"
+face = "#F1B787"
+iris = "#225CB5"
+skin = "#F1B787"

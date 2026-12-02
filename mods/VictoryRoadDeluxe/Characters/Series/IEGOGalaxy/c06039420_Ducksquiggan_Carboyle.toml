@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039420"  # Ducksquiggan Carboyle
-moves = [
-  { move = 0x64CDCFB9, level = 13 },                        # Rising Dragon
-  { move = 0x56FBAD3B, level = 19 },                        # Seal Matrix
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xAC91D94F, level = 50 },                        # Major Miner
-]
+id = "ducksquiggan_carboyle"  # Ducksquiggan Carboyle
+
+[edit.moves]
+who00840 = 13  # Rising Dragon
+who00860 = 19  # Seal Matrix
+who00810 = 20  # Dance on Air
+who01210 = 50  # Major Miner
 
 [[edit.cards]]
-id = 0xE37E3FE9  # MF/DF · mountain
+id = "c06039420"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039420"
+head = "_face/06_GO3/c06039420/c06039420.g4tx"
+hair = "#D7295C"
+face = "#D9D9D9"
+iris = "#715E60"
+skin = "#9DA2A8"

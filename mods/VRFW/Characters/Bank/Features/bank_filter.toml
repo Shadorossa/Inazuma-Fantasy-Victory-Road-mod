@@ -1,0 +1,32 @@
+type = "VRFW.Game.Code"
+# Bank player filter (Scripts/bank_filter.lua, docs/framework/bank-set-grid.md): the bank grid shows one player's set
+# cards and the «+» card.
+schema = 2
+
+# 1 while a bank grid is filtered on one player
+[[VRFW.State]]
+key = "VRFW.bank_filter"
+
+# The bank list's sort, right after each build of its rows: the filtered list is written after it.
+[[VRFW.Hook]]
+name = "VRFW.BankFilterSort"
+game = "Card.BankListSort"
+kind = "function"
+arguments = ["ptr", "u32", "u8"]
+post_when = [{ state = "VRFW.bank_filter", equals = 1 }]
+
+# (charaStHdl, rows) -> true, or false and why: from the bank list's next build on, the list holds only that card, in
+# `rows` rows
+[[VRFW.Command]]
+name = "CMND_VRFW_BANK_FILTER_ON"
+handler = "BankFilter.On"
+
+# () -> the bank list is the game's again from its next build on
+[[VRFW.Command]]
+name = "CMND_VRFW_BANK_FILTER_OFF"
+handler = "BankFilter.Off"
+
+# () -> the card the bank list is filtered on; nil while none (or a build of the list no longer held him)
+[[VRFW.Command]]
+name = "CMND_VRFW_BANK_FILTER_HANDLE"
+handler = "BankFilter.Handle"

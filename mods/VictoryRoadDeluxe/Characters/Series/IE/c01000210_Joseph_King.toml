@@ -1,66 +1,51 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000210"  # Joseph King
 birthday = { month = 4, day = 14 }
 
 [[edit.cards]]
-id = 0x33D11B4C  # GK/MF · fire
-moves = [
-    { move = 0xA7157B91, level = 1 },                       # Power Shield
-    { move = 0xBD8A9EBE, level = 1 },                       # Infinite Wall
-    { move = 0x8E7E960B, level = 10 },                      # Drill Smasher
-    { move = 0xA6D711A6, level = 26 },                      # Full Power Shield
-  ]
+id = "c01000210"  # GK/MF · fire
 VRFW.MoveGrades = [
-  { Move = 0xBD8A9EBE, Grade = 2 },                         # Infinite Wall
+  { Move = "whk00230", Grade = 2 },                         # Infinite Wall
 ]
 growth = "normal"
 stats = { kick = 180, control = 197, technique = 196, pressure = 242, physical = 255, intelligence = 216, agility = 265, freedom = 305 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x8D6920A8  # special card, list of card 0x33D11B4C
-moves = [
-    { move = 0xA7157B91, level = 1 },                       # Power Shield
-    { move = 0xBD8A9EBE, level = 1 },                       # Infinite Wall
-    { move = 0x8E7E960B, level = 10 },                      # Drill Smasher
-    { move = 0xA6D711A6, level = 26 },                      # Full Power Shield
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whk00020 = 1  # Power Shield
+whk00230 = 1  # Infinite Wall
+whk00310 = 10  # Drill Smasher
+whk00120 = 26  # Full Power Shield
 
 [[edit.cards]]
-id = 0xA4A1945A  # special card, list of card 0x33D11B4C
-moves = [
-    { move = 0xA7157B91, level = 1 },                       # Power Shield
-    { move = 0xBD8A9EBE, level = 1 },                       # Infinite Wall
-    { move = 0x8E7E960B, level = 10 },                      # Drill Smasher
-    { move = 0xA6D711A6, level = 26 },                      # Full Power Shield
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c01000210@hero7"  # special card, list of card 0x33D11B4C
+
+[edit.cards.moves]
+whk00020 = 1  # Power Shield
+whk00230 = 1  # Infinite Wall
+whk00310 = 10  # Drill Smasher
+whk00120 = 26  # Full Power Shield
 
 [[edit.cards]]
-id = 0xBF45FFF1  # special card, list of card 0x33D11B4C
-moves = [
-    { move = 0xA7157B91, level = 1 },                       # Power Shield
-    { move = 0xBD8A9EBE, level = 1 },                       # Infinite Wall
-    { move = 0x8E7E960B, level = 10 },                      # Drill Smasher
-    { move = 0xA6D711A6, level = 26 },                      # Full Power Shield
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c01000210@hero5"  # special card, list of card 0x33D11B4C
+
+[edit.cards.moves]
+whk00020 = 1  # Power Shield
+whk00230 = 1  # Infinite Wall
+whk00310 = 10  # Drill Smasher
+whk00120 = 26  # Full Power Shield
+
+[[edit.cards]]
+id = "c01000210@fabled"  # special card, list of card 0x33D11B4C
+
+[edit.cards.moves]
+whk00020 = 1  # Power Shield
+whk00230 = 1  # Infinite Wall
+whk00310 = 10  # Drill Smasher
+whk00120 = 26  # Full Power Shield
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -120,3 +105,15 @@ description.pt = "[CPASSIVE01]Rei dos guarda-redes[C]\\nO seu poder de [CPASSIVE
 description.ja = "[CPASSIVE01]キーパーの王[C]\\n自分の[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+25％[C]"
 description.zh_hans = "[CPASSIVE01]门将之王[C]\\n自身[CPASSIVE01]击球[C]威力[CPASSIVE01]+25%[C]"
 description.zh_hant = "[CPASSIVE01]門將之王[C]\\n自身[CPASSIVE01]擊球[C]威力[CPASSIVE01]+25%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000210"
+head = "_face/01_IE1/c01000210/c01000210.g4tx"
+hair = "#823C08"
+face = "#EAB685"
+iris = "#45575B"
+skin = "#EAB685"

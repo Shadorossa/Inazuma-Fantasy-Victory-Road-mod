@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013670"  # Devin Hornes
-moves = [
-  { move = 0xF6E75EE9, level = 10 },                        # Headbanger
-  { move = 0xA9E3374B, level = 21 },                        # Cyclone Sprint
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x7F15DC5F, level = 34 },                        # Desert Drift
-]
+id = "devin_hornes"  # Devin Hornes
+
+[edit.moves]
+whs01520 = 10  # Headbanger
+whd00780 = 21  # Cyclone Sprint
+who00670 = 22  # Pyrokinetic
+who01180 = 34  # Desert Drift
 
 [[edit.cards]]
-id = 0x1F6FBDEF  # DF/MF · mountain
+id = "c04013670"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013670"
+head = "_face/04_GO1/c04013670/c04013670.g4tx"
+hair = "#3D3932"
+face = "#DAC6A8"
+iris = "#65002D"
+skin = "#DAC6A8"

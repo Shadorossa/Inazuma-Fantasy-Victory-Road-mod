@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11130010"  # June Davidson
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0x05567847, level = 20 },                        # Runaway Train
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0xC324C788, level = 38 },                        # Blast Mine
-]
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whd00740 = 20  # Runaway Train
+whd00850 = 30  # Jumbo Sandwich
+who00780 = 38  # Blast Mine
 
 [[edit.cards]]
-id = 0x700366C9  # DF/GK · forest
+id = "c11130010"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 180, technique = 181, pressure = 232, physical = 273, intelligence = 248, agility = 204, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Um Beco, Uma Família[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]路地裏はひとつの家族[C]\\nピッチ上の[CPASSIVE01]路地裏バックキックス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]一条小巷，一家人[C]\\n场上每有1名[CPASSIVE01]后街狂徒[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]一條小巷，一家人[C]\\n場上每有1名[CPASSIVE01]後街爆踢隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130010"
+head = "_face/11_VICTORY/c11130010/c11130010.g4tx"
+hair = "#877C66"
+face = "#FFDCC9"
+iris = "#138786"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039190"  # Marigold Blossom
-moves = [
-  { move = 0xA3392D01, level = 12 },                        # Rainbow Bubble Burst
-  { move = 0xD3A09353, level = 23 },                        # Hoopsie-Daisy
-  { move = 0x54C4DCA3, level = 30 },                        # Butterfly Trance
-  { move = 0x86F5F6E8, level = 33 },                        # Cupid's Arrow
-]
+id = "marigold_blossom"  # Marigold Blossom
+
+[edit.moves]
+whs01740 = 12  # Rainbow Bubble Burst
+who01140 = 23  # Hoopsie-Daisy
+whs00730 = 30  # Butterfly Trance
+whs02060 = 33  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0x064124C9  # FW/MF · mountain
+id = "c06039190"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 209, technique = 213, pressure = 215, physical = 205, intelligence = 182, agility = 243, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Botão em flor[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]咲き誇るつぼみ[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]含苞待放[C]\\n场上每有1名山属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]含苞待放[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039190"
+head = "_face/06_GO3/c06039190/c06039190.g4tx"
+hair = "#987E71"
+face = "#F0CFB0"
+iris = "#5570B5"
+skin = "#F0CFB0"

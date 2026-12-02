@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025650"  # Clef Bassett
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x60397CCA, level = 19 },                        # Cross Drive
-  { move = 0xB5B7108F, level = 35 },                        # Shadow Stitch
-  { move = 0x142DBE2A, level = 42 },                        # Foul Offence
-]
+id = "clef_bassett"  # Clef Bassett
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00210 = 19  # Cross Drive
+whd00090 = 35  # Shadow Stitch
+who00210 = 42  # Foul Offence
 
 [[edit.cards]]
-id = 0x2C42CF5B  # MF/DF · fire
+id = "c02025650"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 266, technique = 274, pressure = 192, physical = 177, intelligence = 236, agility = 174, freedom = 289 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pulso em brasa[C]\\nPor cada colega de Fogo em cam
 description.ja = "[CPASSIVE01]真っ赤な鼓動[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽红脉动[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾紅脈動[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025650"
+head = "_face/02_IE2/c02025650/c02025650.g4tx"
+hair = "#7F5548"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

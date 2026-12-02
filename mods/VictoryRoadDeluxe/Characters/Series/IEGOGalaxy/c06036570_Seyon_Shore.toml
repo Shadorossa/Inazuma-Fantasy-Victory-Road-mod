@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036570"  # Seyon Shore
-moves = [
-  { move = 0xC636A810, level = 11 },                        # Combustion Catch
-  { move = 0xF400CA92, level = 20 },                        # Anchors Aweigh
-  { move = 0x2E1BAA18, level = 25 },                        # Crocodile Crush
-  { move = 0x04F493EC, level = 41 },                        # Dragon Rage Dunk
-]
+id = "seyon_shore"  # Seyon Shore
+
+[edit.moves]
+whk00760 = 11  # Combustion Catch
+whk00740 = 20  # Anchors Aweigh
+whk01200 = 25  # Crocodile Crush
+whk01330 = 41  # Dragon Rage Dunk
 
 [[edit.cards]]
-id = 0xC7A8B1CD  # GK/MF · wind
+id = "c06036570"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 208, technique = 224, pressure = 228, physical = 192, intelligence = 211, agility = 236, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036570"
+head = "_face/06_GO3/c06036570/c06036570.g4tx"
+hair = "#616266"
+face = "#9EA1A8"
+iris = "#045886"
+skin = "#9EA1A8"

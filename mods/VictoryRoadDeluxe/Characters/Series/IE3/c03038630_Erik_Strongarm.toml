@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038630"  # Erik Strongarm
-moves = [
-  { move = 0x94E17324, level = 18 },                        # Tornado Catch
-  { move = 0xC5B27C7E, level = 32 },                        # Storm Rider
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-  { move = 0x91AE65A1, level = 62 },                        # Giant Spider
-]
+id = "erik_strongarm"  # Erik Strongarm
+
+[edit.moves]
+whk00100 = 18  # Tornado Catch
+whk00560 = 32  # Storm Rider
+whk00440 = 38  # Fist of Justice
+whk00600 = 62  # Giant Spider
 
 [[edit.cards]]
-id = 0x13659204  # GK/DF · wind
+id = "c03038630"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Sortilégio do vento[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]風の魔術[C]\\nピッチ上の風属性の味方1人につき：\\n[CR]トルネードキャッチ[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之魔法[C]\\n场上每有1名风属性的队友：[CR]龙卷捕捉[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之魔法[C]\\n場上每有1名風屬性的隊友：[CR]龍捲捕捉[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038630"
+head = "_face/03_IE3/c03038630/c03038630.g4tx"
+hair = "#6A5773"
+face = "#FFE1B1"
+iris = "#5F5515"
+skin = "#FFE1B1"

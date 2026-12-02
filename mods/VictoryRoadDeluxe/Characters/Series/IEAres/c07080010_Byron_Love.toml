@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080010"  # Byron Love
 birthday = { month = 5, day = 17 }
-moves = [
-  { move = 0xDF7E6AE1, level = 13 },                        # God Alone Knows
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x1C8CE2B8, level = 30 },                        # God Knows
-  { move = 0x7577A26A, level = 38 },                        # God Break
-]
 celebrations = ["VictoryRoadDeluxe.cross_afuro"]
 celebration_auto = "VictoryRoadDeluxe.cross_afuro"
 
+[edit.moves]
+whs02900 = 13  # God Alone Knows
+who00200 = 20  # Heaven's Time
+whs00340 = 30  # God Knows
+whs00900 = 38  # God Break
+
 [[edit.cards]]
-id = 0x63F5B1D9  # MF/FW · forest
+id = "c07080010"  # MF/FW · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, freedom = 209 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Vontade do Olimpo[C]\\nPressão [CPASSIVE01]+4%[C]
 description.ja = "[CPASSIVE01]オリンポスの意志[C]\\n[CPASSIVE01]世宇子中[C]の味方全員のプレッシャー[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]奥林匹斯之志[C]\\n所有[CPASSIVE01]世宇子[C]的队友的压迫[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]奧林匹斯之志[C]\\n所有[CPASSIVE01]世宇子[C]的隊友的壓迫[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080010"
+head = "_face/07_ARES/c07080010/c07080010.g4tx"
+hair = "#CACB92"
+face = "#FEDECC"
+iris = "#C04B0F"
+skin = "#FDDFCD"

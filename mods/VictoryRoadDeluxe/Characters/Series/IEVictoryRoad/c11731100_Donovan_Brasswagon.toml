@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731100"  # Donovan Brasswagon
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x95823331, level = 30 },                        # The Tube
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "donovan_brasswagon"  # Donovan Brasswagon
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whs01160 = 30  # The Tube
+whd00070 = 30  # Cyclone
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x063FB9C7  # FW/DF · wind
+id = "c11731100"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Trompete de latão[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]真鍮のトランペット[C]\\n[CPASSIVE01]吹奏楽部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]黄铜小号[C]\\n所有[CPASSIVE01]管乐社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]黃銅小號[C]\\n所有[CPASSIVE01]管樂社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731100"
+head = "_face/11_VICTORY/c11731100/c11731100.g4tx"
+hair = "#DEB050"
+face = "#FEE0D6"
+iris = "#EDEB98"
+skin = "#FDE0D6"

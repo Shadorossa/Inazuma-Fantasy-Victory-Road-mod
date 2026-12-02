@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003340"  # Geert Vandevijf
-moves = [
-  { move = 0xDDCA0D2A, level = 18 },                        # Bouncing Bomb
-  { move = 0x65766A4F, level = 43 },                        # Meteor Blade
-  { move = 0xA3392D01, level = 49 },                        # Rainbow Bubble Burst
-  { move = 0x05124F07, level = 63 },                        # Fission and Fusion
-]
+id = "geert_vandevijf"  # Geert Vandevijf
+
+[edit.moves]
+whs01510 = 18  # Bouncing Bomb
+whs00510 = 43  # Meteor Blade
+whs01740 = 49  # Rainbow Bubble Burst
+whs01980 = 63  # Fission and Fusion
 
 [[edit.cards]]
-id = 0x0FE90577  # FW/MF · fire
+id = "c04003340"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 246, technique = 213, pressure = 162, physical = 186, intelligence = 167, agility = 154, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Meteoro de gelo[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]氷の流星[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冰之流星[C]\\n每个半场的最后三分之一：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冰之流星[C]\\n每個半場的最後三分之一：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003340"
+head = "_face/04_GO1/c04003340/c04003340.g4tx"
+hair = "#C9D3D5"
+face = "#F1B67C"
+iris = "#7EB0BB"
+skin = "#F1B67C"

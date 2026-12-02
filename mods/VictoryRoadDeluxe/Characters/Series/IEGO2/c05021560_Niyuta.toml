@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021560"  # Niyuta
-moves = [
-  { move = 0xC8760A18, level = 12 },                        # Falling Planet
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0x15138722, level = 22 },                        # Will-o'-the-Wisp Shot
-  { move = 0x1BF20F08, level = 30 },                        # Omega Assault
-]
+id = "niyuta"  # Niyuta
+
+[edit.moves]
+whs02110 = 12  # Falling Planet
+who00990 = 20  # Bungee Ball Burst
+whs01590 = 22  # Will-o'-the-Wisp Shot
+whs02280 = 30  # Omega Assault
 
 [[edit.cards]]
-id = 0x4FEC8B18  # FW/MF · forest
+id = "c05021560"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 230, technique = 228, pressure = 198, physical = 150, intelligence = 171, agility = 200, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Um milhão de penas[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]百万の羽根[C]\\n[CPASSIVE01]ザナーク・ドメイン[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]百万羽毛[C]\\n[CPASSIVE01]扎纳克领域[C]的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]百萬羽毛[C]\\n[CPASSIVE01]扎納克領域[C]的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021560"
+head = "_face/05_GO2/c05021560/c05021560.g4tx"
+hair = "#E3E1D4"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

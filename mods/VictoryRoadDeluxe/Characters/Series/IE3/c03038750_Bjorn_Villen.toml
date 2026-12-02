@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038750"  # Bjorn Villen
-moves = [
-  { move = 0x105C91A7, level = 1 },                         # Slingshot
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x332CCDC9, level = 26 },                        # Heel Kick
-  { move = 0x1F0836D6, level = 32 },                        # Comet Shot
-]
+id = "bjorn_villen"  # Bjorn Villen
+
+[edit.moves]
+whs01290 = 1  # Slingshot
+who00420 = 13  # Meteor Shower
+whs00570 = 26  # Heel Kick
+whs00140 = 32  # Comet Shot
 
 [[edit.cards]]
-id = 0x44FD5FB5  # FW/MF · fire
+id = "c03038750"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão de líder do fogo[C]\\nSe estiver a ganha
 description.ja = "[CPASSIVE01]炎の首位の圧力[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之领先压迫[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之領先壓迫[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038750"
+head = "_face/03_IE3/c03038750/c03038750.g4tx"
+hair = "#482D0F"
+face = "#C9966B"
+iris = "#D69C10"
+skin = "#C9966B"

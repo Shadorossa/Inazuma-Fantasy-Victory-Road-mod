@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027060"  # Lave Hato
-moves = [
-  { move = 0x0BFD4D80, level = 4 },                         # Grand Slam
-  { move = 0x2A4E3349, level = 19 },                        # Heart Beat
-  { move = 0x44BCDB47, level = 31 },                        # Pyroclastic
-  { move = 0x90CD25B4, level = 59 },                        # Supernatural Strike
-]
+id = "lave_hato"  # Lave Hato
+
+[edit.moves]
+who00700 = 4  # Grand Slam
+who00930 = 19  # Heart Beat
+who00770 = 31  # Pyroclastic
+whs01660 = 59  # Supernatural Strike
 
 [[edit.cards]]
-id = 0x6C4C162F  # MF/FW · fire
+id = "c05027060"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 216, technique = 247, pressure = 163, physical = 232, intelligence = 151, agility = 192, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orgulho ferido do cérebro[C]\\nSe estiver a perde
 description.ja = "[CPASSIVE01]頭脳の傷ついた誇り[C]\\nビハインド中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]智将受伤的自尊[C]\\n落后时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]智將受傷的自尊[C]\\n落後時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027060"
+head = "_face/05_GO2/c05027060/c05027060.g4tx"
+hair = "#3B4C5C"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77354"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090120"  # Quentin Rackner
 birthday = { month = 12, day = 9 }
-moves = [
-  { move = 0x79224D8B, level = 13 },                        # Freeze Shot
-  { move = 0x3C843987, level = 20 },                        # Flurry Dash
-  { move = 0xC7A9BB3A, level = 30 },                        # Whirlwind Cut
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+
+[edit.moves]
+whs00200 = 13  # Freeze Shot
+who00020 = 20  # Flurry Dash
+who00180 = 30  # Whirlwind Cut
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x747AA19D  # FW/MF · forest
+id = "c07090120"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 240, technique = 223, pressure = 207, physical = 207, intelligence = 212, agility = 190, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Pinguim do glaciar[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]氷河のペンギン[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]冰川企鹅[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]冰川企鵝[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090120"
+head = "_face/02_IE2/c02023310/c02023310.g4tx"
+hair = "#636C73"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

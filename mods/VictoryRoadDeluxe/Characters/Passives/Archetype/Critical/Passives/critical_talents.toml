@@ -2,6 +2,7 @@ type = "VRFW.Passive"
 read_order = "Critical"
 schema = 1
 # The critical talents of Inazuma Eleven GO Chrono Stone as passives (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 # «Lance crítico»: carried by the game's build 0 passive ps10052 / ps10053
 [[add]]
@@ -9,7 +10,30 @@ id = "critical_lance"
 blocks = ["own_critical_rate_plus_50"]
 carried_by = ["ps10052", "ps10053", "hps10053"]
 
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# «Lance crítico» (its skill_config value 150): his critical chance × 1.5
+[[add.embed.VRFW.CriticalRate]]
+id = "own_critical_rate_plus_50"
+percent = 50
+
 # «Gafe»: declared only, no passive carries it and no rival has it
 [[add]]
 id = "jinx"
 blocks = ["own_critical_power_plus_100", "own_not_critical_power_minus_50"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# «Gafe» (its skill_config value 200): his critical hits twice as strong
+[[add.embed.VRFW.CriticalPower]]
+id = "own_critical_power_plus_100"
+percent = 100
+
+# «Gafe»: his special moves that are not critical have half their power (a failed move of the 3DS games)
+[[add.embed.VRFW.CriticalMissPower]]
+id = "own_not_critical_power_minus_50"
+percent = -50

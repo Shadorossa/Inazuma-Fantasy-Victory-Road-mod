@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021850"  # Wun Ell
 moves = [
-  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
-  { move = 0xE35B59DB, level = 23 },                        # Twin Sun Smash
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xC41097D5, level = 56 },                        # Acrobotics
+  { move = "who01050", level = 12 },                        # In-Line Stampede
+  { move = "whs02120", level = 23 },                        # Twin Sun Smash
+  { move = "whd00430", level = 38 },                        # Body Shield
+  { move = "whd01110", level = 56 },                        # Acrobotics
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 20 },                        # wko00721
+  { move = "wko00721", level = 20 },                        # wko00721
 ]
 
 [[edit.cards]]
-id = 0x6C194B88  # MF/DF · forest
+id = "c05021850"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Sol gêmeo[C]\\nTécnica [CPASSIVE01]+5%[C] para c
 description.ja = "[CPASSIVE01]双子の太陽[C]\\n[CPASSIVE01]パーフェクト・カスケイド[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]双子太阳[C]\\n所有[CPASSIVE01]完美病毒[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]雙子太陽[C]\\n所有[CPASSIVE01]完美病毒[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021850"
+head = "_face/05_GO2/c05021850/c05021850.g4tx"
+hair = "#9BB463"
+face = "#F7E6CC"
+iris = "#B69582"
+skin = "#F7E6CC"

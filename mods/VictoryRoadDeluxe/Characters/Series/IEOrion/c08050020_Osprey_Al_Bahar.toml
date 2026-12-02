@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050020"  # Osprey Al-Bahar
-moves = [
-  { move = 0x72BFA108, level = 13 },                        # Wall of Atlantis
-  { move = 0x12DB8440, level = 20 },                        # Red Hot Shower
-  { move = 0x7CACF0B0, level = 30 },                        # Horn Train
-  { move = 0x029E7B25, level = 38 },                        # Gaia Break
-]
+id = "osprey_al_bahar"  # Osprey Al-Bahar
+
+[edit.moves]
+whd00910 = 13  # Wall of Atlantis
+whd01580 = 20  # Red Hot Shower
+whd00110 = 30  # Horn Train
+whs00750 = 38  # Gaia Break
 
 [[edit.cards]]
-id = 0x46005642  # DF/FW · mountain
+id = "c08050020"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 171, technique = 143, pressure = 227, physical = 234, intelligence = 230, agility = 208, freedom = 259 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Muralha das areias[C]\\nSe estiver empatado: poder
 description.ja = "[CPASSIVE01]砂の城壁[C]\\n同点時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]沙之城墙[C]\\n平局时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]沙之城牆[C]\\n平局時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050020"
+head = "_face/08_ORION/c08050020/c08050020.g4tx"
+hair = "#27242F"
+face = "#8D6E5C"
+iris = "#878787"
+skin = "#8D6D5C"

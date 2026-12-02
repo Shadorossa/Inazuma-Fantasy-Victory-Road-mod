@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100110"  # Mayen Harmet
-moves = [
-  { move = 0x5AF33BC7, level = 13 },                        # God Hand
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0x07D16DA0, level = 38 },                        # Inazuma-1
-]
+id = "mayen_harmet"  # Mayen Harmet
+
+[edit.moves]
+whk00480 = 13  # God Hand
+whk00150 = 20  # Rocket Kobushi
+whk00470 = 30  # Majin the Hand
+whs00050 = 38  # Inazuma-1
 
 [[edit.cards]]
-id = 0x3661762E  # GK/FW · forest
+id = "c11100110"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 203, technique = 171, pressure = 235, physical = 250, intelligence = 223, agility = 259, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mão do Feiticeiro[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]魔術師の手[C]\\nピッチ上の[CPASSIVE01]伐天・陽花戸中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]巫师之手[C]\\n场上每有1名[CPASSIVE01]伐天·阳花户中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]巫師之手[C]\\n場上每有1名[CPASSIVE01]伐天·陽花戶中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100110"
+head = "_face/11_VICTORY/c11100110/c11100110.g4tx"
+hair = "#DFE4E0"
+face = "#F2C5A6"
+iris = "#70D093"
+skin = "#F2C5A6"

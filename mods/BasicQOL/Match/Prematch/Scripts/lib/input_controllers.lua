@@ -1,5 +1,5 @@
 -- The game's input controllers in the order its input update walks them (highest priority first): which are on, which
--- the update heard this frame and which block the ones below them. Structs in Match/Prematch/prematch.toml; used by
+-- the update heard this frame and which block the ones below them. Structs in Match/Prematch/Patches/prematch.toml; used by
 -- cutin_skip.lua's press check (docs/mods/basicqol.md, B14).
 local input_controllers = {}
 

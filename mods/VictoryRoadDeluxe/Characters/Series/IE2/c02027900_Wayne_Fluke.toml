@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027900"  # Wayne Fluke
-moves = [
-  { move = 0xE854ED56, level = 16 },                        # Warp Space
-  { move = 0x5C38F92C, level = 28 },                        # Mistral
-  { move = 0x8FBCFC3C, level = 38 },                        # Blazing Knuckle
-  { move = 0x5B3151F0, level = 38 },                        # Nitro Slap
-]
+id = "wayne_fluke"  # Wayne Fluke
+
+[edit.moves]
+whk00050 = 16  # Warp Space
+whk00180 = 28  # Mistral
+whk00210 = 38  # Blazing Knuckle
+whk00580 = 38  # Nitro Slap
 
 [[edit.cards]]
-id = 0xF060B4A8  # GK/DF · mountain
+id = "c02027900"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 234, technique = 230, pressure = 198, physical = 201, intelligence = 221, agility = 216, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrolho do glaciar[C]\\nPor cada colega com uma s
 description.ja = "[CPASSIVE01]氷河の閂[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰川门闩[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰川門閂[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027900"
+head = "_face/02_IE2/c02027900/c02027900.g4tx"
+hair = "#4B4D5D"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

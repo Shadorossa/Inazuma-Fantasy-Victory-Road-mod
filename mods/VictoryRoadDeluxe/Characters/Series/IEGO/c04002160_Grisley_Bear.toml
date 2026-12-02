@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002160"  # Grisley Bear
-moves = [
-  { move = 0xE196F1D1, level = 1 },                         # Burning Bomb
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0xF6E75EE9, level = 18 },                        # Headbanger
-  { move = 0x44BCDB47, level = 56 },                        # Pyroclastic
-]
+
+[edit.moves]
+who01160 = 1  # Burning Bomb
+who00700 = 12  # Grand Slam
+whs01520 = 18  # Headbanger
+who00770 = 56  # Pyroclastic
 
 [[edit.cards]]
-id = 0x86E7D4FE  # FW/MF · fire
+id = "c04002160"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 331, control = 198, technique = 200, pressure = 216, physical = 240, intelligence = 135, agility = 140, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Urso das neves[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]雪の熊[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]雪熊[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雪熊[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002160"
+head = "_face/04_GO1/c04002160/c04002160.g4tx"
+hair = "#5D7A8C"
+face = "#DAC7A9"
+iris = "#B99A84"
+skin = "#DAC7A9"

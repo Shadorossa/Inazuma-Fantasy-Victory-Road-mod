@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008980"  # Glen Garry
-moves = [
-  { move = 0x79224D8B, level = 20 },                        # Freeze Shot
-  { move = 0x3D4653B0, level = 26 },                        # Poison Fog
-  { move = 0x43B5739B, level = 45 },                        # Lightning Bolt
-  { move = 0x46FA651E, level = 63 },                        # Water Veil
-]
+id = "glen_garry"  # Glen Garry
+
+[edit.moves]
+whs00200 = 20  # Freeze Shot
+who00120 = 26  # Poison Fog
+who00370 = 45  # Lightning Bolt
+who00470 = 63  # Water Veil
 
 [[edit.cards]]
-id = 0x2BF2670B  # MF/FW · wind
+id = "c01008980"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 269, technique = 236, pressure = 174, physical = 173, intelligence = 186, agility = 171, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Jogada sutil[C]\\nCom um colega da sua própria eq
 description.ja = "[CPASSIVE01]巧妙なプレー[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]微妙打法[C]\\n场上有同队的同属性的队友时：获得的气势[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]微妙打法[C]\\n場上有同隊的同屬性的隊友時：獲得的氣勢[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008980"
+head = "_face/01_IE1/c01008980/c01008980.g4tx"
+hair = "#898B42"
+face = "#E7B06F"
+iris = "#040404"
+skin = "#E7B06F"

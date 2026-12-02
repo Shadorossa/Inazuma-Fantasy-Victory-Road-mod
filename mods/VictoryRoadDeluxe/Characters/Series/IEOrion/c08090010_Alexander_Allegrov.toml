@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08090010"  # Alexander Allegrov
 birthday = { month = 6, day = 12 }
 
 [[edit.cards]]
-id = 0xA8DDE880  # MF/FW · wind
-moves = [
-    { move = 0x0C7FF30F, level = 13 },                      # Divine Drive
-    { move = 0x14A6A879, level = 20 },                      # Regal Eagle
-    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
-    { move = 0x261BDCA8, level = 38 },                      # Moonsault
-  ]
+id = "c08090010"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 294, control = 252, technique = 270, pressure = 185, physical = 163, intelligence = 243, agility = 171, freedom = 213 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x91C5F607  # special card, list of card 0xA8DDE880
-moves = [
-    { move = 0x0C7FF30F, level = 13 },                      # Divine Drive
-    { move = 0x14A6A879, level = 20 },                      # Regal Eagle
-    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
-    { move = 0x261BDCA8, level = 38 },                      # Moonsault
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs03040 = 13  # Divine Drive
+whs03150 = 20  # Regal Eagle
+who00950 = 30  # Tornado Tunnel
+who00230 = 38  # Moonsault
 
 [[edit.cards]]
-id = 0x1665D364  # special card, list of card 0xA8DDE880
-moves = [
-    { move = 0x0C7FF30F, level = 13 },                      # Divine Drive
-    { move = 0x14A6A879, level = 20 },                      # Regal Eagle
-    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
-    { move = 0x261BDCA8, level = 38 },                      # Moonsault
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08090010@hero7"  # special card, list of card 0xA8DDE880
+
+[edit.cards.moves]
+whs03040 = 13  # Divine Drive
+whs03150 = 20  # Regal Eagle
+who00950 = 30  # Tornado Tunnel
+who00230 = 38  # Moonsault
 
 [[edit.cards]]
-id = 0x24490C3D  # special card, list of card 0xA8DDE880
-moves = [
-    { move = 0x0C7FF30F, level = 13 },                      # Divine Drive
-    { move = 0x14A6A879, level = 20 },                      # Regal Eagle
-    { move = 0x7C1494CF, level = 30 },                      # Tornado Tunnel
-    { move = 0x261BDCA8, level = 38 },                      # Moonsault
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08090010@hero5"  # special card, list of card 0xA8DDE880
+
+[edit.cards.moves]
+whs03040 = 13  # Divine Drive
+whs03150 = 20  # Regal Eagle
+who00950 = 30  # Tornado Tunnel
+who00230 = 38  # Moonsault
+
+[[edit.cards]]
+id = "c08090010@fabled"  # special card, list of card 0xA8DDE880
+
+[edit.cards.moves]
+whs03040 = 13  # Divine Drive
+whs03150 = 20  # Regal Eagle
+who00950 = 30  # Tornado Tunnel
+who00230 = 38  # Moonsault
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -108,3 +93,15 @@ description.pt = "[CPASSIVE01]Águia da corte[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]宮廷の鷲[C]\\n[CPASSIVE01]パーフェクトスパーク[C]の味方のゴール時：\\n自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]宫廷之鹰[C]\\n[CPASSIVE01]完美火花[C]的队友进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]宮廷之鷹[C]\\n[CPASSIVE01]完美火花[C]的隊友進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090010"
+head = "_face/08_ORION/c08090010/c08090010.g4tx"
+hair = "#E5EBF7"
+face = "#FECAA2"
+iris = "#92EBF3"
+skin = "#FECAA2"

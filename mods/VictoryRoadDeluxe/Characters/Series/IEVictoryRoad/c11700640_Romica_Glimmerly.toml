@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700640"  # Romica Glimmerly
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xC5EF0563, level = 30 },                        # Three-Legged Rush
-  { move = 0xC8760A18, level = 38 },                        # Falling Planet
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "romica_glimmerly"  # Romica Glimmerly
+
+[edit.moves]
+who00140 = 13  # Bewildered
+who00280 = 30  # Three-Legged Rush
+whs02110 = 38  # Falling Planet
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x980077F3  # FW/MF · mountain
+id = "c11700640"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Regência do tabuleiro[C]\\nPor cada colega da sag
 description.ja = "[CPASSIVE01]盤上の統治[C]\\nピッチ上のAresシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]棋盘之治[C]\\n场上每有1名Ares系列的队友：技术[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]棋盤之治[C]\\n場上每有1名Ares系列的隊友：技術[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700640"
+head = "_face/11_VICTORY/c11700640/c11700640.g4tx"
+hair = "#E1CDD6"
+face = "#FEDACA"
+iris = "#A1696A"
+skin = "#FFDACA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060100"  # Victor Kind
-moves = [
-  { move = 0x520F1E48, level = 20 },                        # Psycho Shot
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0x4890FB67, level = 38 },                        # Twin Boost
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-]
+
+[edit.moves]
+whs00230 = 20  # Psycho Shot
+whd00140 = 30  # Defence Scan
+whs00020 = 38  # Twin Boost
+whs01690 = 38  # Dark Energy Star
 
 [[edit.cards]]
-id = 0xC41C54CE  # MF/FW · forest
+id = "c07060100"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Visor aceso[C]\\nTécnica [CPASSIVE01]+3%[C]\\npar
 description.ja = "[CPASSIVE01]光るバイザー[C]\\n[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]点亮的面罩[C]\\n所有持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]點亮的面罩[C]\\n所有持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060100"
+head = "_face/07_ARES/c07060100/c07060100.g4tx"
+hair = "#895F47"
+face = "#E6AF6E"
+iris = "#4F673E"
+skin = "#E6AF6E"

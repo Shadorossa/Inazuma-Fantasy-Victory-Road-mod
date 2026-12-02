@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029250"  # Sabrina Carow
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0xB5B7108F, level = 35 },                        # Shadow Stitch
-  { move = 0x2C3D95DD, level = 49 },                        # Sleeping Dust
-  { move = 0x34E4CEAB, level = 49 },                        # Barbarian Shield
-]
+id = "sabrina_carow"  # Sabrina Carow
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whd00090 = 35  # Shadow Stitch
+whd00470 = 49  # Sleeping Dust
+whd00560 = 49  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x619DD83F  # DF/MF · wind
+id = "c02029250"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 192, technique = 192, pressure = 212, physical = 250, intelligence = 255, agility = 192, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção de redemoinho[C]\\nPor cada colega com
 description.ja = "[CPASSIVE01]渦の封じ込め[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]漩涡遏制[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：\\n[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]漩渦遏制[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：\\n[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029250"
+head = "_face/02_IE2/c02029250/c02029250.g4tx"
+hair = "#9A5B7A"
+face = "#FFE1B1"
+iris = "#C12525"
+skin = "#FFE1B1"

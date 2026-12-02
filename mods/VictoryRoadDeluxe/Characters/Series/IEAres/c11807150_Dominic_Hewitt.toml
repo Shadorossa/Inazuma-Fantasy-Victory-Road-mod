@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807150"  # Dominic Hewitt
-moves = [
-  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x2EBA803A, level = 30 },                        # Dirt Ball
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-]
+id = "dominic_hewitt"  # Dominic Hewitt
+
+[edit.moves]
+whd01260 = 1  # Willy-Willy
+whs00750 = 13  # Gaia Break
+whs00360 = 30  # Dirt Ball
+whs02080 = 38  # Disaster Strike
 
 [[edit.cards]]
-id = 0xE8D5DA5B  # FW/GK · mountain
+id = "c11807150"  # FW/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 232, technique = 209, pressure = 204, physical = 192, intelligence = 194, agility = 197, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rutura de Gaia[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]ガイアブレイク[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]盖亚破碎[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蓋亞破碎[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807150"
+head = "_face/11_VICTORY/c11807150/c11807150.g4tx"
+hair = "#373D43"
+face = "#FDD1B5"
+iris = "#000000"
+skin = "#FDD1B5"

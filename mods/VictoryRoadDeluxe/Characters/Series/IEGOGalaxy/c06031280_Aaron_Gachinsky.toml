@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031280"  # Aaron Gachinsky
-moves = [
-  { move = 0xB58AE80E, level = 1 },                         # Silk Road
-  { move = 0xCF7FA2C4, level = 22 },                        # Gold Rush
-  { move = 0x457EB170, level = 34 },                        # Pyrokinetic
-  { move = 0x3663DB4C, level = 44 },                        # Utter Gutsiness Bat
-]
+id = "aaron_gachinsky"  # Aaron Gachinsky
+
+[edit.moves]
+who01200 = 1  # Silk Road
+whs02510 = 22  # Gold Rush
+who00670 = 34  # Pyrokinetic
+whs00270 = 44  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xD8A8833E  # MF/FW · fire
+id = "c06031280"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cacete de inverno[C]\\nAo ganhar um duelo: tensão
 description.ja = "[CPASSIVE01]冬の棍棒[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]寒冬棍棒[C]\\n赢得对决时：对方的气势[CPASSIVE01]-1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]寒冬棍棒[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031280"
+head = "_face/06_GO3/c06031280/c06031280.g4tx"
+hair = "#817F59"
+face = "#F1B67C"
+iris = "#905A98"
+skin = "#F1B67C"

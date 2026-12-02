@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014000"  # Shiv Allrie
-moves = [
-  { move = 0x6F918884, level = 20 },                        # Easy Breezy
-  { move = 0x39CB2F02, level = 30 },                        # Dragster
-  { move = 0x56FBAD3B, level = 49 },                        # Seal Matrix
-  { move = 0x3C843987, level = 58 },                        # Flurry Dash
-]
+id = "shiv_allrie"  # Shiv Allrie
+
+[edit.moves]
+who00740 = 20  # Easy Breezy
+who00720 = 30  # Dragster
+who00860 = 49  # Seal Matrix
+who00020 = 58  # Flurry Dash
 
 [[edit.cards]]
-id = 0xC9746F23  # MF/DF · mountain
+id = "c04014000"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocis
 description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014000"
+head = "_face/04_GO1/c04014000/c04014000.g4tx"
+hair = "#AAA073"
+face = "#F0CFB0"
+iris = "#8C6237"
+skin = "#F0CFB0"

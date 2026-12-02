@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026060"  # Kim Knotted
-moves = [
-  { move = 0x011AAF4B, level = 17 },                        # Gyro Head
-  { move = 0x27D9B69F, level = 24 },                        # Prima Donna
-  { move = 0x2B343D01, level = 35 },                        # Cyclone
-  { move = 0x5B6C28ED, level = 47 },                        # Invisible Fake
-]
+id = "kim_knotted"  # Kim Knotted
+
+[edit.moves]
+whs00550 = 17  # Gyro Head
+who00330 = 24  # Prima Donna
+whd00070 = 35  # Cyclone
+who00260 = 47  # Invisible Fake
 
 [[edit.cards]]
-id = 0x11574FC4  # MF/DF · wind
+id = "c02026060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso de altitude[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]高地の拍子[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]高地节拍[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]高地節拍[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026060"
+head = "_face/02_IE2/c02026060/c02026060.g4tx"
+hair = "#026362"
+face = "#ECB990"
+iris = "#6A3905"
+skin = "#ECB990"

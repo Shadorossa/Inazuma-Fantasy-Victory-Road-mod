@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005930"  # Hunter Glory
-moves = [
-  { move = 0x3D4653B0, level = 19 },                        # Poison Fog
-  { move = 0x55C71D2A, level = 24 },                        # About Face
-  { move = 0x09BBF3D9, level = 31 },                        # Dark Whirlwind
-  { move = 0x13D845C9, level = 40 },                        # Samba Strike
-]
+id = "hunter_glory"  # Hunter Glory
+
+[edit.moves]
+who00120 = 19  # Poison Fog
+whd00220 = 24  # About Face
+who00400 = 31  # Dark Whirlwind
+whs01090 = 40  # Samba Strike
 
 [[edit.cards]]
-id = 0x3A6C661D  # MF/DF · forest
+id = "c01005930"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Antecipação precisa[C]\\nCom a bola, no meio-cam
 description.ja = "[CPASSIVE01]正確な先読み[C]\\nボール保持中、敵陣：テクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精准预判[C]\\n持球时、在对方半场：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精準預判[C]\\n持球時、在對方半場：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005930"
+head = "_face/01_IE1/c01005930/c01005930.g4tx"
+hair = "#898B42"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

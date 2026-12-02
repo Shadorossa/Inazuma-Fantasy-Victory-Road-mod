@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008360"  # Benny Factor
-moves = [
-  { move = 0xD824318D, level = 8 },                         # Swan Dive
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 23 },                        # Wood Chopper
-  { move = 0xA01CD34D, level = 75 },                        # Temporal Wall
-]
+id = "benny_factor"  # Benny Factor
+
+[edit.moves]
+whk00370 = 8  # Swan Dive
+whk00190 = 10  # Killer Blade
+whk00130 = 23  # Wood Chopper
+whk00420 = 75  # Temporal Wall
 
 [[edit.cards]]
-id = 0xB8E6CF53  # GK/MF · fire
+id = "c01008360"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 208, technique = 189, pressure = 193, physical = 248, intelligence = 190, agility = 238, freedom = 339 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cerca inamovível de fogo[C]\\nQuando a sua equipa
 description.ja = "[CPASSIVE01]炎の不動の柵[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]火之不动栅栏[C]\\n己方进球时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]火之不動柵欄[C]\\n己方進球時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008360"
+head = "_face/01_IE1/c01008360/c01008360.g4tx"
+hair = "#938C70"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

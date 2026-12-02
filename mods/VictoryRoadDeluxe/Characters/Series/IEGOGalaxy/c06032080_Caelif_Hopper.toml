@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032080"  # Caelif Hopper
-moves = [
-  { move = 0xAB1367C0, level = 10 },                        # Giant Beanstalk
-  { move = 0xD1E62D0A, level = 22 },                        # Mushroom Hop
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xF5A22139, level = 37 },                        # Bindweed
-]
+id = "caelif_hopper"  # Caelif Hopper
+
+[edit.moves]
+whs02550 = 10  # Giant Beanstalk
+who01240 = 22  # Mushroom Hop
+who00220 = 30  # Dash Storm
+whd01330 = 37  # Bindweed
 
 [[edit.cards]]
-id = 0xC999F8BE  # MF/DF · wind
+id = "c06032080"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Salto de gafanhoto[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]バッタの跳躍[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]蚱蜢跳跃[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]蚱蜢跳躍[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032080"
+head = "_face/06_GO3/c06032080/c06032080.g4tx"
+hair = "#91B8B3"
+face = "#9DA2A8"
+iris = "#000000"
+skin = "#9DA2A8"

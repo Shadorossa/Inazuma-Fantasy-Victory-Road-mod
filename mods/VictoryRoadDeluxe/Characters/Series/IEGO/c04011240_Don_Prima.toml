@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011240"  # Don Prima
-moves = [
-  { move = 0x9B916289, level = 16 },                        # Jurassic Jaws
-  { move = 0xBBE07677, level = 30 },                        # Sidewinder
-  { move = 0xD4222DDC, level = 35 },                        # Kabuki Break
-  { move = 0xBA221C40, level = 48 },                        # Dragon's Tail
-]
+id = "don_prima"  # Don Prima
+
+[edit.moves]
+whs01960 = 16  # Jurassic Jaws
+whs01650 = 30  # Sidewinder
+whs02600 = 35  # Kabuki Break
+whs01750 = 48  # Dragon's Tail
 
 [[edit.cards]]
-id = 0x99428E7B  # DF/FW · mountain
+id = "c04011240"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011240"
+head = "_face/04_GO1/c04011240/c04011240.g4tx"
+hair = "#3D4551"
+face = "#F7E5CB"
+iris = "#BE3C42"
+skin = "#F7E5CB"

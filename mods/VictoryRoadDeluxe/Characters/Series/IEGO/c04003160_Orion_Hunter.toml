@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003160"  # Orion Hunter
-moves = [
-  { move = 0xA9E3374B, level = 27 },                        # Cyclone Sprint
-  { move = 0x00A10ABD, level = 55 },                        # Ball Lightning
-  { move = 0xC513565C, level = 57 },                        # Doom Spear
-  { move = 0x87BC8A8C, level = 58 },                        # Hydro Flow
-]
+id = "orion_hunter"  # Orion Hunter
+
+[edit.moves]
+whd00780 = 27  # Cyclone Sprint
+who00800 = 55  # Ball Lightning
+whs01400 = 57  # Doom Spear
+who01220 = 58  # Hydro Flow
 
 [[edit.cards]]
-id = 0x3E5BB39B  # MF/DF · wind
+id = "c04003160"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Caçador de constelações[C]\\nPor cada colega da
 description.ja = "[CPASSIVE01]星座の狩人[C]\\nピッチ上の同じシリーズの味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星座猎人[C]\\n场上每有1名同系列的队友：移动速度[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]星座獵人[C]\\n場上每有1名同系列的隊友：移動速度[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003160"
+head = "_face/04_GO1/c04003160/c04003160.g4tx"
+hair = "#C7BFB2"
+face = "#FFC792"
+iris = "#36C4C6"
+skin = "#FFC792"

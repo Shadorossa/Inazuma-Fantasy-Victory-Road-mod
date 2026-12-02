@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026790"  # Isami Kondo
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0xC324C788, level = 22 },                        # Blast Mine
-  { move = 0xC41097D5, level = 66 },                        # Acrobotics
-]
+id = "isami_kondo"  # Isami Kondo
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whd00850 = 13  # Jumbo Sandwich
+who00780 = 22  # Blast Mine
+whd01110 = 66  # Acrobotics
 
 [[edit.cards]]
-id = 0x56277B00  # DF/MF · mountain
+id = "c05026790"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 193, technique = 123, pressure = 282, physical = 279, intelligence = 328, agility = 182, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lealdade do Shinsengumi[C]\\nNo meio-campo advers�
 description.ja = "[CPASSIVE01]新選組の忠義[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新选组之忠[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新選組之忠[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026790"
+head = "_face/05_GO2/c05026790/c05026790.g4tx"
+hair = "#3E3F41"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

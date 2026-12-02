@@ -1,29 +1,25 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "raika_shinohara_cross"  # Raika Shinohara (Cross)
-base = "c11010060"
+template = "c11010060"
 order = 90
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x68D1EFD4  # crc32("c90000460")
-name = "c90000460"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010060 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010060 (the team of origin)
 
 [add.new_model]
-id = 0xA6AAD416  # crc32("c90000460_model")
-from = 0xBE0D18F8  # model of c11010060
+from = "c11010060"  # model of c11010060
 order = 98
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000460/c90000460.g4md"
 
 [[add.cards]]
-id = 0x9837DE97  # crc32("c90000460_card")
-from = 0x8EDE70CB  # Raika Shinohara's first card (c11010060)
+from = "c11010060"  # Raika Shinohara's first card (c11010060)
 order = 95
 element = "fire"
 position = "fw"
@@ -32,3 +28,17 @@ growth_pattern = 0
 
 [add.recruit]
 beside = "c11010060"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000460"  # raika_shinohara_cross
+id = "0x68D1EFD4"
+head = "_face/90_CROSS/c90000460/c90000460.g4tx"
+hair = "#FF7472"
+face = "#FFDBC9"
+iris = "#71383B"
+skin = "#FFDBC9"
+zones = { face = "c90000460_face.png", hair = "c90000460_hair.png" }

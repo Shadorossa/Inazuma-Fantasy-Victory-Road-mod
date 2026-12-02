@@ -1,0 +1,10 @@
+type = "VRFW.Shop.Lock"
+# The cheat row «Unlock all in shops» (options.toml unlock_all_shop, owner 2026-12-02): while it is on, every row of every
+# shop can be bought, whatever it waits for: the game's own row conditions (story chapter, Chronicle and match clears,
+# flags), the progress locks of all_shops.toml and the row locks of earned_rows.toml (docs/framework/shop-locks.md
+# «Unlock everything»). Offline only.
+schema = 1
+
+[[VRFW.Shop.UnlockAll]]
+id = "unlock_all_shop"
+on_when = { option = "VictoryRoadDeluxe.unlock_all_shop", equals = 1, default = 0 }

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014480"  # Greena Grasse
-moves = [
-  { move = 0x822B79EA, level = 13 },                        # Somersault Stamp
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-]
+id = "greena_grasse"  # Greena Grasse
+
+[edit.moves]
+whk00810 = 13  # Somersault Stamp
+whk01020 = 30  # Negative Feedback
+whk00890 = 38  # Bridge to Nowhere
+whk00790 = 48  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x06A44DF7  # GK/DF · wind
+id = "c04014480"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 216, technique = 205, pressure = 198, physical = 203, intelligence = 178, agility = 255, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014480"
+head = "_face/04_GO1/c04014480/c04014480.g4tx"
+hair = "#F6F2CF"
+face = "#F8C89A"
+iris = "#72B4C0"
+skin = "#F5C999"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015420"  # Bracknell Forge
-moves = [
-  { move = 0xDE4ED944, level = 29 },                        # Snowstorm Leopard
-  { move = 0x44BCDB47, level = 51 },                        # Pyroclastic
-  { move = 0xCB79C825, level = 57 },                        # In-Line Stampede
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
-]
+id = "bracknell_forge"  # Bracknell Forge
+
+[edit.moves]
+whs01710 = 29  # Snowstorm Leopard
+who00770 = 51  # Pyroclastic
+who01050 = 57  # In-Line Stampede
+whs01690 = 82  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x44F7C218  # FW/MF · mountain
+id = "c04015420"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 207, technique = 221, pressure = 173, physical = 243, intelligence = 158, agility = 209, freedom = 209 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Forja de fogo[C]\\nPoder de [CPASSIVE01]remate[C] 
 description.ja = "[CPASSIVE01]炎の鍛冶場[C]\\nFWの[CPASSIVE01]デモンズホーン[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]烈火锻造[C]\\n所有前锋的[CPASSIVE01]恶魔之角[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]烈火鍛造[C]\\n所有前鋒的[CPASSIVE01]惡魔之角[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015420"
+head = "_face/04_GO1/c04015420/c04015420.g4tx"
+hair = "#353444"
+face = "#C77454"
+iris = "#A53649"
+skin = "#C77354"

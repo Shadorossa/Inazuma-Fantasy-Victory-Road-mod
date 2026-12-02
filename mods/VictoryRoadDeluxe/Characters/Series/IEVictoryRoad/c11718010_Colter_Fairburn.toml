@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11718010"  # Colter Fairburn
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0xC21AFE80, level = 20 },                        # Whirlwind Drop
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x9349F1DA, level = 30 },                        # Zephyr Shot
-]
+id = "colter_fairburn"  # Colter Fairburn
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+whs01000 = 20  # Whirlwind Drop
+who01060 = 30  # Easy Breezy Kid
+whs01460 = 30  # Zephyr Shot
 
 [[edit.cards]]
-id = 0x192EFE5B  # FW/MF · wind
+id = "c11718010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Redemoinho de Golpes[C]\\nQuando um colega de Vent
 description.ja = "[CPASSIVE01]連撃の旋風[C]\\n風属性の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]连击旋风[C]\\n风属性的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]連擊旋風[C]\\n風屬性的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718010"
+head = "_face/11_VICTORY/c11718010/c11718010.g4tx"
+hair = "#6B3C44"
+face = "#FECBB7"
+iris = "#A5D7FE"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038890"  # Pease Marrowfat
-moves = [
-  { move = 0x2EBA803A, level = 25 },                        # Dirt Ball
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x3663DB4C, level = 36 },                        # Utter Gutsiness Bat
-  { move = 0x132416F6, level = 69 },                        # Dog Run
-]
+id = "pease_marrowfat"  # Pease Marrowfat
+
+[edit.moves]
+whs00360 = 25  # Dirt Ball
+whs01200 = 30  # Pegasus Shot
+whs00270 = 36  # Utter Gutsiness Bat
+who00610 = 69  # Dog Run
 
 [[edit.cards]]
-id = 0xE3145784  # FW/MF · forest
+id = "c03038890"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Matilha da floresta[C]\\nQuando um colega «Rebeld
 description.ja = "[CPASSIVE01]森の群れ[C]\\n「反逆者」の味方がボール保持中：フィジカル[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]森林之兽群[C]\\n「叛逆」的队友持球时：体格[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]森林之獸群[C]\\n「叛逆」的隊友持球時：體格[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038890"
+head = "_face/03_IE3/c03038890/c03038890.g4tx"
+hair = "#2F3137"
+face = "#88B4A5"
+iris = "#000000"
+skin = "#88B4A5"

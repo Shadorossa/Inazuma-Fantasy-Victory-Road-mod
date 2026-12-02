@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023650"  # Lee Bamboo
-moves = [
-  { move = 0x4F58F805, level = 1 },                         # Coil Turn
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x4E9A9232, level = 25 },                        # Spinning Cut
-  { move = 0x43B5739B, level = 46 },                        # Lightning Bolt
-]
+id = "lee_bamboo"  # Lee Bamboo
+
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00350 = 1  # Foul Offence 2
+whd00130 = 25  # Spinning Cut
+who00370 = 46  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x09299087  # DF/MF · fire
+id = "c02023650"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 208, technique = 220, pressure = 224, physical = 235, intelligence = 290, agility = 190, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Arranque de corrida[C]\\nAo fazer um sprint:\\npod
 description.ja = "[CPASSIVE01]スタートダッシュ[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]起跑冲刺[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]起跑衝刺[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023650"
+head = "_face/02_IE2/c02023650/c02023650.g4tx"
+hair = "#695C6E"
+face = "#C7974E"
+iris = ""
+skin = "#C7974E"

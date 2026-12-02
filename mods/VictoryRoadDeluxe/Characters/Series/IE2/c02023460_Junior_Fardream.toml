@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023460"  # Junior Fardream
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x09BBF3D9, level = 23 },                        # Dark Whirlwind
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-  { move = 0x2D3E5454, level = 42 },                        # Clone Shot
-]
+id = "junior_fardream"  # Junior Fardream
+
+[edit.moves]
+who00300 = 1  # Double Touch
+who00400 = 23  # Dark Whirlwind
+whd00090 = 34  # Shadow Stitch
+whs00160 = 42  # Clone Shot
 
 [[edit.cards]]
-id = 0x2180172A  # MF/DF · forest
+id = "c02023460"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 263, technique = 293, pressure = 211, physical = 169, intelligence = 270, agility = 173, freedom = 230 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Sonho distante[C]\\nPor cada colega «Místico» e
 description.ja = "[CPASSIVE01]遠い夢[C]\\nピッチ上の「神秘」の味方1人につき：\\nインテリジェンス[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]遥远的梦[C]\\n场上每有1名「神秘」的队友：智力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]遙遠的夢[C]\\n場上每有1名「神秘」的隊友：智力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023460"
+head = "_face/02_IE2/c02023460/c02023460.g4tx"
+hair = "#D8AE4C"
+face = "#000000"
+iris = ""
+skin = "#FFCE9D"

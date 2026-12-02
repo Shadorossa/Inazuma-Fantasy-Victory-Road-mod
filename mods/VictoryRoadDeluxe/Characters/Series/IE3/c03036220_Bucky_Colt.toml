@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036220"  # Bucky Colt
-moves = [
-  { move = 0x5049A011, level = 7 },                         # Spinning Shot
-  { move = 0xC19E2AEE, level = 38 },                        # Pegasus Shot
-  { move = 0x8C990270, level = 41 },                        # Gunshot
-  { move = 0xB6F26F5F, level = 54 },                        # Tri-Pegasus
-]
+id = "bucky_colt"  # Bucky Colt
+
+[edit.moves]
+whs00130 = 7  # Spinning Shot
+whs01200 = 38  # Pegasus Shot
+whs01170 = 41  # Gunshot
+whs00680 = 54  # Tri-Pegasus
 
 [[edit.cards]]
-id = 0xEDA87CAA  # FW/MF · forest
+id = "c03036220"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança de energia do matagal[C]\\nCusto de tens
 description.ja = "[CPASSIVE01]茂みの省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]密林之节能[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]密林之節能[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036220"
+head = "_face/03_IE3/c03036220/c03036220.g4tx"
+hair = "#B9A359"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

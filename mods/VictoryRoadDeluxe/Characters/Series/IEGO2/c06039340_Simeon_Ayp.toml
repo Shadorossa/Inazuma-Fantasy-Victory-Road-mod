@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039340"  # Simeon Ayp
-moves = [
-  { move = 0xF806D6C3, level = 12 },                        # Shell Burst
-  { move = 0xF94FAAA7, level = 23 },                        # Decoy Deploy
-  { move = 0xC9BAEA82, level = 46 },                        # Eye of the Storm
-  { move = 0x1C097E46, level = 66 },                        # Dragon Drive
-]
+
+[edit.moves]
+whs02230 = 12  # Shell Burst
+who01070 = 23  # Decoy Deploy
+who00980 = 46  # Eye of the Storm
+whs01990 = 66  # Dragon Drive
 
 [[edit.cards]]
-id = 0xB06B8EEA  # FW/MF · mountain
+id = "c06039340"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 320, control = 257, technique = 262, pressure = 219, physical = 182, intelligence = 244, agility = 155, freedom = 225 }
 cells = { rogue_rarity = 5 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rei sem pressa[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]急がぬ王[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]从容之王[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]從容之王[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039340"
+head = "_face/06_GO3/c06039340/c06039340.g4tx"
+hair = "#E9F0F3"
+face = "#F1B67C"
+iris = "#5E4971"
+skin = "#ECB578"

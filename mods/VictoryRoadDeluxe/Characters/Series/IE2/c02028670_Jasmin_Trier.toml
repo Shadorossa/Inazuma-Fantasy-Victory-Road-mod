@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028670"  # Jasmin Trier
-moves = [
-  { move = 0x55C71D2A, level = 19 },                        # About Face
-  { move = 0xAC6D8A70, level = 30 },                        # Rainbow Arc
-  { move = 0x322F0C40, level = 36 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 47 },                        # Dark Whirlwind
-]
+id = "jasmin_trier"  # Jasmin Trier
+
+[edit.moves]
+whd00220 = 19  # About Face
+whs00490 = 30  # Rainbow Arc
+whd00060 = 36  # Spider Web
+who00400 = 47  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0xEC1E7504  # DF/FW · forest
+id = "c02028670"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 127, control = 223, technique = 231, pressure = 197, physical = 173, intelligence = 273, agility = 161, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dique da folhagem[C]\\nPor cada colega com uma sup
 description.ja = "[CPASSIVE01]茂みの堤防[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]枝叶堤坝[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]枝葉堤壩[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028670"
+head = "_face/02_IE2/c02028670/c02028670.g4tx"
+hair = "#57446E"
+face = "#F9EED8"
+iris = "#000000"
+skin = "#F1B67B"

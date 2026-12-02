@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170010"  # Rufery Faire
-moves = [
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0x922AB1CF, level = 20 },                        # Safety First
-  { move = 0x53E9C2A3, level = 30 },                        # Capable Hands
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "rufery_faire"  # Rufery Faire
+
+[edit.moves]
+whk00760 = 13  # Combustion Catch
+whk00400 = 20  # Safety First
+whk00880 = 30  # Capable Hands
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0x8583C009  # GK/DF · fire
+id = "c11170010"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 200, technique = 165, pressure = 223, physical = 262, intelligence = 211, agility = 261, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa Pública[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]国選弁護[C]\\nピッチ上の[CPASSIVE01]法令館中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]法律援助辩护[C]\\n场上每有1名[CPASSIVE01]法令馆中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]法律援助辯護[C]\\n場上每有1名[CPASSIVE01]法令館中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170010"
+head = "_face/11_VICTORY/c11170010/c11170010.g4tx"
+hair = "#272F44"
+face = "#FDC0A1"
+iris = "#888A9F"
+skin = "#FCC0A1"

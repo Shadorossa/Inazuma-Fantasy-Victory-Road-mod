@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007360"  # Chris Pecracker
-moves = [
-  { move = 0xE9968761, level = 10 },                        # Rocket Kobushi
-  { move = 0xC0FD6AFB, level = 19 },                        # Fireball Head
-  { move = 0x47657634, level = 40 },                        # Flame Breath
-  { move = 0xC4701649, level = 55 },                        # Ice Block
-]
+id = "chris_pecracker"  # Chris Pecracker
+
+[edit.moves]
+whk00150 = 10  # Rocket Kobushi
+whk00260 = 19  # Fireball Head
+whk00290 = 40  # Flame Breath
+whk00460 = 55  # Ice Block
 
 [[edit.cards]]
-id = 0xE085DF05  # GK/DF · mountain
+id = "c01007360"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo paciente[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]忍耐の盾[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]耐心盾牌[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]耐心盾牌[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007360"
+head = "_face/01_IE1/c01007360/c01007360.g4tx"
+hair = "#814E1E"
+face = "#E6B16F"
+iris = ""
+skin = "#E6B16F"

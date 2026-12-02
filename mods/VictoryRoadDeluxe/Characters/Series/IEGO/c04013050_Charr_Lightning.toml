@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013050"  # Charr Lightning
-moves = [
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-  { move = 0xE4849E49, level = 22 },                        # Wild Dunk
-  { move = 0xC7F4C227, level = 42 },                        # Shot Trap
-  { move = 0x06B22DB5, level = 54 },                        # Gyro-Blocker
-]
+id = "charr_lightning"  # Charr Lightning
+
+[edit.moves]
+whk00830 = 19  # Power Spike
+whk01180 = 22  # Wild Dunk
+whk00660 = 42  # Shot Trap
+whk01030 = 54  # Gyro-Blocker
 
 [[edit.cards]]
-id = 0x29D4A3DF  # GK/MF · mountain
+id = "c04013050"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013050"
+head = "_face/04_GO1/c04013050/c04013050.g4tx"
+hair = "#DADAD8"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

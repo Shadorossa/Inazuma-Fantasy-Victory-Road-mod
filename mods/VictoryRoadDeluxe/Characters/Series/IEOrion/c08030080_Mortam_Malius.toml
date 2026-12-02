@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030080"  # Mortam Malius
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x457EB170, level = 20 },                        # Pyrokinetic
-  { move = 0x10A0C298, level = 30 },                        # Warp Drive
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-]
+id = "mortam_malius"  # Mortam Malius
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00670 = 20  # Pyrokinetic
+who00410 = 30  # Warp Drive
+whd00340 = 30  # Volcano Cut
 
 [[edit.cards]]
-id = 0x33AF4B68  # DF/MF · fire
+id = "c08030080"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Broca mortal[C]\\nPoder de [CR]Brilho Atômico[C] 
 description.ja = "[CPASSIVE01]死のドリル[C]\\nチーム全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]致命钻头[C]\\n全队[CR]原子风暴[C]的威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]致命鑽頭[C]\\n全隊[CR]原子風暴[C]的威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030080"
+head = "_face/08_ORION/c08030080/c08030080.g4tx"
+hair = "#9F3F4A"
+face = "#FFC9A3"
+iris = "#FFD259"
+skin = "#FFC9A3"

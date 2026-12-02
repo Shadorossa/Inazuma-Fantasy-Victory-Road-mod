@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707050"  # Aubrey McCoy
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "aubrey_mccoy"  # Aubrey McCoy
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+whd01050 = 30  # La Flamme
+who00800 = 30  # Ball Lightning
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x184102B9  # MF/DF · fire
+id = "c11707050"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chama do Tatame[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]畳の炎[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]榻榻米之焰[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]榻榻米之焰[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707050"
+head = "_face/11_VICTORY/c11707050/c11707050.g4tx"
+hair = "#4C293D"
+face = "#FEE0D6"
+iris = "#93202D"
+skin = "#FDE0D6"

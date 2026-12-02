@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020390"  # King Arthur
-moves = [
-  { move = 0x9D236FA3, level = 15 },                        # Sword of the King
-  { move = 0x518BCA26, level = 25 },                        # Fire Tornado
-  { move = 0x8D5B6847, level = 70 },                        # Odin Sword
-  { move = 0x2B8C597E, level = 75 },                        # Fugue Wave
-]
+id = "king_arthur"  # King Arthur
+
+[edit.moves]
+who01030 = 15  # Sword of the King
+whs00030 = 25  # Fire Tornado
+whs01070 = 70  # Odin Sword
+who00830 = 75  # Fugue Wave
 
 [[edit.cards]]
-id = 0x74458C00  # FW/MF · mountain
+id = "c05020390"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 255, technique = 234, pressure = 230, physical = 185, intelligence = 244, agility = 173, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lei da espada na pedra[C]\\nNo seu meio-campo: pre
 description.ja = "[CPASSIVE01]石に刺さった剣の掟[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]石中剑之律[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]石中劍之律[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020390"
+head = "_face/05_GO2/c05020390/c05020390.g4tx"
+hair = "#C0B894"
+face = "#FFE1B2"
+iris = "#816F7B"
+skin = "#FFE1B2"

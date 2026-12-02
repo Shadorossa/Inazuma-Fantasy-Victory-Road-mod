@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038920"  # Archie Rider
-moves = [
-  { move = 0x232D05EC, level = 20 },                        # Tiger Drive
-  { move = 0xC5EF0563, level = 23 },                        # Three-Legged Rush
-  { move = 0xD8794890, level = 30 },                        # Kangaroo Kick
-  { move = 0x105C91A7, level = 38 },                        # Slingshot
-]
+id = "archie_rider"  # Archie Rider
+
+[edit.moves]
+whs00960 = 20  # Tiger Drive
+who00280 = 23  # Three-Legged Rush
+who00490 = 30  # Kangaroo Kick
+whs01290 = 38  # Slingshot
 
 [[edit.cards]]
-id = 0x0122E478  # FW/MF · mountain
+id = "c03038920"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Voo da rocha[C]\\nPor cada colega avançado em cam
 description.ja = "[CPASSIVE01]岩の飛翔[C]\\nピッチ上のFWの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩石之飞翔[C]\\n场上每有1名前锋的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩石之飛翔[C]\\n場上每有1名前鋒的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038920"
+head = "_face/03_IE3/c03038920/c03038920.g4tx"
+hair = "#4C4765"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Special Tournaments II: Sonny and Archer: the boards sn_, ar_ of the fused chain go_special, split off for one page each (owner 2026-11-21); the original node of go_sonny.
@@ -193,7 +193,7 @@ Chance = 10
 Id = "sn_m05"
 Kind = "match"
 Pos = [1, 4]
-Links = ["sn_p14"]
+Links = ["sn_c18"]
 Team = "VictoryRoadDeluxe.go_sonny_m05"
 Level = 79
 [[VRFW.Chain.Tile.Drop]]  # «Frosticle» (original drop)
@@ -274,6 +274,7 @@ Chance = 20
 Id = "sn_m08"
 Kind = "match"
 Pos = [3, 3]
+Links = ["sn_m10"]
 Team = "tm_cro_legend_GO1_08"
 Level = 79
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -327,7 +328,7 @@ Chance = 1
 Id = "sn_m10"
 Kind = "match"
 Pos = [3, 4]
-Links = ["sn_m12", "sn_p14"]
+Links = ["sn_m12"]
 Team = "VictoryRoadDeluxe.go_sonny_m10"
 Level = 84
 [[VRFW.Chain.Tile.Drop]]  # «Fire Tornado» (original drop)
@@ -516,26 +517,13 @@ Chance = 1
 Id = "sn_c06"
 Kind = "chest"
 Pos = [7, 1]  # go_07 cell 6: «Bufón»
-Links = ["sn_c09", "sn_l_new2"]
+Links = ["sn_l_new2"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
-
-[[VRFW.Chain.Tile]]
-Id = "sn_c09"
-Kind = "chest"
-Pos = [8, 1]  # go_07 cell 9: «Puente sin final»
-[[VRFW.Chain.Tile.Reward]]
+[[VRFW.Chain.Tile.Reward]]  # was chest sn_c09: one chest behind the rank lock sn_l_new2 (owner 2026-12-01)
 Item = 0x4AF2F3E2  # manual of the VR skill of the same name
-
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "sn_p14"
-Kind = "blocked"
-Pos = [2, 4]  # go_07 cell 14: «Ángeles del Caos» plays elsewhere
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
 
 [[VRFW.Chain.Tile]]
 Id = "sn_c15"
@@ -543,17 +531,16 @@ Kind = "chest"
 Pos = [5, 3]  # go_07 cell 15: «Reina blanca»
 Links = ["sn_m09"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "sn_c18"
 Kind = "chest"
-Pos = [4, 3]  # go_07 cell 18: «Drake»
-Links = ["sn_m08"]
+Pos = [2, 4]  # go_07 cell 18: «Drake»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -563,7 +550,7 @@ Kind = "chest"
 Pos = [8, 3]  # go_07 cell 20: «Rey negro»
 Links = ["ar_m04"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -981,7 +968,7 @@ Chance = 15
 Id = "ar_m16"
 Kind = "match"
 Pos = [13, 1]
-Links = ["ar_s2c06"]
+Links = ["ar_m17"]
 Team = "VictoryRoadDeluxe.go_archer_secret_m16"
 Level = 77
 [[VRFW.Chain.Tile.Drop]]  # «God Hand» (original drop)
@@ -1007,8 +994,8 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "ar_m17"
 Kind = "match"
-Pos = [15, 2]
-Links = ["ar_s2c06", "ar_s2c07", "ar_s2c09", "ar_s2c10", "ar_s3p03"]
+Pos = [14, 1]
+Links = ["ar_s2c10", "ar_m18"]
 Team = "VictoryRoadDeluxe.go_archer_secret_m17"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -1034,8 +1021,8 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "ar_m18"
 Kind = "match"
-Pos = [15, 4]
-Links = ["ar_m19", "ar_s3c12", "ar_s3p11"]
+Pos = [15, 2]
+Links = ["ar_m19", "ar_s3c12"]
 Team = "VictoryRoadDeluxe.go_archer_secret_m18"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Terror boots» (original drop)
@@ -1061,8 +1048,8 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "ar_m19"
 Kind = "match"
-Pos = [14, 3]
-Links = ["ar_m20", "ar_s3c14", "ar_s3c16"]
+Pos = [14, 2]
+Links = ["ar_m20", "ar_s3c14"]
 Team = "VictoryRoadDeluxe.go_archer_secret_m19"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Will-o'-the-Wisp Shot» (original drop)
@@ -1088,8 +1075,7 @@ Chance = 30
 [[VRFW.Chain.Tile]]
 Id = "ar_m20"
 Kind = "match"
-Pos = [13, 4]
-Links = ["ar_s3c18"]
+Pos = [14, 3]
 Team = "VictoryRoadDeluxe.go_archer_secret_m20"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Thief's Eye» (original drop)
@@ -1120,7 +1106,7 @@ Kind = "chest"
 Pos = [9, 2]  # go_08 cell 5: «Trickster»
 Links = ["ar_m07", "ar_m09"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -1141,24 +1127,9 @@ Links = ["ar_m16"]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
-Id = "ar_s2c06"
-Kind = "chest"
-Pos = [14, 1]  # go_09 cell 6: «Botas pureza»
-[[VRFW.Chain.Tile.Reward]]
-Item = "eq_sh9517507"  # same name (classic:Botas pureza)
-
-[[VRFW.Chain.Tile]]
-Id = "ar_s2c07"
-Kind = "chest"
-Pos = [16, 1]  # go_09 cell 7: «Ficha EG»
-[[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # stand-in for «Ficha EG»
-Count = 3
-
-[[VRFW.Chain.Tile]]
 Id = "ar_s2c09"
 Kind = "chest"
-Pos = [15, 3]  # go_09 cell 9: «Remolino acuático»
+Pos = [10, 1]  # go_09 cell 9: «Remolino acuático»
 [[VRFW.Chain.Tile.Reward]]
 Item = 0xC2E6ADBF  # manual of the VR skill of the same name
 
@@ -1168,53 +1139,36 @@ Kind = "chest"
 Pos = [15, 1]  # go_09 cell 10: «Regate +10»
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
-
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "ar_s3p03"
-Kind = "blocked"
-Pos = [16, 2]  # go_10 cell 3: «Metaleros» plays elsewhere
-Links = ["ar_s3p11"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "ar_s3p11"
-Kind = "blocked"
-Pos = [16, 3]  # go_10 cell 11: «Go-Goleadores» plays elsewhere
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
+[[VRFW.Chain.Tile.Reward]]  # was chest ar_s2c06: ar_m17 opens one chest (owner 2026-12-01)
+Item = "eq_sh9517507"  # same name (classic:Botas pureza)
+[[VRFW.Chain.Tile.Reward]]  # was chest ar_s2c07: ar_m17 opens one chest (owner 2026-12-01)
+Item = "tk_hr000008"  # stand-in for «Ficha EG»
+Count = 3
 
 [[VRFW.Chain.Tile]]
 Id = "ar_s3c12"
 Kind = "chest"
-Pos = [16, 4]  # go_10 cell 12: «Bufón»
+Pos = [16, 2]  # go_10 cell 12: «Bufón»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "ar_s3c14"
 Kind = "chest"
-Pos = [14, 4]  # go_10 cell 14: «Niebla mística»
+Pos = [15, 3]  # go_10 cell 14: «Niebla mística»
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x6BA49049  # manual of the VR skill of the same name
-
-[[VRFW.Chain.Tile]]
-Id = "ar_s3c16"
-Kind = "chest"
-Pos = [14, 2]  # go_10 cell 16: «Colgante sacro»
-[[VRFW.Chain.Tile.Reward]]
+[[VRFW.Chain.Tile.Reward]]  # was chest ar_s3c16: ar_m19 opens one chest (owner 2026-12-01)
 Item = "eq_ac9205462"  # same name (classic:Colgante sacro)
 
 [[VRFW.Chain.Tile]]
 Id = "ar_s3c18"
 Kind = "chest"
-Pos = [12, 4]  # go_10 cell 18: «Vega»
+Pos = [14, 4]  # go_10 cell 18: «Vega»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -1227,7 +1181,25 @@ Kind = "blocked"
 Pos = [6, 1]
 Links = ["sn_m15"]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.go_sonny_m16"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.go_sonny_m16": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+  # a rank S lock before the road's last chest `ar_s3c18` (owner 2026-12-01: rank S guards a road's last chest only)
+[[VRFW.Chain.Tile]]
+Id = "ar_l18"
+Kind = "blocked"
+Pos = [13, 4]
+Links = ["ar_m20", "ar_s3c18"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
+
+  # a rank S lock before the road's last chest `ar_s2c09` (owner 2026-12-01: rank S guards a road's last chest only)
+[[VRFW.Chain.Tile]]
+Id = "ar_l09"
+Kind = "blocked"
+Pos = [11, 1]
+Links = ["ar_m13", "ar_s2c09"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_special_2_01"

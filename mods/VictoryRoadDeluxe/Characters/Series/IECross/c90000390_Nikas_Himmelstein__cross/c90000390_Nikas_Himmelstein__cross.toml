@@ -1,30 +1,26 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "nikas_himmelstein_cross"  # Nikas Himmelstein (Cross)
-base = "c11030010"
+template = "c11030010"
 order = 83
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0xEA06E59E  # crc32("c90000390")
-name = "c90000390"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0x8CE2D311  # the team_1 of c11030010 (the team of origin)
-team_3 = 0xC05A9FA9  # the team_2 of c11030010
+team_2 = "the_team_1_of_c11030010"  # the team_1 of c11030010 (the team of origin)
+team_3 = "the_team_1_of_c11010200"  # the team_2 of c11030010
 
 [add.new_model]
-id = 0x1BEBAB73  # crc32("c90000390_model")
-from = 0x8B8CDD5F  # model of c11030010
+from = "c11030010"  # model of c11030010
 order = 91
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000390/c90000390.g4md"
 
 [[add.cards]]
-id = 0x64BAA767  # crc32("c90000390_card")
-from = 0xBB5FB56C  # Nikas Himmelstein's first card (c11030010)
+from = "c11030010"  # Nikas Himmelstein's first card (c11030010)
 order = 88
 element = "fire"
 position = "fw"
@@ -33,3 +29,17 @@ growth_pattern = 0
 
 [add.recruit]
 beside = "c11030010"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000390"  # nikas_himmelstein_cross
+id = "0xEA06E59E"
+head = "_face/90_CROSS/c90000390/c90000390.g4tx"
+hair = "#1D2121"
+face = "#C38C77"
+iris = "#185977"
+skin = "#C38C77"
+zones = { face = "c90000390_face.png", hair = "c90000390_hair.png" }

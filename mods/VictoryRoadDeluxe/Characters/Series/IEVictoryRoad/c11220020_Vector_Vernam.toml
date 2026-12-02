@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220020"  # Vector Vernam
-moves = [
-  { move = 0xC8760A18, level = 13 },                        # Falling Planet
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0xE29933EC, level = 30 },                        # Dimensional Deluge
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-]
+
+[edit.moves]
+whs02110 = 13  # Falling Planet
+who00990 = 20  # Bungee Ball Burst
+whs02020 = 30  # Dimensional Deluge
+whs01510 = 38  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xE0DA6E14  # FW/GK · fire
+id = "c11220020"  # FW/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Queda do Último Terço[C]\\nPor cada adversário 
 description.ja = "[CPASSIVE01]最終局面の墜落[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の相手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]最后三分之一的陨落[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]最後三分之一的隕落[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220020"
+head = "_face/11_VICTORY/c11220020/c11220020.g4tx"
+hair = "#822520"
+face = "#FDC7A1"
+iris = "#D79B7E"
+skin = "#FDC7A1"

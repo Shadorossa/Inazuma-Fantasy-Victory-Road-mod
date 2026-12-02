@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021100"  # Taian Inaba
 moves = [
-  { move = 0xADD8A52B, level = 1 },                         # Matchlock Bullet
-  { move = 0xAF150D21, level = 15 },                        # Swallow Counter
-  { move = 0x62BE692D, level = 31 },                        # Whirlwind Force
-  { move = 0xF5638A87, level = 49 },                        # Elemental Destroyer
+  { move = "whs02050", level = 1 },                         # Matchlock Bullet
+  { move = "who01010", level = 15 },                        # Swallow Counter
+  { move = "whd00500", level = 31 },                        # Whirlwind Force
+  { move = "whs01720", level = 49 },                        # Elemental Destroyer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x5FBBF82E, level = 20 },                        # wko00640
+  { move = "wko00640", level = 20 },                        # wko00640
 ]
 
 [[edit.cards]]
-id = 0x1EBF8442  # FW/MF · wind
+id = "c05021100"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 279, technique = 246, pressure = 235, physical = 158, intelligence = 259, agility = 208, freedom = 217 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Raio de andorinha[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]燕の閃き[C]\\n[CPASSIVE01]白鹿組[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]飞燕闪[C]\\n[CPASSIVE01]白鹿组[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]飛燕閃[C]\\n[CPASSIVE01]白鹿組[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021100"
+head = "_face/05_GO2/c05021100/c05021100.g4tx"
+hair = "#26455A"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

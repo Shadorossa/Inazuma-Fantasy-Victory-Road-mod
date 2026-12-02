@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011190"  # Nash Room
-moves = [
-  { move = 0x3EC287DE, level = 13 },                        # Bubble Gum
-  { move = 0xED7B7A4F, level = 23 },                        # Defence Equation
-  { move = 0x52CEB5F6, level = 34 },                        # Iron Wall
-  { move = 0xBAE3B7FE, level = 48 },                        # Stealth Step
-]
+id = "nash_room"  # Nash Room
+
+[edit.moves]
+who00320 = 13  # Bubble Gum
+whd01220 = 23  # Defence Equation
+whd00620 = 34  # Iron Wall
+whd01340 = 48  # Stealth Step
 
 [[edit.cards]]
-id = 0x2EAA4E6F  # DF/MF · fire
+id = "c04011190"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 221, technique = 194, pressure = 211, physical = 201, intelligence = 265, agility = 157, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011190"
+head = "_face/04_GO1/c04011190/c04011190.g4tx"
+hair = "#C4A1AB"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

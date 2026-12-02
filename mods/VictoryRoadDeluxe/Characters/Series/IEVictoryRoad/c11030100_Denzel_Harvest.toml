@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030100"  # Denzel Harvest
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0xB1FBC783, level = 30 },                        # Reflect Buster
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-]
+id = "denzel_harvest"  # Denzel Harvest
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+whd10030 = 20  # Foil Formula
+whs00280 = 30  # Reflect Buster
+who00800 = 38  # Ball Lightning
 
 [[edit.cards]]
-id = 0xA386EE1A  # FW/GK · fire
+id = "c11030100"  # FW/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate refletido[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]反射シュート[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反射射门[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反射射門[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030100"
+head = "_face/11_VICTORY/c11030100/c11030100.g4tx"
+hair = "#795585"
+face = "#FFBF91"
+iris = "#8C8CC2"
+skin = "#FFBF91"

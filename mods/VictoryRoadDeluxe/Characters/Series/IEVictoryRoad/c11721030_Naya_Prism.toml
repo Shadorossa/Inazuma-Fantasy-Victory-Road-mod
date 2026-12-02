@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721030"  # Naya Prism
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "naya_prism"  # Naya Prism
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whs00520 = 30  # Acrobat Bomber
+whs01690 = 38  # Dark Energy Star
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x11B0A983  # FW/DF · forest
+id = "c11721030"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Distribuidora de estrelas[C]\\nPor cada aliado de 
 description.ja = "[CPASSIVE01]星のセッター[C]\\nピッチ上の[CPASSIVE01]バレーボール部[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星之二传[C]\\n场上每有1名[CPASSIVE01]排球社[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]星之二傳[C]\\n場上每有1名[CPASSIVE01]排球社[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721030"
+head = "_face/11_VICTORY/c11721030/c11721030.g4tx"
+hair = "#558172"
+face = "#BE8768"
+iris = "#ECC8B3"
+skin = "#BE8768"

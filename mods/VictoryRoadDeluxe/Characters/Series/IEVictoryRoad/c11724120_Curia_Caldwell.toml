@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724120"  # Curia Caldwell
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0xC41097D5, level = 20 },                        # Acrobotics
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "curia_caldwell"  # Curia Caldwell
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+whd01110 = 20  # Acrobotics
+whd00170 = 30  # Bamboo Pattern
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x3EB702C7  # DF/FW · mountain
+id = "c11724120"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bambu na tempestade[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]嵐の中の竹[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风暴中的竹[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風暴中的竹[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724120"
+head = "_face/11_VICTORY/c11724120/c11724120.g4tx"
+hair = "#794B72"
+face = "#FEDACA"
+iris = "#52314E"
+skin = "#FFDACA"

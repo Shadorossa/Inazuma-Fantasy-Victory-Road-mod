@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024720"  # Thor Stoutberg
-moves = [
-  { move = 0x2BF596BF, level = 1 },                         # Tsunami Boost
-  { move = 0xDB01CFC1, level = 1 },                         # Thunder Beast
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0xB2BEB853, level = 1 },                         # Whale Guard
-]
+id = "thor_stoutberg"  # Thor Stoutberg
 VRFW.MoveGrades = [
   { Move = 0xDB01CFC1, Grade = 2 },                         # Thunder Beast
   { Move = 0x3069B219, Grade = 2 },                         # Super Sumo Stomp
   { Move = 0xB2BEB853, Grade = 2 },                         # Whale Guard
 ]
 
+[edit.moves]
+whs00460 = 1  # Tsunami Boost
+whs01010 = 1  # Thunder Beast
+whd00360 = 1  # Super Sumo Stomp
+whd00490 = 1  # Whale Guard
+
 [[edit.cards]]
-id = 0xDA7D54CE  # MF/DF · wind
+id = "c02024720"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 117, control = 225, technique = 335, pressure = 231, physical = 211, intelligence = 240, agility = 211, freedom = 279 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Pisão do gigante[C]\\nPor cada adversário de [CP
 description.ja = "[CPASSIVE01]巨人の踏みつけ[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の相手1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]巨人踏击[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的对手：对方全队敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]巨人踏擊[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的對手：對方全隊敏捷[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024720"
+head = "_face/02_IE2/c02024720/c02024720.g4tx"
+hair = "#533537"
+face = "#DB9361"
+iris = "#A95C34"
+skin = "#DB9361"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030040"  # Leif Bolt
+id = "leif_bolt"  # Leif Bolt
 birthday = { month = 7, day = 18 }
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x60397CCA, level = 30 },                        # Cross Drive
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+who00070 = 20  # Scorching Tackle
+whs00210 = 30  # Cross Drive
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x6952748D  # FW/MF · fire
+id = "c07030040"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Trovão escarlate[C]\\nQuando um colega faz um spr
 description.ja = "[CPASSIVE01]緋色の雷[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猩红雷鸣[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]猩紅雷鳴[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030040"
+head = "_face/07_ARES/c07030040/c07030040.g4tx"
+hair = "#FFFFFF"
+face = "#FDC7A1"
+iris = "#80408C"
+skin = "#FCC7A1"

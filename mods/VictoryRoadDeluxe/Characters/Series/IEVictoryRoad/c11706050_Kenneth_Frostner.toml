@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706050"  # Kenneth Frostner
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-]
+id = "kenneth_frostner"  # Kenneth Frostner
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+who01000 = 20  # Plasma Cut
+who00520 = 38  # The Ikaros
+whs02320 = 38  # No Future
 
 [[edit.cards]]
-id = 0xA0FD65DC  # MF/FW · fire
+id = "c11706050"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Descanso ativo[C]\\nRecuperação de fôlego [CPAS
 description.ja = "[CPASSIVE01]アクティブレスト[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]积极休息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]積極休息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706050"
+head = "_face/11_VICTORY/c11706050/c11706050.g4tx"
+hair = "#3E5F64"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

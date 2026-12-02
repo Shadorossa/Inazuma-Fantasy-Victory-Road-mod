@@ -1,0 +1,29 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Talents"
+# The Talent book (the picture atlas embedded in it): the item icon (the redirect that holds it) asks for this name only.
+schema = 1
+
+[[add]]
+id = "talent_book_icon"
+atlas = "#/menu/200_icon/15_icon_common/icon_common.g4tx"
+own_atlas = "#/menu/200_icon/victoryroaddeluxe_own/victoryroaddeluxe_talent_book.g4tx"
+sprites = ["victoryroaddeluxe_talent_book"]
+
+# The Talent book: the Talents' own technique book, the owner's purple book with the Talents star on its cover (a
+# built picture, research/scripts/talent_book_icon.py of the scratch repo; tools/VictoryRoadDeluxe/talents_frozen_assets.tsv).
+# The item icon of the Talents' manuals, at the 128 px of the technique book items (the move list rows show the Talent
+# type icon: TechniqueLooks/talents.toml).
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "talent_book"
+png = "talent_book.png"
+ops = [{ op = "resize", size = [128, 128] }]
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/victoryroaddeluxe_own/victoryroaddeluxe_talent_book.g4tx"
+id = "victoryroaddeluxe_talent_book"
+recipe = "talent_book"
+size = [128, 128]

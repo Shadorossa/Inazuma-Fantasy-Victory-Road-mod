@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007700"  # Winston Windfall
-moves = [
-  { move = 0x166B0073, level = 16 },                        # Super Armadillo
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x74CC079C, level = 35 },                        # Big Fan
-  { move = 0x2AF65736, level = 68 },                        # Bamboo Pattern
-]
+id = "winston_windfall"  # Winston Windfall
+
+[edit.moves]
+who00110 = 16  # Super Armadillo
+whd00040 = 30  # Earthquake
+who00450 = 35  # Big Fan
+whd00170 = 68  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xB1D6D05F  # MF/DF · forest
+id = "c01007700"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 227, technique = 194, pressure = 236, physical = 170, intelligence = 216, agility = 186, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento profundo[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]深い交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]深沉接替[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]深沉接替[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007700"
+head = "_face/01_IE1/c01007700/c01007700.g4tx"
+hair = "#AA4A17"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

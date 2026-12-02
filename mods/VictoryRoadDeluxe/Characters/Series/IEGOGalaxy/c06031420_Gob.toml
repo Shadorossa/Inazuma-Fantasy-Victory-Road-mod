@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031420"  # G'ob
-moves = [
-  { move = 0xDE8F72FA, level = 7 },                         # Under Miner
-  { move = 0xAC91D94F, level = 28 },                        # Major Miner
-  { move = 0xD0A1DBC3, level = 39 },                        # Bungee Ball Burst
-  { move = 0x0E8FA384, level = 51 },                        # Warsaw
-]
+id = "g_ob"  # G'ob
+
+[edit.moves]
+whd01300 = 7  # Under Miner
+who01210 = 28  # Major Miner
+who00990 = 39  # Bungee Ball Burst
+whd01290 = 51  # Warsaw
 
 [[edit.cards]]
-id = 0x26CA1706  # DF/MF · fire
+id = "c06031420"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mina de fogo[C]\\nSe estiver a ganhar: poder de [C
 description.ja = "[CPASSIVE01]炎の地雷[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰地雷[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰地雷[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031420"
+head = "_face/06_GO3/c06031420/c06031420.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = "#0F0F0F"
+skin = "#C77454"

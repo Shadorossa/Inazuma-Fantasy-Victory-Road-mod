@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000840"  # Philip Marvel
 birthday = { month = 10, day = 1 }
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x34256515, level = 20 },                        # Dynamite Shot
-  { move = 0x7BA5586C, level = 58 },                        # Mad Express
-  { move = 0x58E8FC83, level = 92 },                        # Rolling Hell
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00170 = 20  # Dynamite Shot
+whd00510 = 58  # Mad Express
+who00060 = 92  # Rolling Hell
 
 [[edit.cards]]
-id = 0x43316ADF  # DF/MF · mountain
+id = "c01000840"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Duelo desde o apito[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]笛と同時の決闘[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]哨响即决斗[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]哨響即決鬥[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000840"
+head = "_face/01_IE1/c01000840/c01000840.g4tx"
+hair = "#5F8880"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

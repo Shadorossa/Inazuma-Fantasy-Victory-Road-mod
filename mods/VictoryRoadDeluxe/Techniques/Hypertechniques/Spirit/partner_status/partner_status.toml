@@ -1,0 +1,134 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Spirit"
+# The partner plates and the card corner status badges of the Mix pairs are served from the part's own atlases
+# (the picture atlas embedded in it): the Lua asks the retail plate and card atlases for them by name.
+schema = 1
+
+[[add]]
+id = "partner_status"
+atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
+own_atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+sprites = [
+    "victoryroaddeluxe_status_miximax",
+    "victoryroaddeluxe_status_miximax_team",
+    "victoryroaddeluxe_status_change",
+    "victoryroaddeluxe_status_change_team",
+]
+
+# The status badges on the corner of a bank card whose Mix slot holds a pair (Characters/Pairings: status_badge,
+# status_badge_in_team): the game's Mix-Max or change mode tab glyph on a white rounded plate, with the team dock mark
+# when the card plays in a team. Built from the game's sprites at install.
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+id = "victoryroaddeluxe_partner_status"
+size = [204, 56]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_glyph_miximax"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_sp_area07"
+ops = [
+    { op = "crop", box = [32, 8, 112, 88] },
+    { op = "fit", box = [48, 48] },
+    { op = "fill", rgb = [240, 120, 0] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_glyph_change"
+game = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx"
+sprite = "icon_list_tab_sp_area11"
+ops = [
+    { op = "crop", box = [32, 8, 112, 88] },
+    { op = "fit", box = [48, 48] },
+    { op = "fill", rgb = [24, 72, 232] },
+]
+
+# The white under the cut-out figure of a glyph.
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_figure"
+canvas = [48, 48]
+ops = [
+    { op = "opaque" },
+    { op = "fill", rgb = [255, 255, 255] },
+    { op = "round_corners", radius = 8 },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_team_mark"
+game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
+sprite = "icon_teamdock01"
+ops = [{ op = "alpha_crop" }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_miximax"
+canvas = [48, 56]
+ops = [
+    { op = "paste", image = "victoryroaddeluxe_status_figure", centre = [24, 28] },
+    { op = "paste", image = "victoryroaddeluxe_status_glyph_miximax", centre = [24, 28] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_miximax_team"
+canvas = [48, 56]
+ops = [
+    { op = "paste", image = "victoryroaddeluxe_status_figure", centre = [24, 24] },
+    { op = "paste", image = "victoryroaddeluxe_status_glyph_miximax", centre = [24, 24] },
+    { op = "paste", image = "victoryroaddeluxe_status_team_mark", centre = [36, 42] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_change"
+canvas = [48, 56]
+ops = [
+    { op = "paste", image = "victoryroaddeluxe_status_figure", centre = [24, 28] },
+    { op = "paste", image = "victoryroaddeluxe_status_glyph_change", centre = [24, 28] },
+]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "victoryroaddeluxe_status_change_team"
+canvas = [48, 56]
+ops = [
+    { op = "paste", image = "victoryroaddeluxe_status_figure", centre = [24, 24] },
+    { op = "paste", image = "victoryroaddeluxe_status_glyph_change", centre = [24, 24] },
+    { op = "paste", image = "victoryroaddeluxe_status_team_mark", centre = [36, 42] },
+]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+id = "victoryroaddeluxe_status_miximax"
+recipe = "victoryroaddeluxe_status_miximax"
+texture = "victoryroaddeluxe_partner_status"
+x = 0
+y = 0
+size = [48, 56]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+id = "victoryroaddeluxe_status_miximax_team"
+recipe = "victoryroaddeluxe_status_miximax_team"
+texture = "victoryroaddeluxe_partner_status"
+x = 52
+y = 0
+size = [48, 56]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+id = "victoryroaddeluxe_status_change"
+recipe = "victoryroaddeluxe_status_change"
+texture = "victoryroaddeluxe_partner_status"
+x = 104
+y = 0
+size = [48, 56]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/102_team/victoryroaddeluxe_own/victoryroaddeluxe_partner_status.g4tx"
+id = "victoryroaddeluxe_status_change_team"
+recipe = "victoryroaddeluxe_status_change_team"
+texture = "victoryroaddeluxe_partner_status"
+x = 156
+y = 0
+size = [48, 56]

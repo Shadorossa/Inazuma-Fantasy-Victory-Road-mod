@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037510"  # Olivia Palme
-moves = [
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0xDEB28A7B, level = 32 },                        # Monkey Turn
-  { move = 0x7CACF0B0, level = 35 },                        # Horn Train
-  { move = 0x18C035B4, level = 38 },                        # Ghost Pull
-]
+id = "olivia_palme"  # Olivia Palme
+
+[edit.moves]
+whd00260 = 20  # Circus Block
+who00190 = 32  # Monkey Turn
+whd00110 = 35  # Horn Train
+whd00150 = 38  # Ghost Pull
 
 [[edit.cards]]
-id = 0x7B765E89  # MF/DF · mountain
+id = "c03037510"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 244, technique = 254, pressure = 196, physical = 192, intelligence = 232, agility = 203, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rugido da montanha[C]\\nFísico [CPASSIVE01]+3%[C]
 description.ja = "[CPASSIVE01]山の咆哮[C]\\n「野獣」の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之咆哮[C]\\n所有「野兽」的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之咆哮[C]\\n所有「野獸」的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037510"
+head = "_face/03_IE3/c03037510/c03037510.g4tx"
+hair = "#564941"
+face = "#B47641"
+iris = "#AE5271"
+skin = "#B47641"

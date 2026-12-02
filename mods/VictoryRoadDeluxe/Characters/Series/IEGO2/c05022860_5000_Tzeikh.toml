@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022860_5000"  # Tzeikh
-moves = [
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0x24E5068E, level = 19 },                        # Fractal Repeller
-  { move = 0x4FE09C7A, level = 33 },                        # Acrobatic Keep
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+
+[edit.moves]
+who01070 = 13  # Decoy Deploy
+whd00970 = 19  # Fractal Repeller
+who00870 = 33  # Acrobatic Keep
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x7939FA38  # MF/DF · mountain
+id = "c05022860_5000"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 240, technique = 278, pressure = 188, physical = 207, intelligence = 224, agility = 201, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022860_5000"
+head = "_face/05_GO2/c05022860/c05022860.g4tx"
+hair = "#92A1C7"
+face = "#FFE1B1"
+iris = "#D72C14"
+skin = "#FFE1B1"

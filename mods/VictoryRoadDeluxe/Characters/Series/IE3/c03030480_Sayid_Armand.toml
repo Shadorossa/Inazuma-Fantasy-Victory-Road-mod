@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030480"  # Sayid Armand
-moves = [
-  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x4BD584B7, level = 52 },                        # Power Charge
-  { move = 0x71831119, level = 65 },                        # Foul Offence 2
-]
+id = "sayid_armand"  # Sayid Armand
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+who00510 = 1  # Bewilder Blast
+whd00630 = 52  # Power Charge
+who00350 = 65  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x36A1B74E  # MF/DF · wind
+id = "c03030480"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 220, technique = 209, pressure = 240, physical = 244, intelligence = 239, agility = 220, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trote de caravana[C]\\nSe estiver a perder: físic
 description.ja = "[CPASSIVE01]キャラバンの足取り[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]商队小跑[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]商隊小跑[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030480"
+head = "_face/03_IE3/c03030480/c03030480.g4tx"
+hair = "#355D60"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

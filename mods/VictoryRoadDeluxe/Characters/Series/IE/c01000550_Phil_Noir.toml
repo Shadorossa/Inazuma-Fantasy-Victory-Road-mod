@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000550"  # Phil Noir
-moves = [
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0x520F1E48, level = 21 },                        # Psycho Shot
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0xB27F13ED, level = 83 },                        # Death Zone
-]
+id = "phil_noir"  # Phil Noir
+
+[edit.moves]
+who00100 = 1  # Black Magic
+whs00230 = 21  # Psycho Shot
+who00250 = 30  # Deceptor Dribble
+whs00080 = 83  # Death Zone
 
 [[edit.cards]]
-id = 0x52F2C8CD  # FW/MF · forest
+id = "c01000550"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Maldição negra[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]黒い呪い[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑色诅咒[C]\\n场上每有1名「神秘」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑色詛咒[C]\\n場上每有1名「神秘」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000550"
+head = "_face/01_IE1/c01000550/c01000550.g4tx"
+hair = "#614F67"
+face = "#EEAB67"
+iris = ""
+skin = "#EEAB67"

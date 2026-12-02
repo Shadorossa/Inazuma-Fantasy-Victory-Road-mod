@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026650"  # Julia Blaze
-moves = [
-  { move = 0x2A4E3349, level = 1 },                         # Heart Beat
-  { move = 0x0B011EBF, level = 16 },                        # Fireball Screw
-  { move = 0xB7474004, level = 20 },                        # Dough Ray Me
-  { move = 0xDA3FF6C9, level = 50 },                        # Criss-Cross
-]
+
+[edit.moves]
+who00930 = 1  # Heart Beat
+whs01180 = 16  # Fireball Screw
+whs02240 = 20  # Dough Ray Me
+who00790 = 50  # Criss-Cross
 
 [[edit.cards]]
-id = 0xFB505E3B  # MF/FW · fire
+id = "c05026650"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 236, technique = 286, pressure = 161, physical = 171, intelligence = 203, agility = 158, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Irmão em campo[C]\\nCom [CPASSIVE01]Axel Blaze[C]
 description.ja = "[CPASSIVE01]兄と同じピッチで[C]\\nピッチ上に[CPASSIVE01]豪炎寺修也[C]がいる時：\\n全ての必殺技の威力[CPASSIVE01]+20％[C]"
 description.zh_hans = "[CPASSIVE01]与哥哥同场[C]\\n[CPASSIVE01]豪炎寺修也[C]在场上时：\\n所有必杀技的威力[CPASSIVE01]+20%[C]"
 description.zh_hant = "[CPASSIVE01]與哥哥同場[C]\\n[CPASSIVE01]豪炎寺修也[C]在場上時：\\n所有必殺技的威力[CPASSIVE01]+20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026650"
+head = "_face/05_GO2/c05026650/c05026650.g4tx"
+hair = "#DA8A8B"
+face = "#F9CCAD"
+iris = "#000000"
+skin = "#F9CCAD"

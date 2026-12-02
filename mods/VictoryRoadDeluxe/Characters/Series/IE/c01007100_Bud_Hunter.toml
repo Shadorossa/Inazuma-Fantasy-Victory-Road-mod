@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007100"  # Bud Hunter
-moves = [
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0xC0FD6AFB, level = 21 },                        # Fireball Head
-  { move = 0x8FBCFC3C, level = 40 },                        # Blazing Knuckle
-  { move = 0x96A7CD7D, level = 40 },                        # Tsunami Wall
-]
+id = "bud_hunter"  # Bud Hunter
+
+[edit.moves]
+whk00190 = 12  # Killer Blade
+whk00260 = 21  # Fireball Head
+whk00210 = 40  # Blazing Knuckle
+whk00200 = 40  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xB55BACED  # GK/DF · forest
+id = "c01007100"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça fechada[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]閉ざされた鎧[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]封闭铠甲[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]封閉鎧甲[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007100"
+head = "_face/01_IE1/c01007100/c01007100.g4tx"
+hair = "#B89B9D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024230"  # Shadow Cimmerian
-moves = [
-  { move = 0x568262FA, level = 1 },                         # Dark Tornado
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x33ED6677, level = 24 },                        # Doppelganger
-  { move = 0x32EEA7FE, level = 70 },                        # Death Zone 2
-]
+
+[edit.moves]
+whs00430 = 1  # Dark Tornado
+whd00090 = 1  # Shadow Stitch
+whd00160 = 24  # Doppelganger
+whs00470 = 70  # Death Zone 2
 
 [[edit.cards]]
-id = 0xC5ADA764  # FW/MF · forest
+id = "c02024230"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 258, technique = 259, pressure = 230, physical = 180, intelligence = 248, agility = 215, freedom = 343 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Triângulo de sombras[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]影のトライアングル[C]\\nピッチ上の[CPASSIVE01]ダークエンペラーズ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影三角[C]\\n场上每有1名[CPASSIVE01]暗黑帝王[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影三角[C]\\n場上每有1名[CPASSIVE01]暗黑帝王[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024230"
+head = "_face/01_IE1/c01010980/c01010980.g4tx"
+hair = "#CBCBCB"
+face = "#FDC7A1"
+iris = "#30303C"
+skin = "#FDC7A1"

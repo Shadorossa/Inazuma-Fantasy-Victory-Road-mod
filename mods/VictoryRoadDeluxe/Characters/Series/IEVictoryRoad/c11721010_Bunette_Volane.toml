@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721010"  # Bunette Volane
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x41AEB4DF, level = 20 },                        # Crystal Barrier
-  { move = 0xC5B27C7E, level = 30 },                        # Storm Rider
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "bunette_volane"  # Bunette Volane
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whk00790 = 20  # Crystal Barrier
+whk00560 = 30  # Storm Rider
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0x2386CB01  # GK/DF · wind
+id = "c11721010"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Punho da líbero[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]リベロの拳[C]\\nピッチ上の[CPASSIVE01]バレーボール部[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]自由人之拳[C]\\n场上每有1名[CPASSIVE01]排球社[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]自由人之拳[C]\\n場上每有1名[CPASSIVE01]排球社[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721010"
+head = "_face/11_VICTORY/c11721010/c11721010.g4tx"
+hair = "#FFEBEC"
+face = "#F4D0C4"
+iris = "#7A2F33"
+skin = "#F4D0C4"

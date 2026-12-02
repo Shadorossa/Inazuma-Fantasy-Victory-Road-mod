@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008610"  # Harold Derry
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x65B7C1F1, level = 10 },                        # Sumo Stomp
-  { move = 0x0CF4E55C, level = 22 },                        # Double Touch
-  { move = 0x3069B219, level = 26 },                        # Super Sumo Stomp
-]
+id = "harold_derry"  # Harold Derry
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+whd00100 = 10  # Sumo Stomp
+who00300 = 22  # Double Touch
+whd00360 = 26  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0xF16C9B7F  # DF/MF · fire
+id = "c01008610"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 170, technique = 134, pressure = 278, physical = 224, intelligence = 239, agility = 189, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha constante[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]不変の岩[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不变岩石[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不變岩石[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008610"
+head = "_face/01_IE1/c01008610/c01008610.g4tx"
+hair = "#D0B122"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7AF6F"

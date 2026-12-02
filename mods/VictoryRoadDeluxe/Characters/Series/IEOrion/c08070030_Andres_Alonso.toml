@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070030"
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x066442FB, level = 20 },                        # Gusher Crusher
-  { move = 0x166B0073, level = 30 },                        # Super Armadillo
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-]
+id = "andr_s_alonso"
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whs02490 = 20  # Gusher Crusher
+who00110 = 30  # Super Armadillo
+whs01290 = 30  # Slingshot
 
 [[edit.cards]]
-id = 0x25DB3463  # MF/FW · mountain
+id = "c08070030"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 231, technique = 236, pressure = 189, physical = 173, intelligence = 213, agility = 174, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Couraça de tatu[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]アルマジロの鎧[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]犰狳铠甲[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]犰狳鎧甲[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070030"
+head = "_face/08_ORION/c08070030/c08070030.g4tx"
+hair = "#3B3841"
+face = "#DC9263"
+iris = "#8B1538"
+skin = "#DC9263"

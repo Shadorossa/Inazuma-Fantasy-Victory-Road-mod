@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036560"  # Quincy Wang
-moves = [
-  { move = 0x1ECA5CE1, level = 18 },                        # Wrath Shot
-  { move = 0x19025F83, level = 18 },                        # Quick Draw
-  { move = 0x0D368F6B, level = 40 },                        # Heaven's Time
-  { move = 0x8EDFBC29, level = 55 },                        # Double Jaw
-]
+id = "quincy_wang"  # Quincy Wang
+
+[edit.moves]
+whs00040 = 18  # Wrath Shot
+whd00050 = 18  # Quick Draw
+who00200 = 40  # Heaven's Time
+whs01270 = 55  # Double Jaw
 
 [[edit.cards]]
-id = 0x8C8BAF2B  # FW/MF · wind
+id = "c03036560"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto do vento[C]\\nPor cada colega «Velocista
 description.ja = "[CPASSIVE01]風の本能[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之本能[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之本能[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036560"
+head = "_face/03_IE3/c03036560/c03036560.g4tx"
+hair = "#4B455E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

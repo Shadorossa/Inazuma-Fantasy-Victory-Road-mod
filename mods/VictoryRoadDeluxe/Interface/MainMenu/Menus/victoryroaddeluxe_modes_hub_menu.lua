@@ -155,6 +155,10 @@ local frame = 0             -- frames since OnInit
 local last_decide = nil     -- the frame of the last band decision: a click the pointer and the game both report counts once
 local band_scales = {}      -- band instance -> the size the tab row last drew it at (its pointer zone follows it)
 local zone_map = nil        -- the names of the pointer's zones last logged, so the map is logged when it changes
+-- the pointer's zones as last laid: `zones` (the tracker), `news` (the input news they were laid at), `moving` (the cards
+-- or the tabs moved in that frame, so the next frame lays them again at their final place), `picker` (the question they
+-- were laid for)
+local pointer_zones = {zones = nil, news = nil, moving = false, picker = nil}
 -- the cards' and the arrows' animated look: `tween` (VRFW.tween: a card's focus 0..1 by its place, an arrow's press by
 -- "arrow1" / "arrow2"), `rgb` (the icons' and the arrows' theme colour, 0..1), `aspects` (icon sprite -> width / height),
 -- `keep` (icon sprite -> whether it keeps its own colours), `tints` (card band instance -> its icon's colour)
@@ -1759,11 +1763,24 @@ local function PointerZones()
   return P
 end
 
+-- the pointer's zones, laid again only in a frame with input news (the pointer moved, a key, a menu change) or while
+-- the cards or the tabs move (`moving`) and the frame after, or when a question opened or closed; a quiet frame reads no
+-- band position
+local function PointerZonesDue(moving)
+  local news = VRFW.input_news.version()
+  local kept = pointer_zones
+  if kept.zones == nil or moving or kept.moving or news ~= kept.news or picker ~= kept.picker then
+    kept.zones, kept.news, kept.picker = PointerZones(), news, picker
+    LogZoneMap(kept.zones)
+  end
+  kept.moving = moving
+  return kept.zones
+end
+
 -- one frame of the pointer: resting on a card focuses it (on an option of a question, lights it); a click decides the
 -- band under it as the game's own click does
-local function StepPointer()
-  local P = PointerZones()
-  LogZoneMap(P)
+local function StepPointer(moving)
+  local P = PointerZonesDue(moving)
   local event = P.poll()
   local hot = event.hot
   HoverTab((picker == nil and type(hot) == "number" and hot >= TAB_FIRST and hot < TAB_FIRST + shown.tabs)
@@ -1855,20 +1872,22 @@ function OnBack(a1)
   return 1
 end
 
--- frame-calls: own screen: polls the pointer each frame (no engine input event yet); the page arrows pulse on the loader (VRFW.layer_pulse, declared on a press change); the slide, the picker fade and the tab fit run only while due
+-- frame-calls: own screen: the pointer's zones are laid only on input news or while the cards move (StepPointer); the page arrows pulse on the loader (VRFW.layer_pulse, declared on a press change); the slide, the picker fade and the tab fit run only while due
 function Step()
   frame = frame + 1
   StepOpen()
   if opened then
-    if look.tween ~= nil and look.tween:step() and slide.frame <= 0 then
+    local tweening = look.tween ~= nil and look.tween:step()
+    if tweening and slide.frame <= 0 then
       PlaceCards(0, 1)
     end
+    local sliding = slide.frame > 0
     StepSlide()
     StepArrows()
     StepPicker()
     FitTabRow()
     if layout ~= nil and not Busy() then
-      StepPointer()
+      StepPointer(tweening or sliding)
     end
   end
   if co == nil then

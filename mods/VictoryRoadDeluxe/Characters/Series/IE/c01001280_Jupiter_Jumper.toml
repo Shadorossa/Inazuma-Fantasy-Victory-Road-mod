@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001280"  # Jupiter Jumper
-moves = [
-  { move = 0xDEB28A7B, level = 1 },                         # Monkey Turn
-  { move = 0x427719AC, level = 1 },                         # Gale Dash
-  { move = 0x592A96B4, level = 37 },                        # Afterimage
-  { move = 0x261BDCA8, level = 46 },                        # Moonsault
-]
+id = "jupiter_jumper"  # Jupiter Jumper
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+who00270 = 1  # Gale Dash
+who00160 = 37  # Afterimage
+who00230 = 46  # Moonsault
 
 [[edit.cards]]
-id = 0x5AAFC760  # MF/DF · wind
+id = "c01001280"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Meia-lua[C]\\nPoder de [CR]Chute do Luar[C] [CPASS
 description.ja = "[CPASSIVE01]半月[C]\\nチーム全員の[CR]月光丸・燕返し[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]半月[C]\\n全队[CR]月光丸·燕返[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]半月[C]\\n全隊[CR]月光丸·燕返[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001280"
+head = "_face/01_IE1/c01001280/c01001280.g4tx"
+hair = "#BE6D73"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

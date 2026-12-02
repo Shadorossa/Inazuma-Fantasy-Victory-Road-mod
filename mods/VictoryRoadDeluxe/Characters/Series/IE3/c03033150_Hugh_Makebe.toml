@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033150"  # Hugh Makebe
-moves = [
-  { move = 0xC2BBD4A2, level = 1 },                         # Wild Claw
-  { move = 0xF5C2A0A5, level = 10 },                        # Capoeira Grab
-  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
-  { move = 0x91AE65A1, level = 39 },                        # Giant Spider
-]
+id = "hugh_makebe"  # Hugh Makebe
+
+[edit.moves]
+whk00160 = 1  # Wild Claw
+whk00640 = 10  # Capoeira Grab
+whk00310 = 13  # Drill Smasher
+whk00600 = 39  # Giant Spider
 
 [[edit.cards]]
-id = 0x9771A406  # GK/DF · mountain
+id = "c03033150"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 178, technique = 157, pressure = 204, physical = 254, intelligence = 181, agility = 269, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reservas de guepardo[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]チーターのスタミナ[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]猎豹储备[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]獵豹儲備[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033150"
+head = "_face/03_IE3/c03033150/c03033150.g4tx"
+hair = "#6C4B70"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

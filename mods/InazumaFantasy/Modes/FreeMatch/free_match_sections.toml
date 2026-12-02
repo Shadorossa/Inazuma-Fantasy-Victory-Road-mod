@@ -1,5 +1,5 @@
 type = "VRFW.Team"
-schema = 2
+schema = 3
 # The sections this mod adds to the free-match section bar (docs/framework/team-sections.md), all on page 2:
 # «Inazuma Eleven Fantasy» lists the mod's own teams, «Community» the teams the community sends, «Team Tournament» the
 # teams of the community's Discord vote in their final order.
@@ -10,7 +10,7 @@ schema = 2
 [[VRFW.FreeMatchTab]]
 Id = "fantasy"
 Text = "InazumaFantasy.free_match_section_fantasy"  # Modes/FreeMatch/free_match_sections_texts.toml
-Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11"  # Characters/Series/IEFantasy/tab_icons.toml
+Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11"  # VictoryRoadDeluxe Characters/Series/IEFantasy/tab_icons.toml
 IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_series11_off"
 Order = 200  # after the Cross section (100)
 Page = 2
@@ -34,7 +34,7 @@ VRFW.Difficulties = [
 # (id ct_ft_community_<name>; the monthly team is named <year>_<month>) plus one line in the list below.
 [[VRFW.FreeMatchTab]]
 Id = "community"
-Text = "InazumaFantasy.free_match_section_community"  # Modes/FreeMatch/free_match_sections_texts.toml
+Text = "InazumaFantasy.free_match_section_community"  # embedded in this record
 Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_commu01"
 IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_commu01_off"
 Order = 210  # after the Fantasy section
@@ -51,14 +51,31 @@ VRFW.Difficulties = [
   { Difficulty = 9, Level = 200 },
 ]
 
+[[VRFW.FreeMatchTab.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.FreeMatchTab.embed.add]]
+id = "InazumaFantasy.free_match_section_community"
+text.en = "Community"
+text.es = "Comunidad"
+text.fr = "Communauté"
+text.de = "Gemeinschaft"
+text.it = "Comunità"
+text.pt = "Comunidade"
+text.ja = "コミュニティ"
+text.zh_hans = "社区"
+text.zh_hant = "社群"
+
 # The teams of the community's Discord vote, in their final order (1st first), each with the rank badge left of its row
 # (RankBadges: the Victory Road tournament's own art, a trophy for 1st and the reward ranking's silver and bronze medals; their
-# atlases are this screen's resources in Modes/FreeMatch/free_match_tournament.toml) and its author's credit after its name.
+# atlases are this screen's resources, the menu patch embedded in this record) and its author's credit after its name.
 # A new team: one loose file Teams/Series/IEFantasy/ct_ft_tournament_<name>_<Team_Name>.toml (id ct_ft_tournament_<name>, `export` = its .vrmod file of the same name beside it)
 # plus one line in the list below, with its Rank.
 [[VRFW.FreeMatchTab]]
 Id = "tournament"
-Text = "InazumaFantasy.free_match_section_tournament"  # Modes/FreeMatch/free_match_sections_texts.toml
+Text = "InazumaFantasy.free_match_section_tournament"  # embedded in this record
 Icon = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_vroad01"
 IconOff = "#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx:icon_list_tab_vroad01_off"
 Order = 220  # after the Community section
@@ -71,10 +88,37 @@ RankBadges = [
   "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx:icon_rank03",  # 3rd: the reward ranking's bronze medal
 ]
 Teams = [
-  { Team = "InazumaFantasy.ct_ft_tournament_jrpg", Rank = 1, Author = "Zlimy" },  # Teams/Series/IEFantasy/ct_ft_tournament_jrpg_JRPG.toml
+  { Team = "InazumaFantasy.ct_ft_tournament_jrpg", Rank = 1, Author = "Zlimy" },  # Teams/Series/IEFantasy/ct_ft_tournament_jrpg_JRPG/ct_ft_tournament_jrpg_JRPG.toml
 ]
 VRFW.Difficulties = [
   { Difficulty = 6, Level = 50 },
   { Difficulty = 7, Level = 99 },
   { Difficulty = 9, Level = 200 },
 ]
+
+[[VRFW.FreeMatchTab.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.FreeMatchTab.embed.add]]
+id = "InazumaFantasy.free_match_section_tournament"
+text.en = "Team Tournament"
+text.es = "Torneo de Equipos"
+text.fr = "Tournoi d'équipes"
+text.de = "Teamturnier"
+text.it = "Torneo a squadre"
+text.pt = "Torneio de Equipes"
+text.ja = "チームトーナメント"
+text.zh_hans = "团队锦标赛"
+text.zh_hant = "團隊錦標賽"
+
+[[VRFW.FreeMatchTab.embed]]
+type = "VRFW.Menu"
+# The atlases of the «Team Tournament» rank badges (this record's RankBadges): resources of the
+# free-match list, so the badge layer (VRFW Menus/free_match_rank_badge.toml) can show their sprites.
+schema = 2
+
+[[VRFW.FreeMatchTab.embed.VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+resources = ["#/menu/75_vroad/vroad01/vroad01_71/vroad01_71.g4tx", "#/menu/75_vroad/vroad02/vroad02_13/vroad02_13.g4tx"]

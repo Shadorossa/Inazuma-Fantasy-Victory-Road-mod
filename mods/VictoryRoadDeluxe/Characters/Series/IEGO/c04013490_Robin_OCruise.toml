@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013490"  # Robin O'Cruise
-moves = [
-  { move = 0xCF7FA2C4, level = 16 },                        # Gold Rush
-  { move = 0x14D1ED15, level = 19 },                        # Jumping Jack
-  { move = 0xD9BB22A7, level = 36 },                        # Air Ride
-  { move = 0x7D6E9A87, level = 49 },                        # The Wall
-]
+id = "robin_o_cruise"  # Robin O'Cruise
+
+[edit.moves]
+whs02510 = 16  # Gold Rush
+whs01490 = 19  # Jumping Jack
+who00590 = 36  # Air Ride
+whd00010 = 49  # The Wall
 
 [[edit.cards]]
-id = 0x8268440F  # MF/DF · wind
+id = "c04013490"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Domínio do ar[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013490"
+head = "_face/04_GO1/c04013490/c04013490.g4tx"
+hair = "#F7E5CB"
+face = "#F7E5CB"
+iris = "#4D473F"
+skin = "#F7E5CB"

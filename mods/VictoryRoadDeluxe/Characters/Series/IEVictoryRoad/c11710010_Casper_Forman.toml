@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710010"  # Casper Forman
-moves = [
-  { move = 0xF7E49F60, level = 13 },                        # Magnetism
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "casper_forman"  # Casper Forman
+
+[edit.moves]
+whd01030 = 13  # Magnetism
+whd01010 = 30  # Oglitteration
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xDC9AD6B4  # MF/DF · forest
+id = "c11710010"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pano de clones[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]分身の幕[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]分身之幕[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]分身之幕[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710010"
+head = "_face/11_VICTORY/c11710010/c11710010.g4tx"
+hair = "#FF6956"
+face = "#EEC5A4"
+iris = "#5A5A5A"
+skin = "#EEC5A4"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023260"  # Katya Felis
 moves = [
-  { move = 0xC9BAEA82, level = 14 },                        # Eye of the Storm
-  { move = 0x900C8E0A, level = 23 },                        # Maestro's Call
-  { move = 0x86F5F6E8, level = 42 },                        # Cupid's Arrow
-  { move = 0x44BCDB47, level = 58 },                        # Pyroclastic
+  { move = "who00980", level = 14 },                        # Eye of the Storm
+  { move = "whd01270", level = 23 },                        # Maestro's Call
+  { move = "whs02060", level = 42 },                        # Cupid's Arrow
+  { move = "who00770", level = 58 },                        # Pyroclastic
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x77127F83, level = 43 },                        # wko00470
+  { move = "wko00470", level = 43 },                        # wko00470
 ]
 
 [[edit.cards]]
-id = 0xE0AA5516  # MF/DF · fire
+id = "c05023260"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Olho de gata[C]\\nCom um aliado de [CPASSIVE01]Rag
 description.ja = "[CPASSIVE01]猫の目[C]\\n[CPASSIVE01]ザ・ラグーン[C]の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-20％[C]"
 description.zh_hans = "[CPASSIVE01]猫之眼[C]\\n场上有[CPASSIVE01]拉古那尔队[C]的队友时：冷却时间[CPASSIVE01]-20%[C]"
 description.zh_hant = "[CPASSIVE01]貓之眼[C]\\n場上有[CPASSIVE01]拉古那爾隊[C]的隊友時：冷卻時間[CPASSIVE01]-20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023260"
+head = "_face/05_GO2/c05023260/c05023260.g4tx"
+hair = "#FFAF82"
+face = "#F0CFB0"
+iris = "#776692"
+skin = "#EFCFB0"

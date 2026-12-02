@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010290"  # Dick Turbin
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x4D1E465C, level = 34 },                        # Fake Bomber
-  { move = 0xAA67E325, level = 40 },                        # Desert Blast
-  { move = 0xB37CD264, level = 54 },                        # Am-Bush
-]
+id = "dick_turbin"  # Dick Turbin
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00330 = 34  # Fake Bomber
+whd00580 = 40  # Desert Blast
+whd00590 = 54  # Am-Bush
 
 [[edit.cards]]
-id = 0xC668B8F4  # DF/MF · fire
+id = "c01010290"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 186, technique = 150, pressure = 239, physical = 201, intelligence = 219, agility = 167, freedom = 413 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha rochosa[C]\\nPor cada colega «Velocista» e
 description.ja = "[CPASSIVE01]岩のような岩[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]磐石岩石[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]磐石岩石[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010290"
+head = "_face/01_IE1/c01010290/c01010290.g4tx"
+hair = "#AA3106"
+face = "#E7B06F"
+iris = "#E4E1B0"
+skin = "#E7B06F"

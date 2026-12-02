@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038380"  # Nishan Naudle
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x5049A011, level = 32 },                        # Spinning Shot
-  { move = 0x06130797, level = 35 },                        # Rolling Kick
-  { move = 0x322F0C40, level = 46 },                        # Spider Web
-]
+id = "nishan_naudle"  # Nishan Naudle
+
+[edit.moves]
+who00380 = 20  # Aikido
+whs00130 = 32  # Spinning Shot
+whs00150 = 35  # Rolling Kick
+whd00060 = 46  # Spider Web
 
 [[edit.cards]]
-id = 0xF65A8924  # FW/MF · mountain
+id = "c03038380"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha da rocha[C]\\nQuando um colega «Muralha»
 description.ja = "[CPASSIVE01]岩の群れ[C]\\n「壁」の味方がボール保持中：フィジカル[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之兽群[C]\\n「铁壁」的队友持球时：体格[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之獸群[C]\\n「鐵壁」的隊友持球時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038380"
+head = "_face/03_IE3/c03038380/c03038380.g4tx"
+hair = "#584E23"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

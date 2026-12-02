@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090090"  # Asher Norwood
-moves = [
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-]
+id = "asher_norwood"  # Asher Norwood
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+who00530 = 30  # Wind God's Dance
+who00950 = 38  # Tornado Tunnel
+whs00310 = 38  # Divine Arrows
 
 [[edit.cards]]
-id = 0x393627C5  # FW/MF · wind
+id = "c11090090"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Dança da corrente[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]流れの舞[C]\\n[CPASSIVE01]二戸川中[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]水流之舞[C]\\n所有[CPASSIVE01]二户川中学[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]水流之舞[C]\\n所有[CPASSIVE01]二戶川中學[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090090"
+head = "_face/11_VICTORY/c11090090/c11090090.g4tx"
+hair = "#25313F"
+face = "#C38C77"
+iris = "#2D5380"
+skin = "#C38C77"

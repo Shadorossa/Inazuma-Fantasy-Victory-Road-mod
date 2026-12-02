@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027490"  # Elata Mighty
-moves = [
-  { move = 0xB633C4E1, level = 1 },                         # Photon Crash
-  { move = 0x28B0E96F, level = 33 },                        # Heavy Mettle
-  { move = 0x2296A01A, level = 33 },                        # Southern Cross
-  { move = 0xAEEA9F97, level = 58 },                        # Sigma Zone
-]
+id = "elata_mighty"  # Elata Mighty
+
+[edit.moves]
+whd00290 = 1  # Photon Crash
+whd00270 = 33  # Heavy Mettle
+who00430 = 33  # Southern Cross
+whd00380 = 58  # Sigma Zone
 
 [[edit.cards]]
-id = 0x297A9CB2  # DF/MF · fire
+id = "c02027490"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 186, technique = 190, pressure = 251, physical = 262, intelligence = 286, agility = 221, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho da bancada[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]スタンドの締め[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的收尾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的收尾[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027490"
+head = "_face/02_IE2/c02027490/c02027490.g4tx"
+hair = "#D66858"
+face = "#F1B67B"
+iris = "#5F907F"
+skin = "#F1B67B"

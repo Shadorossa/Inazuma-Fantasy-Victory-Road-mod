@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250110"  # Cao Cao
 moves = [
-  { move = 0x64CDCFB9, level = 13 },                        # Rising Dragon
-  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
+  { move = "who00840", level = 13 },                        # Rising Dragon
+  { move = "whd00840", level = 20 },                        # Spatial Portal
+  { move = "whd01110", level = 30 },                        # Acrobotics
+  { move = "who00040", level = 38 },                        # Illusory Ball
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1E515B2E, level = 43 },                        # wkd00670
+  { move = "wkd00670", level = 43 },                        # wkd00670
 ]
 
 [[edit.cards]]
-id = 0x78158BF0  # DF/FW · mountain
+id = "c11250110"  # DF/FW · mountain
 growth = "normal"
 stats = { kick = 246, control = 201, technique = 200, pressure = 267, physical = 270, intelligence = 316, agility = 180, freedom = 230 }
 cells = { rogue_rarity = 4 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Tartaruga Negra Sob o Sol[C]\\nPor cada aliado def
 description.ja = "[CPASSIVE01]太陽の下の玄武[C]\\nピッチ上のDFの[CPASSIVE01]ザナーク・ストレンジャーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]烈日下的玄武[C]\\n场上每有1名后卫的[CPASSIVE01]扎纳克异域[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]烈日下的玄武[C]\\n場上每有1名後衛的[CPASSIVE01]扎納克異域[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250110"
+head = "_face/11_VICTORY/c11250110/c11250110.g4tx"
+hair = "#C0DCD0"
+face = "#B3705D"
+iris = "#B52B4C"
+skin = "#B3705D"

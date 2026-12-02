@@ -1,0 +1,31 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Sprite redirects (scripts/sprite_redirects.lua; declarations: content/sprite_redirects/*.toml, the VRFW.Game.SpriteRedirect type, schema 1).
+
+[[VRFW.Hook]]
+name = "SpriteRedirects.SetLayerSprite"
+game = "Menu.SetLayerSprite"
+kind = "function"
+arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
+returns = "u64"
+apply = "script"
+
+# args[1] = the layer instance (0x5354A0): name crc at +0x4C.
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.SpriteRedirect.Layer"
+key = ["[args[1] + 0x4C]:u32", "args[2]", "args[3]"]
+write = "args[2]"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.SpriteRedirect"
+key = ["args[2]", "args[3]"]
+write = "args[2]"
+
+# (0) -> n; (i) -> path of the i-th own atlas; (-2) -> every own atlas in one text, a line "<path>\t<id>,<id>" each:
+# menu scripts load them (Interface/MenuEngine/Patches/all/009_image_spill.lua).
+[[VRFW.Command]]
+name = "CMND_VRFW_SPRITE_REDIRECT_ATLASES"
+handler = "SpriteRedirects.Atlases"

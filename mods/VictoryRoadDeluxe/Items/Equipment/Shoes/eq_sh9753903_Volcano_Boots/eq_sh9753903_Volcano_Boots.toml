@@ -1,0 +1,55 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 353DED1A ボルケイノシューズ, Galaxy
+id = "volcano_boots"
+base = "eq_sh111101"
+category = "shoes"
+icon_key = "eq_sh9753903"
+icon_png = "eq_sh9753903_Volcano_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas Volcán"
+name.en = "Volcano Boots"
+name.fr = "Crampons Volcan"
+name.de = "Vulkan-Schuhe"
+name.it = "Scarpini Vulcano"
+name.pt = "Chuteiras Vulcão"
+name.ja = "ボルケイノシューズ"
+name.zh_hans = "火山球鞋"
+name.zh_hant = "火山球鞋"
+[add.scale_stats]
+kick = 0.5857
+control = 0
+technique = 0
+pressure = 0.1714
+physical = 0.2429
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.volcano_boots"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000007", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.volcano_boots"
+price = 4
+currency = "tk_bb000001"

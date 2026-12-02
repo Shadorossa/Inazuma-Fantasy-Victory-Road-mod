@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704110"  # Corday Dremin
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0xDB01CFC1, level = 20 },                        # Thunder Beast
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "corday_dremin"  # Corday Dremin
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whs01010 = 20  # Thunder Beast
+whs00820 = 30  # Space Penguin
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x6F5A0264  # FW/MF · wind
+id = "c11704110"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Fera do Trovão[C]\\nNa primeira parte:\\npoder de
 description.ja = "[CPASSIVE01]雷獣[C]\\n前半：チーム全員の[CR]サンダービースト[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]雷兽[C]\\n上半场：全队[CR]迅雷猛兽[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]雷獸[C]\\n上半場：全隊[CR]迅雷猛獸[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704110"
+head = "_face/11_VICTORY/c11704110/c11704110.g4tx"
+hair = "#449C9E"
+face = "#FECBB8"
+iris = "#62A369"
+skin = "#FECBB8"

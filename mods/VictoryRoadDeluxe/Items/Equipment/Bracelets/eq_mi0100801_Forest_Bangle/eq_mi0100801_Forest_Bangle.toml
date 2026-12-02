@@ -1,0 +1,38 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Forest Bangle: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_mi0100801"
+element = "forest"
+passive = "item_eq_mi0100801"
+[edit.scale_stats]
+kick = 0.5857
+control = 0
+technique = 0.2429
+pressure = 0
+physical = 0
+intelligence = 0.1714
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.add]]
+id = "item_eq_mi0100801"
+blocks = ["wears_eq_mi0100801", "element_forest", "power_4"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_mi0100801"
+items = ["eq_mi0100801"]
+
+[[edit.embed.VRFW.MoveElement]]
+id = "element_forest"
+elements = ["forest"]

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027330"  # Jasmine Veile
-moves = [
-  { move = 0xAA67E325, level = 24 },                        # Desert Blast
-  { move = 0x41F3CDC2, level = 32 },                        # Scorching Tackle
-  { move = 0x121A2FFE, level = 44 },                        # Mirage Shot
-  { move = 0x70417B2E, level = 57 },                        # Deceptor Dribble
-]
+id = "jasmine_veile"  # Jasmine Veile
+
+[edit.moves]
+whd00580 = 24  # Desert Blast
+who00070 = 32  # Scorching Tackle
+whs01190 = 44  # Mirage Shot
+who00250 = 57  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0xD6DA62BD  # FW/MF · fire
+id = "c02027330"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate de brasa viva[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]熾火のフィニッシュ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]炭火终结[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]炭火終結[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027330"
+head = "_face/02_IE2/c02027330/c02027330.g4tx"
+hair = "#692F3F"
+face = "#FFC792"
+iris = "#34738F"
+skin = "#FFC792"

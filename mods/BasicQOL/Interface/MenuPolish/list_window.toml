@@ -3,6 +3,7 @@ type = "VRFW.Image"
 # panel, no drop shadow. The frame sprite keeps its translucent black fill (its own interior, stretched over the old
 # 20 px shadow margin, which turns transparent) and the two corner masks of the blue panel become square.
 schema = 1
+atlas = "#/menu/10_win/win05/win05_01/win05_01.g4tx"
 
 [[VRFW.ImageRecipe]]
 id = "frame_flat"
@@ -35,19 +36,16 @@ ops = [
 ]
 
 [[VRFW.ImageSprite]]
-atlas = "#/menu/10_win/win05/win05_01/win05_01.g4tx"
 id = "list_base02_02"
 recipe = "frame_flat"
 size = [684, 304]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/10_win/win05/win05_01/win05_01.g4tx"
 id = "list_msk00"
 recipe = "mask_bottom_square"
 size = [648, 268]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/10_win/win05/win05_01/win05_01.g4tx"
 id = "list_msk01"
 recipe = "mask_top_square"
 size = [648, 268]

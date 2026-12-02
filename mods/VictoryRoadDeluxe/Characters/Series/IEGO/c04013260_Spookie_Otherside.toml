@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013260"  # Spookie Otherside
-moves = [
-  { move = 0xC636A810, level = 2 },                         # Combustion Catch
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x9B3048AB, level = 38 },                        # Shadow Catch
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "spookie_otherside"  # Spookie Otherside
+
+[edit.moves]
+whk00760 = 2  # Combustion Catch
+whk00740 = 35  # Anchors Aweigh
+whk00800 = 38  # Shadow Catch
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x017D2472  # GK/DF · wind
+id = "c04013260"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 194, technique = 182, pressure = 201, physical = 231, intelligence = 169, agility = 266, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013260"
+head = "_face/04_GO1/c04013260/c04013260.g4tx"
+hair = "#6C496D"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

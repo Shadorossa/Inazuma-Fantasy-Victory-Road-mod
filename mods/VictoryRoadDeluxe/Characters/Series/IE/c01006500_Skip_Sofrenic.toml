@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006500"  # Skip Sofrenic
-moves = [
-  { move = 0x166B0073, level = 14 },                        # Super Armadillo
-  { move = 0x7D6E9A87, level = 24 },                        # The Wall
-  { move = 0xDD365E15, level = 36 },                        # Mole Shuffle
-  { move = 0x31ABD82E, level = 59 },                        # Circus Block
-]
+id = "skip_sofrenic"  # Skip Sofrenic
+
+[edit.moves]
+who00110 = 14  # Super Armadillo
+whd00010 = 24  # The Wall
+who00390 = 36  # Mole Shuffle
+whd00260 = 59  # Circus Block
 
 [[edit.cards]]
-id = 0x0AEE6354  # MF/DF · mountain
+id = "c01006500"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 221, technique = 204, pressure = 200, physical = 224, intelligence = 203, agility = 196, freedom = 267 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Instinto versátil[C]\\nCom um colega da sua próp
 description.ja = "[CPASSIVE01]万能の本能[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「野獣」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]万能本能[C]\\n场上有同队的同属性的队友时：\\n所有「野兽」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]萬能本能[C]\\n場上有同隊的同屬性的隊友時：\\n所有「野獸」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006500"
+head = "_face/01_IE1/c01006500/c01006500.g4tx"
+hair = "#455A6E"
+face = "#DBCCB6"
+iris = "#608E94"
+skin = "#DBCCB6"

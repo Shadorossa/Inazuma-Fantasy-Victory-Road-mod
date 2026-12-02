@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010200"  # Kelvin Steelborne
-moves = [
-  { move = 0x41CCD900, level = 13 },                        # Metal Hammer
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0xC324C788, level = 30 },                        # Blast Mine
-  { move = 0x132416F6, level = 38 },                        # Dog Run
-]
+
+[edit.moves]
+whd10110 = 13  # Metal Hammer
+whd00620 = 20  # Iron Wall
+who00780 = 30  # Blast Mine
+who00610 = 38  # Dog Run
 
 [[edit.cards]]
-id = 0xDB000323  # DF/GK · mountain
+id = "c11010200"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bigorna e Martelo[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]金床と槌[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁砧与铁锤[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵砧與鐵錘[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010200"
+head = "_face/11_VICTORY/c11010200/c11010200.g4tx"
+hair = "#ECE7ED"
+face = "#FEE0D6"
+iris = "#75A2DB"
+skin = "#FEE0D6"

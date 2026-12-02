@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001110"  # Theodore Master
-moves = [
-  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x60397CCA, level = 26 },                        # Cross Drive
-  { move = 0x3663DB4C, level = 40 },                        # Utter Gutsiness Bat
-]
+id = "theodore_master"  # Theodore Master
+
+[edit.moves]
+whs00140 = 1  # Comet Shot
+who00140 = 1  # Bewildered
+whs00210 = 26  # Cross Drive
+whs00270 = 40  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0x892BC270  # FW/MF · forest
+id = "c01001110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 248, technique = 227, pressure = 201, physical = 163, intelligence = 209, agility = 193, freedom = 251 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Recorde de fliperama[C]\\nQuando a sua equipa marc
 description.ja = "[CPASSIVE01]ゲーセンの記録[C]\\n自チームのゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3回累積）"
 description.zh_hans = "[CPASSIVE01]街机记录[C]\\n己方进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]街機紀錄[C]\\n己方進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001110"
+head = "_face/01_IE1/c01001110/c01001110.g4tx"
+hair = "#6A9389"
+face = "#EFAD6B"
+iris = "#49402E"
+skin = "#EFAD6B"

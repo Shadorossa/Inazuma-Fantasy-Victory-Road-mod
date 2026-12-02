@@ -1,0 +1,123 @@
+-- lua_patch.scope: lazy
+-- VRFW › technique looks, menu side (docs/framework/technique-look.md): the look of a move's kind (CMND_VRFW_TECHNIQUE_LOOK,
+-- declarations VRFW.TechniqueLook) drawn over the game's own fill of a move row and of the move detail card. The hooks
+-- that call it are 066_technique_look_hooks.lua. No engine call at load.
+if VRFW.technique_looks == nil then
+  local C = VRFW.commands
+  local TL = {
+    LOOK = C.VRFW_TECHNIQUE_LOOK,     -- (move) -> has, card plate, row plate, icon, power, tension, levelable
+    ICON_ATLAS = VRFW.crc32(VRFW.atlases.ICON_COMMON),
+    ICON_SLOT = VRFW.name_ids.icon_sp_area_dmy01,       -- the type icon's sprite slot (row and card)
+    ICON_MESH = VRFW.name_ids._icon_sp_area_dmy01,
+    -- a move row (personal_plate_inc SetupCharaSkillItem, the VRFW move plates)
+    ROW_ATLAS = VRFW.crc32("#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx"),
+    ROW_PLATE_SLOT = VRFW.name_ids.cmd_base_sp01,
+    ROW_POWER_NODE = VRFW.name_ids._pos_at01,           -- the AT / DF tag and the power number
+    ROW_POWER = 2467766246,                             -- the row's power number primitive
+    -- the move detail card (personal_plate_inc SetupPersonalPlateSkillDetailInfo, team02_02)
+    CARD_ATLAS = VRFW.crc32("#/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx"),
+    CARD_PLATE_SLOT = VRFW.name_ids.sp_base01,
+    CARD_TAG = VRFW.name_ids._gtxt_cmd_at01,
+    CARD_TENSION = VRFW.name_ids._pos_tension01,
+    -- The card's number primitives (power, tension cost). They are hidden one by one: the power's locator _pos_at01 is
+    -- never switched (showing it again shows its placeholder mesh _num_at_dmy01, a white square over the last digit).
+    CARD_POWER = VRFW.card_prims.PAGE1_NUMBER,
+    CARD_TENSION_NUMBER = VRFW.card_prims.TENSION_NUMBER,
+    looks = {},       -- [move] = its look, or false: read once per move
+    hidden = {},      -- ["layer:instance"] = { [number primitive] = true } this library hid on that card
+  }
+
+  --- Advanced: Technique looks: a move kind's card look on the game's move rows and detail card.
+  VRFW.technique_looks = TL
+
+  --- Advanced: The look of `move` ({ card_plate, row_plate, icon (sprite crc32, 0 = the game's), power, tension,
+  --- levelable }), nil when its kind has none. Call only from a callback.
+  function TL.of(move)
+    if type(move) ~= "number" or move == 0 then
+      return nil
+    end
+    local known = TL.looks[move]
+    if known ~= nil then
+      return known or nil
+    end
+    local ok, has, card, row, icon, power, tension, levelable = VRFW.host.try_command(TL.LOOK, move)
+    local look = false
+    if ok and has == true then
+      look = { card_plate = tonumber(card) or 0, row_plate = tonumber(row) or 0, icon = tonumber(icon) or 0,
+        power = power ~= false, tension = tension ~= false, levelable = levelable ~= false }
+    end
+    -- a failed call (the command not up yet) is asked again next time
+    if ok then
+      TL.looks[move] = look
+    end
+    return look or nil
+  end
+
+  --- Advanced: False when `move` is of a kind that never gains a grade (no level up is offered for it).
+  function TL.levelable(move)
+    local look = TL.of(move)
+    return look == nil or look.levelable
+  end
+
+  --- Advanced: False when `move` is of a kind whose cards show no tension row.
+  function TL.shows_tension(move)
+    local look = TL.of(move)
+    return look == nil or look.tension
+  end
+
+  local function sprite(layer, atlas, name, slot, inst)
+    if name ~= 0 then
+      VRFW.host.try_menu_command(C.SET_SPRITE, layer, atlas, name, slot, 0, inst)
+    end
+  end
+
+  --- Advanced: Draws the look of `move` on move row (layer, inst) after the game's fill: its plate, its type icon in
+  --- `icon_slot` (the row's own, default icon_sp_area_dmy01), and no power number or tag. The game's next fill of the
+  --- row sets all of them again.
+  function TL.dress_row(layer, inst, move, icon_slot)
+    local look = TL.of(move)
+    if look == nil then
+      return
+    end
+    sprite(layer, TL.ROW_ATLAS, look.row_plate, TL.ROW_PLATE_SLOT, inst)
+    sprite(layer, TL.ICON_ATLAS, look.icon, icon_slot or TL.ICON_SLOT, inst)
+    if not look.power then
+      VRFW.host.try_menu_command(C.NODE_VISIBLE, layer, TL.ROW_POWER_NODE, false, inst)
+      VRFW.host.try_menu_command(C.PRIM_VISIBLE, layer, inst, TL.ROW_POWER, false)
+    end
+  end
+
+  local function hide_number(layer, inst, key, number)
+    VRFW.host.try_menu_command(C.PRIM_VISIBLE, layer, inst, number, false)
+    TL.hidden[key] = TL.hidden[key] or {}
+    TL.hidden[key][number] = true
+  end
+
+  --- Advanced: Draws the look of `move` on the move detail card (layer, inst) after the game's fill: its band, its type
+  --- icon, no power number or tag, no tension row; a card of another move gets back the numbers this library hid on it
+  --- (the game shows the tension row's locator on every draw, never its number).
+  function TL.dress_card(layer, inst, move)
+    local key = tostring(layer) .. ":" .. tostring(inst)
+    local look = TL.of(move)
+    if look == nil then
+      for number in pairs(TL.hidden[key] or {}) do
+        VRFW.host.try_menu_command(C.PRIM_VISIBLE, layer, inst, number, true)
+      end
+      TL.hidden[key] = nil
+      return
+    end
+    sprite(layer, TL.CARD_ATLAS, look.card_plate, TL.CARD_PLATE_SLOT, inst)
+    if look.icon ~= 0 then
+      sprite(layer, TL.ICON_ATLAS, look.icon, TL.ICON_SLOT, inst)
+      VRFW.host.try_menu_command(C.SET_MESH_VISIBLE, layer, TL.ICON_MESH, true, inst)
+    end
+    if not look.power then
+      VRFW.host.try_menu_command(C.SET_MESH_VISIBLE, layer, TL.CARD_TAG, false, inst)
+      hide_number(layer, inst, key, TL.CARD_POWER)
+    end
+    if not look.tension then
+      VRFW.host.try_menu_command(C.NODE_VISIBLE, layer, TL.CARD_TENSION, false, inst)
+      hide_number(layer, inst, key, TL.CARD_TENSION_NUMBER)
+    end
+  end
+end

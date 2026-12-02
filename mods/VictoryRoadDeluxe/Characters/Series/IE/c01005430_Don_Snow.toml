@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005430"  # Don Snow
-moves = [
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xC0FD6AFB, level = 20 },                        # Fireball Head
-  { move = 0xA3980723, level = 56 },                        # Colosseum Guard
-]
+id = "don_snow"  # Don Snow
+
+[edit.moves]
+whk00090 = 12  # Pressure Punch
+whk00110 = 13  # Toughness Block
+whk00260 = 20  # Fireball Head
+whk00620 = 56  # Colosseum Guard
 
 [[edit.cards]]
-id = 0x32B4F54E  # GK/MF · fire
+id = "c01005430"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão fresco[C]\\nRecuperação de fôlego [CPAS
 description.ja = "[CPASSIVE01]爽やかな肺活量[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]清新肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]清新肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005430"
+head = "_face/01_IE1/c01005430/c01005430.g4tx"
+hair = "#96BA58"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

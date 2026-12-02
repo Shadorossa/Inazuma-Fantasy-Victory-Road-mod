@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010880"  # Bobby Yellow
-moves = [
-  { move = 0x94E17324, level = 13 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 18 },                        # Whirlwind
-  { move = 0x5C38F92C, level = 27 },                        # Mistral
-  { move = 0xC5B27C7E, level = 35 },                        # Storm Rider
-]
+id = "bobby_yellow"  # Bobby Yellow
+
+[edit.moves]
+whk00100 = 13  # Tornado Catch
+whk00140 = 18  # Whirlwind
+whk00180 = 27  # Mistral
+whk00560 = 35  # Storm Rider
 
 [[edit.cards]]
-id = 0xD2E40C63  # GK/DF · forest
+id = "c01010880"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 215, technique = 188, pressure = 209, physical = 219, intelligence = 204, agility = 244, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha imperturbável da floresta[C]\\nQuando um 
 description.ja = "[CPASSIVE01]森の動じない城壁[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森之沉稳城墙[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森之沉穩城牆[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010880"
+head = "_face/01_IE1/c01010880/c01010880.g4tx"
+hair = "#BFA060"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

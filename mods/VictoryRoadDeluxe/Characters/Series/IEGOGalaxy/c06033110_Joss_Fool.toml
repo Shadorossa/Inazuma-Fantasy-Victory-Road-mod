@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033110"  # Joss Fool
+id = "joss_fool"  # Joss Fool
 moves = [
-  { move = 0x7D536206, level = 13 },                        # Atlas Sword
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x90CD25B4, level = 42 },                        # Supernatural Strike
-  { move = 0xEC78BBC6, level = 56 },                        # Black Ash
+  { move = "who01280", level = 13 },                        # Atlas Sword
+  { move = "who00480", level = 38 },                        # Field of Force
+  { move = "whs01660", level = 42 },                        # Supernatural Strike
+  { move = "whs01730", level = 56 },                        # Black Ash
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x510C5BED, level = 20 },                        # wss000360
+  { move = "wss000360", level = 20 },                        # wss000360
 ]
 
 [[edit.cards]]
-id = 0xA1254EA5  # MF/FW · forest
+id = "c06033110"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 238, technique = 294, pressure = 158, physical = 205, intelligence = 208, agility = 200, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cinza negra[C]\\nPor cada aliado de [CPASSIVE01]Bi
 description.ja = "[CPASSIVE01]黒き灰[C]\\nピッチ上の[CPASSIVE01]ビッグバン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑灰[C]\\n场上每有1名[CPASSIVE01]大爆炸[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑灰[C]\\n場上每有1名[CPASSIVE01]大霹靂[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033110"
+head = "_face/06_GO3/c06033110/c06033110.g4tx"
+hair = "#C0AD9D"
+face = "#FBF7EC"
+iris = "#F0DDBD"
+skin = "#FBF7EC"

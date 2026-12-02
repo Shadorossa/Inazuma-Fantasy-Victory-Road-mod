@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110160"  # Everest Brightwell
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0xBB21DDC9, level = 20 },                        # Trina Tumble
-  { move = 0x316A7390, level = 38 },                        # Land Dragon
-  { move = 0x530CDFC1, level = 38 },                        # Mystifying Mist
-]
+id = "everest_brightwell"  # Everest Brightwell
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whd01240 = 20  # Trina Tumble
+whs00670 = 38  # Land Dragon
+whd00720 = 38  # Mystifying Mist
 
 [[edit.cards]]
-id = 0xEB3AFCFD  # DF/MF · forest
+id = "c07110160"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 197, technique = 201, pressure = 231, physical = 224, intelligence = 271, agility = 208, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Aglomerado da floresta[C]\\nPor cada colega de Flo
 description.ja = "[CPASSIVE01]森の集い[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林聚落[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林聚落[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110160"
+head = "_face/07_ARES/c07110160/c07110160.g4tx"
+hair = "#517047"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

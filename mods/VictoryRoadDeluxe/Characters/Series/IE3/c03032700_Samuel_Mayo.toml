@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032700"  # Samuel Mayo
-moves = [
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-  { move = 0x750E6DAB, level = 31 },                        # Matador Feint
-  { move = 0x316A7390, level = 48 },                        # Land Dragon
-  { move = 0x8D5B6847, level = 67 },                        # Odin Sword
-]
+id = "samuel_mayo"  # Samuel Mayo
+
+[edit.moves]
+whs01290 = 30  # Slingshot
+who00550 = 31  # Matador Feint
+whs00670 = 48  # Land Dragon
+whs01070 = 67  # Odin Sword
 
 [[edit.cards]]
-id = 0x56374B94  # FW/MF · mountain
+id = "c03032700"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dragão de Montserrat[C]\\nPoder de [CR]Dragão da
 description.ja = "[CPASSIVE01]モンセラートの竜[C]\\n[CR]ドラゴングランド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]蒙特塞拉特之龙[C]\\n[CR]地龙咆哮[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]蒙特塞拉特之龍[C]\\n[CR]地龍咆嘯[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032700"
+head = "_face/03_IE3/c03032700/c03032700.g4tx"
+hair = "#394856"
+face = "#C9956B"
+iris = "#007D81"
+skin = "#C9956B"

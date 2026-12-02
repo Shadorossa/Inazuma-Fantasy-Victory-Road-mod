@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014200"  # Bonza Barnett
-moves = [
-  { move = 0xD8794890, level = 4 },                         # Kangaroo Kick
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0xB4488239, level = 35 },                        # Look! UFO
-]
+id = "bonza_barnett"  # Bonza Barnett
+
+[edit.moves]
+who00490 = 4  # Kangaroo Kick
+who00700 = 12  # Grand Slam
+who00320 = 30  # Bubble Gum
+who01300 = 35  # Look! UFO
 
 [[edit.cards]]
-id = 0xCAF0BB4D  # MF/DF · wind
+id = "c04014200"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014200"
+head = "_face/04_GO1/c04014200/c04014200.g4tx"
+hair = "#32353E"
+face = "#FFE1B2"
+iris = "#2D98B1"
+skin = "#FFE1B2"

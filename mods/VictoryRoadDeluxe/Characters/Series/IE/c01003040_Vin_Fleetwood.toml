@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003040"  # Vin Fleetwood
-moves = [
-  { move = 0x5049A011, level = 8 },                         # Spinning Shot
-  { move = 0x4AD6453E, level = 18 },                        # Back Tornado
-  { move = 0x63BDA8A4, level = 25 },                        # Inazuma Drop
-  { move = 0x0710C61E, level = 40 },                        # Perimeter Zone
-]
+id = "vin_fleetwood"  # Vin Fleetwood
+
+[edit.moves]
+whs00130 = 8  # Spinning Shot
+whs00320 = 18  # Back Tornado
+whs00010 = 25  # Inazuma Drop
+whd00440 = 40  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x5F979489  # FW/DF · wind
+id = "c01003040"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 236, technique = 219, pressure = 217, physical = 192, intelligence = 219, agility = 197, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coragem teimosa[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]頑固な勇気[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]固执勇气[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]固執勇氣[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003040"
+head = "_face/01_IE1/c01003040/c01003040.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03039500"  # Percival Travis
 birthday = { month = 9, day = 1 }
-moves = [
-  { move = 0x4E22F64D, level = 8 },                         # Transporter Device
-  { move = 0x6BA49049, level = 19 },                        # Mystic Mist
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x2296A01A, level = 33 },                        # Southern Cross
-]
+
+[edit.moves]
+who00970 = 8  # Transporter Device
+whd00900 = 19  # Mystic Mist
+who00630 = 30  # Ultra Moon
+who00430 = 33  # Southern Cross
 
 [[edit.cards]]
-id = 0x82B218FB  # MF/DF · forest
+id = "c03039500"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 296, technique = 244, pressure = 217, physical = 144, intelligence = 305, agility = 193, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Névoa da memória[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]記憶の霧[C]\\n同じシリーズの味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]记忆之雾[C]\\n所有同系列的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]記憶之霧[C]\\n所有同系列的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039500"
+head = "_face/03_IE3/c03039500/c03039500.g4tx"
+hair = "#69595C"
+face = "#F8BF88"
+iris = "#1A1A1A"
+skin = "#F8BF88"

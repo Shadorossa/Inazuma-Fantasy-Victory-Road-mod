@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004000"  # Bryce Bergman
-moves = [
-  { move = 0x0CF4E55C, level = 12 },                        # Double Touch
-  { move = 0xDCF43422, level = 22 },                        # Aurora Dribble
-  { move = 0x79224D8B, level = 28 },                        # Freeze Shot
-  { move = 0x1FC99D68, level = 43 },                        # Snow Angel
-]
+id = "bryce_bergman"  # Bryce Bergman
+
+[edit.moves]
+who00300 = 12  # Double Touch
+who00290 = 22  # Aurora Dribble
+whs00200 = 28  # Freeze Shot
+whd00550 = 43  # Snow Angel
 
 [[edit.cards]]
-id = 0xA62C6934  # MF/DF · fire
+id = "c01004000"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 251, technique = 252, pressure = 200, physical = 203, intelligence = 231, agility = 188, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Plano paciente[C]\\nCom a bola, no meio-campo adve
 description.ja = "[CPASSIVE01]忍耐の作戦[C]\\nボール保持中、敵陣：テクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]耐心计划[C]\\n持球时、在对方半场：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]耐心計劃[C]\\n持球時、在對方半場：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004000"
+head = "_face/01_IE1/c01004000/c01004000.g4tx"
+hair = "#E1D3B8"
+face = "#E9AF6F"
+iris = "#957F45"
+skin = "#E9AF6F"

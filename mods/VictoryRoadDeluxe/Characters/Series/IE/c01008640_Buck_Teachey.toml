@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008640"  # Buck Teachey
-moves = [
-  { move = 0x19025F83, level = 9 },                         # Quick Draw
-  { move = 0xC66BD10D, level = 25 },                        # Zigzag Spark
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x1A868BED, level = 49 },                        # Clone Defence
-]
+id = "buck_teachey"  # Buck Teachey
+
+[edit.moves]
+whd00050 = 9  # Quick Draw
+who00080 = 25  # Zigzag Spark
+who00290 = 30  # Aurora Dribble
+whd00250 = 49  # Clone Defence
 
 [[edit.cards]]
-id = 0x8C1B6F3A  # DF/MF · mountain
+id = "c01008640"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 193, technique = 184, pressure = 230, physical = 224, intelligence = 255, agility = 204, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orgulho obstinado[C]\\nSe estiver a perder:\\ntéc
 description.ja = "[CPASSIVE01]頑固な誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]执拗骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]執拗驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008640"
+head = "_face/01_IE1/c01008640/c01008640.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = "#CC8475"
+skin = "#E7B06F"

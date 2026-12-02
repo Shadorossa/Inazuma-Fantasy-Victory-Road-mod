@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020160"  # Kaeo Springfield
-moves = [
-  { move = 0x18019E0A, level = 13 },                        # Double Grenade
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "kaeo_springfield"  # Kaeo Springfield
+
+[edit.moves]
+whs00540 = 13  # Double Grenade
+who00290 = 20  # Aurora Dribble
+whs01190 = 30  # Mirage Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xC8BC602C  # MF/FW · forest
+id = "c11020160"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Miragem de verão[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]夏の蜃気楼[C]\\n[CPASSIVE01]雷門中[C]の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]夏日海市蜃楼[C]\\n[CPASSIVE01]雷门中学[C]的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]夏日海市蜃樓[C]\\n[CPASSIVE01]雷門中學[C]的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020160"
+head = "_face/11_VICTORY/c11020160/c11020160.g4tx"
+hair = "#D29EC9"
+face = "#FFE4D3"
+iris = "#D4CC61"
+skin = "#FFE4D3"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130050"  # Jaxon Taggart
-moves = [
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xB01D1B68, level = 30 },                        # Power Spike
-  { move = 0x9B3048AB, level = 38 },                        # Shadow Catch
-]
+id = "jaxon_taggart"  # Jaxon Taggart
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00150 = 20  # Rocket Kobushi
+whk00830 = 30  # Power Spike
+whk00800 = 38  # Shadow Catch
 
 [[edit.cards]]
-id = 0x146FA3CD  # GK/MF · wind
+id = "c11130050"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 200, technique = 159, pressure = 225, physical = 252, intelligence = 209, agility = 261, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cada Defesa, um Impulso[C]\\nQuando alguém da sua
 description.ja = "[CPASSIVE01]セーブするたび勢いに[C]\\n自チームの選手のセーブ時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]每次扑救都是助力[C]\\n己方球员扑救成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]每次撲救都是助力[C]\\n己方球員撲救成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130050"
+head = "_face/11_VICTORY/c11130050/c11130050.g4tx"
+hair = "#D45B6A"
+face = "#FDC0A1"
+iris = "#FFBF62"
+skin = "#FDC0A1"

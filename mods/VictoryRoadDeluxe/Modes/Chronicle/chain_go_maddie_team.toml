@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Maddie's Match Taisen Route: the original chains go_02 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
@@ -63,7 +63,7 @@ Title.zh_hant = "真子的額外對戰路線"
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb: every link joins neighbouring cells, one page, no filler cells (owner rule 2026-11-21)
 Cols = 5
-Rows = 3
+Rows = 4
 
 [[VRFW.Chain.RankReward]]
 Rank = "A"
@@ -77,13 +77,14 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 Id = "start"
 Kind = "start"
 Pos = [1, 2]
+Links = ["m01"]
 
   # 1: Equipo B del Raimon (go_02, original level 20; vanilla team)
 [[VRFW.Chain.Tile]]
 Id = "m01"
 Kind = "match"
 Pos = [2, 1]
-Links = ["m02", "start"]
+Links = ["m02", "c17"]
 Team = "tm_cro_legend_GO1_10"
 Level = 16
 [[VRFW.Chain.Tile.Drop]]  # «Koala Diverman Doll» (original drop)
@@ -109,8 +110,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m02"
 Kind = "match"
-Pos = [3, 1]
-Links = ["m03"]
+Pos = [3, 2]
+Links = ["m03", "c15"]
 Team = "tm_cro_legend_GO1_01"
 Level = 21
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -137,7 +138,7 @@ Chance = 15
 Id = "m03"
 Kind = "match"
 Pos = [4, 1]
-Links = ["m04"]
+Links = ["m04", "c23"]
 Team = "VictoryRoadDeluxe.go_maddie_m03"
 Level = 23
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
@@ -164,7 +165,7 @@ Chance = 5
 Id = "m04"
 Kind = "match"
 Pos = [5, 2]
-Links = ["m05"]
+Links = ["m05", "c14"]
 Team = "VictoryRoadDeluxe.go_maddie_m04"
 Level = 25
 [[VRFW.Chain.Tile.Drop]]  # «Anchors Aweigh» (original drop)
@@ -215,63 +216,57 @@ Chance = 80
 # The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
 # progress is one character per tile in declaration order).
 
-  # a lock (was a path cell) beside the start: no match lies before it, so `PreviousRank` would always be met; it
-  # waits for the win of m01, the nearest rival reachable without passing it (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "p10"
-Kind = "blocked"
-Pos = [2, 2]  # go_02 cell 10: «Colmillos del Norte» plays elsewhere
-Links = ["m01"]
-[[VRFW.Chain.Tile.Requires]]
-Win = "tm_cro_legend_GO1_10"  # m01
-
 [[VRFW.Chain.Tile]]
 Id = "c14"
 Kind = "chest"
 Pos = [5, 3]  # go_02 cell 14: «Goliat»; moved so that no chest stands beside the start (owner 2026-11-24)
-Links = ["m04"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "c15"
 Kind = "chest"
-Pos = [5, 1]  # go_02 cell 15: «Cuervo»
-Links = ["m04"]
+Pos = [3, 3]  # go_02 cell 15: «Cuervo»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "c17"
 Kind = "chest"
-Pos = [2, 3]  # go_02 cell 17: «Barron»
-Links = ["p10"]
+Pos = [3, 1]  # go_02 cell 17: «Barron»
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "c22"
 Kind = "chest"
-Pos = [3, 3]  # go_02 cell 22: «Triángulo ZZ»
-Links = ["m05"]  # no two chests linked in a row (owner 2026-11-24)
+Pos = [4, 4]  # go_02 cell 22: «Triángulo ZZ»
 [[VRFW.Chain.Tile.Reward]]
 Item = 0xB9A6C82E  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "c23"
 Kind = "chest"
-Pos = [4, 3]  # go_02 cell 23: «Trampa fuera de juego»
-Links = ["m05"]
+Pos = [5, 1]  # go_02 cell 23: «Trampa fuera de juego»
 [[VRFW.Chain.Tile.Reward]]
 Item = "ht10010"  # stand-in for «supertáctica»
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
+
+  # a rank S lock before the road's last chest `c22` (owner 2026-12-01: rank S guards a road's last chest only)
+[[VRFW.Chain.Tile]]
+Id = "l_c22"
+Kind = "blocked"
+Pos = [4, 3]
+Links = ["m05", "c22"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_go_maddie_01"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035940"  # Hugaro Tarlow
-moves = [
-  { move = 0x24E5068E, level = 1 },                         # Fractal Repeller
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x14D1ED15, level = 33 },                        # Jumping Jack
-  { move = 0xAB1367C0, level = 43 },                        # Giant Beanstalk
-]
+id = "hugaro_tarlow"  # Hugaro Tarlow
+
+[edit.moves]
+whd00970 = 1  # Fractal Repeller
+whd01110 = 30  # Acrobotics
+whs01490 = 33  # Jumping Jack
+whs02550 = 43  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0xF72AB484  # FW/DF · mountain
+id = "c06035940"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 252, technique = 165, pressure = 162, physical = 225, intelligence = 186, agility = 198, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Elo forte[C]\\nQuando um colega ganha um duelo:\\n
 description.ja = "[CPASSIVE01]強い絆の環[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]坚固环节[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]堅固環節[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035940"
+head = "_face/06_GO3/c06035940/c06035940.g4tx"
+hair = "#A09788"
+face = "#E7E7E7"
+iris = "#030303"
+skin = "#E7E7E7"

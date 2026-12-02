@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027330"  # Giselle Roque
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0xDCC9CCA3, level = 19 },                        # Tesla Coil
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x4A17EE80, level = 35 },                        # Hunter's Net
-]
+id = "giselle_roque"  # Giselle Roque
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+whd01000 = 19  # Tesla Coil
+whd00900 = 30  # Mystic Mist
+whd00730 = 35  # Hunter's Net
 
 [[edit.cards]]
-id = 0x137D5C33  # DF/MF · forest
+id = "c05027330"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe no pé II[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]足元へのパス II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]精准脚下球 II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]精準腳下球 II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027330"
+head = "_face/05_GO2/c05027330/c05027330.g4tx"
+hair = "#8D9D76"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

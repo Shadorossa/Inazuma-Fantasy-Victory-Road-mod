@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003160"  # Tim Toppel
-moves = [
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0x5C38F92C, level = 25 },                        # Mistral
-  { move = 0xEBD03938, level = 33 },                        # Utter Gutsiness Catch
-]
+id = "tim_toppel"  # Tim Toppel
+
+[edit.moves]
+whk00090 = 9  # Pressure Punch
+whk00190 = 12  # Killer Blade
+whk00180 = 25  # Mistral
+whk00250 = 33  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x6C639C3C  # GK/DF · forest
+id = "c01003160"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 217, technique = 216, pressure = 192, physical = 251, intelligence = 213, agility = 236, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte intransponível[C]\\nSe estiver a perder:
 description.ja = "[CPASSIVE01]越えられぬ砦[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]难越堡垒[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]難越堡壘[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003160"
+head = "_face/01_IE1/c01003160/c01003160.g4tx"
+hair = "#A58684"
+face = "#EFA77E"
+iris = ""
+skin = "#EFA77E"

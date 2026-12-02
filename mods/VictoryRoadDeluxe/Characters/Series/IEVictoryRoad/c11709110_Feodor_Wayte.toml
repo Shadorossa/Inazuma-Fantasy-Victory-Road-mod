@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709110"  # Feodor Wayte
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "feodor_wayte"  # Feodor Wayte
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00600 = 20  # Foul Offence 3
+who00520 = 38  # The Ikaros
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x9D30DAB9  # MF/DF · fire
+id = "c11709110"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trote de recuperação[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]回復ジョグ[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]恢复慢跑[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]恢復慢跑[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709110"
+head = "_face/11_VICTORY/c11709110/c11709110.g4tx"
+hair = "#B74746"
+face = "#EFA679"
+iris = "#5876CC"
+skin = "#ECA779"

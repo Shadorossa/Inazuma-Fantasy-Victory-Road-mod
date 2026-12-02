@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028530_5000"  # Faiv Ess
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x3663DB4C, level = 8 },                         # Utter Gutsiness Bat
-  { move = 0x1F7F73BA, level = 8 },                         # Bicycle Slash
-  { move = 0x0BFD4D80, level = 42 },                        # Grand Slam
-]
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+whs00270 = 8  # Utter Gutsiness Bat
+whs02480 = 8  # Bicycle Slash
+who00700 = 42  # Grand Slam
 
 [[edit.cards]]
-id = 0x252A4AD0  # DF/GK · fire
+id = "c05028530_5000"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 205, technique = 182, pressure = 189, physical = 197, intelligence = 238, agility = 238, freedom = 417 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028530_5000"
+head = "_face/05_GO2/c05028530/c05028530.g4tx"
+hair = "#ACA2BB"
+face = "#F8E7CD"
+iris = "#000000"
+skin = "#FAEAD1"

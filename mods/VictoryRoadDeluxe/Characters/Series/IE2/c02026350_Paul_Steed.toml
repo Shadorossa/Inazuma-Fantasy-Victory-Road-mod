@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026350"  # Paul Steed
-moves = [
-  { move = 0x5405771D, level = 13 },                        # Supreme Spin
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xDD365E15, level = 45 },                        # Mole Shuffle
-  { move = 0x67F17FA8, level = 57 },                        # Mega Quake
-]
+id = "paul_steed"  # Paul Steed
+
+[edit.moves]
+whd00320 = 13  # Supreme Spin
+whd00010 = 13  # The Wall
+who00390 = 45  # Mole Shuffle
+whd00200 = 57  # Mega Quake
 
 [[edit.cards]]
-id = 0x383CA25E  # DF/MF · mountain
+id = "c02026350"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 200, technique = 211, pressure = 211, physical = 258, intelligence = 277, agility = 204, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muro de falésia[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]断崖の壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]悬崖之墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]懸崖之牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026350"
+head = "_face/02_IE2/c02026350/c02026350.g4tx"
+hair = "#437363"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

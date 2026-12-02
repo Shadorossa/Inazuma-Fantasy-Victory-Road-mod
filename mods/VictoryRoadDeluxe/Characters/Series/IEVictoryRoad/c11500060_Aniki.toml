@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500060"  # Aniki
-moves = [
-  { move = 0x8C990270, level = 13 },                        # Gunshot
-  { move = 0xC324C788, level = 20 },                        # Blast Mine
-  { move = 0xB1FBC783, level = 30 },                        # Reflect Buster
-  { move = 0x23AA7551, level = 38 },                        # Force Flash
-]
+id = "aniki"  # Aniki
+
+[edit.moves]
+whs01170 = 13  # Gunshot
+who00780 = 20  # Blast Mine
+whs00280 = 30  # Reflect Buster
+whs10040 = 38  # Force Flash
 
 [[edit.cards]]
-id = 0xE373C8C8  # FW/GK · mountain
+id = "c11500060"  # FW/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Palavra do Irmão Mais Velho[C]\\nFísico [CPASSIV
 description.ja = "[CPASSIVE01]兄貴の一言[C]\\n[CPASSIVE01]路地裏バックキックス[C]の味方全員のフィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]大哥一言[C]\\n所有[CPASSIVE01]后街狂徒[C]的队友的体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]大哥一言[C]\\n所有[CPASSIVE01]後街爆踢隊[C]的隊友的體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500060"
+head = "_face/11_VICTORY/c11500060/c11500060.g4tx"
+hair = "#3A3845"
+face = "#D9936F"
+iris = "#000000"
+skin = "#D9936F"

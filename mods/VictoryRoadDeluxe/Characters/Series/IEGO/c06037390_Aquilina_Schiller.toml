@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037390"  # Aquilina Schiller
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0xAF28F5A0, level = 21 },                        # The Tower
-  { move = 0x2296A01A, level = 32 },                        # Southern Cross
-  { move = 0xA955D999, level = 59 },                        # The Earth: Infinity
-]
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whd00280 = 21  # The Tower
+who00430 = 32  # Southern Cross
+whs02650 = 59  # The Earth: Infinity
 
 [[edit.cards]]
-id = 0xE51A8794  # FW/MF · forest
+id = "c06037390"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 250, technique = 250, pressure = 243, physical = 126, intelligence = 247, agility = 230, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aura de treinadora[C]\\nSe estiver a ganhar: poder
 description.ja = "[CPASSIVE01]監督のオーラ[C]\\nリード中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]教练的气场[C]\\n领先时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]教練的氣場[C]\\n領先時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037390"
+head = "_face/06_GO3/c06037390/c06037390.g4tx"
+hair = "#394A42"
+face = "#FCC6A1"
+iris = "#5F8AA0"
+skin = "#FBC5A1"

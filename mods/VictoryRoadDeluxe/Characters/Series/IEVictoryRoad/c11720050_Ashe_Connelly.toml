@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11720050"  # Ashe Connelly
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "ashe_connelly"  # Ashe Connelly
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xFF566960  # MF/FW · wind
+id = "c11720050"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Órbita estável[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]安定軌道[C]\\nピッチ上の[CPASSIVE01]宇宙研究会[C]の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳定轨道[C]\\n场上每有1名[CPASSIVE01]宇宙研究会[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩定軌道[C]\\n場上每有1名[CPASSIVE01]宇宙研究會[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720050"
+head = "_face/11_VICTORY/c11720050/c11720050.g4tx"
+hair = "#CF50A1"
+face = "#C38C77"
+iris = "#8E8FC7"
+skin = "#C38C77"

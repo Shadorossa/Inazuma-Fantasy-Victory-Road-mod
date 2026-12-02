@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031060"  # Beldio Smeraldo
-moves = [
-  { move = 0x142DBE2A, level = 1 },                         # Foul Offence
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x28B0E96F, level = 30 },                        # Heavy Mettle
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "beldio_smeraldo"  # Beldio Smeraldo
+
+[edit.moves]
+who00210 = 1  # Foul Offence
+whd00250 = 20  # Clone Defence
+whd00270 = 30  # Heavy Mettle
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x17975579  # MF/DF · forest
+id = "c03031060"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 93, control = 285, technique = 313, pressure = 169, physical = 154, intelligence = 244, agility = 174, freedom = 339 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro de esmeralda[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]エメラルドの壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]祖母绿之墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]祖母綠之牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031060"
+head = "_face/03_IE3/c03031060/c03031060.g4tx"
+hair = "#8DC847"
+face = "#FFC792"
+iris = "#CB6C2F"
+skin = "#FFC792"

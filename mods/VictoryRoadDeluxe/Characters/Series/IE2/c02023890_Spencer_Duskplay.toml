@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023890"  # Spencer Duskplay
-moves = [
-  { move = 0x18019E0A, level = 1 },                         # Double Grenade
-  { move = 0x07D16DA0, level = 29 },                        # Inazuma-1
-  { move = 0x74CC079C, level = 39 },                        # Big Fan
-  { move = 0x5506B694, level = 47 },                        # Utter Gutsiness Club
-]
+id = "spencer_duskplay"  # Spencer Duskplay
+
+[edit.moves]
+whs00540 = 1  # Double Grenade
+whs00050 = 29  # Inazuma-1
+who00450 = 39  # Big Fan
+whs00630 = 47  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0xAF02F281  # MF/FW · wind
+id = "c02023890"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jogada noturna[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]夜の一手[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]夜之一手[C]\\n场上每有1名风属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]夜之一手[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023890"
+head = "_face/02_IE2/c02023890/c02023890.g4tx"
+hair = "#EADDBA"
+face = "#BE8D69"
+iris = "#B23100"
+skin = "#BE8D69"

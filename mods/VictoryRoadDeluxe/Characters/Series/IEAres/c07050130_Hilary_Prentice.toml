@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07050130"  # Hilary Prentice
+id = "hilary_prentice"  # Hilary Prentice
 birthday = { month = 9, day = 13 }
-moves = [
-  { move = 0x5781A373, level = 13 },                        # Hurricane Arrows
-  { move = 0x4AD6453E, level = 20 },                        # Back Tornado
-  { move = 0x7207C577, level = 30 },                        # Boost Glider
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-]
+
+[edit.moves]
+whd00120 = 13  # Hurricane Arrows
+whs00320 = 20  # Back Tornado
+who00150 = 30  # Boost Glider
+whd00750 = 30  # Whirlpool
 
 [[edit.cards]]
-id = 0xA8917DDD  # MF/DF · wind
+id = "c07050130"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 247, technique = 250, pressure = 207, physical = 180, intelligence = 238, agility = 193, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tudo ao ataque[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]総攻撃[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全员进攻[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全員進攻[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050130"
+head = "_face/07_ARES/c07050130/c07050130.g4tx"
+hair = "#414141"
+face = "#FDC7A1"
+iris = "#1D2226"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003170"  # Ames Shivers
-moves = [
-  { move = 0x4523C86D, level = 8 },                         # Killer Blade
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0x5C38F92C, level = 33 },                        # Mistral
-  { move = 0xF08DB620, level = 37 },                        # Whirlwind
-]
+id = "ames_shivers"  # Ames Shivers
+
+[edit.moves]
+whk00190 = 8  # Killer Blade
+whk00470 = 30  # Majin the Hand
+whk00180 = 33  # Mistral
+whk00140 = 37  # Whirlwind
 
 [[edit.cards]]
-id = 0x7578AD7D  # GK/DF · forest
+id = "c01003170"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda paciente[C]\\nCom um colega guarda-redes de
 description.ja = "[CPASSIVE01]忍耐の守り[C]\\n林属性のGKの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]耐心守卫[C]\\n场上有林属性的门将的队友时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]耐心守衛[C]\\n場上有林屬性的門將的隊友時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003170"
+head = "_face/01_IE1/c01003170/c01003170.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = "#A79266"
+skin = "#E7B06F"

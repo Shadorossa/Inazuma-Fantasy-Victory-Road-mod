@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000210"
-moves = [
-  { move = 0xE4849E49, level = 4 },                         # Wild Dunk
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xED1BFBD3, level = 25 },                        # Fingers of Gaia
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "monta_a_t_bano"
+
+[edit.moves]
+whk01180 = 4  # Wild Dunk
+whk00780 = 12  # Whip Crack
+whk00750 = 25  # Fingers of Gaia
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x61E934EB  # GK/MF · wind
+id = "c04000210"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 209, technique = 236, pressure = 167, physical = 203, intelligence = 167, agility = 205, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000210"
+head = "_face/04_GO1/c04000210/c04000210.g4tx"
+hair = "#302D55"
+face = "#F1B67C"
+iris = "#316465"
+skin = "#F1B67C"

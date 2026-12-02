@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038360"  # Fabrice Soffner
-moves = [
-  { move = 0x79224D8B, level = 17 },                        # Freeze Shot
-  { move = 0x2EBA803A, level = 36 },                        # Dirt Ball
-  { move = 0x4DDFEDE2, level = 50 },                        # Eagle Buster
-  { move = 0x53CD747F, level = 54 },                        # Tarzan Kick
-]
+id = "fabrice_soffner"  # Fabrice Soffner
+
+[edit.moves]
+whs00200 = 17  # Freeze Shot
+whs00360 = 36  # Dirt Ball
+whs00720 = 50  # Eagle Buster
+whs00330 = 54  # Tarzan Kick
 
 [[edit.cards]]
-id = 0x68D9A4AA  # FW/MF · fire
+id = "c03038360"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 244, technique = 208, pressure = 200, physical = 135, intelligence = 192, agility = 167, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Canhonaço do fogo[C]\\nPor cada colega «Canhonei
 description.ja = "[CPASSIVE01]炎のキャノン砲[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰之炮轰[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰之砲轟[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038360"
+head = "_face/03_IE3/c03038360/c03038360.g4tx"
+hair = "#817B51"
+face = "#FABC71"
+iris = "#18404C"
+skin = "#FABC71"

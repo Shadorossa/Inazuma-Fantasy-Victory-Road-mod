@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029040"  # Bobby Duo
-moves = [
-  { move = 0x087999EE, level = 12 },                        # Heel Drop
-  { move = 0xC66BD10D, level = 18 },                        # Zigzag Spark
-  { move = 0xB633C4E1, level = 24 },                        # Photon Crash
-  { move = 0xBCE9DEAB, level = 75 },                        # Chaos Break
-]
+id = "bobby_duo"  # Bobby Duo
+
+[edit.moves]
+who00500 = 12  # Heel Drop
+who00080 = 18  # Zigzag Spark
+whd00290 = 24  # Photon Crash
+whs01250 = 75  # Chaos Break
 
 [[edit.cards]]
-id = 0x7B023D10  # DF/MF · forest
+id = "c02029040"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 194, technique = 196, pressure = 228, physical = 228, intelligence = 262, agility = 198, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fecho do trilho[C]\\nPor cada colega de Floresta e
 description.ja = "[CPASSIVE01]小道の締め[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]小径收尾[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]小徑收尾[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029040"
+head = "_face/02_IE2/c02029040/c02029040.g4tx"
+hair = "#FFF8B3"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

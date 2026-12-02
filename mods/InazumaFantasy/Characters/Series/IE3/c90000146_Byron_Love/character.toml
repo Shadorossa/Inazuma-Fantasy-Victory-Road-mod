@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Byron Love of the Fire Dragons (IE3): his own character (base row c90000146, head Characters/Series/IE3/c90000146_Byron_Love/Model) with one base
@@ -7,30 +7,37 @@ language = "en"
 
 [[add]]
 id = "byron_love_idol"  # Byron Love
-base = "c01001900"  # template: Byron Love
+template = "c01001900"  # template: Byron Love
 order = 54
-description.ja = "[芸術的/げいじゅつてき]なプレイで[敵/てき]をも[魅了/みりょう]する。\nその[姿/すがた]は[神/かみ]のように[美/うつく]しい。"
-description.en = "Captivating the opposition with artistic grace,\nhe plays with the aura of a deity from on high."
-description.es = "Su destreza artística cautiva a sus rivales, juega divinamente."
-description.fr = "Captivant ses adversaires avec une grâce artistique,\nil joue avec une aura divine."
-description.de = "Er zieht Gegner mit artistischer Eleganz in seinen Bann.\nSeine Spielweise wird von einer göttlichen Aura begleitet."
-description.it = "La sua grazia affascina anche gli avversari. Quando gioca,\nemana un'aura che sembra provenire da una divinità celeste."
-description.pt = "Cativa até os adversários com seu charme e jogadas artísticas.\nSua aura exala um ar quase divino."
-description.zh_hans = "如同艺术般的球技令对手都为之倾倒，\n优美的姿态宛如神明降临。"
-description.zh_hant = "總是以極具藝術性的球技吸引敵人目光。\n其身姿猶如神一般優美。"
+description = { all = """
+Captivating the opposition with artistic grace,
+he plays with the aura of a deity from on high.""", es = "Su destreza artística cautiva a sus rivales, juega divinamente.", fr = """
+Captivant ses adversaires avec une grâce artistique,
+il joue avec une aura divine.""", de = """
+Er zieht Gegner mit artistischer Eleganz in seinen Bann.
+Seine Spielweise wird von einer göttlichen Aura begleitet.""", it = """
+La sua grazia affascina anche gli avversari. Quando gioca,
+emana un'aura che sembra provenire da una divinità celeste.""", pt = """
+Cativa até os adversários com seu charme e jogadas artísticas.
+Sua aura exala um ar quase divino.""", ja = """
+[芸術的/げいじゅつてき]なプレイで[敵/てき]をも[魅了/みりょう]する。
+その[姿/すがた]は[神/かみ]のように[美/うつく]しい。""", zh_hans = """
+如同艺术般的球技令对手都为之倾倒，
+优美的姿态宛如神明降临。""", zh_hant = """
+總是以極具藝術性的球技吸引敵人目光。
+其身姿猶如神一般優美。""" }
+team = "byron_love_idol_team_1"
+voice = "c01001900"
 
 [add.base_row]
-id = 0x793600FC
-name = "c90000146"
-voice_bank = 0x37D7ACFB
-series = 0x8CE625A3
-team_1 = 0x1F3FF22B
-team_2 = 0x00000000
+id = "byron_love_idol"
+series = "byron_love_idol_series"
+team_2 = 0
 description_text = 0xB23752C9
 in_ie1 = 0
 
 [add.new_model]
-id = 0x5DAB3F92
+id = "c90000146_model"
 from = "c01001900"
 [add.new_model.cells]
 head_mesh_path = "_face/01_IE1/c90000146/c90000146.g4md"
@@ -39,7 +46,7 @@ head_mesh_path = "_face/01_IE1/c90000146/c90000146.g4md"
 # the album lists him with the IE3 players and signs him like them.
 [[add.cards]]
 id = "InazumaFantasy.byron_love_fire_dragon_card"
-from = 0x9E23A289  # template: Byron Love's normal card (c01001900), MF/FW · forest
+from = "c01001900"  # template: Byron Love's normal card (c01001900), MF/FW · forest
 order = 54
 growth_pattern = 1
 growth = "normal"
@@ -49,3 +56,35 @@ moves = [
     { move = "who00200", level = 5 },                     # Heaven's Time
     { move = "whs01250", level = 30 },                    # Chaos Break
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Byron Love of the Fire Dragons carries the own passive and the tags of the Byron Love he is based on.
+# byron_love_idol (based on c01001900)
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.byron_love_idol"
+passive = "VictoryRoadDeluxe.c01001900_divine_dribble"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "InazumaFantasy.byron_love_idol"
+tags = ["captain", "divine", "noble"]
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90000146"  # byron_love_idol
+id = "0x793600FC"
+head = "_face/01_IE1/c90000146/c90000146.g4tx"
+hair = "#DEDEA4"
+face = "#F6D5AA"
+iris = "#C01E17"
+skin = "#F6D5AA"
+zones = { face = "c90000146_face.png" }

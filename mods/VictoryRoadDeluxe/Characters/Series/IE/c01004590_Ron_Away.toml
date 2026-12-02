@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004590"  # Ron Away
-moves = [
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x33ED6677, level = 29 },                        # Doppelganger
-  { move = 0x3EC287DE, level = 34 },                        # Bubble Gum
-  { move = 0x2A37FC88, level = 46 },                        # Revolution V
-]
+id = "ron_away"  # Ron Away
+
+[edit.moves]
+who00070 = 25  # Scorching Tackle
+whd00160 = 29  # Doppelganger
+who00320 = 34  # Bubble Gum
+whs00560 = 46  # Revolution V
 
 [[edit.cards]]
-id = 0x71251096  # FW/MF · fire
+id = "c01004590"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 231, technique = 167, pressure = 227, physical = 149, intelligence = 167, agility = 147, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto ambicioso[C]\\nAo ganhar um duelo: poder 
 description.ja = "[CPASSIVE01]野心的な本能[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]野心本能[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]野心本能[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004590"
+head = "_face/01_IE1/c01004590/c01004590.g4tx"
+hair = "#D1B224"
+face = "#E7B06F"
+iris = "#4B4157"
+skin = "#E7B06F"

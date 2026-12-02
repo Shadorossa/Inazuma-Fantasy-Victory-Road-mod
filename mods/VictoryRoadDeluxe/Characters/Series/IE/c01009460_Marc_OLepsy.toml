@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009460"  # Marc O'Lepsy
-moves = [
-  { move = 0x5643C944, level = 12 },                        # Killer Slide
-  { move = 0x33ED6677, level = 19 },                        # Doppelganger
-  { move = 0x3EC287DE, level = 32 },                        # Bubble Gum
-  { move = 0x2DFFFFEA, level = 46 },                        # Ground Quake
-]
+id = "marc_o_lepsy"  # Marc O'Lepsy
+
+[edit.moves]
+whd00020 = 12  # Killer Slide
+whd00160 = 19  # Doppelganger
+who00320 = 32  # Bubble Gum
+whd00570 = 46  # Ground Quake
 
 [[edit.cards]]
-id = 0x0515BEB3  # DF/MF · forest
+id = "c01009460"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda dura[C]\\nAo ganhar um duelo: poder de [CPA
 description.ja = "[CPASSIVE01]硬い守り[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]坚硬守卫[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]堅硬守衛[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009460"
+head = "_face/01_IE1/c01009460/c01009460.g4tx"
+hair = "#A94A1A"
+face = "#C59253"
+iris = "#000000"
+skin = "#C59253"

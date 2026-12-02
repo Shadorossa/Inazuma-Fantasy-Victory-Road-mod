@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140530"  # Melvin Moodry
-moves = [
-  { move = 0x1A868BED, level = 13 },                        # Clone Defence
-  { move = 0xB7F1AED6, level = 20 },                        # Double Cyclone
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x5781A373, level = 38 },                        # Hurricane Arrows
-]
+id = "melvin_moodry"  # Melvin Moodry
+
+[edit.moves]
+whd00250 = 13  # Clone Defence
+whd00390 = 20  # Double Cyclone
+who00220 = 30  # Dash Storm
+whd00120 = 38  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0xF6DE1AB0  # DF/FW · wind
+id = "c11140530"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tempestade no cais[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]桟橋の嵐[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]码头风暴[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]碼頭風暴[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140530"
+head = "_face/11_VICTORY/c11140530/c11140530.g4tx"
+hair = "#494C31"
+face = "#F2C5A6"
+iris = "#8C8CC2"
+skin = "#F2C5A6"

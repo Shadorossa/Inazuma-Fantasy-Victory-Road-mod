@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807110"  # Deirdre Staples
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x79224D8B, level = 30 },                        # Freeze Shot
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "deirdre_staples"  # Deirdre Staples
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whs00430 = 20  # Dark Tornado
+whs00200 = 30  # Freeze Shot
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x8CB91F5F  # FW/MF · forest
+id = "c11807110"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Correntes da discórdia[C]\\nQuando um colega marc
 description.ja = "[CPASSIVE01]不和の鎖[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]纷争之链[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]紛爭之鏈[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807110"
+head = "_face/11_VICTORY/c11807110/c11807110.g4tx"
+hair = "#BBBAC0"
+face = "#F8D3C3"
+iris = "#000000"
+skin = "#F8D3C3"

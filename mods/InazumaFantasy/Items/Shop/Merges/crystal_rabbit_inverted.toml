@@ -3,12 +3,12 @@ if_mod = "VictoryRoadDeluxe"
 read_order = "4VictoryRoadDeluxe"
 schema = 1
 # The colour-inverted Crystal Rabbit (Techniques/Hissatsu/IEVictoryRoad/shadow_empress_inverted_Inverted_Shadow_Empress/hissatsu.toml) in the Training Shop section of keshin, miximax and
-# soul moves, at its `min_price` (`price` is below it), as the other warrior spirits. Unlocked as in the old shop: the
-# Chronicle match against Destructores (difficulty 2).
+# soul moves, at its `min_price` (`price` is below it), as the other warrior spirits. Its unlock condition is its own
+# record's (`shop_unlock` in the hissatsu.toml above).
 
 [[add]]
 id = "crystal_rabbit_inverted"
 merge = "VictoryRoadDeluxe.shops"
 extra_items = [
-    { item = "wks_fantasy_k902020", price = 1, unlock = [{ chronicle = 0x90185427, difficulty = 2 }] },
+    { item = "wks_fantasy_k902020", price = 1 },
 ]

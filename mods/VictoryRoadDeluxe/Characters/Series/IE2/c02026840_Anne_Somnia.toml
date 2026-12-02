@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026840"  # Anne Somnia
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
-  { move = 0x5B6C28ED, level = 38 },                        # Invisible Fake
-  { move = 0x28B0E96F, level = 45 },                        # Heavy Mettle
-]
+id = "anne_somnia"  # Anne Somnia
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whd00140 = 21  # Defence Scan
+who00260 = 38  # Invisible Fake
+whd00270 = 45  # Heavy Mettle
 
 [[edit.cards]]
-id = 0x2D727CFE  # DF/MF · forest
+id = "c02026840"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 190, technique = 178, pressure = 232, physical = 224, intelligence = 252, agility = 186, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulso a uma voz[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]声を揃えた鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026840"
+head = "_face/02_IE2/c02026840/c02026840.g4tx"
+hair = "#D8986D"
+face = "#FFE1B1"
+iris = "#904101"
+skin = "#FFE1B1"

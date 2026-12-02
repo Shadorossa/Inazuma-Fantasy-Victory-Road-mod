@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025670"  # Bill Clanger
-moves = [
-  { move = 0x65B7C1F1, level = 8 },                         # Sumo Stomp
-  { move = 0x166B0073, level = 19 },                        # Super Armadillo
-  { move = 0x00196EC2, level = 33 },                        # Earthquake
-  { move = 0x46FA651E, level = 45 },                        # Water Veil
-]
+id = "bill_clanger"  # Bill Clanger
+
+[edit.moves]
+whd00100 = 8  # Sumo Stomp
+who00110 = 19  # Super Armadillo
+whd00040 = 33  # Earthquake
+who00470 = 45  # Water Veil
 
 [[edit.cards]]
-id = 0x1E74ADD9  # DF/MF · mountain
+id = "c02025670"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bloqueio do glaciar[C]\\nQuando um adversário «C
 description.ja = "[CPASSIVE01]氷河のブロック[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冰川拦截[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冰川攔截[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025670"
+head = "_face/02_IE2/c02025670/c02025670.g4tx"
+hair = "#345666"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

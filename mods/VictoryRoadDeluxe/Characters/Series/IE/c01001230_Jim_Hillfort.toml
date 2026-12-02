@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001230"  # Jim Hillfort
-moves = [
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0xC7A9BB3A, level = 27 },                        # Whirlwind Cut
-  { move = 0x2D3E5454, level = 60 },                        # Clone Shot
-]
+id = "jim_hillfort"  # Jim Hillfort
+
+[edit.moves]
+whd00090 = 1  # Shadow Stitch
+whd00060 = 1  # Spider Web
+who00180 = 27  # Whirlwind Cut
+whs00160 = 60  # Clone Shot
 
 [[edit.cards]]
-id = 0xB95B1EAB  # DF/MF · wind
+id = "c01001230"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 203, technique = 208, pressure = 193, physical = 275, intelligence = 257, agility = 196, freedom = 255 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Rede de fios[C]\\nPoder de [CR]Teia de Aranha[C] [
 description.ja = "[CPASSIVE01]糸の網[C]\\nチーム全員の[CR]蜘蛛の糸[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]丝线之网[C]\\n全队[CR]蛛丝阵[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]絲線之網[C]\\n全隊[CR]蜘蛛吐絲[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001230"
+head = "_face/01_IE1/c01001230/c01001230.g4tx"
+hair = "#645631"
+face = "#E9B06B"
+iris = "#951900"
+skin = "#E9B06B"

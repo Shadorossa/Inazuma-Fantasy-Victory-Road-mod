@@ -14,6 +14,7 @@ schema = 3
 
 [[add]]
 id = "shadow_empress_inverted"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 base = "whs10090"
 manual = true
 users = 1
@@ -45,6 +46,9 @@ technique = "shadow_empress_inverted"
 # ---- The warrior spirit: a copy of the keshin Crystal Rabbit's command (wks02020) with its own model, names and summon.
 [[VRFW.HissatsuAuraCommand]]
 id = "wks_fantasy_k902020"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+# its shop rows unlock as in the old shop: the Chronicle match against Destructores (difficulty 2)
+shop_unlock = [{ chronicle = 0x90185427, difficulty = 2 }]
 from = "wks02020"
 manual = true
 # name_text = crc32("InazumaFantasy.keshin_k902020_name"), desc_text = crc32("InazumaFantasy.keshin_k902020_desc"),

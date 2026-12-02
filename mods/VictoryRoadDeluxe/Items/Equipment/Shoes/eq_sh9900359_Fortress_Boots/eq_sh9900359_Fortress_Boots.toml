@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # FF073DF0 せきへきのシューズ, Chrono Stone/Galaxy
+id = "fortress_boots"
+base = "eq_sh110201"
+category = "shoes"
+icon_key = "eq_sh9900359"
+icon_png = "eq_sh9900359_Fortress_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas de fortaleza"
+name.en = "Fortress boots"
+name.fr = "Crampons forteresse"
+name.de = "Festungsschuhe"
+name.it = "Scarpini fortezza"
+name.pt = "Chuteiras Fortaleza"
+name.ja = "せきへきのシューズ"
+name.zh_hans = "铜墙铁壁球鞋"
+name.zh_hant = "銅牆鐵壁球鞋"
+description.es = "Botas obstinadas que jamás\naceptan la derrota."
+description.en = "These boots are immovable. They will not\nturn back until the battle is won."
+description.fr = "Des crampons imposants qui ne laissent\npasser personne."
+description.de = "Ein Schuh wie eine Burg!\nGekämpft wird bis zum letzten Stollen."
+description.it = "Chi indossa questi irremovibili scarpini\nnon può ritirarsi prima della vittoria."
+description.pt = "Estas chuteiras são inabaláveis. Não recuam\naté a batalha estar ganha."
+description.ja = "びくともしないシューズ。\n勝利するまで引き下がらない。"
+description.zh_hans = "岿然不动的球鞋，\n不取胜绝不后退。"
+description.zh_hant = "巋然不動的球鞋，\n不取勝絕不後退。"
+[add.scale_stats]
+kick = 0.4571
+control = 0.1857
+technique = 0
+pressure = 0
+physical = 0.3571
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_sh110201
+item = "VictoryRoadDeluxe.fortress_boots"
+costs = [{ currency = "tk_si000001", count = 7 }, { currency = "tk_si000004", count = 5 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh110201
+item = "VictoryRoadDeluxe.fortress_boots"
+price = 3
+currency = "tk_bb000001"

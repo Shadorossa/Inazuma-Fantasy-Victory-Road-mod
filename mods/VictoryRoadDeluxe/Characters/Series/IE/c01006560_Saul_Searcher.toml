@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006560"  # Saul Searcher
-moves = [
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x259F08C6, level = 18 },                        # Whirlwind Twister
-  { move = 0x2B343D01, level = 28 },                        # Cyclone
-  { move = 0x2354CA2D, level = 50 },                        # Wind God's Dance
-]
+id = "saul_searcher"  # Saul Searcher
+
+[edit.moves]
+whd00030 = 11  # Coil Turn
+who00030 = 18  # Whirlwind Twister
+whd00070 = 28  # Cyclone
+who00530 = 50  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x5CB4C4D2  # DF/MF · wind
+id = "c01006560"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho robusto[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]屈強な閂[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]强韧门闩[C]\\n队友赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]強韌門閂[C]\\n隊友贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006560"
+head = "_face/01_IE1/c01006560/c01006560.g4tx"
+hair = "#607767"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

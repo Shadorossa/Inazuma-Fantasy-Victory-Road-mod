@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028420"  # Neil Seating
-moves = [
-  { move = 0xDD365E15, level = 16 },                        # Mole Shuffle
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x1ECA5CE1, level = 38 },                        # Wrath Shot
-  { move = 0x2B343D01, level = 50 },                        # Cyclone
-]
+id = "neil_seating"  # Neil Seating
+
+[edit.moves]
+who00390 = 16  # Mole Shuffle
+who00070 = 29  # Scorching Tackle
+whs00040 = 38  # Wrath Shot
+whd00070 = 50  # Cyclone
 
 [[edit.cards]]
-id = 0x92ED552F  # MF/DF · wind
+id = "c02028420"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 296, technique = 321, pressure = 127, physical = 170, intelligence = 215, agility = 135, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso de ar fresco[C]\\nPoder das supertécnica
 description.ja = "[CPASSIVE01]新鮮な風の拍子[C]\\nチーム全員の[CPASSIVE01]百烈ショット[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]清风节拍[C]\\n全队[CPASSIVE01]百烈踢[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]清風節拍[C]\\n全隊[CPASSIVE01]百烈踢[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028420"
+head = "_face/02_IE2/c02028420/c02028420.g4tx"
+hair = "#9F1A1A"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029110"  # Sam Willing
-moves = [
-  { move = 0xB5B7108F, level = 19 },                        # Shadow Stitch
-  { move = 0x70417B2E, level = 41 },                        # Deceptor Dribble
-  { move = 0xB7F1AED6, level = 56 },                        # Double Cyclone
-  { move = 0x29728358, level = 56 },                        # Planet Shield
-]
+id = "sam_willing"  # Sam Willing
+
+[edit.moves]
+whd00090 = 19  # Shadow Stitch
+who00250 = 41  # Deceptor Dribble
+whd00390 = 56  # Double Cyclone
+whd00370 = 56  # Planet Shield
 
 [[edit.cards]]
-id = 0x07B7A362  # DF/MF · forest
+id = "c02029110"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 209, technique = 201, pressure = 257, physical = 185, intelligence = 302, agility = 224, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho incansável[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]休まぬ締め[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的收尾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的收尾[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029110"
+head = "_face/02_IE2/c02029110/c02029110.g4tx"
+hair = "#604B38"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

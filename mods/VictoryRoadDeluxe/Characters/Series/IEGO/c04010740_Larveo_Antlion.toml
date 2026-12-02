@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010740"  # Larveo Antlion
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0xF6E75EE9, level = 24 },                        # Headbanger
-  { move = 0xDDCA0D2A, level = 32 },                        # Bouncing Bomb
-  { move = 0x1CFBA7D4, level = 71 },                        # Twister Tornado
-]
+id = "larveo_antlion"  # Larveo Antlion
+
+[edit.moves]
+who00710 = 6  # Future Eye
+whs01520 = 24  # Headbanger
+whs01510 = 32  # Bouncing Bomb
+whs02680 = 71  # Twister Tornado
 
 [[edit.cards]]
-id = 0x27352BF5  # FW/MF · wind
+id = "c04010740"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 277, technique = 250, pressure = 238, physical = 136, intelligence = 234, agility = 144, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega avançado da 
 description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010740"
+head = "_face/04_GO1/c04010740/c04010740.g4tx"
+hair = "#9E9B93"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

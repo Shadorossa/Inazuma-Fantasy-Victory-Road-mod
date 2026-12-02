@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007880"  # Bully Thrower
-moves = [
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x4E9A9232, level = 24 },                        # Spinning Cut
-  { move = 0xDCF43422, level = 37 },                        # Aurora Dribble
-]
+id = "bully_thrower"  # Bully Thrower
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whs00070 = 12  # Grenade Shot
+whd00130 = 24  # Spinning Cut
+who00290 = 37  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x72531D6A  # FW/MF · wind
+id = "c01007880"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 298, technique = 290, pressure = 138, physical = 173, intelligence = 198, agility = 150, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Miragem letal[C]\\nSe estiver a perder: velocidade
 description.ja = "[CPASSIVE01]致命的な蜃気楼[C]\\nビハインド中：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]致命海市蜃楼[C]\\n落后时：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]致命海市蜃樓[C]\\n落後時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007880"
+head = "_face/01_IE1/c01007880/c01007880.g4tx"
+hair = "#B89B9D"
+face = "#E7B06F"
+iris = "#5C7966"
+skin = "#E7B06F"

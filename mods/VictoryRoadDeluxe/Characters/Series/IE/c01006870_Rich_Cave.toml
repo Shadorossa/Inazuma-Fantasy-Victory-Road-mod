@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006870"  # Rich Cave
-moves = [
-  { move = 0x94E17324, level = 12 },                        # Tornado Catch
-  { move = 0xC0FD6AFB, level = 13 },                        # Fireball Head
-  { move = 0xA7157B91, level = 23 },                        # Power Shield
-  { move = 0xEBD03938, level = 30 },                        # Utter Gutsiness Catch
-]
+id = "rich_cave"  # Rich Cave
+
+[edit.moves]
+whk00100 = 12  # Tornado Catch
+whk00260 = 13  # Fireball Head
+whk00020 = 23  # Power Shield
+whk00250 = 30  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x4D7766C0  # GK/MF · fire
+id = "c01006870"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça paciente[C]\\nPor cada colega «Muralha»
 description.ja = "[CPASSIVE01]忍耐の鎧[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]耐心铠甲[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]耐心鎧甲[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006870"
+head = "_face/01_IE1/c01006870/c01006870.g4tx"
+hair = "#D1B223"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

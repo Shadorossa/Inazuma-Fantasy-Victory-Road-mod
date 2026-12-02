@@ -2,24 +2,17 @@ type = "VRFW.Image"
 # The portrait masks of the small card (docs/mods/basicqol.md, B6): the frozen layout team00_01_bui_fc draws the large and
 # the small card's portrait through the sprites bui_fc_chr_msk_l01 / _s01, so their names stay as the layout gives them.
 schema = 1
+atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
 id = "basicqol_card_mask"
 size = [312, 156]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "bui_fc_chr_msk_l01"
-texture = "basicqol_card_mask"
-x = 0
-y = 0
 png = "bui_fc_chr_msk_l01.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "bui_fc_chr_msk_s01"
-texture = "basicqol_card_mask"
 x = 156
-y = 0
 png = "bui_fc_chr_msk_s01.png"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025740"  # Esther Egerer
-moves = [
-  { move = 0xAC6D8A70, level = 18 },                        # Rainbow Arc
-  { move = 0x4D1E465C, level = 40 },                        # Fake Bomber
-  { move = 0xC42D6F54, level = 58 },                        # Aikido
-  { move = 0x37A1B17B, level = 68 },                        # Fire Rooster
-]
+id = "esther_egerer"  # Esther Egerer
+
+[edit.moves]
+whs00490 = 18  # Rainbow Arc
+whd00330 = 40  # Fake Bomber
+who00380 = 58  # Aikido
+whs00370 = 68  # Fire Rooster
 
 [[edit.cards]]
-id = 0x349B942D  # FW/MF · forest
+id = "c02025740"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 250, technique = 254, pressure = 165, physical = 163, intelligence = 188, agility = 211, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso da folhagem[C]\\nPor cada colega de Flores
 description.ja = "[CPASSIVE01]茂みの勢い[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]枝叶冲劲[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]枝葉衝勁[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025740"
+head = "_face/02_IE2/c02025740/c02025740.g4tx"
+hair = "#D27204"
+face = "#F8C89A"
+iris = "#1F4928"
+skin = "#F8C89A"

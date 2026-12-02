@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038190"  # Marthin Bannister
-moves = [
-  { move = 0x19025F83, level = 23 },                        # Quick Draw
-  { move = 0x3C843987, level = 43 },                        # Flurry Dash
-  { move = 0x1ECA5CE1, level = 45 },                        # Wrath Shot
-  { move = 0x3F00EDE9, level = 51 },                        # Dash Storm
-]
+id = "marthin_bannister"  # Marthin Bannister
+
+[edit.moves]
+whd00050 = 23  # Quick Draw
+who00020 = 43  # Flurry Dash
+whs00040 = 45  # Wrath Shot
+who00220 = 51  # Dash Storm
 
 [[edit.cards]]
-id = 0xECC56C0B  # FW/MF · wind
+id = "c03038190"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 117, control = 279, technique = 270, pressure = 240, physical = 169, intelligence = 257, agility = 228, freedom = 389 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Passada do vento[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]風の大股[C]\\n各ハーフの最後の3分の1：\\n「スピードスター」の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]风之大步[C]\\n每个半场的最后三分之一：\\n所有「速度型」的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]風之大步[C]\\n每個半場的最後三分之一：\\n所有「速度型」的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038190"
+head = "_face/03_IE3/c03038190/c03038190.g4tx"
+hair = "#9A923C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

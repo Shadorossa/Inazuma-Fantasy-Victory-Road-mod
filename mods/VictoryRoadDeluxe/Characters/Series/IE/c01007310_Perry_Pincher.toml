@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007310"  # Perry Pincher
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0xAAA6489B, level = 10 },                        # Spiral Shot
-  { move = 0x4741C0E8, level = 35 },                        # Steeple Shot
-  { move = 0x1A868BED, level = 41 },                        # Clone Defence
-]
+id = "perry_pincher"  # Perry Pincher
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whs00190 = 10  # Spiral Shot
+whs00920 = 35  # Steeple Shot
+whd00250 = 41  # Clone Defence
 
 [[edit.cards]]
-id = 0xAFC449C2  # FW/DF · mountain
+id = "c01007310"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 251, technique = 224, pressure = 176, physical = 188, intelligence = 188, agility = 170, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada audaz[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]果敢な暴走[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]果敢狂奔[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]果敢狂奔[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007310"
+head = "_face/01_IE1/c01007310/c01007310.g4tx"
+hair = "#5F8A81"
+face = "#E7AF72"
+iris = "#000000"
+skin = "#E7AF72"

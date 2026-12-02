@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021230"  # Mole
-moves = [
-  { move = 0xB633C4E1, level = 1 },                         # Photon Crash
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-]
+
+[edit.moves]
+whd00290 = 1  # Photon Crash
+who00410 = 1  # Warp Drive
+who00320 = 1  # Bubble Gum
+who00420 = 20  # Meteor Shower
 
 [[edit.cards]]
-id = 0xF2735756  # DF/GK · forest
+id = "c02021230"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 181, technique = 196, pressure = 259, physical = 246, intelligence = 282, agility = 207, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Toca defensiva[C]\\nQuando alguém da sua equipa g
 description.ja = "[CPASSIVE01]守りの巣穴[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]防守巢穴[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]防守巢穴[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021230"
+head = "_face/02_IE2/c02021230/c02021230.g4tx"
+hair = "#B33A49"
+face = "#ECB890"
+iris = "#5F578E"
+skin = "#ECB890"

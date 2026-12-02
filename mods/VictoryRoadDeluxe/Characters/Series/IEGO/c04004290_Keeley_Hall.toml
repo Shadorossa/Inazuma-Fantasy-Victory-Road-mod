@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004290"  # Keeley Hall
-moves = [
-  { move = 0x6F918884, level = 10 },                        # Easy Breezy
-  { move = 0x5DA7EA06, level = 27 },                        # Boomerang Bluff
-  { move = 0x3EC287DE, level = 27 },                        # Bubble Gum
-  { move = 0x4FE09C7A, level = 50 },                        # Acrobatic Keep
-]
+id = "keeley_hall"  # Keeley Hall
+
+[edit.moves]
+who00740 = 10  # Easy Breezy
+who00760 = 27  # Boomerang Bluff
+who00320 = 27  # Bubble Gum
+who00870 = 50  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0x265229B4  # MF/DF · mountain
+id = "c04004290"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 212, technique = 153, pressure = 240, physical = 217, intelligence = 223, agility = 165, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brisa de primavera[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]春のそよ風[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]春风[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]春風[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004290"
+head = "_face/04_GO1/c04004290/c04004290.g4tx"
+hair = "#EBD276"
+face = "#E4A363"
+iris = "#674C1B"
+skin = "#E4A363"

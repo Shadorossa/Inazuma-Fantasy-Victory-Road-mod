@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024870"  # Dandy
-moves = [
-  { move = 0xD262F964, level = 11 },                        # Format Disk
-  { move = 0x8A52C09B, level = 18 },                        # Doomsword Slash
-  { move = 0x457EB170, level = 36 },                        # Pyrokinetic
-  { move = 0xB8A509A7, level = 52 },                        # Asterocks
-]
+id = "dandy"  # Dandy
+
+[edit.moves]
+who01040 = 11  # Format Disk
+whs01470 = 18  # Doomsword Slash
+who00670 = 36  # Pyrokinetic
+whd01040 = 52  # Asterocks
 
 [[edit.cards]]
-id = 0x69F1D938  # MF/DF · fire
+id = "c05024870"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dândi de pés soltos[C]\\nPoder de [CPASSIVE01]dr
 description.ja = "[CPASSIVE01]軽やかな足のダンディ[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]步履轻盈的花花公子[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]步履輕盈的花花公子[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024870"
+head = "_face/05_GO2/c05024870/c05024870.g4tx"
+hair = "#E5D3AF"
+face = "#F8C89A"
+iris = "#FF7C06"
+skin = "#F8C89A"

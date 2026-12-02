@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120010"  # Maxwell Carson
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0xAAA6489B, level = 20 },                        # Spiral Shot
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-]
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whs00190 = 20  # Spiral Shot
+who00040 = 30  # Illusory Ball
+whs00320 = 38  # Back Tornado
 
 [[edit.cards]]
-id = 0xE2197ADD  # FW/MF · wind
+id = "c07120010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 270, technique = 225, pressure = 224, physical = 208, intelligence = 239, agility = 194, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de vínculo[C]\\nQuando completa um passe: o
 description.ja = "[CPASSIVE01]絆のパス[C]\\nパスを通した時：チームの絆が\\n他の選手のパスより[CPASSIVE01]+3[C]多く上がる"
 description.zh_hans = "[CPASSIVE01]羁绊传球[C]\\n传球成功时：球队的羁绊\\n比其他球员传球多增加[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]羈絆傳球[C]\\n傳球成功時：球隊的羈絆\\n比其他球員傳球多增加[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120010"
+head = "_face/11_VICTORY/c11901070/c11901070.g4tx"
+hair = "#D48479"
+face = "#FDC7A1"
+iris = "#525252"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100080"  # João
-moves = [
-  { move = 0x5E233E68, level = 13 },                        # Super Elastico
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0x6A66FA7E, level = 30 },                        # Killer Whale
-  { move = 0x2690CAFB, level = 38 },                        # Beyond the Sambadrome
-]
+id = "jo_o"  # João
+
+[edit.moves]
+who00560 = 13  # Super Elastico
+whd00410 = 20  # Flame Dance
+whd00800 = 30  # Killer Whale
+whs03170 = 38  # Beyond the Sambadrome
 
 [[edit.cards]]
-id = 0xBF53E21D  # DF/FW · wind
+id = "c08100080"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Orca da baía[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]湾のシャチ[C]\\n[CPASSIVE01]オーレ・デ・サンバ[C]の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]海湾虎鲸[C]\\n[CPASSIVE01]喝彩桑巴[C]的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]海灣虎鯨[C]\\n[CPASSIVE01]喝彩森巴[C]的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100080"
+head = "_face/08_ORION/c08100080/c08100080.g4tx"
+hair = "#487BCA"
+face = "#FAD3C4"
+iris = "#5B5F88"
+skin = "#FAD3C4"

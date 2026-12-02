@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029550"  # Graham Awn
-moves = [
-  { move = 0x5DA7EA06, level = 3 },                         # Boomerang Bluff
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0xAE2B3429, level = 28 },                        # Atomic Flare
-  { move = 0xDA3FF6C9, level = 50 },                        # Criss-Cross
-]
+id = "graham_awn"  # Graham Awn
+
+[edit.moves]
+who00760 = 3  # Boomerang Bluff
+who00930 = 13  # Heart Beat
+whs00790 = 28  # Atomic Flare
+who00790 = 50  # Criss-Cross
 
 [[edit.cards]]
-id = 0xA175F034  # MF/FW · fire
+id = "c05029550"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 247, technique = 266, pressure = 124, physical = 209, intelligence = 178, agility = 211, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resistência final de brasas[C]\\nNo último terç
 description.ja = "[CPASSIVE01]燠火の最後の抵抗[C]\\n各ハーフの最後の3分の1：\\n「スピードスター」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]余烬的最后抵抗[C]\\n每个半场的最后三分之一：\\n所有「速度型」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼的最後抵抗[C]\\n每個半場的最後三分之一：\\n所有「速度型」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029550"
+head = "_face/05_GO2/c05029550/c05029550.g4tx"
+hair = "#A4231E"
+face = "#F1B67C"
+iris = "#F29701"
+skin = "#F1B67C"

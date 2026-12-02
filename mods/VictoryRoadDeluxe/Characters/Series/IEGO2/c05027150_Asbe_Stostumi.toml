@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027150"  # Asbe Stostumi
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x1C4D4906, level = 24 },                        # Whirlpool
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "asbe_stostumi"  # Asbe Stostumi
+
+[edit.moves]
+whd00010 = 1  # The Wall
+who00750 = 20  # Frosticle
+whd00750 = 24  # Whirlpool
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0x46A32FDB  # DF/MF · wind
+id = "c05027150"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 132, control = 167, technique = 130, pressure = 261, physical = 193, intelligence = 217, agility = 204, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Terreno conhecido[C]\\nNo seu meio-campo: poder de
 description.ja = "[CPASSIVE01]勝手知ったる地[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]熟悉的地盘[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]熟悉的地盤[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027150"
+head = "_face/05_GO2/c05027150/c05027150.g4tx"
+hair = "#2C5478"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

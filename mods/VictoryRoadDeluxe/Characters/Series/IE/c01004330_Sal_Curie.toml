@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004330"  # Sal Curie
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x7D6E9A87, level = 15 },                        # The Wall
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x00196EC2, level = 35 },                        # Earthquake
-]
+id = "sal_curie"  # Sal Curie
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+whd00010 = 15  # The Wall
+whd00240 = 25  # Land of Ice
+whd00040 = 35  # Earthquake
 
 [[edit.cards]]
-id = 0x8F4784AE  # DF/MF · fire
+id = "c01004330"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 217, technique = 220, pressure = 188, physical = 243, intelligence = 255, agility = 174, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso decidido[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]決然たる勢い[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]果断冲劲[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]果斷衝勁[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004330"
+head = "_face/01_IE1/c01004330/c01004330.g4tx"
+hair = "#B37E6E"
+face = "#E8AD76"
+iris = "#000000"
+skin = "#E8AD76"

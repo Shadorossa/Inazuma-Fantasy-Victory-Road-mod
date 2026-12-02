@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08030030"  # Seth Bael
 birthday = { month = 6, day = 6 }
-moves = [
-  { move = 0x42FC0FFF, level = 1 },                         # Time Trance
-  { move = 0x78218C02, level = 20 },                        # Duskfall
-  { move = 0xE29933EC, level = 38 },                        # Dimensional Deluge
-  { move = 0x00A10ABD, level = 43 },                        # Ball Lightning
-]
+
+[edit.moves]
+whs03130 = 1  # Time Trance
+whd00710 = 20  # Duskfall
+whs02020 = 38  # Dimensional Deluge
+who00800 = 43  # Ball Lightning
 
 [[edit.cards]]
-id = 0xD05B92A3  # MF/FW · mountain
+id = "c08030030"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 232, technique = 242, pressure = 196, physical = 158, intelligence = 219, agility = 169, freedom = 289 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Transe temporal[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]時のトランス[C]\\nピッチ上の[CPASSIVE01]シャイニングサタンズ[C]の味方1人につき：\\nリキャスト時間[CPASSIVE01]-6％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]时间恍惚[C]\\n场上每有1名[CPASSIVE01]太阳撒旦[C]的队友：冷却时间[CPASSIVE01]-6%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]時間恍惚[C]\\n場上每有1名[CPASSIVE01]太陽撒旦[C]的隊友：冷卻時間[CPASSIVE01]-6%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030030"
+head = "_face/08_ORION/c08030030/c08030030.g4tx"
+hair = "#F59029"
+face = "#FFDDCD"
+iris = "#44838C"
+skin = "#FFDDCD"

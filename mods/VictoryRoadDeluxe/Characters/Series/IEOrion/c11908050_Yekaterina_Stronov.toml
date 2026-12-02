@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908050"  # Yekaterina Stronov
-moves = [
-  { move = 0x768AB9C5, level = 13 },                        # Frosticle
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x0C7FF30F, level = 38 },                        # Divine Drive
-]
+
+[edit.moves]
+who00750 = 13  # Frosticle
+whs00430 = 20  # Dark Tornado
+who00290 = 30  # Aurora Dribble
+whs03040 = 38  # Divine Drive
 
 [[edit.cards]]
-id = 0x7A28739F  # FW/DF · wind
+id = "c11908050"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 342, control = 238, technique = 231, pressure = 184, physical = 159, intelligence = 196, agility = 174, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Tornado sombrio[C]\\nNo meio-campo adversário:\\n
 description.ja = "[CPASSIVE01]闇の竜巻[C]\\n敵陣：[CR]ダークトルネード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]黑暗龙卷[C]\\n在对方半场：[CR]暗影龙卷风[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]黑暗龍捲[C]\\n在對方半場：[CR]暗影龍捲風[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908050"
+head = "_face/11_VICTORY/c11908050/c11908050.g4tx"
+hair = "#D3E2FF"
+face = "#FEE8D0"
+iris = "#BBACD5"
+skin = "#FEE8D0"

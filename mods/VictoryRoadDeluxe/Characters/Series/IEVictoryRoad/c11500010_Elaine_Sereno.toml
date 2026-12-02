@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500010"  # Elaine Sereno
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-  { move = 0x7577A26A, level = 38 },                        # God Break
-]
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+whd00790 = 20  # Ozone Flayer
+whd00900 = 38  # Mystic Mist
+whs00900 = 38  # God Break
 
 [[edit.cards]]
-id = 0xAC325E0F  # DF/MF · wind
+id = "c11500010"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 190, technique = 180, pressure = 252, physical = 247, intelligence = 286, agility = 193, freedom = 339 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fonte da névoa[C]\\nPor cada colega «Divino» em
 description.ja = "[CPASSIVE01]霧の泉[C]\\nピッチ上の「神」の味方1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]迷雾之泉[C]\\n场上每有1名「神圣」的队友：对方全队压迫[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]迷霧之泉[C]\\n場上每有1名「神聖」的隊友：對方全隊壓迫[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500010"
+head = "_face/11_VICTORY/c11500010/c11500010.g4tx"
+hair = "#252A3D"
+face = "#FEDACA"
+iris = "#39696D"
+skin = "#FFDACA"

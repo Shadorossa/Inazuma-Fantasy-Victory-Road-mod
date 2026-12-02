@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002810"  # Ringo Saturn
 moves = [
-  { move = 0xCD6AEF2D, level = 1 },                         # All-Star
-  { move = 0xD471DE6C, level = 30 },                        # Snakebite
-  { move = 0x53E9C2A3, level = 60 },                        # Capable Hands
-  { move = 0xE647BCEE, level = 62 },                        # God Hand V
+  { move = "whk00860", level = 1 },                         # All-Star
+  { move = "whk00870", level = 30 },                        # Snakebite
+  { move = "whk00880", level = 60 },                        # Capable Hands
+  { move = "whk00850", level = 62 },                        # God Hand V
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF5980CD4, level = 20 },                        # wkk00460
+  { move = "wkk00460", level = 20 },                        # wkk00460
 ]
 
 [[edit.cards]]
-id = 0xC67779B6  # GK/MF · mountain
+id = "c04002810"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 212, technique = 186, pressure = 216, physical = 263, intelligence = 215, agility = 225, freedom = 385 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Anéis de Saturno[C]\\nPor cada colega da sua saga
 description.ja = "[CPASSIVE01]土星の輪[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]土星环[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]土星環[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002810"
+head = "_face/04_GO1/c04002810/c04002810.g4tx"
+hair = "#7A4E24"
+face = "#D6A05A"
+iris = "#2EA396"
+skin = "#D6A05A"

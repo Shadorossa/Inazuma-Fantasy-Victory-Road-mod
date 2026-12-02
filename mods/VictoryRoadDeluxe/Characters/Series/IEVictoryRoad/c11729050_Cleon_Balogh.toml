@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729050"  # Cleon Balogh
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "cleon_balogh"  # Cleon Balogh
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+who00690 = 20  # Big Ball Trick
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x825E26EA  # MF/DF · forest
+id = "c11729050"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jogo sem correntes[C]\\nAgilidade [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]鎖なきプレー[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无链之战[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無鏈之戰[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729050"
+head = "_face/11_VICTORY/c11729050/c11729050.g4tx"
+hair = "#7D6A5C"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

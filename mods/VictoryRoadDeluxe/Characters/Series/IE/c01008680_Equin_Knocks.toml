@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008680"  # Equin Knocks
-moves = [
-  { move = 0x65B7C1F1, level = 7 },                         # Sumo Stomp
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x18019E0A, level = 37 },                        # Double Grenade
-  { move = 0x5E233E68, level = 49 },                        # Super Elastico
-]
+id = "equin_knocks"  # Equin Knocks
+
+[edit.moves]
+whd00100 = 7  # Sumo Stomp
+who00110 = 20  # Super Armadillo
+whs00540 = 37  # Double Grenade
+who00560 = 49  # Super Elastico
 
 [[edit.cards]]
-id = 0x20AE2036  # MF/DF · fire
+id = "c01008680"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 243, technique = 243, pressure = 213, physical = 173, intelligence = 236, agility = 192, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visão desperta[C]\\nPor cada colega de [CPASSIVE0
 description.ja = "[CPASSIVE01]目覚めた視野[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]清醒视野[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]清醒視野[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008680"
+head = "_face/01_IE1/c01008680/c01008680.g4tx"
+hair = "#A74B18"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021260"  # Fedora
-moves = [
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0xB633C4E1, level = 31 },                        # Photon Crash
-  { move = 0x4D1E465C, level = 39 },                        # Fake Bomber
-  { move = 0xA5777314, level = 65 },                        # Assault Shot
-]
+
+[edit.moves]
+who00420 = 1  # Meteor Shower
+whd00290 = 31  # Photon Crash
+whd00330 = 39  # Fake Bomber
+whs00890 = 65  # Assault Shot
 
 [[edit.cards]]
-id = 0x8F04A313  # MF/DF · fire
+id = "c02021260"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 243, technique = 251, pressure = 201, physical = 196, intelligence = 235, agility = 189, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chapéu de meteoro[C]\\nSe estiver a perder: custo
 description.ja = "[CPASSIVE01]流星の帽子[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]流星帽[C]\\n落后时：[CPASSIVE01]盘带[C]的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]流星帽[C]\\n落後時：[CPASSIVE01]盤帶[C]的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021260"
+head = "_face/02_IE2/c02021260/c02021260.g4tx"
+hair = "#6A9CB0"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

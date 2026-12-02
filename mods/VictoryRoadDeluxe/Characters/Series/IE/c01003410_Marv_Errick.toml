@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003410"  # Marv Errick
-moves = [
-  { move = 0x8DFA4265, level = 6 },                         # Toughness Block
-  { move = 0x8FBCFC3C, level = 35 },                        # Blazing Knuckle
-  { move = 0xC379BE95, level = 36 },                        # Counter Strike
-  { move = 0xA553C5C8, level = 48 },                        # Clone Block
-]
+id = "marv_errick"  # Marv Errick
+
+[edit.moves]
+whk00110 = 6  # Toughness Block
+whk00210 = 35  # Blazing Knuckle
+whk00060 = 36  # Counter Strike
+whk00320 = 48  # Clone Block
 
 [[edit.cards]]
-id = 0x25E9C810  # GK/MF · fire
+id = "c01003410"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro sólido[C]\\nSe estiver a ganhar:\\npoder de 
 description.ja = "[CPASSIVE01]堅牢な壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚实墙壁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅實牆壁[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003410"
+head = "_face/01_IE1/c01003410/c01003410.g4tx"
+hair = "#D86820"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

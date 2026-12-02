@@ -1,13 +1,13 @@
 -- The school hub's market stalls, script side: the stalls of Stalls/school_stalls.toml and the shops the mods put in
 -- them ([[BasicQOL.SchoolStallShop]] of any mod's Stalls folder) for the field menus (CMND_BASICQOL_SCHOOL_STALLS,
--- Features/school_stalls.toml). Who sells and what opens is decided by the menu side (Interface/MainMenu/SchoolHub/school_stalls); this
+-- Features/school_stalls.toml). Who sells and what opens is decided by the menu side (Interface/MainMenu/SchoolHub/Patches/school_stalls); this
 -- file only reads the declarations.
 
 BasicQOL = BasicQOL or {}
 BasicQOL.SchoolStalls = BasicQOL.SchoolStalls or {}
 local info, warn = VRFW.logger("school_stalls")
 
-local STALL_TYPE = "BasicQOL.SchoolHub.Stall"   -- the declaration type (Framework/DeclSchemas/school_stalls.toml)
+local STALL_TYPE = "BasicQOL.SchoolHub.Stall"   -- the declaration type (Framework/Schemas/school_stalls.toml)
 local STALL_KIND = "SchoolStall"
 local SHOP_KIND = "SchoolStallShop"
 local STALLS = nil

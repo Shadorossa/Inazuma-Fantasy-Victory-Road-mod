@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11718030"  # Benoni Espinoza
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x0597D3F9, level = 20 },                        # Dragon Tornado
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "benoni_espinoza"  # Benoni Espinoza
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whs00350 = 20  # Dragon Tornado
+whs00980 = 30  # Hellfire
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x2B189CD9  # FW/MF · fire
+id = "c11718030"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dragão de Fogo[C]\\nPoder de [CR]Furacão Dragão
 description.ja = "[CPASSIVE01]ファイアドラゴン[C]\\nチーム全員の[CR]ドラゴントルネード[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火龙[C]\\n全队[CR]猛龙龙卷风[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火龍[C]\\n全隊[CR]龍型龍捲風[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718030"
+head = "_face/11_VICTORY/c11718030/c11718030.g4tx"
+hair = "#2E3A38"
+face = "#B3775D"
+iris = "#000000"
+skin = "#B3775D"

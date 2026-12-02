@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010470"  # Guy Forker
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x79E3E635, level = 34 },                        # Racing Flame
-  { move = 0x7A67325B, level = 40 },                        # Flame Dance
-]
+id = "guy_forker"  # Guy Forker
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+whd00030 = 11  # Coil Turn
+whd00610 = 34  # Racing Flame
+whd00410 = 40  # Flame Dance
 
 [[edit.cards]]
-id = 0x5C66E9C8  # DF/GK · fire
+id = "c01010470"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião robusto de fogo[C]\\nPor cada colega de [
 description.ja = "[CPASSIVE01]炎の屈強な牙城[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]火之强韧据点[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]火之強韌據點[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010470"
+head = "_face/01_IE1/c01010470/c01010470.g4tx"
+hair = "#506070"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

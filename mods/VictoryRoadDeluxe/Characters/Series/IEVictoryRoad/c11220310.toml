@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220310"  # Xyron Madric
-moves = [
-  { move = 0xB9676390, level = 13 },                        # Particle Accelerator
-  { move = 0xF7E49F60, level = 20 },                        # Magnetism
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0xC9BAEA82, level = 38 },                        # Eye of the Storm
-]
+
+[edit.moves]
+whd01140 = 13  # Particle Accelerator
+whd01030 = 20  # Magnetism
+whd01110 = 30  # Acrobotics
+who00980 = 38  # Eye of the Storm
 
 [[edit.cards]]
-id = 0xC9B1838E  # DF/MF · fire
+id = "c11220310"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 190, technique = 189, pressure = 242, physical = 262, intelligence = 286, agility = 197, freedom = 271 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Giro Impossível[C]\\nPor cada colega «Acrobata»
 description.ja = "[CPASSIVE01]ありえぬ回転[C]\\nピッチ上の「アクロバット」の同じチームの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不可能的回旋[C]\\n场上每有1名「杂技型」的同队的队友：\\n[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]不可能的迴旋[C]\\n場上每有1名「雜技型」的同隊的隊友：\\n[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220310"
+head = "_face/11_VICTORY/c11220310/c11220310.g4tx"
+hair = "#E7D9D8"
+face = "#D8A58F"
+iris = "#F909B7"
+skin = "#D8A58F"

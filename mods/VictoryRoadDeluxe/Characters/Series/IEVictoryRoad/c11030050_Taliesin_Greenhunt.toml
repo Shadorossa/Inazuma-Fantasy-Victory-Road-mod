@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030050"  # Taliesin Greenhunt
-moves = [
-  { move = 0x4EA586F0, level = 13 },                        # Grand Glow
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0xBDAE2862, level = 38 },                        # Hellfire
-]
+id = "taliesin_greenhunt"  # Taliesin Greenhunt
+
+[edit.moves]
+who10050 = 13  # Grand Glow
+whd10030 = 20  # Foil Formula
+whs00180 = 30  # Patriot Shot
+whs00980 = 38  # Hellfire
 
 [[edit.cards]]
-id = 0xDF337068  # MF/FW · forest
+id = "c11030050"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe seguro[C]\\nControlo [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]確実なパス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030050"
+head = "_face/11_VICTORY/c11030050/c11030050.g4tx"
+hair = "#4B3B42"
+face = "#B3705D"
+iris = "#C6CA73"
+skin = "#B3705D"

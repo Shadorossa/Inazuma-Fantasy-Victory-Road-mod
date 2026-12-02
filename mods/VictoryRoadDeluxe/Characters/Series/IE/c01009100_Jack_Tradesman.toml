@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009100"  # Jack Tradesman
-moves = [
-  { move = 0x011AAF4B, level = 22 },                        # Gyro Head
-  { move = 0x34256515, level = 34 },                        # Dynamite Shot
-  { move = 0x4031A7F5, level = 42 },                        # Mole Fake
-  { move = 0x18019E0A, level = 48 },                        # Double Grenade
-]
+id = "jack_tradesman"  # Jack Tradesman
+
+[edit.moves]
+whs00550 = 22  # Gyro Head
+whs00170 = 34  # Dynamite Shot
+who00170 = 42  # Mole Fake
+whs00540 = 48  # Double Grenade
 
 [[edit.cards]]
-id = 0x5584DBDE  # FW/MF · mountain
+id = "c01009100"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute audaz[C]\\nAo ganhar um duelo: custo de tens
 description.ja = "[CPASSIVE01]果敢な強打[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]果敢击球[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]果敢擊球[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009100"
+head = "_face/01_IE1/c01009100/c01009100.g4tx"
+hair = "#435770"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

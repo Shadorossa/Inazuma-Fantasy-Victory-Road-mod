@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036750"  # Ian Flappable
-moves = [
-  { move = 0x7577A26A, level = 1 },                         # God Break
-  { move = 0x61FB16FD, level = 1 },                         # Divine Arrows
-  { move = 0x0D368F6B, level = 35 },                        # Heaven's Time
-  { move = 0xB7F1AED6, level = 57 },                        # Double Cyclone
-]
+id = "ian_flappable"  # Ian Flappable
 VRFW.MoveGrades = [
   { Move = 0x7577A26A, Grade = 1 },                         # God Break
 ]
 
+[edit.moves]
+whs00900 = 1  # God Break
+whs00310 = 1  # Divine Arrows
+who00200 = 35  # Heaven's Time
+whd00390 = 57  # Double Cyclone
+
 [[edit.cards]]
-id = 0xA4222886  # FW/MF · forest
+id = "c03036750"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 258, technique = 265, pressure = 194, physical = 138, intelligence = 217, agility = 188, freedom = 335 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Resplendor da floresta[C]\\nCusto de tensão [CPAS
 description.ja = "[CPASSIVE01]森の輝き[C]\\n「神」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]森林之光辉[C]\\n所有「神圣」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]森林之光輝[C]\\n所有「神聖」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036750"
+head = "_face/03_IE3/c03036750/c03036750.g4tx"
+hair = "#DCDB9B"
+face = "#FFE1B2"
+iris = "#B2A0C8"
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035460"  # Oggris Roya
-moves = [
-  { move = 0xC13F00CC, level = 1 },                         # Flower Power
-  { move = 0xAF28F5A0, level = 18 },                        # The Tower
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-]
+id = "oggris_roya"  # Oggris Roya
+
+[edit.moves]
+whk00360 = 1  # Flower Power
+whd00280 = 18  # The Tower
+whk00200 = 38  # Tsunami Wall
+whk00790 = 43  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xCDC44555  # GK/DF · wind
+id = "c06035460"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 217, technique = 198, pressure = 216, physical = 205, intelligence = 225, agility = 228, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de campeão[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]王者の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]冠军反应[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍反應[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035460"
+head = "_face/06_GO3/c06035460/c06035460.g4tx"
+hair = "#57CDAA"
+face = "#C0DBD2"
+iris = "#787773"
+skin = "#C0DBD2"

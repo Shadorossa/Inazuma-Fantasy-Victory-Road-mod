@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036300"  # Moka Rimmer
-moves = [
-  { move = 0x414BA9BD, level = 4 },                         # Pincer Pinch
-  { move = 0x066442FB, level = 25 },                        # Gusher Crusher
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0xD1E62D0A, level = 53 },                        # Mushroom Hop
-]
+id = "moka_rimmer"  # Moka Rimmer
+
+[edit.moves]
+whd00830 = 4  # Pincer Pinch
+whs02490 = 25  # Gusher Crusher
+whd00680 = 38  # The Mountain
+who01240 = 53  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x8C645BB8  # DF/MF · fire
+id = "c06036300"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Asfixia[C]\\nPressão [CPASSIVE01]+2%[C] para toda
 description.ja = "[CPASSIVE01]窒息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]窒息压迫[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]窒息壓迫[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036300"
+head = "_face/06_GO3/c06036300/c06036300.g4tx"
+hair = "#C77454"
+face = "#8CBBA9"
+iris = "#000000"
+skin = "#C77454"

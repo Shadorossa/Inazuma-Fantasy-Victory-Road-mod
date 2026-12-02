@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500330"  # Jayden Durance
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "jayden_durance"  # Jayden Durance
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+who00280 = 20  # Three-Legged Rush
+who01030 = 38  # Sword of the King
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x9C4282D4  # MF/DF · mountain
+id = "c11500330"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Polimento em grupo[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]みんなで磨く[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]集体打磨[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]集體打磨[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500330"
+head = "_face/11_VICTORY/c11500330/c11500330.g4tx"
+hair = "#424452"
+face = "#C38C77"
+iris = "#202E2E"
+skin = "#C38C77"

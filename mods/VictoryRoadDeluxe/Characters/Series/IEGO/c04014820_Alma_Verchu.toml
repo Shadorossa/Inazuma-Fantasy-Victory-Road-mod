@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014820"  # Alma Verchu
-moves = [
-  { move = 0xDDCA0D2A, level = 1 },                         # Bouncing Bomb
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xA9E3374B, level = 39 },                        # Cyclone Sprint
-]
+id = "alma_verchu"  # Alma Verchu
+
+[edit.moves]
+whs01510 = 1  # Bouncing Bomb
+whd00850 = 13  # Jumbo Sandwich
+who01030 = 38  # Sword of the King
+whd00780 = 39  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0xF5515C19  # MF/DF · mountain
+id = "c04014820"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalizador de Montanha[C]\\nPoder de [CPASSIVE01]
 description.ja = "[CPASSIVE01]山のストライカー[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射手[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射手[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014820"
+head = "_face/04_GO1/c04014820/c04014820.g4tx"
+hair = "#3B3C6A"
+face = "#FFE1B1"
+iris = "#6EA875"
+skin = "#FFE1B1"

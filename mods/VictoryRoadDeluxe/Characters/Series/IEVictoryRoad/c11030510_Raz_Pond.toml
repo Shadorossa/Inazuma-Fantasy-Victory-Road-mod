@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030510"  # Raz Pond
-moves = [
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "raz_pond"  # Raz Pond
+
+[edit.moves]
+whd00980 = 1  # Hyper-Swiper
+who00220 = 20  # Dash Storm
+who00750 = 30  # Frosticle
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xBD947787  # MF/GK · wind
+id = "c11030510"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque a quente[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ホットスタート[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]热启动[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]熱啟動[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030510"
+head = "_face/11_VICTORY/c11030510/c11030510.g4tx"
+hair = "#514861"
+face = "#FDC0A1"
+iris = "#B6B4FE"
+skin = "#FDC0A1"

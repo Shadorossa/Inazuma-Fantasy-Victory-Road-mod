@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010730"  # Graham Hush
-moves = [
-  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
-  { move = 0x17A96A44, level = 36 },                        # Clone Faker
-  { move = 0x60397CCA, level = 39 },                        # Cross Drive
-  { move = 0x568262FA, level = 49 },                        # Dark Tornado
-]
+id = "graham_hush"  # Graham Hush
+
+[edit.moves]
+whs00570 = 17  # Heel Kick
+who00010 = 36  # Clone Faker
+whs00210 = 39  # Cross Drive
+whs00430 = 49  # Dark Tornado
 
 [[edit.cards]]
-id = 0x3A4C9295  # FW/MF · mountain
+id = "c01010730"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 252, technique = 234, pressure = 209, physical = 186, intelligence = 219, agility = 201, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Debandada certeira da montanha[C]\\nQuando um cole
 description.ja = "[CPASSIVE01]山の的確な暴走[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之精确狂奔[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之精確狂奔[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010730"
+head = "_face/01_IE1/c01010730/c01010730.g4tx"
+hair = "#618981"
+face = "#C89151"
+iris = "#000000"
+skin = "#C89151"

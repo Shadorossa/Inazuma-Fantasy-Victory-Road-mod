@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036770"  # Poppy Playhard
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x4E9A9232, level = 16 },                        # Spinning Cut
-  { move = 0xD8794890, level = 32 },                        # Kangaroo Kick
-  { move = 0x3A4FFB6C, level = 70 },                        # The Ikaros
-]
+id = "poppy_playhard"  # Poppy Playhard
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+whd00130 = 16  # Spinning Cut
+who00490 = 32  # Kangaroo Kick
+who00520 = 70  # The Ikaros
 
 [[edit.cards]]
-id = 0x96144A04  # DF/MF · fire
+id = "c03036770"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 194, technique = 186, pressure = 219, physical = 217, intelligence = 251, agility = 205, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabriola do fogo[C]\\nPor cada colega «Goleador»
 description.ja = "[CPASSIVE01]炎の軽業[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]火焰之腾跃[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]火焰之騰躍[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036770"
+head = "_face/03_IE3/c03036770/c03036770.g4tx"
+hair = "#C69786"
+face = "#FFE1B1"
+iris = "#6A8B6B"
+skin = "#FFE1B1"

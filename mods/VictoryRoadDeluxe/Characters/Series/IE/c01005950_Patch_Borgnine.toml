@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005950"  # Patch Borgnine
-moves = [
-  { move = 0x1D4E888F, level = 21 },                        # Condor Dive
-  { move = 0x7B64F3D2, level = 30 },                        # Hawk Shot
-  { move = 0x3A4FFB6C, level = 61 },                        # The Ikaros
-  { move = 0x4DDFEDE2, level = 70 },                        # Eagle Buster
-]
+id = "patch_borgnine"  # Patch Borgnine
+
+[edit.moves]
+whs00240 = 21  # Condor Dive
+whs00100 = 30  # Hawk Shot
+who00520 = 61  # The Ikaros
+whs00720 = 70  # Eagle Buster
 
 [[edit.cards]]
-id = 0x6C36C19B  # MF/FW · fire
+id = "c01005950"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Drible equilibrado[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]均衡のドリブル[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]均衡盘带[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]均衡盤帶[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005950"
+head = "_face/01_IE1/c01005950/c01005950.g4tx"
+hair = "#CF7922"
+face = "#EFAD6B"
+iris = "#0B0B0B"
+skin = "#EFAD6B"

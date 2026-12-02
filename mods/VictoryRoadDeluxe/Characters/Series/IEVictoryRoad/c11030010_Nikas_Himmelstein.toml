@@ -1,64 +1,49 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11030010"  # Nikas Himmelstein
 
 [[edit.cards]]
-id = 0xBB5FB56C  # FW/DF · fire
-moves = [
-    { move = 0x75F0D2D7, level = 13 },                      # Sunshine Splitter
-    { move = 0x4EA586F0, level = 20 },                      # Grand Glow
-    { move = 0x7238D1B5, level = 30 },                      # Foil Formula
-    { move = 0x637C031A, level = 30 },                      # No Escape
-  ]
+id = "c11030010"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 332, control = 261, technique = 239, pressure = 181, physical = 215, intelligence = 220, agility = 174, freedom = 251 }
 cells = { rogue_rarity = 4 }
 
-[[edit.cards]]
-id = 0x2C2F3A7A  # special card, list of card 0xBB5FB56C
-moves = [
-    { move = 0x75F0D2D7, level = 13 },                      # Sunshine Splitter
-    { move = 0x4EA586F0, level = 20 },                      # Grand Glow
-    { move = 0x7238D1B5, level = 30 },                      # Foil Formula
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs10020 = 13  # Sunshine Splitter
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0x8247ABEB  # special card, list of card 0xBB5FB56C
-moves = [
-    { move = 0x75F0D2D7, level = 13 },                      # Sunshine Splitter
-    { move = 0x4EA586F0, level = 20 },                      # Grand Glow
-    { move = 0x7238D1B5, level = 30 },                      # Foil Formula
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c11030010@hero7"  # special card, list of card 0xBB5FB56C
+
+[edit.cards.moves]
+whs10020 = 13  # Sunshine Splitter
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0x37CB51D1  # special card, list of card 0xBB5FB56C
-moves = [
-    { move = 0x75F0D2D7, level = 13 },                      # Sunshine Splitter
-    { move = 0x4EA586F0, level = 20 },                      # Grand Glow
-    { move = 0x7238D1B5, level = 30 },                      # Foil Formula
-    { move = 0x637C031A, level = 30 },                      # No Escape
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c11030010@hero6"  # special card, list of card 0xBB5FB56C
+
+[edit.cards.moves]
+whs10020 = 13  # Sunshine Splitter
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 30  # No Escape
+
+[[edit.cards]]
+id = "c11030010@fabled"  # special card, list of card 0xBB5FB56C
+
+[edit.cards.moves]
+whs10020 = 13  # Sunshine Splitter
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 30  # No Escape
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -109,3 +94,15 @@ description.pt = "[CPASSIVE01]Aurora do norte[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]北の夜明け[C]\\nピッチ上の[CPASSIVE01]北陽学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]北方黎明[C]\\n场上每有1名[CPASSIVE01]北阳学园[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]北方黎明[C]\\n場上每有1名[CPASSIVE01]北陽學園[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030010"
+head = "_face/11_VICTORY/c11030010/c11030010.g4tx"
+hair = "#1D2121"
+face = "#C38C77"
+iris = "#8B8BC1"
+skin = "#C38C77"

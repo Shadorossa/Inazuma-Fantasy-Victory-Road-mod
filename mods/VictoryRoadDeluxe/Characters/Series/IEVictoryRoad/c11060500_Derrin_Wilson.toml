@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060500"  # Derrin Wilson
-moves = [
-  { move = 0x132416F6, level = 13 },                        # Dog Run
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-]
+id = "derrin_wilson"  # Derrin Wilson
+
+[edit.moves]
+who00610 = 13  # Dog Run
+whd00610 = 20  # Racing Flame
+who00500 = 30  # Heel Drop
+who00220 = 38  # Dash Storm
 
 [[edit.cards]]
-id = 0x6C6FC9B6  # MF/DF · fire
+id = "c11060500"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brasas nas Costas[C]\\nQuando um colega de Fogo te
 description.ja = "[CPASSIVE01]背に迫る燠火[C]\\n火属性の味方がボール保持中：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]背后的余烬[C]\\n火属性的队友持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]背後的餘燼[C]\\n火屬性的隊友持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060500"
+head = "_face/11_VICTORY/c11060500/c11060500.g4tx"
+hair = "#B59370"
+face = "#FEE0D6"
+iris = "#D8AEA7"
+skin = "#FDE0D6"

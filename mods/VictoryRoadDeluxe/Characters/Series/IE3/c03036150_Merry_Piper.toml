@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036150"  # Merry Piper
-moves = [
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x695A4A6F, level = 8 },                         # Magic
-  { move = 0x7B64F3D2, level = 13 },                        # Hawk Shot
-  { move = 0x1A868BED, level = 30 },                        # Clone Defence
-]
+id = "merry_piper"  # Merry Piper
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+who00240 = 8  # Magic
+whs00100 = 13  # Hawk Shot
+whd00250 = 30  # Clone Defence
 
 [[edit.cards]]
-id = 0xA0AF5434  # FW/MF · mountain
+id = "c03036150"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 220, technique = 185, pressure = 230, physical = 181, intelligence = 203, agility = 219, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estocada da montanha[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]山の突き[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]山之突刺[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]山之突刺[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036150"
+head = "_face/03_IE3/c03036150/c03036150.g4tx"
+hair = "#A88B28"
+face = "#784004"
+iris = ""
+skin = "#784004"

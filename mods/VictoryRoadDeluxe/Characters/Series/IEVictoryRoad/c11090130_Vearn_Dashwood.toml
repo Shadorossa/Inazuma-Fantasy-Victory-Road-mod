@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090130"  # Vearn Dashwood
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x78E027BC, level = 20 },                        # Shine Drive
-  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "vearn_dashwood"  # Vearn Dashwood
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00300 = 20  # Shine Drive
+whs00960 = 30  # Tiger Drive
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xC21BA578  # FW/MF · mountain
+id = "c11090130"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Caminho de pedra[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]石の道[C]\\n[CPASSIVE01]二戸川中[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]石径[C]\\n[CPASSIVE01]二户川中学[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]石徑[C]\\n[CPASSIVE01]二戶川中學[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090130"
+head = "_face/11_VICTORY/c11090130/c11090130.g4tx"
+hair = "#90AD5D"
+face = "#EFB98B"
+iris = "#60BFD3"
+skin = "#EEB88A"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020710"  # Romeo
 moves = [
-  { move = 0x06B22DB5, level = 1 },                         # Gyro-Blocker
-  { move = 0x8B31808E, level = 12 },                        # Wormhole
-  { move = 0xE4849E49, level = 16 },                        # Wild Dunk
-  { move = 0x4AF2F3E2, level = 57 },                        # Bridge to Nowhere
+  { move = "whk01030", level = 1 },                         # Gyro-Blocker
+  { move = "whk00410", level = 12 },                        # Wormhole
+  { move = "whk01180", level = 16 },                        # Wild Dunk
+  { move = "whk00890", level = 57 },                        # Bridge to Nowhere
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7200101B, level = 43 },                        # wkk00490
+  { move = "wkk00490", level = 43 },                        # wkk00490
 ]
 
 [[edit.cards]]
-id = 0xBB95AED4  # GK/MF · wind
+id = "c05020710"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 209, technique = 188, pressure = 274, physical = 184, intelligence = 261, agility = 236, freedom = 313 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Troca da guarda[C]\\nNo meio-campo adversário:\\n
 description.ja = "[CPASSIVE01]衛兵交代[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]换岗[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]換崗[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020710"
+head = "_face/05_GO2/c05020710/c05020710.g4tx"
+hair = "#136278"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011100"  # Bishopp Blackside
-moves = [
-  { move = 0xDD0BA694, level = 9 },                         # Okehazama Ravine
-  { move = 0x4A17EE80, level = 27 },                        # Hunter's Net
-  { move = 0x141046AB, level = 29 },                        # Overnight Fortress
-  { move = 0xAF150D21, level = 53 },                        # Swallow Counter
-]
+id = "bishopp_blackside"  # Bishopp Blackside
+
+[edit.moves]
+whd01100 = 9  # Okehazama Ravine
+whd00730 = 27  # Hunter's Net
+whd01080 = 29  # Overnight Fortress
+who01010 = 53  # Swallow Counter
 
 [[edit.cards]]
-id = 0xFF68F526  # DF/MF · fire
+id = "c04011100"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 201, technique = 190, pressure = 204, physical = 234, intelligence = 232, agility = 182, freedom = 298 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Linhagem do Muro[C]\\nSe estiver a ganhar:\\npoder
 description.ja = "[CPASSIVE01]壁の系譜[C]\\nリード中：チーム全員の[CR]一夜城[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]铁壁血统[C]\\n领先时：全队[CR]一夜城[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]鐵壁血統[C]\\n領先時：全隊[CR]一夜城[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011100"
+head = "_face/04_GO1/c04011100/c04011100.g4tx"
+hair = "#3E3B3E"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

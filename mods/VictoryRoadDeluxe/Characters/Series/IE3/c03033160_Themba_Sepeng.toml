@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033160"  # Themba Sepeng
-moves = [
-  { move = 0x7A67325B, level = 1 },                         # Flame Dance
-  { move = 0xC0A013E6, level = 17 },                        # Liar Shot
-  { move = 0xD8794890, level = 26 },                        # Kangaroo Kick
-  { move = 0xB4757AB8, level = 42 },                        # Divine Stamp
-]
+id = "themba_sepeng"  # Themba Sepeng
+
+[edit.moves]
+whd00410 = 1  # Flame Dance
+who00580 = 17  # Liar Shot
+who00490 = 26  # Kangaroo Kick
+whd00190 = 42  # Divine Stamp
 
 [[edit.cards]]
-id = 0xBC5CF7C5  # MF/DF · fire
+id = "c03033160"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 231, technique = 231, pressure = 163, physical = 193, intelligence = 194, agility = 182, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bênção de saída[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]試合開始の祝福[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]开场祝福[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]開場祝福[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033160"
+head = "_face/03_IE3/c03033160/c03033160.g4tx"
+hair = "#356E02"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

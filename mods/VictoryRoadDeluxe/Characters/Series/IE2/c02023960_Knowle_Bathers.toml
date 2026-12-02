@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023960"  # Knowle Bathers
-moves = [
-  { move = 0xA7157B91, level = 1 },                         # Power Shield
-  { move = 0xF08DB620, level = 1 },                         # Whirlwind
-  { move = 0xC0FD6AFB, level = 1 },                         # Fireball Head
-  { move = 0xEA12530F, level = 49 },                        # Double Rocket
-]
+id = "knowle_bathers"  # Knowle Bathers
+
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00140 = 1  # Whirlwind
+whk00260 = 1  # Fireball Head
+whk00350 = 49  # Double Rocket
 
 [[edit.cards]]
-id = 0x29588479  # GK/DF · wind
+id = "c02023960"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 190, technique = 174, pressure = 208, physical = 257, intelligence = 193, agility = 263, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda-redes de espuma[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]泡のキーパー[C]\\nピッチ上の[CPASSIVE01]陽花戸中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]泡沫门将[C]\\n场上每有1名[CPASSIVE01]阳花户[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]泡沫門將[C]\\n場上每有1名[CPASSIVE01]陽花戶[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023960"
+head = "_face/02_IE2/c02023960/c02023960.g4tx"
+hair = "#BC6C08"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028080"  # Sor
 moves = [
-  { move = 0x17110E3B, level = 1 },                         # Jumbo Sandwich
-  { move = 0xEEFFAE21, level = 11 },                        # Jungle Jam
-  { move = 0x4FE09C7A, level = 18 },                        # Acrobatic Keep
-  { move = 0xC66BD10D, level = 53 },                        # Zigzag Spark
+  { move = "whd00850", level = 1 },                         # Jumbo Sandwich
+  { move = "whd01020", level = 11 },                        # Jungle Jam
+  { move = "who00870", level = 18 },                        # Acrobatic Keep
+  { move = "who00080", level = 53 },                        # Zigzag Spark
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x49C9969F, level = 20 },                        # wkd00710
+  { move = "wkd00710", level = 20 },                        # wkd00710
 ]
 
 [[edit.cards]]
-id = 0xAAAC2BF7  # DF/MF · wind
+id = "c05028080"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Faísca em zigue-zague[C]\\nCom um colega «Ilusio
 description.ja = "[CPASSIVE01]ジグザグの火花[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]之字火花[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]之字火花[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028080"
+head = "_face/05_GO2/c05028080/c05028080.g4tx"
+hair = "#C63739"
+face = "#F0CFB0"
+iris = "#F9C66A"
+skin = "#F0CFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003610"  # Bo Ling
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x5643C944, level = 9 },                         # Killer Slide
-  { move = 0x55C71D2A, level = 18 },                        # About Face
-  { move = 0x29728358, level = 38 },                        # Planet Shield
-]
+id = "bo_ling"  # Bo Ling
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whd00020 = 9  # Killer Slide
+whd00220 = 18  # About Face
+whd00370 = 38  # Planet Shield
 
 [[edit.cards]]
-id = 0x266D1C7E  # DF/FW · forest
+id = "c01003610"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 144, control = 239, technique = 258, pressure = 182, physical = 221, intelligence = 288, agility = 170, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Prancheta aguerrida[C]\\nCom um colega da sua pró
 description.ja = "[CPASSIVE01]歴戦の作戦ボード[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]百战战术板[C]\\n场上有同队的同属性的队友时：获得的气势[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]百戰戰術板[C]\\n場上有同隊的同屬性的隊友時：獲得的氣勢[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003610"
+head = "_face/01_IE1/c01003610/c01003610.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#55462F"
+skin = "#E7B06F"

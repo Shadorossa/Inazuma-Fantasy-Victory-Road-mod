@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210060"  # Saros Algebra
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0xEEFFAE21, level = 30 },                        # Jungle Jam
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+whd01140 = 20  # Particle Accelerator
+whd01020 = 30  # Jungle Jam
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xC316D1C0  # DF/FW · forest
+id = "c11210060"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 190, technique = 197, pressure = 235, physical = 259, intelligence = 281, agility = 200, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo exato[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]正確な計算[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]精确计算[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]精確計算[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210060"
+head = "_face/11_VICTORY/c11210060/c11210060.g4tx"
+hair = "#415A70"
+face = "#FDC7A1"
+iris = "#00D398"
+skin = "#FCC7A1"

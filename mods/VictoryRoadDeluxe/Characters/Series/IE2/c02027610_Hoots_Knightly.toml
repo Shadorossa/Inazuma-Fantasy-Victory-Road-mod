@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027610"  # Hoots Knightly
-moves = [
-  { move = 0x1F0836D6, level = 24 },                        # Comet Shot
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x2296A01A, level = 35 },                        # Southern Cross
-  { move = 0x31ABD82E, level = 52 },                        # Circus Block
-]
+id = "hoots_knightly"  # Hoots Knightly
 VRFW.MoveGrades = [
   { Move = 0x41F3CDC2, Grade = 1 },                         # Scorching Tackle
 ]
 
+[edit.moves]
+whs00140 = 24  # Comet Shot
+who00070 = 29  # Scorching Tackle
+who00430 = 35  # Southern Cross
+whd00260 = 52  # Circus Block
+
 [[edit.cards]]
-id = 0xE227C2D4  # DF/MF · wind
+id = "c02027610"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 171, technique = 161, pressure = 240, physical = 282, intelligence = 250, agility = 223, freedom = 284 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Muro sem peso[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]重さなき壁[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]无重之墙[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]無重之牆[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027610"
+head = "_face/02_IE2/c02027610/c02027610.g4tx"
+hair = "#404E5A"
+face = "#C9956B"
+iris = "#680E0E"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035700"  # Crow Icarus
-moves = [
-  { move = 0xAF150D21, level = 5 },                         # Swallow Counter
-  { move = 0x19BA3BFC, level = 38 },                        # Dance on Air
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-  { move = 0x65766A4F, level = 47 },                        # Meteor Blade
-]
+id = "crow_icarus"  # Crow Icarus
+
+[edit.moves]
+who01010 = 5  # Swallow Counter
+who00810 = 38  # Dance on Air
+whs01180 = 38  # Fireball Screw
+whs00510 = 47  # Meteor Blade
 
 [[edit.cards]]
-id = 0x99D85C8A  # MF/FW · fire
+id = "c06035700"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035700"
+head = "_face/06_GO3/c06035700/c06035700.g4tx"
+hair = "#3D485E"
+face = "#000000"
+iris = ""
+skin = "#9DA2A7"

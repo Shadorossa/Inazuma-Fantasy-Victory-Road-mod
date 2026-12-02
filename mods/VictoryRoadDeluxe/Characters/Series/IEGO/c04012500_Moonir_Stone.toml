@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012500"  # Moonir Stone
-moves = [
-  { move = 0x81FC5E34, level = 6 },                         # Driving Header
-  { move = 0x56FBAD3B, level = 19 },                        # Seal Matrix
-  { move = 0x9FEEC7A9, level = 28 },                        # Gigaton Head
-  { move = 0x7D6E9A87, level = 33 },                        # The Wall
-]
+id = "moonir_stone"  # Moonir Stone
+
+[edit.moves]
+whs02460 = 6  # Driving Header
+who00860 = 19  # Seal Matrix
+whs02070 = 28  # Gigaton Head
+whd00010 = 33  # The Wall
 
 [[edit.cards]]
-id = 0xEAD4F214  # MF/FW · mountain
+id = "c04012500"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 244, technique = 243, pressure = 188, physical = 193, intelligence = 207, agility = 166, freedom = 267 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Especialista em Cabeceio[C]\\nPoder de [CR]Golpe G
 description.ja = "[CPASSIVE01]ヘディングのスペシャリスト[C]\\nチーム全員の[CR]ギガトンヘッド[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]头球之专家[C]\\n全队[CR]亿万吨头槌[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]頭球之專家[C]\\n全隊[CR]億萬噸頭槌[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012500"
+head = "_face/04_GO1/c04012500/c04012500.g4tx"
+hair = "#DBDFD9"
+face = "#FFE1B1"
+iris = "#5D4131"
+skin = "#FFE1B1"

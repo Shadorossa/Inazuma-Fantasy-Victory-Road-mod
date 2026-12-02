@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003100"  # Coeus Heavens
-moves = [
-  { move = 0xA0BDF96F, level = 5 },                         # Ballista Barrage
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0x4FE09C7A, level = 54 },                        # Acrobatic Keep
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
-]
+id = "coeus_heavens"  # Coeus Heavens
+
+[edit.moves]
+whs01540 = 5  # Ballista Barrage
+whd00980 = 13  # Hyper-Swiper
+who00870 = 54  # Acrobatic Keep
+whd00790 = 60  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x6801141D  # FW/MF · wind
+id = "c04003100"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 236, technique = 198, pressure = 174, physical = 200, intelligence = 170, agility = 155, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Céus abertos[C]\\nPor cada colega «Divino» em c
 description.ja = "[CPASSIVE01]開かれた空[C]\\nピッチ上の「神」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]开阔天空[C]\\n场上每有1名「神圣」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]開闊天空[C]\\n場上每有1名「神聖」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003100"
+head = "_face/04_GO1/c04003100/c04003100.g4tx"
+hair = "#C5C69A"
+face = "#FFE1B1"
+iris = "#3C3D68"
+skin = "#FFE1B1"

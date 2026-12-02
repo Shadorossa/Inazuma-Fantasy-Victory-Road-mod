@@ -185,8 +185,9 @@ Board.api = {
   -- The training mode on the board (call it inside "press"); it answers false when its layers are not in the screen.
   training = function() return Board.training_run() end,
   detail_layer = Board.move_detail_layer,
-  -- Where a part drawn after the move detail's learn level tab starts: x, y (screen units, y up) and whether the tab shows.
-  level_tab_end = function() return Board.level_tab_end() end,
+  -- The top-left corner of a move window's «IA activada» tag (screen units, y up; default the move detail window), nil
+  -- while it is hidden: parts drawn under the tag (Basic QOL's combo partner row) start there.
+  ai_tag_place = function(layer, instance) return Board.ai_tag_place(layer, instance) end,
   -- The row cursor layer, which an action that draws its own list over the board hides meanwhile.
   cursor_layer = function() return L_CURSOR end,
   on_move_detail = function(key, listener) move_detail_listeners[key] = listener end,

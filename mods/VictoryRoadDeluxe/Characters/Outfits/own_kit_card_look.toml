@@ -11,3 +11,21 @@ rarity = [0, 4]
 not_cards = ["c04000080_moment_card", "c01001900_moment_card"]   # the Moment cards wear their kit by the era kit switch (era_kit.toml)
 switch_bit = 0x800
 priority = 5
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the name of the switch of a normal card's own kit in «Equipamiento» (Cards/Looks/own_kit.toml)
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.OwnKit"
+text.en = "Own kit"
+text.es = "Equipación propia"
+text.fr = "Tenue personnelle"
+text.de = "Eigenes Trikot"
+text.it = "Divisa personale"
+text.pt = "Uniforme próprio"
+text.ja = "専用ユニフォーム"
+text.zh_hans = "专属球衣"
+text.zh_hant = "專屬球衣"

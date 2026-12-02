@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023300"  # Roland Climbstein
 birthday = { month = 6, day = 7 }
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x79224D8B, level = 19 },                        # Freeze Shot
-  { move = 0x19C3F43D, level = 19 },                        # Eternal Blizzard
-  { move = 0x5E5AF1A9, level = 55 },                        # Northern Impact
-]
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whs00200 = 19  # Freeze Shot
+whs00440 = 19  # Eternal Blizzard
+whs00930 = 55  # Northern Impact
 
 [[edit.cards]]
-id = 0x7295A629  # FW/DF · wind
+id = "c02023300"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Icebergue ofensivo[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]攻めの氷山[C]\\n[CPASSIVE01]白恋中[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]进攻冰山[C]\\n[CPASSIVE01]白恋[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]進攻冰山[C]\\n[CPASSIVE01]白戀[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023300"
+head = "_face/02_IE2/c02023300/c02023300.g4tx"
+hair = "#659690"
+face = "#FDC7A1"
+iris = "#7D7864"
+skin = "#FDC7A1"

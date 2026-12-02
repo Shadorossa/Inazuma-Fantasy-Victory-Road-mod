@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024680"  # Mitch Blackston
-moves = [
-  { move = 0x3D4653B0, level = 1 },                         # Poison Fog
-  { move = 0x568262FA, level = 1 },                         # Dark Tornado
-  { move = 0x71831119, level = 34 },                        # Foul Offence 2
-  { move = 0x8EDFBC29, level = 70 },                        # Double Jaw
-]
+id = "mitch_blackston"  # Mitch Blackston
+
+[edit.moves]
+who00120 = 1  # Poison Fog
+whs00430 = 1  # Dark Tornado
+who00350 = 34  # Foul Offence 2
+whs01270 = 70  # Double Jaw
 
 [[edit.cards]]
-id = 0x2150D673  # FW/MF · fire
+id = "c02024680"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 343, control = 251, technique = 243, pressure = 182, physical = 181, intelligence = 211, agility = 180, freedom = 234 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Farol de faúlha[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]火の粉の灯台[C]\\nチーム全員の[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]余烬灯塔[C]\\n全队[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼燈塔[C]\\n全隊[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024680"
+head = "_face/02_IE2/c02024680/c02024680.g4tx"
+hair = "#4F505E"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

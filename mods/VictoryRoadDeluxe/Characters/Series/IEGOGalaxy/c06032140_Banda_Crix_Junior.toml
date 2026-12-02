@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032140"  # Banda Crix Junior
-moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x2B8C597E, level = 21 },                        # Fugue Wave
-  { move = 0xD1E62D0A, level = 38 },                        # Mushroom Hop
-  { move = 0xAB1367C0, level = 45 },                        # Giant Beanstalk
-]
+id = "banda_crix_junior"  # Banda Crix Junior
+
+[edit.moves]
+whd00720 = 1  # Mystifying Mist
+who00830 = 21  # Fugue Wave
+who01240 = 38  # Mushroom Hop
+whs02550 = 45  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0x64EEDD85  # MF/DF · wind
+id = "c06032140"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Campo aberto[C]\\nVelocidade de movimento [CPASSIV
 description.ja = "[CPASSIVE01]オープンフィールド[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]开阔场地[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]開闊場地[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032140"
+head = "_face/06_GO3/c06032100/c06032100.g4tx"
+hair = "#403F69"
+face = "#9EA1A8"
+iris = "#D02E55"
+skin = "#9DA1A7"

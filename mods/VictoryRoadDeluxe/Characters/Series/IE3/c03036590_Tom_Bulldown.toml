@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036590"  # Tom Bulldown
-moves = [
-  { move = 0x73C5AF40, level = 6 },                         # Dash Accelerator
-  { move = 0x259F08C6, level = 33 },                        # Whirlwind Twister
-  { move = 0x52CEB5F6, level = 45 },                        # Iron Wall
-  { move = 0x332CCDC9, level = 51 },                        # Heel Kick
-]
+id = "tom_bulldown"  # Tom Bulldown
 VRFW.MoveGrades = [
   { Move = 0x259F08C6, Grade = 2 },                         # Whirlwind Twister
 ]
 
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+who00030 = 33  # Whirlwind Twister
+whd00620 = 45  # Iron Wall
+whs00570 = 51  # Heel Kick
+
 [[edit.cards]]
-id = 0x0B13B3E4  # MF/DF · mountain
+id = "c03036590"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 262, technique = 231, pressure = 163, physical = 213, intelligence = 217, agility = 215, freedom = 335 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Análise da rocha[C]\\nQuando um colega «Cérebro
 description.ja = "[CPASSIVE01]岩の分析[C]\\n「頭脳派」の味方のデュエル勝利時：テクニック[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]岩之分析[C]\\n「智将」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]岩之分析[C]\\n「智將」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036590"
+head = "_face/03_IE3/c03036590/c03036590.g4tx"
+hair = "#8C3929"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

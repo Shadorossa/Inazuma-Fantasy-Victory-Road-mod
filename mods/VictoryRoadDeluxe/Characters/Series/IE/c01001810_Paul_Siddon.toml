@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001810"  # Paul Siddon
-moves = [
-  { move = 0x96A7CD7D, level = 1 },                         # Tsunami Wall
-  { move = 0xDBA0E5E3, level = 1 },                         # Gigant Wall
-  { move = 0xF400CA92, level = 23 },                        # Anchors Aweigh
-  { move = 0xED1BFBD3, level = 56 },                        # Fingers of Gaia
-]
+id = "paul_siddon"  # Paul Siddon
+
+[edit.moves]
+whk00200 = 1  # Tsunami Wall
+whk00170 = 1  # Gigant Wall
+whk00740 = 23  # Anchors Aweigh
+whk00750 = 56  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x86FAF9FF  # GK/MF · mountain
+id = "c01001810"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 192, technique = 236, pressure = 255, physical = 250, intelligence = 235, agility = 250, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Maré que sobe[C]\\nSe estiver a perder:\\ntécnic
 description.ja = "[CPASSIVE01]巻き返しの潮[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转潮汐[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉潮汐[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001810"
+head = "_face/01_IE1/c01001810/c01001810.g4tx"
+hair = "#5D887F"
+face = "#DDA159"
+iris = "#BC7C46"
+skin = "#DDA159"

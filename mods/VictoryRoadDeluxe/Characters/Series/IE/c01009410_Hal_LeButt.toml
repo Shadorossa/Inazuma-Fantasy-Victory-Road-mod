@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009410"  # Hal LeButt
-moves = [
-  { move = 0xD824318D, level = 12 },                        # Swan Dive
-  { move = 0xA7157B91, level = 16 },                        # Power Shield
-  { move = 0x5C38F92C, level = 23 },                        # Mistral
-  { move = 0xA6D711A6, level = 41 },                        # Full Power Shield
-]
+id = "hal_lebutt"  # Hal LeButt
+
+[edit.moves]
+whk00370 = 12  # Swan Dive
+whk00020 = 16  # Power Shield
+whk00180 = 23  # Mistral
+whk00120 = 41  # Full Power Shield
 
 [[edit.cards]]
-id = 0x4A542874  # GK/DF · wind
+id = "c01009410"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça intransponível do ar[C]\\nQuando a sua e
 description.ja = "[CPASSIVE01]空の越えられない鎧[C]\\n自チームのゴール時：獲得テンション[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]空之难越铠甲[C]\\n己方进球时：获得的气势[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]空之難越鎧甲[C]\\n己方進球時：獲得的氣勢[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009410"
+head = "_face/01_IE1/c01009410/c01009410.g4tx"
+hair = "#605168"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

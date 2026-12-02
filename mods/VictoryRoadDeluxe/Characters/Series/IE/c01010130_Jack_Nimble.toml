@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010130"  # Jack Nimble
-moves = [
-  { move = 0x19025F83, level = 17 },                        # Quick Draw
-  { move = 0x4D1E465C, level = 25 },                        # Fake Bomber
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0xB13A6C3D, level = 40 },                        # Zigzag Flame
-]
+id = "jack_nimble"  # Jack Nimble
+
+[edit.moves]
+whd00050 = 17  # Quick Draw
+whd00330 = 25  # Fake Bomber
+who00070 = 29  # Scorching Tackle
+whd00690 = 40  # Zigzag Flame
 
 [[edit.cards]]
-id = 0x3EC1EE27  # DF/MF · mountain
+id = "c01010130"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pata robusta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]屈強な前足[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]强韧爪掌[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]強韌爪掌[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010130"
+head = "_face/01_IE1/c01010130/c01010130.g4tx"
+hair = "#455A6E"
+face = "#E5B072"
+iris = ""
+skin = "#E6AF71"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020110"  # Mickey Way
+id = "mickey_way"  # Mickey Way
 birthday = { month = 10, day = 13 }
-moves = [
-  { move = 0x4EFA13AE, level = 13 },                        # Fur Trapper
-  { move = 0x57E122EF, level = 20 },                        # Desecrater
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0x46A71C03, level = 38 },                        # Black Hole
-]
+
+[edit.moves]
+whk01440 = 13  # Fur Trapper
+whk01450 = 20  # Desecrater
+whk00110 = 30  # Toughness Block
+whk00390 = 38  # Black Hole
 
 [[edit.cards]]
-id = 0x2887C34F  # GK/FW · forest
+id = "c07020110"  # GK/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Arte coletiva[C]\\nTécnica [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]全員の技[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体技艺[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體技藝[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020110"
+head = "_face/07_ARES/c07020110/c07020110.g4tx"
+hair = "#392A25"
+face = "#BE8E68"
+iris = "#40602F"
+skin = "#BD8D67"

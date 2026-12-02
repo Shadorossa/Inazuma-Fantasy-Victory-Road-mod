@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004480"  # Paddy Prunus
-moves = [
-  { move = 0xBE0E4AD0, level = 7 },                         # Fireball Knuckle
-  { move = 0x5C38F92C, level = 8 },                         # Mistral
-  { move = 0xD9E65BBA, level = 17 },                        # Aurora Curtain
-  { move = 0xB907E20C, level = 58 },                        # Procyon Net
-]
+id = "paddy_prunus"  # Paddy Prunus
+
+[edit.moves]
+whk00030 = 7  # Fireball Knuckle
+whk00180 = 8  # Mistral
+whk00270 = 17  # Aurora Curtain
+whk00430 = 58  # Procyon Net
 
 [[edit.cards]]
-id = 0x69FC4BE0  # GK/DF · wind
+id = "c01004480"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro hermético[C]\\nSe estiver a ganhar:\\npoder 
 description.ja = "[CPASSIVE01]密閉の壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]严密墙壁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]嚴密牆壁[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004480"
+head = "_face/01_IE1/c01004480/c01004480.g4tx"
+hair = "#E09F8D"
+face = "#E7B276"
+iris = "#000000"
+skin = "#E7B274"

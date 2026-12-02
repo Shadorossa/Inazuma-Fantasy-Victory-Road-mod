@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036740"  # Fala Polaris
-moves = [
-  { move = 0x261BDCA8, level = 29 },                        # Moonsault
-  { move = 0x6633159F, level = 37 },                        # Gravitation
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-  { move = 0x65766A4F, level = 45 },                        # Meteor Blade
-]
+id = "fala_polaris"  # Fala Polaris
+
+[edit.moves]
+who00230 = 29  # Moonsault
+whd00300 = 37  # Gravitation
+who00420 = 38  # Meteor Shower
+whs00510 = 45  # Meteor Blade
 
 [[edit.cards]]
-id = 0xBD3919C7  # DF/MF · wind
+id = "c03036740"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Descarga do vento[C]\\nPor cada colega «Cérebro�
 description.ja = "[CPASSIVE01]風の放電[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之放电[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之放電[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036740"
+head = "_face/03_IE3/c03036740/c03036740.g4tx"
+hair = "#C7B49B"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

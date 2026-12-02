@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008750"  # Paddy Streehan
-moves = [
-  { move = 0x4523C86D, level = 15 },                        # Killer Blade
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0xF14FDC17, level = 27 },                        # Shot Pocket
-  { move = 0x922AB1CF, level = 45 },                        # Safety First
-]
+id = "paddy_streehan"  # Paddy Streehan
+
+[edit.moves]
+whk00190 = 15  # Killer Blade
+whk00020 = 15  # Power Shield
+whk00040 = 27  # Shot Pocket
+whk00400 = 45  # Safety First
 
 [[edit.cards]]
-id = 0x94C2344C  # GK/DF · forest
+id = "c01008750"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pata coletiva[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]集団の前足[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体爪掌[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體爪掌[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008750"
+head = "_face/01_IE1/c01008750/c01008750.g4tx"
+hair = "#898B42"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

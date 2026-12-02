@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110510"  # Melissa Hivewood
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x19025F83, level = 20 },                        # Quick Draw
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-  { move = 0x37A1B17B, level = 38 },                        # Fire Rooster
-]
+id = "melissa_hivewood"  # Melissa Hivewood
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+whd00050 = 20  # Quick Draw
+whs00540 = 30  # Double Grenade
+whs00370 = 38  # Fire Rooster
 
 [[edit.cards]]
-id = 0x0C08F742  # DF/FW · fire
+id = "c11110510"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 196, technique = 177, pressure = 201, physical = 265, intelligence = 243, agility = 196, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Colmeia em alerta[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]警戒する蜂の巣[C]\\nピッチ上の[CPASSIVE01]銘蘭学院[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]警戒的蜂巢[C]\\n场上每有1名[CPASSIVE01]铭兰学院[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]警戒的蜂巢[C]\\n場上每有1名[CPASSIVE01]銘蘭學院[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110510"
+head = "_face/11_VICTORY/c11110510/c11110510.g4tx"
+hair = "#292929"
+face = "#FFEFE0"
+iris = "#CF7F7F"
+skin = "#FFEFE0"

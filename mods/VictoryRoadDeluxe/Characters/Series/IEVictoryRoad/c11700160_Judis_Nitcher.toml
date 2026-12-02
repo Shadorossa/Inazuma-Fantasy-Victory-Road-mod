@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700160"  # Judis Nitcher
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "judis_nitcher"  # Judis Nitcher
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00550 = 20  # Matador Feint
+whs01200 = 30  # Pegasus Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xAF7903F4  # MF/FW · forest
+id = "c11700160"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Ata da reunião[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]議事録[C]\\n[CPASSIVE01]風紀委員[C]の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]会议记录[C]\\n[CPASSIVE01]风纪委员[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]會議記錄[C]\\n[CPASSIVE01]風紀委員[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700160"
+head = "_face/11_VICTORY/c11700160/c11700160.g4tx"
+hair = "#293641"
+face = "#ECBEA2"
+iris = "#A5867A"
+skin = "#ECBEA2"

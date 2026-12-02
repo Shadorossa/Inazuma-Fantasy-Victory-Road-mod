@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035350"  # Durmali Altos
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0x2E1BAA18, level = 18 },                        # Crocodile Crush
-  { move = 0x4AF2F3E2, level = 20 },                        # Bridge to Nowhere
-  { move = 0xF400CA92, level = 36 },                        # Anchors Aweigh
-]
+id = "durmali_altos"  # Durmali Altos
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk01200 = 18  # Crocodile Crush
+whk00890 = 20  # Bridge to Nowhere
+whk00740 = 36  # Anchors Aweigh
 
 [[edit.cards]]
-id = 0xE3A60013  # GK/MF · wind
+id = "c06035350"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 215, technique = 185, pressure = 209, physical = 209, intelligence = 215, agility = 232, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de campeão[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]王者の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]冠军反应[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍反應[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035350"
+head = "_face/06_GO3/c06035350/c06035350.g4tx"
+hair = "#46498C"
+face = "#B7DCE5"
+iris = "#2A2949"
+skin = "#B7DCE5"

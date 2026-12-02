@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038850"  # Pauletta Porter
-moves = [
-  { move = 0x27D9B69F, level = 34 },                        # Prima Donna
-  { move = 0x2CFC3E63, level = 42 },                        # Dragon Crash
-  { move = 0x6ADE9E01, level = 45 },                        # Illusory Ball
-  { move = 0xAC6D8A70, level = 53 },                        # Rainbow Arc
-]
+id = "pauletta_porter"  # Pauletta Porter
+
+[edit.moves]
+who00330 = 34  # Prima Donna
+whs00060 = 42  # Dragon Crash
+who00040 = 45  # Illusory Ball
+whs00490 = 53  # Rainbow Arc
 
 [[edit.cards]]
-id = 0x4FA11888  # MF/FW · wind
+id = "c03038850"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Linhagem do vento[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]風の血統[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之血统[C]\\n场上每有1名「射手」的队友：控球[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之血統[C]\\n場上每有1名「射手」的隊友：控球[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038850"
+head = "_face/03_IE3/c03038850/c03038850.g4tx"
+hair = "#4F91AB"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

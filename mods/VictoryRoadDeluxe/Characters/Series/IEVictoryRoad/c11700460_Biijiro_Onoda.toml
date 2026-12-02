@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700460"  # Biijiro Onoda
-moves = [
-  { move = 0x4E22F64D, level = 13 },                        # Transporter Device
-  { move = 0xC19E2AEE, level = 20 },                        # Pegasus Shot
-  { move = 0xADAFE047, level = 38 },                        # Dual Strike
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "biijiro_onoda"  # Biijiro Onoda
+
+[edit.moves]
+who00970 = 13  # Transporter Device
+whs01200 = 20  # Pegasus Shot
+whs00590 = 38  # Dual Strike
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xA9B2C11F  # FW/MF · forest
+id = "c11700460"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Asas de Quadrinho[C]\\nQuando um colega «Ilusioni
 description.ja = "[CPASSIVE01]コマの翼[C]\\n「トリックスター」の味方がボール保持中：\\n[CR]ペガサスショット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]分格之翼[C]\\n「幻术师」的队友持球时：[CR]天马飞射[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]分格之翼[C]\\n「幻術師」的隊友持球時：[CR]飛馬抽射[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700460"
+head = "_face/11_VICTORY/c11700460/c11700460.g4tx"
+hair = "#69262F"
+face = "#FDC0A1"
+iris = "#887C70"
+skin = "#FDC0A1"

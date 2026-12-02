@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060020"  # Harry Leading
 birthday = { month = 8, day = 8 }
-moves = [
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+
+[edit.moves]
+whd00140 = 30  # Defence Scan
+who00500 = 30  # Heel Drop
+whs00180 = 38  # Patriot Shot
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xF7E85C7B  # DF/MF · wind
+id = "c07060020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 194, technique = 174, pressure = 184, physical = 290, intelligence = 207, agility = 204, freedom = 309 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Muralha de dados[C]\\nSe estiver a ganhar:\\npoder
 description.ja = "[CPASSIVE01]データの城壁[C]\\nリード中：チーム全員の[CR]スーパースキャン[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]数据之墙[C]\\n领先时：全队[CR]超级扫描[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]數據之牆[C]\\n領先時：全隊[CR]超級掃描[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060020"
+head = "_face/07_ARES/c07060020/c07060020.g4tx"
+hair = "#7F6858"
+face = "#F5C585"
+iris = "#313131"
+skin = "#F5C585"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020020"  # Lee San-bull
-moves = [
-  { move = 0x6B97E265, level = 13 },                        # Bull Rush
-  { move = 0x7CACF0B0, level = 20 },                        # Horn Train
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0xC324C788, level = 38 },                        # Blast Mine
-]
+id = "lee_san_bull"  # Lee San-bull
+
+[edit.moves]
+whs03200 = 13  # Bull Rush
+whd00110 = 20  # Horn Train
+whd00340 = 30  # Volcano Cut
+who00780 = 38  # Blast Mine
 
 [[edit.cards]]
-id = 0xF4208A52  # FW/DF · fire
+id = "c08020020"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Mina de rebote[C]\\nQuando um colega «Rebelde» g
 description.ja = "[CPASSIVE01]跳ね返りの地雷[C]\\n「反逆者」の味方のデュエル勝利時：キック[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]反弹地雷[C]\\n「叛逆」的队友赢得对决时：踢力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]反彈地雷[C]\\n「叛逆」的隊友贏得對決時：踢力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020020"
+head = "_face/08_ORION/c08020020/c08020020.g4tx"
+hair = "#DD7F97"
+face = "#FDC7A1"
+iris = "#2C566C"
+skin = "#FDC7A1"

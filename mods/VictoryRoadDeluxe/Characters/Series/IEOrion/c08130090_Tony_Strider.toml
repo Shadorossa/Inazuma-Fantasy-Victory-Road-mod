@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130090"  # Tony Strider
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0xB6F26F5F, level = 30 },                        # Tri-Pegasus
-  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00410 = 30  # Flame Dance
+whs00680 = 30  # Tri-Pegasus
+whs00180 = 38  # Patriot Shot
 
 [[edit.cards]]
-id = 0xE1E8A98C  # DF/FW · fire
+id = "c08130090"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Chute patriota[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]愛国シュート[C]\\n[CPASSIVE01]スターユニコーン[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]爱国射门[C]\\n[CPASSIVE01]星光独角兽[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]愛國射門[C]\\n[CPASSIVE01]星光獨角獸[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130090"
+head = "_face/03_IE3/c03031430/c03031430.g4tx"
+hair = "#C09E45"
+face = "#ECB385"
+iris = "#6F977E"
+skin = "#ECB385"

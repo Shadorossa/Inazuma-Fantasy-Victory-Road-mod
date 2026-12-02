@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009210"  # Bramley Cox
-moves = [
-  { move = 0x5049A011, level = 17 },                        # Spinning Shot
-  { move = 0x0CF4E55C, level = 26 },                        # Double Touch
-  { move = 0x60397CCA, level = 34 },                        # Cross Drive
-  { move = 0x3663DB4C, level = 46 },                        # Utter Gutsiness Bat
-]
+id = "bramley_cox"  # Bramley Cox
+
+[edit.moves]
+whs00130 = 17  # Spinning Shot
+who00300 = 26  # Double Touch
+whs00210 = 34  # Cross Drive
+whs00270 = 46  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0x4ED954C6  # FW/MF · wind
+id = "c01009210"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 230, technique = 203, pressure = 234, physical = 167, intelligence = 217, agility = 207, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro letal[C]\\nNo último terço de cada parte:\\
 description.ja = "[CPASSIVE01]致命的な嗅覚[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]致命嗅觉[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]致命嗅覺[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009210"
+head = "_face/01_IE1/c01009210/c01009210.g4tx"
+hair = "#336049"
+face = "#DBCCB7"
+iris = "#000000"
+skin = "#DBCCB7"

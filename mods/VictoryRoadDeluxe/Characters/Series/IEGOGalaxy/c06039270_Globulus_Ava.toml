@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039270"  # Globulus Ava
-moves = [
-  { move = 0xB8A509A7, level = 1 },                         # Asterocks
-  { move = 0x0E8FA384, level = 23 },                        # Warsaw
-  { move = 0x64485347, level = 30 },                        # Psi Arrow
-  { move = 0x88D5D57C, level = 54 },                        # Judgment Ray
-]
+
+[edit.moves]
+whd01040 = 1  # Asterocks
+whd01290 = 23  # Warsaw
+who01290 = 30  # Psi Arrow
+whd01360 = 54  # Judgment Ray
 
 [[edit.cards]]
-id = 0x9A84B71E  # DF/MF · fire
+id = "c06039270"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rocha estelar[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]星の岩[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]星辰岩[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]星辰岩[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039270"
+head = "_face/06_GO3/c06039270/c06039270.g4tx"
+hair = "#678772"
+face = "#AC8864"
+iris = "#2B4531"
+skin = "#AC8864"

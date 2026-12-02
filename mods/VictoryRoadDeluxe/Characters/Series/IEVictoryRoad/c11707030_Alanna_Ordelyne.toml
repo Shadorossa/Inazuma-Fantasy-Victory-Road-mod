@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707030"  # Alanna Ordelyne
-moves = [
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-  { move = 0x3D794772, level = 48 },                        # Deep Diver
-]
+id = "alanna_ordelyne"  # Alanna Ordelyne
+
+[edit.moves]
+who01060 = 20  # Easy Breezy Kid
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
+whd10040 = 48  # Deep Diver
 
 [[edit.cards]]
-id = 0x4E1BA53F  # MF/GK · wind
+id = "c11707030"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sopro do Verso[C]\\nQuando um colega de Vento faz 
 description.ja = "[CPASSIVE01]詩の息吹[C]\\n風属性の味方のダッシュ時：コントロール[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]诗句之息[C]\\n风属性的队友冲刺时：控球[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]詩句之息[C]\\n風屬性的隊友衝刺時：控球[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707030"
+head = "_face/11_VICTORY/c11707030/c11707030.g4tx"
+hair = "#264245"
+face = "#FEE0D6"
+iris = "#555E88"
+skin = "#FEE0D6"

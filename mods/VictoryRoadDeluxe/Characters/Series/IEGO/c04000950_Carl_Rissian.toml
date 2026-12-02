@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000950"  # Carl Rissian
-moves = [
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xBBA44137, level = 27 },                        # Great Wall
-  { move = 0x24E5068E, level = 27 },                        # Fractal Repeller
-  { move = 0xAA67E325, level = 40 },                        # Desert Blast
-]
+id = "carl_rissian"  # Carl Rissian
+
+[edit.moves]
+who00700 = 19  # Grand Slam
+whd00890 = 27  # Great Wall
+whd00970 = 27  # Fractal Repeller
+whd00580 = 40  # Desert Blast
 
 [[edit.cards]]
-id = 0x09D01E0E  # MF/DF · mountain
+id = "c04000950"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Calma tensa[C]\\nSe estiver a ganhar:\\ncusto de t
 description.ja = "[CPASSIVE01]張り詰めた静寂[C]\\nリード中：チーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]紧绷的平静[C]\\n领先时：全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]緊繃的平靜[C]\\n領先時：全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000950"
+head = "_face/04_GO1/c04000950/c04000950.g4tx"
+hair = "#391E37"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

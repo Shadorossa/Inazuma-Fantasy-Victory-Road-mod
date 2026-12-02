@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023150"  # Linda Shadey
-moves = [
-  { move = 0x06130797, level = 7 },                         # Rolling Kick
-  { move = 0x259F08C6, level = 11 },                        # Whirlwind Twister
-  { move = 0xC42D6F54, level = 38 },                        # Aikido
-  { move = 0x54C4DCA3, level = 46 },                        # Butterfly Trance
-]
+id = "linda_shadey"  # Linda Shadey
+
+[edit.moves]
+whs00150 = 7  # Rolling Kick
+who00030 = 11  # Whirlwind Twister
+who00380 = 38  # Aikido
+whs00730 = 46  # Butterfly Trance
 
 [[edit.cards]]
-id = 0x0C668602  # FW/MF · wind
+id = "c02023150"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 288, technique = 294, pressure = 131, physical = 178, intelligence = 204, agility = 149, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Manobra evasiva[C]\\nCom a bola: tempo de recarga 
 description.ja = "[CPASSIVE01]回避行動[C]\\nボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]闪避机动[C]\\n持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]閃避機動[C]\\n持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023150"
+head = "_face/02_IE2/c02023150/c02023150.g4tx"
+hair = "#4A4051"
+face = "#ECB990"
+iris = "#2E5137"
+skin = "#ECB990"

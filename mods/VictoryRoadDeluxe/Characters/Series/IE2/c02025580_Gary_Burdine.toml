@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025580"  # Gary Burdine
-moves = [
-  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
-  { move = 0x6ADE9E01, level = 21 },                        # Illusory Ball
-  { move = 0x70417B2E, level = 40 },                        # Deceptor Dribble
-  { move = 0x06D2AC29, level = 61 },                        # Diabolical Cut
-]
+id = "gary_burdine"  # Gary Burdine
+
+[edit.moves]
+whd00140 = 21  # Defence Scan
+who00040 = 21  # Illusory Ball
+who00250 = 40  # Deceptor Dribble
+whd00540 = 61  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x9BAA0F4F  # DF/MF · mountain
+id = "c02025580"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso do intervalo[C]\\nVelocidade de movimento 
 description.ja = "[CPASSIVE01]ハーフタイムの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中场的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中場的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025580"
+head = "_face/02_IE2/c02025580/c02025580.g4tx"
+hair = "#E1D3B8"
+face = "#E1D3B8"
+iris = "#F39700"
+skin = "#F1B67B"

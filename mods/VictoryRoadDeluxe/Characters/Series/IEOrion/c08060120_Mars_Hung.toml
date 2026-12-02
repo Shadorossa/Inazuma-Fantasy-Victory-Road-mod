@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060120"  # Mars Hung
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0xA3F886BF, level = 38 },                        # Rock Hammer
-]
+id = "mars_hung"  # Mars Hung
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whd00670 = 20  # Stone Prison
+who00840 = 30  # Rising Dragon
+whd01350 = 38  # Rock Hammer
 
 [[edit.cards]]
-id = 0x006246A5  # MF/FW · mountain
+id = "c08060120"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dragão ascendente[C]\\nPoder de [CR]Ascensão do 
 description.ja = "[CPASSIVE01]昇り龍[C]\\nチーム全員の[CR]昇り龍[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]升龙[C]\\n全队[CR]升龙[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]升龍[C]\\n全隊[CR]昇龍[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060120"
+head = "_face/08_ORION/c08060120/c08060120.g4tx"
+hair = "#B76B78"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

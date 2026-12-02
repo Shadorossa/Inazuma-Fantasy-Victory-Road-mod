@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032230"  # Walter Mountain
-moves = [
-  { move = 0xDD365E15, level = 1 },                         # Mole Shuffle
-  { move = 0xBBA44137, level = 15 },                        # Great Wall
-  { move = 0x2DFFFFEA, level = 25 },                        # Ground Quake
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-]
+id = "walter_mountain"  # Walter Mountain
+
+[edit.moves]
+who00390 = 1  # Mole Shuffle
+whd00890 = 15  # Great Wall
+whd00570 = 25  # Ground Quake
+whd00010 = 62  # The Wall
 
 [[edit.cards]]
-id = 0x7BD1DABC  # DF/MF · mountain
+id = "c03032230"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Montanha de bolso[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]ポケットマウンテン[C]\\nピッチ上の山属性の味方1人につき：\\n[CR]ザ・マウンテン[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]口袋山岳[C]\\n场上每有1名山属性的队友：[CR]大岩山[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]口袋山嶽[C]\\n場上每有1名山屬性的隊友：[CR]大岩山[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032230"
+head = "_face/03_IE3/c03032230/c03032230.g4tx"
+hair = "#7E2C1E"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

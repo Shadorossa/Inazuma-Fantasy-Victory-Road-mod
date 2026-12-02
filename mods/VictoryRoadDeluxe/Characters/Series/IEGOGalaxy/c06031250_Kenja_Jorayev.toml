@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031250"  # Kenja Jo'rayev
-moves = [
-  { move = 0x0E8FA384, level = 1 },                         # Warsaw
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0xB58AE80E, level = 30 },                        # Silk Road
-  { move = 0xC324C788, level = 43 },                        # Blast Mine
-]
+id = "kenja_jo_rayev"  # Kenja Jo'rayev
+
+[edit.moves]
+whd01290 = 1  # Warsaw
+whd00850 = 30  # Jumbo Sandwich
+who01200 = 30  # Silk Road
+who00780 = 43  # Blast Mine
 
 [[edit.cards]]
-id = 0x6D06FD73  # DF/MF · mountain
+id = "c06031250"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Peso da Sibéria[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]シベリアの重み[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]西伯利亚之重[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]西伯利亞之重[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031250"
+head = "_face/06_GO3/c06031250/c06031250.g4tx"
+hair = "#6F5A79"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

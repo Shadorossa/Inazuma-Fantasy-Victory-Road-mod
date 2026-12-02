@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004670"  # Ebenezer Marner
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0x3D4653B0, level = 17 },                        # Poison Fog
-  { move = 0x7EEA4EE9, level = 23 },                        # Blade Attack
-  { move = 0x4E9A9232, level = 30 },                        # Spinning Cut
-]
+id = "ebenezer_marner"  # Ebenezer Marner
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+who00120 = 17  # Poison Fog
+whd00210 = 23  # Blade Attack
+whd00130 = 30  # Spinning Cut
 
 [[edit.cards]]
-id = 0xEDE08341  # DF/MF · fire
+id = "c01004670"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Retomada cabeça-dura[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]強情な巻き返し[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强回升[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強回升[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004670"
+head = "_face/01_IE1/c01004670/c01004670.g4tx"
+hair = "#A6320D"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

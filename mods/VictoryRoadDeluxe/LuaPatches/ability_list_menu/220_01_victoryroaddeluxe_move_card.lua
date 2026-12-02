@@ -828,16 +828,13 @@ do
         R:hide()
       end
     elseif Cmd(SKC.EXIST, SKC.DOTS) == true then
-      if not R:opened() and not cardUp then
-        SKC.pending = true                        -- the instances open with the card
+      -- the row's layers have no opening group: the row opens them the first time a card with pages is up
+      if not want then
+        R:hide()
       elseif R:ready() then
-        if want then
-          local x, y = RowCentre()
-          local nextPage = pages[(SKC.page + 1) % #pages + 1]
-          R:show(math.min(#pages, SKC.DOT_N), SKC.page + 1, x, y, Text("guide_" .. nextPage.kind))
-        else
-          R:hide()
-        end
+        local x, y = RowCentre()
+        local nextPage = pages[(SKC.page + 1) % #pages + 1]
+        R:show(math.min(#pages, SKC.DOT_N), SKC.page + 1, x, y, Text("guide_" .. nextPage.kind))
       elseif not R.gone then
         SKC.pending = true
       end

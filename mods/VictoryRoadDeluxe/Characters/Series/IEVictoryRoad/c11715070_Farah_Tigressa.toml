@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715070"  # Farah Tigressa
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "farah_tigressa"  # Farah Tigressa
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whs00820 = 30  # Space Penguin
+who00200 = 30  # Heaven's Time
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xBD1E8100  # FW/MF · wind
+id = "c11715070"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força de Encerramento[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]締めの力[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]收官之力[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]收官之力[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715070"
+head = "_face/11_VICTORY/c11715070/c11715070.g4tx"
+hair = "#528E75"
+face = "#F4D0C4"
+iris = "#CFA199"
+skin = "#F4D0C4"

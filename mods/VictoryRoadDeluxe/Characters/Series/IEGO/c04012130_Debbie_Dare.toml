@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012130"  # Debbie Dare
-moves = [
-  { move = 0x3EC287DE, level = 9 },                         # Bubble Gum
-  { move = 0xD3A09353, level = 20 },                        # Hoopsie-Daisy
-  { move = 0x6B1CF436, level = 32 },                        # Bewildered
-  { move = 0xB58AE80E, level = 43 },                        # Silk Road
-]
+id = "debbie_dare"  # Debbie Dare
+
+[edit.moves]
+who00320 = 9  # Bubble Gum
+who01140 = 20  # Hoopsie-Daisy
+who00140 = 32  # Bewildered
+who01200 = 43  # Silk Road
 
 [[edit.cards]]
-id = 0xC6F0090B  # MF/DF · mountain
+id = "c04012130"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012130"
+head = "_face/04_GO1/c04012130/c04012130.g4tx"
+hair = "#9EB8B9"
+face = "#F1B67B"
+iris = "#9E555E"
+skin = "#F1B67B"

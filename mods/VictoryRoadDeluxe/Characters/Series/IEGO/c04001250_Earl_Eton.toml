@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001250"  # Earl Eton
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x24E5068E, level = 20 },                        # Fractal Repeller
-  { move = 0xB60E3C60, level = 31 },                        # Plasma Cut
-  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
-]
+id = "earl_eton"  # Earl Eton
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whd00970 = 20  # Fractal Repeller
+who01000 = 31  # Plasma Cut
+whd00830 = 52  # Pincer Pinch
 
 [[edit.cards]]
-id = 0xBD39968A  # MF/DF · forest
+id = "c04001250"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Código de honra[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]名誉の掟[C]\\n[CPASSIVE01]帝国学園[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]荣誉守则[C]\\n所有[CPASSIVE01]帝国[C]的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]榮譽守則[C]\\n所有[CPASSIVE01]帝國[C]的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001250"
+head = "_face/04_GO1/c04001250/c04001250.g4tx"
+hair = "#4D4240"
+face = "#AC8864"
+iris = "#1E0900"
+skin = "#AC8864"

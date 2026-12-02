@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027470"  # August Dyers
-moves = [
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0x4D1E465C, level = 34 },                        # Fake Bomber
-  { move = 0x31ABD82E, level = 55 },                        # Circus Block
-  { move = 0xB2BEB853, level = 55 },                        # Whale Guard
-]
+id = "august_dyers"  # August Dyers
+
+[edit.moves]
+who00320 = 21  # Bubble Gum
+whd00330 = 34  # Fake Bomber
+whd00260 = 55  # Circus Block
+whd00490 = 55  # Whale Guard
 
 [[edit.cards]]
-id = 0xB7F9B13C  # MF/DF · fire
+id = "c02027470"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 243, technique = 251, pressure = 205, physical = 177, intelligence = 239, agility = 184, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso abrasador[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]灼熱の拍子[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]灼热节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]灼熱節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027470"
+head = "_face/02_IE2/c02027470/c02027470.g4tx"
+hair = "#575872"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06038030"  # Ptumri Emnator
-moves = [
-  { move = 0xEDBAD1F1, level = 1 },                         # Brimstone Rain
-  { move = 0x568262FA, level = 13 },                        # Dark Tornado
-  { move = 0xF88DC090, level = 42 },                        # Z Slash
-  { move = 0xBD2BB49C, level = 53 },                        # Dark Matter
-]
+
+[edit.moves]
+whs01630 = 1  # Brimstone Rain
+whs00430 = 13  # Dark Tornado
+who01170 = 42  # Z Slash
+whs01350 = 53  # Dark Matter
 
 [[edit.cards]]
-id = 0x45D0C111  # FW/MF · mountain
+id = "c06038030"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 320, control = 248, technique = 240, pressure = 194, physical = 189, intelligence = 217, agility = 190, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chuva de enxofre[C]\\nQuando um colega marca: pode
 description.ja = "[CPASSIVE01]硫黄の雨[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]硫磺之雨[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]硫磺之雨[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06038030"
+head = "_face/06_GO3/c06038030/c06038030.g4tx"
+hair = "#285960"
+face = "#F7E6CC"
+iris = "#2F2851"
+skin = "#F6E6CC"

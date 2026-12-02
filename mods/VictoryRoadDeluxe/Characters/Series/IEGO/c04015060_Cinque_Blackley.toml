@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015060"  # Cinque Blackley
-moves = [
-  { move = 0xEFFC6FA8, level = 13 },                        # Warhead
-  { move = 0xF6E75EE9, level = 33 },                        # Headbanger
-  { move = 0xE0DF8DB5, level = 43 },                        # No Future
-  { move = 0x65766A4F, level = 53 },                        # Meteor Blade
-]
+id = "cinque_blackley"  # Cinque Blackley
+
+[edit.moves]
+whs01530 = 13  # Warhead
+whs01520 = 33  # Headbanger
+whs02320 = 43  # No Future
+whs00510 = 53  # Meteor Blade
 
 [[edit.cards]]
-id = 0x2792AFC0  # FW/MF · fire
+id = "c04015060"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 255, technique = 220, pressure = 178, physical = 185, intelligence = 181, agility = 170, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalizador de Fogo[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]火のストライカー[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火之射手[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火之射手[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015060"
+head = "_face/04_GO1/c04015060/c04015060.g4tx"
+hair = "#3E3B3E"
+face = "#F0CFB0"
+iris = ""
+skin = "#F0CFB0"

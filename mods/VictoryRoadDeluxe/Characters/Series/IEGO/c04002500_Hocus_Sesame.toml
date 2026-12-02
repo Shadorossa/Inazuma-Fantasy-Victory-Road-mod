@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002500"  # Hocus Sesame
 moves = [
-  { move = 0xDBFD9CFE, level = 5 },                         # Big Ball Trick
-  { move = 0xEFFC6FA8, level = 24 },                        # Warhead
-  { move = 0xDDCA0D2A, level = 34 },                        # Bouncing Bomb
-  { move = 0x65766A4F, level = 57 },                        # Meteor Blade
+  { move = "who00690", level = 5 },                         # Big Ball Trick
+  { move = "whs01530", level = 24 },                        # Warhead
+  { move = "whs01510", level = 34 },                        # Bouncing Bomb
+  { move = "whs00510", level = 57 },                        # Meteor Blade
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x66A81250, level = 1 },                         # wks00530
+  { move = "wks00530", level = 1 },                         # wks00530
 ]
 
 [[edit.cards]]
-id = 0xD7B4DBA4  # FW/MF · fire
+id = "c04002500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 240, technique = 236, pressure = 159, physical = 205, intelligence = 165, agility = 174, freedom = 305 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Truque da cartola[C]\\nAo ganhar com uma supertéc
 description.ja = "[CPASSIVE01]帽子の手品[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]帽子戏法[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]帽子戲法[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002500"
+head = "_face/04_GO1/c04002500/c04002500.g4tx"
+hair = "#BB5273"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

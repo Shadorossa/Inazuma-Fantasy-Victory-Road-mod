@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026160"  # Lucia Ander
-moves = [
-  { move = 0x259F08C6, level = 12 },                        # Whirlwind Twister
-  { move = 0x261BDCA8, level = 28 },                        # Moonsault
-  { move = 0x27D9B69F, level = 38 },                        # Prima Donna
-  { move = 0x7A67325B, level = 46 },                        # Flame Dance
-]
+id = "lucia_ander"  # Lucia Ander
+
+[edit.moves]
+who00030 = 12  # Whirlwind Twister
+who00230 = 28  # Moonsault
+who00330 = 38  # Prima Donna
+whd00410 = 46  # Flame Dance
 
 [[edit.cards]]
-id = 0x109525F3  # MF/DF · fire
+id = "c02026160"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Engrenagem abrasadora[C]\\nQuando um colega «Velo
 description.ja = "[CPASSIVE01]灼熱の歯車[C]\\n「スピードスター」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]灼热齿轮[C]\\n「速度型」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱齒輪[C]\\n「速度型」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026160"
+head = "_face/02_IE2/c02026160/c02026160.g4tx"
+hair = "#A4327B"
+face = "#DAC6A8"
+iris = "#379E38"
+skin = "#DAC6A8"

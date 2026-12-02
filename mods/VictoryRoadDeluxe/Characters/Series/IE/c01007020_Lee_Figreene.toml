@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007020"  # Lee Figreene
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x427719AC, level = 21 },                        # Gale Dash
-  { move = 0xB5B7108F, level = 27 },                        # Shadow Stitch
-  { move = 0x568262FA, level = 43 },                        # Dark Tornado
-]
+id = "lee_figreene"  # Lee Figreene
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+who00270 = 21  # Gale Dash
+whd00090 = 27  # Shadow Stitch
+whs00430 = 43  # Dark Tornado
 
 [[edit.cards]]
-id = 0x86AFA458  # FW/MF · forest
+id = "c01007020"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque afinado[C]\\nControlo [CPASSIVE01]+3%[C] par
 description.ja = "[CPASSIVE01]研ぎ澄まされたタッチ[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]精调触球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]精調觸球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007020"
+head = "_face/01_IE1/c01007020/c01007020.g4tx"
+hair = "#7F7283"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726120"  # Fouad Togenick
-moves = [
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x0947A0E6, level = 48 },                        # Eiffel Tower
-]
+id = "fouad_togenick"  # Fouad Togenick
+
+[edit.moves]
+whd00400 = 20  # No Escape
+whd00170 = 30  # Bamboo Pattern
+whd00200 = 38  # Mega Quake
+whs01280 = 48  # Eiffel Tower
 
 [[edit.cards]]
-id = 0x94BECA4C  # DF/GK · mountain
+id = "c11726120"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Muralha Infinita[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]無限の城壁[C]\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无尽城墙[C]\\n所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無盡城牆[C]\\n所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726120"
+head = "_face/11_VICTORY/c11726120/c11726120.g4tx"
+hair = "#D2CC82"
+face = "#F6C6A2"
+iris = "#8C8CC2"
+skin = "#F6C6A2"

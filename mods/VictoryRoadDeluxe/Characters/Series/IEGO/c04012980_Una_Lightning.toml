@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012980"  # Una Lightning
-moves = [
-  { move = 0xC7F4C227, level = 24 },                        # Shot Trap
-  { move = 0x8B31808E, level = 30 },                        # Wormhole
-  { move = 0xF14FDC17, level = 44 },                        # Shot Pocket
-  { move = 0x1FA91CF4, level = 59 },                        # Negative Feedback
-]
+id = "una_lightning"  # Una Lightning
+
+[edit.moves]
+whk00660 = 24  # Shot Trap
+whk00410 = 30  # Wormhole
+whk00040 = 44  # Shot Pocket
+whk01020 = 59  # Negative Feedback
 
 [[edit.cards]]
-id = 0x2B178178  # GK/MF · forest
+id = "c04012980"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 211, technique = 230, pressure = 201, physical = 207, intelligence = 208, agility = 275, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012980"
+head = "_face/04_GO1/c04012980/c04012980.g4tx"
+hair = "#FFB246"
+face = "#F7E5CB"
+iris = "#94C0CE"
+skin = "#F7E5CB"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120090"  # Bobby Shearer
 birthday = { month = 8, day = 21 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x7EEA4EE9, level = 20 },                        # Blade Attack
-  { move = 0x4AD6453E, level = 30 },                        # Back Tornado
-  { move = 0x3A4FFB6C, level = 30 },                        # The Ikaros
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00210 = 20  # Blade Attack
+whs00320 = 30  # Back Tornado
+who00520 = 30  # The Ikaros
 
 [[edit.cards]]
-id = 0x2AC0F0D5  # DF/MF · forest
+id = "c07120090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Companheiro fiel[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]忠実な相棒[C]\\n[CPASSIVE01]雷門中[C]の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]忠实伙伴[C]\\n[CPASSIVE01]雷门中学[C]的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]忠實夥伴[C]\\n[CPASSIVE01]雷門中學[C]的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120090"
+head = "_face/11_VICTORY/c11901040/c11901040.g4tx"
+hair = "#97ACA5"
+face = "#D49E60"
+iris = "#000000"
+skin = "#D49E60"

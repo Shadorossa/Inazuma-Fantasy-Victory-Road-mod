@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120110"  # Procyon
-moves = [
-  { move = 0x291202C4, level = 13 },                        # Shadow Shield
-  { move = 0x49F3BB72, level = 20 },                        # Psychlone
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x1FA91CF4, level = 38 },                        # Negative Feedback
-]
+id = "procyon"  # Procyon
+
+[edit.moves]
+whk01600 = 13  # Shadow Shield
+whk01040 = 20  # Psychlone
+whk01030 = 30  # Gyro-Blocker
+whk01020 = 38  # Negative Feedback
 
 [[edit.cards]]
-id = 0x15936003  # GK/FW · forest
+id = "c08120110"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 194, technique = 174, pressure = 234, physical = 196, intelligence = 217, agility = 252, freedom = 244 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo de sombra[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]影の盾[C]\\nピッチ上の[CPASSIVE01]オリオンの刻印[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影之盾[C]\\n场上每有1名[CPASSIVE01]猎户座的刻印[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影之盾[C]\\n場上每有1名[CPASSIVE01]獵戶座的刻印[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120110"
+head = "_face/08_ORION/c08120110/c08120110.g4tx"
+hair = "#B0CEC2"
+face = "#FFECD1"
+iris = "#BF9487"
+skin = "#FFECD1"

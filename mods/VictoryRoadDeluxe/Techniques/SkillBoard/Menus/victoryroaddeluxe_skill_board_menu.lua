@@ -669,7 +669,7 @@ end
 -- its move as a move row on the move panel (the retail move window keeps only its tags), the detail windows sit where
 -- each view puts them, and the stat radar stays hidden but in the set preview's stats page. Layout:
 -- skill_board_layout.toml.
-local DETAIL = {layers = {base = 3560167285, detail = 2628045944, level_lock = 3654556750, panel = 2473893234, panel_row = 3757298329, mix_lock = 90301415}, radar = {graph = 2334590304, base = 32151736, numbers = 732343773, stat_box = 3665300474}, status = {hidden_meshes = {254458604, 2518936406, 301770119, 1621221814, 2986517796, 4121092084}}, base = {hidden_meshes = {2728862193, 3276899644}}, header = {title = 2857559810, type = 5, text_call = "SwapSoccerTopCommonHeaderTextByHeaderType", icon_call = "SetVisibleSoccerTopCommonHeaderMainIconTexture", top_menus = {3902542018, 1385239856, 91676902, 811496143, 3653404168, 1917973090}}, places = {detail_locator = 2568526681, level_locator = 3776189179, detail = {move = {1235, -794}, compact = {1235, -838}, builds = {1235, -438}}, level = {move = {1279, -796}, compact = {1279, -840}, builds = {1279, -440}}, level_span = 115, level_scale = {move = 0.6923076923076923, compact = 1.0, builds = 1.0}, aura_node = 1517329426, aura_shift = {25, -20}}, detail = {ai_tag = 1013569271, always_hidden = {hidden_meshes = {3303013605, 2164615260, 3543352325, 656425078, 3516146179}, hidden_texts = {691026122, 1899787537}, hidden_locators = {2313134961}, hidden_numbers = {}}, under_panel = {hidden_meshes = {1125548721, 3384915402, 563708378}, hidden_texts = {1704438437}, hidden_locators = {923022909, 4081284803}, hidden_numbers = {2223127589, 3424269865}}}, panel = {hidden_meshes = {3303013605, 1125548721, 3543352325, 3384915402, 1013569271, 559600405, 1220252763, 1252573939, 563708378, 2164615260, 3516146179, 656425078}, hidden_texts = {1704438437, 691026122, 1899787537}, hidden_locators = {4081284803, 1417578953, 3447183475, 2313134961}, hidden_numbers = {2223127589}, cost_field = 11, priority = 657, row_priority = 658}, aura_card = {hidden_meshes = {3032210235, 206240291, 563708378, 3516146179, 811580556, 1013569271, 4122450641, 2992676399, 508629071, 4147295610, 2150991340, 728354709, 2269285990, 2408672862, 869298536, 4217713136, 658945009, 905124895, 2370796410, 1956062673, 859266817, 240613041, 380545388, 68880002, 3165086183, 561011038, 4195885618, 3182975202, 2161668434, 855158082, 443104220}, hidden_texts = {1179414078, 691026122, 2956552560, 777911507, 1899787537, 3542179801, 1244139107, 2739645270, 3561790400, 325360264, 1757105749}, hidden_locators = {3407216458, 1377611504, 622567014, 3145665477, 3430431571, 1307475940, 3571920478, 636603611}, hidden_numbers = {2223127589}, fusion_type = 2, element_field = 7, aura_type_field = 13, best_text = 1899787537, best_locator = 2313134961}, pool = {instance = 1, node = 923022909, x = 423, y = 70, scale = 0.75, move_x = 289, pool_x = 478}, half_lock = {badge = {-50, -6}, card_field = 4}, player_page = {name = "skill_board", plate = 607716004, status = 2917320188, pages = false, fixed = 9, menu = 1490008260, chart = false, frame_hook = "Step", cards = {detail = {985, 640, 1920, 880}, idle = {985, 625, 1920, 955}}}}
+local DETAIL = {layers = {base = 3560167285, detail = 2628045944, level_lock = 3654556750, panel = 2473893234, panel_row = 3757298329, mix_lock = 90301415}, radar = {graph = 2334590304, base = 32151736, numbers = 732343773, stat_box = 3665300474}, status = {hidden_meshes = {254458604, 2518936406, 301770119, 1621221814, 2986517796, 4121092084}}, base = {hidden_meshes = {2728862193, 3276899644}}, header = {title = 2857559810, type = 5, text_call = "SwapSoccerTopCommonHeaderTextByHeaderType", icon_call = "SetVisibleSoccerTopCommonHeaderMainIconTexture", top_menus = {3902542018, 1385239856, 91676902, 811496143, 3653404168, 1917973090}}, places = {detail_locator = 2568526681, level_locator = 3776189179, detail = {move = {1235, -794}, compact = {1235, -838}, builds = {1235, -438}}, level = {move = {1279, -796}, compact = {1279, -840}, builds = {1279, -440}}, level_scale = {move = 0.6923076923076923, compact = 1.0, builds = 1.0}, aura_node = 1517329426, aura_shift = {25, -20}}, detail = {ai_tag = 1013569271, always_hidden = {hidden_meshes = {3303013605, 2164615260, 3543352325, 656425078, 3516146179}, hidden_texts = {691026122, 1899787537}, hidden_locators = {2313134961}, hidden_numbers = {}}, under_panel = {hidden_meshes = {1125548721, 3384915402, 563708378}, hidden_texts = {1704438437}, hidden_locators = {923022909, 4081284803}, hidden_numbers = {2223127589, 3424269865}}}, panel = {hidden_meshes = {3303013605, 1125548721, 3543352325, 3384915402, 1013569271, 559600405, 1220252763, 1252573939, 563708378, 2164615260, 3516146179, 656425078}, hidden_texts = {1704438437, 691026122, 1899787537}, hidden_locators = {4081284803, 1417578953, 3447183475, 2313134961}, hidden_numbers = {2223127589}, cost_field = 11, priority = 657, row_priority = 658}, aura_card = {hidden_meshes = {3032210235, 206240291, 563708378, 3516146179, 811580556, 1013569271, 4122450641, 2992676399, 508629071, 4147295610, 2150991340, 728354709, 2269285990, 2408672862, 869298536, 4217713136, 658945009, 905124895, 2370796410, 1956062673, 859266817, 240613041, 380545388, 68880002, 3165086183, 561011038, 4195885618, 3182975202, 2161668434, 855158082, 443104220}, hidden_texts = {1179414078, 691026122, 2956552560, 777911507, 1899787537, 3542179801, 1244139107, 2739645270, 3561790400, 325360264, 1757105749}, hidden_locators = {3407216458, 1377611504, 622567014, 3145665477, 3430431571, 1307475940, 3571920478, 636603611}, hidden_numbers = {2223127589}, fusion_type = 2, element_field = 7, aura_type_field = 13, best_text = 1899787537, best_locator = 2313134961}, pool = {instance = 1, node = 923022909, x = 423, y = 70, scale = 0.75, move_x = 289, pool_x = 478}, half_lock = {badge = {-50, -6}, card_field = 4}, player_page = {name = "skill_board", plate = 607716004, status = 2917320188, pages = false, fixed = 9, menu = 1490008260, chart = false, frame_hook = "Step", cards = {detail = {985, 640, 1920, 880}, idle = {985, 625, 1920, 955}}}}
 local move_panel = {shown = false, view = "compact"}    -- whether the move panel shows the focused move, and the view
 local radar_state = {shown = false}   -- whether a panel of the board (the set preview) shows the stat radar
 
@@ -825,15 +825,23 @@ function Board.move_detail_layer()
   return move_panel.shown and DETAIL.layers.panel or Board.MOVE_DETAIL_LAYER
 end
 
---- Where a part drawn after the learn level tab starts: the tab's right end and its vertical centre in the screen's
---- units (y up), one tab span further left when the tab is hidden (a row that opens at level 1), and whether it shows.
-function Board.level_tab_end()
-  local P = DETAIL.places
-  local place = P.level[move_panel.view] or P.level.move
-  local tab = DETAIL.layers.level_lock
-  local shown = funcLuaMenuCommand(262659071, tab) == true
-    and funcLuaMenuCommand(1262717583, tab, 0) == true
-  return shown and place[1] or place[1] - P.level_span, place[2], shown
+--- Where the «IA activada» tag of move window `layer` (default the board's move window) instance `instance` (default
+--- 0) sits: its top-left corner in the screen's units (y up); nil while that window or its tag is hidden. Any technique
+--- detail window built on the retail move plate carries the tag, so parts drawn under it work on each of them.
+function Board.ai_tag_place(layer, instance)
+  layer, instance = layer or DETAIL.layers.detail, instance or 0
+  local tag = DETAIL.detail.ai_tag
+  if funcLuaMenuCommand(262659071, layer) ~= true
+      or funcLuaMenuCommand(2640875187, layer, instance) ~= true
+      or funcLuaMenuCommand(1262717583, layer, instance) ~= true
+      or funcLuaMenuCommand(VRFW.commands.IS_MESH_VISIBLE, layer, tag, instance) ~= true then
+    return nil
+  end
+  local x, y = funcLuaMenuCommand(VRFW.commands.GET_MESH_GLOBAL_POSITION, layer, instance, tag)
+  if type(x) ~= "number" or type(y) ~= "number" then
+    return nil
+  end
+  return x, y
 end
 
 --- Whether the training mode is on (parts/training_mode.lua answers it).
@@ -1987,8 +1995,9 @@ Board.api = {
   -- The training mode on the board (call it inside "press"); it answers false when its layers are not in the screen.
   training = function() return Board.training_run() end,
   detail_layer = Board.move_detail_layer,
-  -- Where a part drawn after the move detail's learn level tab starts: x, y (screen units, y up) and whether the tab shows.
-  level_tab_end = function() return Board.level_tab_end() end,
+  -- The top-left corner of a move window's «IA activada» tag (screen units, y up; default the move detail window), nil
+  -- while it is hidden: parts drawn under the tag (Basic QOL's combo partner row) start there.
+  ai_tag_place = function(layer, instance) return Board.ai_tag_place(layer, instance) end,
   -- The row cursor layer, which an action that draws its own list over the board hides meanwhile.
   cursor_layer = function() return L_CURSOR end,
   on_move_detail = function(key, listener) move_detail_listeners[key] = listener end,
@@ -2018,7 +2027,8 @@ VictoryRoadDeluxe.skill_board_screen = Board.api
 -- miximax (the partner, then the move he passes on) or a change mode (the partner) through the Spirit part's
 -- commands (Framework/Features/Spirit); emptying a Mix half that holds a pair undoes the pair. The partner is picked in the
 -- game's own character bank (VRFW.bank_pick: its filters and name search, the refused partners greyed); for a miximax
--- the move too, as CharacterReforged did: the pressed partner's page beside the list turns to his move rows, the
+-- his set and the move too: the pressed partner's sets show first (bank sets, M1) and, as CharacterReforged did, his
+-- page beside the list turns to the move rows of the set picked, the
 -- cursor keeps to the moves the base may learn, and the question shows the pair panel (Techniques/Hypertechniques/Spirit/
 -- general_window: both cards, the Mix-Max glyph, the move and the stats the pair adds).
 local SPIRIT = {
@@ -2030,7 +2040,7 @@ local SPIRIT = {
   CHANGE_CLEAR = 83941991,              -- (base) -> ok
   MIXIMAX_CANDIDATES = 1577960578,  -- (base) -> code, n, allowed, refused (packed)
   MIXIMAX_MOVES = 4018156680,    -- (base, partner) -> n, n x (move, refusal) per row
-  MIXIMAX_SET = 1432129649,                -- (base, partner, move, 0) -> code (0 = made)
+  MIXIMAX_SET = 1432129649,                -- (base, partner, move, 0, partner set) -> code (0 = made)
   MIXIMAX_GET = 1316199389,                -- (base) -> partner handle, partner character
   MIXIMAX_CLEAR = 3959014275,            -- (base) -> ok
   CREATE_ENTRIES = 2172109078,          -- () -> create flag, n, n create entries
@@ -2049,6 +2059,7 @@ local SPIRIT_TEXT = {
   ASK_MIXIMAX = 2889743858,
   ASK_CHANGE = 1557702838,
   REFUSED = 4137888970,
+  FAILED = 1487669810,
   ASK_UNDO = 3079665786,
 }
 -- The sentence of each refusal code MIXIMAX_MOVES answers for a partner move (Spirit/Scripts/lib/miximax_learnable.lua:
@@ -2065,8 +2076,9 @@ local MIXIMAX_NO_PARTNER = 23
 local MIXIMAX_PANEL = 1344920211
 -- The partner pick's values (in one table: the screen chunk is near Lua's 200 locals): the hex digits of one packed
 -- handle or text id in a candidates answer (Spirit/Scripts/pairing.lua Pairing.Pick) and the CHARA_STATUS field of a
--- card's character.
-local PICK = {DIGITS = 8, CHARA_FIELD = 1}
+-- card's character, and pick_partner's code when the candidates command itself failed (it answers false, never a code:
+-- no pair rule refused anything, so the player is told the list could not be read, never «this pair cannot be made»).
+local PICK = {DIGITS = 8, CHARA_FIELD = 1, FAILED = -1}
 
 local function unsigned(v)
   return VRFW.ids.unsigned(tonumber(v) or 0)
@@ -2105,13 +2117,20 @@ end
 
 -- The partner the player picks in the character bank among the candidates `command` allows for the shown player
 -- (one command answer, read once per pick): {hdl, chara, move}, false when he backs out, nil and the command's code
--- when there is none. A refused candidate with a refusal text of his own shows that text when pressed.
+-- when there is none (PICK.FAILED when the command failed). A refused candidate with a refusal text of his own shows
+-- that text when pressed.
 -- `cover`: the move list still open over the board (Board.open_child_menu with `held`), closed by the bank pick once
--- the bank is up, or here when there is no candidate. `step`: optional {moves, confirm} of VRFW.bank_pick.run (the
--- partner's move picked in the bank); the row then carries the picked move as `move`.
+-- the bank is up, or here when there is no candidate. `step`: optional {moves, confirm, sets} of VRFW.bank_pick.run (the
+-- partner's set and move picked in the bank); the row then carries the picked move as `move` and the set he wore for
+-- it as `set` (0 = his current build).
 local function pick_partner(command, cover, step)
   local answer = table.pack(VRFW.host.command(command, chara))
-  local code, count = tonumber(answer[1]) or -1, tonumber(answer[2]) or 0
+  if type(answer[1]) ~= "number" then
+    Board.log("partner candidates failed", VRFW.ids.hex_text(command), VRFW.ids.hex_text(chara), tostring(answer[1]))
+    Board.close_cover(cover)
+    return nil, PICK.FAILED
+  end
+  local code, count = answer[1], tonumber(answer[2]) or 0
   if code ~= 0 or count == 0 then
     Board.close_cover(cover)
     return nil, code
@@ -2130,29 +2149,50 @@ local function pick_partner(command, cover, step)
   for text, cards in pairs(own) do
     refusals[#refusals + 1] = {text = Board.text(text), cards = cards}
   end
-  local pick, move = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
+  local pick, move, set = VRFW.bank_pick.run({base = chara, cards = allowed, refusal = Board.text(SPIRIT_TEXT.PARTNER_REFUSED),
     refusals = refusals, screen = VRFW.crc32(Board.STEM), cover = cover, models = Board.MODEL.models, layers = Board.MODEL.layers,
-    moves = step and step.moves, confirm = step and step.confirm})
+    moves = step and step.moves, confirm = step and step.confirm, sets = step and step.sets})
   local hdl = unsigned(pick)
   if not is_allowed[hdl] or (step ~= nil and unsigned(move) == 0) then
     return false
   end
-  return {hdl = hdl, chara = unsigned(VRFW.host.command(VRFW.commands.CHARA_STATUS, hdl, PICK.CHARA_FIELD)), move = unsigned(move)}
+  return {hdl = hdl, chara = unsigned(VRFW.host.command(VRFW.commands.CHARA_STATUS, hdl, PICK.CHARA_FIELD)), move = unsigned(move),
+    set = tonumber(set) or 0}
+end
+
+-- Stores the miximax of the shown player with `partner` ({hdl, move, set}): the partner wears the set he was picked with
+-- while the pair is checked and stored (its moves are the set's, docs/plans/bank-sets.md §5). Answers the Set code.
+local function store_miximax(partner)
+  local TL = VRFW.team_loadout
+  if partner.set ~= 0 then
+    local worn, why = TL.set_wear(partner.hdl, partner.set)
+    if not worn then
+      Board.log("miximax partner set", partner.set, "not worn:", tostring(why))
+      return -1
+    end
+  end
+  local code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, partner.move, 0, partner.set))) or -1
+  if partner.set ~= 0 then
+    TL.set_wear(partner.hdl, nil)
+  end
+  return code
 end
 
 local function make_miximax(cover)
-  -- the partner and the move he passes on, both in the bank; the question (with the pair panel) is asked there
+  -- the partner, his set and the move he passes on, all in the bank; the question (with the pair panel) is asked there
   local partner, code = pick_partner(SPIRIT.MIXIMAX_CANDIDATES, cover, {moves = {command = SPIRIT.MIXIMAX_MOVES,
-    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX, panel = MIXIMAX_PANEL}})
+    reasons = MOVE_REFUSAL_TEXT}, confirm = {text = SPIRIT_TEXT.ASK_MIXIMAX, panel = MIXIMAX_PANEL},
+    sets = true})
   if partner == nil then
-    refuse_with(Board.text(code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER or SPIRIT_TEXT.REFUSED))
+    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or code == MIXIMAX_NO_PARTNER and SPIRIT_TEXT.NO_PARTNER
+      or SPIRIT_TEXT.REFUSED))
   end
   if not partner then
     return
   end
-  local move = partner.move
-  code = tonumber((VRFW.host.command(SPIRIT.MIXIMAX_SET, chara, partner.hdl, move, 0))) or -1
-  Board.log("miximax", VRFW.ids.hex_text(chara), VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(move), "code", code)
+  code = store_miximax(partner)
+  Board.log("miximax", VRFW.ids.hex_text(chara), VRFW.ids.hex_text(partner.hdl), VRFW.ids.hex_text(partner.move), "set",
+    partner.set, "code", code)
   if code ~= 0 then
     refuse_with(Board.text(SPIRIT_TEXT.REFUSED))
     return
@@ -2162,9 +2202,9 @@ local function make_miximax(cover)
 end
 
 local function make_change(cover)
-  local partner = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
+  local partner, code = pick_partner(SPIRIT.CHANGE_CANDIDATES, cover)
   if partner == nil then
-    refuse_with(Board.text(SPIRIT_TEXT.NO_PARTNER))
+    refuse_with(Board.text(code == PICK.FAILED and SPIRIT_TEXT.FAILED or SPIRIT_TEXT.NO_PARTNER))
   end
   if not partner then
     return
@@ -4356,7 +4396,7 @@ local function player_sets_part()
   }
   -- Extension points of the set rows and of the export / import row (Interface/Menus/SkillBoard/player_sets_hosts.toml), key CMD_FUNC2.
   local HOST = {ROW = "VictoryRoadDeluxe.player_sets.row_action", FILE = "VictoryRoadDeluxe.player_sets.file_action"}
-  -- The card builds module (Characters/PlayerSets/all_scripts/victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
+  -- The card builds module (Characters/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})
@@ -6195,9 +6235,9 @@ local function card_skin_button_part()
     LOCAL_SCALE = 3778714801,      -- (layer, x, y, z, instance)
     TEXT = 1083631230,
   }
-  -- What the button shows: for which player, whether it shows, the card frame drawn, the pieces' places.
+  -- What the button shows: for which player, whether it shows, the card drawn (player, look, place), the pieces' places.
   -- `opened`: the instances the menu opened ("layer:instance"), recorded at their OnOpenLayer (Board.open_layer below).
-  local state = {chara = nil, owned = false, declared = nil, frame = nil, card_at = nil, covered = false, on = false,
+  local state = {chara = nil, owned = false, declared = nil, card_at = nil, covered = false, on = false,
     placed = {}, opened = {}, failed = false, told = nil}
 
   local function open(layer, instance)
@@ -6218,7 +6258,7 @@ local function card_skin_button_part()
       return false
     end
     if state.chara ~= chara then
-      state.chara, state.frame = chara, nil
+      state.chara = chara
       state.owned = type(VRFW.host.command(VRFW.commands.VRFW_CARD_SKIN_LIST, chara)) == "table"
     end
     return state.owned
@@ -6257,21 +6297,17 @@ local function card_skin_button_part()
   end
 
   -- The small card in the look the player wears: the player's card (VRFW.player_card.draw_owned: the card object of the
-  -- layer, which a mod's card layout may give), drawn again when the player, its place or his look changes. The card's
-  -- y is passed negated: draw_owned takes y down (its place is in the large card's pixels, y up).
+  -- layer, which a mod's card layout may give; the card commands draw the worn look's frame and its rarity frame
+  -- effect), drawn again when the player, its place or his look changes. The card's y is passed negated: draw_owned
+  -- takes y down (its place is in the large card's pixels, y up).
   local function draw_card(chara, cx, cy)
     if not open(L.skin_card, 0) then
       return
     end
-    local at = chara .. ":" .. string.format("%.1f,%.1f", cx, cy)
+    local at = chara .. ":" .. tostring(VRFW.card_style.drawn_look(chara)) .. ":" .. string.format("%.1f,%.1f", cx, cy)
     if state.card_at ~= at then
-      state.card_at, state.frame = at, nil
+      state.card_at = at
       VRFW.player_card.draw_owned(L.skin_card, 0, chara, cx, -cy, B.card_size, {priority = S.priority.skin_card})
-    end
-    local frame = VRFW.card_style.card_frame(chara)
-    if frame ~= state.frame then
-      state.frame = frame
-      VRFW.card_style.paint_frame(L.skin_card, 0, frame)
     end
   end
 
@@ -6329,7 +6365,7 @@ local function card_skin_button_part()
     state.placed[placed_key(layer, instance, "at")] = nil
     state.placed[placed_key(layer, instance, "on")] = false
     if layer == L.skin_card then
-      state.frame, state.card_at = nil, nil
+      state.card_at = nil
     end
   end
 

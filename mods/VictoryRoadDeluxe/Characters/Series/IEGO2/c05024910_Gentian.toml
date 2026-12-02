@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024910"  # Gentian
 moves = [
-  { move = 0xAC1ACF1C, level = 2 },                         # Flower Plower
-  { move = 0x0D0B77EA, level = 14 },                        # Floral Fiesta
-  { move = 0xF7E49F60, level = 41 },                        # Magnetism
-  { move = 0x8917BF4B, level = 42 },                        # Willy-Willy
+  { move = "whs02150", level = 2 },                         # Flower Plower
+  { move = "whd01090", level = 14 },                        # Floral Fiesta
+  { move = "whd01030", level = 41 },                        # Magnetism
+  { move = "whd01260", level = 42 },                        # Willy-Willy
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7AFC3594, level = 43 },                        # wks00220
+  { move = "wks00220", level = 43 },                        # wks00220
 ]
 
 [[edit.cards]]
-id = 0x3E691489  # FW/DF · mountain
+id = "c05024910"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 313, control = 257, technique = 271, pressure = 132, physical = 190, intelligence = 176, agility = 207, freedom = 355 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Genciana feroz[C]\\nQuando um colega «Canhoneiro�
 description.ja = "[CPASSIVE01]獰猛なリンドウ[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]凶猛龙胆[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]兇猛龍膽[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024910"
+head = "_face/05_GO2/c05024910/c05024910.g4tx"
+hair = "#EECE94"
+face = "#B3885A"
+iris = "#FE8515"
+skin = "#B3885A"

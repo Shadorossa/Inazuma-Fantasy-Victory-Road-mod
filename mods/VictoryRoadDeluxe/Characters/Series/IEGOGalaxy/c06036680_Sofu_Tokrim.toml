@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036680"  # Sofu Tokrim
-moves = [
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0x3EC287DE, level = 34 },                        # Bubble Gum
-  { move = 0x70417B2E, level = 38 },                        # Deceptor Dribble
-  { move = 0xB4488239, level = 51 },                        # Look! UFO
-]
+id = "sofu_tokrim"  # Sofu Tokrim
+
+[edit.moves]
+who00140 = 26  # Bewildered
+who00320 = 34  # Bubble Gum
+who00250 = 38  # Deceptor Dribble
+who01300 = 51  # Look! UFO
 
 [[edit.cards]]
-id = 0x4276135B  # MF/DF · forest
+id = "c06036680"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 215, technique = 288, pressure = 231, physical = 215, intelligence = 228, agility = 182, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso da floresta[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]森のリズム[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之节拍[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之節拍[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036680"
+head = "_face/06_GO3/c06036680/c06036680.g4tx"
+hair = "#FBF7EC"
+face = ""
+iris = ""
+skin = "#FBF7EC"

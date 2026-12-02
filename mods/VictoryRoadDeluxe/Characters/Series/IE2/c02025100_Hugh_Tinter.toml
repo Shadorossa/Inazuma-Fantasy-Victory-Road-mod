@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025100"  # Hugh Tinter
-moves = [
-  { move = 0xC2BBD4A2, level = 18 },                        # Wild Claw
-  { move = 0xD9E65BBA, level = 18 },                        # Aurora Curtain
-  { move = 0xA6D711A6, level = 18 },                        # Full Power Shield
-  { move = 0xC7F4C227, level = 56 },                        # Shot Trap
-]
+id = "hugh_tinter"  # Hugh Tinter
+
+[edit.moves]
+whk00160 = 18  # Wild Claw
+whk00270 = 18  # Aurora Curtain
+whk00120 = 18  # Full Power Shield
+whk00660 = 56  # Shot Trap
 
 [[edit.cards]]
-id = 0x547A2D9B  # GK/MF · mountain
+id = "c02025100"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado do penhasco[C]\\nPoder dos remates que sof
 description.ja = "[CPASSIVE01]岩山の錠前[C]\\n「アクロバット」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]岩峰之锁[C]\\n所受「杂技型」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]岩峰之鎖[C]\\n所受「雜技型」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025100"
+head = "_face/02_IE2/c02025100/c02025100.g4tx"
+hair = "#06494A"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036420"  # Hugh Semburn
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x332CCDC9, level = 13 },                        # Heel Kick
-  { move = 0xF4604B0E, level = 33 },                        # Fancy-Footwork
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+id = "hugh_semburn"  # Hugh Semburn
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+whs00570 = 13  # Heel Kick
+whd01230 = 33  # Fancy-Footwork
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0xBB1D2FBF  # GK/DF · fire
+id = "c06036420"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 228, technique = 181, pressure = 290, physical = 193, intelligence = 284, agility = 151, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estouro[C]\\nQuando a sua equipa marca: tensão da
 description.ja = "[CPASSIVE01]炸裂[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]迸发[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]迸發[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036420"
+head = "_face/06_GO3/c06036420/c06036420.g4tx"
+hair = "#F7E2F5"
+face = "#F7E2F5"
+iris = "#000000"
+skin = "#F7E2F5"

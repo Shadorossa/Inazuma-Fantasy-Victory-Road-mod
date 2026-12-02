@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023430"  # Kym Errer
 moves = [
-  { move = 0xB0F8060A, level = 1 },                         # Ozone Flayer
-  { move = 0x2354CA2D, level = 15 },                        # Wind God's Dance
-  { move = 0x93885A64, level = 38 },                        # Fire Drill
-  { move = 0xECB91078, level = 38 },                        # Volcanic Flight
+  { move = "whd00790", level = 1 },                         # Ozone Flayer
+  { move = "who00530", level = 15 },                        # Wind God's Dance
+  { move = "whd01070", level = 38 },                        # Fire Drill
+  { move = "whd01320", level = 38 },                        # Volcanic Flight
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x65ED6D80, level = 43 },                        # wkd00320
+  { move = "wkd00320", level = 43 },                        # wkd00320
 ]
 
 [[edit.cards]]
-id = 0x9950DDE1  # DF/MF · wind
+id = "c05023430"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dança das nuvens[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]雲の舞[C]\\n「スピードスター」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]云之舞[C]\\n所有「速度型」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]雲之舞[C]\\n所有「速度型」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023430"
+head = "_face/05_GO2/c05023430/c05023430.g4tx"
+hair = "#CE8F49"
+face = "#F0CFB0"
+iris = "#876969"
+skin = "#F0CFB0"

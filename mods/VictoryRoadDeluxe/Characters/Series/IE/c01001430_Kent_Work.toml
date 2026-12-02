@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001430"  # Kent Work
-moves = [
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x574008CD, level = 40 },                        # Kung Fu Fighting
-  { move = 0x2AF65736, level = 67 },                        # Bamboo Pattern
-]
+id = "kent_work"  # Kent Work
+
+[edit.moves]
+whd00220 = 1  # About Face
+who00020 = 1  # Flurry Dash
+whs00530 = 40  # Kung Fu Fighting
+whd00170 = 67  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xBDD66219  # DF/MF · forest
+id = "c01001430"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 185, technique = 181, pressure = 277, physical = 265, intelligence = 293, agility = 220, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Semeadura inicial[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]初めの種まき[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]初始播种[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]初始播種[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001430"
+head = "_face/01_IE1/c01001430/c01001430.g4tx"
+hair = "#80511B"
+face = "#EEAC6A"
+iris = "#000000"
+skin = "#EEAC6A"

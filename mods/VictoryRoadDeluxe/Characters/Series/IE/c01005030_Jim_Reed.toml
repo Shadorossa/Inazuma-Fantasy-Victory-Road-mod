@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005030"  # Jim Reed
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0xC7A9BB3A, level = 31 },                        # Whirlwind Cut
-  { move = 0xB5B7108F, level = 32 },                        # Shadow Stitch
-  { move = 0x04941270, level = 43 },                        # Vac Attack
-]
+id = "jim_reed"  # Jim Reed
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+who00180 = 31  # Whirlwind Cut
+whd00090 = 32  # Shadow Stitch
+whd00640 = 43  # Vac Attack
 
 [[edit.cards]]
-id = 0x35BD5D92  # DF/MF · forest
+id = "c01005030"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fortaleza constante[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]不断の要害[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]不懈要塞[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不懈要塞[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005030"
+head = "_face/01_IE1/c01005030/c01005030.g4tx"
+hair = "#5E5C31"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

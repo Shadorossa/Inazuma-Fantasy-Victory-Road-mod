@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110150"  # Liliane Alban
-moves = [
-  { move = 0x4C1D87D5, level = 13 },                        # Bed of Roses
-  { move = 0x27D9B69F, level = 20 },                        # Prima Donna
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-  { move = 0x54C4DCA3, level = 30 },                        # Butterfly Trance
-]
+id = "liliane_alban"  # Liliane Alban
+
+[edit.moves]
+whs00620 = 13  # Bed of Roses
+who00330 = 20  # Prima Donna
+whd01010 = 30  # Oglitteration
+whs00730 = 30  # Butterfly Trance
 
 [[edit.cards]]
-id = 0x6F6D9A9A  # FW/DF · forest
+id = "c11110150"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 244, technique = 219, pressure = 177, physical = 212, intelligence = 184, agility = 189, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Leito de rosas[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]薔薇の褥[C]\\n林属性の味方全員のテンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]玫瑰之床[C]\\n所有林属性的队友的气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]玫瑰之床[C]\\n所有林屬性的隊友的氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110150"
+head = "_face/11_VICTORY/c11110150/c11110150.g4tx"
+hair = "#F9BBBB"
+face = "#FED8C8"
+iris = "#9F4B5D"
+skin = "#FFD8C8"

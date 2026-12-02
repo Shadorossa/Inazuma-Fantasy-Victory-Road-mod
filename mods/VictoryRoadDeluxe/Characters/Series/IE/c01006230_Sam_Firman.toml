@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006230"  # Sam Firman
-moves = [
-  { move = 0x4523C86D, level = 8 },                         # Killer Blade
-  { move = 0xC0FD6AFB, level = 12 },                        # Fireball Head
-  { move = 0xEBD03938, level = 30 },                        # Utter Gutsiness Catch
-  { move = 0x96A7CD7D, level = 44 },                        # Tsunami Wall
-]
+id = "sam_firman"  # Sam Firman
+
+[edit.moves]
+whk00190 = 8  # Killer Blade
+whk00260 = 12  # Fireball Head
+whk00250 = 30  # Utter Gutsiness Catch
+whk00200 = 44  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x248C2612  # GK/DF · fire
+id = "c01006230"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo intransponível[C]\\nPor cada colega de [CP
 description.ja = "[CPASSIVE01]越えられない盾[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]难越盾牌[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]難越盾牌[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006230"
+head = "_face/01_IE1/c01006230/c01006230.g4tx"
+hair = "#D1B868"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

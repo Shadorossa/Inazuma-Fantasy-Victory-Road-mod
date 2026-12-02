@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040070"  # Polkan Ismailov
-moves = [
-  { move = 0x56FBAD3B, level = 13 },                        # Seal Matrix
-  { move = 0x7CACF0B0, level = 20 },                        # Horn Train
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+id = "polkan_ismailov"  # Polkan Ismailov
+
+[edit.moves]
+who00860 = 13  # Seal Matrix
+whd00110 = 20  # Horn Train
+whd00850 = 30  # Jumbo Sandwich
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x06178BB7  # MF/DF · fire
+id = "c08040070"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Polca acesa[C]\\nCom um aliado de [CPASSIVE01]Dan�
 description.ja = "[CPASSIVE01]燃えるポルカ[C]\\n[CPASSIVE01]エターナルダンサーズ[C]の味方がピッチにいる間：\\nキック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]热烈波尔卡[C]\\n场上有[CPASSIVE01]永恒舞者[C]的队友时：踢力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]熱烈波爾卡[C]\\n場上有[CPASSIVE01]永恆舞者[C]的隊友時：踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040070"
+head = "_face/08_ORION/c08040070/c08040070.g4tx"
+hair = "#633C4F"
+face = "#E4A77B"
+iris = "#CE4B37"
+skin = "#E4A77B"

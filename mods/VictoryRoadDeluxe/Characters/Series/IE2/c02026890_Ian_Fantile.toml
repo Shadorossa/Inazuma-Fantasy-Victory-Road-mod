@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026890"  # Ian Fantile
-moves = [
-  { move = 0x5049A011, level = 17 },                        # Spinning Shot
-  { move = 0xACAC21CE, level = 25 },                        # Fake Ball
-  { move = 0x011AAF4B, level = 32 },                        # Gyro Head
-  { move = 0xA8E0F6C2, level = 41 },                        # Kung Fu Header
-]
+id = "ian_fantile"  # Ian Fantile
+
+[edit.moves]
+whs00130 = 17  # Spinning Shot
+whd00080 = 25  # Fake Ball
+whs00550 = 32  # Gyro Head
+whs00290 = 41  # Kung Fu Header
 
 [[edit.cards]]
-id = 0x98DC02B3  # DF/FW · fire
+id = "c02026890"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia a uma voz[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]声を揃えた同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026890"
+head = "_face/02_IE2/c02026890/c02026890.g4tx"
+hair = "#7B3B03"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

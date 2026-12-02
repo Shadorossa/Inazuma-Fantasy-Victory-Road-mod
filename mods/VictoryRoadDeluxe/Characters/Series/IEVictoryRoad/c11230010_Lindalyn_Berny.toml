@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230010"  # Lindalyn Berny
-moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x74B5C85D, level = 13 },                        # Security Shot
-  { move = 0x828A53C8, level = 20 },                        # Plasma Ball
-  { move = 0x64485347, level = 30 },                        # Psi Arrow
-]
+id = "lindalyn_berny"  # Lindalyn Berny
+
+[edit.moves]
+who00750 = 1  # Frosticle
+whs00800 = 13  # Security Shot
+whs01970 = 20  # Plasma Ball
+who01290 = 30  # Psi Arrow
 
 [[edit.cards]]
-id = 0xF6971467  # FW/MF · wind
+id = "c11230010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mente na Sombra da Área[C]\\nPor cada aliado de [
 description.ja = "[CPASSIVE01]ペナルティエリアの影の頭脳[C]\\nピッチ上の[CPASSIVE01]ゲートキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区阴影中的智囊[C]\\n场上每有1名[CPASSIVE01]守门人[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區陰影中的智囊[C]\\n場上每有1名[CPASSIVE01]守關者[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230010"
+head = "_face/11_VICTORY/c11230010/c11230010.g4tx"
+hair = "#C9D7D7"
+face = "#F2C5A6"
+iris = "#48E4E4"
+skin = "#F1C4A6"

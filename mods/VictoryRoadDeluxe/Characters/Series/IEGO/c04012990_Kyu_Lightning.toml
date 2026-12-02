@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012990"  # Kyu Lightning
-moves = [
-  { move = 0xE196F1D1, level = 9 },                         # Burning Bomb
-  { move = 0xB58AE80E, level = 23 },                        # Silk Road
-  { move = 0x8A52C09B, level = 42 },                        # Doomsword Slash
-  { move = 0xD0AF516E, level = 57 },                        # Asteride
-]
+id = "kyu_lightning"  # Kyu Lightning
+
+[edit.moves]
+who01160 = 9  # Burning Bomb
+who01200 = 23  # Silk Road
+whs01470 = 42  # Doomsword Slash
+whs02000 = 57  # Asteride
 
 [[edit.cards]]
-id = 0x320CB039  # FW/MF · fire
+id = "c04012990"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 274, technique = 184, pressure = 205, physical = 149, intelligence = 235, agility = 198, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Servido de bandeja[C]\\nQuando um colega «Cérebr
 description.ja = "[CPASSIVE01]お膳立て[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]拱手奉上[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]拱手奉上[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012990"
+head = "_face/04_GO1/c04012990/c04012990.g4tx"
+hair = "#BA7502"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

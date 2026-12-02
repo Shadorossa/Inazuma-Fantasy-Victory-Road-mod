@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031320"  # Lionel Cruz
-moves = [
-  { move = 0xA7157B91, level = 1 },                         # Power Shield
-  { move = 0xA6D711A6, level = 15 },                        # Full Power Shield
-  { move = 0xB13A6C3D, level = 34 },                        # Zigzag Flame
-  { move = 0xEA12530F, level = 38 },                        # Double Rocket
-]
+id = "lionel_cruz"  # Lionel Cruz
+
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00120 = 15  # Full Power Shield
+whd00690 = 34  # Zigzag Flame
+whk00350 = 38  # Double Rocket
 
 [[edit.cards]]
-id = 0x71BD2E24  # GK/DF · wind
+id = "c03031320"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 190, technique = 166, pressure = 208, physical = 271, intelligence = 185, agility = 259, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Escudo de prata[C]\\nPor cada adversário «Canhon
 description.ja = "[CPASSIVE01]銀の盾[C]\\nピッチ上の「キャノン」の相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]白银之盾[C]\\n场上每有1名「重炮手」的对手：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]白銀之盾[C]\\n場上每有1名「重砲手」的對手：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031320"
+head = "_face/03_IE3/c03031320/c03031320.g4tx"
+hair = "#3A6083"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

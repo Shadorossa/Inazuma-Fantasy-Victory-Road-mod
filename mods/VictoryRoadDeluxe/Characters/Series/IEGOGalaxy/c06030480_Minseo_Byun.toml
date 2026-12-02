@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030480"  # Minseo Byun
-moves = [
-  { move = 0xE196F1D1, level = 1 },                         # Burning Bomb
-  { move = 0x3EC287DE, level = 26 },                        # Bubble Gum
-  { move = 0x56FBAD3B, level = 35 },                        # Seal Matrix
-  { move = 0x79E3E635, level = 38 },                        # Racing Flame
-]
+id = "minseo_byun"  # Minseo Byun
+
+[edit.moves]
+who01160 = 1  # Burning Bomb
+who00320 = 26  # Bubble Gum
+who00860 = 35  # Seal Matrix
+whd00610 = 38  # Racing Flame
 
 [[edit.cards]]
-id = 0x649998E9  # MF/DF · mountain
+id = "c06030480"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão alta[C]\\nPressão [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]ハイプレス[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]高位逼抢[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]高位逼搶[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030480"
+head = "_face/06_GO3/c06030480/c06030480.g4tx"
+hair = "#CA9494"
+face = "#F8C89A"
+iris = "#030303"
+skin = "#F8C89A"

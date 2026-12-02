@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000830"  # Terry Stronger
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x520F1E48, level = 29 },                        # Psycho Shot
-  { move = 0xA5777314, level = 38 },                        # Assault Shot
-  { move = 0xA8E0F6C2, level = 65 },                        # Kung Fu Header
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00230 = 29  # Psycho Shot
+whs00890 = 38  # Assault Shot
+whs00290 = 65  # Kung Fu Header
 
 [[edit.cards]]
-id = 0x0C70FC18  # DF/FW · fire
+id = "c01000830"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 184, technique = 170, pressure = 239, physical = 203, intelligence = 250, agility = 177, freedom = 271 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Ataque calculado[C]\\nPoder de [CR]Escâner Ofensi
 description.ja = "[CPASSIVE01]計算された攻撃[C]\\nチーム全員の[CR]スーパースキャン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]精算攻击[C]\\n全队[CR]超级扫描[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]精算攻擊[C]\\n全隊[CR]超級掃描[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000830"
+head = "_face/01_IE1/c01000830/c01000830.g4tx"
+hair = "#682D1D"
+face = "#E4A77B"
+iris = "#353535"
+skin = "#E4A77B"

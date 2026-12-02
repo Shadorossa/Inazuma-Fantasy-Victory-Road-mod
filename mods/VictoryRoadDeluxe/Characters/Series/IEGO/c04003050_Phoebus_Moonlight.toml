@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003050"  # Phoebus Moonlight
-moves = [
-  { move = 0xB0F8060A, level = 5 },                         # Ozone Flayer
-  { move = 0x4FE09C7A, level = 43 },                        # Acrobatic Keep
-  { move = 0x62BE692D, level = 49 },                        # Whirlwind Force
-  { move = 0xF4604B0E, level = 51 },                        # Fancy-Footwork
-]
+id = "phoebus_moonlight"  # Phoebus Moonlight
+
+[edit.moves]
+whd00790 = 5  # Ozone Flayer
+who00870 = 43  # Acrobatic Keep
+whd00500 = 49  # Whirlwind Force
+whd01230 = 51  # Fancy-Footwork
 
 [[edit.cards]]
-id = 0x14B48A6F  # DF/MF · mountain
+id = "c04003050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Luar[C]\\nNa segunda parte:\\nrecuperação de fô
 description.ja = "[CPASSIVE01]月光[C]\\n後半：チーム全員のスタミナ回復[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]月光[C]\\n下半场：全队体力恢复[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]月光[C]\\n下半場：全隊體力恢復[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003050"
+head = "_face/04_GO1/c04003050/c04003050.g4tx"
+hair = "#836243"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

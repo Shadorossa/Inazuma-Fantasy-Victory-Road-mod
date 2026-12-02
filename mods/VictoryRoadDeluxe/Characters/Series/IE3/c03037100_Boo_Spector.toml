@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037100"  # Boo Spector
-moves = [
-  { move = 0x3D4653B0, level = 15 },                        # Poison Fog
-  { move = 0x7CACF0B0, level = 16 },                        # Horn Train
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x34E4CEAB, level = 49 },                        # Barbarian Shield
-]
+id = "boo_spector"  # Boo Spector
+
+[edit.moves]
+who00120 = 15  # Poison Fog
+whd00110 = 16  # Horn Train
+whd00400 = 30  # No Escape
+whd00560 = 49  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x6564C714  # DF/MF · mountain
+id = "c03037100"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha da montanha[C]\\nQuando um colega «Rebeld
 description.ja = "[CPASSIVE01]山の群れ[C]\\n「反逆者」の味方のデュエル勝利時：フィジカル[CPASSIVE01]+5％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之兽群[C]\\n「叛逆」的队友赢得对决时：体格[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之獸群[C]\\n「叛逆」的隊友贏得對決時：體格[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037100"
+head = "_face/03_IE3/c03037100/c03037100.g4tx"
+hair = "#2B4135"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

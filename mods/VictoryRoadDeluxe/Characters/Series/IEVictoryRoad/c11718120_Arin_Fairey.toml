@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11718120"  # Arin Fairey
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x17A96A44, level = 30 },                        # Clone Faker
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "arin_fairey"  # Arin Fairey
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+who00690 = 20  # Big Ball Trick
+who00010 = 30  # Clone Faker
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x33C1C7AF  # MF/FW · forest
+id = "c11718120"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Hino do Dragão[C]\\nQuando um colega de Floresta 
 description.ja = "[CPASSIVE01]龍の讃歌[C]\\n林属性の味方のゴール時：テクニック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]龙之颂歌[C]\\n林属性的队友进球时：技术[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]龍之頌歌[C]\\n林屬性的隊友進球時：技術[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11718120"
+head = "_face/11_VICTORY/c11718120/c11718120.g4tx"
+hair = "#1D2437"
+face = "#FDC0A1"
+iris = "#9C836F"
+skin = "#FDC0A1"

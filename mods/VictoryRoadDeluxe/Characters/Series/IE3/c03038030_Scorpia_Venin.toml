@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038030"  # Scorpia Venin
-moves = [
-  { move = 0xBE0E4AD0, level = 1 },                         # Fireball Knuckle
-  { move = 0xB01D1B68, level = 8 },                         # Power Spike
-  { move = 0x8E7E960B, level = 17 },                        # Drill Smasher
-  { move = 0xDF2D9951, level = 24 },                        # Close Counter
-]
+id = "scorpia_venin"  # Scorpia Venin
 VRFW.MoveGrades = [
   { Move = 0xBE0E4AD0, Grade = 2 },                         # Fireball Knuckle
 ]
 
+[edit.moves]
+whk00030 = 1  # Fireball Knuckle
+whk00830 = 8  # Power Spike
+whk00310 = 17  # Drill Smasher
+whk00770 = 24  # Close Counter
+
 [[edit.cards]]
-id = 0x17E8EEB6  # GK/MF · fire
+id = "c03038030"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 228, technique = 150, pressure = 240, physical = 169, intelligence = 254, agility = 269, freedom = 313 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Resplendor do fogo[C]\\nPor cada colega «Divino»
 description.ja = "[CPASSIVE01]炎の輝き[C]\\nピッチ上の「神」の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]火焰之光辉[C]\\n场上每有1名「神圣」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]火焰之光輝[C]\\n場上每有1名「神聖」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038030"
+head = "_face/03_IE3/c03038030/c03038030.g4tx"
+hair = "#4F3A43"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

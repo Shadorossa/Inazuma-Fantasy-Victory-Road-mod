@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014290"  # Mint Royle
-moves = [
-  { move = 0x24E5068E, level = 27 },                        # Fractal Repeller
-  { move = 0x039DBAAC, level = 38 },                        # Land of Ice
-  { move = 0xDBFD9CFE, level = 40 },                        # Big Ball Trick
-  { move = 0x3C843987, level = 51 },                        # Flurry Dash
-]
+id = "mint_royle"  # Mint Royle
+
+[edit.moves]
+whd00970 = 27  # Fractal Repeller
+whd00240 = 38  # Land of Ice
+who00690 = 40  # Big Ball Trick
+who00020 = 51  # Flurry Dash
 
 [[edit.cards]]
-id = 0x1B320004  # MF/DF · forest
+id = "c04014290"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014290"
+head = "_face/04_GO1/c04014290/c04014290.g4tx"
+hair = "#EEC651"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

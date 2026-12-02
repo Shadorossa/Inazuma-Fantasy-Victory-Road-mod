@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120030"  # Rigel
-moves = [
-  { move = 0x627FC293, level = 13 },                        # Meteor Attack
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x0885CAD1, level = 30 },                        # Prime Legend
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "rigel"  # Rigel
+
+[edit.moves]
+whs00110 = 13  # Meteor Attack
+who00790 = 20  # Criss-Cross
+whs01380 = 30  # Prime Legend
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x266768B6  # MF/FW · wind
+id = "c08120030"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pé da lenda[C]\\nPor cada aliado de [CPASSIVE01]S
 description.ja = "[CPASSIVE01]伝説の足[C]\\nピッチ上の[CPASSIVE01]シャドウ・オブ・オリオン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]传说之足[C]\\n场上每有1名[CPASSIVE01]俄里翁之影[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]傳說之足[C]\\n場上每有1名[CPASSIVE01]獵戶座之影[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120030"
+head = "_face/08_ORION/c08120030/c08120030.g4tx"
+hair = "#373252"
+face = "#F9D4C5"
+iris = "#A7D374"
+skin = "#F9D4C5"

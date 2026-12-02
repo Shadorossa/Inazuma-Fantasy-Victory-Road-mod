@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000890"  # Jonathan Seller
-moves = [
-  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x8EDFBC29, level = 65 },                        # Double Jaw
-  { move = 0x518BCA26, level = 85 },                        # Fire Tornado
-]
+
+[edit.moves]
+whs00230 = 1  # Psycho Shot
+whd00140 = 1  # Defence Scan
+whs01270 = 65  # Double Jaw
+whs00030 = 85  # Fire Tornado
 
 [[edit.cards]]
-id = 0xF69F1492  # FW/MF · wind
+id = "c01000890"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 250, technique = 213, pressure = 174, physical = 208, intelligence = 176, agility = 178, freedom = 313 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Cópia do Blaze[C]\\nCom um jogador «Goleador» d
 description.ja = "[CPASSIVE01]ブレイズのコピー[C]\\n「ストライカー」の火属性の選手がピッチにいる間：\\n[CR]ファイアトルネード[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]Blaze的复制[C]\\n场上有「射手」的火属性的球员时：\\n[CR]烈焰龙卷风[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]Blaze的複製[C]\\n場上有「射手」的火屬性的球員時：\\n[CR]烈焰龍捲風[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000890"
+head = "_face/01_IE1/c01000890/c01000890.g4tx"
+hair = "#DCCCBD"
+face = "#FDC7A1"
+iris = "#2C3638"
+skin = "#FDC7A1"

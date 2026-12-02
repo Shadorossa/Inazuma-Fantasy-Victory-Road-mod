@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031290"  # Pablo Castillo
-moves = [
-  { move = 0x7B64F3D2, level = 1 },                         # Hawk Shot
-  { move = 0x4DDFEDE2, level = 13 },                        # Eagle Buster
-  { move = 0xB13A6C3D, level = 15 },                        # Zigzag Flame
-  { move = 0x2F78EA0D, level = 58 },                        # Triangle Z
-]
+id = "pablo_castillo"  # Pablo Castillo
+
+[edit.moves]
+whs00100 = 1  # Hawk Shot
+whs00720 = 13  # Eagle Buster
+whd00690 = 15  # Zigzag Flame
+whs00260 = 58  # Triangle Z
 
 [[edit.cards]]
-id = 0x938B9DD8  # MF/FW · wind
+id = "c03031290"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 308, control = 204, technique = 186, pressure = 213, physical = 194, intelligence = 207, agility = 219, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Triângulos do pampa[C]\\nControlo [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]パンパのトライアングル[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]潘帕斯三角[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]潘帕斯三角[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031290"
+head = "_face/03_IE3/c03031290/c03031290.g4tx"
+hair = "#7EA89C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

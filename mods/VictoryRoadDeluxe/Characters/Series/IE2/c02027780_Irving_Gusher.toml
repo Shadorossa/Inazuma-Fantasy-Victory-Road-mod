@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027780"  # Irving Gusher
-moves = [
-  { move = 0x592A96B4, level = 17 },                        # Afterimage
-  { move = 0x2CFC3E63, level = 27 },                        # Dragon Crash
-  { move = 0x52CEB5F6, level = 35 },                        # Iron Wall
-  { move = 0x2D3E5454, level = 43 },                        # Clone Shot
-]
+id = "irving_gusher"  # Irving Gusher
+
+[edit.moves]
+who00160 = 17  # Afterimage
+whs00060 = 27  # Dragon Crash
+whd00620 = 35  # Iron Wall
+whs00160 = 43  # Clone Shot
 
 [[edit.cards]]
-id = 0x322713AA  # FW/MF · wind
+id = "c02027780"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 246, technique = 246, pressure = 123, physical = 208, intelligence = 132, agility = 181, freedom = 339 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate de redemoinho[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]渦のシュート[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]漩涡射门[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]漩渦射門[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027780"
+head = "_face/02_IE2/c02027780/c02027780.g4tx"
+hair = "#AF7804"
+face = "#FECA88"
+iris = "#5F1400"
+skin = "#FFC988"

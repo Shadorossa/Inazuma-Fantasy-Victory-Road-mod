@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035570"  # Jan Suparo
-moves = [
-  { move = 0xBBE07677, level = 1 },                         # Sidewinder
-  { move = 0x13D845C9, level = 16 },                        # Samba Strike
-  { move = 0xF88DC090, level = 27 },                        # Z Slash
-  { move = 0x14D1ED15, level = 38 },                        # Jumping Jack
-]
+id = "jan_suparo"  # Jan Suparo
+
+[edit.moves]
+whs01650 = 1  # Sidewinder
+whs01090 = 16  # Samba Strike
+who01170 = 27  # Z Slash
+whs01490 = 38  # Jumping Jack
 
 [[edit.cards]]
-id = 0xD51D1E23  # FW/MF · mountain
+id = "c06035570"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 247, technique = 171, pressure = 225, physical = 227, intelligence = 220, agility = 201, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035570"
+head = "_face/06_GO3/c06035570/c06035570.g4tx"
+hair = "#9F794C"
+face = "#E8E6D1"
+iris = "#DEA383"
+skin = "#9DA2A7"

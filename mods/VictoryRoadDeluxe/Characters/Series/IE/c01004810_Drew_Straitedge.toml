@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004810"  # Drew Straitedge
-moves = [
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0x8FBCFC3C, level = 34 },                        # Blazing Knuckle
-  { move = 0x88B554E0, level = 40 },                        # Galatyn
-]
+id = "drew_straitedge"  # Drew Straitedge
+
+[edit.moves]
+whk00090 = 10  # Pressure Punch
+whk00110 = 10  # Toughness Block
+whk00210 = 34  # Blazing Knuckle
+whk00610 = 40  # Galatyn
 
 [[edit.cards]]
-id = 0xB12409CD  # GK/DF · mountain
+id = "c01004810"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso ligeiro[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]軽快な拍子[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻快节拍[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕快節拍[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004810"
+head = "_face/01_IE1/c01004810/c01004810.g4tx"
+hair = "#ADB47A"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

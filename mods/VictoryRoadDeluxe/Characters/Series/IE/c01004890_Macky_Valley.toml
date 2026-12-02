@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004890"  # Macky Valley
-moves = [
-  { move = 0x49529150, level = 14 },                        # Snake Shot
-  { move = 0x1D4E888F, level = 28 },                        # Condor Dive
-  { move = 0x5B6C28ED, level = 30 },                        # Invisible Fake
-  { move = 0xB37CD264, level = 40 },                        # Am-Bush
-]
+id = "macky_valley"  # Macky Valley
+
+[edit.moves]
+whs00120 = 14  # Snake Shot
+whs00240 = 28  # Condor Dive
+who00260 = 30  # Invisible Fake
+whd00590 = 40  # Am-Bush
 
 [[edit.cards]]
-id = 0x79FD83C5  # FW/MF · wind
+id = "c01004890"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 234, technique = 188, pressure = 157, physical = 182, intelligence = 150, agility = 173, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garrada certeira[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]的確な爪撃[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精准爪击[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精準爪擊[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004890"
+head = "_face/01_IE1/c01004890/c01004890.g4tx"
+hair = "#D1B224"
+face = "#E7B06F"
+iris = "#5CAA66"
+skin = "#E7B06F"

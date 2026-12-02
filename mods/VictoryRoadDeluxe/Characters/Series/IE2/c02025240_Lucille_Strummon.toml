@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025240"  # Lucille Strummon
-moves = [
-  { move = 0x19025F83, level = 12 },                        # Quick Draw
-  { move = 0x27D9B69F, level = 27 },                        # Prima Donna
-  { move = 0xB5B7108F, level = 39 },                        # Shadow Stitch
-  { move = 0x121A2FFE, level = 49 },                        # Mirage Shot
-]
+id = "lucille_strummon"  # Lucille Strummon
+
+[edit.moves]
+whd00050 = 12  # Quick Draw
+who00330 = 27  # Prima Donna
+whd00090 = 39  # Shadow Stitch
+whs01190 = 49  # Mirage Shot
 
 [[edit.cards]]
-id = 0x325056C6  # DF/MF · wind
+id = "c02025240"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 198, technique = 201, pressure = 227, physical = 240, intelligence = 274, agility = 196, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bloqueio sem peso[C]\\nNo seu meio-campo:\\ntempo 
 description.ja = "[CPASSIVE01]重さなきブロック[C]\\n自陣：[CPASSIVE01]ブロック[C]のリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]无重拦截[C]\\n在己方半场：[CPASSIVE01]拦截[C]的冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]無重攔截[C]\\n在己方半場：[CPASSIVE01]攔截[C]的冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025240"
+head = "_face/02_IE2/c02025240/c02025240.g4tx"
+hair = "#AC6763"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

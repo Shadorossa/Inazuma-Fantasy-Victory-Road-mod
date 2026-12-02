@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030240"  # Kjell Snapper
-moves = [
-  { move = 0x60F8D774, level = 1 },                         # Gravestone
-  { move = 0xB2BEB853, level = 5 },                         # Whale Guard
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x4BD584B7, level = 69 },                        # Power Charge
-]
+id = "kjell_snapper"  # Kjell Snapper
+
+[edit.moves]
+whd00600 = 1  # Gravestone
+whd00490 = 5  # Whale Guard
+whd00200 = 38  # Mega Quake
+whd00630 = 69  # Power Charge
 
 [[edit.cards]]
-id = 0x9E9984F0  # DF/GK · forest
+id = "c03030240"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 171, technique = 163, pressure = 274, physical = 193, intelligence = 278, agility = 197, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião da baleia[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]クジラの守護者[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]鲸之守护者[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鯨之守護者[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030240"
+head = "_face/03_IE3/c03030240/c03030240.g4tx"
+hair = "#A40900"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

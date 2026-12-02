@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026610"  # Jordan Greenway
 birthday = { month = 9, day = 26 }
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x10A0C298, level = 5 },                         # Warp Drive
-  { move = 0x97C48D68, level = 20 },                        # Astro Gate
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-]
 VRFW.MoveGrades = [
   { Move = 0x7C6D5B0E, Grade = 1 },                         # Astro Break
 ]
 
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00410 = 5  # Warp Drive
+whs01260 = 20  # Astro Gate
+who00370 = 38  # Lightning Bolt
+
 [[edit.cards]]
-id = 0x9F3C9B3F  # MF/FW · forest
+id = "c05026610"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026610"
+head = "_face/05_GO2/c05026610/c05026610.g4tx"
+hair = "#B8C64B"
+face = "#F1B67C"
+iris = "#030303"
+skin = "#F1B67A"

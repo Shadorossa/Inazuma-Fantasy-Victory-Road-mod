@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11901160"  # Jude Sharp
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x4890FB67, level = 1 },                         # Twin Boost
-  { move = 0xB039ADB4, level = 1 },                         # Inazuma Break
-  { move = 0x32EEA7FE, level = 55 },                        # Death Zone 2
-]
 celebrations = ["VictoryRoadDeluxe.cross_kidou"]
 celebration_auto = "VictoryRoadDeluxe.cross_kidou"
 
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whs00020 = 1  # Twin Boost
+whs00380 = 1  # Inazuma Break
+whs00470 = 55  # Death Zone 2
+
 [[edit.cards]]
-id = 0x2DCF05E1  # MF/FW · wind
+id = "c11901160"  # MF/FW · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, freedom = 271 }
@@ -83,3 +83,15 @@ description.pt = "[CPASSIVE01]Visão do estrategista[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]策士の視界[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]军师之眼[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]軍師之眼[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11901160"
+head = "_face/11_VICTORY/c11901160/c11901160.g4tx"
+hair = "#947D47"
+face = "#E8BD92"
+iris = "#9D3234"
+skin = "#E8BD92"

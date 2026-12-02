@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011890"  # Fritzy Flaps
-moves = [
-  { move = 0x79E3E635, level = 4 },                         # Racing Flame
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xE196F1D1, level = 20 },                        # Burning Bomb
-]
+id = "fritzy_flaps"  # Fritzy Flaps
+
+[edit.moves]
+whd00610 = 4  # Racing Flame
+whd00770 = 6  # Thief's Eye
+who00700 = 19  # Grand Slam
+who01160 = 20  # Burning Bomb
 
 [[edit.cards]]
-id = 0x217B75E0  # MF/DF · fire
+id = "c04011890"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011890"
+head = "_face/04_GO1/c04011890/c04011890.g4tx"
+hair = "#8F3D4E"
+face = "#F7E5CB"
+iris = ""
+skin = "#F7E5CB"

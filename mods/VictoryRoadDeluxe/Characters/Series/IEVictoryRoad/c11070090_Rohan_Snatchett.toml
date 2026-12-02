@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070090"  # Rohan Snatchett
-moves = [
-  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
-  { move = 0x25276CB9, level = 38 },                        # Solar Surprise
-]
+id = "rohan_snatchett"  # Rohan Snatchett
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+who00990 = 20  # Bungee Ball Burst
+who00420 = 30  # Meteor Shower
+whd00870 = 38  # Solar Surprise
 
 [[edit.cards]]
-id = 0x860699A4  # MF/GK · fire
+id = "c11070090"  # MF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 231, technique = 243, pressure = 205, physical = 213, intelligence = 227, agility = 181, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ganhar e voltar a ganhar[C]\\nQuando alguém da su
 description.ja = "[CPASSIVE01]勝って、また勝つ[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]赢了再赢[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]贏了再贏[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070090"
+head = "_face/11_VICTORY/c11070090/c11070090.g4tx"
+hair = "#C5492A"
+face = "#FEC6AD"
+iris = "#4BBACE"
+skin = "#FDC6AD"

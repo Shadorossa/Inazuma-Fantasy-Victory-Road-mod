@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020750"  # Quebec
-moves = [
-  { move = 0x5739C70C, level = 2 },                         # Guided Collide
-  { move = 0xF7E49F60, level = 14 },                        # Magnetism
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x828A53C8, level = 58 },                        # Plasma Ball
-]
+
+[edit.moves]
+who00960 = 2  # Guided Collide
+whd01030 = 14  # Magnetism
+whd00810 = 30  # Pancake Defence
+whs01970 = 58  # Plasma Ball
 
 [[edit.cards]]
-id = 0xDFF96BD0  # MF/DF · mountain
+id = "c05020750"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 281, technique = 185, pressure = 234, physical = 188, intelligence = 292, agility = 215, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo de plasma comum[C]\\nNo seu meio-campo: pre
 description.ja = "[CPASSIVE01]共有プラズマシールド[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享等离子盾[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享電漿盾[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020750"
+head = "_face/05_GO2/c05020750/c05020750.g4tx"
+hair = "#DDC69C"
+face = "#FFE1B2"
+iris = "#A7672E"
+skin = "#FFE1B2"

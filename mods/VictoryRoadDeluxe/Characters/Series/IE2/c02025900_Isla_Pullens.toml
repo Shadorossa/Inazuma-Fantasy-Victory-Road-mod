@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025900"  # Isla Pullens
-moves = [
-  { move = 0xE854ED56, level = 11 },                        # Warp Space
-  { move = 0xBC48F489, level = 37 },                        # Claw Slash
-  { move = 0x5E7E4775, level = 50 },                        # Table-Turner
-  { move = 0xEE9F2FBD, level = 70 },                        # God Catch
-]
+id = "isla_pullens"  # Isla Pullens
+
+[edit.moves]
+whk00050 = 11  # Warp Space
+whk00330 = 37  # Claw Slash
+whk00280 = 50  # Table-Turner
+whk00550 = 70  # God Catch
 
 [[edit.cards]]
-id = 0x5A697C23  # GK/MF · mountain
+id = "c02025900"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 203, technique = 149, pressure = 228, physical = 271, intelligence = 230, agility = 282, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vedação do penhasco[C]\\nPor cada colega de Mont
 description.ja = "[CPASSIVE01]岩山の柵[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]岩峰围栏[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]岩峰圍欄[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025900"
+head = "_face/02_IE2/c02025900/c02025900.g4tx"
+hair = "#E0CE91"
+face = "#AC8864"
+iris = "#020101"
+skin = "#AC8864"

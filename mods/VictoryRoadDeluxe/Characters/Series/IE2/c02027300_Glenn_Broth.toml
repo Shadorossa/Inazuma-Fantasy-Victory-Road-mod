@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027300"  # Glenn Broth
-moves = [
-  { move = 0x65B7C1F1, level = 8 },                         # Sumo Stomp
-  { move = 0x7D6E9A87, level = 24 },                        # The Wall
-  { move = 0x166B0073, level = 34 },                        # Super Armadillo
-  { move = 0x67F17FA8, level = 39 },                        # Mega Quake
-]
+id = "glenn_broth"  # Glenn Broth
+
+[edit.moves]
+whd00100 = 8  # Sumo Stomp
+whd00010 = 24  # The Wall
+who00110 = 34  # Super Armadillo
+whd00200 = 39  # Mega Quake
 
 [[edit.cards]]
-id = 0xFDF7317E  # DF/MF · wind
+id = "c02027300"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Retaguarda de turbilhão[C]\\nAo ganhar com [CR]Me
 description.ja = "[CPASSIVE01]つむじ風の後衛[C]\\n[CR]メガクェイク[C]の成功時：フィジカル[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋风后卫[C]\\n[CR]地动山摇[C]成功时：体格[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋風後衛[C]\\n[CR]碎地震盪[C]成功時：體格[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027300"
+head = "_face/02_IE2/c02027300/c02027300.g4tx"
+hair = "#4D7567"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

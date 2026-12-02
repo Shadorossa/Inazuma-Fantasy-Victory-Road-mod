@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010460"  # Ruby Catbear
-moves = [
-  { move = 0x3EC287DE, level = 9 },                         # Bubble Gum
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0x4031A7F5, level = 21 },                        # Mole Fake
-  { move = 0x2A4E3349, level = 39 },                        # Heart Beat
-]
+id = "ruby_catbear"  # Ruby Catbear
+
+[edit.moves]
+who00320 = 9  # Bubble Gum
+who00760 = 15  # Boomerang Bluff
+who00170 = 21  # Mole Fake
+who00930 = 39  # Heart Beat
 
 [[edit.cards]]
-id = 0x1745F72E  # MF/DF · fire
+id = "c04010460"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010460"
+head = "_face/04_GO1/c04010460/c04010460.g4tx"
+hair = "#D45000"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

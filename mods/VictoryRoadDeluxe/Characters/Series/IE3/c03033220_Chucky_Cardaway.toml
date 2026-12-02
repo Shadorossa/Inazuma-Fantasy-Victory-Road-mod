@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033220"  # Chucky Cardaway
-moves = [
-  { move = 0xC05C40D9, level = 1 },                         # Sweet Deal
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x427719AC, level = 48 },                        # Gale Dash
-  { move = 0xEB71131A, level = 58 },                        # X Blast
-]
+id = "chucky_cardaway"  # Chucky Cardaway
 VRFW.MoveGrades = [
   { Move = 0xC05C40D9, Grade = 1 },                         # Sweet Deal
 ]
 
+[edit.moves]
+whs01300 = 1  # Sweet Deal
+whs00020 = 30  # Twin Boost
+who00270 = 48  # Gale Dash
+whs01330 = 58  # X Blast
+
 [[edit.cards]]
-id = 0xDA768C98  # FW/MF · fire
+id = "c03033220"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Espírito do azarão da brasa[C]\\nSe estiver a pe
 description.ja = "[CPASSIVE01]熾火の敗者の気概[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之落后者之魂[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之落後者之魂[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033220"
+head = "_face/03_IE3/c03033220/c03033220.g4tx"
+hair = "#6D1C25"
+face = "#F1B67B"
+iris = "#21721E"
+skin = "#EEB77A"

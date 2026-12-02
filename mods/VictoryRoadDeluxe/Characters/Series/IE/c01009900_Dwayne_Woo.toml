@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009900"  # Dwayne Woo
-moves = [
-  { move = 0x18C035B4, level = 15 },                        # Ghost Pull
-  { move = 0x09BBF3D9, level = 24 },                        # Dark Whirlwind
-  { move = 0x70417B2E, level = 34 },                        # Deceptor Dribble
-  { move = 0xC0A013E6, level = 48 },                        # Liar Shot
-]
+id = "dwayne_woo"  # Dwayne Woo
+
+[edit.moves]
+whd00150 = 15  # Ghost Pull
+who00400 = 24  # Dark Whirlwind
+who00250 = 34  # Deceptor Dribble
+who00580 = 48  # Liar Shot
 
 [[edit.cards]]
-id = 0x5B978A66  # MF/DF · wind
+id = "c01009900"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 231, technique = 223, pressure = 194, physical = 212, intelligence = 212, agility = 186, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute sutil[C]\\nPor cada colega «Cérebro» em c
 description.ja = "[CPASSIVE01]巧妙な強打[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]微妙击球[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]微妙擊球[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009900"
+head = "_face/01_IE1/c01009900/c01009900.g4tx"
+hair = "#AA4A17"
+face = "#DBCCB7"
+iris = "#887D8B"
+skin = "#DACCB7"

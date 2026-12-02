@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004370"  # Jim Cook
-moves = [
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x4E9A9232, level = 28 },                        # Spinning Cut
-  { move = 0x0710C61E, level = 44 },                        # Perimeter Zone
-  { move = 0x5B6C28ED, level = 56 },                        # Invisible Fake
-]
+id = "jim_cook"  # Jim Cook
+
+[edit.moves]
+whd00140 = 15  # Defence Scan
+whd00130 = 28  # Spinning Cut
+whd00440 = 44  # Perimeter Zone
+who00260 = 56  # Invisible Fake
 
 [[edit.cards]]
-id = 0xEB2B41AA  # DF/MF · wind
+id = "c01004370"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Garra aguerrida[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]歴戦の爪[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战利爪[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰利爪[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004370"
+head = "_face/01_IE1/c01004370/c01004370.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

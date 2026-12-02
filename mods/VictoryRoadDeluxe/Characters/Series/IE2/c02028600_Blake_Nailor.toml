@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028600"  # Blake Nailor
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0x94E17324, level = 18 },                        # Tornado Catch
-  { move = 0x422A60B1, level = 28 },                        # Barrier Reef
-  { move = 0x96A7CD7D, level = 36 },                        # Tsunami Wall
-]
+id = "blake_nailor"  # Blake Nailor
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00100 = 18  # Tornado Catch
+whk00590 = 28  # Barrier Reef
+whk00200 = 36  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xA35FE3C3  # GK/MF · forest
+id = "c02028600"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança do plantel[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]チームの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]阵容的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]陣容的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028600"
+head = "_face/02_IE2/c02028600/c02028600.g4tx"
+hair = "#4F7B88"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

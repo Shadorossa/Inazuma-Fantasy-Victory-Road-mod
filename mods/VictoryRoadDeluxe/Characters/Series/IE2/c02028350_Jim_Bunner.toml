@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028350"  # Jim Bunner
-moves = [
-  { move = 0x8DFA4265, level = 12 },                        # Toughness Block
-  { move = 0xDCA94D3F, level = 20 },                        # Flash Upper
-  { move = 0xC0FD6AFB, level = 23 },                        # Fireball Head
-  { move = 0xDA628FD4, level = 35 },                        # Sliding Goal
-]
+id = "jim_bunner"  # Jim Bunner
+
+[edit.moves]
+whk00110 = 12  # Toughness Block
+whk00570 = 20  # Flash Upper
+whk00260 = 23  # Fireball Head
+whk00070 = 35  # Sliding Goal
 
 [[edit.cards]]
-id = 0xD8E3D56D  # GK/MF · mountain
+id = "c02028350"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira de rocha[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]岩の障壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]岩石屏障[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]岩石屏障[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028350"
+head = "_face/02_IE2/c02028350/c02028350.g4tx"
+hair = "#607276"
+face = "#B37640"
+iris = ""
+skin = "#B37640"

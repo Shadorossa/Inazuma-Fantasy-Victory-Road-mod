@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000230"
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x05567847, level = 27 },                        # Runaway Train
-  { move = 0x79E3E635, level = 27 },                        # Racing Flame
-  { move = 0xB60E3C60, level = 36 },                        # Plasma Cut
-]
+id = "joaqu_n_coronado"
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whd00740 = 27  # Runaway Train
+whd00610 = 27  # Racing Flame
+who01000 = 36  # Plasma Cut
 
 [[edit.cards]]
-id = 0x53DF5669  # DF/MF · fire
+id = "c04000230"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 120, control = 230, technique = 273, pressure = 197, physical = 185, intelligence = 251, agility = 169, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000230"
+head = "_face/04_GO1/c04000230/c04000230.g4tx"
+hair = "#971C14"
+face = "#BB8755"
+iris = "#000000"
+skin = "#BB8755"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026800"  # Beata Pummel
-moves = [
-  { move = 0x332CCDC9, level = 13 },                        # Heel Kick
-  { move = 0x518BCA26, level = 24 },                        # Fire Tornado
-  { move = 0xC7A9BB3A, level = 37 },                        # Whirlwind Cut
-  { move = 0x232D05EC, level = 45 },                        # Tiger Drive
-]
+id = "beata_pummel"  # Beata Pummel
+
+[edit.moves]
+whs00570 = 13  # Heel Kick
+whs00030 = 24  # Fire Tornado
+who00180 = 37  # Whirlwind Cut
+whs00960 = 45  # Tiger Drive
 
 [[edit.cards]]
-id = 0x491EB9FA  # FW/MF · fire
+id = "c02026800"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 262, technique = 247, pressure = 201, physical = 213, intelligence = 220, agility = 196, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate aceso[C]\\nQuando um colega «Acrobata» ma
 description.ja = "[CPASSIVE01]燃え立つシュート[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]燃起射门[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]燃起射門[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026800"
+head = "_face/02_IE2/c02026800/c02026800.g4tx"
+hair = "#E9CB8D"
+face = "#C9966B"
+iris = "#E8B3FE"
+skin = "#C9966B"

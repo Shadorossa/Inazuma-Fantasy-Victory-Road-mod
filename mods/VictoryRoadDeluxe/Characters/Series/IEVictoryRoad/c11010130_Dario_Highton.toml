@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010130"  # Dario Highton
-moves = [
-  { move = 0x32101882, level = 13 },                        # Peaky Breezy
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xA8215D7C, level = 30 },                        # The Mountain
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+
+[edit.moves]
+who10100 = 13  # Peaky Breezy
+who00810 = 20  # Dance on Air
+whd00680 = 30  # The Mountain
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0xF26BEEB9  # MF/GK · forest
+id = "c11010130"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sereno Antes de Cada Tempo[C]\\nNo início de cada
 description.ja = "[CPASSIVE01]各ハーフ前の静けさ[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]每半场前的沉静[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]每半場前的沉靜[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010130"
+head = "_face/11_VICTORY/c11010130/c11010130.g4tx"
+hair = "#CECD79"
+face = "#FDC0A1"
+iris = "#2D2928"
+skin = "#FDC0A1"

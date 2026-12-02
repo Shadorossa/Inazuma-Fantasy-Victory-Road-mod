@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060110"  # Gigy Maharaja
-moves = [
-  { move = 0x6588D533, level = 13 },                        # Niagara Falls
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x119C17D3, level = 30 },                        # Cheat Blaster
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-]
+id = "gigy_maharaja"  # Gigy Maharaja
+
+[edit.moves]
+who10060 = 13  # Niagara Falls
+whd00850 = 20  # Jumbo Sandwich
+whs10060 = 30  # Cheat Blaster
+whd00300 = 38  # Gravitation
 
 [[edit.cards]]
-id = 0x727D502B  # DF/FW · fire
+id = "c11060110"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 193, technique = 200, pressure = 224, physical = 265, intelligence = 270, agility = 189, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trono na Área[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]エリア内の玉座[C]\\nピッチ上の[CPASSIVE01]東風異国館[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区王座[C]\\n场上每有1名[CPASSIVE01]东风异国馆[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區王座[C]\\n場上每有1名[CPASSIVE01]東風異國館[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060110"
+head = "_face/11_VICTORY/c11060110/c11060110.g4tx"
+hair = "#633147"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

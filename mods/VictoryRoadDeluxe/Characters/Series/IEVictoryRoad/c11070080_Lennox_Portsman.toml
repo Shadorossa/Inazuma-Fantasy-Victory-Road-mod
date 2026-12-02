@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070080"  # Lennox Portsman
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+id = "lennox_portsman"  # Lennox Portsman
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00400 = 20  # No Escape
+whd00850 = 30  # Jumbo Sandwich
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0x9F1DA8E5  # DF/GK · mountain
+id = "c11070080"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 181, technique = 185, pressure = 243, physical = 288, intelligence = 266, agility = 196, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Colosso da crista[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]尾根の巨人[C]\\nピッチ上の[CPASSIVE01]京前嵐山中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山脊巨像[C]\\n场上每有1名[CPASSIVE01]京前岚山[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山脊巨像[C]\\n場上每有1名[CPASSIVE01]京前嵐山中學[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070080"
+head = "_face/11_VICTORY/c11070080/c11070080.g4tx"
+hair = "#517A94"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

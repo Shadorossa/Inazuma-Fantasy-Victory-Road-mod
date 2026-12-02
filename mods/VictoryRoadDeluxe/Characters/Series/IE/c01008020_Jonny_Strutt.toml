@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008020"  # Jonny Strutt
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x01DB04F5, level = 18 },                        # Defence Scan
-  { move = 0x1A868BED, level = 32 },                        # Clone Defence
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-]
+id = "jonny_strutt"  # Jonny Strutt
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+whd00140 = 18  # Defence Scan
+whd00250 = 32  # Clone Defence
+whs00300 = 38  # Shine Drive
 
 [[edit.cards]]
-id = 0xDECCB40E  # FW/DF · forest
+id = "c01008020"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 270, technique = 235, pressure = 215, physical = 157, intelligence = 212, agility = 180, freedom = 379 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sprint forte[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]強いスプリント[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]强力冲刺[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]強力衝刺[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008020"
+head = "_face/01_IE1/c01008020/c01008020.g4tx"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = "#76924A"
+skin = "#E7B06F"

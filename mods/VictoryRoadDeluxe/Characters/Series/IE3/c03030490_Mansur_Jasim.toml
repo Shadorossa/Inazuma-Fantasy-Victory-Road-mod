@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030490"  # Mansur Jasim
-moves = [
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x2EBA803A, level = 20 },                        # Dirt Ball
-  { move = 0x71831119, level = 42 },                        # Foul Offence 2
-  { move = 0x485150D9, level = 57 },                        # Body Shield
-]
+id = "mansur_jasim"  # Mansur Jasim
+
+[edit.moves]
+who00510 = 1  # Bewilder Blast
+whs00360 = 20  # Dirt Ball
+who00350 = 42  # Foul Offence 2
+whd00430 = 57  # Body Shield
 
 [[edit.cards]]
-id = 0x2FBA860F  # MF/DF · mountain
+id = "c03030490"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 246, technique = 257, pressure = 223, physical = 216, intelligence = 254, agility = 186, freedom = 267 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Rocha do oásis[C]\\nCom um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]オアシスの岩[C]\\n[CPASSIVE01]デザートライオン[C]の味方がピッチにいる間：\\nフィジカル[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]绿洲之岩[C]\\n场上有[CPASSIVE01]沙漠之狮[C]的队友时：体格[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]綠洲之岩[C]\\n場上有[CPASSIVE01]沙漠之獅[C]的隊友時：體格[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030490"
+head = "_face/03_IE3/c03030490/c03030490.g4tx"
+hair = "#38453F"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

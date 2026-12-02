@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023070"  # Marge Fielding
-moves = [
-  { move = 0xC42D6F54, level = 1 },                         # Aikido
-  { move = 0x01DB04F5, level = 16 },                        # Defence Scan
-  { move = 0xAF28F5A0, level = 25 },                        # The Tower
-  { move = 0x2A37FC88, level = 61 },                        # Revolution V
-]
+id = "marge_fielding"  # Marge Fielding
+
+[edit.moves]
+who00380 = 1  # Aikido
+whd00140 = 16  # Defence Scan
+whd00280 = 25  # The Tower
+whs00560 = 61  # Revolution V
 
 [[edit.cards]]
-id = 0x3F928EB7  # MF/DF · wind
+id = "c02023070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Analista de segurança[C]\\nPor cada colega com [C
 description.ja = "[CPASSIVE01]セキュリティ分析官[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]安保分析员[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n对方全队技术[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]安保分析員[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n對方全隊技術[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023070"
+head = "_face/02_IE2/c02023070/c02023070.g4tx"
+hair = "#F6E9A3"
+face = "#F8C89A"
+iris = "#51CBD1"
+skin = "#F8C89A"

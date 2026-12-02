@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027490"  # Choen Ryo
-moves = [
-  { move = 0x232D05EC, level = 15 },                        # Tiger Drive
-  { move = 0x518BCA26, level = 22 },                        # Fire Tornado
-  { move = 0x0B011EBF, level = 41 },                        # Fireball Screw
-  { move = 0x64CDCFB9, level = 64 },                        # Rising Dragon
-]
+id = "choen_ryo"  # Choen Ryo
+
+[edit.moves]
+whs00960 = 15  # Tiger Drive
+whs00030 = 22  # Fire Tornado
+whs01180 = 41  # Fireball Screw
+who00840 = 64  # Rising Dragon
 
 [[edit.cards]]
-id = 0xECDDA23C  # FW/MF · mountain
+id = "c05027490"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 270, technique = 223, pressure = 189, physical = 216, intelligence = 234, agility = 213, freedom = 251 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Apoio na bola[C]\\nQuando um colega «Acrobata» t
 description.ja = "[CPASSIVE01]ボールサポート[C]\\n「アクロバット」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]持球支援[C]\\n「杂技型」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]持球支援[C]\\n「雜技型」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027490"
+head = "_face/05_GO2/c05027490/c05027490.g4tx"
+hair = "#B23435"
+face = "#AC8864"
+iris = "#245E6A"
+skin = "#AC8864"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014860"  # Humphrey Hedrass
-moves = [
-  { move = 0xCABBA212, level = 7 },                         # Menacing Glare
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0xC2E6ADBF, level = 33 },                        # Log Roll
-]
+id = "humphrey_hedrass"  # Humphrey Hedrass
+
+[edit.moves]
+who01150 = 7  # Menacing Glare
+who00700 = 19  # Grand Slam
+whd00810 = 20  # Pancake Defence
+who00680 = 33  # Log Roll
 
 [[edit.cards]]
-id = 0x913D991D  # MF/DF · mountain
+id = "c04014860"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 224, technique = 250, pressure = 134, physical = 217, intelligence = 154, agility = 166, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Matilha de Montanha[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]山の群れ[C]\\n山属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之群[C]\\n所有山属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之群[C]\\n所有山屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014860"
+head = "_face/04_GO1/c04014860/c04014860.g4tx"
+hair = "#3F5449"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

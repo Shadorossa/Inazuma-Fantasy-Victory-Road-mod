@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000450"  # Spike Stiletto
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x4A17EE80, level = 39 },                        # Hunter's Net
-  { move = 0x79E3E635, level = 39 },                        # Racing Flame
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-]
+id = "spike_stiletto"  # Spike Stiletto
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whd00730 = 39  # Hunter's Net
+whd00610 = 39  # Racing Flame
+whd00010 = 62  # The Wall
 
 [[edit.cards]]
-id = 0x01088D5D  # DF/MF · wind
+id = "c04000450"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 185, technique = 292, pressure = 186, physical = 246, intelligence = 196, agility = 171, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Fio elétrico[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]電撃の刃[C]\\nDFの[CPASSIVE01]黒の騎士団[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]电光之刃[C]\\n所有后卫的[CPASSIVE01]漆黑骑士团[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]電光之刃[C]\\n所有後衛的[CPASSIVE01]漆黑騎士團[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000450"
+head = "_face/04_GO1/c04000450/c04000450.g4tx"
+hair = "#9FD0DA"
+face = "#F1B67C"
+iris = "#BF7D66"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002640"  # Arthur Sweet
-moves = [
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0x1B44E1DA, level = 42 },                        # Stone Wall
-  { move = 0x0597D3F9, level = 52 },                        # Dragon Tornado
-]
+
+[edit.moves]
+whd00070 = 1  # Cyclone
+whs00060 = 1  # Dragon Crash
+whd00350 = 42  # Stone Wall
+whs00350 = 52  # Dragon Tornado
 
 [[edit.cards]]
-id = 0xE3A68F5E  # DF/FW · mountain
+id = "c01002640"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 200, technique = 213, pressure = 242, physical = 258, intelligence = 301, agility = 219, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Treinador de crianças[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]子供たちの監督[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]儿童教练[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]兒童教練[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002640"
+head = "_face/01_IE1/c01002640/c01002640.g4tx"
+hair = "#735B29"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

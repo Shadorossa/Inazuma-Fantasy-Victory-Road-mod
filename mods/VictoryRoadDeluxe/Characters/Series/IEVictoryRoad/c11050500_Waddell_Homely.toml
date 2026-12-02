@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050500"  # Waddell Homely
-moves = [
-  { move = 0x8FBCFC3C, level = 13 },                        # Blazing Knuckle
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0x5B3151F0, level = 30 },                        # Nitro Slap
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-]
+id = "waddell_homely"  # Waddell Homely
+
+[edit.moves]
+whk00210 = 13  # Blazing Knuckle
+whk00130 = 20  # Wood Chopper
+whk00580 = 30  # Nitro Slap
+whk00230 = 38  # Infinite Wall
 
 [[edit.cards]]
-id = 0x2BCFB366  # GK/DF · forest
+id = "c11050500"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voo livre[C]\\nVelocidade de movimento [CPASSIVE01
 description.ja = "[CPASSIVE01]自由飛行[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]自由飞翔[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]自由飛翔[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050500"
+head = "_face/11_VICTORY/c11050500/c11050500.g4tx"
+hair = "#4D3D3D"
+face = "#FEC6AD"
+iris = "#D89987"
+skin = "#FDC6AD"

@@ -1,29 +1,92 @@
 type = "VRFW.Team"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
-id = "ct_cx_kaizoku_ij"  # Inazuma National Pirates
-key = "evt_ct_cx_kaizoku_ij"
 level = 1
-formation = 0xE47B9B95
-kit = 0x55DD7FAD
-emblem = 0x81104386
+formation = "ie1_0400_formation"
+kit = "ct_cx_kaizoku_ij_kit"
+emblem = "em997991"
 roster = "exact"
-member = [
-  { card = 0x3055CF22, slot = 0, captain = true, loadout = 0x62F9A2F6, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Mark Evans · GK
-  { card = 0xCB47F718, slot = 1, number = 7, loadout = 0x15FE9260, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Archer Hawkins · DF
-  { card = 0x0263ADA0, slot = 2, loadout = 0x8CF7C3DA, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Jack Wallside · DF
-  { card = 0x8968E5CD, slot = 3, loadout = 0xFBF0F34C, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Hurley Kane · DF
-  { card = 0x442EB819, slot = 4, number = 6, loadout = 0x659466EF, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Scott Banyan · DF
-  { card = 0x2B08403A, slot = 5, number = 14, loadout = 0x12935679, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Jude Sharp · MF
-  { card = 0x1B789CE1, slot = 6, number = 2, loadout = 0x8B9A07C3, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Nathan Swift · DF
-  { card = 0xE06AA4DB, slot = 7, number = 11, loadout = 0xFC9D3755, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Austin Hobbes · FW
-  { card = 0xFFF7C51D, slot = 8, number = 18, loadout = 0x6C222AC4, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Xavier Foster · FW
-  { card = 0x288C9454, slot = 9, loadout = 0x1B251A52, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Axel Blaze · FW
-  { card = 0xFFF7C51C, slot = 10, number = 9, loadout = 0xB97C40EB, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Shawn Froste · FW
-  { card = 0x54390A26, slot = 11, number = 5, loadout = 0xCE7B707D, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Tod Ironside · DF
-  { card = 0x840661DF, slot = 12, number = 8, loadout = 0x577221C7, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Caleb Stonewall · MF
-  { card = 0x67DB7889, slot = 13, number = 20, loadout = 0x20751151, rarity_step = 1, c14_19 = [2, 2, -1, -1, -1, -1] },  # Darren LaChance · GK
-]
+
+[[add.member]]  # Mark Evans · GK
+card = "c01000010"
+captain = true
+loadout = "ct_cx_kaizoku_ij_loadout"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Archer Hawkins · DF
+card = "c03030020"
+number = 7
+loadout = "ct_cx_kaizoku_ij_loadout_2"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Jack Wallside · DF
+card = "c01000030"
+loadout = "ct_cx_kaizoku_ij_loadout_3"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Hurley Kane · DF
+card = "c02024040"
+loadout = "ct_cx_kaizoku_ij_loadout_4"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Scott Banyan · DF
+card = "c02023520"
+number = 6
+loadout = "ct_cx_kaizoku_ij_loadout_5"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Jude Sharp · MF
+card = "c01000300"
+number = 14
+loadout = "ct_cx_kaizoku_ij_loadout_6"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Nathan Swift · DF
+card = "c01000020"
+number = 2
+loadout = "ct_cx_kaizoku_ij_loadout_7"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Austin Hobbes · FW
+card = "c03030010"
+number = 11
+loadout = "ct_cx_kaizoku_ij_loadout_8"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Xavier Foster · FW
+card = "VictoryRoadDeluxe.xavier_foster_card"
+number = 18
+loadout = "ct_cx_kaizoku_ij_loadout_9"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Axel Blaze · FW
+card = "c01000100"
+loadout = "ct_cx_kaizoku_ij_loadout_10"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Shawn Froste · FW
+card = "VictoryRoadDeluxe.shawn_froste_card"
+number = 9
+loadout = "ct_cx_kaizoku_ij_loadout_11"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Tod Ironside · DF
+card = "c01000050"
+number = 5
+loadout = "ct_cx_kaizoku_ij_loadout_12"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Caleb Stonewall · MF
+card = "c03030050"
+number = 8
+loadout = "ct_cx_kaizoku_ij_loadout_13"
+grades = [2, 2, -1, -1, -1, -1]
+
+[[add.member]]  # Darren LaChance · GK
+card = "c02023810"
+number = 20
+loadout = "ct_cx_kaizoku_ij_loadout_14"
+grades = [2, 2, -1, -1, -1, -1]

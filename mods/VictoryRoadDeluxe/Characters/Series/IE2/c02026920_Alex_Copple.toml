@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026920"  # Alex Copple
-moves = [
-  { move = 0xC2BBD4A2, level = 20 },                        # Wild Claw
-  { move = 0xC0FD6AFB, level = 20 },                        # Fireball Head
-  { move = 0x8FBCFC3C, level = 34 },                        # Blazing Knuckle
-  { move = 0x9765A74A, level = 62 },                        # Beast Fang
-]
+id = "alex_copple"  # Alex Copple
+
+[edit.moves]
+whk00160 = 20  # Wild Claw
+whk00260 = 20  # Fireball Head
+whk00210 = 34  # Blazing Knuckle
+whk00300 = 62  # Beast Fang
 
 [[edit.cards]]
-id = 0x7AEAB14F  # GK/MF · mountain
+id = "c02026920"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho do cume[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]頂の閂[C]\\n「アクロバット」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]山顶门闩[C]\\n所受「杂技型」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]山頂門閂[C]\\n所受「雜技型」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026920"
+head = "_face/02_IE2/c02026920/c02026920.g4tx"
+hair = "#3E434D"
+face = "#D6A05A"
+iris = "#668DD9"
+skin = "#D6A05A"

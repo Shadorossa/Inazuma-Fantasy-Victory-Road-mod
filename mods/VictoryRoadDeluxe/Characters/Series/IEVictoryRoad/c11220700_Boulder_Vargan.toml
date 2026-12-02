@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220700"  # Boulder Vargan
-moves = [
-  { move = 0xB9676390, level = 13 },                        # Particle Accelerator
-  { move = 0x650FA58E, level = 20 },                        # Spin Out
-  { move = 0xF626F557, level = 30 },                        # Electric Impedance
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-]
+
+[edit.moves]
+whd01140 = 13  # Particle Accelerator
+who00940 = 20  # Spin Out
+whd01130 = 30  # Electric Impedance
+whs01510 = 38  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xD7A31A13  # DF/GK · fire
+id = "c11220700"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 185, technique = 188, pressure = 235, physical = 266, intelligence = 267, agility = 201, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impacto Sem Freio[C]\\nAo cometer falta: físico [
 description.ja = "[CPASSIVE01]ブレーキなき衝撃[C]\\nファウル時：フィジカル[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]无法刹停的冲击[C]\\n犯规时：体格[CPASSIVE01]+4%[C]（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]無法剎停的衝擊[C]\\n犯規時：體格[CPASSIVE01]+4%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220700"
+head = "_face/11_VICTORY/c11220700/c11220700.g4tx"
+hair = "#1E414E"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F1C4A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035810"  # Mantiska Markiry
-moves = [
-  { move = 0xFD9FAF08, level = 9 },                         # Twist 'n' Clout
-  { move = 0x8B31808E, level = 23 },                        # Wormhole
-  { move = 0x06B22DB5, level = 38 },                        # Gyro-Blocker
-  { move = 0x78410D9E, level = 52 },                        # Venus Balltrap
-]
+id = "mantiska_markiry"  # Mantiska Markiry
+
+[edit.moves]
+whk01190 = 9  # Twist 'n' Clout
+whk00410 = 23  # Wormhole
+whk01030 = 38  # Gyro-Blocker
+whk01260 = 52  # Venus Balltrap
 
 [[edit.cards]]
-id = 0x8B9F2AF6  # GK/MF · forest
+id = "c06035810"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 308, control = 212, technique = 181, pressure = 176, physical = 144, intelligence = 188, agility = 238, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035810"
+head = "_face/06_GO3/c06035810/c06035810.g4tx"
+hair = "#47777B"
+face = "#C0DBD2"
+iris = ""
+skin = "#C0DBD2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025540"  # Tate Immy
-moves = [
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x322F0C40, level = 35 },                        # Spider Web
-  { move = 0x574008CD, level = 46 },                        # Kung Fu Fighting
-  { move = 0x47380F29, level = 55 },                        # Echo Ball
-]
+id = "tate_immy"  # Tate Immy
+
+[edit.moves]
+who00070 = 25  # Scorching Tackle
+whd00060 = 35  # Spider Web
+whs00530 = 46  # Kung Fu Fighting
+who00570 = 55  # Echo Ball
 
 [[edit.cards]]
-id = 0x371F4043  # MF/DF · wind
+id = "c02025540"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 284, technique = 300, pressure = 128, physical = 176, intelligence = 203, agility = 127, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de altitude[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]高地のリズム[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]高地节奏[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]高地節奏[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025540"
+head = "_face/02_IE2/c02025540/c02025540.g4tx"
+hair = "#375051"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

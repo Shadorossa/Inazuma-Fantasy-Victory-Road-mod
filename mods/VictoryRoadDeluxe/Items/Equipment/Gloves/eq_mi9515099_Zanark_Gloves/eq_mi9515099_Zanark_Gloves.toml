@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 41702E74 ドメイングローブ, Chrono Stone/Galaxy
+id = "zanark_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9515099"
+icon_png = "eq_mi9515099_Zanark_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Zanark D."
+name.en = "Zanark gloves"
+name.fr = "Gants Zanark"
+name.de = "Zanark-Handschuhe"
+name.it = "Guanti Zanark"
+name.pt = "Luvas Domínio de <FST:ZANARK>"
+name.ja = "ドメイングローブ"
+name.zh_hans = "扎纳克领域手套"
+name.zh_hant = "扎納克領域手套"
+description.es = "Unos guantes que doman al jugador\nmás salvaje y no se dejan achantar."
+description.en = "These gloves will tame the wildest player\nand see any ambitions through."
+description.fr = "Ces gants sont imprégnés de l'ambition\ndes joueurs de Zanark Domination."
+description.de = "Diese Handschuhe zähmen den wildesten\nSpieler und durchschauen jedes Spiel!"
+description.it = "Guanti in grado di contenere gli avversari\npiù duri e raggiungere qualsiasi obiettivo."
+description.pt = "Estas luvas domam o jogador mais selvagem\ne levam qualquer ambição até ao fim."
+description.ja = "どんなに荒々しい選手も従わせ、\n野望を成し遂げさせるグローブ。"
+description.zh_hans = "能驯服最狂野的球员，\n助其实现任何野心。"
+description.zh_hant = "能馴服最狂野的球員，\n助其實現任何野心。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 1.0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.zanark_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.zanark_gloves"
+price = 1
+currency = "tk_bb000001"

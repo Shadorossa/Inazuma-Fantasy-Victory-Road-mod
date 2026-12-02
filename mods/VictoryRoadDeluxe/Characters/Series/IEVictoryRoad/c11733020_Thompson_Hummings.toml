@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733020"  # Thompson Hummings
-moves = [
-  { move = 0xBB21DDC9, level = 1 },                         # Trina Tumble
-  { move = 0x2D3E5454, level = 20 },                        # Clone Shot
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "thompson_hummings"  # Thompson Hummings
+
+[edit.moves]
+whd01240 = 1  # Trina Tumble
+whs00160 = 20  # Clone Shot
+whs01190 = 30  # Mirage Shot
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0x9FC279F9  # FW/GK · forest
+id = "c11733020"  # FW/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Zumbido hipnótico[C]\\nPor cada colega «Ilusioni
 description.ja = "[CPASSIVE01]催眠のハミング[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]催眠哼唱[C]\\n场上每有1名「幻术师」的队友：对方全队压迫[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]催眠哼唱[C]\\n場上每有1名「幻術師」的隊友：對方全隊壓迫[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733020"
+head = "_face/11_VICTORY/c11733020/c11733020.g4tx"
+hair = "#8490AA"
+face = "#F2C5A6"
+iris = "#4F5352"
+skin = "#F2C5A6"

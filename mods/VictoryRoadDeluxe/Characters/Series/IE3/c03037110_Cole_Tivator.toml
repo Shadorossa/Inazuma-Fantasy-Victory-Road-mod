@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037110"  # Cole Tivator
-moves = [
-  { move = 0x73C5AF40, level = 12 },                        # Dash Accelerator
-  { move = 0xAA67E325, level = 31 },                        # Desert Blast
-  { move = 0x4F58F805, level = 34 },                        # Coil Turn
-  { move = 0x4D1E465C, level = 41 },                        # Fake Bomber
-]
+id = "cole_tivator"  # Cole Tivator
+
+[edit.moves]
+who00050 = 12  # Dash Accelerator
+whd00580 = 31  # Desert Blast
+whd00030 = 34  # Coil Turn
+whd00330 = 41  # Fake Bomber
 
 [[edit.cards]]
-id = 0x7C7FF655  # DF/MF · forest
+id = "c03037110"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça da floresta[C]\\nCom um colega «Fera» e
 description.ja = "[CPASSIVE01]森の鎧[C]\\n「野獣」の味方がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]森林之铠甲[C]\\n场上有「野兽」的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]森林之鎧甲[C]\\n場上有「野獸」的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037110"
+head = "_face/03_IE3/c03037110/c03037110.g4tx"
+hair = "#3E5E5B"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

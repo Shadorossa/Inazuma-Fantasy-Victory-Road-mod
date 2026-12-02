@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700200"  # Uriah Goldfield
-moves = [
-  { move = 0x4E22F64D, level = 13 },                        # Transporter Device
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "uriah_goldfield"  # Uriah Goldfield
+
+[edit.moves]
+who00970 = 13  # Transporter Device
+who00630 = 30  # Ultra Moon
+whs01190 = 30  # Mirage Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xFB651A2B  # FW/MF · forest
+id = "c11700200"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Furo exclusivo[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]独占スクープ[C]\\n[CPASSIVE01]新聞部[C]の味方のゴール時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]独家新闻[C]\\n[CPASSIVE01]新闻社[C]的队友进球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獨家新聞[C]\\n[CPASSIVE01]新聞社[C]的隊友進球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700200"
+head = "_face/11_VICTORY/c11700200/c11700200.g4tx"
+hair = "#58514E"
+face = "#FECBB8"
+iris = "#D89D90"
+skin = "#FECBB8"

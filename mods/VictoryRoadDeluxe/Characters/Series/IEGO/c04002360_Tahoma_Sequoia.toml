@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002360"  # Tahoma Sequoia
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x5739C70C, level = 1 },                         # Guided Collide
-  { move = 0xB0BC314A, level = 12 },                        # Spin Meister
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-]
+id = "tahoma_sequoia"  # Tahoma Sequoia
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+who00960 = 1  # Guided Collide
+whs01950 = 12  # Spin Meister
+whs01640 = 30  # Flying Fish
 
 [[edit.cards]]
-id = 0x85630090  # MF/FW · forest
+id = "c04002360"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Miragem de sequoia[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]セコイアの蜃気楼[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]红杉幻影[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]紅杉幻影[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002360"
+head = "_face/04_GO1/c04002360/c04002360.g4tx"
+hair = "#45521E"
+face = "#E4A363"
+iris = "#B59694"
+skin = "#E4A363"

@@ -139,6 +139,19 @@ function O.fold_state(c, slot, has_alternate)
   return c.base, best, best ~= nil or O.won(slot, c.base)
 end
 
+-- Logs once per VM, piece slot and difficulty, a won row drawn with no rank: its save key and the raw value kept there
+-- (empty = never written, else a rank Id no active mod declares), to tell an unrecorded win from a lost or unread rank.
+O.unranked_logged = {}
+function O.log_unranked(slot, d)
+  local key = VRFW.route_rank ~= nil and VRFW.route_rank.key(slot, d) or nil
+  if key == nil or O.unranked_logged[key] then
+    return
+  end
+  O.unranked_logged[key] = true
+  local _, raw = VRFW.host.try_command(VRFW.commands.VRFW_SAVE_GET, VRFW.save.FRAMEWORK, key, "")
+  O.log("won row with no rank: slot", slot, "difficulty", d, "key", key, "saved value", tostring(raw))
+end
+
 -- The hexagon sprite of difficulty `d` showing rank Id `best`; with no rank, the hexagon with a tick when `won` (a win
 -- from before its rows were ranked), else the empty one.
 function O.rank_sprite(c, d, best, won)
@@ -189,6 +202,9 @@ end
 -- shows the hexagon with a tick until it is won again with a rank.
 function O.fit_fold(layer, instance, lay, c, orbs, hex_locator, has_alternate, slot)
   local d, best, won = O.fold_state(c, slot, has_alternate)
+  if won and best == nil then
+    O.log_unranked(slot, d)
+  end
   if #orbs == 0 then
     -- no unranked difficulty (a gate piece): the hexagon alone, centred, no pill
     O.place_hexagon(layer, instance, c, hex_locator, O.rank_sprite(c, d, best, won), 0, lay.dot_y)

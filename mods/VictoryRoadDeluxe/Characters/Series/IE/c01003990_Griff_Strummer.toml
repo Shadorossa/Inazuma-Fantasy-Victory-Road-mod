@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003990"  # Griff Strummer
-moves = [
-  { move = 0x94E17324, level = 7 },                         # Tornado Catch
-  { move = 0x5C38F92C, level = 9 },                         # Mistral
-  { move = 0xA553C5C8, level = 31 },                        # Clone Block
-  { move = 0xC5B27C7E, level = 46 },                        # Storm Rider
-]
+id = "griff_strummer"  # Griff Strummer
+
+[edit.moves]
+whk00100 = 7  # Tornado Catch
+whk00180 = 9  # Mistral
+whk00320 = 31  # Clone Block
+whk00560 = 46  # Storm Rider
 
 [[edit.cards]]
-id = 0xE5E8D14B  # GK/MF · wind
+id = "c01003990"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho inamovível[C]\\nAo ganhar um duelo: pode
 description.ja = "[CPASSIVE01]不動の閂[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不动门闩[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不動門閂[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003990"
+head = "_face/01_IE1/c01003990/c01003990.g4tx"
+hair = "#80511B"
+face = "#EFAF6E"
+iris = "#573F2E"
+skin = "#EFAF6E"

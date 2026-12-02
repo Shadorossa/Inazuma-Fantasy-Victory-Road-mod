@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021480"  # Asta
-moves = [
-  { move = 0xD0A1DBC3, level = 1 },                         # Bungee Ball Burst
-  { move = 0xF7E49F60, level = 9 },                         # Magnetism
-  { move = 0x232D05EC, level = 28 },                        # Tiger Drive
-  { move = 0x98E76F75, level = 30 },                        # Rapid Fire
-]
+id = "asta"  # Asta
+
+[edit.moves]
+who00990 = 1  # Bungee Ball Burst
+whd01030 = 9  # Magnetism
+whs00960 = 28  # Tiger Drive
+whs02470 = 30  # Rapid Fire
 
 [[edit.cards]]
-id = 0xD0ADCCA1  # MF/DF · mountain
+id = "c05021480"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ímã de dúvidas[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]迷いの磁石[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]疑虑磁石[C]\\n对方全队气势消耗[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]疑慮磁石[C]\\n對方全隊氣勢消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021480"
+head = "_face/05_GO2/c05021480/c05021480.g4tx"
+hair = "#FFD171"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

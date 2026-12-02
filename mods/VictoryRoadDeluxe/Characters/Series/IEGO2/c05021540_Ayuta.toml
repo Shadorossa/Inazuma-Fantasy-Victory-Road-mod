@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021540"  # Ayuta
-moves = [
-  { move = 0xD0A1DBC3, level = 2 },                         # Bungee Ball Burst
-  { move = 0x62BE692D, level = 18 },                        # Whirlwind Force
-  { move = 0x828A53C8, level = 25 },                        # Plasma Ball
-  { move = 0xC8760A18, level = 38 },                        # Falling Planet
-]
+id = "ayuta"  # Ayuta
+
+[edit.moves]
+who00990 = 2  # Bungee Ball Burst
+whd00500 = 18  # Whirlwind Force
+whs01970 = 25  # Plasma Ball
+whs02110 = 38  # Falling Planet
 
 [[edit.cards]]
-id = 0x7DDAE99A  # MF/DF · wind
+id = "c05021540"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dez mil redemoinhos[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]万の旋風[C]\\n「スピードスター」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]万重旋风[C]\\n所有「速度型」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]萬重旋風[C]\\n所有「速度型」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021540"
+head = "_face/05_GO2/c05021540/c05021540.g4tx"
+hair = "#2F5F83"
+face = "#F1B67B"
+iris = "#877F8A"
+skin = "#F1B67B"

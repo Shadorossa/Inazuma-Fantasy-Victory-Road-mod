@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003800"  # Stu Dent
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xBE0E4AD0, level = 11 },                        # Fireball Knuckle
-  { move = 0xA7157B91, level = 16 },                        # Power Shield
-  { move = 0x5E7E4775, level = 70 },                        # Table-Turner
-]
+id = "stu_dent"  # Stu Dent
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00030 = 11  # Fireball Knuckle
+whk00020 = 16  # Power Shield
+whk00280 = 70  # Table-Turner
 
 [[edit.cards]]
-id = 0x35E80035  # GK/DF · fire
+id = "c01003800"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 212, technique = 177, pressure = 147, physical = 219, intelligence = 142, agility = 186, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olhar sólido[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]堅牢な眼差し[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚实目光[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅實目光[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003800"
+head = "_face/01_IE1/c01003800/c01003800.g4tx"
+hair = "#4A455C"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

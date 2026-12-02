@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140130"  # Chilton Churner
-moves = [
-  { move = 0x65B7C1F1, level = 13 },                        # Sumo Stomp
-  { move = 0x50880BAF, level = 20 },                        # Frozen Steal
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "chilton_churner"  # Chilton Churner
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+whd00520 = 20  # Frozen Steal
+who01060 = 30  # Easy Breezy Kid
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xF1D7B26C  # DF/MF · wind
+id = "c11140130"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 193, technique = 184, pressure = 204, physical = 270, intelligence = 243, agility = 190, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Casco de aço[C]\\nSe estiver a ganhar: poder de [
 description.ja = "[CPASSIVE01]鋼の船体[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁船身[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵船身[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140130"
+head = "_face/11_VICTORY/c11140130/c11140130.g4tx"
+hair = "#96A2AA"
+face = "#FECBB8"
+iris = "#000000"
+skin = "#FECBB8"

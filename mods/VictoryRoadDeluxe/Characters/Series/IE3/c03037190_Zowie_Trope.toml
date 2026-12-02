@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037190"  # Zowie Trope
-moves = [
-  { move = 0x592A96B4, level = 10 },                        # Afterimage
-  { move = 0x18C035B4, level = 17 },                        # Ghost Pull
-  { move = 0xB5B7108F, level = 40 },                        # Shadow Stitch
-  { move = 0x70417B2E, level = 45 },                        # Deceptor Dribble
-]
+id = "zowie_trope"  # Zowie Trope
+
+[edit.moves]
+who00160 = 10  # Afterimage
+whd00150 = 17  # Ghost Pull
+whd00090 = 40  # Shadow Stitch
+who00250 = 45  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0xB4A67C5D  # MF/DF · wind
+id = "c03037190"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 243, technique = 227, pressure = 180, physical = 219, intelligence = 196, agility = 174, freedom = 366 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tática do vento[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]風の戦術[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之战术[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之戰術[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037190"
+head = "_face/03_IE3/c03037190/c03037190.g4tx"
+hair = "#49475C"
+face = "#D6A05A"
+iris = "#8A5B66"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014410"  # Kik O'Round
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0x81FC5E34, level = 32 },                        # Driving Header
-]
+id = "kik_o_round"  # Kik O'Round
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+whs01510 = 22  # Bouncing Bomb
+who00680 = 27  # Log Roll
+whs02460 = 32  # Driving Header
 
 [[edit.cards]]
-id = 0xD766F6BE  # FW/MF · fire
+id = "c04014410"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 270, technique = 203, pressure = 182, physical = 192, intelligence = 212, agility = 165, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014410"
+head = "_face/04_GO1/c04014410/c04014410.g4tx"
+hair = "#9E1305"
+face = "#F8C89A"
+iris = "#FFD853"
+skin = "#F8C89A"

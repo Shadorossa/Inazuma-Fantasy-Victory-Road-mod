@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008380"  # Ray Whitehead
-moves = [
-  { move = 0x41F3CDC2, level = 18 },                        # Scorching Tackle
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x4890FB67, level = 37 },                        # Twin Boost
-  { move = 0xAE2B3429, level = 40 },                        # Atomic Flare
-]
+id = "ray_whitehead"  # Ray Whitehead
+
+[edit.moves]
+who00070 = 18  # Scorching Tackle
+whd00410 = 30  # Flame Dance
+whs00020 = 37  # Twin Boost
+whs00790 = 40  # Atomic Flare
 
 [[edit.cards]]
-id = 0x2665E2DD  # MF/FW · forest
+id = "c01008380"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Drible ágil[C]\\nCom um colega médio de Floresta
 description.ja = "[CPASSIVE01]敏捷なドリブル[C]\\n林属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷盘带[C]\\n场上有林属性的中场的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷盤帶[C]\\n場上有林屬性的中場的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008380"
+head = "_face/01_IE1/c01008380/c01008380.g4tx"
+hair = "#C9C6A5"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

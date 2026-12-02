@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001510"  # Stuart Racoonfur
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0xC7A9BB3A, level = 1 },                         # Whirlwind Cut
-  { move = 0x3C843987, level = 42 },                        # Flurry Dash
-  { move = 0x55C71D2A, level = 53 },                        # About Face
-]
+id = "stuart_racoonfur"  # Stuart Racoonfur
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00180 = 1  # Whirlwind Cut
+who00020 = 42  # Flurry Dash
+whd00220 = 53  # About Face
 
 [[edit.cards]]
-id = 0x8E226AAC  # FW/MF · forest
+id = "c01001510"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 247, technique = 235, pressure = 248, physical = 167, intelligence = 252, agility = 196, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tanuki atrás da muralha[C]\\nPor cada colega «Mu
 description.ja = "[CPASSIVE01]城壁裏のタヌキ[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]城墙后的狸猫[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]城牆後的狸貓[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001510"
+head = "_face/01_IE1/c01001510/c01001510.g4tx"
+hair = "#B37E6E"
+face = "#ECAE6D"
+iris = "#000000"
+skin = "#ECAE6D"

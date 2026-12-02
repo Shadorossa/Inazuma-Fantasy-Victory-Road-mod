@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080160"  # Arran Realis
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x93885A64, level = 20 },                        # Fire Drill
-  { move = 0xF9C4BCF4, level = 30 },                        # Double Helix
-  { move = 0x30A819A7, level = 38 },                        # Twin Boost F
-]
+id = "arran_realis"  # Arran Realis
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd01070 = 20  # Fire Drill
+whs02330 = 30  # Double Helix
+whs00770 = 38  # Twin Boost F
 
 [[edit.cards]]
-id = 0x820C788D  # DF/FW · fire
+id = "c11080160"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 193, technique = 193, pressure = 221, physical = 261, intelligence = 263, agility = 188, freedom = 213 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Herdeiro do trono[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]王位継承者[C]\\n[CPASSIVE01]帝国学園[C]の味方がボール保持中：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]王位继承人[C]\\n[CPASSIVE01]帝国[C]的队友持球时：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]王位繼承人[C]\\n[CPASSIVE01]帝國[C]的隊友持球時：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080160"
+head = "_face/11_VICTORY/c11080160/c11080160.g4tx"
+hair = "#66102B"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

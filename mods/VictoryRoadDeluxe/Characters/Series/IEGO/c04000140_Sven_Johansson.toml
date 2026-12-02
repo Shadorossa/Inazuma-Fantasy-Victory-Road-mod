@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000140"  # Sven Johansson
-moves = [
-  { move = 0x12E67CC1, level = 3 },                         # Future Eye
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0xB0F8060A, level = 47 },                        # Ozone Flayer
-  { move = 0xAF28F5A0, level = 47 },                        # The Tower
-]
+id = "sven_johansson"  # Sven Johansson
+
+[edit.moves]
+who00710 = 3  # Future Eye
+who00930 = 13  # Heart Beat
+whd00790 = 47  # Ozone Flayer
+whd00280 = 47  # The Tower
 
 [[edit.cards]]
-id = 0x1ED87EF7  # DF/MF · fire
+id = "c04000140"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000140"
+head = "_face/04_GO1/c04000140/c04000140.g4tx"
+hair = "#C4C091"
+face = "#F8C79C"
+iris = "#0A000C"
+skin = "#F8C79C"

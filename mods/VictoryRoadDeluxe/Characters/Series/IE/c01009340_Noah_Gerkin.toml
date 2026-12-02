@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009340"  # Noah Gerkin
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0x44E1A25A, level = 20 },                        # Pressure Punch
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0xC0FD6AFB, level = 32 },                        # Fireball Head
-]
+id = "noah_gerkin"  # Noah Gerkin
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00090 = 20  # Pressure Punch
+whk00120 = 30  # Full Power Shield
+whk00260 = 32  # Fireball Head
 
 [[edit.cards]]
-id = 0x326CCAB4  # GK/DF · fire
+id = "c01009340"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute intransponível[C]\\nCom um colega guarda-re
 description.ja = "[CPASSIVE01]越えられない強打[C]\\n火属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]难越击球[C]\\n场上有火属性的门将的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]難越擊球[C]\\n場上有火屬性的門將的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009340"
+head = "_face/01_IE1/c01009340/c01009340.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

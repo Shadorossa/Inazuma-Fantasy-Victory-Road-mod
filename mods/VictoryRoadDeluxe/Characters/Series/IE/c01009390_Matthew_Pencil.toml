@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009390"  # Matthew Pencil
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x4B142F09, level = 25 },                        # Teleport Shot
-  { move = 0x1ECA5CE1, level = 31 },                        # Wrath Shot
-  { move = 0x2296A01A, level = 37 },                        # Southern Cross
-]
+id = "matthew_pencil"  # Matthew Pencil
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+whs00220 = 25  # Teleport Shot
+whs00040 = 31  # Wrath Shot
+who00430 = 37  # Southern Cross
 
 [[edit.cards]]
-id = 0x87C2B4F9  # FW/MF · forest
+id = "c01009390"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Marcha viva[C]\\nVelocidade de movimento [CPASSIVE
 description.ja = "[CPASSIVE01]活き活きとした行進[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]鲜活行军[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鮮活行軍[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009390"
+head = "_face/01_IE1/c01009390/c01009390.g4tx"
+hair = "#77924B"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

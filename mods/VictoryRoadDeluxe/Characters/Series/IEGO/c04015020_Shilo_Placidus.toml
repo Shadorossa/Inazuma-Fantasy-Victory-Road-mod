@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015020"  # Shilo Placidus
-moves = [
-  { move = 0x928B9BED, level = 7 },                         # Optimal Trajectory
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0xB8A509A7, level = 23 },                        # Asterocks
-  { move = 0xF6E75EE9, level = 24 },                        # Headbanger
-]
+id = "shilo_placidus"  # Shilo Placidus
+
+[edit.moves]
+whs01560 = 7  # Optimal Trajectory
+whd00770 = 13  # Thief's Eye
+whd01040 = 23  # Asterocks
+whs01520 = 24  # Headbanger
 
 [[edit.cards]]
-id = 0x43FE6AC4  # FW/DF · fire
+id = "c04015020"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 219, technique = 228, pressure = 213, physical = 211, intelligence = 169, agility = 154, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Especialista em Trajetória[C]\\nPor cada colega �
 description.ja = "[CPASSIVE01]軌道のスペシャリスト[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CR]パーフェクトコース[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]轨道之专家[C]\\n场上每有1名「智将」的队友：[CR]完美路径[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]軌道之專家[C]\\n場上每有1名「智將」的隊友：[CR]完美路徑[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015020"
+head = "_face/04_GO1/c04015020/c04015020.g4tx"
+hair = "#96A8B7"
+face = "#F8C89A"
+iris = "#923C6C"
+skin = "#ECB990"

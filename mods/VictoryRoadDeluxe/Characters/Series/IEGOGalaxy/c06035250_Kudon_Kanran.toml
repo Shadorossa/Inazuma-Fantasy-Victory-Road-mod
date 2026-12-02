@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035250"  # Kudon Kanran
-moves = [
-  { move = 0xD8794890, level = 15 },                        # Kangaroo Kick
-  { move = 0xCABBA212, level = 27 },                        # Menacing Glare
-  { move = 0xC324C788, level = 35 },                        # Blast Mine
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "kudon_kanran"  # Kudon Kanran
+
+[edit.moves]
+who00490 = 15  # Kangaroo Kick
+who01150 = 27  # Menacing Glare
+who00780 = 35  # Blast Mine
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xE2646A24  # MF/DF · mountain
+id = "c06035250"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 220, technique = 234, pressure = 167, physical = 219, intelligence = 185, agility = 213, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso da montanha[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之节拍[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之節拍[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035250"
+head = "_face/06_GO3/c06035250/c06035250.g4tx"
+hair = "#BA8D6C"
+face = "#BA8D6C"
+iris = "#F1C95A"
+skin = "#BA8D6C"

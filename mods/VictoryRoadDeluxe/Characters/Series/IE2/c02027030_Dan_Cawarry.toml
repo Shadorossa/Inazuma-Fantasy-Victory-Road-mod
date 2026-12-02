@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027030"  # Dan Cawarry
-moves = [
-  { move = 0x35E70F22, level = 10 },                        # Grenade Shot
-  { move = 0x0455B9CE, level = 21 },                        # Run Ball Run
-  { move = 0x41F3CDC2, level = 35 },                        # Scorching Tackle
-  { move = 0x3663DB4C, level = 48 },                        # Utter Gutsiness Bat
-]
+id = "dan_cawarry"  # Dan Cawarry
+
+[edit.moves]
+whs00070 = 10  # Grenade Shot
+whs00250 = 21  # Run Ball Run
+who00070 = 35  # Scorching Tackle
+whs00270 = 48  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xD49CDCE4  # FW/MF · fire
+id = "c02027030"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Investida de fumo[C]\\nPor cada colega de Fogo em 
 description.ja = "[CPASSIVE01]煙の猛攻[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]烟之猛攻[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]煙之猛攻[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027030"
+head = "_face/02_IE2/c02027030/c02027030.g4tx"
+hair = "#716D53"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

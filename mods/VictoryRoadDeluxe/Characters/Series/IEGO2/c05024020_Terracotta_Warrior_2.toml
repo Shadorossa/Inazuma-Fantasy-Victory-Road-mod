@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024020"  # Terracotta Warrior 2
-moves = [
-  { move = 0xF626F557, level = 1 },                         # Electric Impedance
-  { move = 0xA9E3374B, level = 26 },                        # Cyclone Sprint
-  { move = 0x4E22F64D, level = 38 },                        # Transporter Device
-  { move = 0xB13A6C3D, level = 38 },                        # Zigzag Flame
-]
+id = "terracotta_warrior_2"  # Terracotta Warrior 2
+
+[edit.moves]
+whd01130 = 1  # Electric Impedance
+whd00780 = 26  # Cyclone Sprint
+who00970 = 38  # Transporter Device
+whd00690 = 38  # Zigzag Flame
 
 [[edit.cards]]
-id = 0x1A957CC5  # DF/GK · wind
+id = "c05024020"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 132, control = 224, technique = 177, pressure = 197, physical = 263, intelligence = 270, agility = 223, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo de argila[C]\\nQuando um colega «Muralha»
 description.ja = "[CPASSIVE01]粘土の盾[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]陶土之盾[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]陶土之盾[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024020"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

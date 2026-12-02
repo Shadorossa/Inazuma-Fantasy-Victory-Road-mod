@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005380"  # Herb Ivore
-moves = [
-  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
-  { move = 0x6B1CF436, level = 20 },                        # Bewildered
-  { move = 0xC7A9BB3A, level = 31 },                        # Whirlwind Cut
-  { move = 0x97C48D68, level = 42 },                        # Astro Gate
-]
+id = "herb_ivore"  # Herb Ivore
+
+[edit.moves]
+whs00360 = 12  # Dirt Ball
+who00140 = 20  # Bewildered
+who00180 = 31  # Whirlwind Cut
+whs01260 = 42  # Astro Gate
 
 [[edit.cards]]
-id = 0xD40F3A00  # FW/MF · mountain
+id = "c01005380"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 254, technique = 235, pressure = 201, physical = 177, intelligence = 213, agility = 188, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Disparada afiada[C]\\nCom um colega da sua própri
 description.ja = "[CPASSIVE01]鋭い爆走[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]锐利狂奔[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]銳利狂奔[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005380"
+head = "_face/01_IE1/c01005380/c01005380.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

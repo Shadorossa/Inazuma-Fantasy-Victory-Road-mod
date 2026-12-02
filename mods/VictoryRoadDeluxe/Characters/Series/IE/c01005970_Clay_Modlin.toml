@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005970"  # Clay Modlin
-moves = [
-  { move = 0x3069B219, level = 15 },                        # Super Sumo Stomp
-  { move = 0x1A472053, level = 27 },                        # Double Wrath Shot
-  { move = 0x58E8FC83, level = 36 },                        # Rolling Hell
-  { move = 0x4BD584B7, level = 43 },                        # Power Charge
-]
+id = "clay_modlin"  # Clay Modlin
+
+[edit.moves]
+whd00360 = 15  # Super Sumo Stomp
+whs00640 = 27  # Double Wrath Shot
+who00060 = 36  # Rolling Hell
+whd00630 = 43  # Power Charge
 
 [[edit.cards]]
-id = 0x5E00A319  # FW/DF · mountain
+id = "c01005970"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 250, technique = 232, pressure = 208, physical = 192, intelligence = 216, agility = 189, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro feroz[C]\\nCom a bola, no meio-campo adversá
 description.ja = "[CPASSIVE01]獰猛な嗅覚[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]凶猛嗅觉[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]兇猛嗅覺[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005970"
+head = "_face/01_IE1/c01005970/c01005970.g4tx"
+hair = "#697C69"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010920"  # Bisher Whitehurst
-moves = [
-  { move = 0xA37D1A41, level = 11 },                        # Hyper-Swiper
-  { move = 0x585098FC, level = 22 },                        # Slice and Dice
-  { move = 0x19C3F43D, level = 47 },                        # Eternal Blizzard
-  { move = 0x0E0A3F7A, level = 56 },                        # Spatial Portal
-]
+id = "bisher_whitehurst"  # Bisher Whitehurst
+
+[edit.moves]
+whd00980 = 11  # Hyper-Swiper
+whd00820 = 22  # Slice and Dice
+whs00440 = 47  # Eternal Blizzard
+whd00840 = 56  # Spatial Portal
 
 [[edit.cards]]
-id = 0x7BF1A179  # DF/FW · wind
+id = "c04010920"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010920"
+head = "_face/04_GO1/c04010920/c04010920.g4tx"
+hair = "#E6E7E6"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

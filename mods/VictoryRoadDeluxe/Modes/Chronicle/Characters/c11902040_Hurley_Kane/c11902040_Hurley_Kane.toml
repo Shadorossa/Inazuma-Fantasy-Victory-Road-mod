@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_32"  # sheet number 32, head c11902040
+template = "stan_proud"
+row = "c11902040"
+voice = "none"
+
+[add.base_row]
+name_text = 0xD98A928A
+short_name_text = 0xD9BE3206
+upper_name_text = 0xD98A928A
+model = 0x3C5DCA89
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_32_card"
+from = "c01000100_5"
+rank = 3
+element = "fire"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11902040"  # face_32
+head = "_face/11_VICTORY/c11902040/c11902040.g4tx"
+hair = "#DC9C90"
+face = "#BE8E68"
+iris = "#3B3C63"
+skin = "#BE8E68"
+zones = { face = "c11902040_face.png" }

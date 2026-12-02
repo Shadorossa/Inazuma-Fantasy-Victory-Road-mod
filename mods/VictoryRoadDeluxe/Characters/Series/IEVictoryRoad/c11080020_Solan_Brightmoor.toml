@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080020"  # Solan Brightmoor
-moves = [
-  { move = 0xFB0BF8BD, level = 13 },                        # Marshal's Light
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x0F4F25F0, level = 30 },                        # The Stronghold
-  { move = 0x32EEA7FE, level = 38 },                        # Death Zone 2
-]
+id = "solan_brightmoor"  # Solan Brightmoor
+
+[edit.moves]
+who10080 = 13  # Marshal's Light
+whd00820 = 20  # Slice and Dice
+whd10060 = 30  # The Stronghold
+whs00470 = 38  # Death Zone 2
 
 [[edit.cards]]
-id = 0xE7A2D7BE  # FW/GK · forest
+id = "c11080020"  # FW/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 311, control = 230, technique = 238, pressure = 219, physical = 207, intelligence = 216, agility = 184, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Fortaleza real[C]\\nCom um aliado defesa de [CPASS
 description.ja = "[CPASSIVE01]王家の要塞[C]\\nDFの[CPASSIVE01]帝国学園[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]王家要塞[C]\\n场上有后卫的[CPASSIVE01]帝国[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]王家要塞[C]\\n場上有後衛的[CPASSIVE01]帝國[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080020"
+head = "_face/11_VICTORY/c11080020/c11080020.g4tx"
+hair = "#273C57"
+face = "#FFDCC9"
+iris = "#D1A9DD"
+skin = "#FFDCC9"

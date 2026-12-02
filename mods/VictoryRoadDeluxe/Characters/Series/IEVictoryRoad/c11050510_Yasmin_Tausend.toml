@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050510"  # Yasmin Tausend
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "yasmin_tausend"  # Yasmin Tausend
+
+[edit.moves]
+who00710 = 13  # Future Eye
+who00630 = 20  # Ultra Moon
+whs00800 = 30  # Security Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x32D48227  # MF/FW · forest
+id = "c11050510"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 240, technique = 242, pressure = 184, physical = 201, intelligence = 212, agility = 188, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Luzinha do sótão[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]屋根裏の小さな灯[C]\\n[CPASSIVE01]西ノ宮中[C]の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]阁楼小灯[C]\\n[CPASSIVE01]西之宫中学[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]閣樓小燈[C]\\n[CPASSIVE01]西之宮中學[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050510"
+head = "_face/11_VICTORY/c11050510/c11050510.g4tx"
+hair = "#6D7299"
+face = "#FFD5C0"
+iris = "#3F3045"
+skin = "#FFD6C0"

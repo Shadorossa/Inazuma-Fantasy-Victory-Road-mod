@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036070"  # Chip Tatum
-moves = [
-  { move = 0x7C6D5B0E, level = 6 },                         # Astro Break
-  { move = 0xDD365E15, level = 38 },                        # Mole Shuffle
-  { move = 0x18C035B4, level = 45 },                        # Ghost Pull
-  { move = 0x0CF4E55C, level = 48 },                        # Double Touch
-]
+id = "chip_tatum"  # Chip Tatum
+
+[edit.moves]
+whs00500 = 6  # Astro Break
+who00390 = 38  # Mole Shuffle
+whd00150 = 45  # Ghost Pull
+who00300 = 48  # Double Touch
 
 [[edit.cards]]
-id = 0x935B5C81  # MF/DF · wind
+id = "c03036070"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 246, technique = 243, pressure = 194, physical = 166, intelligence = 220, agility = 189, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Leitura do vento[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]風の読み[C]\\n「ストライカー」の味方のデュエル勝利時：\\nテクニック[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]风之解读[C]\\n「射手」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]風之解讀[C]\\n「射手」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036070"
+head = "_face/03_IE3/c03036070/c03036070.g4tx"
+hair = "#49515E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033650"  # Drachen Gunther
-moves = [
-  { move = 0xAEEA9F97, level = 1 },                         # Sigma Zone
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x05567847, level = 15 },                        # Runaway Train
-  { move = 0x4BD584B7, level = 34 },                        # Power Charge
-]
+id = "drachen_gunther"  # Drachen Gunther
 VRFW.MoveGrades = [
   { Move = 0x4BD584B7, Grade = 1 },                         # Power Charge
 ]
 
+[edit.moves]
+whd00380 = 1  # Sigma Zone
+who00510 = 1  # Bewilder Blast
+whd00740 = 15  # Runaway Train
+whd00630 = 34  # Power Charge
+
 [[edit.cards]]
-id = 0x923EB283  # MF/DF · fire
+id = "c03033650"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 196, technique = 311, pressure = 201, physical = 235, intelligence = 181, agility = 184, freedom = 221 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sopro de dragão[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ドラゴンブレス[C]\\n[CPASSIVE01]王牙学園[C]の味方がボール保持中：フィジカル[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]龙息[C]\\n[CPASSIVE01]王牙[C]的队友持球时：体格[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]龍息[C]\\n[CPASSIVE01]王牙[C]的隊友持球時：體格[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033650"
+head = "_face/03_IE3/c03033650/c03033650.g4tx"
+hair = "#454339"
+face = "#E2988D"
+iris = "#000000"
+skin = "#E2988D"

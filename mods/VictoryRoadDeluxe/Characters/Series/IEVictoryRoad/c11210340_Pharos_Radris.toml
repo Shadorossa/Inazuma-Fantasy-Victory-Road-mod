@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210340"  # Pharos Radris
-moves = [
-  { move = 0x1FA91CF4, level = 13 },                        # Negative Feedback
-  { move = 0x7BC5D9F0, level = 20 },                        # Rotary Sander
-  { move = 0x2D9F7E76, level = 30 },                        # Breath Taker
-  { move = 0xB8A509A7, level = 30 },                        # Asterocks
-]
+
+[edit.moves]
+whk01020 = 13  # Negative Feedback
+whk01060 = 20  # Rotary Sander
+whk01000 = 30  # Breath Taker
+whd01040 = 30  # Asterocks
 
 [[edit.cards]]
-id = 0xF3660D1B  # GK/MF · fire
+id = "c11210340"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 205, technique = 209, pressure = 217, physical = 252, intelligence = 224, agility = 230, freedom = 240 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Luz da atalaia[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]物見櫓の灯[C]\\nピッチ上の[CPASSIVE01]プラトス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]瞭望台之光[C]\\n场上每有1名[CPASSIVE01]普拉托斯[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]瞭望臺之光[C]\\n場上每有1名[CPASSIVE01]普拉托斯[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210340"
+head = "_face/11_VICTORY/c11210340/c11210340.g4tx"
+hair = "#757472"
+face = "#BE8E68"
+iris = "#FF74FC"
+skin = "#BE8E68"

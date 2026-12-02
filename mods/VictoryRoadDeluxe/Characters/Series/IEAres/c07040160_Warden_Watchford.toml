@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040160"  # Warden Watchford
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x1A472053, level = 30 },                        # Double Wrath Shot
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-]
+id = "warden_watchford"  # Warden Watchford
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00180 = 20  # Harvest
+whs00640 = 30  # Double Wrath Shot
+whd00330 = 30  # Fake Bomber
 
 [[edit.cards]]
-id = 0xE886A028  # MF/FW · forest
+id = "c07040160"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 248, technique = 269, pressure = 205, physical = 171, intelligence = 242, agility = 188, freedom = 225 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Guardião do relógio[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]時計の番人[C]\\n[CPASSIVE01]美濃道三中[C]の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]时钟守护者[C]\\n[CPASSIVE01]美浓道三[C]的队友拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]時鐘守護者[C]\\n[CPASSIVE01]美濃道三[C]的隊友攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040160"
+head = "_face/07_ARES/c07040160/c07040160.g4tx"
+hair = "#735742"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77A"

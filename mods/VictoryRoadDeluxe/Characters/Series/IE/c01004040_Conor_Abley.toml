@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004040"  # Conor Abley
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xBE0E4AD0, level = 9 },                         # Fireball Knuckle
-  { move = 0x8FBCFC3C, level = 34 },                        # Blazing Knuckle
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-]
+id = "conor_abley"  # Conor Abley
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00030 = 9  # Fireball Knuckle
+whk00210 = 34  # Blazing Knuckle
+whk00510 = 42  # Hammer of Fury
 
 [[edit.cards]]
-id = 0xC240AC30  # GK/DF · fire
+id = "c01004040"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira ampla[C]\\nPoder de [CPASSIVE01]bloqueio 
 description.ja = "[CPASSIVE01]広大な防壁[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]宽广屏障[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]寬廣屏障[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004040"
+head = "_face/01_IE1/c01004040/c01004040.g4tx"
+hair = "#355F49"
+face = "#C1975D"
+iris = "#90A968"
+skin = "#C1975D"

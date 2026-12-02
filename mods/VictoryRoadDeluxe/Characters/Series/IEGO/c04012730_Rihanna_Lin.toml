@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012730"  # Rihanna Lin
-moves = [
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x2B8C597E, level = 53 },                        # Fugue Wave
-  { move = 0xD1E62D0A, level = 57 },                        # Mushroom Hop
-  { move = 0x7DD6FEF8, level = 58 },                        # Athena's Anthem
-]
+id = "rihanna_lin"  # Rihanna Lin
+
+[edit.moves]
+whd00900 = 20  # Mystic Mist
+who00830 = 53  # Fugue Wave
+who01240 = 57  # Mushroom Hop
+who00850 = 58  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xC27D75B9  # MF/DF · forest
+id = "c04012730"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 223, technique = 296, pressure = 180, physical = 134, intelligence = 192, agility = 203, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012730"
+head = "_face/04_GO1/c04012730/c04012730.g4tx"
+hair = "#A7C35F"
+face = "#FEC888"
+iris = "#AE8744"
+skin = "#FFC988"

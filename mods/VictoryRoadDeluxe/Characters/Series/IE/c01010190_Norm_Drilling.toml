@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010190"  # Norm Drilling
-moves = [
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x3663DB4C, level = 31 },                        # Utter Gutsiness Bat
-  { move = 0x0455B9CE, level = 32 },                        # Run Ball Run
-]
+id = "norm_drilling"  # Norm Drilling
+
+[edit.moves]
+who00090 = 7  # Rodeo Clown
+whs00570 = 22  # Heel Kick
+whs00270 = 31  # Utter Gutsiness Bat
+whs00250 = 32  # Run Ball Run
 
 [[edit.cards]]
-id = 0xC42E06AD  # FW/GK · fire
+id = "c01010190"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 250, technique = 220, pressure = 201, physical = 167, intelligence = 201, agility = 174, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa feroz de fogo[C]\\nAo ganhar um duelo: custo
 description.ja = "[CPASSIVE01]炎の獰猛な牙[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火之凶猛獠牙[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火之兇猛獠牙[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010190"
+head = "_face/01_IE1/c01010190/c01010190.g4tx"
+hair = "#D1B224"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

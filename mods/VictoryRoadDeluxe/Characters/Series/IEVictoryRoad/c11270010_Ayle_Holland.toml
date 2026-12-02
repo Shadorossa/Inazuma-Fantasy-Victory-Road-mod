@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11270010"  # Ayle Holland
-moves = [
-  { move = 0x8B90AAAC, level = 13 },                        # Fortissimo
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
-  { move = 0xB501FE5D, level = 38 },                        # Holy Roller
-]
+id = "ayle_holland"  # Ayle Holland
+
+[edit.moves]
+whs01570 = 13  # Fortissimo
+who00530 = 30  # Wind God's Dance
+whd00720 = 30  # Mystifying Mist
+whs02140 = 38  # Holy Roller
 
 [[edit.cards]]
-id = 0x0317B2A7  # FW/DF · wind
+id = "c11270010"  # FW/DF · wind
 growth = "normal"
 stats = { kick = 338, control = 247, technique = 251, pressure = 201, physical = 196, intelligence = 221, agility = 171, freedom = 247 }
 cells = { rogue_rarity = 4 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Passos do deus do vento[C]\\nVelocidade de movimen
 description.ja = "[CPASSIVE01]風神の足取り[C]\\nGOシリーズの味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风神之步[C]\\n所有GO系列的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風神之步[C]\\n所有GO系列的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11270010"
+head = "_face/11_VICTORY/c11270010/c11270010.g4tx"
+hair = "#9A656B"
+face = "#FECBB8"
+iris = "#847647"
+skin = "#FECBB8"

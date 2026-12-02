@@ -49,7 +49,7 @@ default = 0
 order = 105
 category = "category_camera_interface"
 
-# Visual style: 0 = the game's look; every other value is a [[VRFW.ShaderPreset]] of Shaders/visual_style/shader.toml.
+# Visual style: 0 = the game's look; every other value is a [[VRFW.ShaderPreset]] of Interface/Shaders/visual_style/shader.toml.
 [[add]]
 id = "visual_style"
 visual = true
@@ -77,7 +77,7 @@ default = 2
 order = 123
 category_key = "mod_options.category_visual"
 
-# Outlines: 0 = the game's lines; 1 and 2 are the [[VRFW.ShaderPreset]] entries of Shaders/outline.toml.
+# Outlines: 0 = the game's lines; 1 and 2 are the [[VRFW.ShaderPreset]] entries of Interface/Shaders/outline.toml.
 [[add]]
 id = "outline"
 visual = true
@@ -780,7 +780,7 @@ retire_dy = 0
 game_end_centre_y = 150
 
 [config.header_shift]
-# Layout units the content of the hub menus moves up under the compact header (Interface/TopBar/header_shift.toml).
+# Layout units the content of the hub menus moves up under the compact header (Interface/TopBar/Patches/header_shift.toml).
 dy = 54.9
 
 [config.mods_screen]
@@ -835,7 +835,7 @@ groups = [
     { name = "spirits", category = 0 },
 ]
 
-# Team level cheat: «Set team level» in the team COMMANDS window (Teams/Templates/team_templates/team_dock_formation_menu).
+# Team level cheat: «Set team level» in the team COMMANDS window (Teams/Templates/Patches/team_dock_formation_menu).
 [[add]]
 id = "team_level_cheat"
 kind = "toggle"
@@ -853,7 +853,7 @@ default = 0
 order = 190
 category_key = "mod_options.category_cheats"
 
-# Album recruiting: a missing player of the player album signed for Friendship Points (Interface/Album/all_scripts/105_album_recruit.lua).
+# Album recruiting: a missing player of the player album signed for Friendship Points (Interface/Album/Patches/all/105_album_recruit.lua).
 [[add]]
 id = "album_recruit"
 kind = "toggle"
@@ -1112,6 +1112,36 @@ default = 120
 order = 118
 category = "category_camera_interface"
 
+# Shared seiyu: different characters with the same Japanese voice actor share the technique, keshin and armour shouts
+# they lack: the voice families of Characters/shared_seiyu_voices.toml, gated `if_option = "shared_seiyu_voices"`
+# (docs/internal/types/sound.md «Voice family»). The voice banks are built at the start.
+[[add]]
+id = "shared_seiyu_voices"
+kind = "toggle"
+label.en = "Shared seiyu"
+label.es = "Seiyu compartido"
+label.fr = "Seiyû partagé"
+label.de = "Gemeinsamer Seiyu"
+label.it = "Seiyu condiviso"
+label.pt = "Seiyu partilhado"
+label.ja = "共通の声優"
+label.zh_hans = "共同声优"
+label.zh_hant = "共同聲優"
+help.en = "Characters with the same Japanese voice actor share the special move shouts one of them lacks."
+help.es = "Personajes con el mismo seiyu japonés comparten los gritos de supertécnica que le faltan a uno de ellos."
+help.fr = "Les personnages au même doubleur japonais partagent les cris de supertechnique qui manquent à l'un d'eux."
+help.de = "Figuren mit demselben japanischen Sprecher teilen die Spezialtechnik-Rufe, die einer von ihnen nicht hat."
+help.it = "I personaggi con lo stesso doppiatore giapponese condividono le urla di supertecnica che mancano a uno di loro."
+help.pt = "Personagens com o mesmo dobrador japonês partilham os gritos de supertécnica que faltam a um deles."
+help.ja = "同じ声優の別キャラクター同士で、片方にない必殺技の叫びを共有します。"
+help.zh_hans = "由同一位日语声优配音的不同角色，共享其中一方缺少的必杀技喊声。"
+help.zh_hant = "由同一位日語聲優配音的不同角色，共享其中一方缺少的必殺技喊聲。"
+parent = "mod_options.game_settings"
+default = 1
+restart = true  # the voice banks are built at the start
+order = 119
+category_key = "mod_options.category_audio"
+
 [config.tech_preview]
 # Technique preview: plays a move's cut-in with a squad player. The squad's first `lineup` members are the starters.
 lineup = 11
@@ -1210,6 +1240,8 @@ team_page_min_players = 11
 # The last key of the album's sort (after the team order, sort_order and serial_no) and the row a folded face keeps: a
 # chara_base column, "id" = the character id. Never the table position, which changes when mod files move (owner 2026-11-26).
 tie_break = "id"
+# The «where to get him» window of a locked player: at most this many places, then «and N more» (owner 2026-11-30).
+source_lines = 5
 # The filter window's player-fact categories, after its own tabs (teams, position, element, gender), in this order.
 # category = the category's name in the selection (letters only); facts = its rows: "owned" (in the club / not yet)
 # or a VRFW.chara_facts kind (docs/framework/chara-filter-tab.md); tab = a window tab whose rows it joins, under a
@@ -1272,12 +1304,6 @@ scan_every_ms = 60000
 # microphone sits on the right and the tags to its left.
 shout = 5
 
-[config.role_medal]
-# Matches a player needs for the role medal on the ability board, 0 to 127 (the game asks 30).
-matches_required = 0
-# The same for a player created as coach or manager (the game asks 10).
-matches_required_created_role = 0
-
 # Configurable passives: the tunables of the VRFW passive configuration service (docs/framework/passive-config.md) BasicQOL turns on.
 [config.passives]
 # Passive slots a card may configure, 1 to 5 (a player has 3 archetype slots, a coach or manager 5); more configured
@@ -1289,14 +1315,14 @@ unlock = "all"
 always_unlocked = true
 # The same passive may be chosen in several slots of a player.
 allow_duplicates = true
-# The passive editor (Characters/Passives/passives): the most list rows on screen, the characters of a description that fit one
+# The passive editor (Characters/Passives/Patches/passives): the most list rows on screen, the characters of a description that fit one
 # line of a list row (a CJK character counts as 2), and the frames the player plate has to take an editor request.
 editor_max_rows = 9
 editor_line_width = 58
 editor_take_frames = 90
 
 [config.formation_card_spread]
-# The formation card spread (VRFW.card_layout.spread, Interface/SmallCards/all_scripts), on every screen that draws a formation:
+# The formation card spread (VRFW.card_layout.spread, Interface/SmallCards/Patches/all), on every screen that draws a formation:
 # when two pitch cards overlap they move apart, sideways first, then stacked in rows; each round shrinks them by
 # scale_step down to smallest_scale. Layout px at card scale 1, y up.
 gap = 6.0
@@ -1382,3 +1408,17 @@ end_states = [2, 3, 6, 7, 8, 11, 22, 28]
 # The title row of «Equipamiento» (graft basicqol_equip_title): the left edge of its text box (_text_item02, 408 wide in
 # soccer11_08) that centres the title on the 568-wide laurel plate (retail leaves it 29 to the left for an icon).
 text_x = -203
+
+[defaults.role_medal]
+# The role medal on the ability board without a match count: no matches before the coach or manager medal, for every
+# player and for one created as coach or manager (the [defaults.role_medal] VRFW reads, docs/framework/role-medal.md;
+# without it the game's own counts apply).
+matches_required = 0
+matches_required_created_role = 0
+
+[defaults.script]
+# The settings every BasicQOL script starts from (docs/internal/scripts.md section 2): a folder's [settings] and an
+# entry's own keys go over them.
+budget = 2000000
+memory_kb = 32768
+allow = []

@@ -413,6 +413,15 @@ rva = 0x22D1E90
 doc = "The game's running clock in seconds (f64, advanced by Game.Tick). The play data keeps its value at the last load (+0x2CABF8) and the play time then (+0x2CAC08): the play time now = that time + (clock - that value). Read by the play data's clock restart (the pattern's function)."
 
 [[global]]
+name = "Match.RetryBuffer"
+pattern = "84 C0 74 04 B0 01 EB 35 48 8B 1D ?? ?? ?? ?? 80 BF AD 0E 00 00 00 74 1D 48 85 DB 74 18 33 D2 41 B8 20 67 00 00"
+site_rva = 0x126D261
+disp_off = 0xB
+next_ip_off = 0xF
+rva = 0x220DCE0
+doc = "the retry snapshot [struct.MatchRetrySnapshot] (match manager slot 0x2A, built in 0x16C28D0): the request and both team blocks of a match, kept so the match can be restarted; the match setup copies its team blocks (subbed-off flags included) while Saved and Kept are set"
+
+[[global]]
 name = "Game.Root.ViaGoalEventLookup"
 site = "Match.GoalEventLookup"
 site_rva = 0xEB94A0
@@ -741,6 +750,17 @@ disp_off = 0x3
 next_ip_off = 0x7
 rva = 0x220E300
 
+# the frame limiter at the end of MainFrame: `Sleep` + a QPC spin up to the target frame time, then
+# `movss [rip+X], xmm2` keeps what it waited (0 when it did not wait); read here by `movss xmm7, [rip+X]` at +0xFF.
+[[global]]
+name = "Game.FrameLimiterWait"
+site = "Game.MainFrame"
+site_rva = 0xB49F80
+disp_off = 0x103
+next_ip_off = 0x107
+rva = 0x22D1E88
+doc = "f32: seconds the frame limiter waited at the end of the last Game.MainFrame (Sleep + spin to the target frame time; 0 = no wait)"
+
 [[global]]
 name = "Game.Quit"
 site = "Game.MainFrame"
@@ -1041,6 +1061,16 @@ value = 0x68
 doc = "the match info block inside a match request (Match.StartRequest 0x17C9400 reads its game id at request + 0x6C = +0x68 + MatchInfo.Game)"
 
 [[offset]]
+name = "Match.RetrySnapshotClearSize"
+value = 0x6720
+doc = "bytes of Match.RetryBuffer the game clears (Crt.MemSet) before Match.RetryBufferInit (0x126B9C0, 0x126D150)"
+
+[[offset]]
+name = "PhaseStatus.MatchSetupFromSnapshot"
+value = 0x28121
+doc = "u8 of [Game.Root + Game.RootPhaseStatus]: non-zero = the match setup 0x16B2470 builds the teams with 0x16AE8C0, which copies the team blocks of Match.RetryBuffer when its Saved and Kept are set; 0 = 0x16AFA60 builds them from the request at +0x28080"
+
+[[offset]]
 name = "Game.PlayMode"
 value = 0x2CAC6F
 doc = "u8 of the play data block ([g_gameRoot] + Game.RootPlayData): the play mode"
@@ -1114,6 +1144,11 @@ doc = "Game.PlayMode of the story: the game shows only the 2 story team sets as 
 name = "Party.TeamSetMemberCount"
 value = 0x1D
 doc = "member records of a team of a team set ([struct.TeamInfo] Members, each [struct.TeamSetMember])"
+
+[[offset]]
+name = "Party.TeamAuraSlotCount"
+value = 4
+doc = "team aura slots of a team of a team set ([struct.TeamInfo] AuraSlots, each [struct.TeamAuraSlot]; the save's auraSkillSlotInfoList)"
 
 [[offset]]
 name = "Match.ActorCount"

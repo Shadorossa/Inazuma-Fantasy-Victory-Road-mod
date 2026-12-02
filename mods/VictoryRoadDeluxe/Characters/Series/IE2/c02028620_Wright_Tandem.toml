@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028620"  # Wright Tandem
-moves = [
-  { move = 0x5049A011, level = 9 },                         # Spinning Shot
-  { move = 0x4F58F805, level = 17 },                        # Coil Turn
-  { move = 0x039DBAAC, level = 30 },                        # Land of Ice
-  { move = 0x7207C577, level = 42 },                        # Boost Glider
-]
+id = "wright_tandem"  # Wright Tandem
+
+[edit.moves]
+whs00130 = 9  # Spinning Shot
+whd00030 = 17  # Coil Turn
+whd00240 = 30  # Land of Ice
+who00150 = 42  # Boost Glider
 
 [[edit.cards]]
-id = 0x91698141  # DF/MF · wind
+id = "c02028620"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marcação de rajada[C]\\nAo ganhar um bloqueio: t
 description.ja = "[CPASSIVE01]突風のマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]阵风盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]陣風盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028620"
+head = "_face/02_IE2/c02028620/c02028620.g4tx"
+hair = "#326375"
+face = "#FABC71"
+iris = "#AB3F49"
+skin = "#FABC71"

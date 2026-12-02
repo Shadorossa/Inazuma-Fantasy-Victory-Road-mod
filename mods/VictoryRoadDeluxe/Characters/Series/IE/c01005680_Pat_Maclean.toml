@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005680"  # Pat Maclean
-moves = [
-  { move = 0x1F0836D6, level = 10 },                        # Comet Shot
-  { move = 0x261BDCA8, level = 22 },                        # Moonsault
-  { move = 0x60397CCA, level = 37 },                        # Cross Drive
-  { move = 0xC21AFE80, level = 59 },                        # Whirlwind Drop
-]
+id = "pat_maclean"  # Pat Maclean
+
+[edit.moves]
+whs00140 = 10  # Comet Shot
+who00230 = 22  # Moonsault
+whs00210 = 37  # Cross Drive
+whs01000 = 59  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0xD2C4F8EB  # FW/MF · wind
+id = "c01005680"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 244, technique = 231, pressure = 219, physical = 180, intelligence = 227, agility = 198, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trecho vibrante[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]熱い局面[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]激昂阶段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]激昂階段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005680"
+head = "_face/01_IE1/c01005680/c01005680.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700140"  # Rhianna Wardholdt
-moves = [
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "rhianna_wardholdt"  # Rhianna Wardholdt
+
+[edit.moves]
+whd00360 = 1  # Super Sumo Stomp
+who00990 = 20  # Bungee Ball Burst
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x9D4F6176  # MF/GK · fire
+id = "c11700140"  # MF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Alvoroço na bancada[C]\\nQuando a sua equipa marc
 description.ja = "[CPASSIVE01]スタンドの大騒ぎ[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]看台骚动[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]看台騷動[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700140"
+head = "_face/11_VICTORY/c11700140/c11700140.g4tx"
+hair = "#262A2E"
+face = "#FFDCC9"
+iris = "#485562"
+skin = "#FFDCC9"

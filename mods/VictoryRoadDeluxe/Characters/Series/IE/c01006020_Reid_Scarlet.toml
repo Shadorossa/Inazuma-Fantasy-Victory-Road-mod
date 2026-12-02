@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006020"  # Reid Scarlet
-moves = [
-  { move = 0xACAC21CE, level = 8 },                         # Fake Ball
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x68982058, level = 35 },                        # Armadillo Circus
-  { move = 0x31ABD82E, level = 40 },                        # Circus Block
-]
+id = "reid_scarlet"  # Reid Scarlet
+
+[edit.moves]
+whd00080 = 8  # Fake Ball
+who00490 = 13  # Kangaroo Kick
+who00340 = 35  # Armadillo Circus
+whd00260 = 40  # Circus Block
 
 [[edit.cards]]
-id = 0x3E13C33D  # DF/MF · fire
+id = "c01006020"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 177, technique = 162, pressure = 248, physical = 252, intelligence = 254, agility = 212, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira teimosa[C]\\nPor cada colega «Muralha�
 description.ja = "[CPASSIVE01]意地っ張りな塹壕[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]倔强战壕[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]倔強戰壕[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006020"
+head = "_face/01_IE1/c01006020/c01006020.g4tx"
+hair = "#F6D5AA"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

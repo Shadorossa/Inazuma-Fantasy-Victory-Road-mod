@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721090"  # Duarte Wilde
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "duarte_wilde"  # Duarte Wilde
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+who00380 = 30  # Aikido
+whd00530 = 38  # Perfect Tower
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xEB5F4109  # MF/DF · wind
+id = "c11721090"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Saltos de equipa[C]\\nAgilidade [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]チームの跳躍[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队弹跳[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊彈跳[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721090"
+head = "_face/11_VICTORY/c11721090/c11721090.g4tx"
+hair = "#515078"
+face = "#B3775D"
+iris = "#2A6AAA"
+skin = "#B3775D"

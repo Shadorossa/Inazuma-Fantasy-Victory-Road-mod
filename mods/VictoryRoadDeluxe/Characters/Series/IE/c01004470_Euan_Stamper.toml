@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004470"  # Euan Stamper
-moves = [
-  { move = 0x33ED6677, level = 10 },                        # Doppelganger
-  { move = 0x19025F83, level = 10 },                        # Quick Draw
-  { move = 0x4D1E465C, level = 19 },                        # Fake Bomber
-  { move = 0xB4757AB8, level = 46 },                        # Divine Stamp
-]
+id = "euan_stamper"  # Euan Stamper
+
+[edit.moves]
+whd00160 = 10  # Doppelganger
+whd00050 = 10  # Quick Draw
+whd00330 = 19  # Fake Bomber
+whd00190 = 46  # Divine Stamp
 
 [[edit.cards]]
-id = 0xEE64572F  # DF/GK · forest
+id = "c01004470"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 180, technique = 158, pressure = 190, physical = 169, intelligence = 203, agility = 154, freedom = 367 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa tenaz[C]\\nPor cada colega «Muralha» em ca
 description.ja = "[CPASSIVE01]粘り強い牙[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]顽强獠牙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]頑強獠牙[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004470"
+head = "_face/01_IE1/c01004470/c01004470.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000440"  # Nun Chuck
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x17110E3B, level = 27 },                        # Jumbo Sandwich
-  { move = 0x585098FC, level = 44 },                        # Slice and Dice
-  { move = 0x179492C5, level = 44 },                        # Center Scythe Slice
-]
+id = "nun_chuck"  # Nun Chuck
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whd00850 = 27  # Jumbo Sandwich
+whd00820 = 44  # Slice and Dice
+whd01280 = 44  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0x1813BC1C  # DF/MF · mountain
+id = "c04000440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bola e corrente[C]\\nPor cada jogador «Fera» em 
 description.ja = "[CPASSIVE01]鉄球と鎖[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]铁球与锁链[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鐵球與鎖鏈[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000440"
+head = "_face/04_GO1/c04000440/c04000440.g4tx"
+hair = "#6F3623"
+face = "#F8C89A"
+iris = "#0E6656"
+skin = "#F8C89A"

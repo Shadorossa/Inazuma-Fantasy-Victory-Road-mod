@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731070"  # Henrietta Kettingham
-moves = [
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "henrietta_kettingham"  # Henrietta Kettingham
+
+[edit.moves]
+whs01950 = 13  # Spin Meister
+who00200 = 20  # Heaven's Time
+who00750 = 30  # Frosticle
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x48BC4537  # MF/FW · wind
+id = "c11731070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Nunca desistir[C]\\nSe estiver a perder: remate [C
 description.ja = "[CPASSIVE01]決して諦めない[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]永不放弃[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]永不放棄[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731070"
+head = "_face/11_VICTORY/c11731070/c11731070.g4tx"
+hair = "#9D9CAA"
+face = "#FDDFD5"
+iris = "#642868"
+skin = "#FDDFD5"

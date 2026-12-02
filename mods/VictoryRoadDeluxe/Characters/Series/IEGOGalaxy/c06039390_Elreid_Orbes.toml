@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039390"  # Elreid Orbes
-moves = [
-  { move = 0xB01D1B68, level = 20 },                        # Power Spike
-  { move = 0x37009B59, level = 25 },                        # Burnout Burst
-  { move = 0x9765A74A, level = 30 },                        # Beast Fang
-  { move = 0xE6C22010, level = 52 },                        # Claw de Force
-]
+id = "elreid_orbes"  # Elreid Orbes
+
+[edit.moves]
+whk00830 = 20  # Power Spike
+whk01210 = 25  # Burnout Burst
+whk00300 = 30  # Beast Fang
+whk01280 = 52  # Claw de Force
 
 [[edit.cards]]
-id = 0x05C5F0A7  # GK/MF · fire
+id = "c06039390"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Punho de Orbes[C]\\nPor cada colega da sua própri
 description.ja = "[CPASSIVE01]オビエスの拳[C]\\nピッチ上の同じチームの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]奥比艾斯之拳[C]\\n场上每有1名同队的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]奧比艾思之拳[C]\\n場上每有1名同隊的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039390"
+head = "_face/06_GO3/c06039390/c06039390.g4tx"
+hair = "#7293A4"
+face = "#F6E5CB"
+iris = "#4A828A"
+skin = "#F7E5CB"

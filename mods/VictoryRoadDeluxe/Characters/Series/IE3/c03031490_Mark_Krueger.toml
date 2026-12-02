@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031490"  # Mark Krueger
 birthday = { month = 11, day = 13 }
-moves = [
-  { move = 0x94405906, level = 1 },                         # Grand Fenrir
-  { move = 0x3A4FFB6C, level = 1 },                         # The Ikaros
-  { move = 0xDA3FF6C9, level = 19 },                        # Criss-Cross
-  { move = 0xB6F26F5F, level = 45 },                        # Tri-Pegasus
-]
 VRFW.MoveGrades = [
   { Move = 0x94405906, Grade = 1 },                         # Grand Fenrir
 ]
 
+[edit.moves]
+whs01060 = 1  # Grand Fenrir
+who00520 = 1  # The Ikaros
+who00790 = 19  # Criss-Cross
+whs00680 = 45  # Tri-Pegasus
+
 [[edit.cards]]
-id = 0x9706E16A  # MF/FW · forest
+id = "c03031490"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Estandarte do unicórnio[C]\\nPor cada aliado de [
 description.ja = "[CPASSIVE01]ユニコーンの旗[C]\\nピッチ上の[CPASSIVE01]ユニコーン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]独角兽军旗[C]\\n场上每有1名[CPASSIVE01]独角兽[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獨角獸軍旗[C]\\n場上每有1名[CPASSIVE01]獨角獸[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031490"
+head = "_face/03_IE3/c03031490/c03031490.g4tx"
+hair = "#B08546"
+face = "#FDCAAD"
+iris = "#529388"
+skin = "#FDCAAD"

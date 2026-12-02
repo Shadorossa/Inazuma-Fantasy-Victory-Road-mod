@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150050"  # Revea Ristair
-moves = [
-  { move = 0x62BE692D, level = 13 },                        # Whirlwind Force
-  { move = 0x27D9B69F, level = 20 },                        # Prima Donna
-  { move = 0x3A4FFB6C, level = 30 },                        # The Ikaros
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "revea_ristair"  # Revea Ristair
+
+[edit.moves]
+whd00500 = 13  # Whirlwind Force
+who00330 = 20  # Prima Donna
+who00520 = 30  # The Ikaros
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x9B2F566D  # MF/FW · wind
+id = "c11150050"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Canto de Atena[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]アテナの歌[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雅典娜之歌[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雅典娜之歌[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150050"
+head = "_face/11_VICTORY/c11150050/c11150050.g4tx"
+hair = "#2F3A70"
+face = "#BE8768"
+iris = "#EADB98"
+skin = "#BE8768"

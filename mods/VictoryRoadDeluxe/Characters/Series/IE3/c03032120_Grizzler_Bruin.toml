@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032120"  # Grizzler Bruin
-moves = [
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-  { move = 0xD824318D, level = 30 },                        # Swan Dive
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-]
+id = "grizzler_bruin"  # Grizzler Bruin
+
+[edit.moves]
+whk00170 = 20  # Gigant Wall
+whk00600 = 30  # Giant Spider
+whk00370 = 30  # Swan Dive
+whk00630 = 38  # Million Hands
 
 [[edit.cards]]
-id = 0x608C55A4  # GK/DF · fire
+id = "c03032120"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 196, technique = 178, pressure = 216, physical = 227, intelligence = 201, agility = 273, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Alegria do urso[C]\\nQuando a sua equipa marca: te
 description.ja = "[CPASSIVE01]クマの喜び[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]熊的欢喜[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]熊的歡喜[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032120"
+head = "_face/03_IE3/c03032120/c03032120.g4tx"
+hair = "#902C44"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

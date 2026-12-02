@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210070"  # Ash Barnes
-moves = [
-  { move = 0x1FA91CF4, level = 13 },                        # Negative Feedback
-  { move = 0x2D9F7E76, level = 20 },                        # Breath Taker
-  { move = 0x615A3CDF, level = 30 },                        # Bounce Handler
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-]
+
+[edit.moves]
+whk01020 = 13  # Negative Feedback
+whk01000 = 20  # Breath Taker
+whk01270 = 30  # Bounce Handler
+who00950 = 30  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xDA0DE081  # GK/MF · wind
+id = "c11210070"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 207, technique = 207, pressure = 224, physical = 254, intelligence = 230, agility = 243, freedom = 255 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Eco da caverna[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]洞窟のこだま[C]\\n「スピードスター」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]洞穴回声[C]\\n所受「速度型」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]洞穴回聲[C]\\n所受「速度型」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210070"
+head = "_face/11_VICTORY/c11210070/c11210070.g4tx"
+hair = "#33888F"
+face = "#FDC0A1"
+iris = "#5ABB86"
+skin = "#FDC0A1"

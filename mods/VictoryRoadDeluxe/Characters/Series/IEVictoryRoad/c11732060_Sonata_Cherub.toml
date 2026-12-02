@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732060"  # Sonata Cherub
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-]
+id = "sonata_cherub"  # Sonata Cherub
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whs01290 = 20  # Slingshot
+who01020 = 30  # Black Tide Ride
+whs02080 = 38  # Disaster Strike
 
 [[edit.cards]]
-id = 0x4312DB98  # FW/MF · mountain
+id = "c11732060"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Querubim Disparado[C]\\nPor cada colega «Novato»
 description.ja = "[CPASSIVE01]撃ち出されるケルビム[C]\\nピッチ上の「ルーキー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]射出的小天使[C]\\n场上每有1名「新人」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]射出的小天使[C]\\n場上每有1名「新人」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732060"
+head = "_face/11_VICTORY/c11732060/c11732060.g4tx"
+hair = "#E4E1E8"
+face = "#FFDCC9"
+iris = "#6D6E83"
+skin = "#FFDCC9"

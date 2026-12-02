@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090060"  # Ronan Strongwood
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "ronan_strongwood"  # Ronan Strongwood
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who00840 = 30  # Rising Dragon
+who01030 = 38  # Sword of the King
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0xBEAE3B0A  # FW/MF · mountain
+id = "c11090060"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Comboio de lenha[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]丸太の列車[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]运柴列车[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]運柴列車[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090060"
+head = "_face/11_VICTORY/c11090060/c11090060.g4tx"
+hair = "#AEB098"
+face = "#FDC0A1"
+iris = "#9B9620"
+skin = "#FDC0A1"

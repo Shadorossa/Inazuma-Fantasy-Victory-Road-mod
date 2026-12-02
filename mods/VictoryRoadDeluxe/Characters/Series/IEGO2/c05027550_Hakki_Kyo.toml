@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027550"  # Hakki Kyo
-moves = [
-  { move = 0xC4D13C6B, level = 2 },                         # Katana Kick
-  { move = 0x14D1ED15, level = 3 },                         # Jumping Jack
-  { move = 0x2CFC3E63, level = 12 },                        # Dragon Crash
-  { move = 0x1F7F73BA, level = 39 },                        # Bicycle Slash
-]
+id = "hakki_kyo"  # Hakki Kyo
+
+[edit.moves]
+whs01500 = 2  # Katana Kick
+whs01490 = 3  # Jumping Jack
+whs00060 = 12  # Dragon Crash
+whs02480 = 39  # Bicycle Slash
 
 [[edit.cards]]
-id = 0x41AA8707  # FW/MF · forest
+id = "c05027550"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 251, technique = 234, pressure = 232, physical = 127, intelligence = 223, agility = 201, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sinergia de acrobata[C]\\nPor cada colega «Fera»
 description.ja = "[CPASSIVE01]軽業師のシナジー[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]杂技师的协同[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]雜技師的協同[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027550"
+head = "_face/05_GO2/c05027550/c05027550.g4tx"
+hair = "#314F47"
+face = "#FFE1B2"
+iris = "#5E7F6E"
+skin = "#FFE1B2"

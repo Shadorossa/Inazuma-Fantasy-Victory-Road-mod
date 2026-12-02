@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003660"  # Larry Helps
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0xAB6422AC, level = 18 },                        # Phantom Shot
-  { move = 0xC7A9BB3A, level = 39 },                        # Whirlwind Cut
-  { move = 0x1B854A64, level = 52 },                        # Cosmic Blast
-]
+id = "larry_helps"  # Larry Helps
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+whs00090 = 18  # Phantom Shot
+who00180 = 39  # Whirlwind Cut
+whs00740 = 52  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x692C8AB9  # FW/MF · forest
+id = "c01003660"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 261, technique = 236, pressure = 207, physical = 166, intelligence = 213, agility = 182, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra ardente[C]\\nSe estiver a perder: velocidad
 description.ja = "[CPASSIVE01]燃える影[C]\\nビハインド中：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]炽热影子[C]\\n落后时：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱影子[C]\\n落後時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003660"
+head = "_face/01_IE1/c01003660/c01003660.g4tx"
+hair = "#C87028"
+face = "#E7B06F"
+iris = "#588777"
+skin = "#E7B06F"

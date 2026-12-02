@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170060"  # Eames Rapport
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0x0710C61E, level = 30 },                        # Perimeter Zone
-  { move = 0x12E67CC1, level = 38 },                        # Future Eye
-]
+id = "eames_rapport"  # Eames Rapport
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+whd00770 = 20  # Thief's Eye
+whd00440 = 30  # Perimeter Zone
+who00710 = 38  # Future Eye
 
 [[edit.cards]]
-id = 0xCAC256CE  # DF/GK · forest
+id = "c11170060"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ônus da Prova na Defesa[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]守備での立証責任[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守举证责任[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守舉證責任[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170060"
+head = "_face/11_VICTORY/c11170060/c11170060.g4tx"
+hair = "#504E59"
+face = "#FED7AC"
+iris = "#615C9D"
+skin = "#FDD7AC"

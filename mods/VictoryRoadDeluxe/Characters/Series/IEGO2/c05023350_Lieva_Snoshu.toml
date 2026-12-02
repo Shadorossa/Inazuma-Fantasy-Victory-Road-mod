@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023350"  # Lieva Snoshu
-moves = [
-  { move = 0xC9BAEA82, level = 5 },                         # Eye of the Storm
-  { move = 0xB0BC314A, level = 9 },                         # Spin Meister
-  { move = 0x039DBAAC, level = 14 },                        # Land of Ice
-  { move = 0x768AB9C5, level = 43 },                        # Frosticle
-]
+id = "lieva_snoshu"  # Lieva Snoshu
+
+[edit.moves]
+who00980 = 5  # Eye of the Storm
+whs01950 = 9  # Spin Meister
+whd00240 = 14  # Land of Ice
+who00750 = 43  # Frosticle
 
 [[edit.cards]]
-id = 0xCA456CE2  # MF/DF · wind
+id = "c05023350"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Fôlego da nevasca[C]\\nCom a bola:\\nagilidade [C
 description.ja = "[CPASSIVE01]吹雪の息吹[C]\\nボール保持中：相手チーム全員のアジリティ[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]暴雪气息[C]\\n持球时：对方全队敏捷[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]暴雪氣息[C]\\n持球時：對方全隊敏捷[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023350"
+head = "_face/05_GO2/c05023350/c05023350.g4tx"
+hair = "#FEE69E"
+face = "#F6E5CB"
+iris = "#A5EFD8"
+skin = "#F6E5CB"

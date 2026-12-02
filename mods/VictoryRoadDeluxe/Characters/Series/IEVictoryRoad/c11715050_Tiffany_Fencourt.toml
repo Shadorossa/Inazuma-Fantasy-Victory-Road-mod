@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715050"  # Tiffany Fencourt
-moves = [
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0x8F1DD61E, level = 38 },                        # Maximum Fire
-  { move = 0x58D7E841, level = 48 },                        # Runaway Bull
-]
+id = "tiffany_fencourt"  # Tiffany Fencourt
+
+[edit.moves]
+whs00270 = 20  # Utter Gutsiness Bat
+whs00980 = 30  # Hellfire
+whs01370 = 38  # Maximum Fire
+whd10100 = 48  # Runaway Bull
 
 [[edit.cards]]
-id = 0x8F28E382  # FW/GK · fire
+id = "c11715050"  # FW/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança das Brasas[C]\\nAo sofrer falta: poder de [
 description.ja = "[CPASSIVE01]熾火の舞[C]\\nファウルを受けた時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]余烬之舞[C]\\n被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]餘燼之舞[C]\\n被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715050"
+head = "_face/11_VICTORY/c11715050/c11715050.g4tx"
+hair = "#0D426C"
+face = "#FEE0D6"
+iris = "#313235"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015190"  # Adam Orable
-moves = [
-  { move = 0x6F918884, level = 14 },                        # Easy Breezy
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0x39CB2F02, level = 29 },                        # Dragster
-  { move = 0x7E2BE557, level = 53 },                        # Legendary Wolf
-]
+id = "adam_orable"  # Adam Orable
+
+[edit.moves]
+who00740 = 14  # Easy Breezy
+who00730 = 19  # Hey Presto
+who00720 = 29  # Dragster
+whs00600 = 53  # Legendary Wolf
 
 [[edit.cards]]
-id = 0xA1C8D938  # MF/FW · wind
+id = "c04015190"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 232, technique = 267, pressure = 225, physical = 166, intelligence = 252, agility = 198, freedom = 339 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocis
 description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015190"
+head = "_face/04_GO1/c04015190/c04015190.g4tx"
+hair = "#BCE9FF"
+face = "#F1B67B"
+iris = "#50598C"
+skin = "#F1B67B"

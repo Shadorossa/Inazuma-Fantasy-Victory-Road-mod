@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014800"  # Burt Zerka
-moves = [
-  { move = 0x332CCDC9, level = 5 },                         # Heel Kick
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x9FEEC7A9, level = 48 },                        # Gigaton Head
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-]
+id = "burt_zerka"  # Burt Zerka
+
+[edit.moves]
+whs00570 = 5  # Heel Kick
+whs01510 = 15  # Bouncing Bomb
+whs02070 = 48  # Gigaton Head
+whs00510 = 58  # Meteor Blade
 
 [[edit.cards]]
-id = 0xC7673E9B  # FW/GK · fire
+id = "c04014800"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 215, technique = 184, pressure = 142, physical = 220, intelligence = 127, agility = 251, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último terço[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後の三分の一[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后三分之一[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後三分之一[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014800"
+head = "_face/04_GO1/c04014800/c04014800.g4tx"
+hair = "#8D202F"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

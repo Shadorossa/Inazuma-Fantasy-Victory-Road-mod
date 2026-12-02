@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004330"  # Puck Fishley
-moves = [
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0xA9E3374B, level = 31 },                        # Cyclone Sprint
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x7D6E9A87, level = 64 },                        # The Wall
-]
+id = "puck_fishley"  # Puck Fishley
+
+[edit.moves]
+whd00810 = 20  # Pancake Defence
+whd00780 = 31  # Cyclone Sprint
+who01030 = 38  # Sword of the King
+whd00010 = 64  # The Wall
 
 [[edit.cards]]
-id = 0xDD7FAB09  # DF/MF · mountain
+id = "c04004330"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Finta de pé[C]\\nAo ganhar um bloqueio:\\npoder d
 description.ja = "[CPASSIVE01]足のフェイント[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]脚下假动作[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]腳下假動作[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004330"
+head = "_face/04_GO1/c04004330/c04004330.g4tx"
+hair = "#3D3C3A"
+face = "#EEB27A"
+iris = "#5D5A56"
+skin = "#EEB27A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036650"  # Mony Tarling
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x4E22F64D, level = 14 },                        # Transporter Device
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-  { move = 0xF626F557, level = 42 },                        # Electric Impedance
-]
+id = "mony_tarling"  # Mony Tarling
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+who00970 = 14  # Transporter Device
+whd00410 = 38  # Flame Dance
+whd01130 = 42  # Electric Impedance
 
 [[edit.cards]]
-id = 0xF7D86D16  # DF/MF · fire
+id = "c06036650"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 219, technique = 201, pressure = 212, physical = 170, intelligence = 292, agility = 252, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036650"
+head = "_face/06_GO3/c06036650/c06036650.g4tx"
+hair = "#575C62"
+face = "#B8C2CB"
+iris = "#000000"
+skin = "#9DA1A7"

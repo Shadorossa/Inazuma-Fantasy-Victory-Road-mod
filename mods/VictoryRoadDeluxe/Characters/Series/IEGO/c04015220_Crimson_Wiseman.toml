@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015220"  # Crimson Wiseman
-moves = [
-  { move = 0x39CB2F02, level = 21 },                        # Dragster
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x6BA49049, level = 48 },                        # Mystic Mist
-  { move = 0xF4604B0E, level = 69 },                        # Fancy-Footwork
-]
+id = "crimson_wiseman"  # Crimson Wiseman
+
+[edit.moves]
+who00720 = 21  # Dragster
+whd00700 = 38  # Dawnrise
+whd00900 = 48  # Mystic Mist
+whd01230 = 69  # Fancy-Footwork
 
 [[edit.cards]]
-id = 0x407ABEAA  # DF/MF · wind
+id = "c04015220"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 176, technique = 221, pressure = 293, physical = 247, intelligence = 333, agility = 193, freedom = 234 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nTécnica [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015220"
+head = "_face/04_GO1/c04015220/c04015220.g4tx"
+hair = "#CFD3C5"
+face = "#F0CFB0"
+iris = "#645954"
+skin = "#F0CFB0"

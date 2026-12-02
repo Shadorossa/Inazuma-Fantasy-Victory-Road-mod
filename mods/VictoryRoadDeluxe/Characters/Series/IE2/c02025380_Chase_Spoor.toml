@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025380"  # Chase Spoor
-moves = [
-  { move = 0x3D4653B0, level = 15 },                        # Poison Fog
-  { move = 0x79224D8B, level = 27 },                        # Freeze Shot
-  { move = 0x427719AC, level = 34 },                        # Gale Dash
-  { move = 0x1C8CE2B8, level = 41 },                        # God Knows
-]
+id = "chase_spoor"  # Chase Spoor
+
+[edit.moves]
+who00120 = 15  # Poison Fog
+whs00200 = 27  # Freeze Shot
+who00270 = 34  # Gale Dash
+whs00340 = 41  # God Knows
 
 [[edit.cards]]
-id = 0x9F2773FD  # MF/FW · wind
+id = "c02025380"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 255, technique = 263, pressure = 194, physical = 182, intelligence = 235, agility = 177, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança do intervalo[C]\\nCusto de tensão [CPAS
 description.ja = "[CPASSIVE01]ハーフタイムの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]中场的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]中場的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025380"
+head = "_face/02_IE2/c02025380/c02025380.g4tx"
+hair = "#49475C"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

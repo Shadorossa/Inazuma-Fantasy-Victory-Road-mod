@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021250"  # Tytan
-moves = [
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x00196EC2, level = 40 },                        # Earthquake
-  { move = 0x28B0E96F, level = 46 },                        # Heavy Mettle
-  { move = 0x7BA5586C, level = 65 },                        # Mad Express
-]
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+whd00040 = 40  # Earthquake
+whd00270 = 46  # Heavy Mettle
+whd00510 = 65  # Mad Express
 
 [[edit.cards]]
-id = 0xA429F0D0  # DF/MF · mountain
+id = "c02021250"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Titã de bolso[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]ポケットタイタン[C]\\nピッチ上の[CPASSIVE01]イプシロン[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]袖珍泰坦[C]\\n场上每有1名[CPASSIVE01]极限零度[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]袖珍泰坦[C]\\n場上每有1名[CPASSIVE01]極限零度[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021250"
+head = "_face/02_IE2/c02021250/c02021250.g4tx"
+hair = "#8B5268"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

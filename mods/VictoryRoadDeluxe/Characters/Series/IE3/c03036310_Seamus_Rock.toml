@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036310"  # Seamus Rock
-moves = [
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x514A6198, level = 36 },                        # Asteroid Belt
-  { move = 0xAD6E4BF9, level = 48 },                        # Harvest
-]
+id = "seamus_rock"  # Seamus Rock
+
+[edit.moves]
+whd00060 = 1  # Spider Web
+whd00150 = 13  # Ghost Pull
+whd00420 = 36  # Asteroid Belt
+whd00180 = 48  # Harvest
 
 [[edit.cards]]
-id = 0xC747455E  # DF/MF · forest
+id = "c03036310"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 194, technique = 188, pressure = 227, physical = 212, intelligence = 255, agility = 205, freedom = 329 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira da floresta[C]\\nPor cada colega «Fera
 description.ja = "[CPASSIVE01]森の塹壕[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林之战壕[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林之戰壕[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036310"
+head = "_face/03_IE3/c03036310/c03036310.g4tx"
+hair = "#E1D3B8"
+face = "#ECB990"
+iris = ""
+skin = "#EDBA90"

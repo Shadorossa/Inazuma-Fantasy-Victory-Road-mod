@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703100"  # Petra Cornerstone
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0x8C382852, level = 30 },                        # God Hand
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-]
+id = "petra_cornerstone"  # Petra Cornerstone
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whk00130 = 20  # Wood Chopper
+whk00010 = 30  # God Hand
+whk01090 = 38  # Double God Hand
 
 [[edit.cards]]
-id = 0xEB960B9C  # GK/DF · mountain
+id = "c11703100"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mão Divina Dupla[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]ダブルゴッドハンド[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]双重神之手[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]雙重神之手[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703100"
+head = "_face/11_VICTORY/c11703100/c11703100.g4tx"
+hair = "#65605D"
+face = "#D3A898"
+iris = "#AD6571"
+skin = "#D3A898"

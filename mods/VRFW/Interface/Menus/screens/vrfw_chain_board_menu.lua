@@ -50,10 +50,10 @@ local L_BTN_GUIDE = 1138543975
 local L_BTN = 9396745           
 local L_RET = 2005383485        
 local L_BG = 1438174967         -- vrfw_chain_bg     x2    (draw priority 451) page panels
-local L_LINE = 1243567693       -- vrfw_chain_line   x120  (453) links
-local L_TILE = 3984870335       -- vrfw_chain_tile   x60   (455) tile plates (mouse hit areas)
-local L_EMB = 2912079495        -- vrfw_chain_emb    x60   (457) crest / icon
-local L_TAG = 1823063107        -- vrfw_chain_tag    x60   (458) rank badge / check
+local L_LINE = 1243567693       -- vrfw_chain_line         (453) links
+local L_TILE = 3984870335       -- vrfw_chain_tile         (455) tile plates (mouse hit areas)
+local L_EMB = 2912079495        -- vrfw_chain_emb          (457) crest / icon
+local L_TAG = 1823063107        -- vrfw_chain_tag          (458) rank badge / check
 -- The overlay form's pieces (§11, the Chronicle board's look): road side bands / tops, pad side bands / tops under the
 -- tiles (446-449), the orb pill (456) and the orbs (458) over them.
 local NL = {RSIDE = 467526141, RTOP = 2598474600, PSIDE = 1629336221,
@@ -71,8 +71,11 @@ local TXT_REWARD0, TXT_DROP0 = 3, 5
 local L_ICON = 4271885152
 local ICON_CREST, ICON_BADGE0, ICON_SEP0, ICON_HELP_END = 0, 1, 7, 12
 local ICON_REWARD0, ICON_RULE, ICON_DROP0, ICON_TICK0 = 12, 16, 17, 23
-local N = {BG = 2, LINE = 120, TILE = 60, UI = 12, TITLE = 8, HELP = 1, CARD = 2, CARDTXT = 11, ICON = 29, ARROW0 = 3,
-           REWARD = 2, DROP = 4, TILE_DROP = 6, DROP_COLUMNS = 3, ROAD = 60, ORB = 120}
+-- LINE / TILE / MATCH / ROAD / ORB: the instances this opening uses, at most what the menu declaration creates
+-- (Interface/Menus/chain_board.toml), set when the layers open (ReadPools). TILE: per tile (tile, emb, pside, ptop);
+-- MATCH: per match tile (tag, pill; `orbs` orbs each)
+local N = {BG = 2, LINE = 0, TILE = 0, MATCH = 0, UI = 12, TITLE = 8, HELP = 1, CARD = 2, CARDTXT = 11, ICON = 29,
+           ARROW0 = 3, REWARD = 2, DROP = 4, TILE_DROP = 6, DROP_COLUMNS = 3, ROAD = 0, ORB = 0}
 
 local C = {
   TEXT = 1083631230, MESH_VISIBLE = 3405944500, LAYER_VISIBLE = 711242136,
@@ -90,6 +93,7 @@ local C = {
   DROP_PREVIEW = 1376251505,
   DROP_LIST_OF = 1446336384,
   ITEM_PARAM = 1883585771,          -- (item, 0) -> the item's name
+  LAYER_NUM = 1175615627,     -- (layer) -> the instances the menu declaration creates
 }
 local CUR = 3313461902
 local FN = {UP = 3555250086, DOWN = 2280944256, LEFT = 3781952979, RIGHT = 3907130610, HELP = 2475474455,
@@ -148,7 +152,8 @@ local view = 0         -- first page on screen (0-based)
 local slide = 0        -- the page turn's offset (layout units), eased to 0 frame by frame (Step)
 local cell = 100
 local pos = {}         -- tile -> {x, y} for the tiles on screen
-local slot_of = {}     -- tile -> pool instance (tile / emb / tag) while on screen
+local slot_of = {}     -- tile -> pool instance (tile / emb / pside / ptop) while on screen
+local mslot_of = {}    -- match tile -> pool instance (tag / pill; orbs from mslot * orbs) while on screen
 local page_arrows = {} -- the page arrows drawn: {x, y, tile beyond it}
 local ready = false
 -- the input that opened this screen (Accept on the board) must not reach it.
@@ -522,7 +527,7 @@ local function OverlayLayout()
   end
 end
 
-local function Layout()
+local function PlaceTiles()
   pos, slot_of = {}, {}
   if OVERLAY.on ~= nil then
     return OverlayLayout()
@@ -541,6 +546,19 @@ local function Layout()
       pos[t] = {PageLeft(k) + (tile.col + 0.5) * cell, G.GRID_CY + (tile.row - (B.rows - 1) / 2) * cell}
       slot_of[t] = n
       n = n + 1
+    end
+  end
+end
+
+-- Places the tiles on screen, then gives each match tile on screen its match pool instance (tag, pill, orbs).
+local function Layout()
+  PlaceTiles()
+  mslot_of = {}
+  local m = 0
+  for t, tile in ipairs(B.tiles) do
+    if slot_of[t] ~= nil and tile.kind == "match" and m < N.MATCH then
+      mslot_of[t] = m
+      m = m + 1
     end
   end
 end
@@ -668,9 +686,12 @@ local function DrawTile(t)
     local ics = (tile.kind == "chest" or tile.kind == "schest" or tile.kind == "dchest" or tile.kind == "blocked") and ts * G.CHEST or ic   -- chests / signs fill their plate
     Kit.art_quad(L_EMB, s, icon, x, y, ics, ics)
   end
-  local rid = tile.kind == "match" and VRFW.chain.rank_id(B, t) or nil
-  local rdef = rid ~= nil and VRFW.match_rank ~= nil and VRFW.match_rank.by_id(rid) or nil
-  RankBadge(L_TAG, s, rdef, x + ts * 0.33, y + ts * 0.33, bd)
+  local ms = mslot_of[t]
+  if ms ~= nil then
+    local rid = VRFW.chain.rank_id(B, t)
+    local rdef = rid ~= nil and VRFW.match_rank ~= nil and VRFW.match_rank.by_id(rid) or nil
+    RankBadge(L_TAG, ms, rdef, x + ts * 0.33, y + ts * 0.33, bd)
+  end
 end
 
 -- A plain shape of the screen kit, tinted (the overlay's pads and roads).
@@ -733,27 +754,31 @@ local function DrawNode(t)
   local bd = L.badge
   -- a SingleRanked chain: one difficulty per tile, the ranked one, so the rank hexagon alone (no orb pill)
   local single = B.single_ranked
-  if bd == nil or tile.kind ~= "match" or not open or single then
-    Kit.hide_off_screen(NL.PILL, s)
-    for i = 0, L.orbs - 1 do
-      Kit.hide_off_screen(NL.ORB, s * L.orbs + i)
+  local ms = mslot_of[t]          -- only a match tile has one (tag, pill, orbs)
+  if ms == nil then
+    return
+  end
+  if bd == nil or not open or single then
+    Kit.hide_off_screen(NL.PILL, ms)
+    for i = 0, math.min(L.orbs, N.ORB - ms * L.orbs) - 1 do
+      Kit.hide_off_screen(NL.ORB, ms * L.orbs + i)
     end
   end
-  if bd == nil or tile.kind ~= "match" or not open then
-    Kit.hide_off_screen(L_TAG, s)
+  if bd == nil or not open then
+    Kit.hide_off_screen(L_TAG, ms)
     return
   end
   local py, left = y + L.pill_dy * k, -bd.pill_width / 2
   local rid = VRFW.chain.rank_id(B, t)
   local role = rid ~= nil and ("node_rank_" .. string.lower(rid)) or "node_rank_none"
   if single then
-    Kit.art_quad(L_TAG, s, role, x, py, bd.rank_size * k, bd.rank_size * k)
+    Kit.art_quad(L_TAG, ms, role, x, py, bd.rank_size * k, bd.rank_size * k)
     return
   end
-  Kit.art_quad(NL.PILL, s, "node_pill", x, py, bd.pill_width * k, L.pill_height * k)
+  Kit.art_quad(NL.PILL, ms, "node_pill", x, py, bd.pill_width * k, L.pill_height * k)
   local won = st ~= "0"
   for i = 0, L.orbs - 1 do
-    local idx = s * L.orbs + i
+    local idx = ms * L.orbs + i
     if won and idx < N.ORB then
       local os = L.orb * bd.orb_scale * k
       Kit.art_quad(NL.ORB, idx, "node_orb_" .. (i + 1), x + (left + bd.first_socket + i * L.orb_spacing) * k, py, os, os)
@@ -761,7 +786,7 @@ local function DrawNode(t)
       Kit.hide_off_screen(NL.ORB, idx)
     end
   end
-  Kit.art_quad(L_TAG, s, role, x + (left + bd.rank_centre) * k, py, bd.rank_size * k, bd.rank_size * k)
+  Kit.art_quad(L_TAG, ms, role, x + (left + bd.rank_centre) * k, py, bd.rank_size * k, bd.rank_size * k)
 end
 
 -- One road of the overlay form: its band (`rgb`) from (ax, ay) to (bx, by), `thick` px across, turned along it.
@@ -1386,7 +1411,7 @@ local LIST = {CX = 960, TOP = 380, ROW = 86, W = 1040, H = 74, ROWS = 7, CREST =
 local LIST_TINT = {FOCUS = {1, 1, 1}, DONE = {0.62, 0.85, 0.66}, PLAIN = {0.72, 0.74, 0.82}}   -- the focused row the brightest
 
 local function ListRows()
-  return math.min(LIST.ROWS, N.TITLE, N.TILE)
+  return math.min(LIST.ROWS, N.TITLE, N.TILE, N.MATCH)   -- a row: plate and crest (tile pools), rank badge (tag)
 end
 
 -- Returns the crest of a chain in the list.
@@ -1457,11 +1482,13 @@ end
 
 local function DrawList()
   Kit.begin()
-  pos, slot_of = {}, {}
+  pos, slot_of, mslot_of = {}, {}, {}
   DrawBackground()
   for s = 0, N.TILE - 1 do
     Kit.hide_off_screen(L_TILE, s)
     Kit.hide_off_screen(L_EMB, s)
+  end
+  for s = 0, N.MATCH - 1 do
     Kit.hide_off_screen(L_TAG, s)
   end
   for i = 0, N.LINE - 1 do
@@ -1592,10 +1619,12 @@ DrawAll = function()
   for s = 0, N.TILE - 1 do
     Kit.hide_off_screen(L_TILE, s)
     Kit.hide_off_screen(L_EMB, s)
+    Kit.hide_off_screen(NL.PSIDE, s)
+    Kit.hide_off_screen(NL.PTOP, s)
+  end
+  for s = 0, N.MATCH - 1 do
     Kit.hide_off_screen(L_TAG, s)
-    for _, l in ipairs({NL.PSIDE, NL.PTOP, NL.PILL}) do
-      Kit.hide_off_screen(l, s)
-    end
+    Kit.hide_off_screen(NL.PILL, s)
   end
   for i = 0, N.ORB - 1 do
     Kit.hide_off_screen(NL.ORB, i)
@@ -1983,7 +2012,7 @@ function OnInit()
     VRFW.param.clear(KEY_HUB)
   end
   if VRFW.chain == nil then
-    Log("error", "VRFW.chain missing (the menu part's lua\\_all\\30_chain.lua did not run in this VM)")
+    Log("error", "VRFW.chain missing (the menu part's lua\\_all\\030_chain.lua did not run in this VM)")
   else
     B = VRFW.chain.board(i)
     if hub_slot ~= nil and VRFW.chain.hub ~= nil then
@@ -2061,7 +2090,63 @@ local function DropEngineZone(layer, idx)
   pcall(funcLuaMenuCommand, C.HOVER_FOCUS, layer, idx, false)
 end
 
+-- The pool instances the boards of this opening use: tiles, match tiles, roads, lines, orbs. Tiles: the largest board's
+-- tiles; match tiles: its most matches (each draws a rank badge, a pill and orbs); a hub's list rows take one of each.
+-- Links are roads in the overlay form with board pieces (DrawRoads), else lines (DrawLinks: one each, a link to another
+-- page one bar); orbs: `orbs` per match tile with board pieces (DrawNode), none otherwise.
+local function PoolsUsed()
+  local boards = HUB or {B}
+  local rows = HUB ~= nil and LIST.ROWS or 0
+  local tiles, matches, links = rows, rows, 0
+  for _, b in ipairs(boards) do
+    local n, m = 0, 0
+    for a, tile in ipairs(b.tiles) do
+      if tile.kind == "match" then
+        m = m + 1
+      end
+      for _, j in ipairs(tile.links) do
+        if a < j then
+          n = n + 1
+        end
+      end
+    end
+    tiles, matches, links = math.max(tiles, #b.tiles), math.max(matches, m), math.max(links, n)
+  end
+  local look = HUB == nil and OVERLAY.on ~= nil and OVERLAY.on.look or nil
+  if look ~= nil then
+    return tiles, matches, links, 0, matches * look.orbs
+  end
+  return tiles, matches, 0, links, 0
+end
+
+-- Sizes the pools: the instances the boards of this opening use (PoolsUsed), at most what the menu declaration created
+-- (read back). Only those are opened (OpenOwnLayers). The declaration itself stays within the engine's layer instance
+-- stop (chain_board.toml: past it the anchor row never opens, nothing is drawn and every input is swallowed; owner logs
+-- 2026-12-01 18:55 and 2026-12-02 02:17, ie2_rika).
+local function ReadPools()
+  local function created(layer)
+    local n = funcLuaMenuCommand(C.LAYER_NUM, layer)
+    if type(n) ~= "number" then
+      Log("pool", layer, "no instance count: nothing of this layer is drawn")
+      return 0
+    end
+    return n
+  end
+  local tiles, matches, roads, lines, orbs = 0, 0, 0, 0, 0
+  if B ~= nil then
+    tiles, matches, roads, lines, orbs = PoolsUsed()
+  end
+  N.TILE = math.min(tiles, created(L_TILE), created(L_EMB), created(NL.PSIDE), created(NL.PTOP))
+  N.MATCH = math.min(matches, created(L_TAG), created(NL.PILL))
+  N.ROAD = math.min(roads, created(NL.RSIDE), created(NL.RTOP))
+  N.LINE = math.min(lines, created(L_LINE))
+  N.ORB = math.min(orbs, created(NL.ORB))
+  Log("pools opened: tiles", N.TILE, "of", tiles, "matches", N.MATCH, "of", matches, "roads", N.ROAD, "of", roads,
+    "lines", N.LINE, "of", lines, "orbs", N.ORB, "of", orbs)
+end
+
 local function OpenOwnLayers()
+  ReadPools()
   for i = 0, N.BG - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, L_BG, i)
   end
@@ -2072,10 +2157,16 @@ local function OpenOwnLayers()
     funcLuaMenuCommand(C.OPEN_LAYER, L_TILE, i)
     DropEngineZone(L_TILE, i)
     funcLuaMenuCommand(C.OPEN_LAYER, L_EMB, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.PSIDE, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.PTOP, i)
+  end
+  for i = 0, N.MATCH - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, L_TAG, i)
-    for _, l in ipairs({NL.RSIDE, NL.RTOP, NL.PSIDE, NL.PTOP, NL.PILL}) do
-      funcLuaMenuCommand(C.OPEN_LAYER, l, i)
-    end
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.PILL, i)
+  end
+  for i = 0, N.ROAD - 1 do
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.RSIDE, i)
+    funcLuaMenuCommand(C.OPEN_LAYER, NL.RTOP, i)
   end
   for i = 0, N.ORB - 1 do
     funcLuaMenuCommand(C.OPEN_LAYER, NL.ORB, i)

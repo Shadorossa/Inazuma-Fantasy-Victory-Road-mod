@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023240"  # Spike Gleeson
 birthday = { month = 2, day = 6 }
-moves = [
-  { move = 0x4E9A9232, level = 8 },                         # Spinning Cut
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0xB5B7108F, level = 37 },                        # Shadow Stitch
-]
+
+[edit.moves]
+whd00130 = 8  # Spinning Cut
+whd00160 = 18  # Doppelganger
+who00290 = 30  # Aurora Dribble
+whd00090 = 37  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x173B091A  # DF/MF · forest
+id = "c02023240"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 212, technique = 227, pressure = 184, physical = 228, intelligence = 267, agility = 186, freedom = 247 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sombra da nevasca[C]\\nAo ganhar com uma supertéc
 description.ja = "[CPASSIVE01]吹雪の影[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]暴风雪之影[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]暴風雪之影[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023240"
+head = "_face/02_IE2/c02023240/c02023240.g4tx"
+hair = "#C5C8CD"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

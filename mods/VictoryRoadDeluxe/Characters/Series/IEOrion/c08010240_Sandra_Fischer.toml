@@ -1,65 +1,50 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08010240"  # Sandra Fischer
 birthday = { month = 6, day = 1 }
 
 [[edit.cards]]
-id = 0xE65E836A  # GK/DF · wind
-moves = [
-    { move = 0x2A96D6AA, level = 13 },                      # Maelstrom the Hand
-    { move = 0x338DE7EB, level = 20 },                      # Mermaid's Veil
-    { move = 0x1B246046, level = 30 },                      # Majin the Wave
-    { move = 0x46FA651E, level = 38 },                      # Water Veil
-  ]
+id = "c08010240"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 211, technique = 186, pressure = 186, physical = 215, intelligence = 198, agility = 227, freedom = 259 }
 cells = { rogue_rarity = 4 }
 
-[[edit.cards]]
-id = 0x712E0C7C  # special card, list of card 0xE65E836A
-moves = [
-    { move = 0x2A96D6AA, level = 13 },                      # Maelstrom the Hand
-    { move = 0x338DE7EB, level = 20 },                      # Mermaid's Veil
-    { move = 0x1B246046, level = 30 },                      # Majin the Wave
-    { move = 0x46FA651E, level = 38 },                      # Water Veil
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk01620 = 30  # Majin the Wave
+who00470 = 38  # Water Veil
 
 [[edit.cards]]
-id = 0x58E6B88E  # special card, list of card 0xE65E836A
-moves = [
-    { move = 0x2A96D6AA, level = 13 },                      # Maelstrom the Hand
-    { move = 0x338DE7EB, level = 20 },                      # Mermaid's Veil
-    { move = 0x1B246046, level = 30 },                      # Majin the Wave
-    { move = 0x46FA651E, level = 38 },                      # Water Veil
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010240@hero6"  # special card, list of card 0xE65E836A
+
+[edit.cards.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk01620 = 30  # Majin the Wave
+who00470 = 38  # Water Veil
 
 [[edit.cards]]
-id = 0x6ACA67D7  # special card, list of card 0xE65E836A
-moves = [
-    { move = 0x2A96D6AA, level = 13 },                      # Maelstrom the Hand
-    { move = 0x338DE7EB, level = 20 },                      # Mermaid's Veil
-    { move = 0x1B246046, level = 30 },                      # Majin the Wave
-    { move = 0x46FA651E, level = 38 },                      # Water Veil
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010240@hero5"  # special card, list of card 0xE65E836A
+
+[edit.cards.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk01620 = 30  # Majin the Wave
+who00470 = 38  # Water Veil
+
+[[edit.cards]]
+id = "c08010240@fabled"  # special card, list of card 0xE65E836A
+
+[edit.cards.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk01620 = 30  # Majin the Wave
+who00470 = 38  # Water Veil
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -110,3 +95,15 @@ description.pt = "[CPASSIVE01]Voz da defesa[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]守備の声[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防线之声[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防線之聲[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08010240"
+head = "_face/08_ORION/c08010240/c08010240.g4tx"
+hair = "#4A6367"
+face = "#FFDECD"
+iris = "#2C3862"
+skin = "#FFDECD"

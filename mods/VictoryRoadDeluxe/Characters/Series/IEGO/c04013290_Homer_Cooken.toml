@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013290"  # Homer Cooken
-moves = [
-  { move = 0x98E76F75, level = 21 },                        # Rapid Fire
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0x14D1ED15, level = 30 },                        # Jumping Jack
-  { move = 0xD16D3B59, level = 57 },                        # Supermassive Shot
-]
+id = "homer_cooken"  # Homer Cooken
+
+[edit.moves]
+whs02470 = 21  # Rapid Fire
+whs01510 = 22  # Bouncing Bomb
+whs01490 = 30  # Jumping Jack
+whs02100 = 57  # Supermassive Shot
 
 [[edit.cards]]
-id = 0x86E538BD  # FW/MF · mountain
+id = "c04013290"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 257, technique = 181, pressure = 182, physical = 126, intelligence = 192, agility = 247, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013290"
+head = "_face/04_GO1/c04013290/c04013290.g4tx"
+hair = "#9D736A"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

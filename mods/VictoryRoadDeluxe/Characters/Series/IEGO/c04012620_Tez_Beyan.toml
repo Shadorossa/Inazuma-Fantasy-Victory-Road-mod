@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012620"  # Tez Beyan
-moves = [
-  { move = 0x9B916289, level = 1 },                         # Jurassic Jaws
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x20D01E43, level = 23 },                        # Hey Presto
-  { move = 0x82788A5A, level = 46 },                        # Straight Counter
-]
+id = "tez_beyan"  # Tez Beyan
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01610 = 4  # Sonic Shot
+who00730 = 23  # Hey Presto
+whs02660 = 46  # Straight Counter
 
 [[edit.cards]]
-id = 0xDAA42ECF  # FW/MF · mountain
+id = "c04012620"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 227, technique = 208, pressure = 166, physical = 259, intelligence = 151, agility = 200, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012620"
+head = "_face/04_GO1/c04012620/c04012620.g4tx"
+hair = "#C0AC7C"
+face = "#F8C89A"
+iris = "#BFEBEA"
+skin = "#F8C89A"

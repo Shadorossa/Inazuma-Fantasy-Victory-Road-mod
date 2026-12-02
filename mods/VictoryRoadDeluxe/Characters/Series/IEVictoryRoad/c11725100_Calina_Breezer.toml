@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725100"  # Calina Breezer
-moves = [
-  { move = 0xBA221C40, level = 16 },                        # Dragon's Tail
-  { move = 0x2AF65736, level = 20 },                        # Bamboo Pattern
-  { move = 0xDD0BA694, level = 30 },                        # Okehazama Ravine
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "calina_breezer"  # Calina Breezer
+
+[edit.moves]
+whs01750 = 16  # Dragon's Tail
+whd00170 = 20  # Bamboo Pattern
+whd01100 = 30  # Okehazama Ravine
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xB43D0720  # DF/GK · mountain
+id = "c11725100"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Caixa de areia[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]砂場[C]\\nピッチ上の[CPASSIVE01]陸上部[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]沙坑[C]\\n场上每有1名[CPASSIVE01]田径社[C]的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]沙坑[C]\\n場上每有1名[CPASSIVE01]田徑社[C]的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725100"
+head = "_face/11_VICTORY/c11725100/c11725100.g4tx"
+hair = "#B0899C"
+face = "#FEDACA"
+iris = "#55455F"
+skin = "#FFDACA"

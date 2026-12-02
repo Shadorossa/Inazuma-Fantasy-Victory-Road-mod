@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230060"  # Norah Queensby
-moves = [
-  { move = 0x2B8C597E, level = 1 },                         # Fugue Wave
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0xE29933EC, level = 20 },                        # Dimensional Deluge
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "norah_queensby"  # Norah Queensby
+
+[edit.moves]
+who00830 = 1  # Fugue Wave
+whd00050 = 13  # Quick Draw
+whs02020 = 20  # Dimensional Deluge
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xB9D682A0  # MF/DF · forest
+id = "c11230060"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Respirar Juntas Antes do Apito[C]\\nNo início de 
 description.ja = "[CPASSIVE01]笛の前に、ひとつの呼吸で[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]哨声前一同呼吸[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]哨聲前一同呼吸[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230060"
+head = "_face/11_VICTORY/c11230060/c11230060.g4tx"
+hair = "#B8C8BB"
+face = "#FCD3B5"
+iris = "#878465"
+skin = "#FCD3B5"

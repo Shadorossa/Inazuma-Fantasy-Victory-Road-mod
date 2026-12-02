@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729040"  # Divar Deepwell
-moves = [
-  { move = 0x65B7C1F1, level = 13 },                        # Sumo Stomp
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "divar_deepwell"  # Divar Deepwell
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+who00840 = 20  # Rising Dragon
+whd00170 = 30  # Bamboo Pattern
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x9B4517AB  # MF/DF · mountain
+id = "c11729040"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Afundamento[C]\\nCom um aliado de [CPASSIVE01]Club
 description.ja = "[CPASSIVE01]沈没[C]\\n[CPASSIVE01]水球部[C]の味方がピッチにいる間：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]沉没[C]\\n场上有[CPASSIVE01]水球社[C]的队友时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]沉沒[C]\\n場上有[CPASSIVE01]水球社[C]的隊友時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729040"
+head = "_face/11_VICTORY/c11729040/c11729040.g4tx"
+hair = "#49D9BE"
+face = "#70575B"
+iris = "#526D74"
+skin = "#70575B"

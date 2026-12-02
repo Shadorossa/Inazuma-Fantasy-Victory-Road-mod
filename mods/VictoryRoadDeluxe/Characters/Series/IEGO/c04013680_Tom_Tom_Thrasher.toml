@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013680"  # Tom-Tom Thrasher
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0xA9E3374B, level = 22 },                        # Cyclone Sprint
-  { move = 0x0E8FA384, level = 33 },                        # Warsaw
-]
+id = "tom_tom_thrasher"  # Tom-Tom Thrasher
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd00850 = 22  # Jumbo Sandwich
+whd00780 = 22  # Cyclone Sprint
+whd01290 = 33  # Warsaw
 
 [[edit.cards]]
-id = 0x98F7A120  # DF/MF · fire
+id = "c04013680"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013680"
+head = "_face/04_GO1/c04013680/c04013680.g4tx"
+hair = "#A5234B"
+face = "#FFE7B8"
+iris = "#57463C"
+skin = "#FFE7B8"

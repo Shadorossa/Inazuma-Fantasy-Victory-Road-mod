@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724030"  # Javor Bonnaire
-moves = [
-  { move = 0x2B343D01, level = 20 },                        # Cyclone
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "javor_bonnaire"  # Javor Bonnaire
+
+[edit.moves]
+whd00070 = 20  # Cyclone
+whd00390 = 30  # Double Cyclone
+who01060 = 30  # Easy Breezy Kid
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x266E59B1  # DF/MF · wind
+id = "c11724030"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remoinho do court[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]コートの旋風[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]球场旋风[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]球場旋風[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724030"
+head = "_face/11_VICTORY/c11724030/c11724030.g4tx"
+hair = "#2A478B"
+face = "#FEE0D6"
+iris = "#20225A"
+skin = "#FEE0D6"

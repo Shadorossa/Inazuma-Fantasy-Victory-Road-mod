@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040060"  # Hulan Nazarova
-moves = [
-  { move = 0x1162A8AF, level = 13 },                        # Bewilder Blast
-  { move = 0xC0A013E6, level = 20 },                        # Liar Shot
-  { move = 0xC2E6ADBF, level = 30 },                        # Log Roll
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "hulan_nazarova"  # Hulan Nazarova
+
+[edit.moves]
+who00510 = 13  # Bewilder Blast
+who00580 = 20  # Liar Shot
+who00680 = 30  # Log Roll
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0x1F0CBAF6  # MF/DF · mountain
+id = "c08040060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ritmo constante[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]揺るがぬリズム[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]持续节奏[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]持續節奏[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040060"
+head = "_face/08_ORION/c08040060/c08040060.g4tx"
+hair = "#5A534E"
+face = "#FFCAA3"
+iris = "#DA784B"
+skin = "#FFCAA3"

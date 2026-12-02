@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031660"  # Angelo Gabrini
-moves = [
-  { move = 0x61FB16FD, level = 1 },                         # Divine Arrows
-  { move = 0xB633C4E1, level = 1 },                         # Photon Crash
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x0D368F6B, level = 60 },                        # Heaven's Time
-]
+id = "angelo_gabrini"  # Angelo Gabrini
+
+[edit.moves]
+whs00310 = 1  # Divine Arrows
+whd00290 = 1  # Photon Crash
+whd00810 = 30  # Pancake Defence
+who00200 = 60  # Heaven's Time
 
 [[edit.cards]]
-id = 0x131A29CB  # MF/DF · wind
+id = "c03031660"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Anjo da espinha[C]\\nPor cada colega «Divino» em
 description.ja = "[CPASSIVE01]背骨の天使[C]\\nピッチ上の「神」の味方1人につき：\\n獲得テンション[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]脊梁之天使[C]\\n场上每有1名「神圣」的队友：获得的气势[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]脊梁之天使[C]\\n場上每有1名「神聖」的隊友：獲得的氣勢[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031660"
+head = "_face/03_IE3/c03031660/c03031660.g4tx"
+hair = "#EBB95E"
+face = "#F6E5CB"
+iris = "#5E9FA3"
+skin = "#F6E5CB"

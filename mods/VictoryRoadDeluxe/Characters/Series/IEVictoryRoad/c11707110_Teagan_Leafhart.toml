@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707110"  # Teagan Leafhart
-moves = [
-  { move = 0xA8E0F6C2, level = 13 },                        # Kung Fu Header
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "teagan_leafhart"  # Teagan Leafhart
+
+[edit.moves]
+whs00290 = 13  # Kung Fu Header
+whd00060 = 20  # Spider Web
+whd00900 = 30  # Mystic Mist
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x7DEFAD8A  # DF/FW · forest
+id = "c11707110"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Outono[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]秋の霧[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]秋雾[C]\\n场上每有1名林属性的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]秋霧[C]\\n場上每有1名林屬性的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707110"
+head = "_face/11_VICTORY/c11707110/c11707110.g4tx"
+hair = "#E29140"
+face = "#F1B787"
+iris = "#4B3F27"
+skin = "#F1B787"

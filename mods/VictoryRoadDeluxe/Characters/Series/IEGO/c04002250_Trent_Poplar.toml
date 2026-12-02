@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002250"  # Trent Poplar
-moves = [
-  { move = 0x414BA9BD, level = 1 },                         # Pincer Pinch
-  { move = 0xD1E62D0A, level = 24 },                        # Mushroom Hop
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0x7DAF3139, level = 59 },                        # Emperor Penguin No. 2
-]
+id = "trent_poplar"  # Trent Poplar
+
+[edit.moves]
+whd00830 = 1  # Pincer Pinch
+who01240 = 24  # Mushroom Hop
+who00680 = 27  # Log Roll
+whs00400 = 59  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0xAF8C3964  # DF/MF · forest
+id = "c04002250"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Álamo resistente[C]\\nSe estiver a perder: físic
 description.ja = "[CPASSIVE01]しぶといポプラ[C]\\nビハインド中：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]坚韧白杨[C]\\n落后时：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]堅韌白楊[C]\\n落後時：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002250"
+head = "_face/04_GO1/c04002250/c04002250.g4tx"
+hair = "#A08201"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

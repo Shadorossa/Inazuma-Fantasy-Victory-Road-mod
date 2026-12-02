@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031460"  # Steve Woodmark
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x6ADE9E01, level = 10 },                        # Illusory Ball
-  { move = 0x4890FB67, level = 35 },                        # Twin Boost
-  { move = 0x3A4FFB6C, level = 55 },                        # The Ikaros
-]
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00040 = 10  # Illusory Ball
+whs00020 = 35  # Twin Boost
+who00520 = 55  # The Ikaros
 
 [[edit.cards]]
-id = 0x109EFDA5  # MF/DF · fire
+id = "c03031460"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 228, technique = 221, pressure = 182, physical = 232, intelligence = 203, agility = 203, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça de campeão[C]\\nNo primeiro terço de cad
 description.ja = "[CPASSIVE01]王者の頭脳[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]冠军头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031460"
+head = "_face/03_IE3/c03031460/c03031460.g4tx"
+hair = "#5D4135"
+face = "#C8986A"
+iris = "#2C1A10"
+skin = "#C8986A"

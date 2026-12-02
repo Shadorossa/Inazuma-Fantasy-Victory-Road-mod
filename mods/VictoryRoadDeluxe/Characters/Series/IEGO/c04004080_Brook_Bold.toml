@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004080"  # Brook Bold
-moves = [
-  { move = 0xB0BC314A, level = 15 },                        # Spin Meister
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x87BC8A8C, level = 43 },                        # Hydro Flow
-  { move = 0xD9BB22A7, level = 61 },                        # Air Ride
-]
+id = "brook_bold"  # Brook Bold
+
+[edit.moves]
+whs01950 = 15  # Spin Meister
+whs01640 = 30  # Flying Fish
+who01220 = 43  # Hydro Flow
+who00590 = 61  # Air Ride
 
 [[edit.cards]]
-id = 0x3CCDCC9B  # MF/FW · wind
+id = "c04004080"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 274, technique = 184, pressure = 224, physical = 205, intelligence = 266, agility = 153, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nVelocidade de movimento [CPASSIV
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004080"
+head = "_face/04_GO1/c04004080/c04004080.g4tx"
+hair = "#ECEBA8"
+face = "#F1B67C"
+iris = "#404A88"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037160"  # Genghis Cohen
-moves = [
-  { move = 0x592A96B4, level = 24 },                        # Afterimage
-  { move = 0x2B343D01, level = 28 },                        # Cyclone
-  { move = 0xC19E2AEE, level = 47 },                        # Pegasus Shot
-  { move = 0x41F3CDC2, level = 55 },                        # Scorching Tackle
-]
+id = "genghis_cohen"  # Genghis Cohen
+
+[edit.moves]
+who00160 = 24  # Afterimage
+whd00070 = 28  # Cyclone
+whs01200 = 47  # Pegasus Shot
+who00070 = 55  # Scorching Tackle
 
 [[edit.cards]]
-id = 0x333E6092  # MF/DF · forest
+id = "c03037160"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 251, technique = 261, pressure = 176, physical = 182, intelligence = 220, agility = 171, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Visão da serapilheira[C]\\nCusto de tensão [CPAS
 description.ja = "[CPASSIVE01]落ち葉の先見[C]\\n林属性の味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]落叶之视野[C]\\n所有林属性的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]落葉之視野[C]\\n所有林屬性的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037160"
+head = "_face/03_IE3/c03037160/c03037160.g4tx"
+hair = "#494930"
+face = "#B47641"
+iris = "#7BBF85"
+skin = "#B47641"

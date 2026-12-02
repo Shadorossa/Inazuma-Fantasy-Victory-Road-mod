@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038220"  # Ben Feuer
-moves = [
-  { move = 0x5643C944, level = 19 },                        # Killer Slide
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0x09BBF3D9, level = 43 },                        # Dark Whirlwind
-  { move = 0x79E3E635, level = 48 },                        # Racing Flame
-]
+id = "ben_feuer"  # Ben Feuer
+
+[edit.moves]
+whd00020 = 19  # Killer Slide
+who00160 = 30  # Afterimage
+who00400 = 43  # Dark Whirlwind
+whd00610 = 48  # Racing Flame
 
 [[edit.cards]]
-id = 0x0D770B99  # MF/DF · fire
+id = "c03038220"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 225, technique = 184, pressure = 220, physical = 171, intelligence = 196, agility = 212, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sequência do fogo[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]炎の快進撃[C]\\nピッチ上の火属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰之势头[C]\\n场上每有1名火属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰之勢頭[C]\\n場上每有1名火屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038220"
+head = "_face/03_IE3/c03038220/c03038220.g4tx"
+hair = "#7A758F"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

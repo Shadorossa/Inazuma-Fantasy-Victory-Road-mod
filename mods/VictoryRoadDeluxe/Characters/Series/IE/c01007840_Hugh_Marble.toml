@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007840"  # Hugh Marble
-moves = [
-  { move = 0x4F58F805, level = 7 },                         # Coil Turn
-  { move = 0x4E9A9232, level = 15 },                        # Spinning Cut
-  { move = 0x1A868BED, level = 31 },                        # Clone Defence
-  { move = 0x17A96A44, level = 50 },                        # Clone Faker
-]
+id = "hugh_marble"  # Hugh Marble
+
+[edit.moves]
+whd00030 = 7  # Coil Turn
+whd00130 = 15  # Spinning Cut
+whd00250 = 31  # Clone Defence
+who00010 = 50  # Clone Faker
 
 [[edit.cards]]
-id = 0xDEE65266  # DF/MF · mountain
+id = "c01007840"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 186, technique = 165, pressure = 181, physical = 240, intelligence = 197, agility = 185, freedom = 375 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Força tenaz[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]粘り強い力[C]\\nピッチ上の「野獣」の味方1人につき：\\nその全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]顽强力量[C]\\n场上每有1名「野兽」的队友：其中每人的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]頑強力量[C]\\n場上每有1名「野獸」的隊友：其中每人的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007840"
+head = "_face/01_IE1/c01007840/c01007840.g4tx"
+hair = "#605168"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

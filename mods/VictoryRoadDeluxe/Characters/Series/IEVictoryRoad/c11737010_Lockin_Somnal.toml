@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737010"  # Lockin Somnal
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x4E5B398C, level = 20 },                        # Acrobat Bomber
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "lockin_somnal"  # Lockin Somnal
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whs00520 = 20  # Acrobat Bomber
+whs01690 = 38  # Dark Energy Star
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x3B8DBD6D  # FW/MF · forest
+id = "c11737010"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estrela Sombria[C]\\nQuando um colega «Cérebro»
 description.ja = "[CPASSIVE01]ダークスター[C]\\n「頭脳派」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]暗星[C]\\n「智将」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]暗星[C]\\n「智將」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737010"
+head = "_face/11_VICTORY/c11737010/c11737010.g4tx"
+hair = "#393939"
+face = "#FECBB8"
+iris = "#3C695D"
+skin = "#FECBB8"

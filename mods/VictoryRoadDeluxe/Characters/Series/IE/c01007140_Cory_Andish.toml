@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007140"  # Cory Andish
-moves = [
-  { move = 0x06130797, level = 10 },                        # Rolling Kick
-  { move = 0x011AAF4B, level = 19 },                        # Gyro Head
-  { move = 0x79E3E635, level = 24 },                        # Racing Flame
-  { move = 0x232D05EC, level = 46 },                        # Tiger Drive
-]
+id = "cory_andish"  # Cory Andish
+
+[edit.moves]
+whs00150 = 10  # Rolling Kick
+whs00550 = 19  # Gyro Head
+whd00610 = 24  # Racing Flame
+whs00960 = 46  # Tiger Drive
 
 [[edit.cards]]
-id = 0xD13769E9  # FW/DF · forest
+id = "c01007140"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Presa faminta[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]飢えた牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]饥渴獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飢渴獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007140"
+head = "_face/01_IE1/c01007140/c01007140.g4tx"
+hair = "#647B6E"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

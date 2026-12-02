@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002940"  # Xeno Eris
-moves = [
-  { move = 0xA3392D01, level = 18 },                        # Rainbow Bubble Burst
-  { move = 0x0DCADC54, level = 26 },                        # Emperor Penguin 7
-  { move = 0xF88DC090, level = 37 },                        # Z Slash
-  { move = 0x737DCB3F, level = 54 },                        # Pancake Defence
-]
+id = "xeno_eris"  # Xeno Eris
+
+[edit.moves]
+whs01740 = 18  # Rainbow Bubble Burst
+whs01480 = 26  # Emperor Penguin 7
+who01170 = 37  # Z Slash
+whd00810 = 54  # Pancake Defence
 
 [[edit.cards]]
-id = 0xBAC2E7C4  # MF/DF · forest
+id = "c04002940"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Éris e discórdia[C]\\nQuando um adversário come
 description.ja = "[CPASSIVE01]エリスと不和[C]\\n相手のファウル時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]厄里斯与纷争[C]\\n对手犯规时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]厄里斯與紛爭[C]\\n對手犯規時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002940"
+head = "_face/04_GO1/c04002940/c04002940.g4tx"
+hair = "#A5A196"
+face = "#F1B67C"
+iris = "#020001"
+skin = "#F1B67A"

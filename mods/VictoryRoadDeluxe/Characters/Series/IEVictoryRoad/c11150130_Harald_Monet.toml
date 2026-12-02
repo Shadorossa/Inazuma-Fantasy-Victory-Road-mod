@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150130"  # Harald Monet
-moves = [
-  { move = 0x7DD6FEF8, level = 13 },                        # Athena's Anthem
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0xC16279D1, level = 30 },                        # Field of Force
-  { move = 0x0885CAD1, level = 38 },                        # Prime Legend
-]
+id = "harald_monet"  # Harald Monet
+
+[edit.moves]
+who00850 = 13  # Athena's Anthem
+who00290 = 20  # Aurora Dribble
+who00480 = 30  # Field of Force
+whs01380 = 38  # Prime Legend
 
 [[edit.cards]]
-id = 0xCCB79BDC  # MF/FW · forest
+id = "c11150130"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 246, technique = 281, pressure = 200, physical = 197, intelligence = 246, agility = 173, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olho tático[C]\\nInteligência [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]戦術眼[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]战术之眼[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]戰術之眼[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150130"
+head = "_face/11_VICTORY/c11150130/c11150130.g4tx"
+hair = "#D6C6E3"
+face = "#FFDCC9"
+iris = "#3F1138"
+skin = "#FFDCC9"

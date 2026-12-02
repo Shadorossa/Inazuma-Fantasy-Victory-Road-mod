@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026410"  # Minnie Stratio
-moves = [
-  { move = 0xC13F00CC, level = 1 },                         # Flower Power
-  { move = 0xBFCC20E7, level = 16 },                        # Wood Chopper
-  { move = 0xD9E65BBA, level = 16 },                        # Aurora Curtain
-  { move = 0xC4701649, level = 55 },                        # Ice Block
-]
+id = "minnie_stratio"  # Minnie Stratio
+
+[edit.moves]
+whk00360 = 1  # Flower Power
+whk00130 = 16  # Wood Chopper
+whk00270 = 16  # Aurora Curtain
+whk00460 = 55  # Ice Block
 
 [[edit.cards]]
-id = 0x591F71DF  # GK/MF · mountain
+id = "c02026410"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 205, technique = 166, pressure = 197, physical = 252, intelligence = 198, agility = 240, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexo de granito[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]花崗岩の反射[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]花岗岩反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]花崗岩反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026410"
+head = "_face/02_IE2/c02026410/c02026410.g4tx"
+hair = "#3D6A81"
+face = "#F8C89A"
+iris = "#789143"
+skin = "#F8C89A"

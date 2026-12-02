@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014260"  # Silvio Di Fence
-moves = [
-  { move = 0xC4D13C6B, level = 3 },                         # Katana Kick
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x0CF4E55C, level = 27 },                        # Double Touch
-  { move = 0x8A52C09B, level = 46 },                        # Doomsword Slash
-]
+id = "silvio_di_fence"  # Silvio Di Fence
+
+[edit.moves]
+whs01500 = 3  # Katana Kick
+whs01610 = 4  # Sonic Shot
+who00300 = 27  # Double Touch
+whs01470 = 46  # Doomsword Slash
 
 [[edit.cards]]
-id = 0x9CAA1CCB  # FW/MF · fire
+id = "c04014260"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 235, technique = 204, pressure = 209, physical = 204, intelligence = 193, agility = 165, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalizador de Fogo[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]火のストライカー[C]\\n火属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火之射手[C]\\n所有火属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火之射手[C]\\n所有火屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014260"
+head = "_face/04_GO1/c04014260/c04014260.g4tx"
+hair = "#873B3B"
+face = "#F1B67C"
+iris = "#434748"
+skin = "#F1B67C"

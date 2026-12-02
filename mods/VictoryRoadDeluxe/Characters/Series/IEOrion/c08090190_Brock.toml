@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090190"  # Brock
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x2E7B2B84, level = 30 },                        # Thief's Eye
-  { move = 0x01DB04F5, level = 38 },                        # Defence Scan
-]
+id = "brock"  # Brock
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00750 = 20  # Frosticle
+whd00770 = 30  # Thief's Eye
+whd00140 = 38  # Defence Scan
 
 [[edit.cards]]
-id = 0x61C608BF  # DF/GK · forest
+id = "c08090190"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olho de ladrão[C]\\nPor cada adversário «Veloci
 description.ja = "[CPASSIVE01]盗賊の目[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]盗贼之眼[C]\\n场上每有1名「速度型」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]盜賊之眼[C]\\n場上每有1名「速度型」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090190"
+head = "_face/08_ORION/c08090190/c08090190.g4tx"
+hair = "#796C4C"
+face = "#FEDAB8"
+iris = "#000000"
+skin = "#FEDAB8"

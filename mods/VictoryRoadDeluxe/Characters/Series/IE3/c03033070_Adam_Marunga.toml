@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033070"  # Adam Marunga
-moves = [
-  { move = 0xC0A013E6, level = 6 },                         # Liar Shot
-  { move = 0x087999EE, level = 26 },                        # Heel Drop
-  { move = 0x21127474, level = 37 },                        # Ultra Moon
-  { move = 0x2354CA2D, level = 52 },                        # Wind God's Dance
-]
+id = "adam_marunga"  # Adam Marunga
+
+[edit.moves]
+who00580 = 6  # Liar Shot
+who00500 = 26  # Heel Drop
+who00630 = 37  # Ultra Moon
+who00530 = 52  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xA485ACB3  # MF/DF · wind
+id = "c03033070"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 221, technique = 217, pressure = 198, physical = 192, intelligence = 215, agility = 219, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lua sobre a savana[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]サバンナの月[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]草原之月[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]草原之月[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033070"
+head = "_face/03_IE3/c03033070/c03033070.g4tx"
+hair = "#74365B"
+face = "#AC8C75"
+iris = "#7C7343"
+skin = "#AC8C75"

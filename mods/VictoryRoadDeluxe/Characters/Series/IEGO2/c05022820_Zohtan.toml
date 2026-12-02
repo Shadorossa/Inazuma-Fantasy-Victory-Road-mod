@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022820"  # Zohtan
-moves = [
-  { move = 0x62BE692D, level = 3 },                         # Whirlwind Force
-  { move = 0x530CDFC1, level = 17 },                        # Mystifying Mist
-  { move = 0xF94FAAA7, level = 30 },                        # Decoy Deploy
-  { move = 0x0E0A3F7A, level = 53 },                        # Spatial Portal
-]
+id = "zohtan"  # Zohtan
+
+[edit.moves]
+whd00500 = 3  # Whirlwind Force
+whd00720 = 17  # Mystifying Mist
+who01070 = 30  # Decoy Deploy
+whd00840 = 53  # Spatial Portal
 
 [[edit.cards]]
-id = 0x31ED72A1  # DF/MF · mountain
+id = "c05022820"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Portal de rocha[C]\\nQuando um colega «Muralha» 
 description.ja = "[CPASSIVE01]岩の門[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石之门[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石之門[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022820"
+head = "_face/05_GO2/c05022820/c05022820.g4tx"
+hair = "#899C96"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

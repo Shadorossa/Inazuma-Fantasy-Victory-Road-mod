@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025460"  # Junior Gambit
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0xC66BD10D, level = 21 },                        # Zigzag Spark
-  { move = 0x7EEA4EE9, level = 25 },                        # Blade Attack
-  { move = 0xB5B7108F, level = 33 },                        # Shadow Stitch
-]
+id = "junior_gambit"  # Junior Gambit
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00080 = 21  # Zigzag Spark
+whd00210 = 25  # Blade Attack
+whd00090 = 33  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x04EB48F6  # MF/DF · wind
+id = "c02025460"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 254, technique = 252, pressure = 188, physical = 184, intelligence = 220, agility = 184, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engrenagem de turbilhão[C]\\nPor cada colega de V
 description.ja = "[CPASSIVE01]つむじ風の歯車[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]旋风齿轮[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]旋風齒輪[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025460"
+head = "_face/02_IE2/c02025460/c02025460.g4tx"
+hair = "#506070"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010860"  # Ty Tanner
-moves = [
-  { move = 0x660EED1E, level = 7 },                         # Low Scythe Slice
-  { move = 0x24E5068E, level = 16 },                        # Fractal Repeller
-  { move = 0x2296A01A, level = 26 },                        # Southern Cross
-  { move = 0x52CEB5F6, level = 47 },                        # Iron Wall
-]
+id = "ty_tanner"  # Ty Tanner
+
+[edit.moves]
+who01190 = 7  # Low Scythe Slice
+whd00970 = 16  # Fractal Repeller
+who00430 = 26  # Southern Cross
+whd00620 = 47  # Iron Wall
 
 [[edit.cards]]
-id = 0x1E5F0E4A  # DF/MF · forest
+id = "c04010860"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 180, technique = 138, pressure = 197, physical = 271, intelligence = 208, agility = 174, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010860"
+head = "_face/04_GO1/c04010860/c04010860.g4tx"
+hair = "#7E8E88"
+face = "#88B4A5"
+iris = "#000000"
+skin = "#88B4A5"

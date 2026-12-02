@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013240"  # Toadie Fauna
-moves = [
-  { move = 0xCABBA212, level = 1 },                         # Menacing Glare
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0xC2E6ADBF, level = 26 },                        # Log Roll
-  { move = 0xA9E3374B, level = 40 },                        # Cyclone Sprint
-]
+id = "toadie_fauna"  # Toadie Fauna
+
+[edit.moves]
+who01150 = 1  # Menacing Glare
+who00700 = 12  # Grand Slam
+who00680 = 26  # Log Roll
+whd00780 = 40  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x334B46F0  # MF/DF · fire
+id = "c04013240"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 301, technique = 235, pressure = 130, physical = 184, intelligence = 196, agility = 140, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013240"
+head = "_face/04_GO1/c04013240/c04013240.g4tx"
+hair = "#485984"
+face = "#F8C89A"
+iris = "#8B3620"
+skin = "#F8C89A"

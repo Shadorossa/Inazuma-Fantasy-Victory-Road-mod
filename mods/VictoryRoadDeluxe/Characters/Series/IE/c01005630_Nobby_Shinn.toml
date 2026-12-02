@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005630"  # Nobby Shinn
-moves = [
-  { move = 0x1ECA5CE1, level = 18 },                        # Wrath Shot
-  { move = 0x592A96B4, level = 22 },                        # Afterimage
-  { move = 0x17A96A44, level = 39 },                        # Clone Faker
-  { move = 0x2D3E5454, level = 50 },                        # Clone Shot
-]
+id = "nobby_shinn"  # Nobby Shinn
+
+[edit.moves]
+whs00040 = 18  # Wrath Shot
+who00160 = 22  # Afterimage
+who00010 = 39  # Clone Faker
+whs00160 = 50  # Clone Shot
 
 [[edit.cards]]
-id = 0x31302120  # FW/MF · forest
+id = "c01005630"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 258, technique = 220, pressure = 147, physical = 192, intelligence = 161, agility = 163, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa fulminante[C]\\nPor cada colega «Goleador»
 description.ja = "[CPASSIVE01]電光の牙[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nその全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]迅雷獠牙[C]\\n场上每有1名「射手」的队友：\\n其中每人的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]迅雷獠牙[C]\\n場上每有1名「射手」的隊友：\\n其中每人的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005630"
+head = "_face/01_IE1/c01005630/c01005630.g4tx"
+hair = "#6C949A"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

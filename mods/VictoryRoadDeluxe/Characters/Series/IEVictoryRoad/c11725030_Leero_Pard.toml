@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725030"  # Leero Pard
-moves = [
-  { move = 0x39CB2F02, level = 13 },                        # Dragster
-  { move = 0x07D16DA0, level = 30 },                        # Inazuma-1
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "leero_pard"  # Leero Pard
+
+[edit.moves]
+who00720 = 13  # Dragster
+whs00050 = 30  # Inazuma-1
+who01060 = 30  # Easy Breezy Kid
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x9ED23ED4  # FW/MF · wind
+id = "c11725030"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chita[C]\\nAo fazer um sprint:\\nvelocidade de mov
 description.ja = "[CPASSIVE01]チーター[C]\\nダッシュ時：移動速度[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猎豹[C]\\n冲刺时：移动速度[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獵豹[C]\\n衝刺時：移動速度[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725030"
+head = "_face/11_VICTORY/c11725030/c11725030.g4tx"
+hair = "#CCDACD"
+face = "#FFDCC9"
+iris = "#BD56DD"
+skin = "#FFDCC9"

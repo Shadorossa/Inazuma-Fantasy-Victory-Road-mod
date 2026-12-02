@@ -15,7 +15,10 @@ set = [
 ]
 add = [{ block = "gmdMenuObj", parameter = "Texture", values = ["#/menu/51_save/save01/save01_02/save01_02.g4tx"] }]
 
-# The own half: the formation card with the name plate rows.
+# The own half: the formation card with the name plate rows. These three cards stay copies of their own: the small card
+# of the card layout (Interface/SmallCards/cards.toml, which the framework puts on every screen that draws the formation
+# card) plus the attach rows that hang this screen's name plate layers on each card; the [[VRFW.MenuPatch]] rows below
+# set them on the two VS screens' card layers over the card layout's object.
 [[VRFW.MenuObject]]
 name = "basicqol_vs_card"
 from = "team00_01_chara_card_for_soccer"

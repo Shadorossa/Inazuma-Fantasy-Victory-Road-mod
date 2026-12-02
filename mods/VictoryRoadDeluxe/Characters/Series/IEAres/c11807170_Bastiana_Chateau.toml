@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807170"  # Bastiana Chateau
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
-  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "bastiana_chateau"  # Bastiana Chateau
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00840 = 20  # Spatial Portal
+whd00090 = 30  # Shadow Stitch
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xDAE3B8D9  # DF/MF · forest
+id = "c11807170"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sem amarras[C]\\nAgilidade [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]束縛なし[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无拘无束[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無拘無束[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807170"
+head = "_face/11_VICTORY/c11807170/c11807170.g4tx"
+hair = "#414641"
+face = "#AE8067"
+iris = "#5ABD6C"
+skin = "#AE8067"

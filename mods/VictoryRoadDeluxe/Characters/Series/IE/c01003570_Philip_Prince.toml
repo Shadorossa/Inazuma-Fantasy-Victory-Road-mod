@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003570"  # Philip Prince
-moves = [
-  { move = 0xBE0E4AD0, level = 7 },                         # Fireball Knuckle
-  { move = 0xBFCC20E7, level = 11 },                        # Wood Chopper
-  { move = 0xE9968761, level = 16 },                        # Rocket Kobushi
-  { move = 0xF2CB0879, level = 60 },                        # Mugen the Hand
-]
+id = "philip_prince"  # Philip Prince
+
+[edit.moves]
+whk00030 = 7  # Fireball Knuckle
+whk00130 = 11  # Wood Chopper
+whk00150 = 16  # Rocket Kobushi
+whk00240 = 60  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x727105A1  # GK/DF · forest
+id = "c01003570"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 208, technique = 186, pressure = 217, physical = 243, intelligence = 203, agility = 231, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha paciente[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]忍耐の城壁[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]耐心城墙[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]耐心城牆[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003570"
+head = "_face/01_IE1/c01003570/c01003570.g4tx"
+hair = "#355F49"
+face = "#E9AF6F"
+iris = "#947D47"
+skin = "#E9AF6F"

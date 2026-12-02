@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023750"  # Cosimo Beck
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0x5506B694, level = 30 },                        # Utter Gutsiness Club
-  { move = 0x750E6DAB, level = 38 },                        # Matador Feint
-]
+id = "cosimo_beck"  # Cosimo Beck
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whs00270 = 1  # Utter Gutsiness Bat
+whs00630 = 30  # Utter Gutsiness Club
+who00550 = 38  # Matador Feint
 
 [[edit.cards]]
-id = 0x08EBFAB0  # MF/FW · forest
+id = "c02023750"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 255, technique = 274, pressure = 207, physical = 143, intelligence = 254, agility = 169, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Swing coordenado[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]連携スイング[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]协调挥击[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]協調揮擊[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023750"
+head = "_face/02_IE2/c02023750/c02023750.g4tx"
+hair = "#822835"
+face = "#CFB78E"
+iris = "#000000"
+skin = "#CFB78E"

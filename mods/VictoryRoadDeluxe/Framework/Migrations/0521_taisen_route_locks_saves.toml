@@ -1,0 +1,127 @@
+type = "VRFW.Framework.Migration"
+# Taisen Route locks (owner 2026-12-01: a road opens free or behind a pass, a rank S lock only guards a road's last
+# chest; docs/framework/chain-board.md §1): the tiles that left each board, or moved to its end to start closed again,
+# leave each save's progress, rank marks and win counters (the later tiles' numbers go down; the runtime pads the
+# progress with closed tiles up to the board's count). Each step runs only on a progress string of the board's count
+# before this change: the migration runs once, before any save of the new layout exists (go_special and go_special_2
+# keep their count, so the count alone does not tell the two layouts apart).
+schema = 1
+number = 521
+id = "VictoryRoadDeluxe.taisen_route_locks_saves"
+description = "Each save's Taisen Route progress follows the locks moved and the tiles taken out of the boards on 2026-12-01"
+phase = "saves"
+
+# go_special (59 tiles): the road locks gs_p13, vl_start, vl_p02 and gs_gate (rank S at a road's start or fork) move to the end of the tiles as the rank S locks of four roads' last chests, so they start closed; vl_c03 left (its rewards in vl_c07)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+part = "ranks"
+positions = [31, 37, 51, 52, 59]
+separator = ";"
+if_length = [59]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+part = "wins"
+positions = [31, 37, 51, 52, 59]
+separator = ";"
+if_length = [59]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special"
+positions = [31, 37, 51, 52, 59]
+if_length = [59]
+
+# go_special_2 (53 tiles): sn_c09 (its rewards in sn_c06, the chest behind sn_l_new2) and the road lock ar_s3p11 left
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "ranks"
+positions = [19, 49]
+separator = ";"
+if_length = [53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+part = "wins"
+positions = [19, 49]
+separator = ";"
+if_length = [53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.go_special_2"
+positions = [19, 49]
+if_length = [53]
+
+# gx_earth_space (41 tiles): the road locks s4c04, s4c22, s5c21 and s6c00 move to the end of the tiles as the rank S locks of four roads' last chests, so they start closed; the second Limited pass lock s8l14 left
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "ranks"
+positions = [24, 27, 33, 35, 41]
+separator = ";"
+if_length = [41]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+part = "wins"
+positions = [24, 27, 33, 35, 41]
+separator = ";"
+if_length = [41]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.gx_earth_space"
+positions = [24, 27, 33, 35, 41]
+if_length = [41]
+
+# ie2_rika (26 tiles): the fork locks rk_w_u_lock and rk_w_l_lock left (their chests stand on the roads)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+part = "ranks"
+positions = [25, 26]
+separator = ";"
+if_length = [26]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+part = "wins"
+positions = [25, 26]
+separator = ";"
+if_length = [26]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie2_rika"
+positions = [25, 26]
+if_length = [26]
+
+# ie3_ultimate (36 tiles): the road lock jl_gate left (the start leads to jl_m01)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "ranks"
+positions = [36]
+separator = ";"
+if_length = [36]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+part = "wins"
+positions = [36]
+separator = ";"
+if_length = [36]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.ie3_ultimate"
+positions = [36]
+if_length = [36]

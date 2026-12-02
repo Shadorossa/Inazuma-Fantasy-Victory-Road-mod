@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001140"  # Perpetuo Xanadu
-moves = [
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-  { move = 0x660EED1E, level = 40 },                        # Low Scythe Slice
-  { move = 0x4FE09C7A, level = 48 },                        # Acrobatic Keep
-]
+id = "perpetuo_xanadu"  # Perpetuo Xanadu
+
+[edit.moves]
+who00760 = 15  # Boomerang Bluff
+whd00170 = 38  # Bamboo Pattern
+who01190 = 40  # Low Scythe Slice
+who00870 = 48  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0xA6641992  # MF/DF · forest
+id = "c04001140"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexo acrobático[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]アクロバット反射[C]\\nピッチ上の[CPASSIVE01]万能坂中[C]の味方1人につき：アジリティ[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]杂技反射[C]\\n场上每有1名[CPASSIVE01]万能坂[C]的队友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雜技反射[C]\\n場上每有1名[CPASSIVE01]萬能坂[C]的隊友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001140"
+head = "_face/04_GO1/c04001140/c04001140.g4tx"
+hair = "#697253"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

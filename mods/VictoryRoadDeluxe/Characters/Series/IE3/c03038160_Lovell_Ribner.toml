@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038160"  # Lovell Ribner
-moves = [
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x5049A011, level = 26 },                        # Spinning Shot
-  { move = 0x06130797, level = 39 },                        # Rolling Kick
-  { move = 0xA5777314, level = 44 },                        # Assault Shot
-]
+id = "lovell_ribner"  # Lovell Ribner
+
+[edit.moves]
+who00300 = 20  # Double Touch
+whs00130 = 26  # Spinning Shot
+whs00150 = 39  # Rolling Kick
+whs00890 = 44  # Assault Shot
 
 [[edit.cards]]
-id = 0x6B5D70C4  # FW/MF · mountain
+id = "c03038160"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 240, technique = 212, pressure = 188, physical = 186, intelligence = 188, agility = 197, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Metralha da montanha[C]\\nCom um colega de Montanh
 description.ja = "[CPASSIVE01]山の散弾[C]\\n山属性の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]山之霰弹[C]\\n场上有山属性的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]山之霰彈[C]\\n場上有山屬性的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038160"
+head = "_face/03_IE3/c03038160/c03038160.g4tx"
+hair = "#3AB8AB"
+face = "#FABC71"
+iris = "#604409"
+skin = "#FABC71"

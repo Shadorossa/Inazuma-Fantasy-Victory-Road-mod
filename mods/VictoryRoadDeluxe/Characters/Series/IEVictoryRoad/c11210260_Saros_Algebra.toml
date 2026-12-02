@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210260"  # Saros Algebra
-moves = [
-  { move = 0xA37D1A41, level = 13 },                        # Hyper-Swiper
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0xEEFFAE21, level = 30 },                        # Jungle Jam
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+
+[edit.moves]
+whd00980 = 13  # Hyper-Swiper
+whd01140 = 20  # Particle Accelerator
+whd01020 = 30  # Jungle Jam
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xC09205AE  # DF/FW · forest
+id = "c11210260"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 189, technique = 201, pressure = 242, physical = 257, intelligence = 286, agility = 196, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Álgebra do contra-ataque[C]\\nQuando um colega «
 description.ja = "[CPASSIVE01]カウンターの代数[C]\\n「頭脳派」の味方がボール保持中：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]反击代数[C]\\n「智将」的队友持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]反擊代數[C]\\n「智將」的隊友持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210260"
+head = "_face/11_VICTORY/c11210260/c11210260.g4tx"
+hair = "#415A70"
+face = "#FDC7A1"
+iris = "#FE0AC1"
+skin = "#FCC7A1"

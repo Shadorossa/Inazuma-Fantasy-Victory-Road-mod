@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003890"  # Guy-Jean Harvestman
-moves = [
-  { move = 0x2354CA2D, level = 1 },                         # Wind God's Dance
-  { move = 0x5739C70C, level = 1 },                         # Guided Collide
-  { move = 0xB0BC314A, level = 14 },                        # Spin Meister
-  { move = 0x4E9A9232, level = 41 },                        # Spinning Cut
-]
+id = "guy_jean_harvestman"  # Guy-Jean Harvestman
+
+[edit.moves]
+who00530 = 1  # Wind God's Dance
+who00960 = 1  # Guided Collide
+whs01950 = 14  # Spin Meister
+whd00130 = 41  # Spinning Cut
 
 [[edit.cards]]
-id = 0xB61294DB  # MF/DF · wind
+id = "c04003890"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 312, technique = 162, pressure = 193, physical = 176, intelligence = 275, agility = 149, freedom = 367 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sopro de outono[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]秋のひと吹き[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秋风一吹[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秋風一吹[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003890"
+head = "_face/04_GO1/c04003890/c04003890.g4tx"
+hair = "#B5A37D"
+face = "#F8C89A"
+iris = "#386B86"
+skin = "#F8C89A"

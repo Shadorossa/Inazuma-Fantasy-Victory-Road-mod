@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015240"  # Jared Dapplegrey
-moves = [
-  { move = 0x141046AB, level = 22 },                        # Overnight Fortress
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-  { move = 0x62BE692D, level = 46 },                        # Whirlwind Force
-]
+id = "jared_dapplegrey"  # Jared Dapplegrey
+
+[edit.moves]
+whd01080 = 22  # Overnight Fortress
+whd00810 = 30  # Pancake Defence
+whd00580 = 38  # Desert Blast
+whd00500 = 46  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x1620192C  # DF/GK · fire
+id = "c04015240"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 207, technique = 166, pressure = 212, physical = 224, intelligence = 262, agility = 192, freedom = 309 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dique de cinzas[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]灰の堤[C]\\nピッチ上の[CPASSIVE01]デモンズホーン[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]灰烬堤坝[C]\\n场上每有1名[CPASSIVE01]恶魔之角[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灰燼堤壩[C]\\n場上每有1名[CPASSIVE01]惡魔之角[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015240"
+head = "_face/04_GO1/c04015240/c04015240.g4tx"
+hair = "#AA4648"
+face = "#DBC6A9"
+iris = "#26221D"
+skin = "#DAC6A8"

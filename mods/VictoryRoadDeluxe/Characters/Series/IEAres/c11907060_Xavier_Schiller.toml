@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11907060"  # Xavier Schiller
 birthday = { month = 1, day = 2 }
-moves = [
-  { move = 0x8924CD67, level = 13 },                        # The Detonator
-  { move = 0x903FFC26, level = 20 },                        # Zigzag Zoom
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+
+[edit.moves]
+whs02960 = 13  # The Detonator
+whs02970 = 20  # Zigzag Zoom
+who00210 = 30  # Foul Offence
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x0966300A  # FW/DF · forest
+id = "c11907060"  # FW/DF · forest
 growth = "normal"
 stats = { kick = 301, control = 257, technique = 269, pressure = 207, physical = 174, intelligence = 235, agility = 178, freedom = 255 }
 cells = { rogue_rarity = 5 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Energia escura de Xavier[C]\\nPoder de [CPASSIVE01
 description.ja = "[CPASSIVE01]ヒロトのダークエネルギー[C]\\n[CPASSIVE01]永世学園[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]浩人的暗能量[C]\\n所有[CPASSIVE01]永世[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]浩人的暗能量[C]\\n所有[CPASSIVE01]永世[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907060"
+head = "_face/11_VICTORY/c11907060/c11907060.g4tx"
+hair = "#929292"
+face = "#FEE0BC"
+iris = "#D698A5"
+skin = "#FEE0BC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807070"  # Jethro Mackin
-moves = [
-  { move = 0x245D62F1, level = 20 },                        # Attack Scan
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x928B9BED, level = 30 },                        # Optimal Trajectory
-  { move = 0xF626F557, level = 38 },                        # Electric Impedance
-]
+id = "jethro_mackin"  # Jethro Mackin
+
+[edit.moves]
+who00130 = 20  # Attack Scan
+whs00180 = 30  # Patriot Shot
+whs01560 = 30  # Optimal Trajectory
+whd01130 = 38  # Electric Impedance
 
 [[edit.cards]]
-id = 0xDB21D2EE  # MF/FW · wind
+id = "c11807070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Patriota da estratégia[C]\\nPor cada colega «Cé
 description.ja = "[CPASSIVE01]戦略の愛国者[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]战略爱国者[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]戰略愛國者[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807070"
+head = "_face/11_VICTORY/c11807070/c11807070.g4tx"
+hair = "#B88D55"
+face = "#71C4FC"
+iris = ""
+skin = "#F8C89A"

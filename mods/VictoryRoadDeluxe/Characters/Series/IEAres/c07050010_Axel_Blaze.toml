@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050010"  # Axel Blaze
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x63BDA8A4, level = 30 },                        # Inazuma Drop
-  { move = 0x07D16DA0, level = 38 },                        # Inazuma-1
-]
 VRFW.MoveGrades = [
   { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
 ]
 celebrations = ["VictoryRoadDeluxe.cross_goenji"]
 celebration_auto = "VictoryRoadDeluxe.cross_goenji"
 
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+who00070 = 20  # Scorching Tackle
+whs00010 = 30  # Inazuma Drop
+whs00050 = 38  # Inazuma-1
+
 [[edit.cards]]
-id = 0x9B657568  # FW/MF · fire
+id = "c07050010"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 247 }
 cells = { rogue_rarity = 5 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Punho de fogo[C]\\nPoder de [CPASSIVE01]remate[C] 
 description.ja = "[CPASSIVE01]炎の拳[C]\\n[CPASSIVE01]木戸川清修中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之拳[C]\\n所有[CPASSIVE01]木户川清修[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之拳[C]\\n所有[CPASSIVE01]木戶川清修[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050010"
+head = "_face/01_IE1/c01000100/c01000100.g4tx"
+hair = "#FAD9AE"
+face = "#E5A671"
+iris = "#3C312B"
+skin = "#E5A671"

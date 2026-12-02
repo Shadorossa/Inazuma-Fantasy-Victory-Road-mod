@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003980"  # Francis Paine
-moves = [
-  { move = 0xDF70E04C, level = 8 },                         # Rodeo Clown
-  { move = 0x7A67325B, level = 28 },                        # Flame Dance
-  { move = 0x60397CCA, level = 33 },                        # Cross Drive
-  { move = 0xD8794890, level = 34 },                        # Kangaroo Kick
-]
+id = "francis_paine"  # Francis Paine
+
+[edit.moves]
+who00090 = 8  # Rodeo Clown
+whd00410 = 28  # Flame Dance
+whs00210 = 33  # Cross Drive
+who00490 = 34  # Kangaroo Kick
 
 [[edit.cards]]
-id = 0xFCF3E00A  # MF/DF · forest
+id = "c01003980"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ritmo vivo[C]\\nVelocidade de movimento [CPASSIVE0
 description.ja = "[CPASSIVE01]活発なリズム[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]活泼节奏[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]活潑節奏[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003980"
+head = "_face/01_IE1/c01003980/c01003980.g4tx"
+hair = "#6C9398"
+face = "#E9AF6F"
+iris = "#010101"
+skin = "#E9AF6F"

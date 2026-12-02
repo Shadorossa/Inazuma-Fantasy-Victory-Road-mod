@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11801060"  # Harry Savage
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "harry_savage"  # Harry Savage
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xE751BC73  # MF/DF · wind
+id = "c11801060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto selvagem[C]\\nAo ganhar um duelo: velocid
 description.ja = "[CPASSIVE01]野生の本能[C]\\nデュエル勝利時：移動速度[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]野性本能[C]\\n赢得对决时：移动速度[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]野性本能[C]\\n贏得對決時：移動速度[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801060"
+head = "_face/11_VICTORY/c11801060/c11801060.g4tx"
+hair = "#3B3B24"
+face = "#AD6F48"
+iris = ""
+skin = "#AD6F48"

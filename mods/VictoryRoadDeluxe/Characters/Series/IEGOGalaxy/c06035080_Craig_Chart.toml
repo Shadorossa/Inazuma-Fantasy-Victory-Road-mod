@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035080"  # Craig Chart
-moves = [
-  { move = 0x9B916289, level = 1 },                         # Jurassic Jaws
-  { move = 0xC6978232, level = 22 },                        # Dinosaur Roar
-  { move = 0xDE8F72FA, level = 38 },                        # Under Miner
-  { move = 0xAE5C7145, level = 49 },                        # Fangtasmagoria
-]
+id = "craig_chart"  # Craig Chart
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01600 = 22  # Dinosaur Roar
+whd01300 = 38  # Under Miner
+whs02250 = 49  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x544EC007  # FW/MF · mountain
+id = "c06035080"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 223, technique = 238, pressure = 185, physical = 227, intelligence = 174, agility = 181, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Jogo de pé para pé[C]\\nControlo [CPASSIVE01]+3%
 description.ja = "[CPASSIVE01]足元のパス回し[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]脚下传递[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]腳下傳遞[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035080"
+head = "_face/06_GO3/c06035080/c06035080.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = "#AF8A18"
+skin = "#C77454"

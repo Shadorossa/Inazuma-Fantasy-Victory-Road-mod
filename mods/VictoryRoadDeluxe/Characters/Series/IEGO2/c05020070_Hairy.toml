@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020070"  # Hairy
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0x2296A01A, level = 47 },                        # Southern Cross
-]
+id = "hairy"  # Hairy
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whd00500 = 30  # Whirlwind Force
+whd00970 = 30  # Fractal Repeller
+who00430 = 47  # Southern Cross
 
 [[edit.cards]]
-id = 0xE8801FD7  # MF/DF · forest
+id = "c05020070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pelúcia feroz[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]獰猛な毛玉[C]\\nピッチ上の[CPASSIVE01]テンマーズ[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]凶猛毛球[C]\\n场上每有1名[CPASSIVE01]天马队[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]兇猛毛球[C]\\n場上每有1名[CPASSIVE01]天馬隊[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020070"
+head = "_face/05_GO2/c05020070/c05020070.g4tx"
+hair = "#DEF7E4"
+face = "#FFE1B1"
+iris = "#0BBFA6"
+skin = "#FFE1B1"

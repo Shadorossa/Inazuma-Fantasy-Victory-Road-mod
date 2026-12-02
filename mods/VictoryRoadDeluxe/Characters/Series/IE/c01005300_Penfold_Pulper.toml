@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005300"  # Penfold Pulper
-moves = [
-  { move = 0x520F1E48, level = 16 },                        # Psycho Shot
-  { move = 0x695A4A6F, level = 20 },                        # Magic
-  { move = 0x18C035B4, level = 24 },                        # Ghost Pull
-  { move = 0x70417B2E, level = 33 },                        # Deceptor Dribble
-]
+id = "penfold_pulper"  # Penfold Pulper
+
+[edit.moves]
+whs00230 = 16  # Psycho Shot
+who00240 = 20  # Magic
+whd00150 = 24  # Ghost Pull
+who00250 = 33  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x1CD6B008  # FW/MF · wind
+id = "c01005300"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 144, control = 262, technique = 239, pressure = 205, physical = 184, intelligence = 215, agility = 177, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Véu afiado[C]\\nPor cada colega «Cérebro» em c
 description.ja = "[CPASSIVE01]鋭いベール[C]\\nピッチ上の「頭脳派」の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]锐利面纱[C]\\n场上每有1名「智将」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]銳利面紗[C]\\n場上每有1名「智將」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005300"
+head = "_face/01_IE1/c01005300/c01005300.g4tx"
+hair = "#79A397"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

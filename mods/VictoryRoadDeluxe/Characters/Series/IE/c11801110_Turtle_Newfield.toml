@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11801110"  # Turtle Newfield
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "turtle_newfield"  # Turtle Newfield
+
+[edit.moves]
+who00470 = 13  # Water Veil
+who00220 = 30  # Dash Storm
+whd00390 = 30  # Double Cyclone
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xA9D24083  # MF/DF · wind
+id = "c11801110"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 257, technique = 239, pressure = 185, physical = 178, intelligence = 217, agility = 184, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Paciência de tartaruga[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]亀の忍耐[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]乌龟的耐心[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]烏龜的耐心[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801110"
+head = "_face/11_VICTORY/c11801110/c11801110.g4tx"
+hair = "#705127"
+face = "#E6A464"
+iris = ""
+skin = "#E6A464"

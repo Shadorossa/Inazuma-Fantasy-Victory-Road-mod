@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220150"  # Crysis Murdok
-moves = [
-  { move = 0x07704782, level = 13 },                        # Rejection
-  { move = 0x49F3BB72, level = 20 },                        # Psychlone
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-]
+
+[edit.moves]
+whk01130 = 13  # Rejection
+whk01040 = 20  # Psychlone
+whk01020 = 30  # Negative Feedback
+who01010 = 30  # Swallow Counter
 
 [[edit.cards]]
-id = 0xAE5992E4  # GK/FW · fire
+id = "c11220150"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 207, technique = 209, pressure = 198, physical = 257, intelligence = 212, agility = 240, freedom = 224 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião que Poupa Forças[C]\\nCusto de tensão 
 description.ja = "[CPASSIVE01]力を温存する守護者[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]养精蓄锐的守护者[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]養精蓄銳的守護者[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220150"
+head = "_face/11_VICTORY/c11220150/c11220150.g4tx"
+hair = "#C59D9D"
+face = "#FDC7A1"
+iris = "#BE8865"
+skin = "#FDC7A1"

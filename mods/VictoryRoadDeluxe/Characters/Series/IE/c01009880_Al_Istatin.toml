@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009880"  # Al Istatin
-moves = [
-  { move = 0x34256515, level = 21 },                        # Dynamite Shot
-  { move = 0x0455B9CE, level = 28 },                        # Run Ball Run
-  { move = 0x5B6C28ED, level = 37 },                        # Invisible Fake
-  { move = 0x09BBF3D9, level = 46 },                        # Dark Whirlwind
-]
+id = "al_istatin"  # Al Istatin
+
+[edit.moves]
+whs00170 = 21  # Dynamite Shot
+whs00250 = 28  # Run Ball Run
+who00260 = 37  # Invisible Fake
+who00400 = 46  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x928C6A59  # MF/FW · fire
+id = "c01009880"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 251, technique = 255, pressure = 189, physical = 185, intelligence = 225, agility = 174, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Feitiço preciso[C]\\nPor cada colega de [CPASSIVE
 description.ja = "[CPASSIVE01]正確な呪文[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]精准咒语[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]精準咒語[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009880"
+head = "_face/01_IE1/c01009880/c01009880.g4tx"
+hair = "#506070"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

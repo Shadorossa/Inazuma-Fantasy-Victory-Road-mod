@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010400"  # Cole Easteroll
-moves = [
-  { move = 0x53CD747F, level = 12 },                        # Tarzan Kick
-  { move = 0xDEB28A7B, level = 21 },                        # Monkey Turn
-  { move = 0x332CCDC9, level = 29 },                        # Heel Kick
-  { move = 0xABA58912, level = 36 },                        # Ignited Steal
-]
+id = "cole_easteroll"  # Cole Easteroll
+
+[edit.moves]
+whs00330 = 12  # Tarzan Kick
+who00190 = 21  # Monkey Turn
+whs00570 = 29  # Heel Kick
+whd00480 = 36  # Ignited Steal
 
 [[edit.cards]]
-id = 0x13277F0F  # FW/MF · forest
+id = "c01010400"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 285, technique = 238, pressure = 174, physical = 182, intelligence = 181, agility = 173, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resistência sustentada[C]\\nRecuperação de fôl
 description.ja = "[CPASSIVE01]持続する持久力[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]持久耐力[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]持久耐力[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010400"
+head = "_face/01_IE1/c01010400/c01010400.g4tx"
+hair = "#80501A"
+face = "#C89150"
+iris = "#010207"
+skin = "#C89150"

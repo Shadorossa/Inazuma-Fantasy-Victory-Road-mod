@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014170"  # Neil Yetty
-moves = [
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-  { move = 0x65766A4F, level = 41 },                        # Meteor Blade
-  { move = 0x7D6E9A87, level = 47 },                        # The Wall
-]
+id = "neil_yetty"  # Neil Yetty
+
+[edit.moves]
+whd01100 = 20  # Okehazama Ravine
+whs02080 = 38  # Disaster Strike
+whs00510 = 41  # Meteor Blade
+whd00010 = 47  # The Wall
 
 [[edit.cards]]
-id = 0x87F793D3  # FW/DF · mountain
+id = "c04014170"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 251, technique = 217, pressure = 186, physical = 201, intelligence = 185, agility = 174, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vento veloz[C]\\nPor cada colega «Velocista» em 
 description.ja = "[CPASSIVE01]疾風[C]\\nピッチ上の「スピードスター」の味方1人につき：\\nその全員の移動速度[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]疾风[C]\\n场上每有1名「速度型」的队友：\\n其中每人的移动速度[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]疾風[C]\\n場上每有1名「速度型」的隊友：\\n其中每人的移動速度[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014170"
+head = "_face/04_GO1/c04014170/c04014170.g4tx"
+hair = "#49745A"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

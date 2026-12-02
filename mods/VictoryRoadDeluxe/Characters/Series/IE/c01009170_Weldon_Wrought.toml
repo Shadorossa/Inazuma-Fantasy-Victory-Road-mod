@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009170"  # Weldon Wrought
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x41F3CDC2, level = 24 },                        # Scorching Tackle
-  { move = 0x574008CD, level = 40 },                        # Kung Fu Fighting
-  { move = 0x52CEB5F6, level = 46 },                        # Iron Wall
-]
+id = "weldon_wrought"  # Weldon Wrought
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00070 = 24  # Scorching Tackle
+whs00530 = 40  # Kung Fu Fighting
+whd00620 = 46  # Iron Wall
 
 [[edit.cards]]
-id = 0x1AC54D19  # DF/MF · wind
+id = "c01009170"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 119, control = 228, technique = 231, pressure = 167, physical = 235, intelligence = 248, agility = 171, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força incansável[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]疲れ知らずの力[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]不倦力量[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]不倦力量[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009170"
+head = "_face/01_IE1/c01009170/c01009170.g4tx"
+hair = "#774F58"
+face = "#E6B16E"
+iris = "#000000"
+skin = "#E6B16E"

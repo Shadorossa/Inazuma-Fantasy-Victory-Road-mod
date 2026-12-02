@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11713050"  # Taxter Coilschmidt
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "taxter_coilschmidt"  # Taxter Coilschmidt
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00280 = 20  # Three-Legged Rush
+who00170 = 30  # Mole Fake
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xAA43BC5E  # MF/FW · mountain
+id = "c11713050"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Três pistas de vantagem[C]\\nPor cada aliado de [
 description.ja = "[CPASSIVE01]ヒント三つのリード[C]\\nピッチ上の[CPASSIVE01]クイズ研究会[C]の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]领先三条线索[C]\\n场上每有1名[CPASSIVE01]谜题研究会[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]領先三條線索[C]\\n場上每有1名[CPASSIVE01]益智問答研究會[C]的隊友：控球[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11713050"
+head = "_face/11_VICTORY/c11713050/c11713050.g4tx"
+hair = "#4F5F81"
+face = "#FDC0A1"
+iris = "#526B31"
+skin = "#FDC0A1"

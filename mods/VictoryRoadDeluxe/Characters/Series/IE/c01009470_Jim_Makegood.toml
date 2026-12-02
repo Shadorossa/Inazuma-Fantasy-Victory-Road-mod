@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009470"  # Jim Makegood
-moves = [
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0x261BDCA8, level = 27 },                        # Moonsault
-  { move = 0x60397CCA, level = 35 },                        # Cross Drive
-  { move = 0xADAFE047, level = 57 },                        # Dual Strike
-]
+id = "jim_makegood"  # Jim Makegood
+
+[edit.moves]
+whs00270 = 20  # Utter Gutsiness Bat
+who00230 = 27  # Moonsault
+whs00210 = 35  # Cross Drive
+whs00590 = 57  # Dual Strike
 
 [[edit.cards]]
-id = 0x1C0E8FF2  # FW/MF · forest
+id = "c01009470"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 270, technique = 254, pressure = 196, physical = 192, intelligence = 219, agility = 170, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Drible audaz[C]\\nAo ganhar um duelo: tempo de rec
 description.ja = "[CPASSIVE01]果敢なドリブル[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]果敢盘带[C]\\n赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]果敢盤帶[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009470"
+head = "_face/01_IE1/c01009470/c01009470.g4tx"
+hair = "#B5806E"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

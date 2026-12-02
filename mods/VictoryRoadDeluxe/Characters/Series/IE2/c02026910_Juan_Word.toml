@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026910"  # Juan Word
-moves = [
-  { move = 0xBE0E4AD0, level = 13 },                        # Fireball Knuckle
-  { move = 0x94E17324, level = 26 },                        # Tornado Catch
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xF08DB620, level = 49 },                        # Whirlwind
-]
+id = "juan_word"  # Juan Word
+
+[edit.moves]
+whk00030 = 13  # Fireball Knuckle
+whk00100 = 26  # Tornado Catch
+whk00530 = 30  # God Hand X
+whk00140 = 49  # Whirlwind
 
 [[edit.cards]]
-id = 0x51C7E28C  # GK/DF · fire
+id = "c02026910"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Luva ardente[C]\\nPor cada colega de Fogo em campo
 description.ja = "[CPASSIVE01]燃えるグローブ[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热手套[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱手套[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026910"
+head = "_face/02_IE2/c02026910/c02026910.g4tx"
+hair = "#1E6282"
+face = "#FABC71"
+iris = "#AB3B05"
+skin = "#FABC71"

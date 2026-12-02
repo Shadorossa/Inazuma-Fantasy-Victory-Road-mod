@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038490"  # Placido Cannes
-moves = [
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0xDA628FD4, level = 26 },                        # Sliding Goal
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0xBA833662, level = 58 },                        # Million Hands
-]
+id = "placido_cannes"  # Placido Cannes
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00070 = 26  # Sliding Goal
+whk00120 = 38  # Full Power Shield
+whk00630 = 58  # Million Hands
 
 [[edit.cards]]
-id = 0xEA0EAEE0  # GK/DF · fire
+id = "c03038490"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 205, technique = 178, pressure = 209, physical = 216, intelligence = 200, agility = 255, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Escudo das cinzas[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]残り火の盾[C]\\n自チームのGKの[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]残烬之盾[C]\\n己方门将的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]殘燼之盾[C]\\n己方門將的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038490"
+head = "_face/03_IE3/c03038490/c03038490.g4tx"
+hair = "#876895"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012970"  # Ocho Lightning
-moves = [
-  { move = 0x6F918884, level = 6 },                         # Easy Breezy
-  { move = 0x039DBAAC, level = 43 },                        # Land of Ice
-  { move = 0xF626F557, level = 52 },                        # Electric Impedance
-  { move = 0xC66BD10D, level = 58 },                        # Zigzag Spark
-]
+id = "ocho_lightning"  # Ocho Lightning
+
+[edit.moves]
+who00740 = 6  # Easy Breezy
+whd00240 = 43  # Land of Ice
+whd01130 = 52  # Electric Impedance
+who00080 = 58  # Zigzag Spark
 
 [[edit.cards]]
-id = 0xAC8F9DB7  # MF/DF · wind
+id = "c04012970"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 231, technique = 306, pressure = 243, physical = 130, intelligence = 258, agility = 193, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque[C]\\nQuando alguém da sua equipa re
 description.ja = "[CPASSIVE01]カウンター[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]反击[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]反擊[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012970"
+head = "_face/04_GO1/c04012970/c04012970.g4tx"
+hair = "#E7E2DB"
+face = "#FFC988"
+iris = "#765F5D"
+skin = "#FFC988"

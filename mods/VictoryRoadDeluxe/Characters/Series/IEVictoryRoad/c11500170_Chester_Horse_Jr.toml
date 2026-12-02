@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500170"  # Chester Horse Jr
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xDEB28A7B, level = 20 },                        # Monkey Turn
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0x3663DB4C, level = 38 },                        # Utter Gutsiness Bat
-]
+
+[edit.moves]
+who00140 = 13  # Bewildered
+who00190 = 20  # Monkey Turn
+whd00140 = 30  # Defence Scan
+whs00270 = 38  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0xFBAA93BE  # MF/FW · forest
+id = "c11500170"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 266, technique = 297, pressure = 189, physical = 203, intelligence = 257, agility = 201, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visão de campo[C]\\nCom a bola: técnica [CPASSIV
 description.ja = "[CPASSIVE01]視野の広さ[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全场视野[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全場視野[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500170"
+head = "_face/11_VICTORY/c11500170/c11500170.g4tx"
+hair = "#4B5263"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

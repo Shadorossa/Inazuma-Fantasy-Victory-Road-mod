@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C1624E8F ツキガミのグローブ, Chrono Stone/Galaxy
+id = "werewolf_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9449684"
+icon_png = "eq_mi9449684_Werewolf_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Aullido Lunar"
+name.en = "Werewolf gloves"
+name.fr = "Gants sauvages"
+name.de = "Werwolfhandschuhe"
+name.it = "Guanti licantropo"
+name.pt = "Luvas do Clã da Lua"
+name.ja = "ツキガミのグローブ"
+name.zh_hans = "月神一族手套"
+name.zh_hant = "月神一族手套"
+description.es = "Los guantes del Aullido Lunar evocan\nuna larga y antigua historia."
+description.en = "Lunar Howl's gloves are the deep crimson\nof a long and ancient history."
+description.fr = "Les gants des Enfants sauvages sont\ndu rouge profond de leur histoire."
+description.de = "Glutrot wie der Himmel vor Vollmond...\nUnd so hungrig auf Bälle wie ein Wolf."
+description.it = "I guanti della Ululo lunare sono di un\ncolore rosso, cupo come la loro storia."
+description.pt = "As luvas do Lunar Howl são do carmesim\nprofundo de uma longa e antiga história."
+description.ja = "ツキガミのグローブは\n悠久の歴史を思わせる深紅色。"
+description.zh_hans = "月之嚎叫的手套，\n是漫长古老历史般的深红色。"
+description.zh_hant = "月之嚎叫的手套，\n是漫長古老歷史般的深紅色。"
+[add.scale_stats]
+kick = 0
+control = 0.1429
+technique = 0
+pressure = 0
+physical = -0.1429
+intelligence = 0.7143
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.werewolf_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.werewolf_gloves"
+price = 1
+currency = "tk_bb000001"

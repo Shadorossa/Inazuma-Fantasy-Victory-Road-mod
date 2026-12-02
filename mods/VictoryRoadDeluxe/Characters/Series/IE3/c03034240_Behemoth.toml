@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034240"  # Behemoth
-moves = [
-  { move = 0x78218C02, level = 1 },                         # Duskfall
-  { move = 0x6633159F, level = 37 },                        # Gravitation
-  { move = 0x1162A8AF, level = 47 },                        # Bewilder Blast
-  { move = 0x34E4CEAB, level = 56 },                        # Barbarian Shield
-]
+id = "behemoth"  # Behemoth
+
+[edit.moves]
+whd00710 = 1  # Duskfall
+whd00300 = 37  # Gravitation
+who00510 = 47  # Bewilder Blast
+whd00560 = 56  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x11FB13A7  # DF/MF · forest
+id = "c03034240"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 173, technique = 180, pressure = 247, physical = 255, intelligence = 251, agility = 203, freedom = 351 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Besta do abismo[C]\\nCom um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]深淵の獣[C]\\n[CPASSIVE01]魔界軍団Ｚ[C]の味方がピッチにいる間：フィジカル[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]深渊之兽[C]\\n场上有[CPASSIVE01]魔界军团Z[C]的队友时：体格[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]深淵之獸[C]\\n場上有[CPASSIVE01]魔界軍團Z[C]的隊友時：體格[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034240"
+head = "_face/03_IE3/c03034240/c03034240.g4tx"
+hair = "#757283"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

@@ -1,25 +1,25 @@
 type = "VRFW.Character"
 read_order = "Spirit"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "black_king_armour"  # Rey negro's armour
-base = "c04003210_5000"  # template: the white King's armoured card (wak00230)
+template = "c04003210_5000"  # template: the white King's armoured card (wak00230)
 order = 48
 battle = false
+row = "evt_kaev0390"
 
 [add.base_row]
-id = 0x6FE10431
-name = "evt_kaev0390"
+id = "black_king_armour"
 
 [add.new_model]
-id = 0x18BF1EE2
+id = "evt_kaev0390_model"
 from = "c04003210_5000"
 order = 48
 [add.new_model.cells]
-clothes = 0x1592B12D  # kaev0390
+clothes = "kaev0390"  # kaev0390
 
 [[add.cards]]
-id = 0xEF8F4E9E
+id = "black_king_armour_card"
 order = 60

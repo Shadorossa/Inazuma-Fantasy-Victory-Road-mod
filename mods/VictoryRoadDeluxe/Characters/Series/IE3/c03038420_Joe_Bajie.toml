@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038420"  # Joe Bajie
-moves = [
-  { move = 0x259F08C6, level = 29 },                        # Whirlwind Twister
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-  { move = 0x4E5B398C, level = 41 },                        # Acrobat Bomber
-  { move = 0x3BF45E9A, level = 54 },                        # Triple Boost
-]
+id = "joe_bajie"  # Joe Bajie
+
+[edit.moves]
+who00030 = 29  # Whirlwind Twister
+who00560 = 38  # Super Elastico
+whs00520 = 41  # Acrobat Bomber
+whs00870 = 54  # Triple Boost
 
 [[edit.cards]]
-id = 0x09FA772B  # MF/FW · mountain
+id = "c03038420"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 238, technique = 240, pressure = 198, physical = 182, intelligence = 220, agility = 192, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Salto da rocha[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]岩の跳躍[C]\\nピッチ上の山属性の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩石之飞跃[C]\\n场上每有1名山属性的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩石之飛躍[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038420"
+head = "_face/03_IE3/c03038420/c03038420.g4tx"
+hair = "#51325E"
+face = "#E29084"
+iris = "#000000"
+skin = "#E29084"

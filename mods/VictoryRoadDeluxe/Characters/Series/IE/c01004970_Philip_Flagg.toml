@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004970"  # Philip Flagg
-moves = [
-  { move = 0x6B1CF436, level = 14 },                        # Bewildered
-  { move = 0x7D6E9A87, level = 20 },                        # The Wall
-  { move = 0x52CEB5F6, level = 46 },                        # Iron Wall
-  { move = 0x427719AC, level = 50 },                        # Gale Dash
-]
+id = "philip_flagg"  # Philip Flagg
+
+[edit.moves]
+who00140 = 14  # Bewildered
+whd00010 = 20  # The Wall
+whd00620 = 46  # Iron Wall
+who00270 = 50  # Gale Dash
 
 [[edit.cards]]
-id = 0xE6BCC47C  # DF/MF · mountain
+id = "c01004970"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça robusta[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]屈強な鎧[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]强健铠甲[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]強健鎧甲[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004970"
+head = "_face/01_IE1/c01004970/c01004970.g4tx"
+hair = "#EADDBA"
+face = "#C89053"
+iris = "#0C0808"
+skin = "#C89053"

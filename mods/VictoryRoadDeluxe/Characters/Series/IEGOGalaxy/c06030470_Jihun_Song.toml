@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030470"  # Jihun Song
-moves = [
-  { move = 0xE196F1D1, level = 1 },                         # Burning Bomb
-  { move = 0x79E3E635, level = 25 },                        # Racing Flame
-  { move = 0x98E76F75, level = 34 },                        # Rapid Fire
-  { move = 0xABA58912, level = 38 },                        # Ignited Steal
-]
+id = "jihun_song"  # Jihun Song
+
+[edit.moves]
+who01160 = 1  # Burning Bomb
+whd00610 = 25  # Racing Flame
+whs02470 = 34  # Rapid Fire
+whd00480 = 38  # Ignited Steal
 
 [[edit.cards]]
-id = 0xE3018426  # MF/DF · fire
+id = "c06030470"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rajada de brasas[C]\\nPoder de [CR]Corte em Chamas
 description.ja = "[CPASSIVE01]燃えさしの連撃[C]\\nチーム全員の[CR]地走り火炎[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬连发[C]\\n全队[CR]地走烈火[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼連發[C]\\n全隊[CR]傍地火焰[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030470"
+head = "_face/06_GO3/c06030470/c06030470.g4tx"
+hair = "#713F40"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

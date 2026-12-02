@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734070"  # Memo Rize
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "memo_rize"  # Memo Rize
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00550 = 20  # Matador Feint
+whd00060 = 30  # Spider Web
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x7F62B505  # MF/DF · forest
+id = "c11734070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Legenda da foto[C]\\nCom um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]写真のキャプション[C]\\n[CPASSIVE01]新聞部[C]の味方がピッチにいる間：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]图片说明[C]\\n场上有[CPASSIVE01]新闻社[C]的队友时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]圖片說明[C]\\n場上有[CPASSIVE01]新聞社[C]的隊友時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734070"
+head = "_face/11_VICTORY/c11734070/c11734070.g4tx"
+hair = "#5B9958"
+face = "#F2C5A6"
+iris = "#1D291D"
+skin = "#F2C5A6"

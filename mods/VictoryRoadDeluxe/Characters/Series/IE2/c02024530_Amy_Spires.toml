@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024530"  # Amy Spires
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0x4741C0E8, level = 1 },                         # Steeple Shot
-  { move = 0x2C3D95DD, level = 36 },                        # Sleeping Dust
-  { move = 0x74CC079C, level = 54 },                        # Big Fan
-]
+id = "amy_spires"  # Amy Spires
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00920 = 1  # Steeple Shot
+whd00470 = 36  # Sleeping Dust
+who00450 = 54  # Big Fan
 
 [[edit.cards]]
-id = 0xC0E2B1E1  # DF/MF · forest
+id = "c02024530"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Torre de Osaka[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]大阪タワー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]大阪塔[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大阪塔[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024530"
+head = "_face/02_IE2/c02024530/c02024530.g4tx"
+hair = "#D6B764"
+face = "#FFE1B1"
+iris = "#429500"
+skin = "#FFE1B1"

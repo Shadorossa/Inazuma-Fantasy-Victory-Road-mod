@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037420"  # Steve Grim
-moves = [
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x8D5B6847, level = 66 },                        # Odin Sword
-]
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00150 = 12  # Rolling Kick
+whd00230 = 30  # Shooting Star
+whs01070 = 66  # Odin Sword
 
 [[edit.cards]]
-id = 0x03A148DA  # MF/DF · wind
+id = "c06037420"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Desejo fugaz[C]\\nSe estiver a perder: tensão gan
 description.ja = "[CPASSIVE01]流れ星の願い[C]\\nビハインド中：獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]流星之愿[C]\\n落后时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]流星之願[C]\\n落後時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037420"
+head = "_face/06_GO3/c06037420/c06037420.g4tx"
+hair = "#5C4F3F"
+face = "#F0B57B"
+iris = "#CC8C60"
+skin = "#F1B67C"

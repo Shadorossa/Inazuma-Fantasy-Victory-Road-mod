@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027710"  # Sofia Brashier
-moves = [
-  { move = 0x332CCDC9, level = 15 },                        # Heel Kick
-  { move = 0x574008CD, level = 24 },                        # Kung Fu Fighting
-  { move = 0x0CF4E55C, level = 29 },                        # Double Touch
-  { move = 0xB4B4D106, level = 75 },                        # Dragon Cannon
-]
+id = "sofia_brashier"  # Sofia Brashier
+
+[edit.moves]
+whs00570 = 15  # Heel Kick
+whs00530 = 24  # Kung Fu Fighting
+who00300 = 29  # Double Touch
+whs00580 = 75  # Dragon Cannon
 
 [[edit.cards]]
-id = 0xE3E5A8E3  # FW/MF · fire
+id = "c02027710"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 235, technique = 219, pressure = 238, physical = 192, intelligence = 231, agility = 211, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso de brasa[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]熾火の勢い[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炭火冲劲[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]炭火衝勁[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027710"
+head = "_face/02_IE2/c02027710/c02027710.g4tx"
+hair = "#583F5D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

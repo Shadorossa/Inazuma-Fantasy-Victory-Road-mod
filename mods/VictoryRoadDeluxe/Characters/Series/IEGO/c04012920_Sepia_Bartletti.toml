@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012920"  # Sepia Bartletti
-moves = [
-  { move = 0x2354CA2D, level = 12 },                        # Wind God's Dance
-  { move = 0xDE4ED944, level = 29 },                        # Snowstorm Leopard
-  { move = 0xAAD10DF7, level = 39 },                        # Mermaid Smash
-  { move = 0x2B8C597E, level = 55 },                        # Fugue Wave
-]
+id = "sepia_bartletti"  # Sepia Bartletti
+
+[edit.moves]
+who00530 = 12  # Wind God's Dance
+whs01710 = 29  # Snowstorm Leopard
+whs02450 = 39  # Mermaid Smash
+who00830 = 55  # Fugue Wave
 
 [[edit.cards]]
-id = 0xD1F869F2  # MF/FW · wind
+id = "c04012920"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vento veloz[C]\\nPor cada colega «Velocista» em 
 description.ja = "[CPASSIVE01]疾風[C]\\nピッチ上の「スピードスター」の味方1人につき：\\nその全員の移動速度[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]疾风[C]\\n场上每有1名「速度型」的队友：\\n其中每人的移动速度[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]疾風[C]\\n場上每有1名「速度型」的隊友：\\n其中每人的移動速度[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012920"
+head = "_face/04_GO1/c04012920/c04012920.g4tx"
+hair = "#5274B1"
+face = "#FFE0B1"
+iris = "#EDC182"
+skin = "#FFE0B1"

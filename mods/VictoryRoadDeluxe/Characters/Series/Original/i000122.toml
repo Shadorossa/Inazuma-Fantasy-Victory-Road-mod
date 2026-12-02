@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "i000122"  # ボール発射マシン
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whs00430 = 20  # Dark Tornado
+whs01200 = 30  # Pegasus Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x3855B5EA  # FW/MF · forest
+id = "i000122"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

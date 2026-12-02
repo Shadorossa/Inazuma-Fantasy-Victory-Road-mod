@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010330"  # Bruno Tanner
-moves = [
-  { move = 0x4031A7F5, level = 20 },                        # Mole Fake
-  { move = 0x39CB2F02, level = 30 },                        # Dragster
-  { move = 0xD9BB22A7, level = 40 },                        # Air Ride
-  { move = 0x660EED1E, level = 51 },                        # Low Scythe Slice
-]
+id = "bruno_tanner"  # Bruno Tanner
+
+[edit.moves]
+who00170 = 20  # Mole Fake
+who00720 = 30  # Dragster
+who00590 = 40  # Air Ride
+who01190 = 51  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x6F7D15EE  # MF/DF · wind
+id = "c04010330"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento veloz[C]\\nQuando um colega «Velocist
 description.ja = "[CPASSIVE01]素早い中継[C]\\n「スピードスター」の味方のダッシュ時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]快速接力[C]\\n「速度型」的队友冲刺时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]快速接力[C]\\n「速度型」的隊友衝刺時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010330"
+head = "_face/04_GO1/c04010330/c04010330.g4tx"
+hair = "#C1CACF"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

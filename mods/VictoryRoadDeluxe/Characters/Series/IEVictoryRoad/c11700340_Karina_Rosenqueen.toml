@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700340"  # Karina Rosenqueen
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0xDD6B2708, level = 20 },                        # Majin the Hand
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whk00470 = 20  # Majin the Hand
+whk01030 = 30  # Gyro-Blocker
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x9ECBB518  # GK/MF · forest
+id = "c11700340"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Memória de Cem Poemas[C]\\nPor cada colega «Cér
 description.ja = "[CPASSIVE01]百首の記憶[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]百首诗的记忆[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]百首詩的記憶[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700340"
+head = "_face/11_VICTORY/c11700340/c11700340.g4tx"
+hair = "#937F7F"
+face = "#FEE0D6"
+iris = "#4D2E5A"
+skin = "#FEE0D6"

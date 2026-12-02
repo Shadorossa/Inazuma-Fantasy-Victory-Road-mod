@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033240"  # Woody Ellement
-moves = [
-  { move = 0x5B6C28ED, level = 1 },                         # Invisible Fake
-  { move = 0x70417B2E, level = 22 },                        # Deceptor Dribble
-  { move = 0xB37CD264, level = 39 },                        # Am-Bush
-  { move = 0xAD6E4BF9, level = 58 },                        # Harvest
-]
+id = "woody_ellement"  # Woody Ellement
 VRFW.MoveGrades = [
   { Move = 0x5B6C28ED, Grade = 1 },                         # Invisible Fake
 ]
 
+[edit.moves]
+who00260 = 1  # Invisible Fake
+who00250 = 22  # Deceptor Dribble
+whd00590 = 39  # Am-Bush
+whd00180 = 58  # Harvest
+
 [[edit.cards]]
-id = 0x8C2C2B1E  # DF/MF · forest
+id = "c03033240"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Máscara da floresta[C]\\nQuando um colega «Veloc
 description.ja = "[CPASSIVE01]森の仮面[C]\\n「スピードスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之面具[C]\\n「速度型」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之面具[C]\\n「速度型」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033240"
+head = "_face/03_IE3/c03033240/c03033240.g4tx"
+hair = "#8790B9"
+face = "#FABC71"
+iris = "#627B44"
+skin = "#FABD71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210140"  # Pharos Radris
-moves = [
-  { move = 0x1FA91CF4, level = 13 },                        # Negative Feedback
-  { move = 0x7BC5D9F0, level = 20 },                        # Rotary Sander
-  { move = 0x2D9F7E76, level = 30 },                        # Breath Taker
-  { move = 0xB8A509A7, level = 30 },                        # Asterocks
-]
+
+[edit.moves]
+whk01020 = 13  # Negative Feedback
+whk01060 = 20  # Rotary Sander
+whk01000 = 30  # Breath Taker
+whd01040 = 30  # Asterocks
 
 [[edit.cards]]
-id = 0xF0E2D975  # GK/MF · fire
+id = "c11210140"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 207, technique = 205, pressure = 212, physical = 254, intelligence = 220, agility = 235, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Defesa contagiante[C]\\nAo fazer uma defesa: tens�
 description.ja = "[CPASSIVE01]伝染するセーブ[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]鼓舞人心的扑救[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]鼓舞人心的撲救[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210140"
+head = "_face/11_VICTORY/c11210140/c11210140.g4tx"
+hair = "#757472"
+face = "#BE8E68"
+iris = "#88B439"
+skin = "#BE8E68"

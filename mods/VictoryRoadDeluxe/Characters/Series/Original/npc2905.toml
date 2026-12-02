@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc2905"  # npc2905
-moves = [
-  { move = 0x1ECA5CE1, level = 13 },                        # Wrath Shot
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x17A96A44, level = 30 },                        # Clone Faker
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+
+[edit.moves]
+whs00040 = 13  # Wrath Shot
+who00550 = 20  # Matador Feint
+who00010 = 30  # Clone Faker
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xA1A69573  # MF/FW · forest
+id = "npc2905"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036090"  # Tau Rin
-moves = [
-  { move = 0x039DBAAC, level = 21 },                        # Land of Ice
-  { move = 0xC8FD1C4B, level = 30 },                        # Holograb
-  { move = 0xAF28F5A0, level = 32 },                        # The Tower
-  { move = 0xC79443BB, level = 51 },                        # Waterfall
-]
+id = "tau_rin"  # Tau Rin
+
+[edit.moves]
+whd00240 = 21  # Land of Ice
+who01250 = 30  # Holograb
+whd00280 = 32  # The Tower
+whd01310 = 51  # Waterfall
 
 [[edit.cards]]
-id = 0x5FE05EA8  # DF/MF · wind
+id = "c06036090"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036090"
+head = "_face/06_GO3/c06036090/c06036090.g4tx"
+hair = "#9DD6F1"
+face = "#FFE1B2"
+iris = "#D5EF9C"
+skin = "#FFE1B2"

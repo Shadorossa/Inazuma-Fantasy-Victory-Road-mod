@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035300"  # Guramki Abantis
-moves = [
-  { move = 0xDF8CB373, level = 5 },                         # Sonic Shot
-  { move = 0x7E2BE557, level = 23 },                        # Legendary Wolf
-  { move = 0x768AB9C5, level = 37 },                        # Frosticle
-  { move = 0x89D614F5, level = 52 },                        # White Hurricane
-]
+id = "guramki_abantis"  # Guramki Abantis
+
+[edit.moves]
+whs01610 = 5  # Sonic Shot
+whs00600 = 23  # Legendary Wolf
+who00750 = 37  # Frosticle
+whs01670 = 52  # White Hurricane
 
 [[edit.cards]]
-id = 0x9ED1F456  # FW/MF · wind
+id = "c06035300"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 262, technique = 244, pressure = 186, physical = 140, intelligence = 217, agility = 215, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate do vento[C]\\nPoder de [CPASSIVE01]remate[C
 description.ja = "[CPASSIVE01]風のシュート[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射门[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射門[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035300"
+head = "_face/06_GO3/c06035300/c06035300.g4tx"
+hair = "#6EC1C5"
+face = "#C0DBD2"
+iris = "#CC9FE2"
+skin = "#C0DBD2"

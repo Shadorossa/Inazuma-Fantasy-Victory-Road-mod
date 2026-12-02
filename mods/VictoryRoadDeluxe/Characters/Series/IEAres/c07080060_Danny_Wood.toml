@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080060"  # Danny Wood
 birthday = { month = 5, day = 13 }
-moves = [
-  { move = 0x67F17FA8, level = 13 },                        # Mega Quake
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+
+[edit.moves]
+whd00200 = 13  # Mega Quake
+who00080 = 20  # Zigzag Spark
+who00220 = 30  # Dash Storm
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0x2CB4271E  # DF/MF · wind
+id = "c07080060"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Tremor de colosso[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]巨人の震動[C]\\nリード中：相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]巨像震颤[C]\\n领先时：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]巨像震顫[C]\\n領先時：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080060"
+head = "_face/01_IE1/c01001850/c01001850.g4tx"
+hair = "#856B5A"
+face = "#DDA158"
+iris = "#BD7C45"
+skin = "#DDA158"

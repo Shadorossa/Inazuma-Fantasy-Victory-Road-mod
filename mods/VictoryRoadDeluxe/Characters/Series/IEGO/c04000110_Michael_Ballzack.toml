@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000110"  # Michael Ballzack
-moves = [
-  { move = 0xBBE07677, level = 1 },                         # Sidewinder
-  { move = 0x4031A7F5, level = 15 },                        # Mole Fake
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x00AF8010, level = 45 },                        # Splitting Hares
-]
+id = "michael_ballzack"  # Michael Ballzack
+
+[edit.moves]
+whs01650 = 1  # Sidewinder
+who00170 = 15  # Mole Fake
+who00870 = 30  # Acrobatic Keep
+whs02190 = 45  # Splitting Hares
 
 [[edit.cards]]
-id = 0x63AF8AB2  # FW/MF · mountain
+id = "c04000110"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 335, control = 230, technique = 205, pressure = 162, physical = 190, intelligence = 167, agility = 162, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rebote travesso[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]いたずらリバウンド[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]调皮反弹[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]調皮反彈[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000110"
+head = "_face/04_GO1/c04000110/c04000110.g4tx"
+hair = "#AFDEDD"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

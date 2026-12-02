@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022900"  # Chell
 moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x5E5AF1A9, level = 2 },                         # Northern Impact
-  { move = 0x3C843987, level = 32 },                        # Flurry Dash
-  { move = 0x768AB9C5, level = 60 },                        # Frosticle
+  { move = "whs02330", level = 1 },                         # Double Helix
+  { move = "whs00930", level = 2 },                         # Northern Impact
+  { move = "who00020", level = 32 },                        # Flurry Dash
+  { move = "who00750", level = 60 },                        # Frosticle
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x29904B56, level = 43 },                        # wko00910
+  { move = "wko00910", level = 43 },                        # wko00910
 ]
 
 [[edit.cards]]
-id = 0x02197A14  # FW/MF · wind
+id = "c05022900"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 244, technique = 212, pressure = 181, physical = 178, intelligence = 197, agility = 200, freedom = 339 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Geada dividida[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]分かたれた霜[C]\\n[CPASSIVE01]ギル[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]分裂寒霜[C]\\n[CPASSIVE01]基尔队[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]分裂寒霜[C]\\n[CPASSIVE01]基爾隊[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022900"
+head = "_face/05_GO2/c05022900/c05022900.g4tx"
+hair = "#9DC8D9"
+face = "#F1B67C"
+iris = "#EEA9AE"
+skin = "#F1B67C"

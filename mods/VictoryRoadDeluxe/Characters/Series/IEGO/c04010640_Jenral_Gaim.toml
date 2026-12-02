@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010640"  # Jenral Gaim
-moves = [
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0x0CF4E55C, level = 17 },                        # Double Touch
-  { move = 0x6A66FA7E, level = 26 },                        # Killer Whale
-  { move = 0xAF28F5A0, level = 59 },                        # The Tower
-]
+id = "jenral_gaim"  # Jenral Gaim
+
+[edit.moves]
+who00670 = 15  # Pyrokinetic
+who00300 = 17  # Double Touch
+whd00800 = 26  # Killer Whale
+whd00280 = 59  # The Tower
 
 [[edit.cards]]
-id = 0x26F741C2  # DF/MF · wind
+id = "c04010640"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Matilha do Vento[C]\\nFísico [CPASSIVE01]+3%[C] p
 description.ja = "[CPASSIVE01]風の群れ[C]\\n風属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之群[C]\\n所有风属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之群[C]\\n所有風屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010640"
+head = "_face/04_GO1/c04010640/c04010640.g4tx"
+hair = "#5C789B"
+face = "#F1B67B"
+iris = "#ECA537"
+skin = "#F1B67B"

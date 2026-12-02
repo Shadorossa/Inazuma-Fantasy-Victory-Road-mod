@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027800"  # Owen Rage
-moves = [
-  { move = 0x5643C944, level = 12 },                        # Killer Slide
-  { move = 0x3EC287DE, level = 29 },                        # Bubble Gum
-  { move = 0x6B1CF436, level = 40 },                        # Bewildered
-  { move = 0x4D1E465C, level = 50 },                        # Fake Bomber
-]
+id = "owen_rage"  # Owen Rage
+
+[edit.moves]
+whd00020 = 12  # Killer Slide
+who00320 = 29  # Bubble Gum
+who00140 = 40  # Bewildered
+whd00330 = 50  # Fake Bomber
 
 [[edit.cards]]
-id = 0xF1A2DE9F  # DF/MF · mountain
+id = "c02027800"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça do planalto[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]台地の鎧[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]高原铠甲[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]高原鎧甲[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027800"
+head = "_face/02_IE2/c02027800/c02027800.g4tx"
+hair = "#F3B64C"
+face = "#DBC5AA"
+iris = ""
+skin = "#DBC5AA"

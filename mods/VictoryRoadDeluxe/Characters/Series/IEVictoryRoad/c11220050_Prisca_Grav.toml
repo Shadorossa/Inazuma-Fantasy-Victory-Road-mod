@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220050"  # Prisca Grav
-moves = [
-  { move = 0x86F5F6E8, level = 13 },                        # Cupid's Arrow
-  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
-  { move = 0xD0A1DBC3, level = 30 },                        # Bungee Ball Burst
-  { move = 0x7748D3F2, level = 30 },                        # Devil Ball
-]
+
+[edit.moves]
+whs02060 = 13  # Cupid's Arrow
+whd01090 = 20  # Floral Fiesta
+who00990 = 30  # Bungee Ball Burst
+who00650 = 30  # Devil Ball
 
 [[edit.cards]]
-id = 0xAF9BF8D3  # MF/DF · fire
+id = "c11220050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 246, technique = 254, pressure = 176, physical = 212, intelligence = 216, agility = 188, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pontaria Contagiante[C]\\nControlo [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]伝染する狙い[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]会传染的准星[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]會傳染的準星[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220050"
+head = "_face/11_VICTORY/c11220050/c11220050.g4tx"
+hair = "#865EBE"
+face = "#BE8E68"
+iris = "#D9E462"
+skin = "#BE8E68"

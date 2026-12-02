@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001820"  # Apollo Light
 birthday = { month = 8, day = 14 }
-moves = [
-  { move = 0xB4757AB8, level = 1 },                         # Divine Stamp
-  { move = 0x78E027BC, level = 36 },                        # Shine Drive
-  { move = 0x7F2824DE, level = 40 },                        # Dual Storm
-  { move = 0x3F00EDE9, level = 71 },                        # Dash Storm
-]
+
+[edit.moves]
+whd00190 = 1  # Divine Stamp
+whs00300 = 36  # Shine Drive
+whd00310 = 40  # Dual Storm
+who00220 = 71  # Dash Storm
 
 [[edit.cards]]
-id = 0xADD7AA3C  # DF/MF · forest
+id = "c01001820"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Carro do sol[C]\\nPoder de [CR]Rolo Compressor[C] 
 description.ja = "[CPASSIVE01]太陽の戦車[C]\\nチーム全員の[CR]ロードローラタックル[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]太阳战车[C]\\n全队[CR]压路机抢断[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]太陽戰車[C]\\n全隊[CR]重車衝撞[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001820"
+head = "_face/01_IE1/c01001820/c01001820.g4tx"
+hair = "#747239"
+face = "#E8B073"
+iris = "#535027"
+skin = "#E8B073"

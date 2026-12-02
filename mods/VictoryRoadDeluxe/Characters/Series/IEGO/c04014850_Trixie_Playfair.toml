@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014850"  # Trixie Playfair
-moves = [
-  { move = 0x2A4E3349, level = 21 },                        # Heart Beat
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x39CB2F02, level = 36 },                        # Dragster
-  { move = 0xEF3DC416, level = 38 },                        # Skytree Hop
-]
+id = "trixie_playfair"  # Trixie Playfair
+
+[edit.moves]
+who00930 = 21  # Heart Beat
+who00730 = 26  # Hey Presto
+who00720 = 36  # Dragster
+whd01120 = 38  # Skytree Hop
 
 [[edit.cards]]
-id = 0xBA10CADE  # MF/DF · wind
+id = "c04014850"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 248, technique = 269, pressure = 157, physical = 227, intelligence = 192, agility = 188, freedom = 196 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo do Vento[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]風のリズム[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之节奏[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之節奏[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014850"
+head = "_face/04_GO1/c04014850/c04014850.g4tx"
+hair = "#982F3C"
+face = "#F1B67B"
+iris = "#F4CD57"
+skin = "#F1B67B"

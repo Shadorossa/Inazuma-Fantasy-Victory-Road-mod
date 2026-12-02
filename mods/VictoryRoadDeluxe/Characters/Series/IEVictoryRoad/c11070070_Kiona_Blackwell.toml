@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070070"  # Kiona Blackwell
-moves = [
-  { move = 0xD534C4E6, level = 13 },                        # Silent Inkstroke
-  { move = 0x9B3048AB, level = 20 },                        # Shadow Catch
-  { move = 0x822B79EA, level = 30 },                        # Somersault Stamp
-  { move = 0x91AE65A1, level = 38 },                        # Giant Spider
-]
+id = "kiona_blackwell"  # Kiona Blackwell
+
+[edit.moves]
+whk10050 = 13  # Silent Inkstroke
+whk00800 = 20  # Shadow Catch
+whk00810 = 30  # Somersault Stamp
+whk00600 = 38  # Giant Spider
 
 [[edit.cards]]
-id = 0x1885B42A  # GK/MF · wind
+id = "c11070070"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 203, technique = 182, pressure = 248, physical = 247, intelligence = 236, agility = 247, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Todos atrás[C]\\nPoder de [CPASSIVE01]bloqueio[C]
 description.ja = "[CPASSIVE01]全員守備[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全员回防[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全員回防[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070070"
+head = "_face/11_VICTORY/c11070070/c11070070.g4tx"
+hair = "#819CFC"
+face = "#F2BDA2"
+iris = "#B38913"
+skin = "#F2BDA2"

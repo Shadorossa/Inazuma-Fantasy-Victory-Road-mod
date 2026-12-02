@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011370"  # Sheldon Myrtle
-moves = [
-  { move = 0xD471DE6C, level = 6 },                         # Snakebite
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x78410D9E, level = 38 },                        # Venus Balltrap
-]
+id = "sheldon_myrtle"  # Sheldon Myrtle
+
+[edit.moves]
+whk00870 = 6  # Snakebite
+whk00780 = 19  # Whip Crack
+whk00740 = 35  # Anchors Aweigh
+whk01260 = 38  # Venus Balltrap
 
 [[edit.cards]]
-id = 0xB3ADB78F  # GK/MF · forest
+id = "c04011370"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 212, technique = 194, pressure = 205, physical = 221, intelligence = 192, agility = 225, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011370"
+head = "_face/04_GO1/c04011370/c04011370.g4tx"
+hair = "#4A7A5D"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

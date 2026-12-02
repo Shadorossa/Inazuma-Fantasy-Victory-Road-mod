@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034300"  # Thanatos
-moves = [
-  { move = 0xBD2BB49C, level = 1 },                         # Dark Matter
-  { move = 0x34E4CEAB, level = 37 },                        # Barbarian Shield
-  { move = 0x09BBF3D9, level = 43 },                        # Dark Whirlwind
-  { move = 0x22EF6FDB, level = 60 },                        # Dark Phoenix
-]
+id = "thanatos"  # Thanatos
+
+[edit.moves]
+whs01350 = 1  # Dark Matter
+whd00560 = 37  # Barbarian Shield
+who00400 = 43  # Dark Whirlwind
+whs00860 = 60  # Dark Phoenix
 
 [[edit.cards]]
-id = 0x7455BC94  # FW/MF · forest
+id = "c03034300"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 308, control = 207, technique = 255, pressure = 176, physical = 208, intelligence = 154, agility = 143, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fênix de cinzas[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]灰の不死鳥[C]\\n[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]灰烬凤凰[C]\\n[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]灰燼鳳凰[C]\\n[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034300"
+head = "_face/03_IE3/c03034300/c03034300.g4tx"
+hair = "#5F2B85"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

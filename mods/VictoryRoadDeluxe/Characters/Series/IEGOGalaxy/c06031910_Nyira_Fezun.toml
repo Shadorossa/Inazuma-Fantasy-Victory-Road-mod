@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031910"  # Nyira Fezun
-moves = [
-  { move = 0xB2085681, level = 2 },                         # Volcanic Rock
-  { move = 0x9EA7BBCD, level = 13 },                        # Magmire
-  { move = 0x518BCA26, level = 32 },                        # Fire Tornado
-  { move = 0xFA40689A, level = 51 },                        # Solar Nexus
-]
+id = "nyira_fezun"  # Nyira Fezun
+
+[edit.moves]
+whs02540 = 2  # Volcanic Rock
+who01230 = 13  # Magmire
+whs00030 = 32  # Fire Tornado
+whs02130 = 51  # Solar Nexus
 
 [[edit.cards]]
-id = 0x053FD796  # FW/MF · mountain
+id = "c06031910"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 288, technique = 248, pressure = 234, physical = 204, intelligence = 266, agility = 158, freedom = 289 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Tornado vulcânico[C]\\nPoder de [CR]Furacão de F
 description.ja = "[CPASSIVE01]火山の竜巻[C]\\nチーム全員の[CR]ファイアトルネード[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]火山龙卷[C]\\n全队[CR]烈焰龙卷风[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]火山龍捲[C]\\n全隊[CR]烈焰龍捲風[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031910"
+head = "_face/06_GO3/c06031910/c06031910.g4tx"
+hair = "#452913"
+face = "#9DA2A8"
+iris = ""
+skin = "#9DA2A7"

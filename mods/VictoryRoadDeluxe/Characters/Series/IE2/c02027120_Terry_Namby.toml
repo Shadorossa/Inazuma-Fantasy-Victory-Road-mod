@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027120"  # Terry Namby
-moves = [
-  { move = 0x520F1E48, level = 18 },                        # Psycho Shot
-  { move = 0x6633159F, level = 28 },                        # Gravitation
-  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
-  { move = 0x4E5B398C, level = 49 },                        # Acrobat Bomber
-]
+id = "terry_namby"  # Terry Namby
+
+[edit.moves]
+whs00230 = 18  # Psycho Shot
+whd00300 = 28  # Gravitation
+whs00180 = 38  # Patriot Shot
+whs00520 = 49  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0xCC458792  # FW/DF · mountain
+id = "c02027120"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 262, technique = 211, pressure = 189, physical = 154, intelligence = 178, agility = 163, freedom = 401 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Farol do glaciar[C]\\nQuando um colega «Canhoneir
 description.ja = "[CPASSIVE01]氷河の灯台[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冰川灯塔[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冰川燈塔[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027120"
+head = "_face/02_IE2/c02027120/c02027120.g4tx"
+hair = "#E5DCC6"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036730"  # Sahara Kalahari
-moves = [
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xC5B27C7E, level = 24 },                        # Storm Rider
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-  { move = 0xF309624E, level = 40 },                        # Dual Smash
-]
+id = "sahara_kalahari"  # Sahara Kalahari
+
+[edit.moves]
+whk00150 = 20  # Rocket Kobushi
+whk00560 = 24  # Storm Rider
+whk00630 = 38  # Million Hands
+whk00340 = 40  # Dual Smash
 
 [[edit.cards]]
-id = 0xF2788F00  # GK/MF · fire
+id = "c03036730"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fintas do fogo[C]\\nQuando um colega «Cérebro» 
 description.ja = "[CPASSIVE01]炎のフェイント[C]\\n「頭脳派」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之假动作[C]\\n「智将」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]火焰之假動作[C]\\n「智將」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036730"
+head = "_face/03_IE3/c03036730/c03036730.g4tx"
+hair = "#CFC5A5"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

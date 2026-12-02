@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210280"  # Hector Thareos
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
-  { move = 0xEEFFAE21, level = 30 },                        # Jungle Jam
-  { move = 0x19B4B151, level = 30 },                        # Great Blaster
-]
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whd00310 = 20  # Dual Storm
+whd01020 = 30  # Jungle Jam
+whs02180 = 30  # Great Blaster
 
 [[edit.cards]]
-id = 0x5E112820  # DF/FW · fire
+id = "c11210280"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 190, technique = 190, pressure = 238, physical = 261, intelligence = 281, agility = 197, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ira do campeão[C]\\nNo seu meio-campo: poder de [
 description.ja = "[CPASSIVE01]王者の怒り[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冠军之怒[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍之怒[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210280"
+head = "_face/11_VICTORY/c11210280/c11210280.g4tx"
+hair = "#62537E"
+face = "#F9BC9D"
+iris = "#FF71F1"
+skin = "#F9BC9D"

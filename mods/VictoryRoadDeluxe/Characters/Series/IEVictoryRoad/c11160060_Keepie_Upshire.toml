@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160060"  # Keepie Upshire
-moves = [
-  { move = 0x1A868BED, level = 13 },                        # Clone Defence
-  { move = 0x4EA586F0, level = 20 },                        # Grand Glow
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "keepie_upshire"  # Keepie Upshire
+
+[edit.moves]
+whd00250 = 13  # Clone Defence
+who10050 = 20  # Grand Glow
+who00250 = 30  # Deceptor Dribble
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xF7A27F7E  # MF/DF · forest
+id = "c11160060"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 248, technique = 242, pressure = 176, physical = 213, intelligence = 213, agility = 189, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]A bola pensa[C]\\nCom a bola: técnica [CPASSIVE01
 description.ja = "[CPASSIVE01]ボールが考える[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]会思考的球[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]會思考的球[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160060"
+head = "_face/11_VICTORY/c11160060/c11160060.g4tx"
+hair = "#2E2D3B"
+face = "#C38C77"
+iris = "#627383"
+skin = "#C38C77"

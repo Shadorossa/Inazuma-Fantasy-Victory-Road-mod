@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010100"  # Les Belisha
-moves = [
-  { move = 0x520F1E48, level = 16 },                        # Psycho Shot
-  { move = 0x259F08C6, level = 19 },                        # Whirlwind Twister
-  { move = 0x78E027BC, level = 34 },                        # Shine Drive
-  { move = 0xB633C4E1, level = 38 },                        # Photon Crash
-]
+id = "les_belisha"  # Les Belisha
+
+[edit.moves]
+whs00230 = 16  # Psycho Shot
+who00030 = 19  # Whirlwind Twister
+whs00300 = 34  # Shine Drive
+whd00290 = 38  # Photon Crash
 
 [[edit.cards]]
-id = 0x15ECBDE4  # FW/MF · fire
+id = "c01010100"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 234, technique = 207, pressure = 220, physical = 201, intelligence = 211, agility = 209, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa ousada[C]\\nPor cada colega «Goleador» em 
 description.ja = "[CPASSIVE01]大胆な牙[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nその全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大胆獠牙[C]\\n场上每有1名「射手」的队友：其中每人的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大膽獠牙[C]\\n場上每有1名「射手」的隊友：其中每人的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010100"
+head = "_face/01_IE1/c01010100/c01010100.g4tx"
+hair = "#655732"
+face = "#E7B070"
+iris = "#000000"
+skin = "#E7B070"

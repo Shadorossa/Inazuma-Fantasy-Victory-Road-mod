@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035840"  # Aurora Sorker
-moves = [
-  { move = 0x86F5F6E8, level = 21 },                        # Cupid's Arrow
-  { move = 0x4E5B398C, level = 38 },                        # Acrobat Bomber
-  { move = 0xEDBAD1F1, level = 39 },                        # Brimstone Rain
-  { move = 0xBD2BB49C, level = 53 },                        # Dark Matter
-]
+id = "aurora_sorker"  # Aurora Sorker
+
+[edit.moves]
+whs02060 = 21  # Cupid's Arrow
+whs00520 = 38  # Acrobat Bomber
+whs01630 = 39  # Brimstone Rain
+whs01350 = 53  # Dark Matter
 
 [[edit.cards]]
-id = 0xF6E8DEB3  # FW/MF · forest
+id = "c06035840"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 261, technique = 254, pressure = 196, physical = 166, intelligence = 230, agility = 161, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035840"
+head = "_face/06_GO3/c06035840/c06035840.g4tx"
+hair = "#82BDC3"
+face = "#E7E7E7"
+iris = "#000000"
+skin = "#E7E7E7"

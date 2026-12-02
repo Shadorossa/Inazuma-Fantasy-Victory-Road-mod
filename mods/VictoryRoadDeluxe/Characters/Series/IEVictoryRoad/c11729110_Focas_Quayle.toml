@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11729110"  # Focas Quayle
-moves = [
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xBA662B00, level = 30 },                        # Pterrordactyl Swoop
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "focas_quayle"  # Focas Quayle
+
+[edit.moves]
+who00750 = 20  # Frosticle
+who00200 = 30  # Heaven's Time
+whd00990 = 30  # Pterrordactyl Swoop
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xE7F089D9  # MF/DF · wind
+id = "c11729110"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força na adversidade[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]逆境の力[C]\\nビハインド中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆境之力[C]\\n落后时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆境之力[C]\\n落後時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11729110"
+head = "_face/11_VICTORY/c11729110/c11729110.g4tx"
+hair = "#9CD9B7"
+face = "#EFA679"
+iris = "#661665"
+skin = "#EFA679"

@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029840_5000"  # Venom Braggard
-moves = [
-  { move = 0xB8A509A7, level = 1 },                         # Asterocks
-  { move = 0x2296A01A, level = 22 },                        # Southern Cross
-  { move = 0x4A17EE80, level = 41 },                        # Hunter's Net
-  { move = 0xEEFFAE21, level = 52 },                        # Jungle Jam
-]
+
+[edit.moves]
+whd01040 = 1  # Asterocks
+who00430 = 22  # Southern Cross
+whd00730 = 41  # Hunter's Net
+whd01020 = 52  # Jungle Jam
 
 [[edit.cards]]
-id = 0x6CF375CC  # DF/MF · forest
+id = "c05029840_5000"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 193, technique = 207, pressure = 255, physical = 211, intelligence = 302, agility = 217, freedom = 238 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029840_5000"
+head = "_face/05_GO2/c05029840/c05029840.g4tx"
+hair = "#242227"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

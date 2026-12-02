@@ -1,0 +1,14 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Siempre a muerte»: each player whose team has a carrier on the pitch gets every stat x stat_mult while the team is
+# losing. One copy counts (team_carries holds once however many carry it). `hold`: the change is taken back from him as
+# soon as a condition stops holding (the team draws or leads, the last carrier is substituted); his other stat changes
+# («Potencia+», passives) are other set_stat sources and stay.
+[[add]]
+id = "talent_never_give_up"
+on = "match:actor_tick"
+hold = true
+when = { team_carries = ["VictoryRoadDeluxe.never_give_up"], score = "trailing" }
+do = { set_stat = { stat = ["kick", "control", "technique", "pressure", "physical", "intelligence", "agility"], mult = "${config.talents.never_give_up.stat_mult}" } }

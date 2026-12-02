@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090070"  # Igor Pitsikatov
-moves = [
-  { move = 0x7207C577, level = 13 },                        # Boost Glider
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x38094535, level = 30 },                        # Sub-Terfuge
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "igor_pitsikatov"  # Igor Pitsikatov
+
+[edit.moves]
+who00150 = 13  # Boost Glider
+who00290 = 20  # Aurora Dribble
+who00620 = 30  # Sub-Terfuge
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0xFE874F06  # MF/DF · forest
+id = "c08090070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Armadilha na neve[C]\\nPor cada colega «Cérebro�
 description.ja = "[CPASSIVE01]雪の罠[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]雪中陷阱[C]\\n场上每有1名「智将」的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]雪中陷阱[C]\\n場上每有1名「智將」的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090070"
+head = "_face/08_ORION/c08090070/c08090070.g4tx"
+hair = "#3F5F76"
+face = "#FEDCB7"
+iris = "#309E23"
+skin = "#FEDCB7"

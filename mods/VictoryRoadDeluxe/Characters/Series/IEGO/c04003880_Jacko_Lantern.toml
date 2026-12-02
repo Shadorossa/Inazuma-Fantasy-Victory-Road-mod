@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003880"  # Jacko Lantern
-moves = [
-  { move = 0x3EC287DE, level = 18 },                        # Bubble Gum
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x79E3E635, level = 28 },                        # Racing Flame
-  { move = 0xB37CD264, level = 42 },                        # Am-Bush
-]
+id = "jacko_lantern"  # Jacko Lantern
+
+[edit.moves]
+who00320 = 18  # Bubble Gum
+who00700 = 19  # Grand Slam
+whd00610 = 28  # Racing Flame
+whd00590 = 42  # Am-Bush
 
 [[edit.cards]]
-id = 0xAF09A59A  # MF/DF · fire
+id = "c04003880"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 354, control = 205, technique = 181, pressure = 167, physical = 250, intelligence = 147, agility = 153, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lanterna de abóbora[C]\\nPor cada colega «Ilusio
 description.ja = "[CPASSIVE01]カボチャのランタン[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]南瓜灯[C]\\n场上每有1名「幻术师」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]南瓜燈[C]\\n場上每有1名「幻術師」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003880"
+head = "_face/04_GO1/c04003880/c04003880.g4tx"
+hair = "#903E88"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706020"  # Caspian Hearken
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "caspian_hearken"  # Caspian Hearken
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00630 = 20  # Ultra Moon
+whs00800 = 30  # Security Shot
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xEFBCF31B  # MF/FW · forest
+id = "c11706020"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Quadro na cabeça[C]\\nInteligência [CPASSIVE01]+
 description.ja = "[CPASSIVE01]頭の中の作戦板[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]脑中战术板[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]腦中戰術板[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706020"
+head = "_face/11_VICTORY/c11706020/c11706020.g4tx"
+hair = "#2E2828"
+face = "#D4A08B"
+iris = "#756955"
+skin = "#D4A08B"

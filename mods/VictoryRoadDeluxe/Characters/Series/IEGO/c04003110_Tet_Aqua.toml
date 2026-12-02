@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003110"  # Tet Aqua
-moves = [
-  { move = 0x518BCA26, level = 4 },                         # Fire Tornado
-  { move = 0x2B8C597E, level = 50 },                        # Fugue Wave
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
-  { move = 0xF4604B0E, level = 60 },                        # Fancy-Footwork
-]
+id = "tet_aqua"  # Tet Aqua
+
+[edit.moves]
+whs00030 = 4  # Fire Tornado
+who00830 = 50  # Fugue Wave
+whd00790 = 60  # Ozone Flayer
+whd01230 = 60  # Fancy-Footwork
 
 [[edit.cards]]
-id = 0x711A255C  # FW/MF · fire
+id = "c04003110"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 240, technique = 201, pressure = 165, physical = 190, intelligence = 170, agility = 149, freedom = 363 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fogo do mar[C]\\nPor cada colega «Divino» em cam
 description.ja = "[CPASSIVE01]海の炎[C]\\nピッチ上の「神」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]海之火[C]\\n场上每有1名「神圣」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]海之火[C]\\n場上每有1名「神聖」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003110"
+head = "_face/04_GO1/c04003110/c04003110.g4tx"
+hair = "#BF3455"
+face = "#ECB990"
+iris = "#A08150"
+skin = "#ECB990"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021240"  # Kayson
-moves = [
-  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
-  { move = 0x514A6198, level = 1 },                         # Asteroid Belt
-  { move = 0x09BBF3D9, level = 41 },                        # Dark Whirlwind
-  { move = 0x142DBE2A, level = 55 },                        # Foul Offence
-]
+
+[edit.moves]
+whd00270 = 1  # Heavy Mettle
+whd00420 = 1  # Asteroid Belt
+who00400 = 41  # Dark Whirlwind
+who00210 = 55  # Foul Offence
 
 [[edit.cards]]
-id = 0xBD32C191  # DF/MF · wind
+id = "c02021240"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 196, technique = 196, pressure = 234, physical = 242, intelligence = 277, agility = 193, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gravidade partilhada[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]分かち合う重力[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]共享重力[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]共享重力[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021240"
+head = "_face/02_IE2/c02021240/c02021240.g4tx"
+hair = "#434D56"
+face = "#FFE1B2"
+iris = "#FF6716"
+skin = "#FFDDAD"

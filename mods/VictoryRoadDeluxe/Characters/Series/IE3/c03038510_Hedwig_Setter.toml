@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038510"  # Hedwig Setter
-moves = [
-  { move = 0x3EC287DE, level = 12 },                        # Bubble Gum
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x4E5B398C, level = 42 },                        # Acrobat Bomber
-  { move = 0xC7A9BB3A, level = 49 },                        # Whirlwind Cut
-]
+id = "hedwig_setter"  # Hedwig Setter
+
+[edit.moves]
+who00320 = 12  # Bubble Gum
+who00160 = 13  # Afterimage
+whs00520 = 42  # Acrobat Bomber
+who00180 = 49  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x23154EDF  # MF/FW · forest
+id = "c03038510"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 240, technique = 248, pressure = 203, physical = 165, intelligence = 227, agility = 188, freedom = 293 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Plano da folhagem[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]木の葉の作戦[C]\\n自チームのGKのテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶之计划[C]\\n己方门将的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉之計劃[C]\\n己方門將的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038510"
+head = "_face/03_IE3/c03038510/c03038510.g4tx"
+hair = "#0D7250"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

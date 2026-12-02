@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024060"  # Mackenzie Fordline
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0xB2BEB853, level = 37 },                        # Whale Guard
-  { move = 0x2B343D01, level = 42 },                        # Cyclone
-]
+id = "mackenzie_fordline"  # Mackenzie Fordline
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whd00210 = 1  # Blade Attack
+whd00490 = 37  # Whale Guard
+whd00070 = 42  # Cyclone
 
 [[edit.cards]]
-id = 0xBB5E874F  # MF/DF · wind
+id = "c02024060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 234, technique = 230, pressure = 193, physical = 174, intelligence = 215, agility = 185, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré de ideias[C]\\nTécnica [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]アイデアの潮[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]灵感之潮[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]靈感之潮[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024060"
+head = "_face/02_IE2/c02024060/c02024060.g4tx"
+hair = "#C6583F"
+face = "#BA835A"
+iris = "#3A250A"
+skin = "#BA835A"

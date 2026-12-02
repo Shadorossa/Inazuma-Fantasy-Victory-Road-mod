@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090180"  # Veles
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xDEB28A7B, level = 20 },                        # Monkey Turn
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-]
+id = "veles"  # Veles
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+who00190 = 20  # Monkey Turn
+whs01530 = 30  # Warhead
+who00370 = 38  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x78DD39FE  # MF/FW · forest
+id = "c08090180"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 232, technique = 215, pressure = 181, physical = 143, intelligence = 190, agility = 185, freedom = 304 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Relâmpago travesso[C]\\nQuando um colega «Novato
 description.ja = "[CPASSIVE01]いたずらな稲妻[C]\\n「ルーキー」の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]顽皮闪电[C]\\n「新人」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]頑皮閃電[C]\\n「新人」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090180"
+head = "_face/08_ORION/c08090180/c08090180.g4tx"
+hair = "#837AA5"
+face = "#FEDCB7"
+iris = "#38BAD9"
+skin = "#FEDCB7"

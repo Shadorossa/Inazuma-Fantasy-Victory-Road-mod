@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022440"  # Seats
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0xABA58912, level = 1 },                         # Ignited Steal
-  { move = 0xA5777314, level = 35 },                        # Assault Shot
-  { move = 0x6DAEF91C, level = 65 },                        # Supernova
-]
+id = "seats"  # Seats
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+whd00480 = 1  # Ignited Steal
+whs00890 = 35  # Assault Shot
+whs00810 = 65  # Supernova
 
 [[edit.cards]]
-id = 0xAB0A12CD  # DF/FW · forest
+id = "c02022440"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 193, technique = 216, pressure = 238, physical = 236, intelligence = 284, agility = 197, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Assentos de supernova[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]超新星の座[C]\\nビハインド中：\\nチーム全員の[CR]スーパーノヴァ[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]超新星之座[C]\\n落后时：全队[CR]超新星[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]超新星之座[C]\\n落後時：全隊[CR]超新星[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022440"
+head = "_face/02_IE2/c02022440/c02022440.g4tx"
+hair = "#887D9F"
+face = "#ECB990"
+iris = "#E1D3B8"
+skin = "#ECB990"

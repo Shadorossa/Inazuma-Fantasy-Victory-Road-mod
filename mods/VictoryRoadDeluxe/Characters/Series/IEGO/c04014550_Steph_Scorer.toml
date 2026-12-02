@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014550"  # Steph Scorer
-moves = [
-  { move = 0x2A4E3349, level = 22 },                        # Heart Beat
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x0B011EBF, level = 56 },                        # Fireball Screw
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-]
+id = "steph_scorer"  # Steph Scorer
+
+[edit.moves]
+who00930 = 22  # Heart Beat
+who00730 = 26  # Hey Presto
+whs01180 = 56  # Fireball Screw
+whs00510 = 58  # Meteor Blade
 
 [[edit.cards]]
-id = 0xB2C8598D  # FW/MF · fire
+id = "c04014550"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 261, technique = 150, pressure = 157, physical = 190, intelligence = 182, agility = 234, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014550"
+head = "_face/04_GO1/c04014550/c04014550.g4tx"
+hair = "#483C38"
+face = "#F1B67B"
+iris = "#7D6760"
+skin = "#F1B67B"

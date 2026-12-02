@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027500"  # Shinken Gaku
-moves = [
-  { move = 0xA9A7000B, level = 7 },                         # Bouncing Bunny
-  { move = 0x05124F07, level = 20 },                        # Fission and Fusion
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0xFB8202AD, level = 49 },                        # Gaussian Goal
-]
+id = "shinken_gaku"  # Shinken Gaku
+
+[edit.moves]
+whs01940 = 7  # Bouncing Bunny
+whs01980 = 20  # Fission and Fusion
+who00850 = 38  # Athena's Anthem
+whs02030 = 49  # Gaussian Goal
 
 [[edit.cards]]
-id = 0x3CDD7342  # FW/MF · forest
+id = "c05027500"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 259, technique = 231, pressure = 158, physical = 211, intelligence = 188, agility = 186, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pisada forte da mata[C]\\nNo meio-campo adversári
 description.ja = "[CPASSIVE01]茂みの踏みしめ[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]密林重踏[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]密林重踏[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027500"
+head = "_face/05_GO2/c05027500/c05027500.g4tx"
+hair = "#314F67"
+face = "#F6E5CB"
+iris = "#6C4772"
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002090"  # Hans Randall
-moves = [
-  { move = 0x1F0836D6, level = 8 },                         # Comet Shot
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x0597D3F9, level = 24 },                        # Dragon Tornado
-  { move = 0xE937AD43, level = 68 },                        # Dragon Slayer
-]
+id = "hans_randall"  # Hans Randall
+
+[edit.moves]
+whs00140 = 8  # Comet Shot
+who00050 = 8  # Dash Accelerator
+whs00350 = 24  # Dragon Tornado
+whs01030 = 68  # Dragon Slayer
 
 [[edit.cards]]
-id = 0x52858DA1  # FW/MF · fire
+id = "c01002090"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno dragão[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]小さな竜[C]\\nピッチ上の同じシリーズの味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]小龙[C]\\n场上每有1名同系列的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]小龍[C]\\n場上每有1名同系列的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002090"
+head = "_face/01_IE1/c01002090/c01002090.g4tx"
+hair = "#42769B"
+face = "#BE8E68"
+iris = "#7F6C41"
+skin = "#BE8E68"

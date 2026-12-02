@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036950"  # Devlin Ogor
-moves = [
-  { move = 0x31CB59B2, level = 11 },                        # God Hand
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xA491AFFF, level = 43 },                        # Majin the Hand
-  { move = 0xDBA0E5E3, level = 52 },                        # Gigant Wall
-]
+id = "devlin_ogor"  # Devlin Ogor
+
+[edit.moves]
+whk01710 = 11  # God Hand
+whk00530 = 30  # God Hand X
+whk00220 = 43  # Majin the Hand
+whk00170 = 52  # Gigant Wall
 
 [[edit.cards]]
-id = 0xAEBC058C  # GK/DF · fire
+id = "c03036950"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 207, technique = 184, pressure = 215, physical = 212, intelligence = 207, agility = 255, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça fria do fogo[C]\\nNo primeiro terço de ca
 description.ja = "[CPASSIVE01]炎の冷静沈着[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之冷静头脑[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之冷靜頭腦[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036950"
+head = "_face/03_IE3/c03036950/c03036950.g4tx"
+hair = "#E1D3B8"
+face = "#E29084"
+iris = "#000000"
+skin = "#E29084"

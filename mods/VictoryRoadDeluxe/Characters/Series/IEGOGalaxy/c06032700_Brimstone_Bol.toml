@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032700"  # Brimstone Bol
-moves = [
-  { move = 0x803E3403, level = 13 },                        # Overclock Spiral
-  { move = 0xC8FD1C4B, level = 26 },                        # Holograb
-  { move = 0x64485347, level = 30 },                        # Psi Arrow
-  { move = 0xC8760A18, level = 54 },                        # Falling Planet
-]
+id = "brimstone_bol"  # Brimstone Bol
+
+[edit.moves]
+whs02560 = 13  # Overclock Spiral
+who01250 = 26  # Holograb
+who01290 = 30  # Psi Arrow
+whs02110 = 54  # Falling Planet
 
 [[edit.cards]]
-id = 0x040F6433  # FW/MF · mountain
+id = "c06032700"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 257, technique = 219, pressure = 221, physical = 205, intelligence = 242, agility = 205, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Planeta em queda livre[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]落ちゆく惑星[C]\\nピッチ上の[CPASSIVE01]ファラム・ディーテ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]自由落体行星[C]\\n场上每有1名[CPASSIVE01]法拉姆狄斯[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]自由落體行星[C]\\n場上每有1名[CPASSIVE01]法拉姆狄斯[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032700"
+head = "_face/06_GO3/c06032700/c06032700.g4tx"
+hair = "#F8E8E8"
+face = "#C9966B"
+iris = "#91784A"
+skin = "#C9966B"

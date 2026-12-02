@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005450"  # Isaiah Shutt
-moves = [
-  { move = 0x2EBA803A, level = 15 },                        # Dirt Ball
-  { move = 0x4E9A9232, level = 16 },                        # Spinning Cut
-  { move = 0x4031A7F5, level = 29 },                        # Mole Fake
-  { move = 0xB1FBC783, level = 48 },                        # Reflect Buster
-]
+id = "isaiah_shutt"  # Isaiah Shutt
+
+[edit.moves]
+whs00360 = 15  # Dirt Ball
+whd00130 = 16  # Spinning Cut
+who00170 = 29  # Mole Fake
+whs00280 = 48  # Reflect Buster
 
 [[edit.cards]]
-id = 0x64EE52C8  # FW/MF · mountain
+id = "c01005450"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 238, technique = 211, pressure = 203, physical = 189, intelligence = 200, agility = 203, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto feroz[C]\\nCom a bola, no meio-campo adve
 description.ja = "[CPASSIVE01]獰猛な本能[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]凶猛本能[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]兇猛本能[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005450"
+head = "_face/01_IE1/c01005450/c01005450.g4tx"
+hair = "#AE491B"
+face = "#EBAD70"
+iris = "#000000"
+skin = "#EBAD70"

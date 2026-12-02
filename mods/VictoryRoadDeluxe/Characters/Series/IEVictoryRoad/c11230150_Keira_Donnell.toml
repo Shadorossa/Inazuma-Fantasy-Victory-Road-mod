@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230150"  # Keira Donnell
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x0710C61E, level = 20 },                        # Perimeter Zone
-  { move = 0x660EED1E, level = 30 },                        # Low Scythe Slice
-  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
-]
+id = "keira_donnell"  # Keira Donnell
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00440 = 20  # Perimeter Zone
+who01190 = 30  # Low Scythe Slice
+whd00730 = 38  # Hunter's Net
 
 [[edit.cards]]
-id = 0x9339BB54  # DF/MF · forest
+id = "c11230150"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Paciência de Caçadora[C]\\nQuando um colega da s
 description.ja = "[CPASSIVE01]狩人の忍耐[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猎手的耐心[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獵手的耐心[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230150"
+head = "_face/11_VICTORY/c11230150/c11230150.g4tx"
+hair = "#3D3F4C"
+face = "#E4A37B"
+iris = "#66699C"
+skin = "#E4A37B"

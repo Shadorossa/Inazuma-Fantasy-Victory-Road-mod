@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027280"  # Darren Catt
-moves = [
-  { move = 0x627FC293, level = 14 },                        # Meteor Attack
-  { move = 0x132416F6, level = 29 },                        # Dog Run
-  { move = 0x34256515, level = 35 },                        # Dynamite Shot
-  { move = 0x4890FB67, level = 44 },                        # Twin Boost
-]
+id = "darren_catt"  # Darren Catt
+
+[edit.moves]
+whs00110 = 14  # Meteor Attack
+who00610 = 29  # Dog Run
+whs00170 = 35  # Dynamite Shot
+whs00020 = 44  # Twin Boost
 
 [[edit.cards]]
-id = 0x34ECD141  # FW/MF · wind
+id = "c02027280"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 231, technique = 200, pressure = 201, physical = 192, intelligence = 193, agility = 182, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chicotada do poente[C]\\nQuando um colega «Acroba
 description.ja = "[CPASSIVE01]西風の鞭打ち[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]西风鞭击[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]西風鞭擊[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027280"
+head = "_face/02_IE2/c02027280/c02027280.g4tx"
+hair = "#424A3E"
+face = "#F1B67B"
+iris = "#771B1B"
+skin = "#F1B67B"

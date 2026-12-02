@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11260010"  # Harper Evans
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0x6C6C932B, level = 20 },                        # Megaton Head
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x00D8C57C, level = 38 },                        # Fireball Storm
-]
+
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+whs00910 = 20  # Megaton Head
+whd00410 = 30  # Flame Dance
+whs00450 = 38  # Fireball Storm
 
 [[edit.cards]]
-id = 0x3E779B17  # FW/DF · mountain
+id = "c11260010"  # FW/DF · mountain
 growth = "normal"
 stats = { kick = 340, control = 247, technique = 250, pressure = 196, physical = 209, intelligence = 217, agility = 171, freedom = 263 }
 cells = { rogue_rarity = 5 }
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Estrela da cidade[C]\\nQuando um colega da saga IE
 description.ja = "[CPASSIVE01]街の星[C]\\nIE1シリーズの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]城市之星[C]\\nIE1系列的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]城市之星[C]\\nIE1系列的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11260010"
+head = "_face/11_VICTORY/c11260010/c11260010.g4tx"
+hair = "#57392E"
+face = "#FDC0A1"
+iris = "#2C1A10"
+skin = "#FDC0A1"

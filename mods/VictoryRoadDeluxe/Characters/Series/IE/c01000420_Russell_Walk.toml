@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000420"  # Russell Walk
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0xAB6422AC, level = 15 },                        # Phantom Shot
-  { move = 0x0F703132, level = 30 },                        # Black Magic
-  { move = 0xA6763B84, level = 55 },                        # Gladius Arch
-]
+id = "russell_walk"  # Russell Walk
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whs00090 = 15  # Phantom Shot
+who00100 = 30  # Black Magic
+whs01040 = 55  # Gladius Arch
 
 [[edit.cards]]
-id = 0x1C71343D  # DF/FW · forest
+id = "c01000420"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 242, technique = 262, pressure = 200, physical = 221, intelligence = 305, agility = 161, freedom = 263 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Barca de Caronte[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]カロンの舟[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]卡戎之舟[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]卡戎之舟[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000420"
+head = "_face/01_IE1/c01000420/c01000420.g4tx"
+hair = "#7C8B90"
+face = "#DCCBB4"
+iris = "#000000"
+skin = "#DCCBB4"

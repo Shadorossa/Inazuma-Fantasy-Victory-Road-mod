@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023010"  # Chitoh
 moves = [
-  { move = 0x07704782, level = 13 },                        # Rejection
-  { move = 0x62DEE8B1, level = 24 },                        # Jumping Whack
-  { move = 0x9B3048AB, level = 43 },                        # Shadow Catch
-  { move = 0x9AF2229C, level = 61 },                        # Gravity Point
+  { move = "whk01130", level = 13 },                        # Rejection
+  { move = "whk01070", level = 24 },                        # Jumping Whack
+  { move = "whk00800", level = 43 },                        # Shadow Catch
+  { move = "whk00900", level = 61 },                        # Gravity Point
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7046AE42, level = 20 },                        # wkk00790
+  { move = "wkk00790", level = 20 },                        # wkk00790
 ]
 
 [[edit.cards]]
-id = 0xAC6F17BF  # GK/MF · forest
+id = "c05023010"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 223, technique = 215, pressure = 274, physical = 203, intelligence = 273, agility = 257, freedom = 355 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Rejeição absoluta[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]絶対拒絶[C]\\nピッチ上の[CPASSIVE01]ガル[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]绝对拒斥[C]\\n场上每有1名[CPASSIVE01]卡鲁队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]絕對拒斥[C]\\n場上每有1名[CPASSIVE01]卡魯隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023010"
+head = "_face/05_GO2/c05023010/c05023010.g4tx"
+hair = "#F6F5B7"
+face = "#F8C89A"
+iris = "#BA87C9"
+skin = "#F8C89A"

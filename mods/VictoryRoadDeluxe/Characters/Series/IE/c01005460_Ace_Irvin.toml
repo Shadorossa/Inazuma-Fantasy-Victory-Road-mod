@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005460"  # Ace Irvin
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x025FD09B, level = 36 },                        # Volcano Cut
-  { move = 0x5F989B9E, level = 43 },                        # Wyvern Crash
-  { move = 0x427719AC, level = 55 },                        # Gale Dash
-]
+id = "ace_irvin"  # Ace Irvin
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+whd00340 = 36  # Volcano Cut
+whs00830 = 43  # Wyvern Crash
+who00270 = 55  # Gale Dash
 
 [[edit.cards]]
-id = 0x4FC3010B  # MF/DF · fire
+id = "c01005460"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu fluido[C]\\nPor cada colega «Ilusionista» e
 description.ja = "[CPASSIVE01]流麗なベール[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]流畅面纱[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]流暢面紗[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005460"
+head = "_face/01_IE1/c01005460/c01005460.g4tx"
+hair = "#817384"
+face = "#F1CCA0"
+iris = "#D1AD2A"
+skin = "#F1CCA0"

@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Lucia's route (IE3): split back out of ie3_ultimate_2 exactly as it was before the fusion (owner 2026-11-25: as it was before): node, tiles and links of the pre-fusion chain, its one road as a two-row snake on the GO honeycomb (owner 2026-11-25: every board isometric like GO); the board's picture is the Ultimate Allstars' stadium until its own is rendered.
@@ -38,7 +38,7 @@ Radius = 2.5  # the talk input works this close to him
 Npc = "c06037370"  # the chain icon's character, in her own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
-BoardSpacing = 8.0  # metres per column: the board's pages on screen inside a 16:10 screen, above the team card
+BoardSpacing = 7.91  # metres per column: the largest that keeps the third row (chest lz_s_chest_1 behind its lock) inside the visible area (owner 2026-12-01)
 View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up
 Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_ie3_ultimate_2.g4tx:chronicle_deluxe_chain_stadium_ie3_ultimate_2"  # that view as the board's background (Images/chain_stadium)
 Enter = false  # the node opens its chain board at once: the walk is only this picture
@@ -64,7 +64,7 @@ Title.zh_hant = "露榭的特別大賽"
 [VRFW.Chain.Board]
 Layout = "hex"  # the honeycomb of the GO boards (owner 2026-11-25: every board isometric like GO), one page
 Cols = 7
-Rows = 2
+Rows = 3  # a third row for chest lz_s_chest_1 behind its lock (owner 2026-12-01)
 
 
 [[VRFW.Chain.RankReward]]
@@ -354,15 +354,14 @@ Chance = 15
 Id = "lz_chest_1"
 Kind = "chest"
 Pos = [3, 2]
-Links = ["lz_s_chest_1"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]  # «Mejora de supertécnica» (owner 2026-11-30: no coach medal)
 Item = "abl_000001"
 
   # the S chest (every match of its branch won with rank S): IE3 reward «Mano espiritual»
 [[VRFW.Chain.Tile]]
 Id = "lz_s_chest_1"
-Kind = "schest"
-Pos = [2, 2]
+Kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
+Pos = [2, 3]  # was [2, 2]: lock lz_lock_1 took that cell (owner 2026-12-01)
 [[VRFW.Chain.Tile.Reward]]  # Mano espiritual (manual)
 Item = 0xA1DEB97A
 
@@ -375,6 +374,14 @@ Item = 0xA1DEB97A
 Id = "start"
 Kind = "start"
 Pos = [1, 1]
+
+[[VRFW.Chain.Tile]]
+Id = "lz_lock_1"
+Kind = "blocked"  # the lock before chest lz_s_chest_1: rank S on every earlier match (owner 2026-12-01)
+Pos = [2, 2]
+Links = ["lz_chest_1", "lz_s_chest_1"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this board, derived from its roads (owner 2026-12-01)
 
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)

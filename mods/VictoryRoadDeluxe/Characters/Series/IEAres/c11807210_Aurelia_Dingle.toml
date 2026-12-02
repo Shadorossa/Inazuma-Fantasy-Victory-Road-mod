@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807210"  # Aurelia Dingle
 birthday = { month = 1, day = 21 }
-moves = [
-  { move = 0x2C3D95DD, level = 13 },                        # Sleeping Dust
-  { move = 0x530CDFC1, level = 20 },                        # Mystifying Mist
-  { move = 0xC5D2FDE2, level = 30 },                        # Oglitteration
-  { move = 0xBCE9DEAB, level = 38 },                        # Chaos Break
-]
+
+[edit.moves]
+whd00470 = 13  # Sleeping Dust
+whd00720 = 20  # Mystifying Mist
+whd01010 = 30  # Oglitteration
+whs01250 = 38  # Chaos Break
 
 [[edit.cards]]
-id = 0x8EFFA106  # MF/DF · forest
+id = "c11807210"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 270, technique = 304, pressure = 219, physical = 155, intelligence = 281, agility = 201, freedom = 335 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Drible de principiante[C]\\nAo ganhar com uma supe
 description.ja = "[CPASSIVE01]初心者のドリブル[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]新手盘带[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]新手盤帶[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807210"
+head = "_face/11_VICTORY/c11807210/c11807210.g4tx"
+hair = "#886A38"
+face = "#FDC7A1"
+iris = "#E5B05A"
+skin = "#FDC7A1"

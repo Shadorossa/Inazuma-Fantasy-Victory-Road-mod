@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027200"  # Perry Postiche
-moves = [
-  { move = 0xD824318D, level = 13 },                        # Swan Dive
-  { move = 0x5C38F92C, level = 24 },                        # Mistral
-  { move = 0xC0FD6AFB, level = 36 },                        # Fireball Head
-  { move = 0xF64674CB, level = 47 },                        # Fist of Justice
-]
+id = "perry_postiche"  # Perry Postiche
+
+[edit.moves]
+whk00370 = 13  # Swan Dive
+whk00180 = 24  # Mistral
+whk00260 = 36  # Fireball Head
+whk00440 = 47  # Fist of Justice
 
 [[edit.cards]]
-id = 0xFC355B49  # GK/FW · fire
+id = "c02027200"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 204, technique = 189, pressure = 204, physical = 212, intelligence = 200, agility = 235, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho de brasa viva[C]\\nPoder dos remates que 
 description.ja = "[CPASSIVE01]熾火の閂[C]\\n「トリックスター」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]炭火门闩[C]\\n所受「幻术师」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]炭火門閂[C]\\n所受「幻術師」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027200"
+head = "_face/02_IE2/c02027200/c02027200.g4tx"
+hair = "#808B8B"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

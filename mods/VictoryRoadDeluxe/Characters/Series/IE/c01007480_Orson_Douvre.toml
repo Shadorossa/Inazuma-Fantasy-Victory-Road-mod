@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007480"  # Orson Douvre
-moves = [
-  { move = 0x8DFA4265, level = 6 },                         # Toughness Block
-  { move = 0xC0FD6AFB, level = 14 },                        # Fireball Head
-  { move = 0x8FBCFC3C, level = 29 },                        # Blazing Knuckle
-  { move = 0xEF5D458A, level = 55 },                        # Burnout
-]
+id = "orson_douvre"  # Orson Douvre
+
+[edit.moves]
+whk00110 = 6  # Toughness Block
+whk00260 = 14  # Fireball Head
+whk00210 = 29  # Blazing Knuckle
+whk00450 = 55  # Burnout
 
 [[edit.cards]]
-id = 0x7B49E40E  # GK/DF · mountain
+id = "c01007480"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho seguro[C]\\nPor cada colega «Goleador» 
 description.ja = "[CPASSIVE01]確かな閂[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n獲得テンション[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳固门闩[C]\\n场上每有1名「射手」的队友：获得的气势[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩固門閂[C]\\n場上每有1名「射手」的隊友：獲得的氣勢[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007480"
+head = "_face/01_IE1/c01007480/c01007480.g4tx"
+hair = "#7F501A"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

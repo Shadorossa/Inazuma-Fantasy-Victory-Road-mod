@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031720"  # Daniele Sanctis
-moves = [
-  { move = 0xDBA0E5E3, level = 1 },                         # Gigant Wall
-  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
-  { move = 0xBFCC20E7, level = 33 },                        # Wood Chopper
-  { move = 0xA3980723, level = 63 },                        # Colosseum Guard
-]
+id = "daniele_sanctis"  # Daniele Sanctis
+
+[edit.moves]
+whk00170 = 1  # Gigant Wall
+whk00210 = 1  # Blazing Knuckle
+whk00130 = 33  # Wood Chopper
+whk00620 = 63  # Colosseum Guard
 
 [[edit.cards]]
-id = 0x76B486F8  # GK/MF · fire
+id = "c03031720"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 193, technique = 180, pressure = 262, physical = 205, intelligence = 231, agility = 306, freedom = 242 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Gigante de pedra[C]\\nPoder de [CR]Muro Gigante[C]
 description.ja = "[CPASSIVE01]石の巨人[C]\\n[CR]ギガントウォール[C]と[CR]コロッセオガード[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]石巨人[C]\\n[CR]巨人之壁[C]和[CR]角斗场之壁[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]石巨人[C]\\n[CR]巨人之壁[C]和[CR]競技場要塞[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031720"
+head = "_face/03_IE3/c03031720/c03031720.g4tx"
+hair = "#59493F"
+face = "#EEA57B"
+iris = "#375FA6"
+skin = "#EEA57B"

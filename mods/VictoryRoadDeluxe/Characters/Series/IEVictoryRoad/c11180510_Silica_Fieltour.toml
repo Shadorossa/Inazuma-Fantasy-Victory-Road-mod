@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180510"  # Silica Fieltour
-moves = [
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0x50880BAF, level = 20 },                        # Frozen Steal
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-]
+id = "silica_fieltour"  # Silica Fieltour
+
+[edit.moves]
+whk00460 = 13  # Ice Block
+whd00520 = 20  # Frozen Steal
+whk00790 = 30  # Crystal Barrier
+whk00870 = 38  # Snakebite
 
 [[edit.cards]]
-id = 0x01189533  # GK/DF · wind
+id = "c11180510"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 207, technique = 174, pressure = 193, physical = 261, intelligence = 192, agility = 250, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cofre Blindado de Ânimo[C]\\nQuando alguém da su
 description.ja = "[CPASSIVE01]士気の金庫室[C]\\n自チームの選手のセーブ時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]士气金库[C]\\n己方球员扑救成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]士氣金庫[C]\\n己方球員撲救成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180510"
+head = "_face/11_VICTORY/c11180510/c11180510.g4tx"
+hair = "#B7C9D7"
+face = "#FEE0D6"
+iris = "#DC98D5"
+skin = "#FEE0D6"

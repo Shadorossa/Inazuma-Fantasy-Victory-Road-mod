@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003510"  # Filbert Weissman
-moves = [
-  { move = 0xC513565C, level = 2 },                         # Doom Spear
-  { move = 0x4FE09C7A, level = 25 },                        # Acrobatic Keep
-  { move = 0x9FEEC7A9, level = 49 },                        # Gigaton Head
-  { move = 0x19BA3BFC, level = 56 },                        # Dance on Air
-]
+id = "filbert_weissman"  # Filbert Weissman
+
+[edit.moves]
+whs01400 = 2  # Doom Spear
+who00870 = 25  # Acrobatic Keep
+whs02070 = 49  # Gigaton Head
+who00810 = 56  # Dance on Air
 
 [[edit.cards]]
-id = 0x76138D80  # FW/MF · mountain
+id = "c04003510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 223, technique = 236, pressure = 174, physical = 213, intelligence = 173, agility = 209, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lança de luz[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]光の槍[C]\\nピッチ上の[CPASSIVE01]アンリミテッドシャイニング[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]光之枪[C]\\n场上每有1名[CPASSIVE01]究极闪光[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]光之槍[C]\\n場上每有1名[CPASSIVE01]究極閃光[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003510"
+head = "_face/04_GO1/c04003510/c04003510.g4tx"
+hair = "#FEE292"
+face = "#BB8652"
+iris = "#32160A"
+skin = "#BB8652"

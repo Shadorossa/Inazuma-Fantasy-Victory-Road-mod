@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030610"  # Jeongsu Cho
-moves = [
-  { move = 0x5B3151F0, level = 1 },                         # Nitro Slap
-  { move = 0x47657634, level = 20 },                        # Flame Breath
-  { move = 0xEF5D458A, level = 20 },                        # Burnout
-  { move = 0x5E7E4775, level = 30 },                        # Table-Turner
-]
+id = "jeongsu_cho"  # Jeongsu Cho
 VRFW.MoveGrades = [
   { Move = 0x5B3151F0, Grade = 1 },                         # Nitro Slap
 ]
 
+[edit.moves]
+whk00580 = 1  # Nitro Slap
+whk00290 = 20  # Flame Breath
+whk00450 = 20  # Burnout
+whk00280 = 30  # Table-Turner
+
 [[edit.cards]]
-id = 0xE4E7D869  # GK/MF · forest
+id = "c03030610"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 188, technique = 171, pressure = 252, physical = 209, intelligence = 220, agility = 261, freedom = 209 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Respiro da forja[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]鍛冶場の小休止[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]炉火间歇[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]爐火間歇[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030610"
+head = "_face/03_IE3/c03030610/c03030610.g4tx"
+hair = "#9A2211"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

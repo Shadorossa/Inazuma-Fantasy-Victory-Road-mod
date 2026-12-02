@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005620"  # Darrel Jeeling
-moves = [
-  { move = 0x88B554E0, level = 32 },                        # Galatyn
-  { move = 0xEBD03938, level = 44 },                        # Utter Gutsiness Catch
-  { move = 0xF14FDC17, level = 46 },                        # Shot Pocket
-  { move = 0xA6D711A6, level = 60 },                        # Full Power Shield
-]
+id = "darrel_jeeling"  # Darrel Jeeling
+
+[edit.moves]
+whk00610 = 32  # Galatyn
+whk00250 = 44  # Utter Gutsiness Catch
+whk00040 = 46  # Shot Pocket
+whk00120 = 60  # Full Power Shield
 
 [[edit.cards]]
-id = 0x282B1061  # GK/MF · forest
+id = "c01005620"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira sólida[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]堅牢な塹壕[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]坚实战壕[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]堅實戰壕[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005620"
+head = "_face/01_IE1/c01005620/c01005620.g4tx"
+hair = "#C88678"
+face = "#E7B06F"
+iris = "#77A396"
+skin = "#E7B06F"

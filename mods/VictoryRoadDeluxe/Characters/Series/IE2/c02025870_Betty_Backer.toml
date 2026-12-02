@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025870"  # Betty Backer
-moves = [
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0x7A67325B, level = 34 },                        # Flame Dance
-  { move = 0x4BD584B7, level = 56 },                        # Power Charge
-  { move = 0x97C48D68, level = 59 },                        # Astro Gate
-]
+id = "betty_backer"  # Betty Backer
+
+[edit.moves]
+whs00060 = 1  # Dragon Crash
+whd00410 = 34  # Flame Dance
+whd00630 = 56  # Power Charge
+whs01260 = 59  # Astro Gate
 
 [[edit.cards]]
-id = 0x14EA80D3  # FW/DF · forest
+id = "c02025870"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 239, technique = 204, pressure = 180, physical = 225, intelligence = 177, agility = 205, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chicotada da folhagem[C]\\nQuando um colega «Ilus
 description.ja = "[CPASSIVE01]茂みの鞭打ち[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]枝叶鞭击[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]枝葉鞭擊[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025870"
+head = "_face/02_IE2/c02025870/c02025870.g4tx"
+hair = "#63526D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

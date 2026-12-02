@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006580"  # Adam Icklock
-moves = [
-  { move = 0xBE0E4AD0, level = 9 },                         # Fireball Knuckle
-  { move = 0x8DFA4265, level = 27 },                        # Toughness Block
-  { move = 0x5C38F92C, level = 62 },                        # Mistral
-  { move = 0xA01CD34D, level = 75 },                        # Temporal Wall
-]
+id = "adam_icklock"  # Adam Icklock
+
+[edit.moves]
+whk00030 = 9  # Fireball Knuckle
+whk00110 = 27  # Toughness Block
+whk00180 = 62  # Mistral
+whk00420 = 75  # Temporal Wall
 
 [[edit.cards]]
-id = 0xC237E95C  # GK/MF · fire
+id = "c01006580"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 224, technique = 184, pressure = 211, physical = 196, intelligence = 184, agility = 223, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza serena[C]\\nQuando a sua equipa marca:\\
 description.ja = "[CPASSIVE01]穏やかな要塞[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]平静要塞[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]平靜要塞[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006580"
+head = "_face/01_IE1/c01006580/c01006580.g4tx"
+hair = "#9C7E73"
+face = "#C89150"
+iris = "#93451A"
+skin = "#C89150"

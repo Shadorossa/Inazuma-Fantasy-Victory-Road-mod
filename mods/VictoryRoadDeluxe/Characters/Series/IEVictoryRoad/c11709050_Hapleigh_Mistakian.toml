@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709050"  # Hapleigh Mistakian
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "hapleigh_mistakian"  # Hapleigh Mistakian
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+who00800 = 20  # Ball Lightning
+who00500 = 30  # Heel Drop
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF89E758A  # MF/FW · fire
+id = "c11709050"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ensaio de fogo[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]炎のトライ[C]\\n[CPASSIVE01]ラグビー部[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烈火达阵[C]\\n[CPASSIVE01]橄榄球社[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]烈火達陣[C]\\n[CPASSIVE01]橄欖球社[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709050"
+head = "_face/11_VICTORY/c11709050/c11709050.g4tx"
+hair = "#CA662B"
+face = "#FEE0D6"
+iris = "#EC9939"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070160"  # Drexel Kixley
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "drexel_kixley"  # Drexel Kixley
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+whd00670 = 20  # Stone Prison
+who00500 = 30  # Heel Drop
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x005CEF5C  # DF/MF · mountain
+id = "c11070160"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 189, technique = 186, pressure = 224, physical = 279, intelligence = 259, agility = 193, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tropeção na sombra[C]\\nNo seu meio-campo: poder
 description.ja = "[CPASSIVE01]影でのつまずき[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]暗中绊脚[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]暗中絆腳[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070160"
+head = "_face/11_VICTORY/c11070160/c11070160.g4tx"
+hair = "#DD824B"
+face = "#FDC0A1"
+iris = "#D7957E"
+skin = "#FDC0A1"

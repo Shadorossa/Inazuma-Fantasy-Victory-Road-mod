@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031500"  # S'harqiyah
-moves = [
-  { move = 0xE452F107, level = 3 },                         # Dust Javelin
-  { move = 0xAC91D94F, level = 11 },                        # Major Miner
-  { move = 0x035C1112, level = 27 },                        # Gungnir
-  { move = 0x568262FA, level = 43 },                        # Dark Tornado
-]
+id = "s_harqiyah"  # S'harqiyah
+
+[edit.moves]
+whs02520 = 3  # Dust Javelin
+who01210 = 11  # Major Miner
+whs00650 = 27  # Gungnir
+whs00430 = 43  # Dark Tornado
 
 [[edit.cards]]
-id = 0x153E1FB3  # FW/MF · forest
+id = "c06031500"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 230, technique = 221, pressure = 224, physical = 227, intelligence = 216, agility = 213, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lança de Odin[C]\\nQuando um colega faz um sprint
 description.ja = "[CPASSIVE01]オーディンの槍[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]奥丁之枪[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]奧丁之槍[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031500"
+head = "_face/06_GO3/c06031500/c06031500.g4tx"
+hair = "#E4A363"
+face = "#E4A363"
+iris = "#752727"
+skin = "#E4A363"

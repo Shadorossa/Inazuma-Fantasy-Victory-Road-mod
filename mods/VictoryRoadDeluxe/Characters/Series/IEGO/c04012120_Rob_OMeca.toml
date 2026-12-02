@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012120"  # Rob O'Meca
-moves = [
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0x5B3151F0, level = 12 },                        # Nitro Slap
-  { move = 0xDBA0E5E3, level = 31 },                        # Gigant Wall
-  { move = 0xE6C22010, level = 38 },                        # Claw de Force
-]
+id = "rob_o_meca"  # Rob O'Meca
+
+[edit.moves]
+whk00780 = 12  # Whip Crack
+whk00580 = 12  # Nitro Slap
+whk00170 = 31  # Gigant Wall
+whk01280 = 38  # Claw de Force
 
 [[edit.cards]]
-id = 0xDFEB384A  # GK/DF · wind
+id = "c04012120"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 204, technique = 231, pressure = 166, physical = 284, intelligence = 173, agility = 247, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos do Vento[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]風の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]风之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]風之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012120"
+head = "_face/04_GO1/c04012120/c04012120.g4tx"
+hair = "#F8EEE6"
+face = "#C9956B"
+iris = "#54817A"
+skin = "#C9956B"

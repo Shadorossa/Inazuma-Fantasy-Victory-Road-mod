@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006300"  # Robin Cruise
-moves = [
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 11 },                        # Wood Chopper
-  { move = 0xC2BBD4A2, level = 22 },                        # Wild Claw
-  { move = 0xEBD03938, level = 35 },                        # Utter Gutsiness Catch
-]
+id = "robin_cruise"  # Robin Cruise
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00130 = 11  # Wood Chopper
+whk00160 = 22  # Wild Claw
+whk00250 = 35  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x0E631FE6  # GK/FW · mountain
+id = "c01006300"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça serena[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]穏やかな鎧[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]平静铠甲[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]平靜鎧甲[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006300"
+head = "_face/01_IE1/c01006300/c01006300.g4tx"
+hair = "#948D71"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

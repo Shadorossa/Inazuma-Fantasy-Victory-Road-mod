@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023330"  # Pelta Chincha
-moves = [
-  { move = 0xB9676390, level = 6 },                         # Particle Accelerator
-  { move = 0xC2E6ADBF, level = 12 },                        # Log Roll
-  { move = 0xA9E3374B, level = 38 },                        # Cyclone Sprint
-  { move = 0x1C4D4906, level = 50 },                        # Whirlpool
-]
+id = "pelta_chincha"  # Pelta Chincha
+
+[edit.moves]
+whd01140 = 6  # Particle Accelerator
+who00680 = 12  # Log Roll
+whd00780 = 38  # Cyclone Sprint
+whd00750 = 50  # Whirlpool
 
 [[edit.cards]]
-id = 0x9C1FCB64  # DF/MF · mountain
+id = "c05023330"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fuga da toca[C]\\nQuando um colega da sua própria
 description.ja = "[CPASSIVE01]巣穴からの脱出[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]洞穴脱逃[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]洞穴脫逃[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023330"
+head = "_face/05_GO2/c05023330/c05023330.g4tx"
+hair = "#9FA5D9"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

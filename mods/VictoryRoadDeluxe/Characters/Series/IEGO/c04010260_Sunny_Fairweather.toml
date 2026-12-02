@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010260"  # Sunny Fairweather
-moves = [
-  { move = 0x20D01E43, level = 25 },                        # Hey Presto
-  { move = 0x25276CB9, level = 54 },                        # Solar Surprise
-  { move = 0x066442FB, level = 58 },                        # Gusher Crusher
-  { move = 0x518BCA26, level = 60 },                        # Fire Tornado
-]
+id = "sunny_fairweather"  # Sunny Fairweather
+
+[edit.moves]
+who00730 = 25  # Hey Presto
+whd00870 = 54  # Solar Surprise
+whs02490 = 58  # Gusher Crusher
+whs00030 = 60  # Fire Tornado
 
 [[edit.cards]]
-id = 0x13C88B9C  # FW/MF · fire
+id = "c04010260"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010260"
+head = "_face/04_GO1/c04010260/c04010260.g4tx"
+hair = "#E16533"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

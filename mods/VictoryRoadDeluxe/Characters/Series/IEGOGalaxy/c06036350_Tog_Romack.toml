@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036350"  # Tog Romack
-moves = [
-  { move = 0xEDBAD1F1, level = 25 },                        # Brimstone Rain
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xA3F886BF, level = 42 },                        # Rock Hammer
-]
+id = "tog_romack"  # Tog Romack
+
+[edit.moves]
+whs01630 = 25  # Brimstone Rain
+whd00230 = 30  # Shooting Star
+who00520 = 38  # The Ikaros
+whd01350 = 42  # Rock Hammer
 
 [[edit.cards]]
-id = 0xF113AFFD  # MF/DF · fire
+id = "c06036350"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 238, technique = 305, pressure = 223, physical = 146, intelligence = 258, agility = 169, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036350"
+head = "_face/06_GO3/c06036350/c06036350.g4tx"
+hair = "#AA89BE"
+face = "#AA89BE"
+iris = "#8FC320"
+skin = "#F7E2F5"

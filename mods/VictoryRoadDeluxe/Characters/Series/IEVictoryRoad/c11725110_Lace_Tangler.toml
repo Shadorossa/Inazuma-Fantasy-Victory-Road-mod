@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725110"  # Lace Tangler
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "lace_tangler"  # Lace Tangler
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00550 = 20  # Matador Feint
+who00630 = 30  # Ultra Moon
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xAD263661  # MF/DF · forest
+id = "c11725110"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Movimento coral[C]\\nAgilidade [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]合唱の動き[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]合唱般的跑动[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]合唱般的跑動[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725110"
+head = "_face/11_VICTORY/c11725110/c11725110.g4tx"
+hair = "#9391A7"
+face = "#FEDACA"
+iris = "#9E678E"
+skin = "#FFDACA"

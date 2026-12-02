@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001060"  # Josh Spear
-moves = [
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x18C035B4, level = 27 },                        # Ghost Pull
-  { move = 0x01DB04F5, level = 35 },                        # Defence Scan
-  { move = 0xAA67E325, level = 50 },                        # Desert Blast
-]
+id = "josh_spear"  # Josh Spear
+
+[edit.moves]
+who00140 = 1  # Bewildered
+whd00150 = 27  # Ghost Pull
+whd00140 = 35  # Defence Scan
+whd00580 = 50  # Desert Blast
 
 [[edit.cards]]
-id = 0xC7A83E80  # FW/MF · forest
+id = "c01001060"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Jogador online[C]\\nCom um colega «Goleador» da 
 description.ja = "[CPASSIVE01]オンラインプレイヤー[C]\\n「ストライカー」の同じチームの味方がピッチにいる間：\\n相手チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]在线玩家[C]\\n场上有「射手」的同队的队友时：对方全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]線上玩家[C]\\n場上有「射手」的同隊的隊友時：對方全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001060"
+head = "_face/01_IE1/c01001060/c01001060.g4tx"
+hair = "#82685B"
+face = "#F1CD99"
+iris = "#000000"
+skin = "#F1CD99"

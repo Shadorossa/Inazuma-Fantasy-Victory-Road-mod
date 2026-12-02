@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012210"  # Bianca Snough
-moves = [
-  { move = 0x8B90AAAC, level = 11 },                        # Fortissimo
-  { move = 0xAC1ACF1C, level = 23 },                        # Flower Plower
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-  { move = 0xB04EE8D8, level = 64 },                        # Scream of Eden
-]
+id = "bianca_snough"  # Bianca Snough
+
+[edit.moves]
+whs01570 = 11  # Fortissimo
+whs02150 = 23  # Flower Plower
+who00020 = 62  # Flurry Dash
+whs02640 = 64  # Scream of Eden
 
 [[edit.cards]]
-id = 0xF680D5D0  # FW/MF · forest
+id = "c04012210"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 244, technique = 239, pressure = 223, physical = 231, intelligence = 212, agility = 193, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012210"
+head = "_face/04_GO1/c04012210/c04012210.g4tx"
+hair = "#695076"
+face = "#F7E5CB"
+iris = "#921E1E"
+skin = "#F7E5CB"

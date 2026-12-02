@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005890"  # Sam O'Reilly
-moves = [
-  { move = 0x3EC287DE, level = 17 },                        # Bubble Gum
-  { move = 0x4D1E465C, level = 25 },                        # Fake Bomber
-  { move = 0x4E5B398C, level = 37 },                        # Acrobat Bomber
-  { move = 0x485150D9, level = 55 },                        # Body Shield
-]
+id = "sam_o_reilly"  # Sam O'Reilly
+
+[edit.moves]
+who00320 = 17  # Bubble Gum
+whd00330 = 25  # Fake Bomber
+whs00520 = 37  # Acrobat Bomber
+whd00430 = 55  # Body Shield
 
 [[edit.cards]]
-id = 0xC141E4A0  # MF/DF · fire
+id = "c01005890"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 239, technique = 211, pressure = 155, physical = 184, intelligence = 166, agility = 162, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olhar versátil[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]万能の眼差し[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]万能目光[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]萬能目光[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005890"
+head = "_face/01_IE1/c01005890/c01005890.g4tx"
+hair = "#43586D"
+face = "#DCAA69"
+iris = "#3A2918"
+skin = "#DCAA69"

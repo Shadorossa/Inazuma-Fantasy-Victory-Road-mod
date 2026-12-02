@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029820_5000"  # Goldus Janque
-moves = [
-  { move = 0xE647BCEE, level = 1 },                         # God Hand V
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xD471DE6C, level = 42 },                        # Snakebite
-  { move = 0x07704782, level = 52 },                        # Rejection
-]
+
+[edit.moves]
+whk00850 = 1  # God Hand V
+whk01100 = 30  # Song of the Three Kingdoms
+whk00870 = 42  # Snakebite
+whk01130 = 52  # Rejection
 
 [[edit.cards]]
-id = 0x0F2340F6  # GK/DF · mountain
+id = "c05029820_5000"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 189, technique = 153, pressure = 228, physical = 275, intelligence = 211, agility = 269, freedom = 267 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029820_5000"
+head = "_face/05_GO2/c05029820/c05029820.g4tx"
+hair = "#AE7710"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

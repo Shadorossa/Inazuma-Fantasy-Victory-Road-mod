@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038210"  # Reese Fryer
-moves = [
-  { move = 0x73C5AF40, level = 7 },                         # Dash Accelerator
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0xB13A6C3D, level = 16 },                        # Zigzag Flame
-  { move = 0xBDAE2862, level = 45 },                        # Hellfire
-]
+id = "reese_fryer"  # Reese Fryer
+
+[edit.moves]
+who00050 = 7  # Dash Accelerator
+whs00150 = 12  # Rolling Kick
+whd00690 = 16  # Zigzag Flame
+whs00980 = 45  # Hellfire
 
 [[edit.cards]]
-id = 0x265A585A  # DF/FW · forest
+id = "c03038210"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 205, technique = 197, pressure = 201, physical = 213, intelligence = 244, agility = 171, freedom = 381 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rastro da floresta[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]森の軌跡[C]\\n林属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之轨迹[C]\\n所有林属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之軌跡[C]\\n所有林屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038210"
+head = "_face/03_IE3/c03038210/c03038210.g4tx"
+hair = "#33435C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036460"  # Stu Potter
-moves = [
-  { move = 0x0CF4E55C, level = 8 },                         # Double Touch
-  { move = 0x518BCA26, level = 12 },                        # Fire Tornado
-  { move = 0x087999EE, level = 26 },                        # Heel Drop
-  { move = 0x07D16DA0, level = 36 },                        # Inazuma-1
-]
+id = "stu_potter"  # Stu Potter
+
+[edit.moves]
+who00300 = 8  # Double Touch
+whs00030 = 12  # Fire Tornado
+who00500 = 26  # Heel Drop
+whs00050 = 36  # Inazuma-1
 
 [[edit.cards]]
-id = 0x8D49C51C  # DF/MF · wind
+id = "c03036460"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 196, technique = 185, pressure = 221, physical = 212, intelligence = 251, agility = 201, freedom = 320 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cadeado da ventania[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]烈風の封鎖[C]\\n[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]烈风之封锁[C]\\n[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]烈風之封鎖[C]\\n[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036460"
+head = "_face/03_IE3/c03036460/c03036460.g4tx"
+hair = "#39334B"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

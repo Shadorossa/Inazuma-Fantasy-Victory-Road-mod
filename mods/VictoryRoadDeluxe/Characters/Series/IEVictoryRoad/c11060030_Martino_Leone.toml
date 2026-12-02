@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060030"  # Martino Leone
-moves = [
-  { move = 0x9A755221, level = 13 },                        # Cyber Realm
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0x8B31808E, level = 30 },                        # Wormhole
-  { move = 0x1FA91CF4, level = 38 },                        # Negative Feedback
-]
+id = "martino_leone"  # Martino Leone
+
+[edit.moves]
+whk10020 = 13  # Cyber Realm
+whk00610 = 20  # Galatyn
+whk00410 = 30  # Wormhole
+whk01020 = 38  # Negative Feedback
 
 [[edit.cards]]
-id = 0x4189589E  # GK/DF · forest
+id = "c11060030"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garra do Leste[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]東の爪[C]\\nピッチ上の[CPASSIVE01]東風異国館[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]东方之爪[C]\\n场上每有1名[CPASSIVE01]东风异国馆[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]東方之爪[C]\\n場上每有1名[CPASSIVE01]東風異國館[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060030"
+head = "_face/11_VICTORY/c11060030/c11060030.g4tx"
+hair = "#E3DAC1"
+face = "#FFDCC9"
+iris = "#C0EBE2"
+skin = "#FFDCC9"

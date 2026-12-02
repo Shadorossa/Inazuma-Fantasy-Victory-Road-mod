@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000620"  # Tez La
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0xED7B7A4F, level = 20 },                        # Defence Equation
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0x0F4DC9B3, level = 35 },                        # Logicstical Sync
-]
+id = "tez_la"  # Tez La
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whd01220 = 20  # Defence Equation
+whd00780 = 35  # Cyclone Sprint
+whd01390 = 35  # Logicstical Sync
 
 [[edit.cards]]
-id = 0x4DCDCFF4  # DF/MF · forest
+id = "c04000620"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 196, technique = 150, pressure = 231, physical = 252, intelligence = 238, agility = 177, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000620"
+head = "_face/04_GO1/c04000620/c04000620.g4tx"
+hair = "#567A7A"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

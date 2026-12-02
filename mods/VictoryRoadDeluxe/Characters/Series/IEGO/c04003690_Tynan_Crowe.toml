@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003690"  # Tynan Crowe
 moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0x9FEEC7A9, level = 5 },                         # Gigaton Head
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0xF4A1E0B0, level = 60 },                        # Entropic Arrows
+  { move = "whs01590", level = 1 },                         # Will-o'-the-Wisp Shot
+  { move = "whs02070", level = 5 },                         # Gigaton Head
+  { move = "who00780", level = 34 },                        # Blast Mine
+  { move = "whs01620", level = 60 },                        # Entropic Arrows
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x56196535, level = 20 },                        # wkd00200
+  { move = "wkd00200", level = 20 },                        # wkd00200
 ]
 
 [[edit.cards]]
-id = 0xBC8CB9D1  # MF/FW · forest
+id = "c04003690"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Bispo branco[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]白のビショップ[C]\\n[CPASSIVE01]エンシャントダーク[C]の味方のシュート時：\\nプレッシャー[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]白主教[C]\\n[CPASSIVE01]远古黑暗[C]的队友射门时：压迫[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]白主教[C]\\n[CPASSIVE01]遠古黑暗[C]的隊友射門時：壓迫[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003690"
+head = "_face/04_GO1/c04003690/c04003690.g4tx"
+hair = "#73409F"
+face = "#BB8652"
+iris = "#DF5E02"
+skin = "#BB8652"

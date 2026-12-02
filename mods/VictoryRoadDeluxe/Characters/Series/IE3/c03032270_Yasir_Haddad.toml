@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032270"  # Yasir Haddad
-moves = [
-  { move = 0x68982058, level = 1 },                         # Armadillo Circus
-  { move = 0x011AAF4B, level = 10 },                        # Gyro Head
-  { move = 0x574008CD, level = 25 },                        # Kung Fu Fighting
-  { move = 0xADAFE047, level = 52 },                        # Dual Strike
-]
+id = "yasir_haddad"  # Yasir Haddad
+
+[edit.moves]
+who00340 = 1  # Armadillo Circus
+whs00550 = 10  # Gyro Head
+whs00530 = 25  # Kung Fu Fighting
+whs00590 = 52  # Dual Strike
 
 [[edit.cards]]
-id = 0x1FBD1FB8  # MF/FW · forest
+id = "c03032270"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 250, technique = 266, pressure = 194, physical = 180, intelligence = 242, agility = 209, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Giro que ordena[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]秩序を生む回転[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]整队之旋[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]整隊之旋[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032270"
+head = "_face/03_IE3/c03032270/c03032270.g4tx"
+hair = "#5B6B3F"
+face = "#B57446"
+iris = "#000000"
+skin = "#B57446"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028340"  # Waylon Tripp
-moves = [
-  { move = 0x5049A011, level = 15 },                        # Spinning Shot
-  { move = 0xB2BEB853, level = 24 },                        # Whale Guard
-  { move = 0x6ADE9E01, level = 33 },                        # Illusory Ball
-  { move = 0x79224D8B, level = 39 },                        # Freeze Shot
-]
+id = "waylon_tripp"  # Waylon Tripp
+
+[edit.moves]
+whs00130 = 15  # Spinning Shot
+whd00490 = 24  # Whale Guard
+who00040 = 33  # Illusory Ball
+whs00200 = 39  # Freeze Shot
 
 [[edit.cards]]
-id = 0xC1F8E42C  # FW/MF · wind
+id = "c02028340"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 244, technique = 219, pressure = 213, physical = 166, intelligence = 211, agility = 189, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último empurrão em bloco[C]\\nNo último terço 
 description.ja = "[CPASSIVE01]一丸の最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028340"
+head = "_face/02_IE2/c02028340/c02028340.g4tx"
+hair = "#574D45"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

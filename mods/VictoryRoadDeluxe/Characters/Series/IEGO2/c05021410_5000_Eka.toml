@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021410_5000"  # Eka
-moves = [
-  { move = 0x7BC5D9F0, level = 1 },                         # Rotary Sander
-  { move = 0x2E1BAA18, level = 37 },                        # Crocodile Crush
-  { move = 0x8B31808E, level = 42 },                        # Wormhole
-  { move = 0x4AF2F3E2, level = 56 },                        # Bridge to Nowhere
-]
+
+[edit.moves]
+whk01060 = 1  # Rotary Sander
+whk01200 = 37  # Crocodile Crush
+whk00410 = 42  # Wormhole
+whk00890 = 56  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xD2BCED3C  # GK/MF · wind
+id = "c05021410_5000"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 193, technique = 174, pressure = 235, physical = 248, intelligence = 216, agility = 254, freedom = 375 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021410_5000"
+head = "_face/05_GO2/c05021410/c05021410.g4tx"
+hair = "#DAD1A6"
+face = "#AC8864"
+iris = "#E19216"
+skin = "#AC8864"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000220"  # Peter Drent
 birthday = { month = 2, day = 11 }
-moves = [
-  { move = 0x5405771D, level = 1 },                         # Supreme Spin
-  { move = 0x00196EC2, level = 20 },                        # Earthquake
-  { move = 0xB1FBC783, level = 42 },                        # Reflect Buster
-  { move = 0x2DFFFFEA, level = 64 },                        # Ground Quake
-]
+
+[edit.moves]
+whd00320 = 1  # Supreme Spin
+whd00040 = 20  # Earthquake
+whs00280 = 42  # Reflect Buster
+whd00570 = 64  # Ground Quake
 
 [[edit.cards]]
-id = 0x18FC488F  # DF/FW · mountain
+id = "c01000220"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Terremoto imperial[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]帝国の大地震[C]\\n[CPASSIVE01]帝国学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]帝国地震[C]\\n所有[CPASSIVE01]帝国[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]帝國地震[C]\\n所有[CPASSIVE01]帝國[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000220"
+head = "_face/01_IE1/c01000220/c01000220.g4tx"
+hair = "#403850"
+face = "#BA835A"
+iris = ""
+skin = "#B5805F"

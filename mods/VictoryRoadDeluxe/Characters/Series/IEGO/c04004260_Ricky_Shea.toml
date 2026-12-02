@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004260"  # Ricky Shea
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x0CF4E55C, level = 24 },                        # Double Touch
-  { move = 0x64CDCFB9, level = 48 },                        # Rising Dragon
-  { move = 0xEF3DC416, level = 51 },                        # Skytree Hop
-]
+id = "ricky_shea"  # Ricky Shea
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+who00300 = 24  # Double Touch
+who00840 = 48  # Rising Dragon
+whd01120 = 51  # Skytree Hop
 
 [[edit.cards]]
-id = 0xA1CA357B  # MF/DF · fire
+id = "c04004260"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Muro do recreio[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]休み時間の壁[C]\\nDFの[CPASSIVE01]稲妻ＫＦＣ[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]课间之墙[C]\\n所有后卫的[CPASSIVE01]闪电KFC[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]課間之牆[C]\\n所有後衛的[CPASSIVE01]閃電KFC[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004260"
+head = "_face/04_GO1/c04004260/c04004260.g4tx"
+hair = "#434D59"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036580"  # Bennet Goodacre
-moves = [
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x5DA7EA06, level = 12 },                        # Boomerang Bluff
-  { move = 0x56FBAD3B, level = 24 },                        # Seal Matrix
-  { move = 0x60F8D774, level = 38 },                        # Gravestone
-]
+id = "bennet_goodacre"  # Bennet Goodacre
+
+[edit.moves]
+who00140 = 1  # Bewildered
+who00760 = 12  # Boomerang Bluff
+who00860 = 24  # Seal Matrix
+whd00600 = 38  # Gravestone
 
 [[edit.cards]]
-id = 0x4030AD02  # MF/DF · mountain
+id = "c06036580"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 193, technique = 251, pressure = 220, physical = 167, intelligence = 169, agility = 247, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036580"
+head = "_face/06_GO3/c06036580/c06036580.g4tx"
+hair = "#FAEFF5"
+face = "#C0DBD2"
+iris = "#8F9675"
+skin = "#C0DBD2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023040"  # Gumille
-moves = [
-  { move = 0x0D0B77EA, level = 1 },                         # Floral Fiesta
-  { move = 0x56FBAD3B, level = 11 },                        # Seal Matrix
-  { move = 0xF94FAAA7, level = 20 },                        # Decoy Deploy
-  { move = 0x8A936B25, level = 49 },                        # Goopy Gloopy Goo
-]
+id = "gumille"  # Gumille
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+who00860 = 11  # Seal Matrix
+who01070 = 20  # Decoy Deploy
+whd01060 = 49  # Goopy Gloopy Goo
 
 [[edit.cards]]
-id = 0xD118E3FA  # DF/MF · fire
+id = "c05023040"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Emaranhado de flores[C]\\nPor cada colega «Ilusio
 description.ja = "[CPASSIVE01]花の絡まり[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]花丛缠绕[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]花叢纏繞[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023040"
+head = "_face/05_GO2/c05023040/c05023040.g4tx"
+hair = "#D7A9D6"
+face = "#F0CFB0"
+iris = "#39396B"
+skin = "#EFCFB0"

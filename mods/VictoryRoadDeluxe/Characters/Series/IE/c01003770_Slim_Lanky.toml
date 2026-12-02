@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003770"  # Slim Lanky
-moves = [
-  { move = 0x4523C86D, level = 15 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0x5C38F92C, level = 22 },                        # Mistral
-  { move = 0x88B554E0, level = 44 },                        # Galatyn
-]
+id = "slim_lanky"  # Slim Lanky
+
+[edit.moves]
+whk00190 = 15  # Killer Blade
+whk00130 = 20  # Wood Chopper
+whk00180 = 22  # Mistral
+whk00610 = 44  # Galatyn
 
 [[edit.cards]]
-id = 0x71F5D1CF  # GK/DF · wind
+id = "c01003770"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerca imperturbável[C]\\nQuando um colega ganha u
 description.ja = "[CPASSIVE01]動じない柵[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]泰然栅栏[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]泰然柵欄[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003770"
+head = "_face/01_IE1/c01003770/c01003770.g4tx"
+hair = "#828E82"
+face = "#DCB17E"
+iris = "#000000"
+skin = "#DCB17E"

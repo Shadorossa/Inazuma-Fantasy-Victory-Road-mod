@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031680"  # Droplit Turkana
-moves = [
-  { move = 0x87BC8A8C, level = 2 },                         # Hydro Flow
-  { move = 0xFD49C046, level = 8 },                         # Bubble Trouble
-  { move = 0x039DBAAC, level = 33 },                        # Land of Ice
-  { move = 0x6DD736DD, level = 45 },                        # Ribbon Shower
-]
+id = "droplit_turkana"  # Droplit Turkana
+
+[edit.moves]
+who01220 = 2  # Hydro Flow
+whs02530 = 8  # Bubble Trouble
+whd00240 = 33  # Land of Ice
+who00440 = 45  # Ribbon Shower
 
 [[edit.cards]]
-id = 0xDFA12BE2  # MF/DF · mountain
+id = "c06031680"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gota de gelo[C]\\nPoder de [CPASSIVE01]remate[C] [
 description.ja = "[CPASSIVE01]氷のしずく[C]\\n3m以内の相手の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]冰之水滴[C]\\n3米内对手的[CPASSIVE01]射门[C]威力[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]冰之水滴[C]\\n3米內對手的[CPASSIVE01]射門[C]威力[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031680"
+head = "_face/06_GO3/c06031680/c06031680.g4tx"
+hair = "#BBBB7B"
+face = "#C0DBD2"
+iris = "#4D364A"
+skin = "#C0DBD2"

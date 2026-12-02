@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023620"  # Rowan Beltzer
-moves = [
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0xB7F1AED6, level = 1 },                         # Double Cyclone
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0xB7300568, level = 32 },                        # Double Tornado
-]
+id = "rowan_beltzer"  # Rowan Beltzer
+
+[edit.moves]
+whd00070 = 1  # Cyclone
+whd00390 = 1  # Double Cyclone
+whs00320 = 1  # Back Tornado
+whs00780 = 32  # Double Tornado
 
 [[edit.cards]]
-id = 0x46680640  # DF/FW · wind
+id = "c02023620"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 203, technique = 213, pressure = 223, physical = 263, intelligence = 286, agility = 204, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ciclone defensivo[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]守りのサイクロン[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]防守旋风[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]防守旋風[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023620"
+head = "_face/02_IE2/c02023620/c02023620.g4tx"
+hair = "#5A6C7A"
+face = "#BD934A"
+iris = "#000000"
+skin = "#BD934A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080010"  # Ruelle Neurivieu
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0xFB0BF8BD, level = 38 },                        # Marshal's Light
-]
+id = "ruelle_neurivieu"  # Ruelle Neurivieu
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00750 = 20  # Whirlpool
+who00040 = 30  # Illusory Ball
+who10080 = 38  # Marshal's Light
 
 [[edit.cards]]
-id = 0xCC8F847D  # DF/MF · forest
+id = "c11080010"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 194, technique = 201, pressure = 235, physical = 261, intelligence = 277, agility = 188, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reverência ilusória[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]幻のお辞儀[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]虚幻的鞠躬[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]虛幻的鞠躬[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080010"
+head = "_face/11_VICTORY/c11080010/c11080010.g4tx"
+hair = "#5E5E5E"
+face = "#FEE0D6"
+iris = "#444444"
+skin = "#FEE0D6"

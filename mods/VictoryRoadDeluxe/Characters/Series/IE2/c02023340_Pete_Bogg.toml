@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023340"  # Pete Bogg
-moves = [
-  { move = 0x0CF4E55C, level = 10 },                        # Double Touch
-  { move = 0x627FC293, level = 18 },                        # Meteor Attack
-  { move = 0xDCF43422, level = 33 },                        # Aurora Dribble
-  { move = 0xADAFE047, level = 49 },                        # Dual Strike
-]
+id = "pete_bogg"  # Pete Bogg
+
+[edit.moves]
+who00300 = 10  # Double Touch
+whs00110 = 18  # Meteor Attack
+who00290 = 33  # Aurora Dribble
+whs00590 = 49  # Dual Strike
 
 [[edit.cards]]
-id = 0x16F9632D  # MF/FW · fire
+id = "c02023340"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Parede de rocha[C]\\nQuando um adversário de [CPA
 description.ja = "[CPASSIVE01]岩壁[C]\\n[CPASSIVE01]帝国学園[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]岩壁[C]\\n[CPASSIVE01]帝国[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]岩壁[C]\\n[CPASSIVE01]帝國[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023340"
+head = "_face/02_IE2/c02023340/c02023340.g4tx"
+hair = "#3D1008"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

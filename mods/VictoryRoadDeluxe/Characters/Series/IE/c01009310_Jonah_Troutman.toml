@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009310"  # Jonah Troutman
-moves = [
-  { move = 0x627FC293, level = 18 },                        # Meteor Attack
-  { move = 0x41F3CDC2, level = 24 },                        # Scorching Tackle
-  { move = 0x79224D8B, level = 31 },                        # Freeze Shot
-  { move = 0x2D3E5454, level = 49 },                        # Clone Shot
-]
+id = "jonah_troutman"  # Jonah Troutman
+
+[edit.moves]
+whs00110 = 18  # Meteor Attack
+who00070 = 24  # Scorching Tackle
+whs00200 = 31  # Freeze Shot
+whs00160 = 49  # Clone Shot
 
 [[edit.cards]]
-id = 0x4F1B3EF1  # FW/MF · forest
+id = "c01009310"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 285, technique = 275, pressure = 158, physical = 181, intelligence = 205, agility = 166, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Truque faminto[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]飢えた小技[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]饥渴把戏[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]飢渴把戲[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009310"
+head = "_face/01_IE1/c01009310/c01009310.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#648D89"
+skin = "#E7B06F"

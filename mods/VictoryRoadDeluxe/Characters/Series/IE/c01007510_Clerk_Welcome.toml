@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007510"  # Clerk Welcome
-moves = [
-  { move = 0x7EEA4EE9, level = 15 },                        # Blade Attack
-  { move = 0x142DBE2A, level = 22 },                        # Foul Offence
-  { move = 0x025FD09B, level = 40 },                        # Volcano Cut
-  { move = 0x514A6198, level = 47 },                        # Asteroid Belt
-]
+id = "clerk_welcome"  # Clerk Welcome
+
+[edit.moves]
+whd00210 = 15  # Blade Attack
+who00210 = 22  # Foul Offence
+whd00340 = 40  # Volcano Cut
+whd00420 = 47  # Asteroid Belt
 
 [[edit.cards]]
-id = 0xAB493570  # DF/MF · mountain
+id = "c01007510"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Redemoinho teimoso[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]意地っ張りな旋風[C]\\n各ハーフの最後の3分の1：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]倔强旋风[C]\\n每个半场的最后三分之一：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]倔強旋風[C]\\n每個半場的最後三分之一：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007510"
+head = "_face/01_IE1/c01007510/c01007510.g4tx"
+hair = "#95B85C"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009770"  # Shaun Staid
-moves = [
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0xE9968761, level = 21 },                        # Rocket Kobushi
-  { move = 0xA7157B91, level = 22 },                        # Power Shield
-  { move = 0xEBD03938, level = 35 },                        # Utter Gutsiness Catch
-]
+id = "shaun_staid"  # Shaun Staid
+
+[edit.moves]
+whk00090 = 12  # Pressure Punch
+whk00150 = 21  # Rocket Kobushi
+whk00020 = 22  # Power Shield
+whk00250 = 35  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x1E4831AB  # GK/MF · wind
+id = "c01009770"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho inamovível do ar[C]\\nPor cada colega de
 description.ja = "[CPASSIVE01]空の不動の閂[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]空之不动门闩[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]空之不動門閂[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009770"
+head = "_face/01_IE1/c01009770/c01009770.g4tx"
+hair = "#CA6F28"
+face = "#EECF98"
+iris = "#000000"
+skin = "#EFCE9B"

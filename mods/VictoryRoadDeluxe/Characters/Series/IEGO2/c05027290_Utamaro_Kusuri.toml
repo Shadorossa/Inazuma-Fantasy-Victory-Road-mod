@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027290"  # Utamaro Kusuri
-moves = [
-  { move = 0xBBE07677, level = 8 },                         # Sidewinder
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x4031A7F5, level = 16 },                        # Mole Fake
-  { move = 0x232D05EC, level = 40 },                        # Tiger Drive
-]
+id = "utamaro_kusuri"  # Utamaro Kusuri
+
+[edit.moves]
+whs01650 = 8  # Sidewinder
+whs01940 = 13  # Bouncing Bunny
+who00170 = 16  # Mole Fake
+whs00960 = 40  # Tiger Drive
 
 [[edit.cards]]
-id = 0xE850DE8E  # FW/MF · mountain
+id = "c05027290"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 246, technique = 228, pressure = 208, physical = 166, intelligence = 200, agility = 211, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pé de apoio de rocha[C]\\nQuando um colega «Gole
 description.ja = "[CPASSIVE01]岩の軸足[C]\\n「ストライカー」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]岩石的支撑脚[C]\\n「射手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]岩石的支撐腳[C]\\n「射手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027290"
+head = "_face/05_GO2/c05027290/c05027290.g4tx"
+hair = "#AD4E2E"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

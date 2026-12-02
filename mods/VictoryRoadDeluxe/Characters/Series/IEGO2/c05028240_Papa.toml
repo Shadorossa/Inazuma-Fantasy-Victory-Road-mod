@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028240"  # Papa
-moves = [
-  { move = 0xF7E49F60, level = 6 },                         # Magnetism
-  { move = 0x457EB170, level = 11 },                        # Pyrokinetic
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x93885A64, level = 46 },                        # Fire Drill
-]
+
+[edit.moves]
+whd01030 = 6  # Magnetism
+who00670 = 11  # Pyrokinetic
+whd00820 = 20  # Slice and Dice
+whd01070 = 46  # Fire Drill
 
 [[edit.cards]]
-id = 0x059DB095  # DF/MF · fire
+id = "c05028240"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corta-fogo[C]\\nCom um colega «Muralha» em campo
 description.ja = "[CPASSIVE01]防火壁[C]\\n「壁」の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]防火墙[C]\\n场上有「铁壁」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]防火牆[C]\\n場上有「鐵壁」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028240"
+head = "_face/05_GO2/c05028240/c05028240.g4tx"
+hair = "#559293"
+face = "#C77454"
+iris = "#A50237"
+skin = "#C77454"

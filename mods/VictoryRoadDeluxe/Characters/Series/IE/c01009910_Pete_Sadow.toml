@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009910"  # Pete Sadow
-moves = [
-  { move = 0x6B1CF436, level = 19 },                        # Bewildered
-  { move = 0x011AAF4B, level = 25 },                        # Gyro Head
-  { move = 0x322F0C40, level = 35 },                        # Spider Web
-  { move = 0x17A96A44, level = 49 },                        # Clone Faker
-]
+id = "pete_sadow"  # Pete Sadow
+
+[edit.moves]
+who00140 = 19  # Bewildered
+whs00550 = 25  # Gyro Head
+whd00060 = 35  # Spider Web
+who00010 = 49  # Clone Faker
 
 [[edit.cards]]
-id = 0x428CBB27  # MF/DF · fire
+id = "c01009910"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 119, control = 239, technique = 227, pressure = 208, physical = 220, intelligence = 220, agility = 200, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estratégia calada[C]\\nCom um colega da sua próp
 description.ja = "[CPASSIVE01]静かなる戦略[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]静默战略[C]\\n场上有同队的同属性的队友时：获得的气势[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]靜默戰略[C]\\n場上有同隊的同屬性的隊友時：獲得的氣勢[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009910"
+head = "_face/01_IE1/c01009910/c01009910.g4tx"
+hair = "#72959B"
+face = "#DBCCB7"
+iris = "#000000"
+skin = "#D9CCB6"

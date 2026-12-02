@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110070"  # Zerbino Savelli
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0xC7A9BB3A, level = 20 },                        # Whirlwind Cut
-  { move = 0x20D01E43, level = 30 },                        # Hey Presto
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "zerbino_savelli"  # Zerbino Savelli
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+who00180 = 20  # Whirlwind Cut
+who00730 = 30  # Hey Presto
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x05ABD762  # MF/DF · forest
+id = "c08110070"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 231, technique = 215, pressure = 184, physical = 161, intelligence = 196, agility = 185, freedom = 293 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Passe mágico[C]\\nQuando um colega «Nobre» tem 
 description.ja = "[CPASSIVE01]魔法のパス[C]\\n「貴族」の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]魔法传球[C]\\n「贵族」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]魔法傳球[C]\\n「貴族」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110070"
+head = "_face/08_ORION/c08110070/c08110070.g4tx"
+hair = "#787178"
+face = "#FFDECD"
+iris = "#9C7651"
+skin = "#FFDECD"

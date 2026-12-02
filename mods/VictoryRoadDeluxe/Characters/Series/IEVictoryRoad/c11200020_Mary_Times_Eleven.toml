@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11200020"  # Mary Times Eleven
-moves = [
-  { move = 0xE546F47E, level = 1 },                         # Dust Devil
-  { move = 0xDCA94D3F, level = 1 },                         # Flash Upper
-  { move = 0x4D7EC7C0, level = 11 },                        # Maw-Ment of Truth
-  { move = 0x57E122EF, level = 21 },                        # Desecrater
-]
+
+[edit.moves]
+whk01080 = 1  # Dust Devil
+whk00570 = 1  # Flash Upper
+whk01640 = 11  # Maw-Ment of Truth
+whk01450 = 21  # Desecrater
 
 [[edit.cards]]
-id = 0x9A1A3D74  # GK/MF · mountain
+id = "c11200020"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 198, technique = 197, pressure = 201, physical = 278, intelligence = 196, agility = 238, freedom = 352 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11200020"
+head = "_face/11_VICTORY/c11200020/c11200020.g4tx"
+hair = "#BF4C3A"
+face = "#D9936F"
+iris = "#235256"
+skin = "#D9936F"

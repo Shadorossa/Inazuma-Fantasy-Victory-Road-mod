@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031310"  # Diego Oro
-moves = [
-  { move = 0xBDAE2862, level = 1 },                         # Hellfire
-  { move = 0x74CC079C, level = 29 },                        # Big Fan
-  { move = 0x4DDFEDE2, level = 36 },                        # Eagle Buster
-  { move = 0xA5777314, level = 46 },                        # Assault Shot
-]
+id = "diego_oro"  # Diego Oro
+
+[edit.moves]
+whs00980 = 1  # Hellfire
+who00450 = 29  # Big Fan
+whs00720 = 36  # Eagle Buster
+whs00890 = 46  # Assault Shot
 
 [[edit.cards]]
-id = 0x5A907DE7  # FW/MF · mountain
+id = "c03031310"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Gol do século[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]世紀のゴール[C]\\n[CPASSIVE01]ジ・エンパイア[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]世纪进球[C]\\n[CPASSIVE01]南美王者[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]世紀進球[C]\\n[CPASSIVE01]南美王者[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031310"
+head = "_face/03_IE3/c03031310/c03031310.g4tx"
+hair = "#2C443D"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

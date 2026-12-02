@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009600"  # Shep Shank
-moves = [
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x4E5B398C, level = 25 },                        # Acrobat Bomber
-  { move = 0xB5B7108F, level = 33 },                        # Shadow Stitch
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-]
+id = "shep_shank"  # Shep Shank
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+whs00520 = 25  # Acrobat Bomber
+whd00090 = 33  # Shadow Stitch
+whd00340 = 38  # Volcano Cut
 
 [[edit.cards]]
-id = 0x50CBCD5B  # FW/DF · wind
+id = "c01009600"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 269, technique = 248, pressure = 178, physical = 173, intelligence = 203, agility = 171, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço audaz[C]\\nPor cada colega «Ilusionista�
 description.ja = "[CPASSIVE01]果敢な呪文[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]果敢咒语[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]果敢咒語[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009600"
+head = "_face/01_IE1/c01009600/c01009600.g4tx"
+hair = "#A3490B"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

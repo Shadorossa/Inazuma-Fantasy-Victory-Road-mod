@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025340"  # Justin Primm
-moves = [
-  { move = 0xA7157B91, level = 22 },                        # Power Shield
-  { move = 0x46A71C03, level = 26 },                        # Black Hole
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-  { move = 0xD9E65BBA, level = 47 },                        # Aurora Curtain
-]
+id = "justin_primm"  # Justin Primm
+
+[edit.moves]
+whk00020 = 22  # Power Shield
+whk00390 = 26  # Black Hole
+whk00440 = 38  # Fist of Justice
+whk00270 = 47  # Aurora Curtain
 
 [[edit.cards]]
-id = 0x33923CF1  # GK/MF · wind
+id = "c02025340"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vedação de rajada[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]突風の柵[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]阵风围栏[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]陣風圍欄[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025340"
+head = "_face/02_IE2/c02025340/c02025340.g4tx"
+hair = "#504654"
+face = "#F1B67B"
+iris = "#5A8A7E"
+skin = "#F1B67B"

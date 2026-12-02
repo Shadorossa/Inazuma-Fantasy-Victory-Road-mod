@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003640"  # Will Noble
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xF64674CB, level = 55 },                        # Fist of Justice
-  { move = 0x8AF3EAB9, level = 62 },                        # Hammer of Fury
-]
+id = "will_noble"  # Will Noble
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00100 = 10  # Tornado Catch
+whk00440 = 55  # Fist of Justice
+whk00510 = 62  # Hammer of Fury
 
 [[edit.cards]]
-id = 0x5B1AE83B  # GK/DF · forest
+id = "c01003640"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo inamovível[C]\\nQuando um colega ganha um 
 description.ja = "[CPASSIVE01]不動の盾[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不动盾牌[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不動盾牌[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003640"
+head = "_face/01_IE1/c01003640/c01003640.g4tx"
+hair = "#80511B"
+face = "#F1CE98"
+iris = "#B9613D"
+skin = "#F1CE98"

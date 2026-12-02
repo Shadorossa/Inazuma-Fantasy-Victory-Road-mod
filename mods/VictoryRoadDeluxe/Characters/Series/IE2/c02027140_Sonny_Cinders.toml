@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027140"  # Sonny Cinders
-moves = [
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x79E3E635, level = 36 },                        # Racing Flame
-  { move = 0x00D8C57C, level = 50 },                        # Fireball Storm
-]
+id = "sonny_cinders"  # Sonny Cinders
+
+[edit.moves]
+who00070 = 20  # Scorching Tackle
+whd00410 = 30  # Flame Dance
+whd00610 = 36  # Racing Flame
+whs00450 = 50  # Fireball Storm
 
 [[edit.cards]]
-id = 0x9A1F2014  # DF/MF · wind
+id = "c02027140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último empurrão do banco[C]\\nNo último terço 
 description.ja = "[CPASSIVE01]ベンチの最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027140"
+head = "_face/02_IE2/c02027140/c02027140.g4tx"
+hair = "#71547C"
+face = "#F1B67B"
+iris = "#6A4E1B"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030490"  # Soyeon Sim
-moves = [
-  { move = 0x98E76F75, level = 1 },                         # Rapid Fire
-  { move = 0x58E8FC83, level = 30 },                        # Rolling Hell
-  { move = 0xDDCA0D2A, level = 31 },                        # Bouncing Bomb
-  { move = 0xAC1ACF1C, level = 47 },                        # Flower Plower
-]
+id = "soyeon_sim"  # Soyeon Sim
+
+[edit.moves]
+whs02470 = 1  # Rapid Fire
+who00060 = 30  # Rolling Hell
+whs01510 = 31  # Bouncing Bomb
+whs02150 = 47  # Flower Plower
 
 [[edit.cards]]
-id = 0x7D82A9A8  # FW/MF · mountain
+id = "c06030490"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 254, technique = 230, pressure = 184, physical = 176, intelligence = 204, agility = 211, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate rasteiro[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]低空シュート[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]贴地射门[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]貼地射門[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030490"
+head = "_face/06_GO3/c06030490/c06030490.g4tx"
+hair = "#A5937B"
+face = "#F7E6CC"
+iris = "#458ACB"
+skin = "#F7E6CC"

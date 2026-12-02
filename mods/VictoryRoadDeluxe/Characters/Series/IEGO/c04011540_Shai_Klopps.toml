@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011540"  # Shai Klopps
-moves = [
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0x7D6E9A87, level = 25 },                        # The Wall
-  { move = 0x17110E3B, level = 27 },                        # Jumbo Sandwich
-  { move = 0xDD0BA694, level = 49 },                        # Okehazama Ravine
-]
+id = "shai_klopps"  # Shai Klopps
+
+[edit.moves]
+who00680 = 22  # Log Roll
+whd00010 = 25  # The Wall
+whd00850 = 27  # Jumbo Sandwich
+whd01100 = 49  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x9C0D98FE  # DF/MF · mountain
+id = "c04011540"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Especialista em Muro[C]\\nPor cada colega «Muralh
 description.ja = "[CPASSIVE01]壁のスペシャリスト[C]\\nピッチ上の「壁」の味方1人につき：\\n[CR]ザ・ウォール[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁专家[C]\\n场上每有1名「铁壁」的队友：[CR]大岩壁[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁專家[C]\\n場上每有1名「鐵壁」的隊友：[CR]大岩壁[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011540"
+head = "_face/04_GO1/c04011540/c04011540.g4tx"
+hair = "#CACDD0"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

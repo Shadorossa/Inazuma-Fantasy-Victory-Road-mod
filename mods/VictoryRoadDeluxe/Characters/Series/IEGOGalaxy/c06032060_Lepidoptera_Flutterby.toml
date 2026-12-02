@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032060"  # Lepidoptera Flutterby
-moves = [
-  { move = 0xD1E62D0A, level = 2 },                         # Mushroom Hop
-  { move = 0xF5A22139, level = 7 },                         # Bindweed
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x2C3D95DD, level = 46 },                        # Sleeping Dust
-]
+id = "lepidoptera_flutterby"  # Lepidoptera Flutterby
+
+[edit.moves]
+who01240 = 2  # Mushroom Hop
+whd01330 = 7  # Bindweed
+whd00530 = 38  # Perfect Tower
+whd00470 = 46  # Sleeping Dust
 
 [[edit.cards]]
-id = 0x571AD530  # MF/DF · wind
+id = "c06032060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pó de borboleta[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]蝶の鱗粉[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蝶粉[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蝶粉[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032060"
+head = "_face/06_GO3/c06032060/c06032060.g4tx"
+hair = "#F2C1C0"
+face = "#E7E7E7"
+iris = "#E8E354"
+skin = "#E7E7E7"

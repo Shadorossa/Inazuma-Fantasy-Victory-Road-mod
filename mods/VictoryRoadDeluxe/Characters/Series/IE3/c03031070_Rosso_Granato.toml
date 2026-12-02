@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031070"  # Rosso Granato
-moves = [
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x7DAF3139, level = 30 },                        # Emperor Penguin No. 2
-  { move = 0xB4757AB8, level = 38 },                        # Divine Stamp
-  { move = 0x2AF65736, level = 45 },                        # Bamboo Pattern
-]
+id = "rosso_granato"  # Rosso Granato
+
+[edit.moves]
+who00350 = 1  # Foul Offence 2
+whs00400 = 30  # Emperor Penguin No. 2
+whd00190 = 38  # Divine Stamp
+whd00170 = 45  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x0E8C6438  # MF/DF · mountain
+id = "c03031070"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Granada nas pernas[C]\\nAgilidade [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]脚に宿るガーネット[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]腿中的石榴石[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]腿中的石榴石[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031070"
+head = "_face/03_IE3/c03031070/c03031070.g4tx"
+hair = "#DFD5D5"
+face = "#C9956B"
+iris = "#B83731"
+skin = "#C8946A"

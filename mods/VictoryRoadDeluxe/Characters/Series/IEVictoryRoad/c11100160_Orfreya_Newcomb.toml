@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100160"  # Orfreya Newcomb
-moves = [
-  { move = 0xAF28F5A0, level = 13 },                        # The Tower
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x27D9B69F, level = 30 },                        # Prima Donna
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "orfreya_newcomb"  # Orfreya Newcomb
+
+[edit.moves]
+whd00280 = 13  # The Tower
+whd00610 = 20  # Racing Flame
+who00330 = 30  # Prima Donna
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x7920E0E9  # DF/MF · mountain
+id = "c11100160"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 188, technique = 170, pressure = 205, physical = 289, intelligence = 231, agility = 201, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rainha do Salão[C]\\nCom um colega «Nobre» «Ca
 description.ja = "[CPASSIVE01]サロンの女王[C]\\n「貴族」の「キャプテン」の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]沙龙女王[C]\\n场上有「贵族」的「队长」的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]沙龍女王[C]\\n場上有「貴族」的「隊長」的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100160"
+head = "_face/11_VICTORY/c11100160/c11100160.g4tx"
+hair = "#8F4961"
+face = "#FEDACA"
+iris = "#D4ACAD"
+skin = "#FFDACA"

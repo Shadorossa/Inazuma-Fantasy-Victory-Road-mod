@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020080"  # Ari Zimmerman
+id = "ari_zimmerman"  # Ari Zimmerman
 birthday = { month = 1, day = 19 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x0A02DF36, level = 20 },                        # Containment Field
-  { move = 0xC7A9BB3A, level = 30 },                        # Whirlwind Cut
-  { move = 0xA81CA5FD, level = 38 },                        # Sparky Spin
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd01490 = 20  # Containment Field
+who00180 = 30  # Whirlwind Cut
+who01410 = 38  # Sparky Spin
 
 [[edit.cards]]
-id = 0xF8871231  # DF/MF · mountain
+id = "c07020080"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Faísca de granito[C]\\nPor cada colega de Montanh
 description.ja = "[CPASSIVE01]花崗岩の火花[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]花岗岩火花[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]花崗岩火花[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020080"
+head = "_face/07_ARES/c07020080/c07020080.g4tx"
+hair = "#725863"
+face = "#FFDECD"
+iris = "#000000"
+skin = "#FFDECD"

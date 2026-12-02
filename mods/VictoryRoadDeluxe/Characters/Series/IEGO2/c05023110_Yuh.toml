@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023110"  # Yuh
 moves = [
-  { move = 0x7E2BE557, level = 1 },                         # Legendary Wolf
-  { move = 0xF94FAAA7, level = 23 },                        # Decoy Deploy
-  { move = 0x039DBAAC, level = 51 },                        # Land of Ice
-  { move = 0x5E5AF1A9, level = 63 },                        # Northern Impact
+  { move = "whs00600", level = 1 },                         # Legendary Wolf
+  { move = "who01070", level = 23 },                        # Decoy Deploy
+  { move = "whd00240", level = 51 },                        # Land of Ice
+  { move = "whs00930", level = 63 },                        # Northern Impact
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x83970970, level = 43 },                        # wks00080
+  { move = "wks00080", level = 43 },                        # wks00080
 ]
 
 [[edit.cards]]
-id = 0xADAD7D88  # FW/MF · wind
+id = "c05023110"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 332, control = 236, technique = 243, pressure = 200, physical = 169, intelligence = 213, agility = 184, freedom = 213 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Uivo do norte[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]北の遠吠え[C]\\n[CPASSIVE01]ガル[C]の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]北方嚎叫[C]\\n[CPASSIVE01]卡鲁队[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]北方嚎叫[C]\\n[CPASSIVE01]卡魯隊[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023110"
+head = "_face/05_GO2/c05023110/c05023110.g4tx"
+hair = "#F4F9FC"
+face = "#F7E6CC"
+iris = "#F9EC90"
+skin = "#F7E6CC"

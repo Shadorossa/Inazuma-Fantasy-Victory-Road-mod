@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11723070"  # Audreen Slumberey
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "audreen_slumberey"  # Audreen Slumberey
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+who01060 = 20  # Easy Breezy Kid
+who00220 = 30  # Dash Storm
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xDFD5A40C  # MF/FW · wind
+id = "c11723070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brisa da Tela[C]\\nPor cada colega de Vento em cam
 description.ja = "[CPASSIVE01]キャンバスのそよ風[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]画布微风[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]畫布微風[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11723070"
+head = "_face/11_VICTORY/c11723070/c11723070.g4tx"
+hair = "#5EB0BC"
+face = "#FEDACA"
+iris = "#7B637B"
+skin = "#FFDACA"

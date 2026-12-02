@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028550"  # Aye Nort
 moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0xDF8CB373, level = 10 },                        # Sonic Shot
-  { move = 0xE35B59DB, level = 44 },                        # Twin Sun Smash
-  { move = 0xAC91D94F, level = 53 },                        # Major Miner
+  { move = "whs00500", level = 1 },                         # Astro Break
+  { move = "whs01610", level = 10 },                        # Sonic Shot
+  { move = "whs02120", level = 44 },                        # Twin Sun Smash
+  { move = "who01210", level = 53 },                        # Major Miner
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8CEAA470, level = 43 },                        # wkd00722
+  { move = "wkd00722", level = 43 },                        # wkd00722
 ]
 
 [[edit.cards]]
-id = 0x19C99751  # FW/MF · mountain
+id = "c05028550"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 254, technique = 227, pressure = 147, physical = 166, intelligence = 167, agility = 223, freedom = 238 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Quebra-picos[C]\\nQuando um colega «Velocista» f
 description.ja = "[CPASSIVE01]峰砕き[C]\\n「スピードスター」の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]碎峰[C]\\n「速度型」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]碎峰[C]\\n「速度型」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028550"
+head = "_face/05_GO2/c05028550/c05028550.g4tx"
+hair = "#CBC9BD"
+face = "#F7E6CC"
+iris = ""
+skin = "#F6E5CB"

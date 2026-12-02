@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000380"  # Jade Greene
-moves = [
-  { move = 0x232D05EC, level = 7 },                         # Tiger Drive
-  { move = 0x54C4DCA3, level = 10 },                        # Butterfly Trance
-  { move = 0x9349F1DA, level = 19 },                        # Zephyr Shot
-  { move = 0xC755E805, level = 65 },                        # Triple Threat
-]
+id = "jade_greene"  # Jade Greene
+
+[edit.moves]
+whs00960 = 7  # Tiger Drive
+whs00730 = 10  # Butterfly Trance
+whs01460 = 19  # Zephyr Shot
+whs01700 = 65  # Triple Threat
 
 [[edit.cards]]
-id = 0xB1E9E595  # FW/MF · fire
+id = "c04000380"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 336, control = 248, technique = 215, pressure = 165, physical = 208, intelligence = 188, agility = 159, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Borboleta artilheira[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]ゴールの蝶[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]射门蝴蝶[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]射門蝴蝶[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000380"
+head = "_face/04_GO1/c04000380/c04000380.g4tx"
+hair = "#D66350"
+face = "#E3B596"
+iris = "#3F5A51"
+skin = "#E3B596"

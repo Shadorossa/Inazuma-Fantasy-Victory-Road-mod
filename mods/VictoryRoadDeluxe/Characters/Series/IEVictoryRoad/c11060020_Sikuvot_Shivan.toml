@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060020"  # Sikuvot Shivan
-moves = [
-  { move = 0x6588D533, level = 13 },                        # Niagara Falls
-  { move = 0x3D794772, level = 20 },                        # Deep Diver
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-]
+id = "sikuvot_shivan"  # Sikuvot Shivan
+
+[edit.moves]
+who10060 = 13  # Niagara Falls
+whd10040 = 20  # Deep Diver
+who00630 = 30  # Ultra Moon
+whd00750 = 30  # Whirlpool
 
 [[edit.cards]]
-id = 0x589269DF  # FW/DF · wind
+id = "c11060020"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Torrente às Costas[C]\\nAo fazer um sprint:\\npod
 description.ja = "[CPASSIVE01]背後からの激流[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]背后的激流[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]背後的激流[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060020"
+head = "_face/11_VICTORY/c11060020/c11060020.g4tx"
+hair = "#F1E3B6"
+face = "#FFDCC9"
+iris = "#000000"
+skin = "#FFDCC9"

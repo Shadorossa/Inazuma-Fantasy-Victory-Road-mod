@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005410"  # Scott Springer
-moves = [
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x18019E0A, level = 31 },                        # Double Grenade
-  { move = 0x2B343D01, level = 40 },                        # Cyclone
-]
+id = "scott_springer"  # Scott Springer
+
+[edit.moves]
+whs00070 = 12  # Grenade Shot
+who00300 = 20  # Double Touch
+whs00540 = 31  # Double Grenade
+whd00070 = 40  # Cyclone
 
 [[edit.cards]]
-id = 0x008297CC  # FW/MF · wind
+id = "c01005410"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Saída relâmpago[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]スタートダッシュ[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]起步冲刺[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]起步衝刺[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005410"
+head = "_face/01_IE1/c01005410/c01005410.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

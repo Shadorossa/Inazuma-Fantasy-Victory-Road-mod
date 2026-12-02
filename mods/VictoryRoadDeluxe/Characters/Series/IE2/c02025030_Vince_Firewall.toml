@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025030"  # Vince Firewall
-moves = [
-  { move = 0x19025F83, level = 12 },                        # Quick Draw
-  { move = 0x74B5C85D, level = 20 },                        # Security Shot
-  { move = 0x7A67325B, level = 32 },                        # Flame Dance
-  { move = 0x0710C61E, level = 32 },                        # Perimeter Zone
-]
+id = "vince_firewall"  # Vince Firewall
+
+[edit.moves]
+whd00050 = 12  # Quick Draw
+whs00800 = 20  # Security Shot
+whd00410 = 32  # Flame Dance
+whd00440 = 32  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x7E95146F  # DF/FW · forest
+id = "c02025030"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passada do carvalhal[C]\\nAo ganhar um bloqueio: t
 description.ja = "[CPASSIVE01]樫林の一歩[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]橡树林大步[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]橡樹林大步[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025030"
+head = "_face/02_IE2/c02025030/c02025030.g4tx"
+hair = "#CE9C91"
+face = "#ECB990"
+iris = "#71453E"
+skin = "#ECB990"

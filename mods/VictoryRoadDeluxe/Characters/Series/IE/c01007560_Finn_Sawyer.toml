@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007560"  # Finn Sawyer
-moves = [
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0x47657634, level = 57 },                        # Flame Breath
-  { move = 0x96A7CD7D, level = 60 },                        # Tsunami Wall
-]
+id = "finn_sawyer"  # Finn Sawyer
+
+[edit.moves]
+whk00090 = 10  # Pressure Punch
+whk00110 = 13  # Toughness Block
+whk00290 = 57  # Flame Breath
+whk00200 = 60  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xE408A3B7  # GK/DF · fire
+id = "c01007560"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Miragem inamovível[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]不動の蜃気楼[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]不动海市蜃楼[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不動海市蜃樓[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007560"
+head = "_face/01_IE1/c01007560/c01007560.g4tx"
+hair = "#E09F8B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026460"  # Odessa Ryder
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x574008CD, level = 32 },                        # Kung Fu Fighting
-  { move = 0x31ABD82E, level = 54 },                        # Circus Block
-  { move = 0x62BE692D, level = 62 },                        # Whirlwind Force
-]
+id = "odessa_ryder"  # Odessa Ryder
+
+[edit.moves]
+who00380 = 20  # Aikido
+whs00530 = 32  # Kung Fu Fighting
+whd00260 = 54  # Circus Block
+whd00500 = 62  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x165EE718  # MF/DF · wind
+id = "c02026460"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia do cata-vento[C]\\nPor cada colega de Ven
 description.ja = "[CPASSIVE01]風見鶏の同調[C]\\nピッチ上の風属性の味方1人につき：\\nインテリジェンス[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风向标共鸣[C]\\n场上每有1名风属性的队友：智力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風向標共鳴[C]\\n場上每有1名風屬性的隊友：智力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026460"
+head = "_face/02_IE2/c02026460/c02026460.g4tx"
+hair = "#566A63"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

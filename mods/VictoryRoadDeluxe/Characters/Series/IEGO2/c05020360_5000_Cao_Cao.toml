@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020360_5000"  # Cao Cao
-moves = [
-  { move = 0x0E0A3F7A, level = 2 },                         # Spatial Portal
-  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
-  { move = 0xC6978232, level = 62 },                        # Dinosaur Roar
-  { move = 0xB8A509A7, level = 86 },                        # Asterocks
-]
+
+[edit.moves]
+whd00840 = 2  # Spatial Portal
+whd00540 = 30  # Diabolical Cut
+whs01600 = 62  # Dinosaur Roar
+whd01040 = 86  # Asterocks
 
 [[edit.cards]]
-id = 0x0AA5CEE8  # DF/FW · mountain
+id = "c05020360_5000"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 201, technique = 200, pressure = 267, physical = 270, intelligence = 316, agility = 180, freedom = 230 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020360_5000"
+head = "_face/05_GO2/c05020360/c05020360.g4tx"
+hair = "#ECEBE7"
+face = "#BA8D6C"
+iris = "#BF5D96"
+skin = "#BA8D6C"

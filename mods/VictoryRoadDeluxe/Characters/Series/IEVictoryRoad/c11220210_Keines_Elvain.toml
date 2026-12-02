@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220210"  # Keines Elvain
-moves = [
-  { move = 0xE29933EC, level = 13 },                        # Dimensional Deluge
-  { move = 0xC8760A18, level = 20 },                        # Falling Planet
-  { move = 0xD262F964, level = 30 },                        # Format Disk
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-]
+
+[edit.moves]
+whs02020 = 13  # Dimensional Deluge
+whs02110 = 20  # Falling Planet
+who01040 = 30  # Format Disk
+whs02080 = 38  # Disaster Strike
 
 [[edit.cards]]
-id = 0xC873E9B9  # FW/MF · forest
+id = "c11220210"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 344, control = 254, technique = 257, pressure = 192, physical = 198, intelligence = 228, agility = 169, freedom = 238 }
 cells = { rogue_rarity = 4 }
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Segundo Fôlego do Desastre[C]\\nQuando um aliado 
 description.ja = "[CPASSIVE01]災厄の第二の息吹[C]\\n[CPASSIVE01]デストロイヤーズ[C]の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]灾难的第二口气[C]\\n[CPASSIVE01]毁灭者[C]的队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]災難的第二口氣[C]\\n[CPASSIVE01]毀滅者[C]的隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220210"
+head = "_face/11_VICTORY/c11220210/c11220210.g4tx"
+hair = "#D6D6D7"
+face = "#BC8E76"
+iris = "#FF6FF3"
+skin = "#BC8E76"

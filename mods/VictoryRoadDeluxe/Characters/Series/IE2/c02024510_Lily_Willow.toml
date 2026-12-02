@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024510"  # Lily Willow
-moves = [
-  { move = 0x6DD736DD, level = 1 },                         # Ribbon Shower
-  { move = 0x54C4DCA3, level = 1 },                         # Butterfly Trance
-  { move = 0x27D9B69F, level = 1 },                         # Prima Donna
-  { move = 0x750E6DAB, level = 40 },                        # Matador Feint
-]
+id = "lily_willow"  # Lily Willow
+
+[edit.moves]
+who00440 = 1  # Ribbon Shower
+whs00730 = 1  # Butterfly Trance
+who00330 = 1  # Prima Donna
+who00550 = 40  # Matador Feint
 
 [[edit.cards]]
-id = 0xF2D4D363  # FW/MF · forest
+id = "c02024510"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 254, technique = 242, pressure = 234, physical = 162, intelligence = 240, agility = 186, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Borboleta da primavera[C]\\nAo ganhar com uma supe
 description.ja = "[CPASSIVE01]春の蝶[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]春之蝶[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]春之蝶[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024510"
+head = "_face/02_IE2/c02024510/c02024510.g4tx"
+hair = "#B7583F"
+face = "#F9C98C"
+iris = "#4E4424"
+skin = "#F9C98C"

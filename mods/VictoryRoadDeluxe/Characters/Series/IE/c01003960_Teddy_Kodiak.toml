@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003960"  # Teddy Kodiak
-moves = [
-  { move = 0x3069B219, level = 8 },                         # Super Sumo Stomp
-  { move = 0x3D4653B0, level = 14 },                        # Poison Fog
-  { move = 0x322F0C40, level = 26 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 41 },                        # Dark Whirlwind
-]
+id = "teddy_kodiak"  # Teddy Kodiak
+
+[edit.moves]
+whd00360 = 8  # Super Sumo Stomp
+who00120 = 14  # Poison Fog
+whd00060 = 26  # Spider Web
+who00400 = 41  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x6270CD84  # MF/DF · mountain
+id = "c01003960"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 262, technique = 266, pressure = 178, physical = 182, intelligence = 221, agility = 173, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque paciente[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]忍耐の技[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]耐心把戏[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]耐心把戲[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003960"
+head = "_face/01_IE1/c01003960/c01003960.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

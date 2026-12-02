@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000490"  # Howie Itzer
 moves = [
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0xD8794890, level = 24 },                        # Kangaroo Kick
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0xA3392D01, level = 62 },                        # Rainbow Bubble Burst
+  { move = "who00730", level = 19 },                        # Hey Presto
+  { move = "who00490", level = 24 },                        # Kangaroo Kick
+  { move = "who00780", level = 34 },                        # Blast Mine
+  { move = "whs01740", level = 62 },                        # Rainbow Bubble Burst
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x5FBBF82E, level = 20 },                        # wko00640
+  { move = "wko00640", level = 20 },                        # wko00640
 ]
 
 [[edit.cards]]
-id = 0xADBDC251  # FW/MF · forest
+id = "c04000490"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 257, technique = 255, pressure = 177, physical = 216, intelligence = 188, agility = 153, freedom = 271 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000490"
+head = "_face/04_GO1/c04000490/c04000490.g4tx"
+hair = "#60CEB2"
+face = "#AC8864"
+iris = "#C15C51"
+skin = "#AC8864"

@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Ultimate Tournaments: the chains ie3_tournaments, ie3_julia (ie3_dream, ie3_sonny: ie3_ultimate_2; ie3_david and ie3_lizzy have their own boards again since 2026-11-25) fused (docs/plans/mods/chronicle-chain-merge.md), one board per source in story order; this node is the first one's (its place, slot and road).
@@ -76,14 +76,14 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 [[VRFW.Chain.Tile]]
 Id = "start"
 Kind = "start"
-Pos = [11, 3]
-Links = ["jl_gate"]
+Pos = [10, 3]
+Links = ["jl_m01"]
 
   # 1: Estrellas Femeninas (ie3_00 p1, original level 6; vanilla team)
 [[VRFW.Chain.Tile]]
 Id = "m01"
 Kind = "match"
-Pos = [12, 2]
+Pos = [11, 3]
 Links = ["m02", "start"]
 Team = "tm_cro_legend_IE3_10"
 Level = 87
@@ -356,7 +356,7 @@ Chance = 15
 Id = "jl_m01"
 Kind = "match"
 Pos = [9, 3]
-Links = ["jl_m02", "jl_gate"]
+Links = ["jl_m02"]
 Team = "VictoryRoadDeluxe.ie3_julia_m01"
 Level = 121
 [[VRFW.Chain.Tile.Drop]]  # «Capoeira Grab» (original drop)
@@ -763,7 +763,7 @@ Kind = "chest"
 Pos = [3, 1]
 Links = ["l_new2"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -823,15 +823,6 @@ Pos = [14, 3]
 Links = ["jl_l_new3"]
 [[VRFW.Chain.Tile.Reward]]  # victory star (a collectible or key)
 Item = "tk_hr000008"
-
-  # gate of a branch out of the start: rank S on the matches before tile jl_m01, which hung on the tournament match m10 (owner 2026-11-25: the start in the middle)
-[[VRFW.Chain.Tile]]
-Id = "jl_gate"
-Kind = "blocked"
-Pos = [10, 3]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-Tiles = ["m01", "m02", "m03", "m04", "m05", "m06", "m07", "m08", "m09", "m10"]  # the matches it counted before the start went to the middle
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_ie3_ultimate_01"

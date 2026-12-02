@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001100"  # Mark Gambling
-moves = [
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x5506B694, level = 1 },                         # Utter Gutsiness Club
-  { move = 0x33ED6677, level = 21 },                        # Doppelganger
-]
+id = "mark_gambling"  # Mark Gambling
+
+[edit.moves]
+whs00270 = 1  # Utter Gutsiness Bat
+who00140 = 1  # Bewildered
+whs00630 = 1  # Utter Gutsiness Club
+whd00160 = 21  # Doppelganger
 
 [[edit.cards]]
-id = 0x9030F331  # FW/MF · wind
+id = "c01001100"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 262, technique = 193, pressure = 170, physical = 126, intelligence = 188, agility = 186, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Quadrinho em dupla[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]二人のコマ[C]\\nピッチ上の同じシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双人分格[C]\\n场上每有1名同系列的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙人分格[C]\\n場上每有1名同系列的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001100"
+head = "_face/01_IE1/c01001100/c01001100.g4tx"
+hair = "#D1B868"
+face = "#FDC7A1"
+iris = "#C08B88"
+skin = "#FDC7A1"

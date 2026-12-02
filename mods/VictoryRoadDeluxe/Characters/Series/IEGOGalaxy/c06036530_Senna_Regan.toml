@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036530"  # Senna Regan
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0xC13F00CC, level = 16 },                        # Flower Power
-  { move = 0x62DEE8B1, level = 30 },                        # Jumping Whack
-  { move = 0xF5C2A0A5, level = 43 },                        # Capoeira Grab
-]
+id = "senna_regan"  # Senna Regan
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk00360 = 16  # Flower Power
+whk01070 = 30  # Jumping Whack
+whk00640 = 43  # Capoeira Grab
 
 [[edit.cards]]
-id = 0xA3C474C9  # GK/MF · mountain
+id = "c06036530"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 198, technique = 193, pressure = 217, physical = 265, intelligence = 205, agility = 220, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião da montanha[C]\\nPor cada colega de Mont
 description.ja = "[CPASSIVE01]山の守護者[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之守护者[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之守護者[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036530"
+head = "_face/06_GO3/c06036530/c06036530.g4tx"
+hair = "#F2AF95"
+face = "#FBF7EC"
+iris = "#5A2106"
+skin = "#FBF7EC"

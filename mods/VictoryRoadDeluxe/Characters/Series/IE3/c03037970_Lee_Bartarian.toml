@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037970"  # Lee Bartarian
-moves = [
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x17A96A44, level = 21 },                        # Clone Faker
-  { move = 0x2B343D01, level = 32 },                        # Cyclone
-  { move = 0x61FB16FD, level = 53 },                        # Divine Arrows
-]
+id = "lee_bartarian"  # Lee Bartarian
+
+[edit.moves]
+who00280 = 20  # Three-Legged Rush
+who00010 = 21  # Clone Faker
+whd00070 = 32  # Cyclone
+whs00310 = 53  # Divine Arrows
 
 [[edit.cards]]
-id = 0x2436006B  # DF/MF · mountain
+id = "c03037970"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 162, technique = 134, pressure = 261, physical = 248, intelligence = 234, agility = 236, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte da rocha[C]\\nQuando um colega «Fera» g
 description.ja = "[CPASSIVE01]岩の防壁[C]\\n「野獣」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]岩之壁垒[C]\\n「野兽」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]岩之壁壘[C]\\n「野獸」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037970"
+head = "_face/03_IE3/c03037970/c03037970.g4tx"
+hair = "#443C34"
+face = "#F1B67B"
+iris = "#556FB5"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735040"  # Elian Kitronic
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0x4031A7F5, level = 20 },                        # Mole Fake
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "elian_kitronic"  # Elian Kitronic
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00170 = 20  # Mole Fake
+who00810 = 30  # Dance on Air
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xECF381A3  # MF/DF · mountain
+id = "c11735040"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Largada Acesa II[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]燃える立ち上がり II[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]热血开局 II[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]熱血開局 II[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735040"
+head = "_face/11_VICTORY/c11735040/c11735040.g4tx"
+hair = "#5E5661"
+face = "#FDC0A1"
+iris = "#B59751"
+skin = "#FDC0A1"

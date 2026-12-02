@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735060"  # Kurtz Armishaw
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x4890FB67, level = 20 },                        # Twin Boost
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "kurtz_armishaw"  # Kurtz Armishaw
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00020 = 20  # Twin Boost
+whs00180 = 30  # Patriot Shot
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xDEC5E321  # FW/MF · fire
+id = "c11735060"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fundição de Meteoro[C]\\nPor cada colega de Fogo
 description.ja = "[CPASSIVE01]流星の鋳込み[C]\\nピッチ上の火属性の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]陨石浇铸[C]\\n场上每有1名火属性的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]隕石澆鑄[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735060"
+head = "_face/11_VICTORY/c11735060/c11735060.g4tx"
+hair = "#E8C94C"
+face = "#FDC0A1"
+iris = "#000000"
+skin = "#FDC0A1"

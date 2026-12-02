@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025960"  # Yve Dunbar
-moves = [
-  { move = 0xBC48F489, level = 1 },                         # Claw Slash
-  { move = 0xEF5D458A, level = 13 },                        # Burnout
-  { move = 0xEA12530F, level = 56 },                        # Double Rocket
-  { move = 0xF7841EFC, level = 70 },                        # Fiend Hand
-]
+id = "yve_dunbar"  # Yve Dunbar
+
+[edit.moves]
+whk00330 = 1  # Claw Slash
+whk00450 = 13  # Burnout
+whk00350 = 56  # Double Rocket
+whk00540 = 70  # Fiend Hand
 
 [[edit.cards]]
-id = 0x0C33DBA5  # GK/DF · fire
+id = "c02025960"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 209, technique = 211, pressure = 220, physical = 267, intelligence = 230, agility = 257, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Barreira vulcânica[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]火山の障壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火山屏障[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火山屏障[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025960"
+head = "_face/02_IE2/c02025960/c02025960.g4tx"
+hair = "#DE3B03"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

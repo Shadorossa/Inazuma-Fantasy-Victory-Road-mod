@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012310"  # Cooper Kettle
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0xCABBA212, level = 27 },                        # Menacing Glare
-  { move = 0x9B916289, level = 53 },                        # Jurassic Jaws
-  { move = 0xCB79C825, level = 60 },                        # In-Line Stampede
-]
+id = "cooper_kettle"  # Cooper Kettle
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+who01150 = 27  # Menacing Glare
+whs01960 = 53  # Jurassic Jaws
+who01050 = 60  # In-Line Stampede
 
 [[edit.cards]]
-id = 0xF742BFE7  # MF/FW · mountain
+id = "c04012310"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha de Montanha[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]山の群れ[C]\\n山属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之群[C]\\n所有山属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之群[C]\\n所有山屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012310"
+head = "_face/04_GO1/c04012310/c04012310.g4tx"
+hair = "#EEEAE6"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

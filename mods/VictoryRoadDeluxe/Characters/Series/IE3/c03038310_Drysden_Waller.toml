@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038310"  # Drysden Waller
-moves = [
-  { move = 0x7CACF0B0, level = 7 },                         # Horn Train
-  { move = 0x6B1CF436, level = 28 },                        # Bewildered
-  { move = 0x60F8D774, level = 43 },                        # Gravestone
-  { move = 0x3C843987, level = 50 },                        # Flurry Dash
-]
+id = "drysden_waller"  # Drysden Waller
+
+[edit.moves]
+whd00110 = 7  # Horn Train
+who00140 = 28  # Bewildered
+whd00600 = 43  # Gravestone
+who00020 = 50  # Flurry Dash
 
 [[edit.cards]]
-id = 0x2798326D  # MF/DF · wind
+id = "c03038310"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 265, technique = 274, pressure = 113, physical = 165, intelligence = 169, agility = 166, freedom = 289 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passe preciso do vento[C]\\nControlo [CPASSIVE01]+
 description.ja = "[CPASSIVE01]風の精密パス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之精准传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之精準傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038310"
+head = "_face/03_IE3/c03038310/c03038310.g4tx"
+hair = "#5E7B2D"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

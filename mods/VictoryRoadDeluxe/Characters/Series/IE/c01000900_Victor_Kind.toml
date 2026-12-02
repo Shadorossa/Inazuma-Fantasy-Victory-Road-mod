@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000900"  # Victor Kind
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
-  { move = 0x30A819A7, level = 48 },                        # Twin Boost F
-  { move = 0x4890FB67, level = 78 },                        # Twin Boost
-]
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00230 = 1  # Psycho Shot
+whs00770 = 48  # Twin Boost F
+whs00020 = 78  # Twin Boost
 
 [[edit.cards]]
-id = 0x269FC5EC  # MF/FW · forest
+id = "c01000900"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ciclo de recarga[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]リロードサイクル[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]装填循环[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]裝填循環[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000900"
+head = "_face/01_IE1/c01000900/c01000900.g4tx"
+hair = "#895F47"
+face = "#E6AF6E"
+iris = "#4F673E"
+skin = "#E6AF6E"

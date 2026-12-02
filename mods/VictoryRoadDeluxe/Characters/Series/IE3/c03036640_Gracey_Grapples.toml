@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036640"  # Gracey Grapples
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x4031A7F5, level = 41 },                        # Mole Fake
-  { move = 0x1A472053, level = 41 },                        # Double Wrath Shot
-  { move = 0x3B8D915B, level = 58 },                        # Meteor Shower
-]
+id = "gracey_grapples"  # Gracey Grapples
+
+[edit.moves]
+who00380 = 20  # Aikido
+who00170 = 41  # Mole Fake
+whs00640 = 41  # Double Wrath Shot
+who00420 = 58  # Meteor Shower
 
 [[edit.cards]]
-id = 0xBCFB73F0  # DF/MF · wind
+id = "c03036640"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 192, technique = 192, pressure = 262, physical = 228, intelligence = 292, agility = 205, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Escudo do vento[C]\\nPor cada colega «Capitão» 
 description.ja = "[CPASSIVE01]風の盾[C]\\nピッチ上の「キャプテン」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之盾[C]\\n场上每有1名「队长」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之盾[C]\\n場上每有1名「隊長」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036640"
+head = "_face/03_IE3/c03036640/c03036640.g4tx"
+hair = "#90B5BF"
+face = "#C9956B"
+iris = "#56B20C"
+skin = "#C9956B"

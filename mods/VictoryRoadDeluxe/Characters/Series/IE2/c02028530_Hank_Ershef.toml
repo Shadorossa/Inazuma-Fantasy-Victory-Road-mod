@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028530"  # Hank Ershef
-moves = [
-  { move = 0x695A4A6F, level = 16 },                        # Magic
-  { move = 0x7EEA4EE9, level = 24 },                        # Blade Attack
-  { move = 0x29B328E6, level = 29 },                        # Spectacle Crash
-  { move = 0x21127474, level = 41 },                        # Ultra Moon
-]
+id = "hank_ershef"  # Hank Ershef
+
+[edit.moves]
+who00240 = 16  # Magic
+whd00210 = 24  # Blade Attack
+whs00760 = 29  # Spectacle Crash
+who00630 = 41  # Ultra Moon
 
 [[edit.cards]]
-id = 0x8A340E59  # MF/DF · forest
+id = "c02028530"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da folhagem[C]\\nQuando um colega «Fera�
 description.ja = "[CPASSIVE01]茂みの拍子[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶节拍[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉節拍[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028530"
+head = "_face/02_IE2/c02028530/c02028530.g4tx"
+hair = "#A0A4A3"
+face = "#F1B67C"
+iris = "#597559"
+skin = "#F1B67C"

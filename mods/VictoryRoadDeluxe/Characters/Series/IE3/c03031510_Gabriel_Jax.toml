@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031510"  # Gabriel Jax
-moves = [
-  { move = 0xB6F26F5F, level = 1 },                         # Tri-Pegasus
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x2A37FC88, level = 40 },                        # Revolution V
-  { move = 0x21127474, level = 65 },                        # Ultra Moon
-]
+
+[edit.moves]
+whs00680 = 1  # Tri-Pegasus
+who00080 = 1  # Zigzag Spark
+whs00560 = 40  # Revolution V
+who00630 = 65  # Ultra Moon
 
 [[edit.cards]]
-id = 0x5E1D0155  # FW/MF · mountain
+id = "c03031510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 274, technique = 278, pressure = 176, physical = 205, intelligence = 225, agility = 192, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Asas de Pégaso[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]ペガサスの翼[C]\\n[CPASSIVE01]ユニコーン[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]飞马之翼[C]\\n所有[CPASSIVE01]独角兽[C]的队友的移动速度[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]飛馬之翼[C]\\n所有[CPASSIVE01]獨角獸[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031510"
+head = "_face/03_IE3/c03031510/c03031510.g4tx"
+hair = "#734D48"
+face = "#C8976C"
+iris = "#000000"
+skin = "#C8976C"

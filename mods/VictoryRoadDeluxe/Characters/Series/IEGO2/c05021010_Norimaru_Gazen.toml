@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021010"  # Norimaru Gazen
 moves = [
-  { move = 0xE546F47E, level = 1 },                         # Dust Devil
-  { move = 0x62DEE8B1, level = 38 },                        # Jumping Whack
-  { move = 0xEA12530F, level = 38 },                        # Double Rocket
-  { move = 0x9B3048AB, level = 51 },                        # Shadow Catch
+  { move = "whk01080", level = 1 },                         # Dust Devil
+  { move = "whk01070", level = 38 },                        # Jumping Whack
+  { move = "whk00350", level = 38 },                        # Double Rocket
+  { move = "whk00800", level = 51 },                        # Shadow Catch
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEA48FF7E, level = 43 },                        # wkk00170
+  { move = "wkk00170", level = 43 },                        # wkk00170
 ]
 
 [[edit.cards]]
-id = 0x0666DF34  # GK/MF · mountain
+id = "c05021010"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 193, technique = 197, pressure = 221, physical = 274, intelligence = 204, agility = 235, freedom = 367 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Muralha do castelo[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]城の石垣[C]\\nピッチ上の[CPASSIVE01]白鹿組[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]城郭石墙[C]\\n场上每有1名[CPASSIVE01]白鹿组[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]城郭石牆[C]\\n場上每有1名[CPASSIVE01]白鹿組[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021010"
+head = "_face/05_GO2/c05021010/c05021010.g4tx"
+hair = "#D1D2D6"
+face = "#BA8D6C"
+iris = "#4D5256"
+skin = "#BA8D6C"

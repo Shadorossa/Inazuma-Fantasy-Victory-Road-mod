@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030050"  # Frank Foreman
+id = "frank_foreman"  # Frank Foreman
 moves = [
-  { move = 0xF4604B0E, level = 12 },                        # Fancy-Footwork
-  { move = 0x82788A5A, level = 25 },                        # Straight Counter
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0xEFFC6FA8, level = 38 },                        # Warhead
+  { move = "whd01230", level = 12 },                        # Fancy-Footwork
+  { move = "whs02660", level = 25 },                        # Straight Counter
+  { move = "whs00980", level = 30 },                        # Hellfire
+  { move = "whs01530", level = 38 },                        # Warhead
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xBFB0BB04, level = 20 },                        # wsd000110
+  { move = "wsd000110", level = 20 },                        # wsd000110
 ]
 
 [[edit.cards]]
-id = 0xD63E4E78  # DF/FW · fire
+id = "c06030050"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Do corte ao golo[C]\\nAo ganhar um bloqueio: poder
 description.ja = "[CPASSIVE01]奪ってゴールへ[C]\\nブロック成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]断球到进球[C]\\n拦截成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]斷球到進球[C]\\n攔截成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030050"
+head = "_face/06_GO3/c06030050/c06030050.g4tx"
+hair = "#682D31"
+face = "#C7785A"
+iris = "#10849F"
+skin = "#C7785A"

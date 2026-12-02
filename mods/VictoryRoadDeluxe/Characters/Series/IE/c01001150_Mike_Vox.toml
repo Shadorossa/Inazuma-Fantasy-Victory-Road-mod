@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001150"  # Mike Vox
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0x3C843987, level = 26 },                        # Flurry Dash
-  { move = 0x01DB04F5, level = 40 },                        # Defence Scan
-  { move = 0x47380F29, level = 59 },                        # Echo Ball
-]
+id = "mike_vox"  # Mike Vox
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+who00020 = 26  # Flurry Dash
+whd00140 = 40  # Defence Scan
+who00570 = 59  # Echo Ball
 
 [[edit.cards]]
-id = 0xED470774  # DF/MF · wind
+id = "c01001150"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 223, technique = 230, pressure = 212, physical = 216, intelligence = 282, agility = 193, freedom = 313 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dublagem do vento[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]風の吹き替え[C]\\n風属性の味方全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]风之配音[C]\\n所有风属性的队友的气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]風之配音[C]\\n所有風屬性的隊友的氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001150"
+head = "_face/01_IE1/c01001150/c01001150.g4tx"
+hair = "#355F49"
+face = "#FFDEAD"
+iris = "#000000"
+skin = "#FFDEAD"

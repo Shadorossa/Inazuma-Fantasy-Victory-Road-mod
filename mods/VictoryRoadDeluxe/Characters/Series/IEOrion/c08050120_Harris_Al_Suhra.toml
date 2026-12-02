@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050120"  # Harris Al-Suhra
-moves = [
-  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0xB813E775, level = 38 },                        # Flaming Firebird
-]
+id = "harris_al_suhra"  # Harris Al-Suhra
+
+[edit.moves]
+whd01580 = 13  # Red Hot Shower
+who00800 = 20  # Ball Lightning
+who00160 = 30  # Afterimage
+whs03190 = 38  # Flaming Firebird
 
 [[edit.cards]]
-id = 0x47C23C75  # MF/DF · forest
+id = "c08050120"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Miragem de areia[C]\\nQuando um colega de Vento ga
 description.ja = "[CPASSIVE01]砂の蜃気楼[C]\\n風属性の味方のデュエル勝利時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]沙之蜃景[C]\\n风属性的队友赢得对决时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]沙之蜃景[C]\\n風屬性的隊友贏得對決時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050120"
+head = "_face/08_ORION/c08050120/c08050120.g4tx"
+hair = "#836581"
+face = "#FFD3B4"
+iris = "#000000"
+skin = "#FFD3B4"

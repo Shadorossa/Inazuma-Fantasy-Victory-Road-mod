@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023450"  # Mona Selene
-moves = [
-  { move = 0xB60E3C60, level = 1 },                         # Plasma Cut
-  { move = 0x0D0B77EA, level = 18 },                        # Floral Fiesta
-  { move = 0xB58AE80E, level = 32 },                        # Silk Road
-  { move = 0x457EB170, level = 35 },                        # Pyrokinetic
-]
+id = "mona_selene"  # Mona Selene
+
+[edit.moves]
+who01000 = 1  # Plasma Cut
+whd01090 = 18  # Floral Fiesta
+who01200 = 32  # Silk Road
+who00670 = 35  # Pyrokinetic
 
 [[edit.cards]]
-id = 0xCF0A7A67  # MF/DF · fire
+id = "c05023450"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 232, technique = 305, pressure = 231, physical = 177, intelligence = 250, agility = 196, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Malefício de Selene[C]\\nPor cada colega «Fera»
 description.ja = "[CPASSIVE01]セレネの呪い[C]\\nピッチ上の「野獣」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]塞勒涅的咒术[C]\\n场上每有1名「野兽」的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]塞勒涅的咒術[C]\\n場上每有1名「野獸」的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023450"
+head = "_face/05_GO2/c05023450/c05023450.g4tx"
+hair = "#F09A94"
+face = "#FFE1B2"
+iris = "#FE3622"
+skin = "#FFE1B2"

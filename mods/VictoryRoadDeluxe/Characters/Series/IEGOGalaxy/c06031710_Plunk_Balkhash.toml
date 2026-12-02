@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031710"  # Plunk Balkhash
-moves = [
-  { move = 0xFD49C046, level = 10 },                        # Bubble Trouble
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0xD9BB22A7, level = 35 },                        # Air Ride
-  { move = 0x82788A5A, level = 48 },                        # Straight Counter
-]
+id = "plunk_balkhash"  # Plunk Balkhash
+
+[edit.moves]
+whs02530 = 10  # Bubble Trouble
+whs01130 = 20  # Megalodon
+who00590 = 35  # Air Ride
+whs02660 = 48  # Straight Counter
 
 [[edit.cards]]
-id = 0x0FA1FA9C  # FW/MF · forest
+id = "c06031710"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 235, technique = 243, pressure = 147, physical = 231, intelligence = 162, agility = 220, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Megalodonte veloz[C]\\nQuando um colega recupera a
 description.ja = "[CPASSIVE01]俊足のメガロドン[C]\\n味方のボール奪取時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]迅捷巨齿鲨[C]\\n队友抢断成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]迅捷巨齒鯊[C]\\n隊友搶斷成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031710"
+head = "_face/06_GO3/c06031710/c06031710.g4tx"
+hair = "#D7E0DB"
+face = "#88B4A5"
+iris = "#000000"
+skin = "#88B4A5"

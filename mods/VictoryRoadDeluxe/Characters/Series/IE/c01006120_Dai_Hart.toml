@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006120"  # Dai Hart
-moves = [
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x55C71D2A, level = 18 },                        # About Face
-  { move = 0x6B1CF436, level = 29 },                        # Bewildered
-  { move = 0x30A819A7, level = 33 },                        # Twin Boost F
-]
+id = "dai_hart"  # Dai Hart
+
+[edit.moves]
+whd00030 = 8  # Coil Turn
+whd00220 = 18  # About Face
+who00140 = 29  # Bewildered
+whs00770 = 33  # Twin Boost F
 
 [[edit.cards]]
-id = 0x3FD1A90A  # DF/MF · fire
+id = "c01006120"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 228, technique = 184, pressure = 198, physical = 223, intelligence = 224, agility = 193, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira férrea[C]\\nCom um colega defesa de Fo
 description.ja = "[CPASSIVE01]鉄の塹壕[C]\\n火属性のDFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁战壕[C]\\n场上有火属性的后卫的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵戰壕[C]\\n場上有火屬性的後衛的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006120"
+head = "_face/01_IE1/c01006120/c01006120.g4tx"
+hair = "#607767"
+face = "#C89150"
+iris = "#CECE9A"
+skin = "#C89050"

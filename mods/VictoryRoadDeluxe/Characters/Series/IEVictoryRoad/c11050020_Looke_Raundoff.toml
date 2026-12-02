@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050020"  # Looke Raundoff
-moves = [
-  { move = 0x322F0C40, level = 13 },                        # Spider Web
-  { move = 0x57BEB7B1, level = 20 },                        # Endeavor Rush
-  { move = 0x20D01E43, level = 30 },                        # Hey Presto
-  { move = 0x2E7B2B84, level = 38 },                        # Thief's Eye
-]
+id = "looke_raundoff"  # Looke Raundoff
+
+[edit.moves]
+whd00060 = 13  # Spider Web
+who10040 = 20  # Endeavor Rush
+who00730 = 30  # Hey Presto
+whd00770 = 38  # Thief's Eye
 
 [[edit.cards]]
-id = 0x1F32130F  # DF/GK · forest
+id = "c11050020"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 180, technique = 178, pressure = 234, physical = 271, intelligence = 247, agility = 204, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Teia na biblioteca[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]図書館の蜘蛛の巣[C]\\nピッチ上の[CPASSIVE01]西ノ宮中[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]图书馆的蛛网[C]\\n场上每有1名[CPASSIVE01]西之宫中学[C]的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]圖書館的蛛網[C]\\n場上每有1名[CPASSIVE01]西之宮中學[C]的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050020"
+head = "_face/11_VICTORY/c11050020/c11050020.g4tx"
+hair = "#BA664E"
+face = "#FEC6AD"
+iris = "#213148"
+skin = "#FDC6AD"

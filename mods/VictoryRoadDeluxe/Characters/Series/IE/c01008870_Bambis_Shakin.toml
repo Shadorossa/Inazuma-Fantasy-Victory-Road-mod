@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008870"  # Bambis Shakin
-moves = [
-  { move = 0x1F0836D6, level = 5 },                         # Comet Shot
-  { move = 0x4F9953BB, level = 23 },                        # Baby Corodragon
-  { move = 0x6ADE9E01, level = 33 },                        # Illusory Ball
-  { move = 0x63BDA8A4, level = 48 },                        # Inazuma Drop
-]
+id = "bambis_shakin"  # Bambis Shakin
+
+[edit.moves]
+whs00140 = 5  # Comet Shot
+whs00420 = 23  # Baby Corodragon
+who00040 = 33  # Illusory Ball
+whs00010 = 48  # Inazuma Drop
 
 [[edit.cards]]
-id = 0xADA811F3  # FW/MF · mountain
+id = "c01008870"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 257, technique = 235, pressure = 197, physical = 173, intelligence = 208, agility = 182, freedom = 239 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada ousada[C]\\nCom um colega avançado de Mont
 description.ja = "[CPASSIVE01]大胆な爪撃[C]\\n山属性のFWの味方がピッチにいる間：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]大胆爪击[C]\\n场上有山属性的前锋的队友时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]大膽爪擊[C]\\n場上有山屬性的前鋒的隊友時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008870"
+head = "_face/01_IE1/c01008870/c01008870.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025770"  # Amy Stinger
-moves = [
-  { move = 0x4C1D87D5, level = 27 },                        # Bed of Roses
-  { move = 0x2B343D01, level = 42 },                        # Cyclone
-  { move = 0x142DBE2A, level = 47 },                        # Foul Offence
-  { move = 0x47380F29, level = 51 },                        # Echo Ball
-]
+id = "amy_stinger"  # Amy Stinger
+
+[edit.moves]
+whs00620 = 27  # Bed of Roses
+whd00070 = 42  # Cyclone
+who00210 = 47  # Foul Offence
+who00570 = 51  # Echo Ball
 
 [[edit.cards]]
-id = 0x1FB6C7EE  # DF/MF · fire
+id = "c02025770"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 140, control = 221, technique = 224, pressure = 182, physical = 247, intelligence = 255, agility = 186, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Dique abrasador[C]\\nAo bloquear um remate: press�
 description.ja = "[CPASSIVE01]灼熱の堤防[C]\\nシュートブロック時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]灼热堤坝[C]\\n封堵射门时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]灼熱堤壩[C]\\n封堵射門時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025770"
+head = "_face/02_IE2/c02025770/c02025770.g4tx"
+hair = "#A5364F"
+face = "#DAC6A8"
+iris = "#4A736B"
+skin = "#DAC6A8"

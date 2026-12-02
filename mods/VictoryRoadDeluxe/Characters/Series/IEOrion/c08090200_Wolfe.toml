@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090200"  # Wolfe
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x78E027BC, level = 30 },                        # Shine Drive
-  { move = 0x087999EE, level = 38 },                        # Heel Drop
-]
+id = "wolfe"  # Wolfe
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00750 = 20  # Frosticle
+whs00300 = 30  # Shine Drive
+who00500 = 38  # Heel Drop
 
 [[edit.cards]]
-id = 0xB2420DAF  # MF/DF · fire
+id = "c08090200"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 234, technique = 197, pressure = 177, physical = 151, intelligence = 184, agility = 189, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lampejo de aprendiz[C]\\nQuando um colega marca: r
 description.ja = "[CPASSIVE01]見習いのひらめき[C]\\n味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]学徒的闪光[C]\\n队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]學徒的閃光[C]\\n隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090200"
+head = "_face/08_ORION/c08090200/c08090200.g4tx"
+hair = "#BB3F52"
+face = "#FDC7A1"
+iris = "#93DE92"
+skin = "#FCC7A1"

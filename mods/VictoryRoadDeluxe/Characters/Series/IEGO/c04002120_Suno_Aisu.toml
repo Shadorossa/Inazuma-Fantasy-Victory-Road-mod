@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002120"  # Suno Aisu
-moves = [
-  { move = 0x62DEE8B1, level = 12 },                        # Jumping Whack
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-  { move = 0x50E88A33, level = 48 },                        # Fist Beam
-  { move = 0x0536F9DB, level = 48 },                        # Sand Blaster
-]
+id = "suno_aisu"  # Suno Aisu
+
+[edit.moves]
+whk01070 = 12  # Jumping Whack
+whk00790 = 48  # Crystal Barrier
+whk01050 = 48  # Fist Beam
+whk01230 = 48  # Sand Blaster
 
 [[edit.cards]]
-id = 0xE28B11FA  # GK/MF · mountain
+id = "c04002120"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 189, technique = 198, pressure = 244, physical = 236, intelligence = 200, agility = 166, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002120"
+head = "_face/04_GO1/c04002120/c04002120.g4tx"
+hair = "#C0C9C6"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

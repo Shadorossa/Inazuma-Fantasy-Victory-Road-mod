@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027760"  # Rose Snelgrove
-moves = [
-  { move = 0x18C035B4, level = 18 },                        # Ghost Pull
-  { move = 0x039DBAAC, level = 24 },                        # Land of Ice
-  { move = 0x6DD736DD, level = 36 },                        # Ribbon Shower
-  { move = 0x1B854A64, level = 44 },                        # Cosmic Blast
-]
+id = "rose_snelgrove"  # Rose Snelgrove
+
+[edit.moves]
+whd00150 = 18  # Ghost Pull
+whd00240 = 24  # Land of Ice
+who00440 = 36  # Ribbon Shower
+whs00740 = 44  # Cosmic Blast
 
 [[edit.cards]]
-id = 0xACA43E24  # DF/MF · wind
+id = "c02027760"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 200, technique = 184, pressure = 177, physical = 251, intelligence = 212, agility = 181, freedom = 336 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira do cata-vento[C]\\nQuando um adversári
 description.ja = "[CPASSIVE01]風見鶏の塹壕[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]风向标战壕[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]風向標戰壕[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027760"
+head = "_face/02_IE2/c02027760/c02027760.g4tx"
+hair = "#C6E3F1"
+face = "#FFE1B1"
+iris = "#CC341B"
+skin = "#FFDEAD"

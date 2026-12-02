@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028650"  # Toya Boyde
-moves = [
-  { move = 0x19025F83, level = 16 },                        # Quick Draw
-  { move = 0x695A4A6F, level = 28 },                        # Magic
-  { move = 0x55C71D2A, level = 34 },                        # About Face
-  { move = 0x3EC287DE, level = 39 },                        # Bubble Gum
-]
+id = "toya_boyde"  # Toya Boyde
 VRFW.MoveGrades = [
   { Move = 0x19025F83, Grade = 1 },                         # Quick Draw
 ]
 
+[edit.moves]
+whd00050 = 16  # Quick Draw
+who00240 = 28  # Magic
+whd00220 = 34  # About Face
+who00320 = 39  # Bubble Gum
+
 [[edit.cards]]
-id = 0xDE281786  # DF/MF · fire
+id = "c02028650"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Inspiração do plantel[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]チームの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]阵容的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]陣容的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028650"
+head = "_face/02_IE2/c02028650/c02028650.g4tx"
+hair = "#028FA1"
+face = "#F1B67C"
+iris = "#8C0069"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733100"  # Bang Revell
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "bang_revell"  # Bang Revell
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+whs01130 = 20  # Megalodon
+who00220 = 30  # Dash Storm
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xAC36714C  # FW/MF · wind
+id = "c11733100"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bang e em frente[C]\\nPor cada colega da saga IE1 
 description.ja = "[CPASSIVE01]バンッと前へ[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]砰然向前[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]砰然向前[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733100"
+head = "_face/11_VICTORY/c11733100/c11733100.g4tx"
+hair = "#66673D"
+face = "#F1B787"
+iris = "#8C8CC2"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006360"  # Brendan Branch
-moves = [
-  { move = 0xD824318D, level = 9 },                         # Swan Dive
-  { move = 0x44E1A25A, level = 16 },                        # Pressure Punch
-  { move = 0xC0FD6AFB, level = 17 },                        # Fireball Head
-  { move = 0xC379BE95, level = 40 },                        # Counter Strike
-]
+id = "brendan_branch"  # Brendan Branch
+
+[edit.moves]
+whk00370 = 9  # Swan Dive
+whk00090 = 16  # Pressure Punch
+whk00260 = 17  # Fireball Head
+whk00060 = 40  # Counter Strike
 
 [[edit.cards]]
-id = 0x5839B860  # GK/MF · mountain
+id = "c01006360"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira desperta[C]\\nPor cada colega «Velocis
 description.ja = "[CPASSIVE01]目覚めた塹壕[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]清醒战壕[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]清醒戰壕[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006360"
+head = "_face/01_IE1/c01006360/c01006360.g4tx"
+hair = "#C9CA8E"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

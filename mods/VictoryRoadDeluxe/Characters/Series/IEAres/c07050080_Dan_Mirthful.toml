@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050080"  # Dan Mirthful
 birthday = { month = 9, day = 14 }
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x00196EC2, level = 20 },                        # Earthquake
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-]
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00040 = 20  # Earthquake
+whs00740 = 30  # Cosmic Blast
+whs00300 = 38  # Shine Drive
 
 [[edit.cards]]
-id = 0x4AA7CE21  # DF/FW · forest
+id = "c07050080"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 169, technique = 154, pressure = 261, physical = 254, intelligence = 257, agility = 246, freedom = 263 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Caçador de desertores[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]脱走者ハンター[C]\\n「ストライカー」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]逃兵猎手[C]\\n「射手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]逃兵獵手[C]\\n「射手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050080"
+head = "_face/01_IE1/c01001640/c01001640.g4tx"
+hair = "#626237"
+face = "#BC7238"
+iris = "#000000"
+skin = "#BC7238"

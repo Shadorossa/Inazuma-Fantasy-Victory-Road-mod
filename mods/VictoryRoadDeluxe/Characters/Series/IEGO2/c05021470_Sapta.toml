@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021470"  # Sapta
-moves = [
-  { move = 0xD0A1DBC3, level = 1 },                         # Bungee Ball Burst
-  { move = 0x9B916289, level = 9 },                         # Jurassic Jaws
-  { move = 0x62BE692D, level = 28 },                        # Whirlwind Force
-  { move = 0xB9A6C82E, level = 56 },                        # Triangle ZZ
-]
+
+[edit.moves]
+who00990 = 1  # Bungee Ball Burst
+whs01960 = 9  # Jurassic Jaws
+whd00500 = 28  # Whirlwind Force
+whs01550 = 56  # Triangle ZZ
 
 [[edit.cards]]
-id = 0x5735D06E  # MF/FW · fire
+id = "c05021470"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sete mandíbulas[C]\\nPor cada adversário «Fera�
 description.ja = "[CPASSIVE01]七つの顎[C]\\nピッチ上の「野獣」の相手1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]七重獠颚[C]\\n场上每有1名「野兽」的对手：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]七重獠顎[C]\\n場上每有1名「野獸」的對手：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021470"
+head = "_face/05_GO2/c05021470/c05021470.g4tx"
+hair = "#363233"
+face = "#FFE1B2"
+iris = "#D9AF8B"
+skin = "#FFE1B2"

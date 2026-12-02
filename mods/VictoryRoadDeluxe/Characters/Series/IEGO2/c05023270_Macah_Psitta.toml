@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023270"  # Macah Psitta
-moves = [
-  { move = 0xC9BAEA82, level = 11 },                        # Eye of the Storm
-  { move = 0x518BCA26, level = 18 },                        # Fire Tornado
-  { move = 0x0B011EBF, level = 37 },                        # Fireball Screw
-  { move = 0x2296A01A, level = 65 },                        # Southern Cross
-]
+id = "macah_psitta"  # Macah Psitta
+
+[edit.moves]
+who00980 = 11  # Eye of the Storm
+whs00030 = 18  # Fire Tornado
+whs01180 = 37  # Fireball Screw
+who00430 = 65  # Southern Cross
 
 [[edit.cards]]
-id = 0xF9B16457  # MF/FW · forest
+id = "c05023270"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Eco zombeteiro[C]\\nPor cada colega «Fera» em ca
 description.ja = "[CPASSIVE01]からかう木霊[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]嘲弄回声[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]嘲弄回聲[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023270"
+head = "_face/05_GO2/c05023270/c05023270.g4tx"
+hair = "#E6E6E6"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

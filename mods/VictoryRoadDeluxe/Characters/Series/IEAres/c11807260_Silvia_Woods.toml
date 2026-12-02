@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807260"  # Silvia Woods
-moves = [
-  { move = 0x8C382852, level = 13 },                        # God Hand
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0xF64674CB, level = 30 },                        # Fist of Justice
-  { move = 0x5DFA931B, level = 38 },                        # Triple Defence
-]
 celebrations = ["VictoryRoadDeluxe.cross_kino"]
 celebration_auto = "VictoryRoadDeluxe.cross_kino"
 
+[edit.moves]
+whk00010 = 13  # God Hand
+whk00210 = 20  # Blazing Knuckle
+whk00440 = 30  # Fist of Justice
+whk00080 = 38  # Triple Defence
+
 [[edit.cards]]
-id = 0xC1BE37C1  # GK/DF · mountain
+id = "c11807260"  # GK/DF · mountain
 growth = "normal"
 stats = { kick = 159, control = 190, technique = 170, pressure = 231, physical = 236, intelligence = 200, agility = 267, freedom = 375 }
 cells = { rogue_rarity = 4 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mão sem limites[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]限界なき手[C]\\n[CPASSIVE01]利根川東泉中[C]の味方がボール保持中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]无限之手[C]\\n[CPASSIVE01]利根川东泉[C]的队友持球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]無限之手[C]\\n[CPASSIVE01]利根川東泉[C]的隊友持球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807260"
+head = "_face/02_IE2/c02024750/c02024750.g4tx"
+hair = "#49462E"
+face = "#F8C89A"
+iris = "#D39B79"
+skin = "#F8C89A"

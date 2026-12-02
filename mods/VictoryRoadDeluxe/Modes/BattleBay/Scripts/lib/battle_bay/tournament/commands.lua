@@ -405,7 +405,7 @@ end
 function VictoryRoadDeluxe.BattleBayTournamentSync(...)
   local r = sync_run(...)
   if Tn.stale then
-    info("an ended run's document was put aside: " .. Tn.stale)
+    info("an ended run's document was closed (no run staged): " .. Tn.stale)
     Tn.stale = nil
   end
   return r

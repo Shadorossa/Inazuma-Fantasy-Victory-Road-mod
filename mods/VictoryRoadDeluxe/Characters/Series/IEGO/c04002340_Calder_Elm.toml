@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002340"  # Calder Elm
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0xE8F5C774, level = 6 },                         # Megalodon
-  { move = 0x6F918884, level = 15 },                        # Easy Breezy
-  { move = 0xA2FB4736, level = 35 },                        # Flying Fish
-]
+id = "calder_elm"  # Calder Elm
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01130 = 6  # Megalodon
+who00740 = 15  # Easy Breezy
+whs01640 = 35  # Flying Fish
 
 [[edit.cards]]
-id = 0xB7556212  # FW/MF · wind
+id = "c04002340"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olmo veloz[C]\\nPor cada colega da sua saga em cam
 description.ja = "[CPASSIVE01]俊足の楡[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]疾速榆树[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]疾速榆樹[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002340"
+head = "_face/04_GO1/c04002340/c04002340.g4tx"
+hair = "#595959"
+face = "#F1B67C"
+iris = "#010101"
+skin = "#F1B67A"

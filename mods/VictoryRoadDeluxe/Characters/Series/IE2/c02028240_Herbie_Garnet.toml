@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028240"  # Herbie Garnet
-moves = [
-  { move = 0xBFCC20E7, level = 15 },                        # Wood Chopper
-  { move = 0x94E17324, level = 25 },                        # Tornado Catch
-  { move = 0x8B31808E, level = 29 },                        # Wormhole
-  { move = 0x5C38F92C, level = 39 },                        # Mistral
-]
+id = "herbie_garnet"  # Herbie Garnet
+
+[edit.moves]
+whk00130 = 15  # Wood Chopper
+whk00100 = 25  # Tornado Catch
+whk00410 = 29  # Wormhole
+whk00180 = 39  # Mistral
 
 [[edit.cards]]
-id = 0xC03A8E1B  # GK/MF · forest
+id = "c02028240"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 127, control = 225, technique = 178, pressure = 181, physical = 221, intelligence = 192, agility = 217, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração em bloco[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]一丸の閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028240"
+head = "_face/02_IE2/c02028240/c02028240.g4tx"
+hair = "#80626A"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

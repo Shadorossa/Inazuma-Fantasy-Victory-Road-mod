@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010500"  # Rhys Semanrime
-moves = [
-  { move = 0x737DCB3F, level = 13 },                        # Pancake Defence
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x65766A4F, level = 56 },                        # Meteor Blade
-]
+id = "rhys_semanrime"  # Rhys Semanrime
+
+[edit.moves]
+whd00810 = 13  # Pancake Defence
+whd01110 = 30  # Acrobotics
+whd00910 = 38  # Wall of Atlantis
+whs00510 = 56  # Meteor Blade
 
 [[edit.cards]]
-id = 0x40DD3A9F  # DF/FW · mountain
+id = "c04010500"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pólvora molhada[C]\\nPoder de [CPASSIVE01]remate[
 description.ja = "[CPASSIVE01]湿った火薬[C]\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]受潮火药[C]\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]受潮火藥[C]\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010500"
+head = "_face/04_GO1/c04010500/c04010500.g4tx"
+hair = "#494544"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

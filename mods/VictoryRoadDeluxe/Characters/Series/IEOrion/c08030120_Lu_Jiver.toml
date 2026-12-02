@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030120"  # Lu Jiver
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x44BCDB47, level = 20 },                        # Pyroclastic
-  { move = 0xC0A013E6, level = 30 },                        # Liar Shot
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-]
+id = "lu_jiver"  # Lu Jiver
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00770 = 20  # Pyroclastic
+who00580 = 30  # Liar Shot
+whd00880 = 30  # Side Swipe
 
 [[edit.cards]]
-id = 0xC882C9D5  # MF/DF · forest
+id = "c08030120"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 238, technique = 243, pressure = 193, physical = 155, intelligence = 221, agility = 180, freedom = 263 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Carrinho infernal[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]地獄のタックル[C]\\n[CPASSIVE01]シャイニングサタンズ[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]地狱铲断[C]\\n所有[CPASSIVE01]太阳撒旦[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]地獄鏟斷[C]\\n所有[CPASSIVE01]太陽撒旦[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030120"
+head = "_face/08_ORION/c08030120/c08030120.g4tx"
+hair = "#BAD2D0"
+face = "#FDC7A1"
+iris = "#B76281"
+skin = "#FCC7A1"

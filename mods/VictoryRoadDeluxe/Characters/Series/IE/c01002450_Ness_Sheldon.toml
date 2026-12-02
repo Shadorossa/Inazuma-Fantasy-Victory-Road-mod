@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002450"  # Ness Sheldon
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0xC6978232, level = 1 },                         # Dinosaur Roar
-  { move = 0x7EEA4EE9, level = 70 },                        # Blade Attack
-]
+id = "ness_sheldon"  # Ness Sheldon
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+who00510 = 1  # Bewilder Blast
+whs01600 = 1  # Dinosaur Roar
+whd00210 = 70  # Blade Attack
 
 [[edit.cards]]
-id = 0xF9396A71  # DF/GK · mountain
+id = "c01002450"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 84, control = 217, technique = 236, pressure = 263, physical = 296, intelligence = 335, agility = 236, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Machado do lenhador[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]きこりの斧[C]\\nピッチ上の[CPASSIVE01]一番街サリーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]樵夫之斧[C]\\n场上每有1名[CPASSIVE01]一号街沙理队[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]樵夫之斧[C]\\n場上每有1名[CPASSIVE01]一號街沙理隊[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002450"
+head = "_face/01_IE1/c01002450/c01002450.g4tx"
+hair = "#544C59"
+face = "#D6964F"
+iris = "#000000"
+skin = "#D6964F"

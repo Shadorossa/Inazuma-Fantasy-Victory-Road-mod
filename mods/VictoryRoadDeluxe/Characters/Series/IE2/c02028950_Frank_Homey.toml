@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028950"  # Frank Homey
-moves = [
-  { move = 0x5405771D, level = 25 },                        # Supreme Spin
-  { move = 0x65B7C1F1, level = 30 },                        # Sumo Stomp
-  { move = 0x00196EC2, level = 39 },                        # Earthquake
-  { move = 0x67F17FA8, level = 45 },                        # Mega Quake
-]
+id = "frank_homey"  # Frank Homey
+
+[edit.moves]
+whd00320 = 25  # Supreme Spin
+whd00100 = 30  # Sumo Stomp
+whd00040 = 39  # Earthquake
+whd00200 = 45  # Mega Quake
 
 [[edit.cards]]
-id = 0xD57450BB  # DF/MF · mountain
+id = "c02028950"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso do plantel[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]チームの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]阵容的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]陣容的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028950"
+head = "_face/02_IE2/c02028950/c02028950.g4tx"
+hair = "#424158"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

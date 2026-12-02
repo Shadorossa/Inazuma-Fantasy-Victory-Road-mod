@@ -54,6 +54,23 @@ id = "alius_masters"
 teams = ["0x8E1A91A5", "0xE0D78A15", "0xA4F89470"]  # Génesis, Prominence, Diamond Dust
 hint = "VictoryRoadDeluxe.HintAliusMasters"
 
+[[VRFW.SynergyPool.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.SynergyPool.embed.add]]
+id = "VictoryRoadDeluxe.HintAliusMasters"
+text.en = "From Genesis, Prominence or Diamond Dust"
+text.es = "De Génesis, Prominence o Polvo de Diamantes"
+text.fr = "De Genesis, Prominence ou Diamond Dust"
+text.de = "Aus Genesis, Prominence, Diamond Dust"
+text.it = "Da Genesis, Prominence o Diamond Dust"
+text.pt = "Do Gênesis, Proeminência ou Pó de Diamante"
+text.ja = "ザ・ジェネシス・プロミネンス・ダイヤモンドダスト"
+text.zh_hans = "创世纪／太阳火焰／钻石冰晶"
+text.zh_hant = "創世紀／太陽火焰／鑽石冰晶"
+
 [[VRFW.SynergyPool]]
 id = "alius_diamond_dust"
 teams = ["0xA4F89470"]  # Diamond Dust (Polvo de Diamantes)
@@ -190,37 +207,6 @@ crests = [{ game_team = "tm_cro_go3_0600" }]  # the emblem the team's screens sh
 hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
 
 [[VRFW.SynergyPool]]
-id = "neo_japan_relentless"
-# Neo Japón Implacable: a game team of its own (no belong team), so only its roster names it
-rosters = ["tm_cro_legend_ORION_08"]
-crests = [{ game_team = "tm_cro_legend_ORION_08" }]  # the emblem the team's screens show
-hint = "VictoryRoadDeluxe.HintPlayerOfNeoJapanRelentless"
-
-[[VRFW.SynergyPool]]
-id = "second_stage"
-teams = [
-    "0x3CDF7869",   # Ragnah
-    "0x1ABB067A",   # Gir
-    "0x85423719",   # Gar
-    "0x2892DD7D",   # Zan
-    "0xE34B936A",   # Aullido Lunar
-    "0x7479FCE3",
-]
-charas = ["c05021500", "c05020110", "c05024920"]  # Zanark, Fei Rune (young), Flora: every version of them
-exclude_cards = ["c05021500_5000", "c05021500_5100", "c05020110_5000", "c05028090_5000"]  # their armour cards (Mark's face); their other versions stay
-hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
-
-# (idea 1 of the teamless groups): any 3 of the five Blackley brothers, named with the Italian numbers.
-[[VRFW.SynergyPool]]
-id = "blackley_brothers"
-charas = ["c04015030", "c04015040", "c04011140", "c04015050", "c04015060"]  # Uno, Due, Tre, Quattro, Cinque
-
-# (idea 2 of the teamless groups): any 3 of the five Whitely brothers, named with the German numbers.
-[[VRFW.SynergyPool]]
-id = "whitely_brothers"
-charas = ["c04015070", "c04015080", "c04010960", "c04015090", "c04015100"]  # Eins, Zwei, Drei, Vier, Fünf
-
-[[VRFW.SynergyPool]]
 id = "three_convictions"
 charas = [
     "c01000010", "c01000010_5000", "c05024610", "c05029460", "c90529460", "c07110020", "c11500500", "c11500501", "c11901150", "c11905020",   # Mark Evans
@@ -270,99 +256,11 @@ id = "mission_destroyers"
 teams = ["0x3A873329"]  # Destructores
 hint = "VictoryRoadDeluxe.HintPlayerOfTeam"
 
-# ------------------------------------------------------------------------------------------------ Chessboard
-
-[[VRFW.SynergyPool]]
-id = "chess_spirits"
-charas = [
-    "c04003220",
-    "c05024910_5100",                # Gentian, armed card (White Queen armour)
-    "c04003260", "c04002300", "c04002300_5100", "c04003290", "c04003660",
-    "c04003230", "c04003230_5100", "c04003710", "c04003710_5000",   # Eljas Viisi (+armed), Yang (+armed Black Rook): White Rook
-    "c01009010", "c04003240", "c04003240_5100", "c04003250", "c04003690", "c04003690_5000",
-    "c04001420", "c04001420_5100", "c04002060", "c04003270", "c04003280", "c04003300", "c04003310", "c04003440", "c04003470",
-]
-show_candidates = true
-hint = "VictoryRoadDeluxe.HintChessBoard"
-
-# ------------------------------------------------------------------------------------------------ The Professor and His Apprentice
-
-[[VRFW.SynergyPool]]
-id = "hershel_layton"
-charas = ["c05029710"]
-
-[[VRFW.SynergyPool]]
-id = "luke_triton"
-charas = ["c05029720"]
-
-# ------------------------------------------------------------------------------------------------ Thunder and Blaze
-
-[[VRFW.SynergyPool]]
-id = "bai_long"
-charas = ["c04003500", "c04003500_5000", "c04003500_5100", "c05028140", "c05029450", "c11908170"]
-
-[[VRFW.SynergyPool]]
-id = "sol_daystar"
-charas = ["c04002900", "c04002900_5000", "c05028060"]
-
-# ------------------------------------------------------------------------------------------------ The Ogre Vanguard
-
-[[VRFW.SynergyPool]]
-id = "bash_lancer"
-charas = ["c03033690", "c11250060"]
-
-[[VRFW.SynergyPool]]
-id = "escavan_malice"
-charas = ["c04018060"]
-
-[[VRFW.SynergyPool]]
-id = "mystral_callous"
-charas = ["c03033660"]
-
-# ------------------------------------------------------------------------------------------------ Chrono Storm
-
-# the Chrono Storm players in their Miximax forms (the game's Miximax idol cards; other mods extend it) + Bai Long Miximax Zhuge Liang
-[[VRFW.SynergyPool]]
-id = "chrono_storm_miximax"
-charas = [
-    "c05028130", "c05028130_5000", "c05028130_5200", "c05028130_5300", "c05028030",   # Arion Sherwind
-    "c05028040", "c05028040_5000",   # Riccardo Di Rigo
-    "c05028110", "c05028110_5000",   # Victor Blade
-    "c05028090", "c05028090_5000", "c05028010",   # Fei Rune
-    "c05028070",   # Jean-Pierre Lapin
-    "c05028050",   # Gabriel García
-    "c05028100",   # Ryoma Nishiki
-    "c05028120", "c05028120_5000",   # Goldie Lemmon
-    "c05028080",   # Sor
-    "c05028060",   # Sol Daystar (Zhuge Liang)
-    "c05028160", "c05028150",   # Zanark Avalonic
-    "c05028140",   # Bai Long (Zhuge Liang)
-]
-show_candidates = true
-hint = "VictoryRoadDeluxe.HintChronoStormMiximax"
-
-# ------------------------------------------------------------------------------------------------ The Bond of the Stars
-
-[[VRFW.SynergyPool]]
-id = "philip_star"
-charas = ["c08010010", "c11908120"]
-
-[[VRFW.SynergyPool]]
-id = "lucas_star"
-charas = ["c08010020", "c11908130", "c11908320"]
-
 # ------------------------------------------------------------------------------------------------ Born of the Divine
-
-[[VRFW.SynergyPool]]
-id = "byron_love_zeus"
-charas = ["c01001900"]
-
-[[VRFW.SynergyPool]]
-id = "thaddeus_bellefax"
-charas = ["c11150120"]
 
 [[add]]
 key = "sp04003"  # El linaje oscuro (retail: Ray Dark + Lucian Dark)
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus = ["c11801020", "c11807230", "c11803050", "c06039290"]  # Ray Dark (IE, Ares), Mister D, Astero Black
 pool = "dark_lineage"
 count = 2
@@ -370,8 +268,26 @@ rule = "min"
 hint = "VictoryRoadDeluxe.HintDarkLineage"
 # team pool: its empty rows draw the three teams' crests (no show_candidates: that switch is for person pools)
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "menu_text"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintDarkLineage"
+text.en = "From Royal, Zeus, Orpheus, Eclipse, Team D or Earth Eleven"
+text.es = "De Royal, Zeus, Orfeo, Eclipse, Equipo D o Earth Eleven"
+text.fr = "De Royal, Zeus, Orphée, Éclipse, Équipe D ou Onze terrestre"
+text.de = "Aus Royal, Zeus, Orpheus, Eclipse, Team D, Earth Eleven"
+text.it = "Da Royal, Zeus, Orfeo, Eclipse, Squadra D o Earth Eleven"
+text.pt = "Do Royal, Zeus, Orfeu, Eclipse, Time D ou Onze da Terra"
+text.ja = "[帝国/ていこく]・[世宇子/ぜうす]・オルフェウス・シャドウ・チームＫ・アースイレブン"
+text.zh_hans = "帝国／世宇子／奥尔菲斯／猎户座之影／K队／地球十一人"
+text.zh_hant = "帝國／世宇子／奧爾菲斯／獵戶座之影／K隊／地球十一人"
+
 [[add]]
 key = "sf05001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus_pool = "omega_leaders"
 pool = "omega_protocol"
 count = 2
@@ -380,22 +296,59 @@ distinct = "person"
 
 [[add]]
 key = "sp01002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "managers_classic"
 count = 3
 rule = "min"
 distinct = "person"  # Celia (IE1) + Celia (Ares) = one
 hint = "VictoryRoadDeluxe.HintManagersClassic"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintManagersClassic"
+text.en = "Manager from IE1-IE3, Ares or Orion"
+text.es = "Gerente de IE1-IE3, Ares u Orión"
+text.fr = "Manager d'IE1-IE3, Ares ou Orion"
+text.de = "Managerin aus IE1-IE3, Ares, Orion"
+text.it = "Manager di IE1-IE3, Ares o Orion"
+text.pt = "Gerente de IE1-IE3, Ares ou Orion"
+text.ja = "IE1～IE3・アレス・オリオンのマネージャー"
+text.zh_hans = "IE1-IE3、阿瑞斯、猎户座的经理"
+text.zh_hant = "IE1-IE3、阿瑞斯、獵戶座的經理"
+
 [[add]]
 key = "sp04002"  # Las gerentes de GO (retail: Skie, Rosie, Jade)
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "managers_go"
 count = 3
 rule = "min"
 distinct = "person"
 hint = "VictoryRoadDeluxe.HintManagersGo"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintManagersGo"
+text.en = "Manager from GO, CS, Galaxy or VR"
+text.es = "Gerente de GO, CS, Galaxy o VR"
+text.fr = "Manager de GO, CS, Galaxy ou VR"
+text.de = "Managerin aus GO, CS, Galaxy, VR"
+text.it = "Manager di GO, CS, Galaxy o VR"
+text.pt = "Gerente de GO, CS, Galaxy ou VR"
+text.ja = "GO・CS・ギャラクシー・VRのマネージャー"
+text.zh_hans = "GO、CS、银河、VR的经理"
+text.zh_hant = "GO、CS、銀河、VR的經理"
+
 [[add]]
 key = "sf02002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus = ["c02021510", "c02020900", "c02020890"]  # Xene, Torch, Gazelle: any one of them
 pool = "alius_masters"
 count = 2  # two more persons of Génesis, Prominence or Diamond Dust
@@ -404,19 +357,56 @@ distinct = "person"
 
 [[add]]
 key = "sf04002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 slots = ["ancient_dark", "eternal_light"]  # one player of each team (two different persons)
 slot_members = true
 
 [[add]]
 key = "sf08002"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "marked_by_orion"
 count = 3
 rule = "min"
 distinct = "person"
 hint = "VictoryRoadDeluxe.HintMarkedByOrion"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintMarkedByOrion"
+text.en = "A player marked by Orion"
+text.es = "Jugador marcado por Orion"
+text.fr = "Un joueur marqué par Orion"
+text.de = "Ein von Orion gezeichneter Spieler"
+text.it = "Un giocatore marchiato da Orione"
+text.pt = "Um jogador marcado por Órion"
+text.ja = "オリオンの刻印を持つ選手"
+text.zh_hans = "被猎户座标记的球员"
+text.zh_hant = "被獵戶座標記的球員"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0x316E561A  # sf08002 name text (retail «La reina y su arma viviente»)
+text.en = "Marked by Orion"
+text.es = "Marcados por Orion"
+text.fr = "Marqués par Orion"
+text.de = "Von Orion gezeichnet"
+text.it = "Marchiati da Orione"
+text.pt = "Marcados por Órion"
+text.ja = "オリオンの刻印"
+text.zh_hans = "猎户座的刻印"
+text.zh_hant = "獵戶座的刻印"
+
 [[add]]
 key = "sf09001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus_pool = "raimon_captains"
 pool = "raimon_rosters"
 count = 2
@@ -424,71 +414,111 @@ rule = "min"
 distinct = "person"
 
 [[add]]
-key = "sf11001"
-slots = ["season_autumn", "season_summer", "season_spring", "season_winter"]  # all four persons; the panel draws them as a 2 x 2 grid
-hint = "VictoryRoadDeluxe.HintSeasons"
-
-[[add]]
 key = "sp03001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus_pool = "royal_academy_captains"
 pool = "royal_academy"
 count = 2
 rule = "min"
 distinct = "person"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0xAAE96127
+text.en = "Imperial Sovereignty"
+text.es = "Soberanía imperial"
+text.fr = "Souveraineté impériale"
+text.de = "Kaiserliche Souveränität"
+text.it = "Sovranità imperiale"
+text.pt = "Soberania imperial"
+text.ja = "帝国の主権"
+text.zh_hans = "帝国主权"
+text.zh_hant = "帝國主權"
+
 [[add]]
 key = "sp03003"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus = ["c06039010", "c11801010", "c11803100"]  # David Evans (GO2), young David Evans, David Arrows
 pool = "legend_apprentice"
 count = 1
 rule = "min"
 distinct = "person"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0x44E7000B
+text.en = "Apprentice of the Legend"
+text.es = "Aprendiz de la Leyenda"
+text.fr = "Apprenti de la Légende"
+text.de = "Lehrling der Legende"
+text.it = "Apprendista della Leggenda"
+text.pt = "Aprendiz da Lenda"
+text.ja = "伝説の弟子"
+text.zh_hans = "传说的弟子"
+text.zh_hant = "傳說的弟子"
+
 [[add]]
 key = "sf08001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "asian_stars"
 count = 3  # any 3 players of the pool
 rule = "min"
 distinct = "person"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
+
+[[add.embed.edit]]
+id = 0xA86707A0  # sf08001 name text (retail «Las estrellas de China»)
+text.en = "Asian Stars"
+text.es = "Estrellas asiáticas"
+text.fr = "Étoiles d'Asie"
+text.de = "Sterne Asiens"
+text.it = "Stelle asiatiche"
+text.pt = "Estrelas asiáticas"
+text.ja = "アジアの星たち"
+text.zh_hans = "亚洲之星"
+text.zh_hant = "亞洲之星"
+
 [[add]]
 key = "sp07001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 nexus = ["c07030010"]  # Heath Moore
 pool = "emperor_vassals"
 count = 1
 rule = "min"
 distinct = "person"
 
-[[add]]
-key = "sf11002"
-slots = ["neo_japan", "japan_resistance", "neo_japan_relentless"]  # one player of each of the three teams, three different persons
-slot_members = true
+[[add.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "item_text"
 
-[[add]]
-key = "sf11003"
-pool = "second_stage"
-count = 3  # any 3 persons of the pool
-rule = "min"
-distinct = "person"
-# one person although their name texts differ: Zanark and his Cao Cao miximax card
-same_person = [["c05021500", "c05028150"]]
-
-[[add]]
-key = "sf11004"
-pool = "blackley_brothers"
-count = 3  # any 3 of the 5
-rule = "min"
-distinct = "person"
-
-[[add]]
-key = "sp11001"
-pool = "whitely_brothers"
-count = 3  # any 3 of the 5
-rule = "min"
-distinct = "person"
+[[add.embed.edit]]
+id = 0x258BF670  # sp07001 name text (retail «El emperador y su vasallo»)
+text.en = "The Emperor and His Vassals"
+text.es = "El emperador y sus vasallos"
+text.fr = "L'empereur et ses vassaux"
+text.de = "Der Kaiser und seine Vasallen"
+text.it = "L'imperatore e i suoi vassalli"
+text.pt = "O imperador e seus vassalos"
+text.ja = "皇帝と家臣たち"
+text.zh_hans = "皇帝与他的家臣们"
+text.zh_hant = "皇帝與他的家臣們"
 
 [[add]]
 key = "sf07001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "three_convictions"
 count = 3
 rule = "min"
@@ -496,6 +526,7 @@ distinct = "person"
 
 [[add]]
 key = "sp02001"  # Las inquebrantables
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 pool = "female_stars"
 count = 2  # any 2 of the team's members
 rule = "min"
@@ -503,101 +534,6 @@ distinct = "person"
 
 [[add]]
 key = "sf10001"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
 slots = ["mission_plathos", "mission_destroyers"]  # one player of each team
 slot_members = true
-
-[[add]]
-key = "sp11002"
-nexus = ["c04003210", "c04003210_5000"]  # Quentin Cinquedea (White King) or his armed King card
-pool = "chess_spirits"
-count = 2
-rule = "min"
-distinct = "person"
-
-# ------------------------------------------------------------------------------------------------ Dark Angel
-
-[[add]]
-key = "sf11005"
-slots = ["sky_team", "dark_team"]  # one player of each team
-slot_members = true
-
-# ------------------------------------------------------------------------------------------------ Chaos
-
-[[add]]
-key = "sf11006"
-slots = ["alius_diamond_dust", "alius_prominence"]  # one player of each team
-slot_members = true
-
-# ------------------------------------------------------------------------------------------------ Creatures of the Night
-
-[[add]]
-key = "sp11003"
-slots = ["lunar_howl", "nosfanatica"]  # one player of each team
-slot_members = true
-
-[[add]]
-key = "sp11004"
-slots = ["hershel_layton", "luke_triton"]  # both persons (Remi Altava is not in the game data)
-
-[[add]]
-key = "sf11007"
-slots = ["bai_long", "sol_daystar"]  # both persons
-
-[[add]]
-key = "sf11008"
-slots = ["bash_lancer", "escavan_malice", "mystral_callous"]  # all three persons
-
-[[add]]
-key = "sf11009"
-pool = "chrono_storm_miximax"
-count = 3  # any 3 persons of the pool
-rule = "min"
-distinct = "person"
-same_person = [["c05028160", "c05028150"]]  # Zanark's Miximax cards carry different name texts
-
-[[add]]
-key = "sp11005"
-slots = ["philip_star", "lucas_star"]  # both persons
-
-[[add]]
-key = "sf11010"
-slots = ["byron_love_zeus", "thaddeus_bellefax"]  # both persons
-
-# ------------------------------------------------------------------------------------------------ Become the Wind
-
-# any 3 of these 10 persons (every version of each: the any_version rule); the game's own name of Shawn Frost is Shawn Froste, of Jimmy Match Jimmy Mach
-[[VRFW.SynergyPool]]
-id = "wind_runners"
-charas = [
-    "c02023290",   # Shawn Froste
-    "c01000020",   # Nathan Swift
-    "c01007240",   # Miles Ryan
-    "c04000080",   # Arion Sherwind
-    "c06030110",   # Falco Flashman
-    "c03032220",   # Zephyr Vitesse
-    "c01003010",   # Jimmy Mach
-    "c04016140",   # Fletch Blitzen
-    "c03033250",   # Gail Ellement
-    "c03037520",   # Gustav Weathervane
-]
-
-# ------------------------------------------------------------------------------------------------ Double Ray Wing
-
-[[VRFW.SynergyPool]]
-id = "van_yamano"
-charas = ["c05029510"]
-
-[[VRFW.SynergyPool]]
-id = "hiro_hughes"
-charas = ["c05029520"]
-
-[[add]]
-key = "sf11011"
-pool = "wind_runners"
-count = 3  # any 3 persons of the pool
-rule = "min"
-distinct = "person"
-
-[[add]]
-key = "sf11012"
-slots = ["van_yamano", "hiro_hughes"]  # both persons

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012470"  # Dias Mondragon
-moves = [
-  { move = 0xF400CA92, level = 4 },                         # Anchors Aweigh
-  { move = 0xFD9FAF08, level = 42 },                        # Twist 'n' Clout
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-  { move = 0x8B31808E, level = 51 },                        # Wormhole
-]
+id = "dias_mondragon"  # Dias Mondragon
+
+[edit.moves]
+whk00740 = 4  # Anchors Aweigh
+whk01190 = 42  # Twist 'n' Clout
+whk00790 = 48  # Crystal Barrier
+whk00410 = 51  # Wormhole
 
 [[edit.cards]]
-id = 0xA4570EE4  # GK/MF · wind
+id = "c04012470"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 215, technique = 196, pressure = 208, physical = 216, intelligence = 198, agility = 224, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012470"
+head = "_face/04_GO1/c04012470/c04012470.g4tx"
+hair = "#C7CCD1"
+face = "#F7E5CB"
+iris = "#85867C"
+skin = "#F7E5CB"

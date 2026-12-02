@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028460"  # Dexter Caise
-moves = [
-  { move = 0x55C71D2A, level = 19 },                        # About Face
-  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
-  { move = 0x0455B9CE, level = 35 },                        # Run Ball Run
-  { move = 0x1A868BED, level = 46 },                        # Clone Defence
-]
+id = "dexter_caise"  # Dexter Caise
+
+[edit.moves]
+whd00220 = 19  # About Face
+whd00140 = 25  # Defence Scan
+whs00250 = 35  # Run Ball Run
+whd00250 = 46  # Clone Defence
 
 [[edit.cards]]
-id = 0xF681902B  # DF/MF · wind
+id = "c02028460"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fecho de nortada[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]北風の締め[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]北风收尾[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]北風收尾[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028460"
+head = "_face/02_IE2/c02028460/c02028460.g4tx"
+hair = "#595569"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009760"  # Rocky Rollans
-moves = [
-  { move = 0x18C035B4, level = 12 },                        # Ghost Pull
-  { move = 0x322F0C40, level = 24 },                        # Spider Web
-  { move = 0x47380F29, level = 46 },                        # Echo Ball
-  { move = 0x025FD09B, level = 50 },                        # Volcano Cut
-]
+id = "rocky_rollans"  # Rocky Rollans
+
+[edit.moves]
+whd00150 = 12  # Ghost Pull
+whd00060 = 24  # Spider Web
+who00570 = 46  # Echo Ball
+whd00340 = 50  # Volcano Cut
 
 [[edit.cards]]
-id = 0x075300EA  # DF/MF · fire
+id = "c01009760"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 192, technique = 192, pressure = 234, physical = 255, intelligence = 271, agility = 215, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira implacável[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]容赦なき防壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]无情屏障[C]\\n每个半场的最后三分之一：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]無情屏障[C]\\n每個半場的最後三分之一：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009760"
+head = "_face/01_IE1/c01009760/c01009760.g4tx"
+hair = "#A74B1A"
+face = "#E7B06F"
+iris = "#7D4F5C"
+skin = "#E7B06F"

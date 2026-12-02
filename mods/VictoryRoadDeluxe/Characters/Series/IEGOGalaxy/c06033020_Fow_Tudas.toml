@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033020"  # Fow Tudas
+id = "fow_tudas"  # Fow Tudas
 moves = [
-  { move = 0x91CEE43D, level = 10 },                        # Phalanx
-  { move = 0x650FA58E, level = 29 },                        # Spin Out
-  { move = 0x93885A64, level = 41 },                        # Fire Drill
-  { move = 0xB37CD264, level = 52 },                        # Am-Bush
+  { move = "whd01370", level = 10 },                        # Phalanx
+  { move = "who00940", level = 29 },                        # Spin Out
+  { move = "whd01070", level = 41 },                        # Fire Drill
+  { move = "whd00590", level = 52 },                        # Am-Bush
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x951E6853, level = 20 },                        # wso000320
+  { move = "wso000320", level = 20 },                        # wso000320
 ]
 
 [[edit.cards]]
-id = 0x8BCA7751  # DF/MF · wind
+id = "c06033020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 197, technique = 177, pressure = 259, physical = 192, intelligence = 309, agility = 235, freedom = 293 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Emboscada galáctica[C]\\nAo recuperar a bola: ten
 description.ja = "[CPASSIVE01]銀河の待ち伏せ[C]\\nボール奪取時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]银河伏击[C]\\n抢断成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]銀河伏擊[C]\\n搶斷成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033020"
+head = "_face/06_GO3/c06033020/c06033020.g4tx"
+hair = "#B3D0CE"
+face = "#FFE1B2"
+iris = "#DFEE8F"
+skin = "#FFE1B2"

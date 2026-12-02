@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024490"  # Mary Moor
-moves = [
-  { move = 0x06130797, level = 1 },                         # Rolling Kick
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x6DD736DD, level = 32 },                        # Ribbon Shower
-  { move = 0x5E233E68, level = 60 },                        # Super Elastico
-]
+id = "mary_moor"  # Mary Moor
+
+[edit.moves]
+whs00150 = 1  # Rolling Kick
+who00230 = 1  # Moonsault
+who00440 = 32  # Ribbon Shower
+who00560 = 60  # Super Elastico
 
 [[edit.cards]]
-id = 0x3BCF335C  # MF/FW · mountain
+id = "c02024490"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 252, technique = 263, pressure = 173, physical = 185, intelligence = 220, agility = 184, freedom = 267 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Salto de lua[C]\\nAo fazer um sprint:\\npoder de [
 description.ja = "[CPASSIVE01]月面跳躍[C]\\nダッシュ時：[CR]ムーンサルト[C]の威力[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]月之跃[C]\\n冲刺时：[CR]旋月突破[C]的威力[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]月之躍[C]\\n衝刺時：[CR]旋月突破[C]的威力[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024490"
+head = "_face/02_IE2/c02024490/c02024490.g4tx"
+hair = "#345666"
+face = "#ECB990"
+iris = "#9A7BB0"
+skin = "#ECB990"

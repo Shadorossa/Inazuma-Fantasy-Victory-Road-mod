@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002070"  # Blain Chills
-moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x0DCADC54, level = 31 },                        # Emperor Penguin 7
-  { move = 0x15138722, level = 33 },                        # Will-o'-the-Wisp Shot
-]
+id = "blain_chills"  # Blain Chills
+
+[edit.moves]
+who00750 = 1  # Frosticle
+whd00820 = 30  # Slice and Dice
+whs01480 = 31  # Emperor Penguin 7
+whs01590 = 33  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0x9E3E8F88  # MF/FW · fire
+id = "c04002070"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 258, technique = 250, pressure = 224, physical = 140, intelligence = 244, agility = 142, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cristal quebradiço[C]\\nPor cada colega «Ilusion
 description.ja = "[CPASSIVE01]もろい結晶[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]易碎水晶[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]易碎水晶[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002070"
+head = "_face/04_GO1/c04002070/c04002070.g4tx"
+hair = "#8A4355"
+face = "#F7E6CC"
+iris = "#100501"
+skin = "#F6E6CC"

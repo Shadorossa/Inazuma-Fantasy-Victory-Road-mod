@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033020"  # Dakarai Furman
-moves = [
-  { move = 0x36A270F2, level = 1 },                         # Rolling Slide
-  { move = 0x7A67325B, level = 12 },                        # Flame Dance
-  { move = 0xC0A013E6, level = 42 },                        # Liar Shot
-  { move = 0x13D845C9, level = 58 },                        # Samba Strike
-]
+id = "dakarai_furman"  # Dakarai Furman
+
+[edit.moves]
+whd00660 = 1  # Rolling Slide
+whd00410 = 12  # Flame Dance
+who00580 = 42  # Liar Shot
+whs01090 = 58  # Samba Strike
 
 [[edit.cards]]
-id = 0xD9F258F6  # DF/MF · fire
+id = "c03033020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Deslize da savana[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]サバンナの滑走[C]\\n[CPASSIVE01]ザ・グレイトホーン[C]の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+5％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]草原滑行[C]\\n[CPASSIVE01]蛮角巨兽[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]草原滑行[C]\\n[CPASSIVE01]雄偉巨角[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033020"
+head = "_face/03_IE3/c03033020/c03033020.g4tx"
+hair = "#6B5B50"
+face = "#AC8C75"
+iris = "#A92E3F"
+skin = "#AA8A74"

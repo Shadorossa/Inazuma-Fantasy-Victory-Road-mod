@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024740"  # Celia Hills
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0xC16279D1, level = 50 },                        # Field of Force
-  { move = 0x32EEA7FE, level = 70 },                        # Death Zone 2
-]
 celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
 celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
 
+[edit.moves]
+whd00140 = 1  # Defence Scan
+who00040 = 1  # Illusory Ball
+who00480 = 50  # Field of Force
+whs00470 = 70  # Death Zone 2
+
 [[edit.cards]]
-id = 0x8C27F348  # MF/DF · wind
+id = "c02024740"  # MF/DF · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 375 }
@@ -76,3 +76,30 @@ description.pt = "[CPASSIVE01]Olhos de repórter[C]\\nInteligência [CPASSIVE01]
 description.ja = "[CPASSIVE01]記者の目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]记者之眼[C]\\n全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]記者之眼[C]\\n全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024740"
+head = "_face/02_IE2/c02024740/c02024740.g4tx"
+hair = "#565562"
+face = "#FEC19B"
+iris = "#28302B"
+skin = "#FEC19B"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (tools/VictoryRoadDeluxe/cross_series_frozen_assets.tsv). The voice fill of the mod
+# (Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 1
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"
+normalize = "none"

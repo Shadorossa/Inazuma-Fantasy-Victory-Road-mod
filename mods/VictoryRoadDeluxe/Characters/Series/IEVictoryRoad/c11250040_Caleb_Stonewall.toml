@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250040"  # Caleb Stonewall
 birthday = { month = 2, day = 8 }
-moves = [
-  { move = 0x0A3F27B7, level = 13 },                        # Foul Offence 3
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x6730D416, level = 30 },                        # Emperor Penguin No. 1
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-]
 celebrations = ["VictoryRoadDeluxe.cross_fudou"]
 celebration_auto = "VictoryRoadDeluxe.cross_fudou"
 
+[edit.moves]
+who00600 = 13  # Foul Offence 3
+whd00610 = 20  # Racing Flame
+whs00610 = 30  # Emperor Penguin No. 1
+whs02320 = 38  # No Future
+
 [[edit.cards]]
-id = 0x04A01582  # MF/FW · fire
+id = "c11250040"  # MF/FW · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, freedom = 293 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Comando de Aço no Meio-Campo[C]\\nNo último ter�
 description.ja = "[CPASSIVE01]中盤の鋼鉄の指揮[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中场的钢铁号令[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中場的鋼鐵號令[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250040"
+head = "_face/11_VICTORY/c11250040/c11250040.g4tx"
+hair = "#37738B"
+face = "#B3705D"
+iris = "#A60055"
+skin = "#B3705D"

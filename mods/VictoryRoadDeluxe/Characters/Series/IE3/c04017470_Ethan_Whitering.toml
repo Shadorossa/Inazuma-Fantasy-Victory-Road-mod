@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04017470"  # Ethan Whitering
-moves = [
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0x30A819A7, level = 63 },                        # Twin Boost F
-]
+id = "ethan_whitering"  # Ethan Whitering
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+who00420 = 1  # Meteor Shower
+whs01510 = 22  # Bouncing Bomb
+whs00770 = 63  # Twin Boost F
 
 [[edit.cards]]
-id = 0x9389FED6  # MF/FW · forest
+id = "c04017470"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 239, technique = 263, pressure = 198, physical = 167, intelligence = 216, agility = 196, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presas da virada[C]\\nSe estiver a perder: remate 
 description.ja = "[CPASSIVE01]逆転の牙[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转之牙[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉之牙[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04017470"
+head = "_face/02_IE2/c02020860/c02020860.g4tx"
+hair = "#E9DECA"
+face = "#F8C89A"
+iris = "#59968F"
+skin = "#F8C89A"

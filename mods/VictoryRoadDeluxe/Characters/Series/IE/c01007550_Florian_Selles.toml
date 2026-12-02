@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007550"  # Florian Selles
-moves = [
-  { move = 0x06130797, level = 17 },                        # Rolling Kick
-  { move = 0x2EBA803A, level = 17 },                        # Dirt Ball
-  { move = 0xDCF43422, level = 33 },                        # Aurora Dribble
-  { move = 0xB1FBC783, level = 70 },                        # Reflect Buster
-]
+id = "florian_selles"  # Florian Selles
+
+[edit.moves]
+whs00150 = 17  # Rolling Kick
+whs00360 = 17  # Dirt Ball
+who00290 = 33  # Aurora Dribble
+whs00280 = 70  # Reflect Buster
 
 [[edit.cards]]
-id = 0xCF25F074  # FW/MF · forest
+id = "c01007550"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 255, technique = 234, pressure = 216, physical = 171, intelligence = 220, agility = 197, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Debandada faminta[C]\\nCom um colega da sua própr
 description.ja = "[CPASSIVE01]飢えた暴走[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「ストライカー」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]饥渴狂奔[C]\\n场上有同队的同属性的队友时：\\n所有「射手」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]飢渴狂奔[C]\\n場上有同隊的同屬性的隊友時：\\n所有「射手」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007550"
+head = "_face/01_IE1/c01007550/c01007550.g4tx"
+hair = "#764816"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

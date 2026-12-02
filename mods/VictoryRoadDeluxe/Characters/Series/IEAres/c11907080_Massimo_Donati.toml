@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11907080"  # Massimo Donati
-moves = [
-  { move = 0xA3CBF493, level = 13 },                        # Fire Lemonade
-  { move = 0x728CD324, level = 20 },                        # Fizzy Fire Lemonade
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-]
+id = "massimo_donati"  # Massimo Donati
+
+[edit.moves]
+whs02850 = 13  # Fire Lemonade
+whs03210 = 20  # Fizzy Fire Lemonade
+whs00270 = 30  # Utter Gutsiness Bat
+whd00330 = 30  # Fake Bomber
 
 [[edit.cards]]
-id = 0x97E51D84  # FW/DF · fire
+id = "c11907080"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Limonada efervescente[C]\\nQuando um colega da sua
 description.ja = "[CPASSIVE01]シュワシュワレモネード[C]\\n同じチームの味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]气泡柠檬水[C]\\n同队的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]氣泡檸檬水[C]\\n同隊的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907080"
+head = "_face/11_VICTORY/c11907080/c11907080.g4tx"
+hair = "#494949"
+face = "#B37A5D"
+iris = "#000000"
+skin = "#B3795D"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023620"  # Ron Innwater
 moves = [
-  { move = 0x72BFA108, level = 1 },                         # Wall of Atlantis
-  { move = 0x4E22F64D, level = 47 },                        # Transporter Device
-  { move = 0x7F15DC5F, level = 52 },                        # Desert Drift
-  { move = 0xB0F8060A, level = 64 },                        # Ozone Flayer
+  { move = "whd00910", level = 1 },                         # Wall of Atlantis
+  { move = "who00970", level = 47 },                        # Transporter Device
+  { move = "who01180", level = 52 },                        # Desert Drift
+  { move = "whd00790", level = 64 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x687AE856, level = 43 },                        # wkd00920
+  { move = "wkd00920", level = 43 },                        # wkd00920
 ]
 
 [[edit.cards]]
-id = 0x83CF38CE  # DF/MF · mountain
+id = "c05023620"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 207, technique = 161, pressure = 271, physical = 225, intelligence = 325, agility = 223, freedom = 221 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Muralha da Atlântida[C]\\nQuando um colega «Mura
 description.ja = "[CPASSIVE01]アトランティスの城壁[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]亚特兰蒂斯之墙[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]亞特蘭提斯之牆[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023620"
+head = "_face/05_GO2/c05023620/c05023620.g4tx"
+hair = "#D8CCE2"
+face = "#B98D6B"
+iris = "#2D3239"
+skin = "#B98D6B"

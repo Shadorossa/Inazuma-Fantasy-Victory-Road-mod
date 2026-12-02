@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230020"  # Arwena Lark
-moves = [
-  { move = 0xBDAE2862, level = 1 },                         # Hellfire
-  { move = 0x98E76F75, level = 13 },                        # Rapid Fire
-  { move = 0xCABBA212, level = 20 },                        # Menacing Glare
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-]
+id = "arwena_lark"  # Arwena Lark
+
+[edit.moves]
+whs00980 = 1  # Hellfire
+whs02470 = 13  # Rapid Fire
+who01150 = 20  # Menacing Glare
+whd00900 = 38  # Mystic Mist
 
 [[edit.cards]]
-id = 0xDDBA47A4  # FW/MF · fire
+id = "c11230020"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Olhar Sem Piscar[C]\\nAo rematar à baliza:\\ntens
 description.ja = "[CPASSIVE01]まばたきせぬ眼差し[C]\\nシュート時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]不眨眼的凝视[C]\\n射门时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]不眨眼的凝視[C]\\n射門時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230020"
+head = "_face/11_VICTORY/c11230020/c11230020.g4tx"
+hair = "#514A44"
+face = "#BE9577"
+iris = "#707070"
+skin = "#BE9577"

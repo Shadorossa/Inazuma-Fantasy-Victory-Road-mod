@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000860"  # Zaphod Riker
 moves = [
-  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
-  { move = 0x768AB9C5, level = 43 },                        # Frosticle
-  { move = 0x457EB170, level = 43 },                        # Pyrokinetic
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
+  { move = "who00700", level = 1 },                         # Grand Slam
+  { move = "who00750", level = 43 },                        # Frosticle
+  { move = "who00670", level = 43 },                        # Pyrokinetic
+  { move = "whd00790", level = 60 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x78BA8BCD, level = 20 },                        # wks00120
+  { move = "wks00120", level = 20 },                        # wks00120
 ]
 
 [[edit.cards]]
-id = 0x233F27FA  # MF/DF · wind
+id = "c04000860"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Salto à velocidade da luz[C]\\nAo fazer um sprint
 description.ja = "[CPASSIVE01]光速ジャンプ[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]光速跃迁[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]光速躍遷[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000860"
+head = "_face/04_GO1/c04000860/c04000860.g4tx"
+hair = "#864F77"
+face = "#ECB990"
+iris = "#1A1A1A"
+skin = "#ECB990"

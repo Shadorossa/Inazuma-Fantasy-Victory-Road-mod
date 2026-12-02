@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735030"  # Culinaro Brons
-moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x1A868BED, level = 30 },                        # Clone Defence
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "culinaro_brons"  # Culinaro Brons
+
+[edit.moves]
+whs01590 = 1  # Will-o'-the-Wisp Shot
+whd00730 = 20  # Hunter's Net
+whd00250 = 30  # Clone Defence
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xA3B21764  # DF/GK · forest
+id = "c11735030"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fundidor de Guarda[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]守りの鋳造師[C]\\nピッチ上の[CPASSIVE01]メタル研究会[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]守卫熔炼师[C]\\n场上每有1名[CPASSIVE01]金属研究会[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]守衛熔煉師[C]\\n場上每有1名[CPASSIVE01]金屬研究會[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735030"
+head = "_face/11_VICTORY/c11735030/c11735030.g4tx"
+hair = "#766667"
+face = "#B3775D"
+iris = "#5D85C3"
+skin = "#B3775D"

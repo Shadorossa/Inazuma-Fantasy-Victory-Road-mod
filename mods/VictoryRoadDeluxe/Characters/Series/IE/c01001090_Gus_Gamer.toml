@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001090"  # Gus Gamer
-moves = [
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0x6B1CF436, level = 28 },                        # Bewildered
-  { move = 0x4D1E465C, level = 39 },                        # Fake Bomber
-  { move = 0x78E027BC, level = 55 },                        # Shine Drive
-]
+id = "gus_gamer"  # Gus Gamer
+
+[edit.moves]
+whs00270 = 1  # Utter Gutsiness Bat
+who00140 = 28  # Bewildered
+whd00330 = 39  # Fake Bomber
+whs00300 = 55  # Shine Drive
 
 [[edit.cards]]
-id = 0x4030224F  # FW/MF · fire
+id = "c01001090"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cegador de tela[C]\\nPoder de [CR]Chute de Luz[C] 
 description.ja = "[CPASSIVE01]画面の目くらまし[C]\\nチーム全員の[CR]シャインドライブ[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]屏幕致盲[C]\\n全队[CR]眩光闪耀[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]螢幕致盲[C]\\n全隊[CR]陽光閃耀[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001090"
+head = "_face/01_IE1/c01001090/c01001090.g4tx"
+hair = "#8E3D28"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004260"  # Conor Trail
-moves = [
-  { move = 0x8DFA4265, level = 11 },                        # Toughness Block
-  { move = 0xE9968761, level = 21 },                        # Rocket Kobushi
-  { move = 0xDA628FD4, level = 24 },                        # Sliding Goal
-  { move = 0x96A7CD7D, level = 70 },                        # Tsunami Wall
-]
+id = "conor_trail"  # Conor Trail
+
+[edit.moves]
+whk00110 = 11  # Toughness Block
+whk00150 = 21  # Rocket Kobushi
+whk00070 = 24  # Sliding Goal
+whk00200 = 70  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xF3F21ADC  # GK/MF · wind
+id = "c01004260"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Início decidido[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]決然たる立ち上がり[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]果断开端[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]果斷開端[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004260"
+head = "_face/01_IE1/c01004260/c01004260.g4tx"
+hair = "#77924B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

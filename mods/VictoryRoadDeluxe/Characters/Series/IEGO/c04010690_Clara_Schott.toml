@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010690"  # Clara Schott
-moves = [
-  { move = 0x0CF4E55C, level = 4 },                         # Double Touch
-  { move = 0x6B1CF436, level = 11 },                        # Bewildered
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0x3EC287DE, level = 34 },                        # Bubble Gum
-]
+id = "clara_schott"  # Clara Schott
+
+[edit.moves]
+who00300 = 4  # Double Touch
+who00140 = 11  # Bewildered
+who00670 = 15  # Pyrokinetic
+who00320 = 34  # Bubble Gum
 
 [[edit.cards]]
-id = 0x93593F8F  # FW/MF · fire
+id = "c04010690"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 252, technique = 201, pressure = 159, physical = 150, intelligence = 174, agility = 188, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010690"
+head = "_face/04_GO1/c04010690/c04010690.g4tx"
+hair = "#433629"
+face = "#F1B67B"
+iris = "#24190A"
+skin = "#F1B67B"

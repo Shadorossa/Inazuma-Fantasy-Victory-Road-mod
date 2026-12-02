@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # ACB8C7A0 むらびとグローブ, Chrono Stone/Galaxy
+id = "peasant_gloves"
+base = "eq_mi0107001"
+category = "gloves"
+icon_key = "eq_mi9133680"
+icon_png = "eq_mi9133680_Peasant_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes campesinos"
+name.en = "Peasant gloves"
+name.fr = "Gants de paysan"
+name.de = "Bauernhandschuhe"
+name.it = "Guanti contadino"
+name.pt = "Luvas de Aldeão"
+name.ja = "むらびとグローブ"
+name.zh_hans = "村民手套"
+name.zh_hant = "村民手套"
+description.es = "Unos guantes normalitos que sirven tanto\npara parar goles como para cosechar."
+description.en = "These gloves are plain but get the job\ndone, even if that job is farming."
+description.fr = "Des gants simples mais qui font l'affaire,\nquelle que soit la tâche à effectuer."
+description.de = "Rustikal, aber erledigt die Arbeit:\nder Acker- und (Spiel-)Feldhandschuh!"
+description.it = "Guanti semplici ma sempre in grado di\nfare il loro lavoro, anche nelle risaie."
+description.pt = "Estas luvas são simples mas cumprem a sua\nfunção, mesmo que seja trabalhar no campo."
+description.ja = "飾り気はないが役に立つ。\nたとえ農作業でも。"
+description.zh_hans = "朴素却很实用，\n哪怕是用来种地。"
+description.zh_hant = "樸素卻很實用，\n哪怕是用來種地。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.6
+physical = 0
+intelligence = 0
+agility = 0.4
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0107001
+item = "VictoryRoadDeluxe.peasant_gloves"
+costs = [{ currency = "tk_hr000001", count = 1 }, { currency = "tk_hr000003", count = 30 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0107001
+item = "VictoryRoadDeluxe.peasant_gloves"
+price = 10
+currency = "tk_bb000001"

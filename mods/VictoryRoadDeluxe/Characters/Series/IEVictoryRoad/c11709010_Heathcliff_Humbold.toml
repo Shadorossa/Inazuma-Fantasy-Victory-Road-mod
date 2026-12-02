@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709010"  # Heathcliff Humbold
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xD8851BAF, level = 38 },                        # Unicorn Boost
-]
+id = "heathcliff_humbold"  # Heathcliff Humbold
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+who00810 = 30  # Dance on Air
+who01030 = 38  # Sword of the King
+whs01210 = 38  # Unicorn Boost
 
 [[edit.cards]]
-id = 0x9CF2B08E  # MF/FW · mountain
+id = "c11709010"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe do herdeiro[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]後継者のパス[C]\\nピッチ上の[CPASSIVE01]ラグビー部[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]继承者传球[C]\\n场上每有1名[CPASSIVE01]橄榄球社[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]繼承者傳球[C]\\n場上每有1名[CPASSIVE01]橄欖球社[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709010"
+head = "_face/11_VICTORY/c11709010/c11709010.g4tx"
+hair = "#383838"
+face = "#B3705D"
+iris = "#8D8D53"
+skin = "#B3705D"

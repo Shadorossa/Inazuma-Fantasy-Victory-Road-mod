@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006040"  # Dylan Magpie
-moves = [
-  { move = 0x94E17324, level = 7 },                         # Tornado Catch
-  { move = 0xE9968761, level = 12 },                        # Rocket Kobushi
-  { move = 0x5C38F92C, level = 24 },                        # Mistral
-  { move = 0xA7157B91, level = 29 },                        # Power Shield
-]
+id = "dylan_magpie"  # Dylan Magpie
+
+[edit.moves]
+whk00100 = 7  # Tornado Catch
+whk00150 = 12  # Rocket Kobushi
+whk00180 = 24  # Mistral
+whk00020 = 29  # Power Shield
 
 [[edit.cards]]
-id = 0x684964BB  # GK/DF · wind
+id = "c01006040"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira imperturbável[C]\\nPor cada colega «Fer
 description.ja = "[CPASSIVE01]動じない防壁[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]沉稳屏障[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]沉穩屏障[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006040"
+head = "_face/01_IE1/c01006040/c01006040.g4tx"
+hair = "#D1B223"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

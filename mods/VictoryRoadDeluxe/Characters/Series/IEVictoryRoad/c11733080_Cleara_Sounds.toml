@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733080"  # Cleara Sounds
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "cleara_sounds"  # Cleara Sounds
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who00800 = 20  # Ball Lightning
+who01000 = 30  # Plasma Cut
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x652D9173  # MF/FW · fire
+id = "c11733080"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Ouvido absoluto[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]絶対音感[C]\\n[CPASSIVE01]軽音楽部[C]の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]绝对音感[C]\\n[CPASSIVE01]轻音乐社[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]絕對音感[C]\\n[CPASSIVE01]輕音樂社[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733080"
+head = "_face/11_VICTORY/c11733080/c11733080.g4tx"
+hair = "#6C4059"
+face = "#FEE0D6"
+iris = "#8C8CC2"
+skin = "#FEE0D6"

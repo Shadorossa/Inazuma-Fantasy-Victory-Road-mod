@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007070"  # Ben deLimms
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xA6D711A6, level = 23 },                        # Full Power Shield
-  { move = 0xF5C2A0A5, level = 62 },                        # Capoeira Grab
-]
+id = "ben_delimms"  # Ben deLimms
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00190 = 10  # Killer Blade
+whk00120 = 23  # Full Power Shield
+whk00640 = 62  # Capoeira Grab
 
 [[edit.cards]]
-id = 0xFBD8501D  # GK/DF · forest
+id = "c01007070"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 221, technique = 208, pressure = 204, physical = 231, intelligence = 208, agility = 247, freedom = 367 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira fechada[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]閉ざされた塹壕[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]封闭战壕[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]封閉戰壕[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007070"
+head = "_face/01_IE1/c01007070/c01007070.g4tx"
+hair = "#F8D8AF"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68866"

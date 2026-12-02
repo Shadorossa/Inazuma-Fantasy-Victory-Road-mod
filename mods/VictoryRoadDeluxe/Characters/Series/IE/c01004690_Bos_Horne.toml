@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004690"  # Bos Horne
-moves = [
-  { move = 0x7CACF0B0, level = 10 },                        # Horn Train
-  { move = 0x35E70F22, level = 26 },                        # Grenade Shot
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x7BA5586C, level = 70 },                        # Mad Express
-]
+id = "bos_horne"  # Bos Horne
+
+[edit.moves]
+whd00110 = 10  # Horn Train
+whs00070 = 26  # Grenade Shot
+whd00070 = 33  # Cyclone
+whd00510 = 70  # Mad Express
 
 [[edit.cards]]
-id = 0x7363AECF  # DF/FW · mountain
+id = "c01004690"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferocidade tenaz[C]\\nSe estiver a perder: físico
 description.ja = "[CPASSIVE01]粘り強い猛り[C]\\nビハインド中：フィジカル[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]顽强凶猛[C]\\n落后时：体格[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]頑強兇猛[C]\\n落後時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004690"
+head = "_face/01_IE1/c01004690/c01004690.g4tx"
+hair = "#807482"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

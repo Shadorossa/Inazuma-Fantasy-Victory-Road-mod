@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001350"  # Winston Falls
-moves = [
-  { move = 0x322F0C40, level = 1 },                         # Spider Web
-  { move = 0x592A96B4, level = 1 },                         # Afterimage
-  { move = 0x5B6C28ED, level = 38 },                        # Invisible Fake
-  { move = 0xB5B7108F, level = 57 },                        # Shadow Stitch
-]
+id = "winston_falls"  # Winston Falls
+
+[edit.moves]
+whd00060 = 1  # Spider Web
+who00160 = 1  # Afterimage
+who00260 = 38  # Invisible Fake
+whd00090 = 57  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xEEC3D31A  # MF/DF · wind
+id = "c01001350"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Cascata de fumaça[C]\\nAo ganhar com uma superté
 description.ja = "[CPASSIVE01]煙の滝[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：相手チームのテンション[CPASSIVE01]-2[C]\\n（確率25％）"
 description.zh_hans = "[CPASSIVE01]烟雾瀑布[C]\\n[CPASSIVE01]盘带[C]技成功时：对方的气势[CPASSIVE01]-2[C]（25%概率）"
 description.zh_hant = "[CPASSIVE01]煙霧瀑布[C]\\n[CPASSIVE01]盤帶[C]技成功時：對方的氣勢[CPASSIVE01]-2[C]（25%機率）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001350"
+head = "_face/01_IE1/c01001350/c01001350.g4tx"
+hair = "#55413A"
+face = "#FFB459"
+iris = "#000000"
+skin = "#FFB459"

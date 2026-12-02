@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023060"  # Rokah
-moves = [
-  { move = 0xF94FAAA7, level = 10 },                        # Decoy Deploy
-  { move = 0x530CDFC1, level = 14 },                        # Mystifying Mist
-  { move = 0x5739C70C, level = 17 },                        # Guided Collide
-  { move = 0x2B8C597E, level = 49 },                        # Fugue Wave
-]
+id = "rokah"  # Rokah
+
+[edit.moves]
+who01070 = 10  # Decoy Deploy
+whd00720 = 14  # Mystifying Mist
+who00960 = 17  # Guided Collide
+who00830 = 49  # Fugue Wave
 
 [[edit.cards]]
-id = 0xE32E8178  # MF/DF · forest
+id = "c05023060"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Névoa persuasiva[C]\\nTécnica [CPASSIVE01]+5%[C]
 description.ja = "[CPASSIVE01]説き伏せる霧[C]\\n[CPASSIVE01]ガル[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]诱导之雾[C]\\n所有[CPASSIVE01]卡鲁队[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]誘導之霧[C]\\n所有[CPASSIVE01]卡魯隊[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023060"
+head = "_face/05_GO2/c05023060/c05023060.g4tx"
+hair = "#E0F3C5"
+face = "#FFE1B2"
+iris = "#E98C63"
+skin = "#FFE1B2"

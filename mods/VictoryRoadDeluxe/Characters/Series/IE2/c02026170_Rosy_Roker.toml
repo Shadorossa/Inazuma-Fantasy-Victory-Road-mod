@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026170"  # Rosy Roker
-moves = [
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0x011AAF4B, level = 25 },                        # Gyro Head
-  { move = 0x47380F29, level = 40 },                        # Echo Ball
-  { move = 0x025FD09B, level = 52 },                        # Volcano Cut
-]
+id = "rosy_roker"  # Rosy Roker
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+whs00550 = 25  # Gyro Head
+who00570 = 40  # Echo Ball
+whd00340 = 52  # Volcano Cut
 
 [[edit.cards]]
-id = 0x098E14B2  # DF/MF · forest
+id = "c02026170"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 209, technique = 212, pressure = 205, physical = 244, intelligence = 265, agility = 176, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Retaguarda de musgo[C]\\nPor cada colega com uma s
 description.ja = "[CPASSIVE01]苔の後衛[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]苔藓后卫[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]苔蘚後衛[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026170"
+head = "_face/02_IE2/c02026170/c02026170.g4tx"
+hair = "#8C5999"
+face = "#FFE1B1"
+iris = "#7290CB"
+skin = "#FFE1B1"

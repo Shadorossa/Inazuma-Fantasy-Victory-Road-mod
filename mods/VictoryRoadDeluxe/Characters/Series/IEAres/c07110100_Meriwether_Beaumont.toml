@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110100"  # Meriwether Beaumont
+id = "meriwether_beaumont"  # Meriwether Beaumont
 birthday = { month = 2, day = 13 }
-moves = [
-  { move = 0xC5EF0563, level = 13 },                        # Three-Legged Rush
-  { move = 0x19025F83, level = 20 },                        # Quick Draw
-  { move = 0x7EEA4EE9, level = 30 },                        # Blade Attack
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-]
+
+[edit.moves]
+who00280 = 13  # Three-Legged Rush
+whd00050 = 20  # Quick Draw
+whd00210 = 30  # Blade Attack
+whd00170 = 38  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xBD605B7B  # DF/GK · forest
+id = "c07110100"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 181, technique = 171, pressure = 262, physical = 236, intelligence = 274, agility = 217, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Saque rápido[C]\\nAo recuperar a bola:\\nvelocida
 description.ja = "[CPASSIVE01]早撃ち[C]\\nボール奪取時：移動速度[CPASSIVE01]+4％[C]（15秒間）"
 description.zh_hans = "[CPASSIVE01]快速拔枪[C]\\n抢断成功时：移动速度[CPASSIVE01]+4%[C]（持续15秒）"
 description.zh_hant = "[CPASSIVE01]快速拔槍[C]\\n搶斷成功時：移動速度[CPASSIVE01]+4%[C]（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110100"
+head = "_face/07_ARES/c07110100/c07110100.g4tx"
+hair = "#C05038"
+face = "#BA835A"
+iris = ""
+skin = "#BA835A"

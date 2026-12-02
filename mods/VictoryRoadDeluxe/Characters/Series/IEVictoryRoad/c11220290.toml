@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220290"  # Arden Drax
-moves = [
-  { move = 0xB8A509A7, level = 13 },                        # Asterocks
-  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
-  { move = 0xD262F964, level = 30 },                        # Format Disk
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01040 = 13  # Asterocks
+whd01090 = 20  # Floral Fiesta
+who01040 = 30  # Format Disk
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x00AA63B1  # DF/FW · mountain
+id = "c11220290"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 184, technique = 185, pressure = 236, physical = 281, intelligence = 269, agility = 205, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Núcleo em Expansão[C]\\nQuando um colega de Mont
 description.ja = "[CPASSIVE01]膨張する核[C]\\n山属性の味方がボール保持中：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]膨胀的核心[C]\\n山属性的队友持球时：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]膨脹的核心[C]\\n山屬性的隊友持球時：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220290"
+head = "_face/11_VICTORY/c11220290/c11220290.g4tx"
+hair = "#6A6C60"
+face = "#FAC49E"
+iris = "#FE0ACA"
+skin = "#FAC49E"

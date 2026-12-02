@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003910"  # Sibylle Equinox
-moves = [
-  { move = 0x7C6D5B0E, level = 15 },                        # Astro Break
-  { move = 0x6ADE9E01, level = 22 },                        # Illusory Ball
-  { move = 0x15138722, level = 51 },                        # Will-o'-the-Wisp Shot
-  { move = 0xBB21DDC9, level = 55 },                        # Trina Tumble
-]
+id = "sibylle_equinox"  # Sibylle Equinox
+
+[edit.moves]
+whs00500 = 15  # Astro Break
+who00040 = 22  # Illusory Ball
+whs01590 = 51  # Will-o'-the-Wisp Shot
+whd01240 = 55  # Trina Tumble
 
 [[edit.cards]]
-id = 0x7F0974E4  # FW/MF · forest
+id = "c04003910"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Equinócio[C]\\nPor cada aliado de [CPASSIVE01]Asp
 description.ja = "[CPASSIVE01]昼夜平分[C]\\nピッチ上の[CPASSIVE01]秋空チャレンジャーズ[C]の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]昼夜平分[C]\\n场上每有1名[CPASSIVE01]秋空挑战者[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]晝夜平分[C]\\n場上每有1名[CPASSIVE01]秋空挑戰者[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003910"
+head = "_face/04_GO1/c04003910/c04003910.g4tx"
+hair = "#075F97"
+face = "#F0CFB0"
+iris = "#4DDDF1"
+skin = "#EFCFB0"

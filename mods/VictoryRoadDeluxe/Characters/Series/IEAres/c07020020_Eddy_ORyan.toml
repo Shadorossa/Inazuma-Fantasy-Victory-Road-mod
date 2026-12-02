@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020020"  # Eddy O'Ryan
+id = "eddy_o_ryan"  # Eddy O'Ryan
 birthday = { month = 4, day = 18 }
-moves = [
-  { move = 0xB27F13ED, level = 13 },                        # Death Zone
-  { move = 0x88E6A750, level = 20 },                        # Centrifugal Blast
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0xA17F9358, level = 30 },                        # Clone Death Zone
-]
+
+[edit.moves]
+whs00080 = 13  # Death Zone
+whs02860 = 20  # Centrifugal Blast
+who00210 = 30  # Foul Offence
+whs01440 = 30  # Clone Death Zone
 
 [[edit.cards]]
-id = 0x0268FABB  # MF/FW · fire
+id = "c07020020"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 252, technique = 271, pressure = 193, physical = 178, intelligence = 243, agility = 178, freedom = 247 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Zona da morte total[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]完全デスゾーン[C]\\n[CPASSIVE01]星章学園[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]完全死亡领域[C]\\n所有[CPASSIVE01]星章[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]完全死亡領域[C]\\n所有[CPASSIVE01]星章[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020020"
+head = "_face/07_ARES/c07020020/c07020020.g4tx"
+hair = "#7C5DA9"
+face = "#FDC7A1"
+iris = "#B44E42"
+skin = "#FCC6A0"

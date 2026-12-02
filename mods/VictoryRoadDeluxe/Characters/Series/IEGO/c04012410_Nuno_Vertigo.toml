@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012410"  # Nuno Vertigo
-moves = [
-  { move = 0x5B3151F0, level = 8 },                         # Nitro Slap
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x4A776F1C, level = 58 },                        # Hydro Breath
-]
+id = "nuno_vertigo"  # Nuno Vertigo
+
+[edit.moves]
+whk00580 = 8  # Nitro Slap
+whk00020 = 15  # Power Shield
+whk00740 = 35  # Anchors Aweigh
+whk01240 = 58  # Hydro Breath
 
 [[edit.cards]]
-id = 0xF20DA962  # GK/MF · fire
+id = "c04012410"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 205, technique = 194, pressure = 204, physical = 208, intelligence = 194, agility = 244, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012410"
+head = "_face/04_GO1/c04012410/c04012410.g4tx"
+hair = "#4E537C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

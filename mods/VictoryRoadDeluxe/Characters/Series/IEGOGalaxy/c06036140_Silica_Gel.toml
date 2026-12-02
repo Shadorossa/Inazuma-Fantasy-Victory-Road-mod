@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036140"  # Silica Gel
-moves = [
-  { move = 0xA9E3374B, level = 2 },                         # Cyclone Sprint
-  { move = 0x039DBAAC, level = 30 },                        # Land of Ice
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x0F4DC9B3, level = 43 },                        # Logicstical Sync
-]
+id = "silica_gel"  # Silica Gel
+
+[edit.moves]
+whd00780 = 2  # Cyclone Sprint
+whd00240 = 30  # Land of Ice
+whd00700 = 38  # Dawnrise
+whd01390 = 43  # Logicstical Sync
 
 [[edit.cards]]
-id = 0xEB8C4AD2  # DF/MF · wind
+id = "c06036140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do vento[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]風の城壁[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之城墙[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之城牆[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036140"
+head = "_face/06_GO3/c06036140/c06036140.g4tx"
+hair = "#6D9CA2"
+face = "#F0D0B1"
+iris = "#A475A1"
+skin = "#EFD0B1"

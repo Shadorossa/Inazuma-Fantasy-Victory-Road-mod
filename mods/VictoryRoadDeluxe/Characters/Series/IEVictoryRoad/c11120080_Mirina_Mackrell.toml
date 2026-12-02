@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120080"  # Mirina Mackrell
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x7D6E9A87, level = 20 },                        # The Wall
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "mirina_mackrell"  # Mirina Mackrell
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whd00010 = 20  # The Wall
+whd00850 = 30  # Jumbo Sandwich
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x9CA1F430  # DF/FW · fire
+id = "c11120080"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 192, technique = 182, pressure = 213, physical = 271, intelligence = 251, agility = 192, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rede da peixeira[C]\\nCom um adversário de [CPASS
 description.ja = "[CPASSIVE01]魚屋の網[C]\\n[CPASSIVE01]帝国学園[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]鱼贩之网[C]\\n场上有[CPASSIVE01]帝国[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]魚販之網[C]\\n場上有[CPASSIVE01]帝國[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120080"
+head = "_face/11_VICTORY/c11120080/c11120080.g4tx"
+hair = "#644C45"
+face = "#FFDBB0"
+iris = "#3B627B"
+skin = "#FFDBB0"

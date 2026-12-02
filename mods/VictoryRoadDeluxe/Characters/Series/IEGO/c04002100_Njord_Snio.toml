@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002100"  # Njord Snio
 moves = [
-  { move = 0xDE4ED944, level = 1 },                         # Snowstorm Leopard
-  { move = 0x768AB9C5, level = 15 },                        # Frosticle
-  { move = 0x3297683F, level = 50 },                        # Warp Step
-  { move = 0x9B63BB1B, level = 61 },                        # Black Dawn
+  { move = "whs01710", level = 1 },                         # Snowstorm Leopard
+  { move = "who00750", level = 15 },                        # Frosticle
+  { move = "who00820", level = 50 },                        # Warp Step
+  { move = "whs02670", level = 61 },                        # Black Dawn
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x83970970, level = 20 },                        # wks00080
+  { move = "wks00080", level = 20 },                        # wks00080
 ]
 
 [[edit.cards]]
-id = 0xD0BD7378  # FW/MF · wind
+id = "c04002100"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 309, control = 235, technique = 247, pressure = 181, physical = 184, intelligence = 194, agility = 192, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002100"
+head = "_face/04_GO1/c04002100/c04002100.g4tx"
+hair = "#3D3372"
+face = "#F0CFB0"
+iris = "#235262"
+skin = "#EFCFB0"

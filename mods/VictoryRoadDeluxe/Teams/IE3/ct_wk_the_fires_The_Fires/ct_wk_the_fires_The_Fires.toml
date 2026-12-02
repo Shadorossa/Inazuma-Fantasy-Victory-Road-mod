@@ -1,0 +1,180 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Source: wiki_teams_build.py (old Inazuma Fantasy tool, removed 2026-11-12) The Fires (IE, «Sonny Raimon's route» #7; report status: missing).
+[[add]]
+id = "ct_wk_the_fires"
+based_on = "tm_cro_ie1_1320"
+kit = "rt_slot_5v5_t1_kit"
+level = 60
+series = "IE3"
+roster = "exact"
+name = { all = "The Fires", es = "Ardientes", ja = "ザ・ファイアーズ" }
+short = { all = "The Fires", es = "Ardientes", ja = "ザ・ファイアーズ" }
+emblem = "VictoryRoadDeluxe.ct_wk_the_fires"
+
+[[add.member]]
+player = "c03031210"  # Jorge Ortega
+number = 1
+moves = { whk00630 = 1, who00610 = 1 }
+
+[[add.member]]
+card = "c01001620"  # Malcolm Night
+number = 2
+moves = { who00050 = 1, whd00130 = 1 }
+
+[[add.member]]
+card = "c03031220"  # Thiago Torres
+number = 3
+moves = { whd00690 = 1, whd00620 = 1 }
+
+[[add.member]]
+card = "c03032330"  # Jarell Mangrove
+number = 4
+moves = { whd00500 = 1, whs00130 = 1 }
+
+[[add.member]]
+card = "c01000500"  # Troy Moon
+number = 5
+moves = { who00240 = 1, whs00090 = 1, who00630 = 1 }
+
+[[add.member]]
+card = "c02021260"  # Fedora
+number = 6
+moves = { who00420 = 1, whd00290 = 1, whd00610 = 1, whd00120 = 1 }
+
+[[add.member]]
+card = "c02020850"  # Bomber
+number = 7
+moves = { whd00480 = 1, whd00610 = 1, who00110 = 1 }
+
+[[add.member]]
+card = "c03031900"  # Mac Robingo
+number = 8
+captain = true
+moves = { whs01090 = 1, who00560 = 1, whs00130 = 1 }
+
+[[add.member]]
+card = "c08130020"  # Dylan Keats
+number = 9
+moves = { whs01210 = 1, who00320 = 1, whs00560 = 1 }
+
+[[add.member]]
+card = "c03030690"  # Claude Beacons
+number = 10
+moves = { whs00790 = 1, who00610 = 1 }
+
+[[add.member]]
+card = "c03030500"  # Zack Abdulla
+number = 11
+moves = { whs01190 = 1, whd00580 = 1, whs00170 = 1, whk00300 = 1 }
+
+[[add.member]]
+card = "c03032300"  # Gareth Flare
+number = 12
+moves = { whs00030 = 1, whd00410 = 1, who00070 = 1 }
+
+[[add.member]]
+card = "c01000210"  # Joseph King
+number = 13
+moves = { whk00230 = 1, whk00310 = 1 }
+
+[[add.member]]
+card = "c02023090"  # Holly Mirror
+number = 14
+moves = { whs00800 = 1, whs00190 = 1, whd00440 = 1, whd00280 = 1 }
+
+[[add.member]]
+card = "c03031430"  # Tony Strider
+number = 15
+moves = { whd00020 = 1, whd00630 = 1, whs00180 = 1, whd00110 = 1 }
+
+[[add.member]]
+card = "c02024080"  # Dora Delight
+number = 16
+moves = { who00320 = 1, whd00490 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ct_wk_the_fires"
+card_moves = 4
+
+# Variant ie1_sonny_u07 of this team (joined from ie1_sonny_u07_The_Fires.toml, 2026-11-29)
+# u07: DS PracticeGame1 record 69 «Ardientes» Lv 60 (IE1; the tile played the IE3 line-up of ct_wk_the_fires before 2026-11-24)
+[[add]]
+id = "ie1_sonny_u07"
+based_on = "VictoryRoadDeluxe.ct_wk_the_fires"
+same_as = "VictoryRoadDeluxe.ct_wk_the_fires"
+roster = "exact"
+series = "IE1"
+kit = "ie1_sonny_u04_home"  # Inazuma Kids FC Kit (GO): the closest Victory Road kit to the original Honoo no Wear (research/build/taisen_route_kits.tsv).
+key = "evt_te_640339"
+
+[[add.member]]
+player = "c01000210"  # Joseph King
+number = 1
+level_offset = 10
+moves = { whk00020 = 1, whk00120 = 26, whs00100 = 31, whd00130 = 35 }
+
+[[add.member]]
+player = "c01000450"  # Jerry Fulton
+number = 2
+moves = { whd00160 = 1, whs00090 = 12, who00100 = 44, whd00090 = 90 }
+
+[[add.member]]
+player = "c01001830"  # Jeff Iron
+number = 3
+level_offset = 12
+moves = { who00220 = 1, whs00230 = 41, whs00030 = 58, whs00370 = 80 }
+
+[[add.member]]
+player = "c01005420"  # Viv Grey
+number = 4
+moves = { whs00140 = 10, whs00240 = 21, who00040 = 28, whs00230 = 42 }
+
+[[add.member]]
+player = "c01001040"  # Walter Valiant
+number = 5
+level_offset = 8
+moves = { whd00080 = 1, who00210 = 1, whs00140 = 21, whs00170 = 28 }
+
+[[add.member]]
+player = "c01002500"  # Mitch Sandstone
+number = 6
+moves = { whs00070 = 1, whs00060 = 29, whs00270 = 48, who00210 = 76 }
+
+[[add.member]]
+player = "c01007760"  # Carey Vanpark
+number = 7
+moves = { who00140 = 13, who00170 = 21, whs00360 = 30, whd00060 = 41 }
+
+[[add.member]]
+player = "c01001890"  # Jonas Demetrius
+number = 8
+level_offset = 10
+moves = { whs00280 = 1, who00220 = 1, whs00310 = 58, whd00110 = 79 }
+
+[[add.member]]
+player = "c01000910"  # Neil Turner
+number = 9
+level_offset = 6
+moves = { whs00180 = 1, who00130 = 1, whs00030 = 1, whd00140 = 38 }
+
+[[add.member]]
+player = "c01001310"  # Sail Bluesea
+number = 10
+level_offset = 8
+moves = { whs00360 = 1, who00120 = 1, who00160 = 1, whs00370 = 38 }
+
+[[add.member]]
+player = "c01002710"  # Constant Builder
+number = 11
+captain = true
+level_offset = 8
+moves = { whd00010 = 1, whs00030 = 1, who00070 = 38, whs00370 = 64 }

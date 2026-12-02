@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010160"  # Esau Fagus
-moves = [
-  { move = 0xAB6422AC, level = 9 },                         # Phantom Shot
-  { move = 0x10A0C298, level = 19 },                        # Warp Drive
-  { move = 0x261BDCA8, level = 25 },                        # Moonsault
-  { move = 0x1C8CE2B8, level = 64 },                        # God Knows
-]
+id = "esau_fagus"  # Esau Fagus
+
+[edit.moves]
+whs00090 = 9  # Phantom Shot
+who00410 = 19  # Warp Drive
+who00230 = 25  # Moonsault
+whs00340 = 64  # God Knows
 
 [[edit.cards]]
-id = 0x43B61A62  # FW/MF · wind
+id = "c01010160"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 254, technique = 209, pressure = 224, physical = 162, intelligence = 204, agility = 194, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar feroz[C]\\nAo ganhar um duelo: poder de [CPA
 description.ja = "[CPASSIVE01]獰猛な眼差し[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]凶猛目光[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]兇猛目光[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010160"
+head = "_face/01_IE1/c01010160/c01010160.g4tx"
+hair = "#AA4A18"
+face = "#DBCCB7"
+iris = "#000000"
+skin = "#DBCCB7"

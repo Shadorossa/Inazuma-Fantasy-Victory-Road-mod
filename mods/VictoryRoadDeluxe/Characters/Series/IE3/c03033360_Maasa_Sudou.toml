@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033360"  # Maasa Sudou
-moves = [
-  { move = 0x6DD736DD, level = 12 },                        # Ribbon Shower
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xC42D6F54, level = 32 },                        # Aikido
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "maasa_sudou"  # Maasa Sudou
+
+[edit.moves]
+who00440 = 12  # Ribbon Shower
+who00200 = 30  # Heaven's Time
+who00380 = 32  # Aikido
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xBFD823AB  # MF/DF · wind
+id = "c03033360"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 244, technique = 252, pressure = 204, physical = 167, intelligence = 234, agility = 185, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo do vento[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]風の計算[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之计算[C]\\n场上每有1名「射手」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之計算[C]\\n場上每有1名「射手」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033360"
+head = "_face/03_IE3/c03033360/c03033360.g4tx"
+hair = "#4C453A"
+face = "#FFE1B1"
+iris = "#302B23"
+skin = "#FFDEAD"

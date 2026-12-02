@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002530"  # Petey Sorcar
-moves = [
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0xCABBA212, level = 22 },                        # Menacing Glare
-  { move = 0x141046AB, level = 34 },                        # Overnight Fortress
-  { move = 0xDBFD9CFE, level = 58 },                        # Big Ball Trick
-]
+id = "petey_sorcar"  # Petey Sorcar
+
+[edit.moves]
+who00760 = 22  # Boomerang Bluff
+who01150 = 22  # Menacing Glare
+whd01080 = 34  # Overnight Fortress
+who00690 = 58  # Big Ball Trick
 
 [[edit.cards]]
-id = 0xFC998867  # DF/MF · mountain
+id = "c04002530"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Noite de feira[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]縁日の夜[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]游乐之夜[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]遊樂之夜[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002530"
+head = "_face/04_GO1/c04002530/c04002530.g4tx"
+hair = "#6C5A5A"
+face = "#FFE1B1"
+iris = "#F7C468"
+skin = "#FFE1B1"

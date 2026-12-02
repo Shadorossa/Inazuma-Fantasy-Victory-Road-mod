@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060050"  # Noel Good
-moves = [
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0x520F1E48, level = 30 },                        # Psycho Shot
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+whs00230 = 30  # Psycho Shot
+who00630 = 38  # Ultra Moon
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0xB8A9CABC  # DF/MF · mountain
+id = "c07060050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão alta[C]\\nPressão [CPASSIVE01]+2%[C] par
 description.ja = "[CPASSIVE01]ハイプレス[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]高位逼抢[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]高位逼搶[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060050"
+head = "_face/07_ARES/c07060050/c07060050.g4tx"
+hair = "#4A3A29"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

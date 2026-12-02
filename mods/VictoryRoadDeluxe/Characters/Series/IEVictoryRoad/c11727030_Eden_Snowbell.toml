@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727030"  # Eden Snowbell
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "eden_snowbell"  # Eden Snowbell
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+who01000 = 20  # Plasma Cut
+who00790 = 30  # Criss-Cross
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x34DBF65F  # MF/DF · fire
+id = "c11727030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chama de Lantejoula[C]\\nQuando um colega de Fogo 
 description.ja = "[CPASSIVE01]スパンコールの炎[C]\\n火属性の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]亮片之焰[C]\\n火属性的队友的[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]亮片之焰[C]\\n火屬性的隊友的[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727030"
+head = "_face/11_VICTORY/c11727030/c11727030.g4tx"
+hair = "#E1D9D7"
+face = "#FEE0D6"
+iris = "#8081B2"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014920"  # Mitzi Holly
-moves = [
-  { move = 0x6A66FA7E, level = 10 },                        # Killer Whale
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0xEF3DC416, level = 25 },                        # Skytree Hop
-  { move = 0x141046AB, level = 47 },                        # Overnight Fortress
-]
+id = "mitzi_holly"  # Mitzi Holly
+
+[edit.moves]
+whd00800 = 10  # Killer Whale
+who00760 = 15  # Boomerang Bluff
+whd01120 = 25  # Skytree Hop
+whd01080 = 47  # Overnight Fortress
 
 [[edit.cards]]
-id = 0xF493362E  # DF/MF · fire
+id = "c04014920"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014920"
+head = "_face/04_GO1/c04014920/c04014920.g4tx"
+hair = "#C97979"
+face = "#F8C89A"
+iris = "#576E48"
+skin = "#F8C89A"

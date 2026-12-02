@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140020"  # Carlton Lawstrom
-moves = [
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0x5049A011, level = 20 },                        # Spinning Shot
-  { move = 0x46FA651E, level = 30 },                        # Water Veil
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "carlton_lawstrom"  # Carlton Lawstrom
+
+[edit.moves]
+whs01610 = 13  # Sonic Shot
+whs00130 = 20  # Spinning Shot
+who00470 = 30  # Water Veil
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xE90EE91A  # MF/DF · wind
+id = "c11140020"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 247, technique = 228, pressure = 188, physical = 209, intelligence = 217, agility = 180, freedom = 235 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lei da maré[C]\\nPor cada colega da saga IE2 em c
 description.ja = "[CPASSIVE01]潮の掟[C]\\nピッチ上のIE2シリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]潮汐法则[C]\\n场上每有1名IE2系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]潮汐法則[C]\\n場上每有1名IE2系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140020"
+head = "_face/11_VICTORY/c11140020/c11140020.g4tx"
+hair = "#22444E"
+face = "#D3A898"
+iris = "#182022"
+skin = "#D3A898"

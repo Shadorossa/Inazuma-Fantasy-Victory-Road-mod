@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014060"  # Daisy Young
-moves = [
-  { move = 0x530CDFC1, level = 7 },                         # Mystifying Mist
-  { move = 0xA37D1A41, level = 24 },                        # Hyper-Swiper
-  { move = 0x4031A7F5, level = 39 },                        # Mole Fake
-  { move = 0xD1E62D0A, level = 49 },                        # Mushroom Hop
-]
+id = "daisy_young"  # Daisy Young
+
+[edit.moves]
+whd00720 = 7  # Mystifying Mist
+whd00980 = 24  # Hyper-Swiper
+who00170 = 39  # Mole Fake
+who01240 = 49  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x9F2EC8A5  # DF/MF · forest
+id = "c04014060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014060"
+head = "_face/04_GO1/c04014060/c04014060.g4tx"
+hair = "#E4D57F"
+face = "#F0CFB0"
+iris = "#BD7557"
+skin = "#F0CFB0"

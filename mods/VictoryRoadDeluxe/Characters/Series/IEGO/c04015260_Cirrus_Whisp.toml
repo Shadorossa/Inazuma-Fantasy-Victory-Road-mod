@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015260"  # Cirrus Whisp
-moves = [
-  { move = 0x56FBAD3B, level = 15 },                        # Seal Matrix
-  { move = 0xC324C788, level = 27 },                        # Blast Mine
-  { move = 0x2B8C597E, level = 52 },                        # Fugue Wave
-  { move = 0x25276CB9, level = 65 },                        # Solar Surprise
-]
+id = "cirrus_whisp"  # Cirrus Whisp
+
+[edit.moves]
+who00860 = 15  # Seal Matrix
+who00780 = 27  # Blast Mine
+who00830 = 52  # Fugue Wave
+whd00870 = 65  # Solar Surprise
 
 [[edit.cards]]
-id = 0x24167BAE  # MF/DF · forest
+id = "c04015260"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa radiante[C]\\nPor cada colega «Místico» 
 description.ja = "[CPASSIVE01]輝く霧[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]光辉之雾[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]光輝之霧[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015260"
+head = "_face/04_GO1/c04015260/c04015260.g4tx"
+hair = "#E3E8DF"
+face = "#F0CFB0"
+iris = "#68C397"
+skin = "#EFCFB0"

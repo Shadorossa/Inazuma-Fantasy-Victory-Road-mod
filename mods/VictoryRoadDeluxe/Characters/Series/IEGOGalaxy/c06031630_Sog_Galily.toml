@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031630"  # Sog Galily
-moves = [
-  { move = 0xC79443BB, level = 8 },                         # Waterfall
-  { move = 0xC0A013E6, level = 30 },                        # Liar Shot
-  { move = 0x650FA58E, level = 34 },                        # Spin Out
-  { move = 0x4E9A9232, level = 47 },                        # Spinning Cut
-]
+id = "sog_galily"  # Sog Galily
+
+[edit.moves]
+whd01310 = 8  # Waterfall
+who00580 = 30  # Liar Shot
+who00940 = 34  # Spin Out
+whd00130 = 47  # Spinning Cut
 
 [[edit.cards]]
-id = 0x3C55F229  # DF/MF · mountain
+id = "c06031630"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Torrente da montanha[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]山の激流[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山间激流[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山間激流[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031630"
+head = "_face/06_GO3/c06031630/c06031630.g4tx"
+hair = "#616165"
+face = "#C0DBD2"
+iris = "#AA5573"
+skin = "#C0DBD2"

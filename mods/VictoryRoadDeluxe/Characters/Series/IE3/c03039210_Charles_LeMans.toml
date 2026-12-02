@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039210"  # Charles LeMans
-moves = [
-  { move = 0x73C5AF40, level = 5 },                         # Dash Accelerator
-  { move = 0x0455B9CE, level = 19 },                        # Run Ball Run
-  { move = 0x3C843987, level = 40 },                        # Flurry Dash
-  { move = 0x5AAE42DA, level = 50 },                        # Triple Dash
-]
+id = "charles_lemans"  # Charles LeMans
+
+[edit.moves]
+who00050 = 5  # Dash Accelerator
+whs00250 = 19  # Run Ball Run
+who00020 = 40  # Flurry Dash
+who00360 = 50  # Triple Dash
 
 [[edit.cards]]
-id = 0x9EE63F3F  # MF/FW · wind
+id = "c03039210"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Ímpeto da brisa[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]そよ風の勢い[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]微风之冲劲[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]微風之衝勁[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039210"
+head = "_face/03_IE3/c03039210/c03039210.g4tx"
+hair = "#7552AB"
+face = "#000000"
+iris = ""
+skin = "#F1B68B"

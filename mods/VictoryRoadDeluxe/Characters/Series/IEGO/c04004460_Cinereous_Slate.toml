@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004460"  # Cinereous Slate
-moves = [
-  { move = 0x9AF2229C, level = 1 },                         # Gravity Point
-  { move = 0xED1BFBD3, level = 30 },                        # Fingers of Gaia
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-  { move = 0xFF5C8DAF, level = 59 },                        # Shot Stopper
-]
+id = "cinereous_slate"  # Cinereous Slate
+
+[edit.moves]
+whk00900 = 1  # Gravity Point
+whk00750 = 30  # Fingers of Gaia
+whk01090 = 38  # Double God Hand
+whk00840 = 59  # Shot Stopper
 
 [[edit.cards]]
-id = 0xA54749C9  # GK/MF · mountain
+id = "c04004460"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 216, technique = 166, pressure = 211, physical = 213, intelligence = 211, agility = 243, freedom = 309 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004460"
+head = "_face/04_GO1/c04004460/c04004460.g4tx"
+hair = "#B74930"
+face = "#E4A363"
+iris = "#584B69"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002690"  # Joseph Yosemite
-moves = [
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x63BDA8A4, level = 1 },                         # Inazuma Drop
-  { move = 0x19025F83, level = 45 },                        # Quick Draw
-  { move = 0x61FB16FD, level = 49 },                        # Divine Arrows
-]
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whs00010 = 1  # Inazuma Drop
+whd00050 = 45  # Quick Draw
+whs00310 = 49  # Divine Arrows
 
 [[edit.cards]]
-id = 0x5608F113  # FW/DF · wind
+id = "c01002690"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 266, technique = 273, pressure = 225, physical = 170, intelligence = 250, agility = 184, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Relâmpago lendário[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]伝説の稲妻[C]\\nピッチ上の[CPASSIVE01]雷門ＯＢ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]传奇闪电[C]\\n场上每有1名[CPASSIVE01]雷门OB[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]傳奇閃電[C]\\n場上每有1名[CPASSIVE01]雷門OB[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002690"
+head = "_face/01_IE1/c01002690/c01002690.g4tx"
+hair = "#B18D75"
+face = "#EEAC6B"
+iris = ""
+skin = "#EFAD6B"

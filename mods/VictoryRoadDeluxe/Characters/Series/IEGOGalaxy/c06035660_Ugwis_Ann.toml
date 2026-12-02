@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035660"  # Ugwis Ann
-moves = [
-  { move = 0xA3392D01, level = 1 },                         # Rainbow Bubble Burst
-  { move = 0x828A53C8, level = 22 },                        # Plasma Ball
-  { move = 0xFB8202AD, level = 34 },                        # Gaussian Goal
-  { move = 0xEDBAD1F1, level = 45 },                        # Brimstone Rain
-]
+id = "ugwis_ann"  # Ugwis Ann
+
+[edit.moves]
+whs01740 = 1  # Rainbow Bubble Burst
+whs01970 = 22  # Plasma Ball
+whs02030 = 34  # Gaussian Goal
+whs01630 = 45  # Brimstone Rain
 
 [[edit.cards]]
-id = 0xCE40913B  # FW/MF · forest
+id = "c06035660"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 263, technique = 205, pressure = 182, physical = 155, intelligence = 213, agility = 197, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035660"
+head = "_face/06_GO3/c06035660/c06035660.g4tx"
+hair = "#C0E6CF"
+face = "#69634B"
+iris = "#000000"
+skin = "#9DA2A7"

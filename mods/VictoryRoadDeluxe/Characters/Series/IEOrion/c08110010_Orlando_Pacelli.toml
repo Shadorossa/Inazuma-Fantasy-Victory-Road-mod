@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110010"  # Orlando Pacelli
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0xBA55592C, level = 20 },                        # Last Resort D
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-  { move = 0x5B6C28ED, level = 38 },                        # Invisible Fake
-]
+id = "orlando_pacelli"  # Orlando Pacelli
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+whs03290 = 20  # Last Resort D
+who00230 = 30  # Moonsault
+who00260 = 38  # Invisible Fake
 
 [[edit.cards]]
-id = 0x53F170E4  # FW/GK · mountain
+id = "c08110010"  # FW/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Honra da rainha[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]女王の誉れ[C]\\n[CPASSIVE01]ガーディアンズオブクイーン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]女王的荣耀[C]\\n[CPASSIVE01]女王守护者[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]女王的榮耀[C]\\n[CPASSIVE01]女王守護者[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110010"
+head = "_face/08_ORION/c08110010/c08110010.g4tx"
+hair = "#883664"
+face = "#FFDECD"
+iris = "#61C1BD"
+skin = "#FFDECD"

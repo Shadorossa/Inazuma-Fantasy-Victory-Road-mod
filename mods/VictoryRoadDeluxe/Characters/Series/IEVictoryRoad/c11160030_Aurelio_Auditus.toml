@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160030"  # Aurelio Auditus
-moves = [
-  { move = 0x78E027BC, level = 13 },                        # Shine Drive
-  { move = 0x25276CB9, level = 20 },                        # Solar Surprise
-  { move = 0x029E7B25, level = 30 },                        # Gaia Break
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-]
+id = "aurelio_auditus"  # Aurelio Auditus
+
+[edit.moves]
+whs00300 = 13  # Shine Drive
+whd00870 = 20  # Solar Surprise
+whs00750 = 30  # Gaia Break
+who00630 = 30  # Ultra Moon
 
 [[edit.cards]]
-id = 0x8AD58B3B  # FW/MF · forest
+id = "c11160030"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 242, technique = 216, pressure = 182, physical = 212, intelligence = 188, agility = 184, freedom = 247 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Gala do golo[C]\\nQuando um aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]ゴールの祝宴[C]\\n[CPASSIVE01]偉仁銘文堂[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球盛宴[C]\\n[CPASSIVE01]伟仁铭文堂[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球盛宴[C]\\n[CPASSIVE01]偉仁銘文堂[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160030"
+head = "_face/11_VICTORY/c11160030/c11160030.g4tx"
+hair = "#524F60"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

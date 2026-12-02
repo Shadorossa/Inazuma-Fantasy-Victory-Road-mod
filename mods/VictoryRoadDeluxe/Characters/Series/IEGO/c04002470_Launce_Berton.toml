@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002470"  # Launce Berton
-moves = [
-  { move = 0xDBFD9CFE, level = 1 },                         # Big Ball Trick
-  { move = 0xCABBA212, level = 1 },                         # Menacing Glare
-  { move = 0x141046AB, level = 53 },                        # Overnight Fortress
-  { move = 0xB0BC314A, level = 59 },                        # Spin Meister
-]
+id = "launce_berton"  # Launce Berton
+
+[edit.moves]
+who00690 = 1  # Big Ball Trick
+who01150 = 1  # Menacing Glare
+whd01080 = 53  # Overnight Fortress
+whs01950 = 59  # Spin Meister
 
 [[edit.cards]]
-id = 0x99372754  # MF/DF · wind
+id = "c04002470"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 306, technique = 246, pressure = 197, physical = 161, intelligence = 309, agility = 154, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corda bamba[C]\\nSe estiver a ganhar: poder de [CP
 description.ja = "[CPASSIVE01]綱渡り[C]\\nリード中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]走钢丝[C]\\n领先时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]走鋼絲[C]\\n領先時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002470"
+head = "_face/04_GO1/c04002470/c04002470.g4tx"
+hair = "#434D49"
+face = "#DBC6A9"
+iris = "#0B0704"
+skin = "#DBC6A9"

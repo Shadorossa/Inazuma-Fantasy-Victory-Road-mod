@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009540"  # Harry Overton
-moves = [
-  { move = 0xE854ED56, level = 19 },                        # Warp Space
-  { move = 0xE9968761, level = 28 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 39 },                        # Blazing Knuckle
-  { move = 0xEA12530F, level = 53 },                        # Double Rocket
-]
+id = "harry_overton"  # Harry Overton
+
+[edit.moves]
+whk00050 = 19  # Warp Space
+whk00150 = 28  # Rocket Kobushi
+whk00210 = 39  # Blazing Knuckle
+whk00350 = 53  # Double Rocket
 
 [[edit.cards]]
-id = 0x36E1B606  # GK/MF · forest
+id = "c01009540"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro seguro[C]\\nSe estiver a ganhar:\\npoder de [
 description.ja = "[CPASSIVE01]確かな壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固墙[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固牆[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009540"
+head = "_face/01_IE1/c01009540/c01009540.g4tx"
+hair = "#928C72"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

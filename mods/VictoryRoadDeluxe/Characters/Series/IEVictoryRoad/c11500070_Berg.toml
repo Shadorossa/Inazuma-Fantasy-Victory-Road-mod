@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500070"  # Berg
-moves = [
-  { move = 0xB3BD79DA, level = 13 },                        # Patriot Shot
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "berg"  # Berg
+
+[edit.moves]
+whs00180 = 13  # Patriot Shot
+who00500 = 20  # Heel Drop
+who00800 = 30  # Ball Lightning
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xFA68F989  # FW/MF · fire
+id = "c11500070"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 244, technique = 208, pressure = 166, physical = 219, intelligence = 177, agility = 189, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Patriota do Pátio[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]路地裏の愛国者[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]后院爱国者[C]\\n每个半场的最后三分之一：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]後院愛國者[C]\\n每個半場的最後三分之一：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500070"
+head = "_face/11_VICTORY/c11500070/c11500070.g4tx"
+hair = "#51362C"
+face = "#F2C5A6"
+iris = "#BB6471"
+skin = "#F2C5A6"

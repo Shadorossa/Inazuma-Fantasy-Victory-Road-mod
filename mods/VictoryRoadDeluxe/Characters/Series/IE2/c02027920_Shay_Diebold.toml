@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027920"  # Shay Diebold
-moves = [
-  { move = 0x18C035B4, level = 8 },                         # Ghost Pull
-  { move = 0x4B142F09, level = 14 },                        # Teleport Shot
-  { move = 0x592A96B4, level = 25 },                        # Afterimage
-  { move = 0x2D3E5454, level = 52 },                        # Clone Shot
-]
+id = "shay_diebold"  # Shay Diebold
+
+[edit.moves]
+whd00150 = 8  # Ghost Pull
+whs00220 = 14  # Teleport Shot
+who00160 = 25  # Afterimage
+whs00160 = 52  # Clone Shot
 
 [[edit.cards]]
-id = 0xC256D62A  # FW/MF · forest
+id = "c02027920"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 243, technique = 220, pressure = 167, physical = 190, intelligence = 182, agility = 178, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate do carvalhal[C]\\nQuando um colega «Ilusio
 description.ja = "[CPASSIVE01]樫林のシュート[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]橡树林射门[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]橡樹林射門[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027920"
+head = "_face/02_IE2/c02027920/c02027920.g4tx"
+hair = "#CFAE4D"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

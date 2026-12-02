@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060150"  # Edmond Pias
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0x141046AB, level = 30 },                        # Overnight Fortress
-  { move = 0xDD0BA694, level = 38 },                        # Okehazama Ravine
-]
+id = "edmond_pias"  # Edmond Pias
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who01010 = 20  # Swallow Counter
+whd01080 = 30  # Overnight Fortress
+whd01100 = 38  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x1611952F  # DF/GK · wind
+id = "c11060150"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho da Meia-Noite[C]\\nQuando um colega de Ve
 description.ja = "[CPASSIVE01]真夜中の閂[C]\\n風属性の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]午夜门闩[C]\\n风属性的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]午夜門閂[C]\\n風屬性的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060150"
+head = "_face/11_VICTORY/c11060150/c11060150.g4tx"
+hair = "#32404B"
+face = "#FFDECD"
+iris = "#9BD7D8"
+skin = "#FFDECD"

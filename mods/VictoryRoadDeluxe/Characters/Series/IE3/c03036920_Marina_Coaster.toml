@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036920"  # Marina Coaster
-moves = [
-  { move = 0x627FC293, level = 6 },                         # Meteor Attack
-  { move = 0x520F1E48, level = 8 },                         # Psycho Shot
-  { move = 0x46FA651E, level = 50 },                        # Water Veil
-  { move = 0xB2BEB853, level = 51 },                        # Whale Guard
-]
+id = "marina_coaster"  # Marina Coaster
+
+[edit.moves]
+whs00110 = 6  # Meteor Attack
+whs00230 = 8  # Psycho Shot
+who00470 = 50  # Water Veil
+whd00490 = 51  # Whale Guard
 
 [[edit.cards]]
-id = 0xE1FD934B  # FW/GK · wind
+id = "c03036920"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 238, technique = 205, pressure = 154, physical = 134, intelligence = 147, agility = 208, freedom = 309 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Instinto selvagem do vento[C]\\nFísico [CPASSIVE0
 description.ja = "[CPASSIVE01]風の野生の本能[C]\\n「反逆者」の味方全員のフィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]风之野性本能[C]\\n所有「叛逆」的队友的体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]風之野性本能[C]\\n所有「叛逆」的隊友的體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036920"
+head = "_face/03_IE3/c03036920/c03036920.g4tx"
+hair = "#B0B481"
+face = "#F0CFB0"
+iris = "#0D6B56"
+skin = "#F0CFB0"

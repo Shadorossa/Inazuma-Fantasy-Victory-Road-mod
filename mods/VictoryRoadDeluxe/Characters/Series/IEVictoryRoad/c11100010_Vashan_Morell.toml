@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100010"  # Vashan Morell
-moves = [
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0xADD8A52B, level = 30 },                        # Matchlock Bullet
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "vashan_morell"  # Vashan Morell
+
+[edit.moves]
+who01010 = 20  # Swallow Counter
+whd01050 = 30  # La Flamme
+whs02050 = 30  # Matchlock Bullet
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x37A31C19  # FW/DF · fire
+id = "c11100010"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 240, technique = 219, pressure = 171, physical = 217, intelligence = 184, agility = 182, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-Ataque da Andorinha[C]\\nPor cada aliado de
 description.ja = "[CPASSIVE01]ツバメの逆襲[C]\\nピッチ上の[CPASSIVE01]伐天・陽花戸中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]飞燕反击[C]\\n场上每有1名[CPASSIVE01]伐天·阳花户中学[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飛燕反擊[C]\\n場上每有1名[CPASSIVE01]伐天·陽花戶中學[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100010"
+head = "_face/11_VICTORY/c11100010/c11100010.g4tx"
+hair = "#8C213B"
+face = "#C38C77"
+iris = "#C1C18E"
+skin = "#C38C77"

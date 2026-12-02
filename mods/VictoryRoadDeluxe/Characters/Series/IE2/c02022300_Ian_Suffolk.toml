@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022300"  # Ian Suffolk
-moves = [
-  { move = 0x37A1B17B, level = 1 },                         # Fire Rooster
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0xC66BD10D, level = 35 },                        # Zigzag Spark
-  { move = 0x64B40078, level = 67 },                        # The Phoenix
-]
+
+[edit.moves]
+whs00370 = 1  # Fire Rooster
+who00070 = 1  # Scorching Tackle
+who00080 = 35  # Zigzag Spark
+whs00410 = 67  # The Phoenix
 
 [[edit.cards]]
-id = 0xCA29C14C  # MF/FW · fire
+id = "c02022300"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 219, technique = 221, pressure = 216, physical = 208, intelligence = 232, agility = 211, freedom = 209 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Brasa juvenil[C]\\nQuando um colega «Novato» mar
 description.ja = "[CPASSIVE01]若き残り火[C]\\n「ルーキー」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]少年余烬[C]\\n「新人」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]少年餘燼[C]\\n「新人」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022300"
+head = "_face/02_IE2/c02022300/c02022300.g4tx"
+hair = "#39372B"
+face = "#C9956B"
+iris = "#955D3B"
+skin = "#C9956B"

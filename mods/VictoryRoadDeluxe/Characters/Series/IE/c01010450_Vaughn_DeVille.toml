@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010450"  # Vaughn DeVille
-moves = [
-  { move = 0x5405771D, level = 22 },                        # Supreme Spin
-  { move = 0x166B0073, level = 29 },                        # Super Armadillo
-  { move = 0x6B1CF436, level = 35 },                        # Bewildered
-  { move = 0x3069B219, level = 40 },                        # Super Sumo Stomp
-]
+id = "vaughn_deville"  # Vaughn DeVille
+
+[edit.moves]
+whd00320 = 22  # Supreme Spin
+who00110 = 29  # Super Armadillo
+who00140 = 35  # Bewildered
+whd00360 = 40  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0x6E508B4A  # DF/MF · wind
+id = "c01010450"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso férreo[C]\\nPor cada colega de [CPASSIVE0
 description.ja = "[CPASSIVE01]鉄の推進力[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]钢铁推进力[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵推進力[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010450"
+head = "_face/01_IE1/c01010450/c01010450.g4tx"
+hair = "#C1706C"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004490"  # Brian Presser
-moves = [
-  { move = 0x49529150, level = 12 },                        # Snake Shot
-  { move = 0x627FC293, level = 20 },                        # Meteor Attack
-  { move = 0x2EBA803A, level = 28 },                        # Dirt Ball
-  { move = 0x166B0073, level = 40 },                        # Super Armadillo
-]
+id = "brian_presser"  # Brian Presser
+
+[edit.moves]
+whs00120 = 12  # Snake Shot
+whs00110 = 20  # Meteor Attack
+whs00360 = 28  # Dirt Ball
+who00110 = 40  # Super Armadillo
 
 [[edit.cards]]
-id = 0x70E77AA1  # FW/MF · mountain
+id = "c01004490"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 236, technique = 211, pressure = 219, physical = 184, intelligence = 212, agility = 207, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro ardente[C]\\nPor cada colega da sua saga em c
 description.ja = "[CPASSIVE01]燃える嗅覚[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热嗅觉[C]\\n场上每有1名同系列的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱嗅覺[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004490"
+head = "_face/01_IE1/c01004490/c01004490.g4tx"
+hair = "#5F5C33"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

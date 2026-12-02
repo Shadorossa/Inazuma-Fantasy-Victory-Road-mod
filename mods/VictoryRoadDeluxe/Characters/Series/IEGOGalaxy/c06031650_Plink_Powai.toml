@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031650"  # Plink Powai
+id = "plink_powai"  # Plink Powai
 
 [[edit.cards]]
-id = 0x6A0F55AF  # MF/DF · wind
-moves = [
-    { move = 0x87BC8A8C, level = 1 },                       # Hydro Flow
-    { move = 0xC79443BB, level = 11 },                      # Waterfall
-    { move = 0x7C1494CF, level = 38 },                      # Tornado Tunnel
-    { move = 0xE3D04F88, level = 55 },                      # Jackknife
-  ]
+id = "c06031650"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 227, technique = 282, pressure = 211, physical = 186, intelligence = 224, agility = 205, freedom = 279 }
 cells = { rogue_rarity = 3 }
 
-[[edit.cards]]
-id = 0xD4B76E4B  # special card, list of card 0x6A0F55AF
-moves = [
-    { move = 0x87BC8A8C, level = 1 },                       # Hydro Flow
-    { move = 0xC79443BB, level = 11 },                      # Waterfall
-    { move = 0x7C1494CF, level = 38 },                      # Tornado Tunnel
-    { move = 0xE3D04F88, level = 55 },                      # Jackknife
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
 
 [[edit.cards]]
-id = 0xFD7FDAB9  # special card, list of card 0x6A0F55AF
-moves = [
-    { move = 0x87BC8A8C, level = 1 },                       # Hydro Flow
-    { move = 0xC79443BB, level = 11 },                      # Waterfall
-    { move = 0x7C1494CF, level = 38 },                      # Tornado Tunnel
-    { move = 0xE3D04F88, level = 55 },                      # Jackknife
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c06031650@hero5"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
 
 [[edit.cards]]
-id = 0xE69BB112  # special card, list of card 0x6A0F55AF
-moves = [
-    { move = 0x87BC8A8C, level = 1 },                       # Hydro Flow
-    { move = 0xC79443BB, level = 11 },                      # Waterfall
-    { move = 0x7C1494CF, level = 38 },                      # Tornado Tunnel
-    { move = 0xE3D04F88, level = 55 },                      # Jackknife
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c06031650@hero6"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
+
+[[edit.cards]]
+id = "c06031650@fabled"  # special card, list of card 0x6A0F55AF
+
+[edit.cards.moves]
+who01220 = 1  # Hydro Flow
+whd01310 = 11  # Waterfall
+who00950 = 38  # Tornado Tunnel
+who01260 = 55  # Jackknife
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -116,3 +101,15 @@ description.pt = "[CPASSIVE01]Corrente cruzada[C]\\nQuando um colega faz um spri
 description.ja = "[CPASSIVE01]交差する潮流[C]\\n味方のダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]交错洋流[C]\\n队友冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]交錯洋流[C]\\n隊友衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031650"
+head = "_face/06_GO3/c06031650/c06031650.g4tx"
+hair = "#3676A2"
+face = "#B7DCE5"
+iris = "#9B6194"
+skin = "#B7DCE5"

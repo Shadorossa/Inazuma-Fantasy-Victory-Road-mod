@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150110"  # Burke Forzane
-moves = [
-  { move = 0x67F17FA8, level = 13 },                        # Mega Quake
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x49933AEE, level = 30 },                        # Perfect Tower
-  { move = 0x84385EE2, level = 38 },                        # Black Tide Ride
-]
+id = "burke_forzane"  # Burke Forzane
+
+[edit.moves]
+whd00200 = 13  # Mega Quake
+whd00670 = 20  # Stone Prison
+whd00530 = 30  # Perfect Tower
+who01020 = 38  # Black Tide Ride
 
 [[edit.cards]]
-id = 0xFE81F95E  # DF/MF · mountain
+id = "c11150110"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro de Zeus[C]\\nPor cada aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]ゼウスの壁[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]宙斯之墙[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]宙斯之牆[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150110"
+head = "_face/11_VICTORY/c11150110/c11150110.g4tx"
+hair = "#184467"
+face = "#FEDACA"
+iris = "#C8A2AF"
+skin = "#FFDACA"

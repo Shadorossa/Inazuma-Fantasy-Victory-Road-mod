@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031830"  # Merapil Sekretair
+id = "merapil_sekretair"  # Merapil Sekretair
 moves = [
-  { move = 0xECB91078, level = 5 },                         # Volcanic Flight
-  { move = 0x9EA7BBCD, level = 23 },                        # Magmire
-  { move = 0xF4604B0E, level = 35 },                        # Fancy-Footwork
-  { move = 0x5643C944, level = 38 },                        # Killer Slide
+  { move = "whd01320", level = 5 },                         # Volcanic Flight
+  { move = "who01230", level = 23 },                        # Magmire
+  { move = "whd01230", level = 35 },                        # Fancy-Footwork
+  { move = "whd00020", level = 38 },                        # Killer Slide
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7769310C, level = 43 },                        # wsd000190
+  { move = "wsd000190", level = 43 },                        # wsd000190
 ]
 
 [[edit.cards]]
-id = 0x36CBDF23  # DF/MF · fire
+id = "c06031830"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 215, technique = 177, pressure = 221, physical = 196, intelligence = 290, agility = 234, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pulmões partilhados[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]分かち合う肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]共享肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]共享肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031830"
+head = "_face/06_GO3/c06031830/c06031830.g4tx"
+hair = "#E6EEF9"
+face = "#E6EEFB"
+iris = "#96A27C"
+skin = "#9DA2A7"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039320"  # Axel Blaze
-moves = [
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x00D8C57C, level = 1 },                         # Fireball Storm
-  { move = 0xEAB3792D, level = 1 },                         # Grand Fire
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
 VRFW.MoveGrades = [
   { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
 ]
 celebrations = ["VictoryRoadDeluxe.cross_goenji"]
 celebration_auto = "VictoryRoadDeluxe.cross_goenji"
 
+[edit.moves]
+whs00030 = 1  # Fire Tornado
+whs00450 = 1  # Fireball Storm
+whs01230 = 1  # Grand Fire
+whs01180 = 38  # Fireball Screw
+
 [[edit.cards]]
-id = 0xE631296C  # FW/MF · fire
+id = "c06039320"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 366, control = 277, technique = 284, pressure = 181, physical = 193, intelligence = 244, agility = 136, freedom = 209 }
 cells = { rogue_rarity = 5 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Fogo de El Dorado[C]\\nPoder de [CPASSIVE01]remate
 description.ja = "[CPASSIVE01]エルドラドの炎[C]\\n同じシリーズの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]黄金城之火[C]\\n所有同系列的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]黃金城之火[C]\\n所有同系列的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039320"
+head = "_face/06_GO3/c06039320/c06039320.g4tx"
+hair = "#ECD5B3"
+face = "#BA8D6C"
+iris = "#2D2323"
+skin = "#BA8D6C"

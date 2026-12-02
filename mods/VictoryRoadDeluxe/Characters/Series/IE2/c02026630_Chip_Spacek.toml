@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026630"  # Chip Spacek
-moves = [
-  { move = 0xE854ED56, level = 13 },                        # Warp Space
-  { move = 0x8B31808E, level = 13 },                        # Wormhole
-  { move = 0xD9E65BBA, level = 37 },                        # Aurora Curtain
-  { move = 0xC379BE95, level = 51 },                        # Counter Strike
-]
+id = "chip_spacek"  # Chip Spacek
+
+[edit.moves]
+whk00050 = 13  # Warp Space
+whk00410 = 13  # Wormhole
+whk00270 = 37  # Aurora Curtain
+whk00060 = 51  # Counter Strike
 
 [[edit.cards]]
-id = 0x68ADC733  # GK/MF · mountain
+id = "c02026630"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Luva do cume[C]\\nPor cada colega de Montanha em c
 description.ja = "[CPASSIVE01]山頂のグローブ[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山巅手套[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山巔手套[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026630"
+head = "_face/02_IE2/c02026630/c02026630.g4tx"
+hair = "#8E7263"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

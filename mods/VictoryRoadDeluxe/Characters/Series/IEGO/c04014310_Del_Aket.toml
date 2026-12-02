@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014310"  # Del Aket
-moves = [
-  { move = 0xCABBA212, level = 15 },                        # Menacing Glare
-  { move = 0x6A66FA7E, level = 19 },                        # Killer Whale
-  { move = 0x24E5068E, level = 45 },                        # Fractal Repeller
-  { move = 0x039DBAAC, level = 48 },                        # Land of Ice
-]
+id = "del_aket"  # Del Aket
+
+[edit.moves]
+who01150 = 15  # Menacing Glare
+whd00800 = 19  # Killer Whale
+whd00970 = 45  # Fractal Repeller
+whd00240 = 48  # Land of Ice
 
 [[edit.cards]]
-id = 0xD229E03B  # DF/MF · mountain
+id = "c04014310"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 165, technique = 157, pressure = 236, physical = 265, intelligence = 225, agility = 178, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Matilha de Montanha[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]山の群れ[C]\\n山属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之群[C]\\n所有山属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之群[C]\\n所有山屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014310"
+head = "_face/04_GO1/c04014310/c04014310.g4tx"
+hair = "#3D383F"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807080"  # Des Pott
-moves = [
-  { move = 0xB3BD79DA, level = 20 },                        # Patriot Shot
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "des_pott"  # Des Pott
+
+[edit.moves]
+whs00180 = 20  # Patriot Shot
+whd01050 = 30  # La Flamme
+who00130 = 30  # Attack Scan
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x5CB9CE21  # MF/DF · fire
+id = "c11807080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chama retorcida[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]ねじれた炎[C]\\n自チームの選手がファウルを受けた時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（20秒間）"
 description.zh_hans = "[CPASSIVE01]扭曲之焰[C]\\n己方球员被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（持续20秒）"
 description.zh_hant = "[CPASSIVE01]扭曲之焰[C]\\n己方球員被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（持續20秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807080"
+head = "_face/11_VICTORY/c11807080/c11807080.g4tx"
+hair = "#7C8946"
+face = "#B68159"
+iris = "#000000"
+skin = "#B68159"

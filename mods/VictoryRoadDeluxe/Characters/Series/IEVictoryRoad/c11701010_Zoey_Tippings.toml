@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701010"  # Zoey Tippings
-moves = [
-  { move = 0xF7E49F60, level = 13 },                        # Magnetism
-  { move = 0x79224D8B, level = 20 },                        # Freeze Shot
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0xF9C4BCF4, level = 38 },                        # Double Helix
-]
+id = "zoey_tippings"  # Zoey Tippings
+
+[edit.moves]
+whd01030 = 13  # Magnetism
+whs00200 = 20  # Freeze Shot
+whd00710 = 38  # Duskfall
+whs02330 = 38  # Double Helix
 
 [[edit.cards]]
-id = 0x59469861  # FW/DF · forest
+id = "c11701010"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dupla Hélice[C]\\nPor cada colega de Floresta em 
 description.ja = "[CPASSIVE01]ダブルヘリックス[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]双螺旋[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙螺旋[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701010"
+head = "_face/11_VICTORY/c11701010/c11701010.g4tx"
+hair = "#664A58"
+face = "#D4A999"
+iris = "#3E3E3E"
+skin = "#D4A999"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027240"  # Jetaime Horitara
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xB01D1B68, level = 20 },                        # Power Spike
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-  { move = 0xA7157B91, level = 51 },                        # Power Shield
-]
+id = "jetaime_horitara"  # Jetaime Horitara
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00830 = 20  # Power Spike
+whk00880 = 38  # Capable Hands
+whk00020 = 51  # Power Shield
 
 [[edit.cards]]
-id = 0x5DFEA0C3  # GK/MF · fire
+id = "c05027240"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 243, technique = 169, pressure = 216, physical = 215, intelligence = 247, agility = 258, freedom = 375 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Mão certeira de muralha[C]\\nPoder dos remates qu
 description.ja = "[CPASSIVE01]壁の確かな手[C]\\n「壁」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]铁壁的稳手[C]\\n所受「铁壁」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]鐵壁的穩手[C]\\n所受「鐵壁」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027240"
+head = "_face/05_GO2/c05027240/c05027240.g4tx"
+hair = "#AEA278"
+face = "#F1B67C"
+iris = "#6481C3"
+skin = "#F1B67C"

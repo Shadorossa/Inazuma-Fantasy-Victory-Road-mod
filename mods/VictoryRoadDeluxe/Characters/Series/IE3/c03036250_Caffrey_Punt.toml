@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036250"  # Caffrey Punt
-moves = [
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0xD9E65BBA, level = 21 },                        # Aurora Curtain
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0x422A60B1, level = 52 },                        # Barrier Reef
-]
+id = "caffrey_punt"  # Caffrey Punt
+
+[edit.moves]
+whk00210 = 20  # Blazing Knuckle
+whk00270 = 21  # Aurora Curtain
+whk00300 = 38  # Beast Fang
+whk00590 = 52  # Barrier Reef
 
 [[edit.cards]]
-id = 0xA2E9EA6D  # GK/MF · fire
+id = "c03036250"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Couraça do fogo[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]炎の鎧[C]\\n「キャプテン」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰铠甲[C]\\n所有「队长」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰鎧甲[C]\\n所有「隊長」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036250"
+head = "_face/03_IE3/c03036250/c03036250.g4tx"
+hair = "#B0582C"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

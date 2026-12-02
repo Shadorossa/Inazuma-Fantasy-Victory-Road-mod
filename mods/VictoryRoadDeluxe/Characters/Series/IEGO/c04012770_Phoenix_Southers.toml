@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012770"  # Phoenix Southers
-moves = [
-  { move = 0xF6E75EE9, level = 10 },                        # Headbanger
-  { move = 0x457EB170, level = 24 },                        # Pyrokinetic
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-  { move = 0x910F4F83, level = 56 },                        # Fire Tornado DD
-]
+id = "phoenix_southers"  # Phoenix Southers
+
+[edit.moves]
+whs01520 = 10  # Headbanger
+who00670 = 24  # Pyrokinetic
+whs01550 = 38  # Triangle ZZ
+whs01760 = 56  # Fire Tornado DD
 
 [[edit.cards]]
-id = 0xA611B0BD  # FW/MF · fire
+id = "c04012770"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 248, technique = 235, pressure = 185, physical = 194, intelligence = 193, agility = 171, freedom = 248 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012770"
+head = "_face/04_GO1/c04012770/c04012770.g4tx"
+hair = "#ECC45C"
+face = "#E4A363"
+iris = "#7EBA7E"
+skin = "#E4A363"

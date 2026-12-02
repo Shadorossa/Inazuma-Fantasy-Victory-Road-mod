@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020460_5000"  # Lima
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0x5739C70C, level = 20 },                        # Guided Collide
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-  { move = 0xBBE07677, level = 53 },                        # Sidewinder
-]
+
+[edit.moves]
+who00940 = 1  # Spin Out
+who00960 = 20  # Guided Collide
+whd00750 = 30  # Whirlpool
+whs01650 = 53  # Sidewinder
 
 [[edit.cards]]
-id = 0x0060C7F1  # MF/FW · wind
+id = "c05020460_5000"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 254, technique = 231, pressure = 188, physical = 189, intelligence = 231, agility = 209, freedom = 301 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020460_5000"
+head = "_face/05_GO2/c05020460/c05020460.g4tx"
+hair = "#403A56"
+face = "#DAC7A9"
+iris = "#B99A85"
+skin = "#DAC7A9"

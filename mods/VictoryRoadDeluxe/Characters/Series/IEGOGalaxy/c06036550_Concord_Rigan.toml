@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036550"  # Concord Rigan
-moves = [
-  { move = 0x2A4E3349, level = 5 },                         # Heart Beat
-  { move = 0x8A52C09B, level = 20 },                        # Doomsword Slash
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-  { move = 0x0C08B663, level = 43 },                        # Doom Dive Drive
-]
+id = "concord_rigan"  # Concord Rigan
+
+[edit.moves]
+who00930 = 5  # Heart Beat
+whs01470 = 20  # Doomsword Slash
+who00800 = 38  # Ball Lightning
+whs01580 = 43  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0xF59ED34F  # MF/FW · fire
+id = "c06036550"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036550"
+head = "_face/06_GO3/c06036550/c06036550.g4tx"
+hair = "#3F3F3F"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090110"  # Gregory Fortin
-moves = [
-  { move = 0x64152A5A, level = 13 },                        # Pinch and Save
-  { move = 0xF309624E, level = 20 },                        # Dual Smash
-  { move = 0xC4701649, level = 30 },                        # Ice Block
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "gregory_fortin"  # Gregory Fortin
+
+[edit.moves]
+whk01570 = 13  # Pinch and Save
+whk00340 = 20  # Dual Smash
+whk00460 = 30  # Ice Block
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xA91F82B7  # GK/FW · fire
+id = "c08090110"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Muro de cristal[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]水晶の壁[C]\\nピッチ上の[CPASSIVE01]パーフェクトスパーク[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]水晶之墙[C]\\n场上每有1名[CPASSIVE01]完美火花[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]水晶之牆[C]\\n場上每有1名[CPASSIVE01]完美火花[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090110"
+head = "_face/08_ORION/c08090110/c08090110.g4tx"
+hair = "#E2CABD"
+face = "#AE8066"
+iris = "#6E878B"
+skin = "#AE8066"

@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07090020"  # Aiden Froste
+id = "aiden_froste"  # Aiden Froste
 birthday = { month = 2, day = 22 }
 
 [[edit.cards]]
-id = 0x75B8CBAA  # FW/DF · fire
-moves = [
-    { move = 0xBE6ECB4C, level = 13 },                      # Ursa Binder
-    { move = 0xED480863, level = 20 },                      # Ursa Rager
-    { move = 0x19C3F43D, level = 30 },                      # Eternal Blizzard
-    { move = 0xF4533922, level = 38 },                      # Cold Front
-  ]
+id = "c07090020"  # FW/DF · fire
 growth = "normal"
 stats = { kick = 331, control = 266, technique = 257, pressure = 181, physical = 188, intelligence = 225, agility = 177, freedom = 225 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0xCB00F04E  # special card, list of card 0x75B8CBAA
-moves = [
-    { move = 0xBE6ECB4C, level = 13 },                      # Ursa Binder
-    { move = 0xED480863, level = 20 },                      # Ursa Rager
-    { move = 0x19C3F43D, level = 30 },                      # Eternal Blizzard
-    { move = 0xF4533922, level = 38 },                      # Cold Front
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whd01540 = 13  # Ursa Binder
+whs02920 = 20  # Ursa Rager
+whs00440 = 30  # Eternal Blizzard
+whs02930 = 38  # Cold Front
 
 [[edit.cards]]
-id = 0x4CA0D52D  # special card, list of card 0x75B8CBAA
-moves = [
-    { move = 0xBE6ECB4C, level = 13 },                      # Ursa Binder
-    { move = 0xED480863, level = 20 },                      # Ursa Rager
-    { move = 0x19C3F43D, level = 30 },                      # Eternal Blizzard
-    { move = 0xF4533922, level = 38 },                      # Cold Front
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c07090020@hero5"  # special card, list of card 0x75B8CBAA
+
+[edit.cards.moves]
+whd01540 = 13  # Ursa Binder
+whs02920 = 20  # Ursa Rager
+whs00440 = 30  # Eternal Blizzard
+whs02930 = 38  # Cold Front
 
 [[edit.cards]]
-id = 0xF92C2F17  # special card, list of card 0x75B8CBAA
-moves = [
-    { move = 0xBE6ECB4C, level = 13 },                      # Ursa Binder
-    { move = 0xED480863, level = 20 },                      # Ursa Rager
-    { move = 0x19C3F43D, level = 30 },                      # Eternal Blizzard
-    { move = 0xF4533922, level = 38 },                      # Cold Front
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c07090020@hero7"  # special card, list of card 0x75B8CBAA
+
+[edit.cards.moves]
+whd01540 = 13  # Ursa Binder
+whs02920 = 20  # Ursa Rager
+whs00440 = 30  # Eternal Blizzard
+whs02930 = 38  # Cold Front
+
+[[edit.cards]]
+id = "c07090020@fabled"  # special card, list of card 0x75B8CBAA
+
+[edit.cards.moves]
+whd01540 = 13  # Ursa Binder
+whs02920 = 20  # Ursa Rager
+whs00440 = 30  # Eternal Blizzard
+whs02930 = 38  # Cold Front
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -122,3 +107,15 @@ description.pt = "[CPASSIVE01]Pressão mata-ursos[C]\\nDentro da grande área ad
 description.ja = "[CPASSIVE01]熊殺しの威圧[C]\\n相手のペナルティエリア内：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+20％[C]"
 description.zh_hans = "[CPASSIVE01]杀熊的威压[C]\\n在对方禁区内：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+20%[C]"
 description.zh_hant = "[CPASSIVE01]殺熊的威壓[C]\\n在對方禁區內：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090020"
+head = "_face/07_ARES/c07090020/c07090020.g4tx"
+hair = "#D48F6D"
+face = "#FAD3C4"
+iris = "#5C7472"
+skin = "#FAD3C4"

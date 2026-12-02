@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002310"  # Greg Bernard
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0x01DB04F5, level = 19 },                        # Defence Scan
-  { move = 0x0710C61E, level = 38 },                        # Perimeter Zone
-  { move = 0xB3BD79DA, level = 44 },                        # Patriot Shot
-]
+id = "greg_bernard"  # Greg Bernard
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd00140 = 19  # Defence Scan
+whd00440 = 38  # Perimeter Zone
+whs00180 = 44  # Patriot Shot
 
 [[edit.cards]]
-id = 0x981AB9F0  # FW/MF · forest
+id = "c01002310"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 293, technique = 300, pressure = 162, physical = 173, intelligence = 227, agility = 161, freedom = 263 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Serpente d'água[C]\\nPoder de [CR]Chute da Serpen
 description.ja = "[CPASSIVE01]水の蛇[C]\\nチーム全員の[CR]スネークショット[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]水蛇[C]\\n全队[CR]蛇行弧射[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]水蛇[C]\\n全隊[CR]蛇行射門[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002310"
+head = "_face/01_IE1/c01002310/c01002310.g4tx"
+hair = "#D6BD69"
+face = "#E7B06F"
+iris = "#774F36"
+skin = "#E7B06F"

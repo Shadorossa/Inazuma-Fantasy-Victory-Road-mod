@@ -1,50 +1,34 @@
 type = "VRFW.Image"
 read_order = "PenaltyShootout"
-# The penalty shoot-out scoreboard (Match/Formats/PenaltyShootout/all_scripts/shootout_scoreboard.lua) in its own atlas: the panel and
+# The penalty shoot-out scoreboard (Match/Formats/PenaltyShootout/Patches/all/400_shootout_scoreboard.lua) in its own atlas: the panel and
 # one 64 px icon per kick state (scored, missed, to come, next). Art by «I'm Innocent» (ChronicleHeroicPlus), with permission.
 schema = 1
+atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
 id = "basicqol_shootout"
 size = [1024, 256]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_shootout_panel"
-texture = "basicqol_shootout"
-x = 0
-y = 0
 png = "scoreboard/basicqol_shootout_panel.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_shootout_goal"
-texture = "basicqol_shootout"
 x = 580
-y = 0
 png = "scoreboard/basicqol_shootout_goal.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_shootout_miss"
-texture = "basicqol_shootout"
 x = 644
-y = 0
 png = "scoreboard/basicqol_shootout_miss.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_shootout_wait"
-texture = "basicqol_shootout"
 x = 708
-y = 0
 png = "scoreboard/basicqol_shootout_wait.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/basicqol_shootout/basicqol_shootout.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "basicqol_shootout_current"
-texture = "basicqol_shootout"
 x = 772
-y = 0
 png = "scoreboard/basicqol_shootout_current.png"

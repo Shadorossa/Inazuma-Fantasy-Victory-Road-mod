@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026580"  # Alex Zabel
+id = "alex_zabel"  # Alex Zabel
 birthday = { month = 5, day = 30 }
-moves = [
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x00D8C57C, level = 1 },                         # Fireball Storm
-  { move = 0xEAB3792D, level = 1 },                         # Grand Fire
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
 VRFW.MoveGrades = [
   { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
 ]
 
+[edit.moves]
+whs00030 = 1  # Fire Tornado
+whs00450 = 1  # Fireball Storm
+whs01230 = 1  # Grand Fire
+whs01180 = 38  # Fireball Screw
+
 [[edit.cards]]
-id = 0x4CB89E2F  # FW/MF · fire
+id = "c05026580"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 250, technique = 228, pressure = 177, physical = 189, intelligence = 189, agility = 161, freedom = 255 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Fogo de outrora[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]往年の炎[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]往昔之火[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]往昔之火[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026580"
+head = "_face/05_GO2/c05026580/c05026580.g4tx"
+hair = "#ECD5B3"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

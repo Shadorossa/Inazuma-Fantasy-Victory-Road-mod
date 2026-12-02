@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003130"  # Jeeves Dropper
-moves = [
-  { move = 0xDF70E04C, level = 8 },                         # Rodeo Clown
-  { move = 0x3EC287DE, level = 21 },                        # Bubble Gum
-  { move = 0xACAC21CE, level = 30 },                        # Fake Ball
-  { move = 0x4D1E465C, level = 34 },                        # Fake Bomber
-]
+id = "jeeves_dropper"  # Jeeves Dropper
+
+[edit.moves]
+who00090 = 8  # Rodeo Clown
+who00320 = 21  # Bubble Gum
+whd00080 = 30  # Fake Ball
+whd00330 = 34  # Fake Bomber
 
 [[edit.cards]]
-id = 0x11146879  # MF/DF · wind
+id = "c01003130"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 263, technique = 262, pressure = 176, physical = 197, intelligence = 215, agility = 181, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano incansável[C]\\nCom a bola, no meio-campo 
 description.ja = "[CPASSIVE01]不屈の欺き[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]不倦欺骗[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]不倦欺騙[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003130"
+head = "_face/01_IE1/c01003130/c01003130.g4tx"
+hair = "#C1706C"
+face = "#FFD7A6"
+iris = "#000000"
+skin = "#FFD7A6"

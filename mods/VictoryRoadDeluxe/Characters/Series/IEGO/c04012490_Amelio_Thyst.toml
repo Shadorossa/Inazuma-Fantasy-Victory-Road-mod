@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012490"  # Amelio Thyst
-moves = [
-  { move = 0xA23AEC88, level = 17 },                        # Copy Cut
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0xD8794890, level = 20 },                        # Kangaroo Kick
-  { move = 0x8917BF4B, level = 58 },                        # Willy-Willy
-]
+id = "amelio_thyst"  # Amelio Thyst
+
+[edit.moves]
+whd01250 = 17  # Copy Cut
+whd00720 = 19  # Mystifying Mist
+who00490 = 20  # Kangaroo Kick
+whd01260 = 58  # Willy-Willy
 
 [[edit.cards]]
-id = 0x3AD4236A  # DF/MF · mountain
+id = "c04012490"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012490"
+head = "_face/04_GO1/c04012490/c04012490.g4tx"
+hair = "#925EA5"
+face = "#DAC6A8"
+iris = "#0B0B0B"
+skin = "#DAC6A8"

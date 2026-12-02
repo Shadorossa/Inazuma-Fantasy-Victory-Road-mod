@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001500"  # Davy Jones
 moves = [
-  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
-  { move = 0x2354CA2D, level = 20 },                        # Wind God's Dance
-  { move = 0xB0F8060A, level = 47 },                        # Ozone Flayer
-  { move = 0x7DAF3139, level = 62 },                        # Emperor Penguin No. 2
+  { move = "whs01640", level = 1 },                         # Flying Fish
+  { move = "who00530", level = 20 },                        # Wind God's Dance
+  { move = "whd00790", level = 47 },                        # Ozone Flayer
+  { move = "whs00400", level = 62 },                        # Emperor Penguin No. 2
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x61A1BA8C, level = 20 },                        # wks00130
+  { move = "wks00130", level = 20 },                        # wks00130
 ]
 
 [[edit.cards]]
-id = 0xC501744A  # FW/MF · wind
+id = "c04001500"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 270, technique = 238, pressure = 174, physical = 207, intelligence = 212, agility = 158, freedom = 417 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Tesouro de Davy Jones[C]\\nQuando alguém da sua e
 description.ja = "[CPASSIVE01]デイヴィ・ジョーンズの宝[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]戴维·琼斯的宝藏[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]戴維·瓊斯的寶藏[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001500"
+head = "_face/04_GO1/c04001500/c04001500.g4tx"
+hair = "#6D839A"
+face = "#F8C79C"
+iris = "#834A2C"
+skin = "#F8C79C"

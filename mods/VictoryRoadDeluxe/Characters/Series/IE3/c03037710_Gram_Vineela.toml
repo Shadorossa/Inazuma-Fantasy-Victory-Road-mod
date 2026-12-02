@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037710"  # Gram Vineela
-moves = [
-  { move = 0x49529150, level = 11 },                        # Snake Shot
-  { move = 0x4031A7F5, level = 36 },                        # Mole Fake
-  { move = 0x1B854A64, level = 37 },                        # Cosmic Blast
-  { move = 0x1D8F2331, level = 50 },                        # Yo-Yo Ball
-]
+id = "gram_vineela"  # Gram Vineela
 VRFW.MoveGrades = [
   { Move = 0x4031A7F5, Grade = 2 },                         # Mole Fake
 ]
 
+[edit.moves]
+whs00120 = 11  # Snake Shot
+who00170 = 36  # Mole Fake
+whs00740 = 37  # Cosmic Blast
+whd00650 = 50  # Yo-Yo Ball
+
 [[edit.cards]]
-id = 0x78F28AE7  # MF/FW · forest
+id = "c03037710"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Drible coletivo do matagal[C]\\nPoder de [CPASSIVE
 description.ja = "[CPASSIVE01]茂みのチームドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]密林之团队盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]密林之團隊盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037710"
+head = "_face/03_IE3/c03037710/c03037710.g4tx"
+hair = "#C5BF95"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013130"  # Capro Lynes
-moves = [
-  { move = 0x650FA58E, level = 7 },                         # Spin Out
-  { move = 0x8917BF4B, level = 21 },                        # Willy-Willy
-  { move = 0x179492C5, level = 23 },                        # Center Scythe Slice
-  { move = 0xD9BB22A7, level = 50 },                        # Air Ride
-]
+id = "capro_lynes"  # Capro Lynes
+
+[edit.moves]
+who00940 = 7  # Spin Out
+whd01260 = 21  # Willy-Willy
+whd01280 = 23  # Center Scythe Slice
+who00590 = 50  # Air Ride
 
 [[edit.cards]]
-id = 0x7E4C6E6E  # MF/DF · wind
+id = "c04013130"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013130"
+head = "_face/04_GO1/c04013130/c04013130.g4tx"
+hair = "#CAEDF3"
+face = "#BA8D6C"
+iris = "#D6B156"
+skin = "#BA8D6C"

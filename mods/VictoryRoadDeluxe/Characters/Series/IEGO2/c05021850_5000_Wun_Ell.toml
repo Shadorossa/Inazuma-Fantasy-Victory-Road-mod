@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021850_5000"  # Wun Ell
-moves = [
-  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
-  { move = 0xE35B59DB, level = 23 },                        # Twin Sun Smash
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xC41097D5, level = 56 },                        # Acrobotics
-]
+
+[edit.moves]
+who01050 = 12  # In-Line Stampede
+whs02120 = 23  # Twin Sun Smash
+whd00430 = 38  # Body Shield
+whd01110 = 56  # Acrobotics
 
 [[edit.cards]]
-id = 0x715CDC60  # MF/DF · forest
+id = "c05021850_5000"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 238, technique = 232, pressure = 194, physical = 189, intelligence = 198, agility = 193, freedom = 251 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021850_5000"
+head = "_face/05_GO2/c05021850/c05021850.g4tx"
+hair = "#9BB463"
+face = "#F7E6CC"
+iris = "#B69582"
+skin = "#F7E6CC"

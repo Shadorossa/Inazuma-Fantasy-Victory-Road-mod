@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140110"  # Seon Gulliver
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "seon_gulliver"  # Seon Gulliver
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00290 = 20  # Aurora Dribble
+who00220 = 30  # Dash Storm
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xC3E1D0EE  # DF/MF · wind
+id = "c11140110"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Brisa do alto mar[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]沖の風[C]\\nピッチ上の[CPASSIVE01]海カモメサッカークラブ[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]远洋微风[C]\\n场上每有1名[CPASSIVE01]海鸥足球俱乐部[C]的队友：敏捷[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]遠洋微風[C]\\n場上每有1名[CPASSIVE01]海鷗足球俱樂部[C]的隊友：敏捷[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140110"
+head = "_face/11_VICTORY/c11140110/c11140110.g4tx"
+hair = "#D8D6E3"
+face = "#FDCBB2"
+iris = "#3D4B54"
+skin = "#FDCBB2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027050"  # Grub Munsch
-moves = [
-  { move = 0x58B5859E, level = 3 },                         # Whip Crack
-  { move = 0x822B79EA, level = 13 },                        # Somersault Stamp
-  { move = 0xE546F47E, level = 22 },                        # Dust Devil
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "grub_munsch"  # Grub Munsch
+
+[edit.moves]
+whk00780 = 3  # Whip Crack
+whk00810 = 13  # Somersault Stamp
+whk01080 = 22  # Dust Devil
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x476145EC  # GK/MF · wind
+id = "c05027050"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 188, technique = 157, pressure = 209, physical = 238, intelligence = 165, agility = 213, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Campo próprio do vento[C]\\nNo seu meio-campo: po
 description.ja = "[CPASSIVE01]風の自陣[C]\\n自陣：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]风之本方阵地[C]\\n在己方半场：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]風之本方陣地[C]\\n在己方半場：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027050"
+head = "_face/05_GO2/c05027050/c05027050.g4tx"
+hair = "#303A3B"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

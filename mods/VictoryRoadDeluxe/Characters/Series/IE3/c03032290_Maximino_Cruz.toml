@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032290"  # Maximino Cruz
-moves = [
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0xD9BB22A7, level = 25 },                        # Air Ride
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+id = "maximino_cruz"  # Maximino Cruz
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+who00590 = 25  # Air Ride
+who00040 = 30  # Illusory Ball
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x813E3236  # MF/FW · wind
+id = "c03032290"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 259, technique = 294, pressure = 219, physical = 174, intelligence = 267, agility = 194, freedom = 209 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Passo de gigante[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]巨人の一歩[C]\\n[CPASSIVE01]リトルギガント[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]巨人之步[C]\\n所有[CPASSIVE01]小巨人[C]的队友的移动速度[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]巨人之步[C]\\n所有[CPASSIVE01]小巨人[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032290"
+head = "_face/03_IE3/c03032290/c03032290.g4tx"
+hair = "#694336"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036900"  # Michael Shako
-moves = [
-  { move = 0x58B5859E, level = 2 },                         # Whip Crack
-  { move = 0xF400CA92, level = 20 },                        # Anchors Aweigh
-  { move = 0xF5C2A0A5, level = 39 },                        # Capoeira Grab
-  { move = 0x41AEB4DF, level = 49 },                        # Crystal Barrier
-]
+id = "michael_shako"  # Michael Shako
+
+[edit.moves]
+whk00780 = 2  # Whip Crack
+whk00740 = 20  # Anchors Aweigh
+whk00640 = 39  # Capoeira Grab
+whk00790 = 49  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xD3CBF1C9  # GK/MF · wind
+id = "c03036900"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 207, technique = 190, pressure = 211, physical = 207, intelligence = 205, agility = 254, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cambalhota do vento[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]風の宙返り[C]\\n「ストライカー」の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之空翻[C]\\n所有「射手」的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之空翻[C]\\n所有「射手」的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036900"
+head = "_face/03_IE3/c03036900/c03036900.g4tx"
+hair = "#85758F"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

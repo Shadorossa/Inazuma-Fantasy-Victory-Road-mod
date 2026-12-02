@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040090"  # Barry Cade
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x1B44E1DA, level = 20 },                        # Stone Wall
-  { move = 0x67F17FA8, level = 30 },                        # Mega Quake
-  { move = 0x166B0073, level = 38 },                        # Super Armadillo
-]
+id = "barry_cade"  # Barry Cade
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00350 = 20  # Stone Wall
+whd00200 = 30  # Mega Quake
+who00110 = 38  # Super Armadillo
 
 [[edit.cards]]
-id = 0x6EDCD6D0  # DF/MF · mountain
+id = "c07040090"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Barricada[C]\\nPor cada aliado de [CPASSIVE01]Mino
 description.ja = "[CPASSIVE01]バリケード[C]\\nピッチ上の[CPASSIVE01]美濃道三中[C]の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]（最大2人）"
 description.zh_hans = "[CPASSIVE01]路障[C]\\n场上每有1名[CPASSIVE01]美浓道三[C]的队友：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]\\n（最多2名）"
 description.zh_hant = "[CPASSIVE01]路障[C]\\n場上每有1名[CPASSIVE01]美濃道三[C]的隊友：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]\\n（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040090"
+head = "_face/07_ARES/c07040090/c07040090.g4tx"
+hair = "#8DB4C2"
+face = "#FBC8A4"
+iris = "#000000"
+skin = "#FBC8A4"

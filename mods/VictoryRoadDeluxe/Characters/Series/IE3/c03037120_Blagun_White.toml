@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037120"  # Blagun White
-moves = [
-  { move = 0x3D4653B0, level = 24 },                        # Poison Fog
-  { move = 0x6ADE9E01, level = 29 },                        # Illusory Ball
-  { move = 0xB5B7108F, level = 37 },                        # Shadow Stitch
-  { move = 0xA6763B84, level = 48 },                        # Gladius Arch
-]
+id = "blagun_white"  # Blagun White
+
+[edit.moves]
+who00120 = 24  # Poison Fog
+who00040 = 29  # Illusory Ball
+whd00090 = 37  # Shadow Stitch
+whs01040 = 48  # Gladius Arch
 
 [[edit.cards]]
-id = 0x5752A596  # MF/DF · mountain
+id = "c03037120"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 248, technique = 231, pressure = 163, physical = 201, intelligence = 185, agility = 150, freedom = 385 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Mente da montanha[C]\\nQuando um colega de Montanh
 description.ja = "[CPASSIVE01]山の精神[C]\\n山属性の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之心智[C]\\n山属性的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之心智[C]\\n山屬性的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037120"
+head = "_face/03_IE3/c03037120/c03037120.g4tx"
+hair = "#70A19D"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

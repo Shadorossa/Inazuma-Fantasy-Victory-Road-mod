@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004820"  # Dash Dotter
-moves = [
-  { move = 0x259F08C6, level = 10 },                        # Whirlwind Twister
-  { move = 0x09BBF3D9, level = 30 },                        # Dark Whirlwind
-  { move = 0xA5777314, level = 40 },                        # Assault Shot
-  { move = 0x38094535, level = 48 },                        # Sub-Terfuge
-]
+id = "dash_dotter"  # Dash Dotter
+
+[edit.moves]
+who00030 = 10  # Whirlwind Twister
+who00400 = 30  # Dark Whirlwind
+whs00890 = 40  # Assault Shot
+who00620 = 48  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x9A095A0E  # MF/FW · wind
+id = "c01004820"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Malabarismo desperto[C]\\nQuando um colega ganha u
 description.ja = "[CPASSIVE01]冴えたジャグリング[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]机敏杂耍[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]機敏雜耍[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004820"
+head = "_face/01_IE1/c01004820/c01004820.g4tx"
+hair = "#9AC1BE"
+face = "#C1975D"
+iris = "#70944C"
+skin = "#C1975D"

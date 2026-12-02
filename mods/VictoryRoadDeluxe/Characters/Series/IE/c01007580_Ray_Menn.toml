@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007580"  # Ray Menn
-moves = [
-  { move = 0x06130797, level = 12 },                        # Rolling Kick
-  { move = 0x4AD6453E, level = 31 },                        # Back Tornado
-  { move = 0xB7F1AED6, level = 34 },                        # Double Cyclone
-  { move = 0x0597D3F9, level = 47 },                        # Dragon Tornado
-]
+id = "ray_menn"  # Ray Menn
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+whs00320 = 31  # Back Tornado
+whd00390 = 34  # Double Cyclone
+whs00350 = 47  # Dragon Tornado
 
 [[edit.cards]]
-id = 0x7A8B8E39  # FW/DF · wind
+id = "c01007580"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Debandada ousada[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]大胆な暴走[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大胆狂奔[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]大膽狂奔[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007580"
+head = "_face/01_IE1/c01007580/c01007580.g4tx"
+hair = "#77924B"
+face = "#C58F51"
+iris = ""
+skin = "#C58F51"

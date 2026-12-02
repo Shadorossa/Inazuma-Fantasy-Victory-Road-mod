@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009370"  # Nick Crew
-moves = [
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0xE854ED56, level = 12 },                        # Warp Space
-  { move = 0xC0FD6AFB, level = 24 },                        # Fireball Head
-  { move = 0xEF5D458A, level = 43 },                        # Burnout
-]
+id = "nick_crew"  # Nick Crew
+
+[edit.moves]
+whk00090 = 10  # Pressure Punch
+whk00050 = 12  # Warp Space
+whk00260 = 24  # Fireball Head
+whk00450 = 43  # Burnout
 
 [[edit.cards]]
-id = 0x19419977  # GK/DF · fire
+id = "c01009370"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 235, technique = 227, pressure = 149, physical = 238, intelligence = 186, agility = 209, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza inamovível de fogo[C]\\nPor cada colega
 description.ja = "[CPASSIVE01]炎の不動の要塞[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之不动要塞[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之不動要塞[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009370"
+head = "_face/01_IE1/c01009370/c01009370.g4tx"
+hair = "#9AC1BE"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

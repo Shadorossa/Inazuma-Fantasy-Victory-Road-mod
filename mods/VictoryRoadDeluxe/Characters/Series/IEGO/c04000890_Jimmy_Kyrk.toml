@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000890"  # Jimmy Kyrk
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x0BFD4D80, level = 10 },                        # Grand Slam
-  { move = 0x2A4E3349, level = 40 },                        # Heart Beat
-  { move = 0xB9A6C82E, level = 52 },                        # Triangle ZZ
-]
+id = "jimmy_kyrk"  # Jimmy Kyrk
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+who00700 = 10  # Grand Slam
+who00930 = 40  # Heart Beat
+whs01550 = 52  # Triangle ZZ
 
 [[edit.cards]]
-id = 0xA4A73B35  # FW/MF · forest
+id = "c04000890"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 252, technique = 203, pressure = 254, physical = 124, intelligence = 246, agility = 151, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ousadia de capitão[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]キャプテンの大胆さ[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]队长的胆识[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的膽識[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000890"
+head = "_face/04_GO1/c04000890/c04000890.g4tx"
+hair = "#D96713"
+face = "#F1B67C"
+iris = "#24906C"
+skin = "#F1B67C"

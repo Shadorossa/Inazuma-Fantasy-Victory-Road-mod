@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001050"  # Zenith Shangrila
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
-  { move = 0x5DA7EA06, level = 17 },                        # Boomerang Bluff
-  { move = 0xECB91078, level = 48 },                        # Volcanic Flight
-]
+id = "zenith_shangrila"  # Zenith Shangrila
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whd01260 = 1  # Willy-Willy
+who00760 = 17  # Boomerang Bluff
+whd01320 = 48  # Volcanic Flight
 
 [[edit.cards]]
-id = 0xBEBD42E4  # DF/MF · fire
+id = "c04001050"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 216, technique = 282, pressure = 185, physical = 220, intelligence = 246, agility = 140, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Shangri-La[C]\\nAo ganhar um bloqueio:\\nagilidade
 description.ja = "[CPASSIVE01]シャングリラ[C]\\nブロック成功時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]香格里拉[C]\\n拦截成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]香格里拉[C]\\n攔截成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001050"
+head = "_face/04_GO1/c04001050/c04001050.g4tx"
+hair = "#45586B"
+face = "#FFE1B2"
+iris = "#CA5D1C"
+skin = "#FFE7B9"

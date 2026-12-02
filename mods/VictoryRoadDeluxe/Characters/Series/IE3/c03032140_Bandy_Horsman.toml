@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032140"  # Bandy Horsman
-moves = [
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-  { move = 0x0A3F27B7, level = 25 },                        # Foul Offence 3
-  { move = 0x4B142F09, level = 35 },                        # Teleport Shot
-  { move = 0x58E8FC83, level = 50 },                        # Rolling Hell
-]
+id = "bandy_horsman"  # Bandy Horsman
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+who00600 = 25  # Foul Offence 3
+whs00220 = 35  # Teleport Shot
+who00060 = 50  # Rolling Hell
 
 [[edit.cards]]
-id = 0x36D6F222  # MF/DF · mountain
+id = "c03032140"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 213, technique = 193, pressure = 178, physical = 250, intelligence = 182, agility = 211, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Drible sem sombra[C]\\nPoder de [CPASSIVE01]drible
 description.ja = "[CPASSIVE01]影なきドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无影盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無影盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032140"
+head = "_face/03_IE3/c03032140/c03032140.g4tx"
+hair = "#902C44"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

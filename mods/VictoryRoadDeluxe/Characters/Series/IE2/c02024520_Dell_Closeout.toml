@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024520"  # Dell Closeout
-moves = [
-  { move = 0x4523C86D, level = 1 },                         # Killer Blade
-  { move = 0xC13F00CC, level = 1 },                         # Flower Power
-  { move = 0xBC48F489, level = 46 },                        # Claw Slash
-  { move = 0x5E7E4775, level = 46 },                        # Table-Turner
-]
+id = "dell_closeout"  # Dell Closeout
+
+[edit.moves]
+whk00190 = 1  # Killer Blade
+whk00360 = 1  # Flower Power
+whk00330 = 46  # Claw Slash
+whk00280 = 46  # Table-Turner
 
 [[edit.cards]]
-id = 0xD9F980A0  # GK/DF · mountain
+id = "c02024520"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 200, technique = 182, pressure = 224, physical = 261, intelligence = 207, agility = 266, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lâmina de pétalas[C]\\nPoder dos remates que sof
 description.ja = "[CPASSIVE01]花びらの刃[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]花瓣之刃[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]花瓣之刃[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024520"
+head = "_face/02_IE2/c02024520/c02024520.g4tx"
+hair = "#414168"
+face = "#F1B67B"
+iris = "#F1590D"
+skin = "#F1B67B"

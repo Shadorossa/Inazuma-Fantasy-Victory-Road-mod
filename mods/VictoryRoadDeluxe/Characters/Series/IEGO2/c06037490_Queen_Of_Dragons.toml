@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037490"  # Queen of Dragons
-moves = [
-  { move = 0xC5D2FDE2, level = 1 },                         # Oglitteration
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x0D368F6B, level = 42 },                        # Heaven's Time
-  { move = 0x1C097E46, level = 63 },                        # Dragon Drive
-]
+
+[edit.moves]
+whd01010 = 1  # Oglitteration
+whd00820 = 20  # Slice and Dice
+who00200 = 42  # Heaven's Time
+whs01990 = 63  # Dragon Drive
 
 [[edit.cards]]
-id = 0xE0559111  # DF/GK · fire
+id = "c06037490"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rainha das chamas[C]\\nPoder de [CR]Espiral Dragã
 description.ja = "[CPASSIVE01]炎の女王[C]\\n[CR]ドラゴンブラスター[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]烈焰女王[C]\\n[CR]圣龙冲击波[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]烈焰女王[C]\\n[CR]聖龍衝擊波[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037490"
+head = "_face/06_GO3/c06037490/c06037490.g4tx"
+hair = "#F1F0DE"
+face = "#E7E7E7"
+iris = "#3E5672"
+skin = "#E7E7E7"

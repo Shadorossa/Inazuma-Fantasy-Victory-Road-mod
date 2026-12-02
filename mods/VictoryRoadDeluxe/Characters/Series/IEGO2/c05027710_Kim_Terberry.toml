@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027710"  # Kim Terberry
-moves = [
-  { move = 0xA9E3374B, level = 11 },                        # Cyclone Sprint
-  { move = 0xAF28F5A0, level = 26 },                        # The Tower
-  { move = 0x768AB9C5, level = 45 },                        # Frosticle
-  { move = 0x87BC8A8C, level = 50 },                        # Hydro Flow
-]
+id = "kim_terberry"  # Kim Terberry
+
+[edit.moves]
+whd00780 = 11  # Cyclone Sprint
+whd00280 = 26  # The Tower
+who00750 = 45  # Frosticle
+who01220 = 50  # Hydro Flow
 
 [[edit.cards]]
-id = 0x2642966D  # DF/MF · wind
+id = "c05027710"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Posição-chave de velocista[C]\\nNo seu meio-camp
 description.ja = "[CPASSIVE01]スピードスターの要所[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]飞毛腿的关键位置[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]飛毛腿的關鍵位置[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027710"
+head = "_face/05_GO2/c05027710/c05027710.g4tx"
+hair = "#D5D8E7"
+face = "#FAEAD1"
+iris = "#9CF6DC"
+skin = "#FAEAD1"

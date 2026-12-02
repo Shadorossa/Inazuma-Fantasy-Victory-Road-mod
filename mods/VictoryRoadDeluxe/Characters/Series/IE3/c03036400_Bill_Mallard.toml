@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036400"  # Bill Mallard
-moves = [
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-  { move = 0x039DBAAC, level = 38 },                        # Land of Ice
-  { move = 0xE8F5C774, level = 43 },                        # Megalodon
-  { move = 0xB2BEB853, level = 54 },                        # Whale Guard
-]
+id = "bill_mallard"  # Bill Mallard
+
+[edit.moves]
+who00320 = 28  # Bubble Gum
+whd00240 = 38  # Land of Ice
+whs01130 = 43  # Megalodon
+whd00490 = 54  # Whale Guard
 
 [[edit.cards]]
-id = 0xDB13629A  # DF/MF · mountain
+id = "c03036400"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garrada da montanha[C]\\nQuando um colega «Fera»
 description.ja = "[CPASSIVE01]山の爪撃[C]\\n「野獣」の味方がボール保持中：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]山之爪击[C]\\n「野兽」的队友持球时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]山之爪擊[C]\\n「野獸」的隊友持球時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036400"
+head = "_face/03_IE3/c03036400/c03036400.g4tx"
+hair = "#B5B181"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

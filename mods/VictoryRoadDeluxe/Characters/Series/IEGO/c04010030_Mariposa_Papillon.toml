@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010030"  # Mariposa Papillon
-moves = [
-  { move = 0xD3A09353, level = 3 },                         # Hoopsie-Daisy
-  { move = 0xC2E6ADBF, level = 15 },                        # Log Roll
-  { move = 0xA9E3374B, level = 15 },                        # Cyclone Sprint
-  { move = 0x87BC8A8C, level = 36 },                        # Hydro Flow
-]
+id = "mariposa_papillon"  # Mariposa Papillon
+
+[edit.moves]
+who01140 = 3  # Hoopsie-Daisy
+who00680 = 15  # Log Roll
+whd00780 = 15  # Cyclone Sprint
+who01220 = 36  # Hydro Flow
 
 [[edit.cards]]
-id = 0x6D3BABB7  # DF/MF · wind
+id = "c04010030"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pirueta final[C]\\nQuando um colega «Acrobata» g
 description.ja = "[CPASSIVE01]最後のピルエット[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]最终旋转[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]最終旋轉[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010030"
+head = "_face/04_GO1/c04010030/c04010030.g4tx"
+hair = "#F2F0CD"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

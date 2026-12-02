@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160130"  # Odell Farley
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0xC21AFE80, level = 30 },                        # Whirlwind Drop
-  { move = 0xB7F1AED6, level = 38 },                        # Double Cyclone
-]
+id = "odell_farley"  # Odell Farley
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+who00530 = 30  # Wind God's Dance
+whs01000 = 30  # Whirlwind Drop
+whd00390 = 38  # Double Cyclone
 
 [[edit.cards]]
-id = 0x8B17E10C  # DF/FW · wind
+id = "c11160130"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Vento de cerimónia[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]式典の風[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]典礼之风[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]典禮之風[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160130"
+head = "_face/11_VICTORY/c11160130/c11160130.g4tx"
+hair = "#5F7290"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

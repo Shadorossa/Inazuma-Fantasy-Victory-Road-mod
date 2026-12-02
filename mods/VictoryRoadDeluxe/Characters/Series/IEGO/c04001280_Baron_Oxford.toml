@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001280"  # Baron Oxford
-moves = [
-  { move = 0x1C4D4906, level = 13 },                        # Whirlpool
-  { move = 0xDA3FF6C9, level = 17 },                        # Criss-Cross
-  { move = 0x585098FC, level = 44 },                        # Slice and Dice
-  { move = 0xECB91078, level = 44 },                        # Volcanic Flight
-]
+
+[edit.moves]
+whd00750 = 13  # Whirlpool
+who00790 = 17  # Criss-Cross
+whd00820 = 44  # Slice and Dice
+whd01320 = 44  # Volcanic Flight
 
 [[edit.cards]]
-id = 0x0897E8C7  # DF/MF · mountain
+id = "c04001280"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 180, technique = 203, pressure = 147, physical = 238, intelligence = 167, agility = 162, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Barão de ferro[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]鉄の男爵[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁男爵[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵男爵[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001280"
+head = "_face/04_GO1/c04001280/c04001280.g4tx"
+hair = "#655466"
+face = "#FFE1B2"
+iris = "#531A07"
+skin = "#FFE1B2"

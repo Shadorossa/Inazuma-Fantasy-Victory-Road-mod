@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029620_5000"  # Mecha-Mark
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x1E6B76C3, level = 1 },                         # Penguin the Hand
-  { move = 0xA491AFFF, level = 38 },                        # Majin the Hand
-  { move = 0xE647BCEE, level = 53 },                        # God Hand V
-]
+
+[edit.moves]
+whk00010 = 1  # God Hand
+whk01120 = 1  # Penguin the Hand
+whk00220 = 38  # Majin the Hand
+whk00850 = 53  # God Hand V
 
 [[edit.cards]]
-id = 0x1AA952C4  # GK/MF · mountain
+id = "c05029620_5000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 220, technique = 163, pressure = 228, physical = 177, intelligence = 236, agility = 262, freedom = 335 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029620_5000"
+head = "_face/05_GO2/c05029620/c05029620.g4tx"
+hair = "#323931"
+face = "#9EA1A8"
+iris = "#000000"
+skin = "#9EA1A8"

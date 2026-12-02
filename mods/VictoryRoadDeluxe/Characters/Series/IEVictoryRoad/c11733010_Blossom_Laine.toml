@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733010"  # Blossom Laine
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "blossom_laine"  # Blossom Laine
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+who00600 = 20  # Foul Offence 3
+whd01050 = 30  # La Flamme
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xB4EF2A3A  # MF/DF · fire
+id = "c11733010"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Calcanhar flamenco[C]\\nCom a bola: poder de [CPAS
 description.ja = "[CPASSIVE01]フラメンコヒール[C]\\nボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]弗拉门戈踏步[C]\\n持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]佛朗明哥踏步[C]\\n持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733010"
+head = "_face/11_VICTORY/c11733010/c11733010.g4tx"
+hair = "#237694"
+face = "#FECBB8"
+iris = "#A34C45"
+skin = "#FECBB8"

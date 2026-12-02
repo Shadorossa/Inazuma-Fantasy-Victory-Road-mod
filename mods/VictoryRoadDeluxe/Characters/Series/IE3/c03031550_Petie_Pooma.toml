@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031550"  # Petie Pooma
-moves = [
-  { move = 0x011AAF4B, level = 1 },                         # Gyro Head
-  { move = 0xC66BD10D, level = 18 },                        # Zigzag Spark
-  { move = 0xB7F1AED6, level = 35 },                        # Double Cyclone
-  { move = 0xDF70E04C, level = 40 },                        # Rodeo Clown
-]
+
+[edit.moves]
+whs00550 = 1  # Gyro Head
+who00080 = 18  # Zigzag Spark
+whd00390 = 35  # Double Cyclone
+who00090 = 40  # Rodeo Clown
 
 [[edit.cards]]
-id = 0x3A71C451  # MF/DF · forest
+id = "c03031550"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 119, control = 236, technique = 189, pressure = 140, physical = 215, intelligence = 162, agility = 151, freedom = 375 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Domador de rodeio[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]ロデオの猛者[C]\\n[CPASSIVE01]ユニコーン[C]の味方全員のテンション消費[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]牛仔竞技驯兽师[C]\\n所有[CPASSIVE01]独角兽[C]的队友的气势消耗[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]牛仔競技馴獸師[C]\\n所有[CPASSIVE01]獨角獸[C]的隊友的氣勢消耗[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031550"
+head = "_face/03_IE3/c03031550/c03031550.g4tx"
+hair = "#492B13"
+face = "#AE8066"
+iris = ""
+skin = "#AE8066"

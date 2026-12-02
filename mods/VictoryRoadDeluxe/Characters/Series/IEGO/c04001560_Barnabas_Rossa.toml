@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001560"  # Barnabas Rossa
-moves = [
-  { move = 0xA2FB4736, level = 10 },                        # Flying Fish
-  { move = 0xD8794890, level = 21 },                        # Kangaroo Kick
-  { move = 0x7DAF3139, level = 47 },                        # Emperor Penguin No. 2
-  { move = 0x19BA3BFC, level = 52 },                        # Dance on Air
-]
+id = "barnabas_rossa"  # Barnabas Rossa
+
+[edit.moves]
+whs01640 = 10  # Flying Fish
+who00490 = 21  # Kangaroo Kick
+whs00400 = 47  # Emperor Penguin No. 2
+who00810 = 52  # Dance on Air
 
 [[edit.cards]]
-id = 0x935BD3CC  # FW/MF · forest
+id = "c04001560"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento sereno[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]落ち着いた中継[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沉着接力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沉著接力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001560"
+head = "_face/04_GO1/c04001560/c04001560.g4tx"
+hair = "#9D6652"
+face = "#F8C89A"
+iris = "#79A31D"
+skin = "#F8C89A"

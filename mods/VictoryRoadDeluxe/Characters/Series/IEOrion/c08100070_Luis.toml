@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100070"
-moves = [
-  { move = 0x2690CAFB, level = 13 },                        # Beyond the Sambadrome
-  { move = 0x70417B2E, level = 20 },                        # Deceptor Dribble
-  { move = 0x2296A01A, level = 30 },                        # Southern Cross
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "lu_s"
+
+[edit.moves]
+whs03170 = 13  # Beyond the Sambadrome
+who00250 = 20  # Deceptor Dribble
+who00430 = 30  # Southern Cross
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x38CBFED2  # MF/DF · forest
+id = "c08100070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cruzeiro do Sul[C]\\nAgilidade [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]南十字星[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]南十字星[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]南十字星[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100070"
+head = "_face/08_ORION/c08100070/c08100070.g4tx"
+hair = "#393D63"
+face = "#BA835A"
+iris = "#00676C"
+skin = "#BA835A"

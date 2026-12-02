@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002100_5000"  # Njord Snio
-moves = [
-  { move = 0xDE4ED944, level = 1 },                         # Snowstorm Leopard
-  { move = 0x768AB9C5, level = 15 },                        # Frosticle
-  { move = 0x3297683F, level = 50 },                        # Warp Step
-  { move = 0x9B63BB1B, level = 61 },                        # Black Dawn
-]
+
+[edit.moves]
+whs01710 = 1  # Snowstorm Leopard
+who00750 = 15  # Frosticle
+who00820 = 50  # Warp Step
+whs02670 = 61  # Black Dawn
 
 [[edit.cards]]
-id = 0x9AF6487B  # FW/MF · wind
+id = "c04002100_5000"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 309, control = 235, technique = 247, pressure = 181, physical = 184, intelligence = 194, agility = 192, freedom = 225 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002100_5000"
+head = "_face/04_GO1/c04002100/c04002100.g4tx"
+hair = "#3D3372"
+face = "#F0CFB0"
+iris = "#235262"
+skin = "#EFCFB0"

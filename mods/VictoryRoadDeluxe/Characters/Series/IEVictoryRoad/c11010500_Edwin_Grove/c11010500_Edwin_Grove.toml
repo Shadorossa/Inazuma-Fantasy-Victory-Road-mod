@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010500"  # Edwin Grove
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0x47657634, level = 20 },                        # Flame Breath
-  { move = 0x7BC5D9F0, level = 30 },                        # Rotary Sander
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-]
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+whk00290 = 20  # Flame Breath
+whk01060 = 30  # Rotary Sander
+whk00630 = 38  # Million Hands
 
 [[edit.cards]]
-id = 0xDE4F15A6  # GK/DF · fire
+id = "c11010500"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dono da Casa[C]\\nPor cada aliado de [CPASSIVE01]N
 description.ja = "[CPASSIVE01]ホームの主[C]\\nピッチ上の[CPASSIVE01]南雲原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]主场之主[C]\\n场上每有1名[CPASSIVE01]南云原中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]主場之主[C]\\n場上每有1名[CPASSIVE01]南雲原中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010500"
+head = "_face/11_VICTORY/c11010500/c11010500.g4tx"
+hair = "#96968B"
+face = "#FDC0A1"
+iris = "#D7957E"
+skin = "#FDC0A1"

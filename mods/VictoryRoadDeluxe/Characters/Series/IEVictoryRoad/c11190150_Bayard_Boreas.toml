@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190150"  # Bayard Boreas
-moves = [
-  { move = 0xBBE07677, level = 13 },                        # Sidewinder
-  { move = 0x2A37FC88, level = 30 },                        # Revolution V
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xE35B59DB, level = 38 },                        # Twin Sun Smash
-]
+id = "bayard_boreas"  # Bayard Boreas
+
+[edit.moves]
+whs01650 = 13  # Sidewinder
+whs00560 = 30  # Revolution V
+who01030 = 38  # Sword of the King
+whs02120 = 38  # Twin Sun Smash
 
 [[edit.cards]]
-id = 0x5F1DD15B  # FW/MF · mountain
+id = "c11190150"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cume do Último Impulso[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]最後のひと押しの頂[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后一搏的巅峰[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後一搏的巔峰[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190150"
+head = "_face/11_VICTORY/c11190150/c11190150.g4tx"
+hair = "#ECD7C2"
+face = "#FEE0D6"
+iris = "#3B5566"
+skin = "#FDE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707120"  # Livia Marsquall
-moves = [
-  { move = 0xC5B27C7E, level = 20 },                        # Storm Rider
-  { move = 0x88B554E0, level = 30 },                        # Galatyn
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "livia_marsquall"  # Livia Marsquall
+
+[edit.moves]
+whk00560 = 20  # Storm Rider
+whk00610 = 30  # Galatyn
+who00380 = 30  # Aikido
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x56C2FE49  # GK/MF · wind
+id = "c11707120"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ponte para o Vento[C]\\nQuando alguém da sua equi
 description.ja = "[CPASSIVE01]風への架け橋[C]\\n自チームの選手のセーブ時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]通往风的桥[C]\\n己方球员扑救成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]通往風的橋[C]\\n己方球員撲救成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707120"
+head = "_face/11_VICTORY/c11707120/c11707120.g4tx"
+hair = "#AB7285"
+face = "#FEDACA"
+iris = "#D85581"
+skin = "#FED9C9"

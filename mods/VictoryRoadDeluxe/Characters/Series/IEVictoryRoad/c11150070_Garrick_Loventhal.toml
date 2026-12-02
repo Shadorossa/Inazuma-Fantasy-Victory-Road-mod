@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150070"  # Garrick Loventhal
-moves = [
-  { move = 0x613ABD43, level = 13 },                        # Dawnrise
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x86F5F6E8, level = 30 },                        # Cupid's Arrow
-  { move = 0x0D368F6B, level = 38 },                        # Heaven's Time
-]
+id = "garrick_loventhal"  # Garrick Loventhal
+
+[edit.moves]
+whd00700 = 13  # Dawnrise
+whd00900 = 20  # Mystic Mist
+whs02060 = 30  # Cupid's Arrow
+who00200 = 38  # Heaven's Time
 
 [[edit.cards]]
-id = 0xA91934EF  # DF/GK · fire
+id = "c11150070"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Aurora da graça[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]恩寵の夜明け[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]恩典曙光[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]恩典曙光[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150070"
+head = "_face/11_VICTORY/c11150070/c11150070.g4tx"
+hair = "#E4B8AB"
+face = "#FEE0D6"
+iris = "#505B88"
+skin = "#FDE0D6"

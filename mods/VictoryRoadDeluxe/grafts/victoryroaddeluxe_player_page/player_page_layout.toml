@@ -115,6 +115,16 @@ node_visible = 2158717427                   # (layer, node, on, instance): a nod
 number_anim_off = 551395392                 # (layer, instance, false): the number's count animation off
 hint_flag = { crc = "victoryroaddeluxe_stat_radar_miximax_hint" }   # UI flag: 1 while L3 can toggle (the parent menu's guide)
 
+# ATRIBUTOS' segmented bars (owner 2026-11-30, design A, like the training card; parts/stat_rows.lua G.segment_bar): base,
+# trained (the committed trained points), talent (or a temporary boost) and the running miximax's gain, each in its stat
+# bar colour (Characters/PlayerPage/Images/image.toml). Row instance k holds base + trained, instance k + overlay holds
+# talent + gain (the bar layer has 8 rows + 8 overlays, Characters/PlayerPage/Menus/layout.toml).
+[plate.segments]
+overlay = 8
+base = { crc = "victoryroaddeluxe_page_gauge_base" }
+trained = { crc = "victoryroaddeluxe_page_gauge_trained" }
+gain = { crc = "victoryroaddeluxe_page_gauge_mix" }
+
 # ---- the equipment screen (equip_menu_select): its own plate copy, the stats panel and the item card
 [equip]
 name = "equip"

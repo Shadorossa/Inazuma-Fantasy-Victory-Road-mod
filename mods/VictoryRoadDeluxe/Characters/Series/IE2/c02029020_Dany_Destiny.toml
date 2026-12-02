@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029020"  # Dany Destiny
-moves = [
-  { move = 0x259F08C6, level = 8 },                         # Whirlwind Twister
-  { move = 0x7A67325B, level = 24 },                        # Flame Dance
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-  { move = 0x74CC079C, level = 50 },                        # Big Fan
-]
+id = "dany_destiny"  # Dany Destiny
+
+[edit.moves]
+who00030 = 8  # Whirlwind Twister
+whd00410 = 24  # Flame Dance
+whd00340 = 38  # Volcano Cut
+who00450 = 50  # Big Fan
 
 [[edit.cards]]
-id = 0x2D589A96  # DF/MF · fire
+id = "c02029020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Dança desafiadora[C]\\nPoder de [CR]Super Redemoi
 description.ja = "[CPASSIVE01]挑発のダンス[C]\\nチーム全員の[CR]竜巻旋風[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]挑衅之舞[C]\\n全队[CR]龙卷旋风[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]挑釁之舞[C]\\n全隊[CR]龍捲旋風[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029020"
+head = "_face/02_IE2/c02029020/c02029020.g4tx"
+hair = "#E1D3B8"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

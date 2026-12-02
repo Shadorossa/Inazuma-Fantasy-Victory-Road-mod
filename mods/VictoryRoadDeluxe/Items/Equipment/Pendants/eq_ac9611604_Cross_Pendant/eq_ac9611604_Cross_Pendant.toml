@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C52E9983 クロスペンダント, GO/Chrono Stone/Galaxy
+id = "cross_pendant"
+base = "eq_ac0105201"
+category = "pendant"
+icon_key = "eq_ac9611604"
+icon_png = "eq_ac9611604_Cross_Pendant.png"
+key_id = true
+affinity_position = "none"
+name.es = "Colgante cruz"
+name.en = "Cross pendant"
+name.fr = "Pendentif croix"
+name.de = "Kreuz-Anhänger"
+name.it = "Ciondolo croce"
+name.pt = "Pingente Cruz"
+name.ja = "クロスペンダント"
+name.zh_hans = "十字吊坠"
+name.zh_hant = "十字吊墜"
+description.es = "Ciertos estudiantes creen que este\ncolgante es lo más moderno del mundo."
+description.en = "A certain subset of students consider this\ndesign to be the height of fashion."
+description.fr = "Ce pendentif singulier est très apprécié\nau sein d'une certaine frange d'élèves."
+description.de = "Mit traditionellem Design, das sich nach\nwie vor größter Beliebtheit erfreut."
+description.it = "Ciondolo considerato da alcuni studenti\nla massima espressione di stile."
+description.pt = "Certos alunos consideram este modelo\no auge da moda."
+description.ja = "一部の生徒には\n最高にイケてるデザイン。"
+description.zh_hans = "一部分学生认为\n这款设计时尚到了极点。"
+description.zh_hant = "一部分學生認為\n這款設計時尚到了極點。"
+[add.scale_stats]
+kick = -0.1429
+control = 0.6143
+technique = 0
+pressure = 0.2429
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_ac0105201
+item = "VictoryRoadDeluxe.cross_pendant"
+costs = [{ currency = "tk_si000001", count = 6 }, { currency = "tk_si000005", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_ac0105201
+item = "VictoryRoadDeluxe.cross_pendant"
+price = 4
+currency = "tk_bb000001"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024540"  # Peony Cash
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x3EC287DE, level = 32 },                        # Bubble Gum
-  { move = 0x6DD736DD, level = 40 },                        # Ribbon Shower
-  { move = 0xA7B451B3, level = 56 },                        # Paladin Strike
-]
+id = "peony_cash"  # Peony Cash
+
+[edit.moves]
+who00300 = 1  # Double Touch
+who00320 = 32  # Bubble Gum
+who00440 = 40  # Ribbon Shower
+whs01140 = 56  # Paladin Strike
 
 [[edit.cards]]
-id = 0x8FA32726  # MF/FW · fire
+id = "c02024540"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 243, technique = 246, pressure = 204, physical = 170, intelligence = 231, agility = 193, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Amizade que protege[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]守る友情[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]守护的友情[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]守護的友情[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024540"
+head = "_face/02_IE2/c02024540/c02024540.g4tx"
+hair = "#E8B342"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

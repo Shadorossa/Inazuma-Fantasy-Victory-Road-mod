@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010820"  # Claude Snap
-moves = [
-  { move = 0x0CF4E55C, level = 14 },                        # Double Touch
-  { move = 0x6ADE9E01, level = 22 },                        # Illusory Ball
-  { move = 0x2BF596BF, level = 35 },                        # Tsunami Boost
-  { move = 0xA5777314, level = 54 },                        # Assault Shot
-]
+id = "claude_snap"  # Claude Snap
+
+[edit.moves]
+who00300 = 14  # Double Touch
+who00040 = 22  # Illusory Ball
+whs00460 = 35  # Tsunami Boost
+whs00890 = 54  # Assault Shot
 
 [[edit.cards]]
-id = 0x280BE4E9  # FW/MF · wind
+id = "c01010820"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada ardente do ar[C]\\nPor cada colega de [C
 description.ja = "[CPASSIVE01]空の燃える暴走[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]空之炽热狂奔[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]空之熾熱狂奔[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010820"
+head = "_face/01_IE1/c01010820/c01010820.g4tx"
+hair = "#63657E"
+face = "#DEAB7E"
+iris = ""
+skin = "#DEAB7E"

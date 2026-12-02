@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038980"  # Wanda Spelling
-moves = [
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0xAF28F5A0, level = 27 },                        # The Tower
-  { move = 0x34E4CEAB, level = 50 },                        # Barbarian Shield
-  { move = 0xE937AD43, level = 75 },                        # Dragon Slayer
-]
+id = "wanda_spelling"  # Wanda Spelling
+
+[edit.moves]
+who00240 = 1  # Magic
+whd00280 = 27  # The Tower
+whd00560 = 50  # Barbarian Shield
+whs01030 = 75  # Dragon Slayer
 
 [[edit.cards]]
-id = 0xFBCD0CF2  # DF/MF · forest
+id = "c03038980"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 193, technique = 188, pressure = 227, physical = 212, intelligence = 252, agility = 203, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cálculo da folhagem[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]木の葉の計算[C]\\n自チームのDFのテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]树叶之计算[C]\\n己方后卫的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樹葉之計算[C]\\n己方後衛的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038980"
+head = "_face/03_IE3/c03038980/c03038980.g4tx"
+hair = "#5C4B5C"
+face = "#FFD6BA"
+iris = "#51787C"
+skin = "#FFD6BA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03032030"  # Phil A. Minion
-moves = [
-  { move = 0x0A3F27B7, level = 1 },                         # Foul Offence 3
-  { move = 0x06D2AC29, level = 10 },                        # Diabolical Cut
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x0D368F6B, level = 50 },                        # Heaven's Time
-]
+
+[edit.moves]
+who00600 = 1  # Foul Offence 3
+whd00540 = 10  # Diabolical Cut
+who00670 = 22  # Pyrokinetic
+who00200 = 50  # Heaven's Time
 
 [[edit.cards]]
-id = 0x78550ED2  # DF/MF · fire
+id = "c03032030"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Capanga fiel[C]\\nRemate [CPASSIVE01]+8%[C] para c
 description.ja = "[CPASSIVE01]忠実な手下[C]\\n[CPASSIVE01]チーム・ガルシルド[C]の味方全員のキック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]忠实爪牙[C]\\n所有[CPASSIVE01]贾尔席多队[C]的队友的踢力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]忠實爪牙[C]\\n所有[CPASSIVE01]賈爾席多隊[C]的隊友的踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032030"
+head = "_face/03_IE3/c03032030/c03032030.g4tx"
+hair = "#902C44"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038690"  # Reyes Cabedo
-moves = [
-  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0x025FD09B, level = 31 },                        # Volcano Cut
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-]
+id = "reyes_cabedo"  # Reyes Cabedo
+
+[edit.moves]
+whs00570 = 17  # Heel Kick
+whd00690 = 30  # Zigzag Flame
+whd00340 = 31  # Volcano Cut
+who00170 = 38  # Mole Fake
 
 [[edit.cards]]
-id = 0xE98A7A8E  # FW/DF · mountain
+id = "c03038690"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ponta da montanha[C]\\nPoder de [CPASSIVE01]remate
 description.ja = "[CPASSIVE01]山の切っ先[C]\\n山属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之锋芒[C]\\n所有山属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之鋒芒[C]\\n所有山屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038690"
+head = "_face/03_IE3/c03038690/c03038690.g4tx"
+hair = "#E1D3B8"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

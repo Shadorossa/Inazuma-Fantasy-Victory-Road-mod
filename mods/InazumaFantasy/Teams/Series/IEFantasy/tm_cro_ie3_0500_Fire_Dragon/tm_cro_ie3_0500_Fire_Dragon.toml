@@ -1,0 +1,23 @@
+type = "VRFW.Team"
+schema = 3
+# The Fire Dragons field Byron Love of the Fire Dragons (Characters/Series/IE3/c90000146_Byron_Love/character.toml, his base card) in
+# Byron Love's slot. Only the card changes: the row keeps its shirt number, captaincy, level offset and rarity step, its
+# own id follows the card and the member plays the card's own learn list (loadout 0). One file for the game's two rows
+# of the team: tm_cro_ie3_0500 is the Fire Dragons themselves, tm_cro_ie3_0520 their difficulty 10 row (the same
+# team_config row apart from the id: name, crest, formation and kit).
+
+[[edit]]
+id = "tm_cro_ie3_0500"  # Fire Dragons
+[[edit.member]]
+slot = 8
+patch = true
+player = "byron_love_idol"
+loadout = 0
+
+[[edit]]
+id = "tm_cro_ie3_0520"  # Fire Dragons (difficulty 10 row)
+[[edit.member]]
+slot = 8
+patch = true
+player = "byron_love_idol"
+loadout = 0

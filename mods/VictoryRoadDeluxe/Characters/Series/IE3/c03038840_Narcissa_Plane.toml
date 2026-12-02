@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038840"  # Narcissa Plane
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x087999EE, level = 22 },                        # Heel Drop
-  { move = 0xB633C4E1, level = 37 },                        # Photon Crash
-  { move = 0x61FB16FD, level = 53 },                        # Divine Arrows
-]
+id = "narcissa_plane"  # Narcissa Plane
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+who00500 = 22  # Heel Drop
+whd00290 = 37  # Photon Crash
+whs00310 = 53  # Divine Arrows
 
 [[edit.cards]]
-id = 0x56BA29C9  # DF/MF · fire
+id = "c03038840"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 194, technique = 185, pressure = 223, physical = 213, intelligence = 254, agility = 205, freedom = 317 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Presságio da brasa[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]熾火の予兆[C]\\n各ハーフの最後の3分の1：\\n火属性の味方全員のプレッシャー[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之预兆[C]\\n每个半场的最后三分之一：所有火属性的队友的压迫[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之預兆[C]\\n每個半場的最後三分之一：所有火屬性的隊友的壓迫[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038840"
+head = "_face/03_IE3/c03038840/c03038840.g4tx"
+hair = "#962D24"
+face = "#FFE1B1"
+iris = "#53AFAE"
+skin = "#FFE1B1"

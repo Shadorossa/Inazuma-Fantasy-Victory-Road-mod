@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036000"  # Otto Sheveme
-moves = [
-  { move = 0x7D6E9A87, level = 10 },                        # The Wall
-  { move = 0xE196F1D1, level = 26 },                        # Burning Bomb
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0xC324C788, level = 38 },                        # Blast Mine
-]
+id = "otto_sheveme"  # Otto Sheveme
+
+[edit.moves]
+whd00010 = 10  # The Wall
+who01160 = 26  # Burning Bomb
+whd00170 = 30  # Bamboo Pattern
+who00780 = 38  # Blast Mine
 
 [[edit.cards]]
-id = 0x8E22E5E1  # MF/DF · mountain
+id = "c06036000"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da montanha[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之节拍[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之節拍[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036000"
+head = "_face/06_GO3/c06036000/c06036000.g4tx"
+hair = "#B48374"
+face = "#9EA1A8"
+iris = ""
+skin = "#9EA1A8"

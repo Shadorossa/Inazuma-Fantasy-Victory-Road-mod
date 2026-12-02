@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032090"  # Damien Crawford
-moves = [
-  { move = 0x06D2AC29, level = 1 },                         # Diabolical Cut
-  { move = 0xB27F13ED, level = 20 },                        # Death Zone
-  { move = 0x58E8FC83, level = 45 },                        # Rolling Hell
-  { move = 0xD9477198, level = 65 },                        # Emperor Penguin X
-]
+id = "damien_crawford"  # Damien Crawford
+
+[edit.moves]
+whd00540 = 1  # Diabolical Cut
+whs00080 = 20  # Death Zone
+who00060 = 45  # Rolling Hell
+whs01310 = 65  # Emperor Penguin X
 
 [[edit.cards]]
-id = 0x82BAE658  # MF/FW · wind
+id = "c03032090"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 232, technique = 220, pressure = 184, physical = 184, intelligence = 200, agility = 201, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Zona da morte[C]\\nCom um aliado de [CPASSIVE01]Te
 description.ja = "[CPASSIVE01]デスゾーン[C]\\n[CPASSIVE01]チーム・ガルシルド[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]死亡地带[C]\\n场上有[CPASSIVE01]贾尔席多队[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]死亡地帶[C]\\n場上有[CPASSIVE01]賈爾席多隊[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032090"
+head = "_face/03_IE3/c03032090/c03032090.g4tx"
+hair = "#902941"
+face = "#B47543"
+iris = "#000000"
+skin = "#B47641"

@@ -228,9 +228,9 @@ function Manager:substitution(view)
   end
   local best, best_fit = nil, -math.huge
   for _, m in ipairs(view.squad) do
-    -- a keeper only for a keeper, and a keeper never for an outfield player
+    -- a keeper only for a keeper, and a keeper never for an outfield player; a player resting after going off waits
     local keeper_for_keeper = (m.own_role == KEEPER_ROLE) == (worst.role == KEEPER_ROLE)
-    if not m.on_pitch and not m.subbed_off and keeper_for_keeper then
+    if not m.on_pitch and not m.subbed_off and not m.resting and keeper_for_keeper then
       local fit = self:fit(m, worst.role)
       if fit > best_fit then
         best, best_fit = m, fit

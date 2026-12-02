@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039200"  # Judy Scarriot
-moves = [
-  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
-  { move = 0xD3A09353, level = 16 },                        # Hoopsie-Daisy
-  { move = 0xAAD10DF7, level = 37 },                        # Mermaid Smash
-  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
-]
+id = "judy_scarriot"  # Judy Scarriot
+
+[edit.moves]
+whs01460 = 1  # Zephyr Shot
+who01140 = 16  # Hoopsie-Daisy
+whs02450 = 37  # Mermaid Smash
+whs00730 = 38  # Butterfly Trance
 
 [[edit.cards]]
-id = 0xD5C521D9  # FW/MF · mountain
+id = "c06039200"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 219, technique = 230, pressure = 197, physical = 198, intelligence = 184, agility = 216, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Flecha de sereia[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]セイレーンの矢[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大2人）"
 description.zh_hans = "[CPASSIVE01]海妖之箭[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]海妖之箭[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039200"
+head = "_face/06_GO3/c06039200/c06039200.g4tx"
+hair = "#9B6160"
+face = "#FFE1B2"
+iris = "#D9AF8B"
+skin = "#FFE1B1"

@@ -1,5 +1,6 @@
 type = "VRFW.Image"
 schema = 1
+atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
 
 # The half-width cell plates of VRFW.team_dock.half_rows (docs/framework/team-dock.md), cut from the retail row plate.
 # The left cell is the row's first 306 pixels plus its right end, the right cell its left end plus the row from pixel 345.
@@ -379,107 +380,79 @@ canvas = [392, 72]
 ops = [{ op = "paste", image = "ol_right_a", at = [0, 0] }, { op = "paste", image = "ol_right_b", at = [148, 0] }]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
 id = "team01_02_base_off"
 size = [392, 224]
 
-[[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
-id = "team01_02_base_on"
-size = [392, 224]
-
-[[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
-id = "team01_02_base_ok"
-size = [392, 224]
-
-[[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
-id = "team01_02_base_ol"
-size = [392, 224]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_left_off"
-texture = "team01_02_base_off"
-x = 0
 y = 76
 size = [392, 72]
 recipe = "off_left"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_right_off"
-texture = "team01_02_base_off"
-x = 0
 y = 152
 size = [392, 72]
 recipe = "off_right"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture]]
+id = "team01_02_base_on"
+size = [392, 224]
+
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_left_on"
-texture = "team01_02_base_on"
-x = 0
 y = 76
 size = [392, 72]
 recipe = "on_left"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_right_on"
-texture = "team01_02_base_on"
-x = 0
 y = 152
 size = [392, 72]
 recipe = "on_right"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture]]
+id = "team01_02_base_ok"
+size = [392, 224]
+
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_left_ok"
-texture = "team01_02_base_ok"
-x = 0
 y = 76
 size = [392, 72]
 recipe = "ok_left"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_right_ok"
-texture = "team01_02_base_ok"
-x = 0
 y = 152
 size = [392, 72]
 recipe = "ok_right"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture]]
+id = "team01_02_base_ol"
+size = [392, 224]
+
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_left_ol"
-texture = "team01_02_base_ol"
-x = 0
 y = 76
 size = [392, 72]
 recipe = "ol_left"
 nine_slice = [144, 148, 0, 72]
 design_size = [392, 72]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team01/team01_02/team01_02.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "half_row_cell_right_ol"
-texture = "team01_02_base_ol"
-x = 0
 y = 152
 size = [392, 72]
 recipe = "ol_right"

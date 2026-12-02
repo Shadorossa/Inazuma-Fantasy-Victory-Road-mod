@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001310"  # Sail Bluesea
-moves = [
-  { move = 0x2EBA803A, level = 1 },                         # Dirt Ball
-  { move = 0x592A96B4, level = 1 },                         # Afterimage
-  { move = 0x1A868BED, level = 10 },                        # Clone Defence
-  { move = 0x37A1B17B, level = 55 },                        # Fire Rooster
-]
+id = "sail_bluesea"  # Sail Bluesea
+
+[edit.moves]
+whs00360 = 1  # Dirt Ball
+who00160 = 1  # Afterimage
+whd00250 = 10  # Clone Defence
+whs00370 = 55  # Fire Rooster
 
 [[edit.cards]]
-id = 0x8AAF161E  # FW/DF · fire
+id = "c01001310"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 300, control = 263, technique = 243, pressure = 176, physical = 155, intelligence = 213, agility = 188, freedom = 351 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Névoa do mestre[C]\\nPor cada colega «Ilusionist
 description.ja = "[CPASSIVE01]師匠の霧[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のリキャスト時間[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]师父之雾[C]\\n场上每有1名「幻术师」的队友：对方全队冷却时间[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]師父之霧[C]\\n場上每有1名「幻術師」的隊友：對方全隊冷卻時間[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001310"
+head = "_face/01_IE1/c01001310/c01001310.g4tx"
+hair = "#B37E6E"
+face = "#FFE1B2"
+iris = "#A72F0A"
+skin = "#FFE1B2"

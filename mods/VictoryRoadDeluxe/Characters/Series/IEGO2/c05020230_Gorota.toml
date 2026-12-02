@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020230"  # Gorota
-moves = [
-  { move = 0x141046AB, level = 1 },                         # Overnight Fortress
-  { move = 0x6B1CF436, level = 20 },                        # Bewildered
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0xF5638A87, level = 51 },                        # Elemental Destroyer
-]
+id = "gorota"  # Gorota
+
+[edit.moves]
+whd01080 = 1  # Overnight Fortress
+who00140 = 20  # Bewildered
+who00170 = 30  # Mole Fake
+whs01720 = 51  # Elemental Destroyer
 
 [[edit.cards]]
-id = 0x8F680EBD  # DF/MF · fire
+id = "c05020230"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cidadela de uma noite[C]\\nNo seu meio-campo: pode
 description.ja = "[CPASSIVE01]一夜の城塞[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]一夜城塞[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]一夜城塞[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020230"
+head = "_face/05_GO2/c05020230/c05020230.g4tx"
+hair = "#303032"
+face = "#F0CFB0"
+iris = "#CCA08A"
+skin = "#F0CFB0"

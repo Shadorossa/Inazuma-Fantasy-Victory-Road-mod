@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190060"  # Hail Homestead
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "hail_homestead"  # Hail Homestead
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whd00240 = 20  # Land of Ice
+who00290 = 30  # Aurora Dribble
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x75F2E8AF  # MF/FW · forest
+id = "c11190060"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 243, technique = 247, pressure = 184, physical = 205, intelligence = 215, agility = 180, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Véu da Aurora Boreal[C]\\nPor cada colega de Flor
 description.ja = "[CPASSIVE01]オーロラのヴェール[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]极光之幕[C]\\n场上每有1名林属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]極光之幕[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190060"
+head = "_face/11_VICTORY/c11190060/c11190060.g4tx"
+hair = "#91A4C5"
+face = "#FECBB8"
+iris = "#4B5959"
+skin = "#FDCBB8"

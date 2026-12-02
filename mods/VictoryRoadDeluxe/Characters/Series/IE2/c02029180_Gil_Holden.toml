@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029180"  # Gil Holden
-moves = [
-  { move = 0x18C035B4, level = 16 },                        # Ghost Pull
-  { move = 0x6B1CF436, level = 27 },                        # Bewildered
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0x38094535, level = 55 },                        # Sub-Terfuge
-]
+id = "gil_holden"  # Gil Holden
+
+[edit.moves]
+whd00150 = 16  # Ghost Pull
+who00140 = 27  # Bewildered
+whd00640 = 30  # Vac Attack
+who00620 = 55  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0xD675182B  # DF/GK · wind
+id = "c02029180"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 135, control = 217, technique = 223, pressure = 184, physical = 246, intelligence = 258, agility = 184, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira de nortada[C]\\nQuando um adversário �
 description.ja = "[CPASSIVE01]北風の塹壕[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]北风战壕[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]北風戰壕[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029180"
+head = "_face/02_IE2/c02029180/c02029180.g4tx"
+hair = "#59B1D1"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

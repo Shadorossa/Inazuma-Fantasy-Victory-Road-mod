@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004160"  # John Corder
-moves = [
-  { move = 0x518BCA26, level = 7 },                         # Fire Tornado
-  { move = 0x011AAF4B, level = 23 },                        # Gyro Head
-  { move = 0x3EC287DE, level = 33 },                        # Bubble Gum
-  { move = 0x63BDA8A4, level = 46 },                        # Inazuma Drop
-]
+id = "john_corder"  # John Corder
+
+[edit.moves]
+whs00030 = 7  # Fire Tornado
+whs00550 = 23  # Gyro Head
+who00320 = 33  # Bubble Gum
+whs00010 = 46  # Inazuma Drop
 
 [[edit.cards]]
-id = 0xF1B4A485  # FW/MF · fire
+id = "c01004160"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto ardente[C]\\nAo ganhar um duelo: custo de
 description.ja = "[CPASSIVE01]燃える本能[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炽热本能[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]熾熱本能[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004160"
+head = "_face/01_IE1/c01004160/c01004160.g4tx"
+hair = "#605168"
+face = "#E7AE6B"
+iris = "#608F89"
+skin = "#E7AE6B"

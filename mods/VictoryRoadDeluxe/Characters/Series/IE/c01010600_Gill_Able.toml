@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010600"  # Gill Able
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xBFCC20E7, level = 15 },                        # Wood Chopper
-  { move = 0xA7157B91, level = 18 },                        # Power Shield
-  { move = 0xF309624E, level = 55 },                        # Dual Smash
-]
+id = "gill_able"  # Gill Able
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00130 = 15  # Wood Chopper
+whk00020 = 18  # Power Shield
+whk00340 = 55  # Dual Smash
 
 [[edit.cards]]
-id = 0x10A3AB61  # GK/DF · fire
+id = "c01010600"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo firme de fogo[C]\\nSe estiver a perder:\\nt
 description.ja = "[CPASSIVE01]炎の揺るぎない盾[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]火之坚定盾牌[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]火之堅定盾牌[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010600"
+head = "_face/01_IE1/c01010600/c01010600.g4tx"
+hair = "#B37E6E"
+face = "#C79153"
+iris = "#000000"
+skin = "#C89150"

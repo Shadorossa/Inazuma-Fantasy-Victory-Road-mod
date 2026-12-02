@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140500"  # Julie Page
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0xA9E3374B, level = 20 },                        # Cyclone Sprint
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-  { move = 0x768AB9C5, level = 38 },                        # Frosticle
-]
+id = "julie_page"  # Julie Page
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whd00780 = 20  # Cyclone Sprint
+who00590 = 38  # Air Ride
+who00750 = 38  # Frosticle
 
 [[edit.cards]]
-id = 0xDDF34973  # FW/MF · wind
+id = "c11140500"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 246, technique = 209, pressure = 170, physical = 211, intelligence = 177, agility = 182, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Crista da onda[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]波の頂[C]\\n各ハーフの最後の3分の1：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]浪尖[C]\\n每个半场的最后三分之一：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]浪尖[C]\\n每個半場的最後三分之一：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140500"
+head = "_face/11_VICTORY/c11140500/c11140500.g4tx"
+hair = "#CFAD85"
+face = "#FECBB8"
+iris = "#6F8DCF"
+skin = "#FECBB8"

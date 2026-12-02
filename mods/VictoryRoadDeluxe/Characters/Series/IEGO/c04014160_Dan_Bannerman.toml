@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014160"  # Dan Bannerman
-moves = [
-  { move = 0x12E67CC1, level = 5 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x0BFD4D80, level = 24 },                        # Grand Slam
-  { move = 0xB8A509A7, level = 45 },                        # Asterocks
-]
+id = "dan_bannerman"  # Dan Bannerman
+
+[edit.moves]
+who00710 = 5  # Future Eye
+whd00770 = 13  # Thief's Eye
+who00700 = 24  # Grand Slam
+whd01040 = 45  # Asterocks
 
 [[edit.cards]]
-id = 0x9EECA292  # DF/MF · wind
+id = "c04014160"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Antecipação[C]\\nPor cada adversário «Ilusioni
 description.ja = "[CPASSIVE01]先読み[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]预判[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]預判[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014160"
+head = "_face/04_GO1/c04014160/c04014160.g4tx"
+hair = "#F2EFEA"
+face = "#FECA88"
+iris = "#6B8589"
+skin = "#FFCA88"

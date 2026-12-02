@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032680"  # Pedro Moreno
-moves = [
-  { move = 0x750E6DAB, level = 1 },                         # Matador Feint
-  { move = 0x105C91A7, level = 15 },                        # Slingshot
-  { move = 0xB37CD264, level = 60 },                        # Am-Bush
-  { move = 0xC0A013E6, level = 70 },                        # Liar Shot
-]
+id = "pedro_moreno"  # Pedro Moreno
+
+[edit.moves]
+who00550 = 1  # Matador Feint
+whs01290 = 15  # Slingshot
+whd00590 = 60  # Am-Bush
+who00580 = 70  # Liar Shot
 
 [[edit.cards]]
-id = 0x9F2CABAB  # MF/DF · wind
+id = "c03032680"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 343, control = 277, technique = 292, pressure = 115, physical = 190, intelligence = 167, agility = 131, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faena sem desgaste[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]消耗しない妙技[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]毫无损耗的绝技[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]毫無損耗的絕技[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032680"
+head = "_face/03_IE3/c03032680/c03032680.g4tx"
+hair = "#7C5016"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

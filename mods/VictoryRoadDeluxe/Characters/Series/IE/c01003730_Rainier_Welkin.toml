@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003730"  # Rainier Welkin
-moves = [
-  { move = 0xBE0E4AD0, level = 15 },                        # Fireball Knuckle
-  { move = 0x8DFA4265, level = 17 },                        # Toughness Block
-  { move = 0xE9968761, level = 23 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 50 },                        # Blazing Knuckle
-]
+id = "rainier_welkin"  # Rainier Welkin
+
+[edit.moves]
+whk00030 = 15  # Fireball Knuckle
+whk00110 = 17  # Toughness Block
+whk00150 = 23  # Rocket Kobushi
+whk00210 = 50  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x159914CB  # GK/DF · fire
+id = "c01003730"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 230, technique = 234, pressure = 238, physical = 224, intelligence = 251, agility = 254, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda vigilante[C]\\nPor cada colega «Velocista�
 description.ja = "[CPASSIVE01]見張りの守り[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]戒备守卫[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]戒備守衛[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003730"
+head = "_face/01_IE1/c01003730/c01003730.g4tx"
+hair = "#54484A"
+face = "#7E5F4A"
+iris = ""
+skin = "#7E5F4A"

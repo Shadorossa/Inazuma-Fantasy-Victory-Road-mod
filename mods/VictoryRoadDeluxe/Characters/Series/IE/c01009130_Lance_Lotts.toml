@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009130"  # Lance Lotts
-moves = [
-  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
-  { move = 0xA7157B91, level = 18 },                        # Power Shield
-  { move = 0xD9E65BBA, level = 27 },                        # Aurora Curtain
-  { move = 0xF14FDC17, level = 41 },                        # Shot Pocket
-]
+id = "lance_lotts"  # Lance Lotts
+
+[edit.moves]
+whk00110 = 16  # Toughness Block
+whk00020 = 18  # Power Shield
+whk00270 = 27  # Aurora Curtain
+whk00040 = 41  # Shot Pocket
 
 [[edit.cards]]
-id = 0x7EA9881D  # GK/MF · forest
+id = "c01009130"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca paciente da floresta[C]\\nCom um colega guar
 description.ja = "[CPASSIVE01]森の忍耐の柵[C]\\n林属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]森之耐心栅栏[C]\\n场上有林属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]森之耐心柵欄[C]\\n場上有林屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009130"
+head = "_face/01_IE1/c01009130/c01009130.g4tx"
+hair = "#B97B70"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

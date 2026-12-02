@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002510"  # Pocus Sesame
 moves = [
-  { move = 0xDBFD9CFE, level = 2 },                         # Big Ball Trick
-  { move = 0x035C1112, level = 21 },                        # Gungnir
-  { move = 0x6BA49049, level = 51 },                        # Mystic Mist
-  { move = 0x568262FA, level = 57 },                        # Dark Tornado
+  { move = "who00690", level = 2 },                         # Big Ball Trick
+  { move = "whs00650", level = 21 },                        # Gungnir
+  { move = "whd00900", level = 51 },                        # Mystic Mist
+  { move = "whs00430", level = 57 },                        # Dark Tornado
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x282BEEA0, level = 1 },                         # wks00440
+  { move = "wks00440", level = 1 },                         # wks00440
 ]
 
 [[edit.cards]]
-id = 0xCEAFEAE5  # FW/MF · forest
+id = "c04002510"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 284, technique = 238, pressure = 189, physical = 116, intelligence = 230, agility = 189, freedom = 301 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Vento negro[C]\\nAo fazer um sprint:\\npoder de [C
 description.ja = "[CPASSIVE01]黒い風[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]黑风[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]黑風[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002510"
+head = "_face/04_GO1/c04002510/c04002510.g4tx"
+hair = "#699190"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

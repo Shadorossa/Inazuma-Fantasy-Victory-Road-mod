@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110040"  # Grandazzo Corsini
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0xABA58912, level = 20 },                        # Ignited Steal
-  { move = 0x91CEE43D, level = 30 },                        # Phalanx
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+id = "grandazzo_corsini"  # Grandazzo Corsini
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+whd00480 = 20  # Ignited Steal
+whd01370 = 30  # Phalanx
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x2E8684A1  # MF/DF · fire
+id = "c08110040"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Falange real[C]\\nPor cada aliado de [CPASSIVE01]G
 description.ja = "[CPASSIVE01]王家の密集陣[C]\\nピッチ上の[CPASSIVE01]ガーディアンズオブクイーン[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]皇家方阵[C]\\n场上每有1名[CPASSIVE01]女王守护者[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]皇家方陣[C]\\n場上每有1名[CPASSIVE01]女王守護者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110040"
+head = "_face/08_ORION/c08110040/c08110040.g4tx"
+hair = "#6D0923"
+face = "#BE8E68"
+iris = "#4C6158"
+skin = "#BE8E68"

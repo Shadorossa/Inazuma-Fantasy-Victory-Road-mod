@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11901010"  # Tom Dark
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xDF8CB373, level = 20 },                        # Sonic Shot
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x7DAF3139, level = 38 },                        # Emperor Penguin No. 2
-]
+id = "tom_dark"  # Tom Dark
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs01610 = 20  # Sonic Shot
+whs00020 = 30  # Twin Boost
+whs00400 = 38  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x634CF911  # MF/FW · wind
+id = "c11901010"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 254, technique = 279, pressure = 207, physical = 155, intelligence = 254, agility = 174, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra do imperador[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]皇帝の影[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]皇帝之影[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]皇帝之影[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11901010"
+head = "_face/11_VICTORY/c11901010/c11901010.g4tx"
+hair = "#7F6858"
+face = "#D19855"
+iris = "#232416"
+skin = "#D19855"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027240"  # Chester Takes
-moves = [
-  { move = 0x0F703132, level = 13 },                        # Black Magic
-  { move = 0x2CFC3E63, level = 24 },                        # Dragon Crash
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-  { move = 0xAEEA9F97, level = 46 },                        # Sigma Zone
-]
+id = "chester_takes"  # Chester Takes
+
+[edit.moves]
+who00100 = 13  # Black Magic
+whs00060 = 24  # Dragon Crash
+whs00300 = 38  # Shine Drive
+whd00380 = 46  # Sigma Zone
 
 [[edit.cards]]
-id = 0x98599E4D  # MF/FW · forest
+id = "c02027240"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 248, technique = 258, pressure = 216, physical = 171, intelligence = 248, agility = 201, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulso do banco[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]ベンチの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027240"
+head = "_face/02_IE2/c02027240/c02027240.g4tx"
+hair = "#516566"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

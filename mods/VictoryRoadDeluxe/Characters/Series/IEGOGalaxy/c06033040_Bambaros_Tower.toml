@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033040"  # Bambaros Tower
+id = "bambaros_tower"  # Bambaros Tower
 moves = [
-  { move = 0x91CEE43D, level = 12 },                        # Phalanx
-  { move = 0x414BA9BD, level = 30 },                        # Pincer Pinch
-  { move = 0x72BFA108, level = 45 },                        # Wall of Atlantis
-  { move = 0x52CEB5F6, level = 54 },                        # Iron Wall
+  { move = "whd01370", level = 12 },                        # Phalanx
+  { move = "whd00830", level = 30 },                        # Pincer Pinch
+  { move = "whd00910", level = 45 },                        # Wall of Atlantis
+  { move = "whd00620", level = 54 },                        # Iron Wall
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8E020DE8, level = 20 },                        # wsd000330
+  { move = "wsd000330", level = 20 },                        # wsd000330
 ]
 
 [[edit.cards]]
-id = 0xDD90D0D7  # DF/MF · mountain
+id = "c06033040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cadeado tático[C]\\nTensão ganha [CPASSIVE01]-5%
 description.ja = "[CPASSIVE01]戦術ロック[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]战术枷锁[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]戰術枷鎖[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033040"
+head = "_face/06_GO3/c06033040/c06033040.g4tx"
+hair = "#9292AA"
+face = "#DAC6A8"
+iris = "#6E5B6D"
+skin = "#DAC6A8"

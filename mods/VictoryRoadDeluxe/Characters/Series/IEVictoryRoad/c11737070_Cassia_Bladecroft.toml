@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737070"  # Cassia Bladecroft
-moves = [
-  { move = 0x5405771D, level = 1 },                         # Supreme Spin
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "cassia_bladecroft"  # Cassia Bladecroft
+
+[edit.moves]
+whd00320 = 1  # Supreme Spin
+who01000 = 20  # Plasma Cut
+who01010 = 30  # Swallow Counter
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x6DD71AEB  # MF/GK · fire
+id = "c11737070"  # MF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ficha de Dados[C]\\nPor cada colega de Fogo em cam
 description.ja = "[CPASSIVE01]データシート[C]\\nピッチ上の火属性の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]数据表[C]\\n场上每有1名火属性的队友：对方全队技术[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]數據表[C]\\n場上每有1名火屬性的隊友：對方全隊技術[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737070"
+head = "_face/11_VICTORY/c11737070/c11737070.g4tx"
+hair = "#757470"
+face = "#C38C77"
+iris = "#95B7DC"
+skin = "#C38C77"

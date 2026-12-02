@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Sentido defensivo»: the carrier runs faster while he stands in the zone the rival shoots from, before his own goal
+# (the game's zone test), to set up walls and defend the shot.
+[[add]]
+id = "talent_block_sense_speed"
+on = "match:move_speed"
+when = { carries = ["VictoryRoadDeluxe.block_sense"], shot_zone = "defending" }
+do = { speed_mult = "${config.talents.block_sense.speed_mult}" }

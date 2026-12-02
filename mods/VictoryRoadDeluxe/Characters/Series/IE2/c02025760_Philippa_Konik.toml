@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025760"  # Philippa Konik
-moves = [
-  { move = 0x0CF4E55C, level = 17 },                        # Double Touch
-  { move = 0x27D9B69F, level = 25 },                        # Prima Donna
-  { move = 0xC19E2AEE, level = 36 },                        # Pegasus Shot
-  { move = 0xD8851BAF, level = 57 },                        # Unicorn Boost
-]
+id = "philippa_konik"  # Philippa Konik
+
+[edit.moves]
+who00300 = 17  # Double Touch
+who00330 = 25  # Prima Donna
+whs01200 = 36  # Pegasus Shot
+whs01210 = 57  # Unicorn Boost
 
 [[edit.cards]]
-id = 0x06ADF6AF  # MF/FW · forest
+id = "c02025760"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ponte verde[C]\\nQuando um colega «Fera» tem a b
 description.ja = "[CPASSIVE01]緑の橋[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]绿色之桥[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]綠色之橋[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025760"
+head = "_face/02_IE2/c02025760/c02025760.g4tx"
+hair = "#643B3F"
+face = "#F8C89A"
+iris = "#C97419"
+skin = "#F8C89A"

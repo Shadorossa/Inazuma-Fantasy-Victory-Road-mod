@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030080"  # Chase Winthrop
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x4EA586F0, level = 20 },                        # Grand Glow
-  { move = 0x3C843987, level = 30 },                        # Flurry Dash
-  { move = 0xB3BD79DA, level = 38 },                        # Patriot Shot
-]
+id = "chase_winthrop"  # Chase Winthrop
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who10050 = 20  # Grand Glow
+who00020 = 30  # Flurry Dash
+whs00180 = 38  # Patriot Shot
 
 [[edit.cards]]
-id = 0x6A9D0E25  # MF/DF · forest
+id = "c11030080"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cruzamento de flechas[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]交差する矢[C]\\n[CPASSIVE01]北陽学園[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]交错之箭[C]\\n所有[CPASSIVE01]北阳学园[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]交錯之箭[C]\\n所有[CPASSIVE01]北陽學園[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030080"
+head = "_face/11_VICTORY/c11030080/c11030080.g4tx"
+hair = "#56557A"
+face = "#FDC0A1"
+iris = "#000000"
+skin = "#FCC0A1"

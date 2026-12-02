@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010080"  # Pat Shinko
-moves = [
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x261BDCA8, level = 28 },                        # Moonsault
-  { move = 0x4031A7F5, level = 36 },                        # Mole Fake
-  { move = 0x17A96A44, level = 48 },                        # Clone Faker
-]
+id = "pat_shinko"  # Pat Shinko
+
+[edit.moves]
+whd00030 = 8  # Coil Turn
+who00230 = 28  # Moonsault
+who00170 = 36  # Mole Fake
+who00010 = 48  # Clone Faker
 
 [[edit.cards]]
-id = 0xDCF75DDB  # DF/MF · fire
+id = "c01010080"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca áspera[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]荒々しい柵[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]粗粝栅栏[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]粗糲柵欄[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010080"
+head = "_face/01_IE1/c01010080/c01010080.g4tx"
+hair = "#CB7029"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

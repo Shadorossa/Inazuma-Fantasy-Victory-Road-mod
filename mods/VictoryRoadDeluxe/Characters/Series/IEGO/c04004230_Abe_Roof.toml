@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004230"  # Abe Roof
-moves = [
-  { move = 0x737DCB3F, level = 23 },                        # Pancake Defence
-  { move = 0x4A17EE80, level = 24 },                        # Hunter's Net
-  { move = 0xD9BB22A7, level = 59 },                        # Air Ride
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-]
+id = "abe_roof"  # Abe Roof
+
+[edit.moves]
+whd00810 = 23  # Pancake Defence
+whd00730 = 24  # Hunter's Net
+who00590 = 59  # Air Ride
+who00020 = 62  # Flurry Dash
 
 [[edit.cards]]
-id = 0xDCBDC13E  # DF/MF · forest
+id = "c04004230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Carrinho furacão[C]\\nAo ganhar um duelo: pressã
 description.ja = "[CPASSIVE01]ハリケーンタックル[C]\\nデュエル勝利時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]飓风铲断[C]\\n赢得对决时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]颶風鏟斷[C]\\n贏得對決時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004230"
+head = "_face/04_GO1/c04004230/c04004230.g4tx"
+hair = "#434040"
+face = "#F8C89A"
+iris = "#656766"
+skin = "#F8C89A"

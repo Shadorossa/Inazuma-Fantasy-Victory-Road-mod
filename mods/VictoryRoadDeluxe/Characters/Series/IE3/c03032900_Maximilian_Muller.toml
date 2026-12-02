@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032900"  # Maximilian Müller
-moves = [
-  { move = 0x38094535, level = 1 },                         # Sub-Terfuge
-  { move = 0x568262FA, level = 1 },                         # Dark Tornado
-  { move = 0x19C3F43D, level = 20 },                        # Eternal Blizzard
-  { move = 0xA6763B84, level = 34 },                        # Gladius Arch
-]
+id = "maximilian_m_ller"  # Maximilian Müller
+
+[edit.moves]
+who00620 = 1  # Sub-Terfuge
+whs00430 = 1  # Dark Tornado
+whs00440 = 20  # Eternal Blizzard
+whs01040 = 34  # Gladius Arch
 
 [[edit.cards]]
-id = 0x5CA9669E  # FW/MF · wind
+id = "c03032900"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Tornado sombrio[C]\\nNo meio-campo adversário:\\n
 description.ja = "[CPASSIVE01]ダークトルネード[C]\\n敵陣：\\n[CR]ダークトルネード[C]と[CR]バックトルネード[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]黑暗龙卷[C]\\n在对方半场：[CR]暗影龙卷风[C]和[CR]逆向龙卷风[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]黑暗龍捲[C]\\n在對方半場：[CR]暗影龍捲風[C]和[CR]逆向龍捲風[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032900"
+head = "_face/03_IE3/c03032900/c03032900.g4tx"
+hair = "#836134"
+face = "#FABC71"
+iris = "#029E97"
+skin = "#FABC6F"

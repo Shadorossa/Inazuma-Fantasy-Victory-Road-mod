@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011670"  # Marcus Maan
-moves = [
-  { move = 0x322F0C40, level = 3 },                         # Spider Web
-  { move = 0xAF150D21, level = 12 },                        # Swallow Counter
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0x7C1494CF, level = 48 },                        # Tornado Tunnel
-]
+id = "marcus_maan"  # Marcus Maan
+
+[edit.moves]
+whd00060 = 3  # Spider Web
+who01010 = 12  # Swallow Counter
+whs01520 = 19  # Headbanger
+who00950 = 48  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xB5667564  # MF/DF · forest
+id = "c04011670"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu de Floresta[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]林のヴェール[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之面纱[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之面紗[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011670"
+head = "_face/04_GO1/c04011670/c04011670.g4tx"
+hair = "#353A26"
+face = "#DAC6A8"
+iris = "#80BACF"
+skin = "#DAC6A8"

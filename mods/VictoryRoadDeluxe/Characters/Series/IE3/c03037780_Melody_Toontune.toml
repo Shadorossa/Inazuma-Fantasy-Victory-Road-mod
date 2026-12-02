@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037780"  # Melody Toontune
-moves = [
-  { move = 0x33ED6677, level = 14 },                        # Doppelganger
-  { move = 0x0CF4E55C, level = 27 },                        # Double Touch
-  { move = 0x7FE98F60, level = 29 },                        # Ganymede Ray
-  { move = 0xA6763B84, level = 49 },                        # Gladius Arch
-]
+id = "melody_toontune"  # Melody Toontune
+
+[edit.moves]
+whd00160 = 14  # Doppelganger
+who00300 = 27  # Double Touch
+whs00700 = 29  # Ganymede Ray
+whs01040 = 49  # Gladius Arch
 
 [[edit.cards]]
-id = 0xA93031AE  # DF/FW · forest
+id = "c03037780"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 192, technique = 173, pressure = 189, physical = 252, intelligence = 211, agility = 173, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Drible coletivo da floresta[C]\\nPoder de [CPASSIV
 description.ja = "[CPASSIVE01]森の連携ドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之团队盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之團隊盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037780"
+head = "_face/03_IE3/c03037780/c03037780.g4tx"
+hair = "#684076"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

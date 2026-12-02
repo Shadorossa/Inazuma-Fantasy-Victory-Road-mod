@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011880"  # Buzz Cutt
-moves = [
-  { move = 0x20D01E43, level = 31 },                        # Hey Presto
-  { move = 0x6B1CF436, level = 36 },                        # Bewildered
-  { move = 0x5643C944, level = 47 },                        # Killer Slide
-  { move = 0x039DBAAC, level = 48 },                        # Land of Ice
-]
+id = "buzz_cutt"  # Buzz Cutt
+
+[edit.moves]
+who00730 = 31  # Hey Presto
+who00140 = 36  # Bewildered
+whd00020 = 47  # Killer Slide
+whd00240 = 48  # Land of Ice
 
 [[edit.cards]]
-id = 0x386044A1  # DF/MF · wind
+id = "c04011880"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 196, technique = 182, pressure = 270, physical = 159, intelligence = 298, agility = 135, freedom = 367 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011880"
+head = "_face/04_GO1/c04011880/c04011880.g4tx"
+hair = "#5A7890"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038400"  # Monarch Rome
-moves = [
-  { move = 0xB633C4E1, level = 12 },                        # Photon Crash
-  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
-  { move = 0x0D368F6B, level = 32 },                        # Heaven's Time
-  { move = 0xB27F13ED, level = 60 },                        # Death Zone
-]
+id = "monarch_rome"  # Monarch Rome
+
+[edit.moves]
+whd00290 = 12  # Photon Crash
+whd00500 = 25  # Whirlwind Force
+who00200 = 32  # Heaven's Time
+whs00080 = 60  # Death Zone
 
 [[edit.cards]]
-id = 0x3BCC15A9  # DF/MF · wind
+id = "c03038400"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 92, control = 232, technique = 257, pressure = 225, physical = 271, intelligence = 342, agility = 211, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho da brisa[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]微風の閂[C]\\n[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]微风之门闩[C]\\n[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]微風之門閂[C]\\n[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038400"
+head = "_face/03_IE3/c03038400/c03038400.g4tx"
+hair = "#9CB6AD"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

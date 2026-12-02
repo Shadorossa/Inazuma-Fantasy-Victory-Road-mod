@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002720"  # Ted Poe
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x0F703132, level = 34 },                        # Black Magic
-  { move = 0x01DB04F5, level = 51 },                        # Defence Scan
-  { move = 0x0710C61E, level = 55 },                        # Perimeter Zone
-]
+id = "ted_poe"  # Ted Poe
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+who00100 = 34  # Black Magic
+whd00140 = 51  # Defence Scan
+whd00440 = 55  # Perimeter Zone
 
 [[edit.cards]]
-id = 0xB43E42EF  # FW/MF · forest
+id = "c01002720"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 122, control = 263, technique = 266, pressure = 239, physical = 204, intelligence = 254, agility = 213, freedom = 209 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Maldição antiga[C]\\nPoder de [CR]Abraço das So
 description.ja = "[CPASSIVE01]古の呪い[C]\\nチーム全員の[CR]呪い[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]远古诅咒[C]\\n全队[CR]诅咒之影[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]遠古詛咒[C]\\n全隊[CR]詛咒之影[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002720"
+head = "_face/01_IE1/c01002720/c01002720.g4tx"
+hair = "#775F4E"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

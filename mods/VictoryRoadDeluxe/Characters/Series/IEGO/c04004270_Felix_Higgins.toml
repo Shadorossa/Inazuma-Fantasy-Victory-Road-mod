@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004270"  # Felix Higgins
-moves = [
-  { move = 0xC2E6ADBF, level = 23 },                        # Log Roll
-  { move = 0x3EC287DE, level = 30 },                        # Bubble Gum
-  { move = 0x3297683F, level = 60 },                        # Warp Step
-  { move = 0x19BA3BFC, level = 61 },                        # Dance on Air
-]
+id = "felix_higgins"  # Felix Higgins
+
+[edit.moves]
+who00680 = 23  # Log Roll
+who00320 = 30  # Bubble Gum
+who00820 = 60  # Warp Step
+who00810 = 61  # Dance on Air
 
 [[edit.cards]]
-id = 0xB8D1043A  # MF/DF · forest
+id = "c04004270"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 135, control = 278, technique = 190, pressure = 219, physical = 200, intelligence = 269, agility = 154, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro coletivo[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]みんなの壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体之墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體之牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004270"
+head = "_face/04_GO1/c04004270/c04004270.g4tx"
+hair = "#EBEDE2"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

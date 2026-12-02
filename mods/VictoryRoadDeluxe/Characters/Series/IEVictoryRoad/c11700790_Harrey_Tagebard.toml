@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700790"  # Harrey Tagebard
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0x232D05EC, level = 20 },                        # Tiger Drive
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x016DEA27, level = 38 },                        # Accelerator Gears
-]
+id = "harrey_tagebard"  # Harrey Tagebard
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+whs00960 = 20  # Tiger Drive
+who00840 = 30  # Rising Dragon
+whs02090 = 38  # Accelerator Gears
 
 [[edit.cards]]
-id = 0x2C6C6389  # FW/MF · mountain
+id = "c11700790"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Prémio gordo[C]\\nAo marcar: tensão da sua equip
 description.ja = "[CPASSIVE01]大当たり[C]\\nゴール時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]头奖[C]\\n进球时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]頭獎[C]\\n進球時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700790"
+head = "_face/11_VICTORY/c11700790/c11700790.g4tx"
+hair = "#6981A3"
+face = "#E7B39D"
+iris = "#000000"
+skin = "#E7B39D"

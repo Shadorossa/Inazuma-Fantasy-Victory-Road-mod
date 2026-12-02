@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038020"  # Leo Maine
-moves = [
-  { move = 0x7DAF3139, level = 7 },                         # Emperor Penguin No. 2
-  { move = 0x2296A01A, level = 10 },                        # Southern Cross
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x6730D416, level = 65 },                        # Emperor Penguin No. 1
-]
+id = "leo_maine"  # Leo Maine
+
+[edit.moves]
+whs00400 = 7  # Emperor Penguin No. 2
+who00430 = 10  # Southern Cross
+who00250 = 13  # Deceptor Dribble
+whs00610 = 65  # Emperor Penguin No. 1
 
 [[edit.cards]]
-id = 0x0EF3DFF7  # FW/MF · forest
+id = "c03038020"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Culminação das folhas caídas[C]\\nQuando um col
 description.ja = "[CPASSIVE01]落ち葉のクライマックス[C]\\n「キャノン」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]落叶之巅峰[C]\\n「重炮手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]落葉之巔峰[C]\\n「重砲手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038020"
+head = "_face/03_IE3/c03038020/c03038020.g4tx"
+hair = "#D7B551"
+face = "#B37640"
+iris = "#898000"
+skin = "#B37640"

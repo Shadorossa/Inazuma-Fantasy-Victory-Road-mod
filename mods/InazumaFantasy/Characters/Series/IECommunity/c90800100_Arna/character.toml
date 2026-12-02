@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Arna: defender of the Community tab (how-to: docs/guides/community-character.md), made by a supporter in the
@@ -8,71 +8,55 @@ language = "en"
 # supporter asked.
 [[add]]
 id = "arna"
-base = "c01000220"  # template: Peter Drent (defender of Joseph King's team)
+template = "c01000220"  # template: Peter Drent (defender of Joseph King's team)
 order = 309
 gender = "male"
-name.ja = "Arna"
-name.en = "Arna"
-name.zh_hans = "Arna"
-name.zh_hant = "Arna"
-name.es = "Arna"
-name.fr = "Arna"
-name.de = "Arna"
-name.it = "Arna"
-name.pt = "Arna"
-short.ja = "Arna"
-short.en = "Arna"
-short.zh_hans = "Arna"
-short.zh_hant = "Arna"
-short.es = "Arna"
-short.fr = "Arna"
-short.de = "Arna"
-short.it = "Arna"
-short.pt = "Arna"
+name = { all = "Arna" }
+short = { all = "Arna" }
 upper = "ARNA"
-description.ja = "Inazuma Fantasyの\nコミュニティの選手。"
-description.en = "A player of the\nInazuma Fantasy community."
-description.es = "Un jugador de la comunidad\nde Inazuma Fantasy."
-description.fr = "Un joueur de la communauté\nd'Inazuma Fantasy."
-description.de = "Ein Spieler der\nInazuma-Fantasy-Community."
-description.it = "Un giocatore della comunità\ndi Inazuma Fantasy."
-description.pt = "Um jogador da comunidade\nde Inazuma Fantasy."
-description.zh_hans = "Inazuma Fantasy\n社区的球员。"
-description.zh_hant = "Inazuma Fantasy\n社群的球員。"
+description = { all = """
+A player of the
+Inazuma Fantasy community.""", es = """
+Un jugador de la comunidad
+de Inazuma Fantasy.""", fr = """
+Un joueur de la communauté
+d'Inazuma Fantasy.""", de = """
+Ein Spieler der
+Inazuma-Fantasy-Community.""", it = """
+Un giocatore della comunità
+di Inazuma Fantasy.""", pt = """
+Um jogador da comunidade
+de Inazuma Fantasy.""", ja = """
+Inazuma Fantasyの
+コミュニティの選手。""", zh_hans = """
+Inazuma Fantasy
+社区的球员。""", zh_hant = """
+Inazuma Fantasy
+社群的球員。""" }
+team = 0
 
 [add.base_row]
-id = 0xD41308D4  # crc32("c90800100")
-name = "c90800100"
-name_text = 0x41F3E259  # crc32("c90800100_name")
-short_name_text = 0x74E30C5B  # crc32("c90800100_short")
-upper_name_text = 0x95944365  # crc32("c90800100_upper")
-description_text = 0x535237D0  # crc32("c90800100_description")
-model = 0x2C5EEE20
-  # album only: not on any team, so the template's belong teams are cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x5AA01EAF  # crc32("evt_belong_team_community"): the bank's Community tab
+team_3 = "evt_belong_team_community"  # crc32("evt_belong_team_community"): the bank's Community tab
 
 # His look is the supporter's avatar recipe, baked like the game's own editor-made characters: the body type of the
 # code, a head model with the face texture baked from the code and the hair as extra meshes
 # (Characters/Series/IECommunity/c90800100_Arna/Model, Characters/Series/IECommunity/c90800100_Arna/Models/h908001001, Characters/Series/IECommunity/c90800100_Arna/Models/h908001002, Characters/Series/IECommunity/c90800100_Arna/c90800100_Arna.looks.toml; scratch avatar baker, docs/guides/community-character.md).
 [add.new_model]
-id = 0x2C5EEE20  # crc32("c90800100_model")
 from = "c01000220"
 avatar_code = "DxcB Aw!= x9HG FRhd $#pD cqD? 98tY fR<+ LAwi rn#n ERHh GxWp WGf? <Xx7 Bjx5 SNpD wi5X h?MD rp45 ?"
 [add.new_model.cells]
-body = 0x00095CCB  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
+body = "body_male"  # body_male (skeleton c000101): the retail twin of the code's body type edit_body_male, as the game's own editor-made characters (the edit_ rigs belong to the avatar editor's composite)
 head_mesh_path = "_face/20_EDIT/c90800100/c90800100.g4md"  # face51_nose01
 head_texture_path = "_face/20_EDIT/c90800100/c90800100.g4tx"
-skin_color = 0xFBDED3FF  # the code's skin colour (3, 10, 63)
-exmesh_1 = 0xFA561185  # crc32("h908001001"): hairF034
-exmesh_2 = 0x635F403F  # crc32("h908001002"): hairB015
+skin_color = "#FBDED3"  # the code's skin colour (3, 10, 63)
+exmesh_1 = "h908001001"  # crc32("h908001001"): hairF034
+exmesh_2 = "h908001002"  # crc32("h908001002"): hairB015
 exmesh_3 = 0  # two hair models
 facial_motion = 0  # the baked head has no face joints (as the game's editor-made characters' rows)
 
 [[add.cards]]
-id = 0x09C4048C  # crc32("c90800100_card")
-from = 0x18FC488F  # template: Peter Drent's card
+from = "c01000220"  # template: Peter Drent's card
 order = 309
 position = "df"
 element = "wind"
@@ -88,3 +72,63 @@ moves = [
     { move = 0x00000000, level = 0 },                     # (empty, slot 8)
     { move = "wkd02040", level = 20 },                    # slot 9, the aura slot: Titan Wall Warborg (its move Fortress of Despair, whd10050)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Arna: Titan's Wall — each duel he wins, his team's tension +10 (built like Finn's Shining Saves)
+[[add.embed.add]]
+id = "c90800100_titans_wall"
+blocks = ["arna_when_duel_won_by_self", "arna_tension_10", "arna_card_c90800100"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.arna"
+passive = "c90800100_titans_wall"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Arna: Titan's Wall
+[[add.embed.VRFW.Trigger]]
+id = "arna_when_duel_won_by_self"
+on = "match:duel_won"
+by = "self"
+
+[[add.embed.VRFW.Tension]]
+id = "arna_tension_10"
+units = 10
+team = "carrier"
+
+[[add.embed.VRFW.GamePassive]]
+id = "arna_card_c90800100"
+passive = "own_c90800100"
+unlock = "always"
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90800100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Titan's Wall[C]\nOn each duel he wins:\nteam tension [CPASSIVE01]+10[C]"
+description.es = "[CPASSIVE01]Muro de titán[C]\nCon cada duelo que gana:\ntensión del equipo [CPASSIVE01]+10[C]"
+description.fr = "[CPASSIVE01]Mur du titan[C]\nÀ chaque duel qu'il gagne :\ntension de l'équipe [CPASSIVE01]+10[C]"
+description.de = "[CPASSIVE01]Titanenmauer[C]\nBei jedem Duell, das er gewinnt:\nSpannung des Teams [CPASSIVE01]+10[C]"
+description.it = "[CPASSIVE01]Muro del titano[C]\nA ogni duello che vince:\ntensione della squadra [CPASSIVE01]+10[C]"
+description.pt = "[CPASSIVE01]Muralha do titã[C]\nA cada duelo que vence:\ntensão da equipa [CPASSIVE01]+10[C]"
+description.ja = "[CPASSIVE01]巨人の壁[C]\n自分がデュエルに勝つたび：\n自チームのテンション[CPASSIVE01]+10[C]"
+description.zh_hans = "[CPASSIVE01]巨人之墙[C]\n自己每次赢得对决：\n己方的气势[CPASSIVE01]+10[C]"
+description.zh_hant = "[CPASSIVE01]巨人之牆[C]\n自己每次贏得對決：\n己方的氣勢[CPASSIVE01]+10[C]"

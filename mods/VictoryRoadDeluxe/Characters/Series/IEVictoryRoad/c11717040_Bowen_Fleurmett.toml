@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11717040"  # Bowen Fleurmett
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "bowen_fleurmett"  # Bowen Fleurmett
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whd00840 = 30  # Spatial Portal
+who00850 = 38  # Athena's Anthem
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x3C3A1A48  # MF/DF · forest
+id = "c11717040"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olhar de Matador[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]闘牛士の眼光[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]斗牛士的目光[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鬥牛士的目光[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11717040"
+head = "_face/11_VICTORY/c11717040/c11717040.g4tx"
+hair = "#D2673D"
+face = "#F2C5A6"
+iris = "#5B5351"
+skin = "#F2C5A6"

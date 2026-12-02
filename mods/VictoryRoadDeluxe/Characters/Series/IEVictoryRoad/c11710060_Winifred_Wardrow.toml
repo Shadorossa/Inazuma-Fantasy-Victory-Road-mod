@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710060"  # Winifred Wardrow
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "winifred_wardrow"  # Winifred Wardrow
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+whd00060 = 30  # Spider Web
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x93DB4073  # MF/DF · forest
+id = "c11710060"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Papel Duplo[C]\\nPor cada jogador «Ilusionista» 
 description.ja = "[CPASSIVE01]二つの役[C]\\nピッチ上の「トリックスター」の選手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]一人分饰两角[C]\\n场上每有1名「幻术师」的球员：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]一人分飾兩角[C]\\n場上每有1名「幻術師」的球員：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710060"
+head = "_face/11_VICTORY/c11710060/c11710060.g4tx"
+hair = "#F8D09C"
+face = "#FEE0D6"
+iris = "#543610"
+skin = "#FEE0D6"

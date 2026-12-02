@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709080"  # Bernadine Banquet
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "bernadine_banquet"  # Bernadine Banquet
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whs01290 = 20  # Slingshot
+whs00960 = 30  # Tiger Drive
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x4D300BC7  # FW/DF · mountain
+id = "c11709080"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Montanha em marcha[C]\\nCom um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]動く山[C]\\n[CPASSIVE01]ラグビー部[C]の味方がピッチにいる間：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]移动的山[C]\\n场上有[CPASSIVE01]橄榄球社[C]的队友时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]移動的山[C]\\n場上有[CPASSIVE01]橄欖球社[C]的隊友時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709080"
+head = "_face/11_VICTORY/c11709080/c11709080.g4tx"
+hair = "#A2786A"
+face = "#F4D0C4"
+iris = "#CFA199"
+skin = "#F4D0C4"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700040"  # Raymond Galak
-moves = [
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "raymond_galak"  # Raymond Galak
+
+[edit.moves]
+whd00600 = 20  # Gravestone
+whd00620 = 30  # Iron Wall
+who01030 = 38  # Sword of the King
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x9C8D0B41  # DF/MF · mountain
+id = "c11700040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Gravidade zero[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]無重力[C]\\nピッチ上の[CPASSIVE01]宇宙研究会[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]零重力[C]\\n场上每有1名[CPASSIVE01]宇宙研究会[C]的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]零重力[C]\\n場上每有1名[CPASSIVE01]宇宙研究會[C]的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700040"
+head = "_face/11_VICTORY/c11700040/c11700040.g4tx"
+hair = "#183242"
+face = "#FECBB8"
+iris = "#75A2F9"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007040"  # Adam Hesive
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0xB37CD264, level = 45 },                        # Am-Bush
-]
+id = "adam_hesive"  # Adam Hesive
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+whd00150 = 13  # Ghost Pull
+whd00060 = 30  # Spider Web
+whd00590 = 45  # Am-Bush
 
 [[edit.cards]]
-id = 0xD0F503DE  # DF/GK · fire
+id = "c01007040"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rocha dura[C]\\nPor cada colega da sua saga em cam
 description.ja = "[CPASSIVE01]硬い岩[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚硬岩石[C]\\n场上每有1名同系列的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅硬岩石[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007040"
+head = "_face/01_IE1/c01007040/c01007040.g4tx"
+hair = "#CBCA92"
+face = "#EECE9B"
+iris = "#000000"
+skin = "#EECE9B"

@@ -1,15 +1,9 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090140"  # Kevin Dragonfly
 birthday = { month = 5, day = 24 }
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0x0597D3F9, level = 20 },                        # Dragon Tornado
-  { move = 0x5F989B9E, level = 30 },                        # Wyvern Crash
-  { move = 0x10D90D59, level = 38 },                        # Wyvern Blizzard
-]
 VRFW.MoveGrades = [
   { Move = 0x2CFC3E63, Grade = 1 },                         # Dragon Crash
   { Move = 0x5F989B9E, Grade = 1 },                         # Wyvern Crash
@@ -17,8 +11,14 @@ VRFW.MoveGrades = [
 celebrations = ["VictoryRoadDeluxe.cross_someoka"]
 celebration_auto = "VictoryRoadDeluxe.cross_someoka"
 
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+whs00350 = 20  # Dragon Tornado
+whs00830 = 30  # Wyvern Crash
+whs00840 = 38  # Wyvern Blizzard
+
 [[edit.cards]]
-id = 0x2220061B  # FW/MF · forest
+id = "c07090140"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, freedom = 284 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Dragão de gelo[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]氷の竜[C]\\n[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]冰龙[C]\\n[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]冰龍[C]\\n[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090140"
+head = "_face/01_IE1/c01000110/c01000110.g4tx"
+hair = "#C1706C"
+face = "#C9966B"
+iris = "#0F0901"
+skin = "#C9966B"

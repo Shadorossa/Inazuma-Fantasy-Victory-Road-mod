@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036390"  # Hedwig Hodge
-moves = [
-  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
-  { move = 0xC2BBD4A2, level = 16 },                        # Wild Claw
-  { move = 0xECD991E4, level = 25 },                        # The Stinger
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-]
+id = "hedwig_hodge"  # Hedwig Hodge
+
+[edit.moves]
+whk00310 = 13  # Drill Smasher
+whk00160 = 16  # Wild Claw
+whk00650 = 25  # The Stinger
+whk00230 = 38  # Infinite Wall
 
 [[edit.cards]]
-id = 0x0F9ECF56  # GK/DF · mountain
+id = "c03036390"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 200, technique = 185, pressure = 209, physical = 244, intelligence = 203, agility = 265, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira da montanha[C]\\nPoder das supertécnic
 description.ja = "[CPASSIVE01]山の塹壕[C]\\n[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]山岳战壕[C]\\n[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]山嶽戰壕[C]\\n[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036390"
+head = "_face/03_IE3/c03036390/c03036390.g4tx"
+hair = "#893030"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

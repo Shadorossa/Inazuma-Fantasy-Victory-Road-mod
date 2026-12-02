@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090090"  # Joaquine Downtown
 birthday = { month = 12, day = 2 }
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0x2C3D95DD, level = 20 },                        # Sleeping Dust
-  { move = 0xAC6D8A70, level = 30 },                        # Rainbow Arc
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-]
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+whd00470 = 20  # Sleeping Dust
+whs00490 = 30  # Rainbow Arc
+who00290 = 38  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x964C1261  # DF/FW · fire
+id = "c07090090"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Galo de fogo[C]\\nPor cada colega de Fogo em campo
 description.ja = "[CPASSIVE01]炎の雄鶏[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰雄鸡[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰雄雞[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090090"
+head = "_face/02_IE2/c02023220/c02023220.g4tx"
+hair = "#E1DAD5"
+face = "#F4D4C6"
+iris = "#646B73"
+skin = "#F4D4C6"

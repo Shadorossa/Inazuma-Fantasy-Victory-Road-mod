@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190040"  # Anastasia Mingler
-moves = [
-  { move = 0x19C3F43D, level = 13 },                        # Eternal Blizzard
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x1FC99D68, level = 38 },                        # Snow Angel
-]
+id = "anastasia_mingler"  # Anastasia Mingler
+
+[edit.moves]
+whs00440 = 13  # Eternal Blizzard
+whd00240 = 20  # Land of Ice
+who00750 = 30  # Frosticle
+whd00550 = 38  # Snow Angel
 
 [[edit.cards]]
-id = 0x47C48A2D  # MF/GK · wind
+id = "c11190040"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 234, technique = 230, pressure = 208, physical = 212, intelligence = 230, agility = 184, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Sopro da Nevasca[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]吹雪の吐息[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]暴风雪的气息[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]暴風雪的氣息[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190040"
+head = "_face/11_VICTORY/c11190040/c11190040.g4tx"
+hair = "#FEECDE"
+face = "#FFDCC9"
+iris = "#292C35"
+skin = "#FFDCC9"

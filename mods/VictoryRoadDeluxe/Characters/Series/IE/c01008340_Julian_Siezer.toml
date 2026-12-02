@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008340"  # Julian Siezer
-moves = [
-  { move = 0xAB6422AC, level = 16 },                        # Phantom Shot
-  { move = 0x4F58F805, level = 20 },                        # Coil Turn
-  { move = 0x261BDCA8, level = 29 },                        # Moonsault
-  { move = 0x316A7390, level = 51 },                        # Land Dragon
-]
+id = "julian_siezer"  # Julian Siezer
+
+[edit.moves]
+whs00090 = 16  # Phantom Shot
+whd00030 = 20  # Coil Turn
+who00230 = 29  # Moonsault
+whs00670 = 51  # Land Dragon
 
 [[edit.cards]]
-id = 0x8AD0ADD1  # FW/MF · mountain
+id = "c01008340"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 232, technique = 169, pressure = 238, physical = 171, intelligence = 185, agility = 173, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Relâmpago certeiro[C]\\nCom a bola, no meio-campo
 description.ja = "[CPASSIVE01]的確な稲妻[C]\\nボール保持中、敵陣：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精确闪电[C]\\n持球时、在对方半场：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精確閃電[C]\\n持球時、在對方半場：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008340"
+head = "_face/01_IE1/c01008340/c01008340.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#7C954D"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009050"  # Steve Pinner
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xBFCC20E7, level = 29 },                        # Wood Chopper
-  { move = 0x5C38F92C, level = 32 },                        # Mistral
-  { move = 0xECD991E4, level = 54 },                        # The Stinger
-]
+id = "steve_pinner"  # Steve Pinner
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00130 = 29  # Wood Chopper
+whk00180 = 32  # Mistral
+whk00650 = 54  # The Stinger
 
 [[edit.cards]]
-id = 0x293145AC  # GK/MF · forest
+id = "c01009050"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca sólida da floresta[C]\\nPor cada colega «M
 description.ja = "[CPASSIVE01]森の堅固な柵[C]\\nピッチ上の「壁」の味方1人につき：\\n獲得テンション[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之坚实栅栏[C]\\n场上每有1名「铁壁」的队友：获得的气势[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之堅實柵欄[C]\\n場上每有1名「鐵壁」的隊友：獲得的氣勢[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009050"
+head = "_face/01_IE1/c01009050/c01009050.g4tx"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = "#3E5158"
+skin = "#E7B06F"

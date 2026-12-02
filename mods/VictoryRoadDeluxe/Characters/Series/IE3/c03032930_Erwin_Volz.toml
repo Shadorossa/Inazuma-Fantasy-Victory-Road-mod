@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032930"  # Erwin Völz
-moves = [
-  { move = 0x8C990270, level = 1 },                         # Gunshot
-  { move = 0xDCF43422, level = 23 },                        # Aurora Dribble
-  { move = 0x66F2BE21, level = 50 },                        # Leaping Thunder
-  { move = 0xBF6D0AC5, level = 61 },                        # Emperor Penguin No. 3
-]
+id = "erwin_v_lz"  # Erwin Völz
+
+[edit.moves]
+whs01170 = 1  # Gunshot
+who00290 = 23  # Aurora Dribble
+whs00710 = 50  # Leaping Thunder
+whs01050 = 61  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x7784355D  # FW/MF · mountain
+id = "c03032930"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinguim do Reno[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]ラインのペンギン[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]莱茵企鹅[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]萊茵企鵝[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032930"
+head = "_face/03_IE3/c03032930/c03032930.g4tx"
+hair = "#B5B184"
+face = "#ECB990"
+iris = "#A2462B"
+skin = "#ECB990"

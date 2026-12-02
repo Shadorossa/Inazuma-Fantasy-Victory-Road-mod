@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026120"  # Marcy Laise
-moves = [
-  { move = 0x695A4A6F, level = 16 },                        # Magic
-  { move = 0x4C1D87D5, level = 16 },                        # Bed of Roses
-  { move = 0x6DD736DD, level = 28 },                        # Ribbon Shower
-  { move = 0x54C4DCA3, level = 53 },                        # Butterfly Trance
-]
+id = "marcy_laise"  # Marcy Laise
 VRFW.MoveGrades = [
   { Move = 0x4C1D87D5, Grade = 1 },                         # Bed of Roses
 ]
 
+[edit.moves]
+who00240 = 16  # Magic
+whs00620 = 16  # Bed of Roses
+who00440 = 28  # Ribbon Shower
+whs00730 = 53  # Butterfly Trance
+
 [[edit.cards]]
-id = 0x74F9E0F7  # MF/DF · forest
+id = "c02026120"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Fio de raiz[C]\\nQuando um colega «Fera» tem a b
 description.ja = "[CPASSIVE01]根の糸[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]树根之丝[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]樹根之絲[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026120"
+head = "_face/02_IE2/c02026120/c02026120.g4tx"
+hair = "#E07B45"
+face = "#FECA88"
+iris = "#00551E"
+skin = "#FFCA88"

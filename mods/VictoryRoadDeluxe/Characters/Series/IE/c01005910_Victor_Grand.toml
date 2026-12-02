@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005910"  # Victor Grand
-moves = [
-  { move = 0x33ED6677, level = 10 },                        # Doppelganger
-  { move = 0x695A4A6F, level = 19 },                        # Magic
-  { move = 0xB5B7108F, level = 27 },                        # Shadow Stitch
-  { move = 0x5B6C28ED, level = 40 },                        # Invisible Fake
-]
+id = "victor_grand"  # Victor Grand
+
+[edit.moves]
+whd00160 = 10  # Doppelganger
+who00240 = 19  # Magic
+whd00090 = 27  # Shadow Stitch
+who00260 = 40  # Invisible Fake
 
 [[edit.cards]]
-id = 0x085A049F  # DF/MF · forest
+id = "c01005910"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 209, technique = 209, pressure = 194, physical = 221, intelligence = 252, agility = 169, freedom = 367 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira robusta[C]\\nPor cada colega «Goleador
 description.ja = "[CPASSIVE01]屈強な塹壕[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]强韧战壕[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]強韌戰壕[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005910"
+head = "_face/01_IE1/c01005910/c01005910.g4tx"
+hair = "#645631"
+face = "#D8CBB8"
+iris = "#7E6F84"
+skin = "#D8CBB8"

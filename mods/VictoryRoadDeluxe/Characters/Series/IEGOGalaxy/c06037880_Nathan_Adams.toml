@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037880"  # Nathan Adams
-moves = [
-  { move = 0x15138722, level = 1 },                         # Will-o'-the-Wisp Shot
-  { move = 0x3EC287DE, level = 15 },                        # Bubble Gum
-  { move = 0x00AF8010, level = 38 },                        # Splitting Hares
-  { move = 0x518BCA26, level = 38 },                        # Fire Tornado
-]
+id = "nathan_adams"  # Nathan Adams
+
+[edit.moves]
+whs01590 = 1  # Will-o'-the-Wisp Shot
+who00320 = 15  # Bubble Gum
+whs02190 = 38  # Splitting Hares
+whs00030 = 38  # Fire Tornado
 
 [[edit.cards]]
-id = 0xF0545934  # MF/FW · mountain
+id = "c06037880"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mudança de ritmo[C]\\nQuando um colega faz um spr
 description.ja = "[CPASSIVE01]緩急の切り替え[C]\\n味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]变速[C]\\n队友冲刺时：敏捷[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]變速[C]\\n隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037880"
+head = "_face/06_GO3/c06037880/c06037880.g4tx"
+hair = "#6E3E27"
+face = "#FDC298"
+iris = "#38332F"
+skin = "#FDC298"

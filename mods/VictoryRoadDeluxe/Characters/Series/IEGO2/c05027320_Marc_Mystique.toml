@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027320"  # Marc Mystique
-moves = [
-  { move = 0xF14FDC17, level = 8 },                         # Shot Pocket
-  { move = 0xF400CA92, level = 13 },                        # Anchors Aweigh
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "marc_mystique"  # Marc Mystique
+
+[edit.moves]
+whk00040 = 8  # Shot Pocket
+whk00740 = 13  # Anchors Aweigh
+whk00790 = 30  # Crystal Barrier
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x0A666D72  # GK/DF · wind
+id = "c05027320"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 105, control = 255, technique = 146, pressure = 173, physical = 177, intelligence = 200, agility = 230, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Raízes compartilhadas de muralha[C]\\nPor cada co
 description.ja = "[CPASSIVE01]壁の共通の根[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]铁壁的共同之根[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鐵壁的共同之根[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027320"
+head = "_face/05_GO2/c05027320/c05027320.g4tx"
+hair = "#A06749"
+face = "#F1B67C"
+iris = "#88B4A5"
+skin = "#F1B67C"

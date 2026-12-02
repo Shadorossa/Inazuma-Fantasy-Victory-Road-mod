@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001660"  # Toby Damian
-moves = [
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0x4CDC2C6B, level = 48 },                        # Shooting Star
-  { move = 0x5049A011, level = 56 },                        # Spinning Shot
-]
+
+[edit.moves]
+who00230 = 1  # Moonsault
+whs00320 = 1  # Back Tornado
+whd00230 = 48  # Shooting Star
+whs00130 = 56  # Spinning Shot
 
 [[edit.cards]]
-id = 0xC3254232  # MF/FW · wind
+id = "c01001660"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 250, technique = 251, pressure = 200, physical = 184, intelligence = 231, agility = 186, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto de lebre[C]\\nPor cada adversário «Velocis
 description.ja = "[CPASSIVE01]野ウサギの跳躍[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野兔跳[C]\\n场上每有1名「速度型」的对手：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]野兔跳[C]\\n場上每有1名「速度型」的對手：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001660"
+head = "_face/01_IE1/c01001660/c01001660.g4tx"
+hair = "#484830"
+face = "#CE9754"
+iris = "#060503"
+skin = "#CE9754"

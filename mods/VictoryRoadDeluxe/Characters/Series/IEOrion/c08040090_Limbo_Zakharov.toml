@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040090"  # Limbo Zakharov
-moves = [
-  { move = 0x56FBAD3B, level = 13 },                        # Seal Matrix
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x7CACF0B0, level = 30 },                        # Horn Train
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "limbo_zakharov"  # Limbo Zakharov
+
+[edit.moves]
+who00860 = 13  # Seal Matrix
+whd00850 = 20  # Jumbo Sandwich
+whd00110 = 30  # Horn Train
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x9894A639  # MF/FW · forest
+id = "c08040090"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 230, technique = 227, pressure = 173, physical = 162, intelligence = 189, agility = 181, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Limbo[C]\\nPor cada adversário «Goleador» em ca
 description.ja = "[CPASSIVE01]リンボー[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]林波舞[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]林波舞[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040090"
+head = "_face/08_ORION/c08040090/c08040090.g4tx"
+hair = "#724A90"
+face = "#E4A77B"
+iris = "#E3D346"
+skin = "#E4A77B"

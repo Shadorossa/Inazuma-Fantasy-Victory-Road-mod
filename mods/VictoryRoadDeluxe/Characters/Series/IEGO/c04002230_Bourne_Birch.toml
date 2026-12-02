@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002230"  # Bourne Birch
-moves = [
-  { move = 0x414BA9BD, level = 1 },                         # Pincer Pinch
-  { move = 0x660EED1E, level = 20 },                        # Low Scythe Slice
-  { move = 0x6ADE9E01, level = 32 },                        # Illusory Ball
-  { move = 0x7D6E9A87, level = 63 },                        # The Wall
-]
+id = "bourne_birch"  # Bourne Birch
+
+[edit.moves]
+whd00830 = 1  # Pincer Pinch
+who01190 = 20  # Low Scythe Slice
+who00040 = 32  # Illusory Ball
+whd00010 = 63  # The Wall
 
 [[edit.cards]]
-id = 0xF9D69EE2  # DF/MF · forest
+id = "c04002230"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Seiva dura[C]\\nPoder de [CPASSIVE01]bloqueio[C] [
 description.ja = "[CPASSIVE01]硬い樹液[C]\\nDFの[CPASSIVE01]木戸川清修中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]坚韧树液[C]\\n所有后卫的[CPASSIVE01]木户川清修[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]堅韌樹液[C]\\n所有後衛的[CPASSIVE01]木戶川清修[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002230"
+head = "_face/04_GO1/c04002230/c04002230.g4tx"
+hair = "#4B5D1F"
+face = "#F1B67B"
+iris = "#322A26"
+skin = "#F1B67B"

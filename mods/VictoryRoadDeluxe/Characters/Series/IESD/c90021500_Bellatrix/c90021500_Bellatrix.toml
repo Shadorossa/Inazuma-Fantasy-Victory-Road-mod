@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Isabelle Trick (Bellatrix, 八神 玲名, c02021500) in the café-waitress look of her SD figure 490188700, as a card of her
@@ -14,46 +14,42 @@ language = "en"
 # * face icon: Face/c90021500_l.g4tx, her retail icon with the beret drawn on it.
 [[add]]
 id = "isabelle_trick_cafe"  # Isabelle Trick (café)
-base = "c02021500"  # template: Bellatrix
+template = "c02021500"  # template: Bellatrix
 order = 120
+team = 0
 
 [add.base_row]
-id = 0xFD351660  # crc32("c90021500")
-name = "c90021500"
-team_1 = 0
 team_2 = 0
-team_3 = 0xDA6593C5  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
+team_3 = "sd_belong_team"  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
 
 [add.new_model]
-id = 0xC0101B2D  # crc32("c90021500_model")
-from = 0xECC27A23  # Bellatrix's model (head _face/02_IE2/c02021500, body c000101)
+from = "c02021500"  # Bellatrix's model (head _face/02_IE2/c02021500, body c000101)
 order = 120
 [add.new_model.cells]
 head_mesh_path = "_face/91_VRD/c90021500/c90021500.g4md"  # her head with the beret / hat (Characters/Series/IESD/c90021500_Bellatrix/Model)
-clothes = 0x934C52D5  # crc32("victoryroaddeluxe_ucafe_waitress_bellatrix"): the café outfit
-shoes = 0x23710085  # crc32("victoryroaddeluxe_scafe_waitress_bellatrix"): its brown loafers
+clothes = "victoryroaddeluxe_ucafe_waitress_bellatrix"  # crc32("victoryroaddeluxe_ucafe_waitress_bellatrix"): the café outfit
+shoes = "victoryroaddeluxe_scafe_waitress_bellatrix"  # crc32("victoryroaddeluxe_scafe_waitress_bellatrix"): its brown loafers
 
 [[add.cards]]
-id = 0x24C32F4D  # crc32("c90021500_card")
-from = 0x567A9D31  # Bellatrix's first card
+from = "c02021500_3"  # Bellatrix's first card
 order = 120
 title = 0  # no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
 element = "wind"
 position = "mf"
 sub_position = "fw"
-moves = [
-    { move = 0x7C6D5B0E, level = 1 },                     # Astro Break
-    { move = 0x3B8D915B, level = 1 },                     # Meteor Shower
-    { move = 0x4683AADF, level = 35 },                    # Space Penguin
-    { move = 0xC66BD10D, level = 55 },                    # Zigzag Spark
-  ]
+
+[add.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
 
 # Isabelle Trick (café): Bellatrix's own VRD stats and passive Space Penguin (the same person, as the Chronicle copies)
 [[edit]]
 id = "VictoryRoadDeluxe.isabelle_trick_cafe"
 
 [[edit.cards]]
-id = 0x24C32F4D
+id = "c90021500_card"
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 257, technique = 293, pressure = 190, physical = 182, intelligence = 258, agility = 169, freedom = 230 }  # copy of Bellatrix's (c02021500, Characters/Roster/inazuma_eleven_2.toml)

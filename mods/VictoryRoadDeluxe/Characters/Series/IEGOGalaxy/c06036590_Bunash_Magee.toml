@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036590"  # Bunash Magee
-moves = [
-  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
-  { move = 0x79E3E635, level = 16 },                        # Racing Flame
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0x0C08B663, level = 36 },                        # Doom Dive Drive
-]
+id = "bunash_magee"  # Bunash Magee
+
+[edit.moves]
+who00700 = 1  # Grand Slam
+whd00610 = 16  # Racing Flame
+who00800 = 30  # Ball Lightning
+whs01580 = 36  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0x592B9C43  # DF/MF · fire
+id = "c06036590"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の城壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之城墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之城牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036590"
+head = "_face/06_GO3/c06036590/c06036590.g4tx"
+hair = "#474D3F"
+face = "#F6E5CB"
+iris = ""
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190510"  # Adovis Albleicher
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "adovis_albleicher"  # Adovis Albleicher
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00730 = 20  # Hunter's Net
+whd00900 = 30  # Mystic Mist
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x3C78BC83  # DF/MF · forest
+id = "c11190510"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bruma que Fecha o Caminho[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]行く手を阻む霧[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]挡路的迷雾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]擋路的迷霧[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190510"
+head = "_face/11_VICTORY/c11190510/c11190510.g4tx"
+hair = "#6A79A2"
+face = "#FEDACA"
+iris = "#78B0D1"
+skin = "#FFDACA"

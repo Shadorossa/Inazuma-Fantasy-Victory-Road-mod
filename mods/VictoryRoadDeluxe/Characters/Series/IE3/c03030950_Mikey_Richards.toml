@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030950"  # Mikey Richards
-moves = [
-  { move = 0x21127474, level = 1 },                         # Ultra Moon
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0xB5B7108F, level = 45 },                        # Shadow Stitch
-  { move = 0x4BD584B7, level = 74 },                        # Power Charge
-]
+id = "mikey_richards"  # Mikey Richards
+
+[edit.moves]
+who00630 = 1  # Ultra Moon
+whd00670 = 30  # Stone Prison
+whd00090 = 45  # Shadow Stitch
+whd00630 = 74  # Power Charge
 
 [[edit.cards]]
-id = 0x8BD75A50  # MF/DF · forest
+id = "c03030950"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Luva branca, butim de todos[C]\\nQuando a sua equi
 description.ja = "[CPASSIVE01]白い手袋、皆の戦利品[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]白手套，众人战利品[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]白手套，眾人戰利品[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030950"
+head = "_face/03_IE3/c03030950/c03030950.g4tx"
+hair = "#BEA968"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

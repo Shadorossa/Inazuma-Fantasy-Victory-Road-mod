@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021910"  # Ough Cee
 moves = [
-  { move = 0xE35B59DB, level = 13 },                        # Twin Sun Smash
-  { move = 0x8A52C09B, level = 21 },                        # Doomsword Slash
-  { move = 0x98E76F75, level = 36 },                        # Rapid Fire
-  { move = 0x0B011EBF, level = 53 },                        # Fireball Screw
+  { move = "whs02120", level = 13 },                        # Twin Sun Smash
+  { move = "whs01470", level = 21 },                        # Doomsword Slash
+  { move = "whs02470", level = 36 },                        # Rapid Fire
+  { move = "whs01180", level = 53 },                        # Fireball Screw
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 20 },                        # wks00720
+  { move = "wks00720", level = 20 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x09B7E4BB  # FW/MF · fire
+id = "c05021910"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 274, technique = 208, pressure = 153, physical = 163, intelligence = 203, agility = 186, freedom = 355 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chute de ancinho[C]\\nPoder das supertécnicas [CP
 description.ja = "[CPASSIVE01]熊手シュート[C]\\n[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]耙式射门[C]\\n[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]耙式射門[C]\\n[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021910"
+head = "_face/05_GO2/c05021910/c05021910.g4tx"
+hair = "#C0A4A0"
+face = "#F6E5CB"
+iris = "#7F2C00"
+skin = "#F6E5CB"

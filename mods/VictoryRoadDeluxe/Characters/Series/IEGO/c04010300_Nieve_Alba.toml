@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010300"  # Nieve Alba
-moves = [
-  { move = 0xD3A09353, level = 21 },                        # Hoopsie-Daisy
-  { move = 0x39CB2F02, level = 30 },                        # Dragster
-  { move = 0x87BC8A8C, level = 44 },                        # Hydro Flow
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-]
+id = "nieve_alba"  # Nieve Alba
+
+[edit.moves]
+who01140 = 21  # Hoopsie-Daisy
+who00720 = 30  # Dragster
+who01220 = 44  # Hydro Flow
+who00020 = 62  # Flurry Dash
 
 [[edit.cards]]
-id = 0x4450462D  # MF/DF · wind
+id = "c04010300"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo relâmpago[C]\\nAo ganhar um duelo: tensão 
 description.ja = "[CPASSIVE01]稲妻の奪取[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]闪电抢断[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]閃電搶斷[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010300"
+head = "_face/04_GO1/c04010300/c04010300.g4tx"
+hair = "#AFBEC1"
+face = "#F7E5CB"
+iris = "#854555"
+skin = "#F7E5CB"

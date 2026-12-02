@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022860"  # Tzeikh
 moves = [
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0x24E5068E, level = 19 },                        # Fractal Repeller
-  { move = 0x4FE09C7A, level = 33 },                        # Acrobatic Keep
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
+  { move = "who01070", level = 13 },                        # Decoy Deploy
+  { move = "whd00970", level = 19 },                        # Fractal Repeller
+  { move = "who00870", level = 33 },                        # Acrobatic Keep
+  { move = "whd00200", level = 38 },                        # Mega Quake
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x701BD75F, level = 43 },                        # wko00070
+  { move = "wko00070", level = 43 },                        # wko00070
 ]
 
 [[edit.cards]]
-id = 0x5581B7A5  # MF/DF · mountain
+id = "c05022860"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Repulsor na hora certa[C]\\nTempo de recarga [CPAS
 description.ja = "[CPASSIVE01]間一髪のリパルサー[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]及时斥力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]及時斥力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022860"
+head = "_face/05_GO2/c05022860/c05022860.g4tx"
+hair = "#92A1C7"
+face = "#FFE1B1"
+iris = "#D72C14"
+skin = "#FFE1B1"

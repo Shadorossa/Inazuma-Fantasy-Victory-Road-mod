@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005390"  # Homer Pidgeon
-moves = [
-  { move = 0xDF70E04C, level = 10 },                        # Rodeo Clown
-  { move = 0x70417B2E, level = 33 },                        # Deceptor Dribble
-  { move = 0x574008CD, level = 40 },                        # Kung Fu Fighting
-  { move = 0x0800562F, level = 50 },                        # Cross Fire
-]
+id = "homer_pidgeon"  # Homer Pidgeon
+
+[edit.moves]
+who00090 = 10  # Rodeo Clown
+who00250 = 33  # Deceptor Dribble
+whs00530 = 40  # Kung Fu Fighting
+whs00950 = 50  # Cross Fire
 
 [[edit.cards]]
-id = 0xCD140B41  # DF/MF · fire
+id = "c01005390"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Abrigo hermético[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]密閉の護り[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]严密庇护[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]嚴密庇護[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005390"
+head = "_face/01_IE1/c01005390/c01005390.g4tx"
+hair = "#589864"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E0AB6E"

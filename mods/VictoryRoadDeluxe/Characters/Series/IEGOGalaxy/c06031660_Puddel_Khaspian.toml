@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031660"  # Puddel Khaspian
-moves = [
-  { move = 0x87BC8A8C, level = 4 },                         # Hydro Flow
-  { move = 0xFD49C046, level = 17 },                        # Bubble Trouble
-  { move = 0x6DD736DD, level = 31 },                        # Ribbon Shower
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "puddel_khaspian"  # Puddel Khaspian
+
+[edit.moves]
+who01220 = 4  # Hydro Flow
+whs02530 = 17  # Bubble Trouble
+who00440 = 31  # Ribbon Shower
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x4122066C  # MF/FW · forest
+id = "c06031660"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bolha de fita[C]\\nAo ganhar com uma supertécnica
 description.ja = "[CPASSIVE01]リボンのしゃぼん玉[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]彩带泡泡[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]彩帶泡泡[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031660"
+head = "_face/06_GO3/c06031660/c06031660.g4tx"
+hair = "#6CAEAA"
+face = "#B7DCE5"
+iris = "#AF1521"
+skin = "#B7DCE5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007910"  # Ben Curd
-moves = [
-  { move = 0x5049A011, level = 10 },                        # Spinning Shot
-  { move = 0x7CACF0B0, level = 11 },                        # Horn Train
-  { move = 0x41F3CDC2, level = 23 },                        # Scorching Tackle
-  { move = 0x7BA5586C, level = 55 },                        # Mad Express
-]
+id = "ben_curd"  # Ben Curd
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+whd00110 = 11  # Horn Train
+who00070 = 23  # Scorching Tackle
+whd00510 = 55  # Mad Express
 
 [[edit.cards]]
-id = 0xA253CC14  # DF/MF · fire
+id = "c01007910"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça áspera[C]\\nSe estiver a perder:\\npoder
 description.ja = "[CPASSIVE01]荒々しい鎧[C]\\nビハインド中：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]粗粝铠甲[C]\\n落后时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]粗糲鎧甲[C]\\n落後時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007910"
+head = "_face/01_IE1/c01007910/c01007910.g4tx"
+hair = "#645633"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

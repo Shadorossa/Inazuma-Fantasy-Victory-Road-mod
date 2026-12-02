@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026970"  # Liana Moonicorn
-moves = [
-  { move = 0x5739C70C, level = 7 },                         # Guided Collide
-  { move = 0xDCC9CCA3, level = 23 },                        # Tesla Coil
-  { move = 0xF94FAAA7, level = 30 },                        # Decoy Deploy
-  { move = 0x7C6D5B0E, level = 49 },                        # Astro Break
-]
+id = "liana_moonicorn"  # Liana Moonicorn
+
+[edit.moves]
+who00960 = 7  # Guided Collide
+whd01000 = 23  # Tesla Coil
+who01070 = 30  # Decoy Deploy
+whs00500 = 49  # Astro Break
 
 [[edit.cards]]
-id = 0xC23A7B84  # MF/DF · forest
+id = "c05026970"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estandarte do cérebro[C]\\nPoder de [CPASSIVE01]d
 description.ja = "[CPASSIVE01]頭脳の旗印[C]\\n「頭脳派」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]智将的旗帜[C]\\n所有「智将」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]智將的旗幟[C]\\n所有「智將」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026970"
+head = "_face/05_GO2/c05026970/c05026970.g4tx"
+hair = "#EEE9A5"
+face = "#F6E5CB"
+iris = "#7D8288"
+skin = "#F6E5CB"

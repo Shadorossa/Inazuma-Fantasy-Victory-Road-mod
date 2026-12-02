@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011060"  # Des Eving
-moves = [
-  { move = 0xF88DC090, level = 16 },                        # Z Slash
-  { move = 0xED7B7A4F, level = 18 },                        # Defence Equation
-  { move = 0x660EED1E, level = 25 },                        # Low Scythe Slice
-  { move = 0x0F4DC9B3, level = 33 },                        # Logicstical Sync
-]
+id = "des_eving"  # Des Eving
+
+[edit.moves]
+who01170 = 16  # Z Slash
+whd01220 = 18  # Defence Equation
+who01190 = 25  # Low Scythe Slice
+whd01390 = 33  # Logicstical Sync
 
 [[edit.cards]]
-id = 0xA8F03897  # MF/DF · forest
+id = "c04011060"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 279, technique = 281, pressure = 161, physical = 192, intelligence = 213, agility = 169, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011060"
+head = "_face/04_GO1/c04011060/c04011060.g4tx"
+hair = "#D0D2C0"
+face = "#F7E5CB"
+iris = "#D1AA6D"
+skin = "#F6E5CB"

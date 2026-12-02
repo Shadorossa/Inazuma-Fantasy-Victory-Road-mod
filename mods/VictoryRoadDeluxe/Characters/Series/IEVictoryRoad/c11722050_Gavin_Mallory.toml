@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722050"  # Gavin Mallory
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "gavin_mallory"  # Gavin Mallory
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whs00430 = 20  # Dark Tornado
+whs01690 = 38  # Dark Energy Star
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x555FA1EB  # FW/MF · forest
+id = "c11722050"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sprint final coletivo[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]みんなでラストスパート[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体冲刺[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體衝刺[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722050"
+head = "_face/11_VICTORY/c11722050/c11722050.g4tx"
+hair = "#4A466B"
+face = "#FDC0A1"
+iris = "#292862"
+skin = "#FCC0A1"

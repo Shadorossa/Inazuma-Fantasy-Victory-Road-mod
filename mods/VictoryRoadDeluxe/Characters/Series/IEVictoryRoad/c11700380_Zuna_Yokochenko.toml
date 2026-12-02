@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700380"  # Zuna Yokochenko
-moves = [
-  { move = 0xC324C788, level = 13 },                        # Blast Mine
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
-  { move = 0xC8760A18, level = 38 },                        # Falling Planet
-]
+id = "zuna_yokochenko"  # Zuna Yokochenko
+
+[edit.moves]
+who00780 = 13  # Blast Mine
+whs01290 = 20  # Slingshot
+whs01140 = 30  # Paladin Strike
+whs02110 = 38  # Falling Planet
 
 [[edit.cards]]
-id = 0x327EFA14  # FW/MF · mountain
+id = "c11700380"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Mina sob a areia[C]\\nCom um aliado defesa de [CPA
 description.ja = "[CPASSIVE01]砂の下の地雷[C]\\nDFの[CPASSIVE01]相撲部[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]沙下地雷[C]\\n场上有后卫的[CPASSIVE01]相扑社[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]沙下地雷[C]\\n場上有後衛的[CPASSIVE01]相撲社[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700380"
+head = "_face/11_VICTORY/c11700380/c11700380.g4tx"
+hair = "#71382F"
+face = "#FFDCC9"
+iris = "#3D3D47"
+skin = "#FFDCC9"

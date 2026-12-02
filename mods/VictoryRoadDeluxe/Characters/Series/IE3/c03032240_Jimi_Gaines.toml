@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032240"  # Jimi Gaines
-moves = [
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x5B6C28ED, level = 1 },                         # Invisible Fake
-  { move = 0xB7F1AED6, level = 10 },                        # Double Cyclone
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "jimi_gaines"  # Jimi Gaines
+
+[edit.moves]
+whd00090 = 1  # Shadow Stitch
+who00260 = 1  # Invisible Fake
+whd00390 = 10  # Double Cyclone
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x34904C7B  # DF/MF · forest
+id = "c03032240"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 209, technique = 228, pressure = 248, physical = 216, intelligence = 319, agility = 184, freedom = 221 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Costura de sombras[C]\\nQuando um adversário «Il
 description.ja = "[CPASSIVE01]影の縫い目[C]\\n「トリックスター」の相手がボール保持中：\\n[CR]影縫い[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]影之缝线[C]\\n「幻术师」的对手持球时：[CR]影缝[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]影之縫線[C]\\n「幻術師」的對手持球時：[CR]影子搶奪之術[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032240"
+head = "_face/03_IE3/c03032240/c03032240.g4tx"
+hair = "#1E4E6C"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

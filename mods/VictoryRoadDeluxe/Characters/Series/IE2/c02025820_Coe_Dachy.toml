@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025820"  # Coe Dachy
-moves = [
-  { move = 0xA7157B91, level = 11 },                        # Power Shield
-  { move = 0xC0FD6AFB, level = 21 },                        # Fireball Head
-  { move = 0xD9E65BBA, level = 32 },                        # Aurora Curtain
-  { move = 0x88B554E0, level = 40 },                        # Galatyn
-]
+id = "coe_dachy"  # Coe Dachy
+
+[edit.moves]
+whk00020 = 11  # Power Shield
+whk00260 = 21  # Fireball Head
+whk00270 = 32  # Aurora Curtain
+whk00610 = 40  # Galatyn
 
 [[edit.cards]]
-id = 0x699D7496  # GK/MF · wind
+id = "c02025820"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 209, technique = 201, pressure = 213, physical = 231, intelligence = 215, agility = 236, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira vaporosa[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]湯気の障壁[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]蒸汽屏障[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]蒸汽屏障[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025820"
+head = "_face/02_IE2/c02025820/c02025820.g4tx"
+hair = "#F1B67B"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

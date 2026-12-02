@@ -1,15 +1,15 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc3200"  # npc3200
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 248, technique = 251, pressure = 190, physical = 184, intelligence = 224, agility = 184, freedom = 258 }
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00010 = 20  # Clone Faker
+whs00740 = 30  # Cosmic Blast
+who00650 = 38  # Devil Ball

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702070"  # Nivea Etoile
-moves = [
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "nivea_etoile"  # Nivea Etoile
+
+[edit.moves]
+whd00750 = 20  # Whirlpool
+whd00390 = 30  # Double Cyclone
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x1DA99009  # DF/MF · wind
+id = "c11702070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torre de Lançamento[C]\\nPor cada colega defesa d
 description.ja = "[CPASSIVE01]発射の塔[C]\\nピッチ上の風属性のDFの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]发射塔[C]\\n场上每有1名风属性的后卫的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]發射塔[C]\\n場上每有1名風屬性的後衛的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702070"
+head = "_face/11_VICTORY/c11702070/c11702070.g4tx"
+hair = "#BEBDBB"
+face = "#FEDACA"
+iris = "#8C8CC2"
+skin = "#FFDACA"

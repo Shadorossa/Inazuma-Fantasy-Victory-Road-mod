@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001120"  # Apex Paradiso
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xA7157B91, level = 4 },                         # Power Shield
-  { move = 0xF14FDC17, level = 30 },                        # Shot Pocket
-  { move = 0xED1BFBD3, level = 56 },                        # Fingers of Gaia
-]
+id = "apex_paradiso"  # Apex Paradiso
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00020 = 4  # Power Shield
+whk00040 = 30  # Shot Pocket
+whk00750 = 56  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0xF03EBE14  # GK/MF · fire
+id = "c04001120"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Braçadeira de capitão[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]キャプテンマーク[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]队长袖标[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]隊長袖標[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001120"
+head = "_face/04_GO1/c04001120/c04001120.g4tx"
+hair = "#453864"
+face = "#DAC7A9"
+iris = "#AB191C"
+skin = "#DAC7A9"

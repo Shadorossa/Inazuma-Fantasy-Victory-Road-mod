@@ -1,14 +1,26 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028090_5000"
 
 [[edit.cards]]
-id = 0xC9BA1BFA
-moves = [
-    { move = 0xA9A7000B, level = 7 },                       # Bouncing Bunny
-    { move = 0x19BA3BFC, level = 13 },                      # Dance on Air
-    { move = 0xB0F8060A, level = 40 },                      # Ozone Flayer
-    { move = 0x00AF8010, level = 52 },                      # Splitting Hares
-  ]
+id = "c05028090_5000"
+
+[edit.cards.moves]
+whs01940 = 7  # Bouncing Bunny
+who00810 = 13  # Dance on Air
+whd00790 = 40  # Ozone Flayer
+whs02190 = 52  # Splitting Hares
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028090_5000"
+head = "_face/05_GO2/c05028090/c05028090.g4tx"
+hair = "#3089EF"
+face = "#C9966B"
+iris = "#2A98A9"
+skin = "#C9966B"

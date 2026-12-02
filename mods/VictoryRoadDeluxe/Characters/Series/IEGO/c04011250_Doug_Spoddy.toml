@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011250"  # Doug Spoddy
-moves = [
-  { move = 0x322F0C40, level = 18 },                        # Spider Web
-  { move = 0x6A66FA7E, level = 30 },                        # Killer Whale
-  { move = 0x6B1CF436, level = 40 },                        # Bewildered
-  { move = 0xB37CD264, level = 46 },                        # Am-Bush
-]
+id = "doug_spoddy"  # Doug Spoddy
+
+[edit.moves]
+whd00060 = 18  # Spider Web
+whd00800 = 30  # Killer Whale
+who00140 = 40  # Bewildered
+whd00590 = 46  # Am-Bush
 
 [[edit.cards]]
-id = 0x8059BF3A  # DF/MF · forest
+id = "c04011250"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 217, technique = 198, pressure = 266, physical = 162, intelligence = 315, agility = 171, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011250"
+head = "_face/04_GO1/c04011250/c04011250.g4tx"
+hair = "#505356"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

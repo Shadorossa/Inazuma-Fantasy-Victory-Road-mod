@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003700"  # Drew Crenshaw
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0xB5B7108F, level = 31 },                        # Shadow Stitch
-  { move = 0xB4757AB8, level = 48 },                        # Divine Stamp
-  { move = 0x29728358, level = 64 },                        # Planet Shield
-]
+id = "drew_crenshaw"  # Drew Crenshaw
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+whd00090 = 31  # Shadow Stitch
+whd00190 = 48  # Divine Stamp
+whd00370 = 64  # Planet Shield
 
 [[edit.cards]]
-id = 0x3EB44708  # DF/MF · mountain
+id = "c01003700"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 224, technique = 232, pressure = 176, physical = 219, intelligence = 259, agility = 176, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado fechado[C]\\nSe estiver a ganhar:\\npoder 
 description.ja = "[CPASSIVE01]閉ざされた南京錠[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]封闭挂锁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]封閉掛鎖[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003700"
+head = "_face/01_IE1/c01003700/c01003700.g4tx"
+hair = "#5A8981"
+face = "#E7B06F"
+iris = "#E1D3B8"
+skin = "#E7B06F"

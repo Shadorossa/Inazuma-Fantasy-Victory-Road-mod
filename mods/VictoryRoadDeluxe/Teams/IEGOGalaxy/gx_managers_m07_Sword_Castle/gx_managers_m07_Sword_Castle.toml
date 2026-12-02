@@ -1,0 +1,80 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Equipo Blade (gx_15, 3DS team 346EB832; template tm_cro_legend_GO3_01)
+[[add]]
+based_on = "tm_cro_legend_GO3_01"
+level = 200
+series = "GO3"
+kit = "GO1_kuronokishidan"  # Black Templars Kit: the closest Victory Road kit to the original Kuro Kishi Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Sword Castle", es = "Equipo Blade", ja = "ソードキャッスル" }
+short = { all = "Sword Castle", es = "Equipo Blade", ja = "ソードキャッスル" }
+emblem = "VictoryRoadDeluxe.gx_managers_m07"
+
+[[add.member]]
+player = "VictoryRoadDeluxe.shadow_10"  # VictoryRoadDeluxe.shadow_10
+number = 1
+moves = { whs02480 = 1, whs02120 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c06030140"  # Fake Victor
+number = 2
+moves = { whs02480 = 1, whs01660 = 1, whs01760 = 1, whs02180 = 1 }
+
+[[add.member]]
+player = "VictoryRoadDeluxe.shadow_11"  # VictoryRoadDeluxe.shadow_11
+number = 3
+moves = { whs02330 = 1, whs01980 = 1 }
+
+[[add.member]]
+player = "c06039070"  # Victor Blade
+number = 4
+moves = { who00680 = 1, whs00030 = 1 }
+
+[[add.member]]
+player = "c06039080"  # Vladimir Blade
+number = 5
+moves = { who00300 = 1, whs01180 = 1 }
+
+[[add.member]]
+player = "c04000100"  # Victor Blade
+number = 6
+moves = { whs02480 = 1, whs01660 = 1, whs01760 = 1, whs02650 = 1 }
+
+[[add.member]]
+player = "c05020120"  # Vladimir Blade
+number = 7
+moves = { whs01620 = 1, who00020 = 1, whs01180 = 1, whs02180 = 1 }
+
+[[add.member]]
+player = "c05028020"  # Vladimir Blade
+number = 8
+moves = { whs01620 = 1, whs01470 = 1 }
+
+[[add.member]]
+player = "c05028110"  # Victor Blade
+number = 9
+moves = { whs01470 = 1, whs02220 = 1 }
+
+[[add.member]]
+player = "c05029440"  # Victor Blade
+number = 10
+moves = { whs01470 = 1, whs01670 = 1, who00820 = 1, whs02180 = 1 }
+
+[[add.member]]
+player = "c05029410"  # Victor Blade
+number = 11
+moves = { who00740 = 1, whs01470 = 1, who00950 = 1, whs01760 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "gx_managers_m07"
+card_moves = 4

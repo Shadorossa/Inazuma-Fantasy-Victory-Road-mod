@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013640"  # Indy Rockrolle
-moves = [
-  { move = 0x06B22DB5, level = 28 },                        # Gyro-Blocker
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0x62DEE8B1, level = 30 },                        # Jumping Whack
-  { move = 0xDF2D9951, level = 38 },                        # Close Counter
-]
+id = "indy_rockrolle"  # Indy Rockrolle
+
+[edit.moves]
+whk01030 = 28  # Gyro-Blocker
+whk00740 = 30  # Anchors Aweigh
+whk01070 = 30  # Jumping Whack
+whk00770 = 38  # Close Counter
 
 [[edit.cards]]
-id = 0x3442EE2C  # GK/FW · mountain
+id = "c04013640"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 198, technique = 217, pressure = 181, physical = 252, intelligence = 176, agility = 223, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de Montanha[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]山の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]山之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]山之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013640"
+head = "_face/04_GO1/c04013640/c04013640.g4tx"
+hair = "#EAE444"
+face = "#FFE1B1"
+iris = "#C12B2C"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002530"  # Ian Stager
-moves = [
-  { move = 0x4B142F09, level = 21 },                        # Teleport Shot
-  { move = 0x6B1CF436, level = 28 },                        # Bewildered
-  { move = 0x5506B694, level = 39 },                        # Utter Gutsiness Club
-  { move = 0xB5B7108F, level = 61 },                        # Shadow Stitch
-]
+id = "ian_stager"  # Ian Stager
+
+[edit.moves]
+whs00220 = 21  # Teleport Shot
+who00140 = 28  # Bewildered
+whs00630 = 39  # Utter Gutsiness Club
+whd00090 = 61  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xAEA1A7C0  # DF/FW · forest
+id = "c01002530"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 219, technique = 228, pressure = 186, physical = 182, intelligence = 267, agility = 158, freedom = 217 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Sombra do beco[C]\\nPoder de [CR]Dança das Sombra
 description.ja = "[CPASSIVE01]路地裏の影[C]\\nチーム全員の[CR]影縫い[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]巷弄暗影[C]\\n全队[CR]影缝[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]巷弄暗影[C]\\n全隊[CR]影子搶奪之術[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002530"
+head = "_face/01_IE1/c01002530/c01002530.g4tx"
+hair = "#7C6331"
+face = "#FFD7A6"
+iris = ""
+skin = "#FFD7A6"

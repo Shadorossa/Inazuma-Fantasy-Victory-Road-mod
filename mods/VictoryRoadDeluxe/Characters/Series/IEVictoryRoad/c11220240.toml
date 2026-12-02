@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220240"  # Garruk Vynce
-moves = [
-  { move = 0x07704782, level = 13 },                        # Rejection
-  { move = 0x1FA91CF4, level = 20 },                        # Negative Feedback
-  { move = 0x49F3BB72, level = 30 },                        # Psychlone
-  { move = 0xB9676390, level = 30 },                        # Particle Accelerator
-]
+
+[edit.moves]
+whk01130 = 13  # Rejection
+whk01020 = 20  # Negative Feedback
+whk01040 = 30  # Psychlone
+whd01140 = 30  # Particle Accelerator
 
 [[edit.cards]]
-id = 0xB5041DFC  # GK/DF · mountain
+id = "c11220240"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 198, technique = 192, pressure = 242, physical = 263, intelligence = 236, agility = 251, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resposta ao Chute Impossível[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]不可能なシュートへの応答[C]\\nセーブ時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]对不可能之射的回应[C]\\n扑救成功时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]對不可能之射的回應[C]\\n撲救成功時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220240"
+head = "_face/11_VICTORY/c11220240/c11220240.g4tx"
+hair = "#42392A"
+face = "#AE8066"
+iris = "#D00A72"
+skin = "#AE8066"

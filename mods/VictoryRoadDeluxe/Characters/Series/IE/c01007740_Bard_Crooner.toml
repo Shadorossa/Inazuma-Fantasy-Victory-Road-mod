@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007740"  # Bard Crooner
-moves = [
-  { move = 0xDF70E04C, level = 20 },                        # Rodeo Clown
-  { move = 0xC7A9BB3A, level = 30 },                        # Whirlwind Cut
-  { move = 0xC21AFE80, level = 40 },                        # Whirlwind Drop
-  { move = 0x4F58F805, level = 45 },                        # Coil Turn
-]
+id = "bard_crooner"  # Bard Crooner
+
+[edit.moves]
+who00090 = 20  # Rodeo Clown
+who00180 = 30  # Whirlwind Cut
+whs01000 = 40  # Whirlwind Drop
+whd00030 = 45  # Coil Turn
 
 [[edit.cards]]
-id = 0xD5BA155B  # MF/DF · wind
+id = "c01007740"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 238, technique = 216, pressure = 219, physical = 157, intelligence = 217, agility = 176, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fôlego teimoso[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]意地っ張りな息吹[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007740"
+head = "_face/01_IE1/c01007740/c01007740.g4tx"
+hair = "#D17922"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

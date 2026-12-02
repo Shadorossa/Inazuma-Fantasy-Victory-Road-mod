@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090020"  # Yuri Dolchin
-moves = [
-  { move = 0xDE4ED944, level = 13 },                        # Snowstorm Leopard
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x6E53E2B3, level = 30 },                        # Angel Ball
-  { move = 0x0AC37488, level = 38 },                        # Heavenly Drive
-]
+id = "yuri_dolchin"  # Yuri Dolchin
+
+[edit.moves]
+whs01710 = 13  # Snowstorm Leopard
+who00290 = 20  # Aurora Dribble
+who00640 = 30  # Angel Ball
+whs01080 = 38  # Heavenly Drive
 
 [[edit.cards]]
-id = 0x83F0BB43  # FW/GK · wind
+id = "c08090020"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 374, control = 224, technique = 208, pressure = 190, physical = 165, intelligence = 189, agility = 178, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar de neve[C]\\nNo início de cada parte: tens�
 description.ja = "[CPASSIVE01]雪のまなざし[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]雪之凝视[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]雪之凝視[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090020"
+head = "_face/08_ORION/c08090020/c08090020.g4tx"
+hair = "#F4CFA5"
+face = "#FEDCB7"
+iris = "#87D4D0"
+skin = "#FEDCB7"

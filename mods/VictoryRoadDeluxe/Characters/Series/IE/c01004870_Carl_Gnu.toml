@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004870"  # Carl Gnu
-moves = [
-  { move = 0xA8E0F6C2, level = 12 },                        # Kung Fu Header
-  { move = 0xB5B7108F, level = 24 },                        # Shadow Stitch
-  { move = 0x79E3E635, level = 36 },                        # Racing Flame
-  { move = 0x78E027BC, level = 47 },                        # Shine Drive
-]
+id = "carl_gnu"  # Carl Gnu
+
+[edit.moves]
+whs00290 = 12  # Kung Fu Header
+whd00090 = 24  # Shadow Stitch
+whd00610 = 36  # Racing Flame
+whs00300 = 47  # Shine Drive
 
 [[edit.cards]]
-id = 0xE77EAE4B  # FW/DF · forest
+id = "c01004870"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 244, technique = 212, pressure = 224, physical = 211, intelligence = 212, agility = 194, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca letal[C]\\nPor cada colega «Muralha» em ca
 description.ja = "[CPASSIVE01]致命の柵[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]致命栅栏[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]致命柵欄[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004870"
+head = "_face/01_IE1/c01004870/c01004870.g4tx"
+hair = ""
+face = "#C89150"
+iris = "#62958F"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010170"  # Meridia Althoff
-moves = [
-  { move = 0x00267A00, level = 13 },                        # Falcon Counter
-  { move = 0x259F08C6, level = 20 },                        # Whirlwind Twister
-  { move = 0xE11DE782, level = 30 },                        # Chrysanthemum Katana
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-]
+
+[edit.moves]
+who10120 = 13  # Falcon Counter
+who00030 = 20  # Whirlwind Twister
+whs02220 = 30  # Chrysanthemum Katana
+who00380 = 30  # Aikido
 
 [[edit.cards]]
-id = 0x96072BBD  # DF/MF · wind
+id = "c11010170"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Crisântemo e Aço[C]\\nNas bolas paradas da sua e
 description.ja = "[CPASSIVE01]菊と鋼[C]\\n自チームのセットプレー：[CR]菊一文字[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]菊与钢[C]\\n己方定位球时：[CR]菊一文字[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]菊與鋼[C]\\n己方定位球時：[CR]菊一文字[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010170"
+head = "_face/11_VICTORY/c11010170/c11010170.g4tx"
+hair = "#353E9A"
+face = "#F2C5A6"
+iris = "#94E5DF"
+skin = "#F2C5A6"

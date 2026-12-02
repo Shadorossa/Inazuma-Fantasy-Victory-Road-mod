@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000170"  # Lucian Dark
-moves = [
-  { move = 0x7DAF3139, level = 4 },                         # Emperor Penguin No. 2
-  { move = 0x0DCADC54, level = 30 },                        # Emperor Penguin 7
-  { move = 0xB58AE80E, level = 37 },                        # Silk Road
-  { move = 0x1755397B, level = 48 },                        # Dark Energy Star
-]
+id = "lucian_dark"  # Lucian Dark
+
+[edit.moves]
+whs00400 = 4  # Emperor Penguin No. 2
+whs01480 = 30  # Emperor Penguin 7
+who01200 = 37  # Silk Road
+whs01690 = 48  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x35F52D34  # FW/MF · forest
+id = "c04000170"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 247, technique = 243, pressure = 167, physical = 159, intelligence = 182, agility = 159, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pinguim tímido[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]内気なペンギン[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]害羞的企鹅[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]害羞的企鵝[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000170"
+head = "_face/04_GO1/c04000170/c04000170.g4tx"
+hair = "#666988"
+face = "#F1B67C"
+iris = "#905539"
+skin = "#F1B67C"

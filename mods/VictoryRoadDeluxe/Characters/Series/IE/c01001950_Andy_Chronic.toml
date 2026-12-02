@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001950"  # Andy Chronic
-moves = [
-  { move = 0x0D368F6B, level = 1 },                         # Heaven's Time
-  { move = 0xA8E0F6C2, level = 1 },                         # Kung Fu Header
-  { move = 0x6ADE9E01, level = 46 },                        # Illusory Ball
-  { move = 0x73C5AF40, level = 59 },                        # Dash Accelerator
-]
+id = "andy_chronic"  # Andy Chronic
+
+[edit.moves]
+who00200 = 1  # Heaven's Time
+whs00290 = 1  # Kung Fu Header
+who00040 = 46  # Illusory Ball
+who00050 = 59  # Dash Accelerator
 
 [[edit.cards]]
-id = 0xE35456CC  # DF/MF · forest
+id = "c01001950"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 198, technique = 208, pressure = 234, physical = 261, intelligence = 289, agility = 217, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Relógio de Cronos[C]\\nNa segunda parte:\\ntempo 
 description.ja = "[CPASSIVE01]クロノスの時計[C]\\n後半：チーム全員のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]克洛诺斯之钟[C]\\n下半场：全队冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]克羅諾斯之鐘[C]\\n下半場：全隊冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001950"
+head = "_face/01_IE1/c01001950/c01001950.g4tx"
+hair = "#E7B06F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

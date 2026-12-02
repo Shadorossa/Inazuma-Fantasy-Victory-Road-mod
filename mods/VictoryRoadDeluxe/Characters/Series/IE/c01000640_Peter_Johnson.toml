@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000640"  # Peter Johnson
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x10A0C298, level = 18 },                        # Warp Drive
-  { move = 0xACAC21CE, level = 38 },                        # Fake Ball
-]
+id = "peter_johnson"  # Peter Johnson
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00320 = 1  # Bubble Gum
+who00410 = 18  # Warp Drive
+whd00080 = 38  # Fake Ball
 
 [[edit.cards]]
-id = 0x49AF47D5  # DF/MF · forest
+id = "c01000640"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 190, technique = 171, pressure = 188, physical = 250, intelligence = 208, agility = 174, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto de rã[C]\\nPor cada aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]カエル跳び[C]\\nピッチ上の[CPASSIVE01]野生中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛙跳[C]\\n场上每有1名[CPASSIVE01]野生[C]的队友：移动速度[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蛙跳[C]\\n場上每有1名[CPASSIVE01]野生[C]的隊友：移動速度[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000640"
+head = "_face/01_IE1/c01000640/c01000640.g4tx"
+hair = "#798035"
+face = "#FFB55A"
+iris = ""
+skin = "#FFB55A"

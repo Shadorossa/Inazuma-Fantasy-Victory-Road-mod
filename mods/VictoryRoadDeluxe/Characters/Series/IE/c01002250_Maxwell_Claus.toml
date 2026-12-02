@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002250"  # Maxwell Claus
-moves = [
-  { move = 0x4F58F805, level = 9 },                         # Coil Turn
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x74CC079C, level = 35 },                        # Big Fan
-  { move = 0x2B343D01, level = 54 },                        # Cyclone
-]
+id = "maxwell_claus"  # Maxwell Claus
+
+[edit.moves]
+whd00030 = 9  # Coil Turn
+whd00210 = 22  # Blade Attack
+who00450 = 35  # Big Fan
+whd00070 = 54  # Cyclone
 
 [[edit.cards]]
-id = 0xFDB416C3  # DF/MF · forest
+id = "c01002250"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 215, technique = 212, pressure = 150, physical = 238, intelligence = 220, agility = 161, freedom = 309 }
@@ -62,3 +62,15 @@ description.pt = "[CPASSIVE01]Bobina da floresta[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]森のコイル[C]\\nピッチ上の[CPASSIVE01]傘美野中[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林线圈[C]\\n场上每有1名[CPASSIVE01]伞美野中学[C]的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林線圈[C]\\n場上每有1名[CPASSIVE01]傘美野中學[C]的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002250"
+head = "_face/01_IE1/c01002250/c01002250.g4tx"
+hair = "#B37E6E"
+face = "#C7974E"
+iris = "#000000"
+skin = "#BD944A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010890"  # Ace Breaker
-moves = [
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0x6B1CF436, level = 27 },                        # Bewildered
-  { move = 0x2BF596BF, level = 36 },                        # Tsunami Boost
-  { move = 0xA4B51923, level = 60 },                        # The Typhoon
-]
+id = "ace_breaker"  # Ace Breaker
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+who00140 = 27  # Bewildered
+whs00460 = 36  # Tsunami Boost
+whs00990 = 60  # The Typhoon
 
 [[edit.cards]]
-id = 0xCBFF3D22  # DF/FW · mountain
+id = "c01010890"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 197, technique = 204, pressure = 238, physical = 238, intelligence = 286, agility = 197, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo amplo[C]\\nPoder de [CPASSIVE01]bloqueio de
 description.ja = "[CPASSIVE01]広い盾[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]广阔盾牌[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]廣闊盾牌[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010890"
+head = "_face/01_IE1/c01010890/c01010890.g4tx"
+hair = "#D5D0B0"
+face = "#C88D49"
+iris = "#000000"
+skin = "#C88D49"

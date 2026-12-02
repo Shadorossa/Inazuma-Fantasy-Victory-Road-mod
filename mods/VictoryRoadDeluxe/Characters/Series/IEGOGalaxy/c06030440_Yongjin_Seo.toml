@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030440"  # Yongjin Seo
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x7A67325B, level = 38 },                        # Flame Dance
-  { move = 0x414BA9BD, level = 42 },                        # Pincer Pinch
-]
+id = "yongjin_seo"  # Yongjin Seo
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00340 = 30  # Volcano Cut
+whd00410 = 38  # Flame Dance
+whd00830 = 42  # Pincer Pinch
 
 [[edit.cards]]
-id = 0xC82CD7E5  # DF/MF · fire
+id = "c06030440"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Carrinho em chamas[C]\\nAo ganhar um bloqueio, com
 description.ja = "[CPASSIVE01]炎のタックル[C]\\nブロック成功時、[CPASSIVE01]ファイアードラゴン[C]の味方がピッチにいる間：\\n相手チームのテンション[CPASSIVE01]-1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烈焰铲断[C]\\n拦截成功时、场上有[CPASSIVE01]火焰神龙[C]的队友时：对方的气势[CPASSIVE01]-1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]烈焰鏟斷[C]\\n攔截成功時、場上有[CPASSIVE01]火焰神龍[C]的隊友時：對方的氣勢[CPASSIVE01]-1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030440"
+head = "_face/06_GO3/c06030440/c06030440.g4tx"
+hair = "#61635E"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

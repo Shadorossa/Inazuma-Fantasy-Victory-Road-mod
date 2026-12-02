@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130110"  # Salvador Castell
-moves = [
-  { move = 0x0079EF5E, level = 13 },                        # Wetsuit
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0x406CDEE8, level = 30 },                        # Omega Hand
-  { move = 0xCD6AEF2D, level = 38 },                        # All-Star
-]
+id = "salvador_castell"  # Salvador Castell
+
+[edit.moves]
+whk01530 = 13  # Wetsuit
+whk00170 = 20  # Gigant Wall
+whk00690 = 30  # Omega Hand
+whk00860 = 38  # All-Star
 
 [[edit.cards]]
-id = 0xDEBB395A  # GK/MF · mountain
+id = "c07130110"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 205, technique = 194, pressure = 247, physical = 236, intelligence = 244, agility = 255, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadência[C]\\nTempo de recarga [CPASSIVE01]-3%[C]
 description.ja = "[CPASSIVE01]リズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]节拍[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]節拍[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130110"
+head = "_face/07_ARES/c07130110/c07130110.g4tx"
+hair = "#FBE9D1"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FCC7A1"

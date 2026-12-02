@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036030"  # Isor Eshen
-moves = [
-  { move = 0x24E5068E, level = 4 },                         # Fractal Repeller
-  { move = 0xF7E49F60, level = 24 },                        # Magnetism
-  { move = 0x7F15DC5F, level = 38 },                        # Desert Drift
-  { move = 0xA3F886BF, level = 53 },                        # Rock Hammer
-]
+id = "isor_eshen"  # Isor Eshen
+
+[edit.moves]
+whd00970 = 4  # Fractal Repeller
+whd01030 = 24  # Magnetism
+who01180 = 38  # Desert Drift
+whd01350 = 53  # Rock Hammer
 
 [[edit.cards]]
-id = 0xA50FB622  # DF/MF · mountain
+id = "c06036030"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]山の城壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之城墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之城牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036030"
+head = "_face/06_GO3/c06036030/c06036030.g4tx"
+hair = "#A19F54"
+face = "#FECA88"
+iris = "#010000"
+skin = "#FFCA88"

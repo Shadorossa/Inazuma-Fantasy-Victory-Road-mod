@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028640"  # Desmodus Drakul
 moves = [
-  { move = 0xD2E9EF37, level = 11 },                        # Bloodsucker Bite
-  { move = 0x0D368F6B, level = 25 },                        # Heaven's Time
-  { move = 0xB501FE5D, level = 58 },                        # Holy Roller
-  { move = 0xCBF2DE76, level = 81 },                        # Nocturne
+  { move = "whs02300", level = 11 },                        # Bloodsucker Bite
+  { move = "who00200", level = 25 },                        # Heaven's Time
+  { move = "whs02140", level = 58 },                        # Holy Roller
+  { move = "whs02310", level = 81 },                        # Nocturne
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x037F72A2, level = 20 },                        # wko00820
+  { move = "wko00820", level = 20 },                        # wko00820
 ]
 
 [[edit.cards]]
-id = 0x02941849  # MF/FW · mountain
+id = "c05028640"  # MF/FW · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 308, control = 254, technique = 321, pressure = 220, physical = 147, intelligence = 265, agility = 153, freedom = 209 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Hora de brindar com presas[C]\\nQuando a sua equip
 description.ja = "[CPASSIVE01]牙で乾杯の時[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]獠牙举杯时[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]獠牙舉杯時[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028640"
+head = "_face/05_GO2/c05028640/c05028640.g4tx"
+hair = "#BFD3C8"
+face = "#FAEAD1"
+iris = "#A81F26"
+skin = "#FAEAD1"

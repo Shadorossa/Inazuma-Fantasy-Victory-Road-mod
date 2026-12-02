@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034110"  # Sanctus
-moves = [
-  { move = 0x0AC37488, level = 1 },                         # Heavenly Drive
-  { move = 0x21127474, level = 60 },                        # Ultra Moon
-  { move = 0xF72534DE, level = 60 },                        # Shadow Ray
-  { move = 0x3A3634AD, level = 75 },                        # Excalibur
-]
+id = "sanctus"  # Sanctus
+
+[edit.moves]
+whs01080 = 1  # Heavenly Drive
+who00630 = 60  # Ultra Moon
+whs01420 = 60  # Shadow Ray
+whs00970 = 75  # Excalibur
 
 [[edit.cards]]
-id = 0x6ECA59BB  # FW/MF · forest
+id = "c03034110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 316, control = 234, technique = 246, pressure = 208, physical = 166, intelligence = 212, agility = 184, freedom = 230 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Vontade do céu[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]天の意志[C]\\nピッチ上の同じシリーズの味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]天之意志[C]\\n场上每有1名同系列的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]天之意志[C]\\n場上每有1名同系列的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034110"
+head = "_face/03_IE3/c03034110/c03034110.g4tx"
+hair = "#AE4033"
+face = "#F8C89A"
+iris = "#567F81"
+skin = "#F8C89A"

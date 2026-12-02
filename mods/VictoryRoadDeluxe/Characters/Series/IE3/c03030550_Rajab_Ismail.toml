@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030550"  # Rajab Ismail
-moves = [
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x627FC293, level = 18 },                        # Meteor Attack
-  { move = 0xB3BD79DA, level = 27 },                        # Patriot Shot
-  { move = 0xADAFE047, level = 62 },                        # Dual Strike
-]
+id = "rajab_ismail"  # Rajab Ismail
+
+[edit.moves]
+who00510 = 1  # Bewilder Blast
+whs00110 = 18  # Meteor Attack
+whs00180 = 27  # Patriot Shot
+whs00590 = 62  # Dual Strike
 
 [[edit.cards]]
-id = 0x82CDA334  # MF/FW · fire
+id = "c03030550"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 228, technique = 227, pressure = 252, physical = 215, intelligence = 266, agility = 211, freedom = 225 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Estrelas do deserto[C]\\nAo ganhar um duelo: poder
 description.ja = "[CPASSIVE01]砂漠の星々[C]\\nデュエル勝利時：[CR]メテオアタック[C]の威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]沙漠群星[C]\\n赢得对决时：[CR]破坏流星[C]的威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]沙漠群星[C]\\n贏得對決時：[CR]破壞流星[C]的威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030550"
+head = "_face/03_IE3/c03030550/c03030550.g4tx"
+hair = "#5E3C30"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

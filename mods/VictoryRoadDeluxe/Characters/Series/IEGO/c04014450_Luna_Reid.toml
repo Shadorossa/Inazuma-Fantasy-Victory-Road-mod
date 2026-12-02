@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014450"  # Luna Reid
-moves = [
-  { move = 0x12E67CC1, level = 2 },                         # Future Eye
-  { move = 0x141046AB, level = 17 },                        # Overnight Fortress
-  { move = 0xD4222DDC, level = 55 },                        # Kabuki Break
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
-]
+id = "luna_reid"  # Luna Reid
+
+[edit.moves]
+who00710 = 2  # Future Eye
+whd01080 = 17  # Overnight Fortress
+whs02600 = 55  # Kabuki Break
+whd00790 = 60  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xB30A33BA  # DF/MF · mountain
+id = "c04014450"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Análise de chute[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]シュート分析[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]射门分析[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]射門分析[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014450"
+head = "_face/04_GO1/c04014450/c04014450.g4tx"
+hair = "#3C3B6B"
+face = "#F1B67B"
+iris = "#9C1B16"
+skin = "#F1B67B"

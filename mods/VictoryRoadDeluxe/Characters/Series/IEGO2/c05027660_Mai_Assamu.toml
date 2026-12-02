@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027660"  # Mai Assamu
-moves = [
-  { move = 0x900C8E0A, level = 4 },                         # Maestro's Call
-  { move = 0x2C3D95DD, level = 22 },                        # Sleeping Dust
-  { move = 0x6DD736DD, level = 34 },                        # Ribbon Shower
-  { move = 0x88D5D57C, level = 57 },                        # Judgment Ray
-]
+id = "mai_assamu"  # Mai Assamu
+
+[edit.moves]
+whd01270 = 4  # Maestro's Call
+whd00470 = 22  # Sleeping Dust
+who00440 = 34  # Ribbon Shower
+whd01360 = 57  # Judgment Ray
 
 [[edit.cards]]
-id = 0x68C16A9D  # DF/MF · wind
+id = "c05027660"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré comum do cérebro[C]\\nPressão [CPASSIVE01]
 description.ja = "[CPASSIVE01]頭脳の共通の潮[C]\\n「頭脳派」の味方全員のプレッシャー[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]智将的共同潮流[C]\\n所有「智将」的队友的压迫[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]智將的共同潮流[C]\\n所有「智將」的隊友的壓迫[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027660"
+head = "_face/05_GO2/c05027660/c05027660.g4tx"
+hair = "#7E6B5A"
+face = "#F0CFB0"
+iris = "#ED707E"
+skin = "#F0CFB0"

@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_007"  # index number 7, retail row npc9900
+template = "stan_proud"
+row = "c90005070"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_35"
+short_name_text = "VictoryRoadDeluxe.chara_face_35"
+upper_name_text = "VictoryRoadDeluxe.chara_face_35"
+model = "npc9900"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_007_card"
+from = "c03031100"
+rank = 3
+element = "fire"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90005070"  # npc_face_007
+head = "_face/20_EDIT/c0005070/c0005070.g4tx"
+hair = ""
+face = "#FFFFFF"
+iris = "#27272D"
+skin = "#C7907C"
+zones = { face = "c0005070_face.png" }

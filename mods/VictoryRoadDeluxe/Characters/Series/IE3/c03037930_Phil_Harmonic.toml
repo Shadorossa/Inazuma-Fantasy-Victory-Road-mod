@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037930"  # Phil Harmonic
-moves = [
-  { move = 0x2CFC3E63, level = 17 },                        # Dragon Crash
-  { move = 0x3EC287DE, level = 23 },                        # Bubble Gum
-  { move = 0x33ED6677, level = 27 },                        # Doppelganger
-  { move = 0x1A472053, level = 33 },                        # Double Wrath Shot
-]
+id = "phil_harmonic"  # Phil Harmonic
+
+[edit.moves]
+whs00060 = 17  # Dragon Crash
+who00320 = 23  # Bubble Gum
+whd00160 = 27  # Doppelganger
+whs00640 = 33  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0x405AC56F  # MF/DF · mountain
+id = "c03037930"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Plano do cume[C]\\nPor cada colega de Montanha em 
 description.ja = "[CPASSIVE01]頂の作戦[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山巅之计划[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山巔之計劃[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037930"
+head = "_face/03_IE3/c03037930/c03037930.g4tx"
+hair = "#755824"
+face = "#FFE1B2"
+iris = "#89807E"
+skin = "#FFE1B1"

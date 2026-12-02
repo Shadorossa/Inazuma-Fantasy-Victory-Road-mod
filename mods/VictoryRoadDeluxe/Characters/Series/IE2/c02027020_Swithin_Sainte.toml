@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027020"  # Swithin Sainte
-moves = [
-  { move = 0x01DB04F5, level = 17 },                        # Defence Scan
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-  { move = 0xAC6D8A70, level = 43 },                        # Rainbow Arc
-  { move = 0x2B343D01, level = 52 },                        # Cyclone
-]
+id = "swithin_sainte"  # Swithin Sainte
+
+[edit.moves]
+whd00140 = 17  # Defence Scan
+who00230 = 30  # Moonsault
+whs00490 = 43  # Rainbow Arc
+whd00070 = 52  # Cyclone
 
 [[edit.cards]]
-id = 0xCD87EDA5  # MF/DF · wind
+id = "c02027020"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 236, technique = 225, pressure = 205, physical = 201, intelligence = 217, agility = 197, freedom = 375 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Sintonia do poente[C]\\nNa segunda parte: poder de
 description.ja = "[CPASSIVE01]西風の同調[C]\\n後半：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]西风共鸣[C]\\n下半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]西風共鳴[C]\\n下半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027020"
+head = "_face/02_IE2/c02027020/c02027020.g4tx"
+hair = "#6C4935"
+face = "#F1B67C"
+iris = "#96A728"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030450"  # Ujin Shin
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0xE196F1D1, level = 28 },                        # Burning Bomb
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x457EB170, level = 37 },                        # Pyrokinetic
-]
+id = "ujin_shin"  # Ujin Shin
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+who01160 = 28  # Burning Bomb
+whd00340 = 30  # Volcano Cut
+who00670 = 37  # Pyrokinetic
 
 [[edit.cards]]
-id = 0xD137E6A4  # DF/MF · fire
+id = "c06030450"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Piroquinese de guarda[C]\\nCom um colega médio de
 description.ja = "[CPASSIVE01]守護のパイロキネシス[C]\\n火属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]守护念力火[C]\\n场上有火属性的中场的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]守護念力火[C]\\n場上有火屬性的中場的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030450"
+head = "_face/06_GO3/c06030450/c06030450.g4tx"
+hair = "#4E486A"
+face = "#FECA88"
+iris = ""
+skin = "#FFCA88"

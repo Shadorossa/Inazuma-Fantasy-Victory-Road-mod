@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026740"  # Mac Robat
-moves = [
-  { move = 0x332CCDC9, level = 14 },                        # Heel Kick
-  { move = 0x261BDCA8, level = 26 },                        # Moonsault
-  { move = 0x1A472053, level = 35 },                        # Double Wrath Shot
-  { move = 0x21127474, level = 49 },                        # Ultra Moon
-]
+id = "mac_robat"  # Mac Robat
+
+[edit.moves]
+whs00570 = 14  # Heel Kick
+who00230 = 26  # Moonsault
+whs00640 = 35  # Double Wrath Shot
+who00630 = 49  # Ultra Moon
 
 [[edit.cards]]
-id = 0x262E3BC3  # FW/MF · forest
+id = "c02026740"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último empurrão a uma voz[C]\\nNo último terço
 description.ja = "[CPASSIVE01]声を揃えた最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026740"
+head = "_face/02_IE2/c02026740/c02026740.g4tx"
+hair = "#3E2D23"
+face = "#FABC71"
+iris = "#B94404"
+skin = "#FABC71"

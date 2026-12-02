@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008560"  # Powers Flawless
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0xF14FDC17, level = 24 },                        # Shot Pocket
-  { move = 0x922AB1CF, level = 37 },                        # Safety First
-]
+id = "powers_flawless"  # Powers Flawless
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00070 = 20  # Sliding Goal
+whk00040 = 24  # Shot Pocket
+whk00400 = 37  # Safety First
 
 [[edit.cards]]
-id = 0xBC6BB3E1  # GK/DF · mountain
+id = "c01008560"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 200, technique = 180, pressure = 209, physical = 240, intelligence = 194, agility = 258, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião firme da montanha[C]\\nQuando a sua equip
 description.ja = "[CPASSIVE01]山の揺るぎない牙城[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]山之坚定据点[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]山之堅定據點[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008560"
+head = "_face/01_IE1/c01008560/c01008560.g4tx"
+hair = "#CEB423"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

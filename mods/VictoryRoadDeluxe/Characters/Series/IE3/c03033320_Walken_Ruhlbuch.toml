@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033320"  # Walken Ruhlbuch
-moves = [
-  { move = 0x2D9F7E76, level = 15 },                        # Breath Taker
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-  { move = 0xD471DE6C, level = 48 },                        # Snakebite
-  { move = 0xCD6AEF2D, level = 53 },                        # All-Star
-]
+id = "walken_ruhlbuch"  # Walken Ruhlbuch
+
+[edit.moves]
+whk01000 = 15  # Breath Taker
+whk00230 = 38  # Infinite Wall
+whk00870 = 48  # Snakebite
+whk00860 = 53  # All-Star
 
 [[edit.cards]]
-id = 0xDBB4E6AF  # GK/DF · mountain
+id = "c03033320"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião da montanha[C]\\nQuando um colega «Capit
 description.ja = "[CPASSIVE01]山の要塞[C]\\n「キャプテン」の味方のブロック成功時：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山岳堡垒[C]\\n「队长」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山嶽堡壘[C]\\n「隊長」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033320"
+head = "_face/03_IE3/c03033320/c03033320.g4tx"
+hair = "#445A65"
+face = "#FABC71"
+iris = "#D49158"
+skin = "#FABC71"

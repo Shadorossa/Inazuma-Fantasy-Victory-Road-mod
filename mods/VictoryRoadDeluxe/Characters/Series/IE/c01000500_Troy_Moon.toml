@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000500"  # Troy Moon
-moves = [
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x21127474, level = 40 },                        # Ultra Moon
-  { move = 0x7E2BE557, level = 75 },                        # Legendary Wolf
-]
+id = "troy_moon"  # Troy Moon
+
+[edit.moves]
+who00240 = 1  # Magic
+whs00090 = 1  # Phantom Shot
+who00630 = 40  # Ultra Moon
+whs00600 = 75  # Legendary Wolf
 
 [[edit.cards]]
-id = 0x2F853C88  # MF/FW · fire
+id = "c01000500"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 209, technique = 181, pressure = 176, physical = 211, intelligence = 171, agility = 208, freedom = 271 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Lua cheia[C]\\nPor cada aliado de [CPASSIVE01]Esco
 description.ja = "[CPASSIVE01]満月[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：キック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]满月[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]滿月[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000500"
+head = "_face/01_IE1/c01000500/c01000500.g4tx"
+hair = "#67567D"
+face = "#BD944A"
+iris = "#8F5444"
+skin = "#BD944A"

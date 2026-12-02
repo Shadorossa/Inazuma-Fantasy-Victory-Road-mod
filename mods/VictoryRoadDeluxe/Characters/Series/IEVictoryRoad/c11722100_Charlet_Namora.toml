@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722100"  # Charlet Namora
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "charlet_namora"  # Charlet Namora
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00630 = 30  # Ultra Moon
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x29EA3F99  # MF/DF · forest
+id = "c11722100"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Remate à rede[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]ネット際のスマッシュ[C]\\n[CPASSIVE01]卓球部[C]の味方のゴール時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]网前扣杀[C]\\n[CPASSIVE01]乒乓球社[C]的队友进球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]網前扣殺[C]\\n[CPASSIVE01]桌球社[C]的隊友進球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722100"
+head = "_face/11_VICTORY/c11722100/c11722100.g4tx"
+hair = "#4D625D"
+face = "#FFDCC9"
+iris = "#BF9A87"
+skin = "#FFDCC9"

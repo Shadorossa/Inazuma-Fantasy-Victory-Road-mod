@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036520"  # Will Wary
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x41F3CDC2, level = 24 },                        # Scorching Tackle
-  { move = 0x4890FB67, level = 37 },                        # Twin Boost
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-]
+id = "will_wary"  # Will Wary
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+who00070 = 24  # Scorching Tackle
+whs00020 = 37  # Twin Boost
+whd00590 = 50  # Am-Bush
 
 [[edit.cards]]
-id = 0xE8E76A2F  # DF/MF · forest
+id = "c03036520"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferocidade da floresta[C]\\nQuando um colega «Mur
 description.ja = "[CPASSIVE01]森の猛々しさ[C]\\n「壁」の味方のデュエル勝利時：フィジカル[CPASSIVE01]+2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林之凶猛[C]\\n「铁壁」的队友赢得对决时：体格[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林之兇猛[C]\\n「鐵壁」的隊友贏得對決時：體格[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036520"
+head = "_face/03_IE3/c03036520/c03036520.g4tx"
+hair = "#B4C4C6"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

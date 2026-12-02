@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036400"  # Croy Roy
-moves = [
-  { move = 0xF626F557, level = 12 },                        # Electric Impedance
-  { move = 0x39CB2F02, level = 27 },                        # Dragster
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x9D236FA3, level = 54 },                        # Sword of the King
-]
+id = "croy_roy"  # Croy Roy
+
+[edit.moves]
+whd01130 = 12  # Electric Impedance
+who00720 = 27  # Dragster
+whd00700 = 38  # Dawnrise
+who01030 = 54  # Sword of the King
 
 [[edit.cards]]
-id = 0x892B4D3D  # DF/MF · fire
+id = "c06036400"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 220, technique = 157, pressure = 274, physical = 289, intelligence = 339, agility = 212, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036400"
+head = "_face/06_GO3/c06036400/c06036400.g4tx"
+hair = "#4E554E"
+face = "#000000"
+iris = ""
+skin = "#9DA1A7"

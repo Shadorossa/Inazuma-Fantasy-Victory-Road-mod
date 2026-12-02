@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037220"  # Springer Boreham
-moves = [
-  { move = 0x4031A7F5, level = 12 },                        # Mole Fake
-  { move = 0xDD365E15, level = 22 },                        # Mole Shuffle
-  { move = 0x7A67325B, level = 44 },                        # Flame Dance
-  { move = 0x316A7390, level = 48 },                        # Land Dragon
-]
+id = "springer_boreham"  # Springer Boreham
+
+[edit.moves]
+who00170 = 12  # Mole Fake
+who00390 = 22  # Mole Shuffle
+whd00410 = 44  # Flame Dance
+whs00670 = 48  # Land Dragon
 
 [[edit.cards]]
-id = 0x55141BCF  # FW/MF · wind
+id = "c03037220"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 244, technique = 208, pressure = 219, physical = 158, intelligence = 204, agility = 194, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Culminação do vento[C]\\nPoder de [CPASSIVE01]re
 description.ja = "[CPASSIVE01]風のクライマックス[C]\\n風属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之巅峰[C]\\n所有风属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之巔峰[C]\\n所有風屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037220"
+head = "_face/03_IE3/c03037220/c03037220.g4tx"
+hair = "#625F3A"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

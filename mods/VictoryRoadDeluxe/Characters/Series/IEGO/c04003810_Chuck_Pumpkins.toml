@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003810"  # Chuck Pumpkins
-moves = [
-  { move = 0x4B3099D5, level = 2 },                         # Stomper Stopper
-  { move = 0x58B5859E, level = 4 },                         # Whip Crack
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0xDF2D9951, level = 52 },                        # Close Counter
-]
+id = "chuck_pumpkins"  # Chuck Pumpkins
+
+[edit.moves]
+whk00990 = 2  # Stomper Stopper
+whk00780 = 4  # Whip Crack
+whk00170 = 30  # Gigant Wall
+whk00770 = 52  # Close Counter
 
 [[edit.cards]]
-id = 0x7ECB1ED3  # GK/DF · mountain
+id = "c04003810"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 213, technique = 239, pressure = 190, physical = 234, intelligence = 178, agility = 201, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Abóbora gigante[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]巨大カボチャ[C]\\nピッチ上の[CPASSIVE01]秋空チャレンジャーズ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]巨型南瓜[C]\\n场上每有1名[CPASSIVE01]秋空挑战者[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]巨型南瓜[C]\\n場上每有1名[CPASSIVE01]秋空挑戰者[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003810"
+head = "_face/04_GO1/c04003810/c04003810.g4tx"
+hair = "#ED788B"
+face = "#BB8652"
+iris = "#050505"
+skin = "#BB8652"

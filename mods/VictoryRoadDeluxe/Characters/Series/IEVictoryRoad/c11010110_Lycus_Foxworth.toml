@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010110"  # Lycus Foxworth
-moves = [
-  { move = 0x4F67ECC7, level = 13 },                        # Phantasm Dribble
-  { move = 0x09454CA5, level = 20 },                        # Legendary Silver Wolf
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-  { move = 0xAB6422AC, level = 38 },                        # Phantom Shot
-]
+
+[edit.moves]
+who10150 = 13  # Phantasm Dribble
+whs10170 = 20  # Legendary Silver Wolf
+whd00880 = 30  # Side Swipe
+whs00090 = 38  # Phantom Shot
 
 [[edit.cards]]
-id = 0xC05D8C3B  # DF/FW · forest
+id = "c11010110"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Uivo Prateado[C]\\nAo recuperar a bola:\\nvelocida
 description.ja = "[CPASSIVE01]銀の遠吠え[C]\\nボール奪取時：[CPASSIVE01]南雲原中[C]の味方全員の移動速度[CPASSIVE01]+3％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]银色嚎叫[C]\\n抢断成功时：所有[CPASSIVE01]南云原中学[C]的队友的移动速度[CPASSIVE01]+3%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]銀色嚎叫[C]\\n搶斷成功時：所有[CPASSIVE01]南雲原中學[C]的隊友的移動速度[CPASSIVE01]+3%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010110"
+head = "_face/11_VICTORY/c11010110/c11010110.g4tx"
+hair = "#BEBEC5"
+face = "#D9A28D"
+iris = "#35391E"
+skin = "#D9A18C"

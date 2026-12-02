@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033050"  # Zartan Walder
+id = "zartan_walder"  # Zartan Walder
 moves = [
-  { move = 0x91CEE43D, level = 11 },                        # Phalanx
-  { move = 0x457EB170, level = 26 },                        # Pyrokinetic
-  { move = 0xD0A1DBC3, level = 44 },                        # Bungee Ball Burst
-  { move = 0xA3F886BF, level = 56 },                        # Rock Hammer
+  { move = "whd01370", level = 11 },                        # Phalanx
+  { move = "who00670", level = 26 },                        # Pyrokinetic
+  { move = "who00990", level = 44 },                        # Bungee Ball Burst
+  { move = "whd01350", level = 56 },                        # Rock Hammer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8E020DE8, level = 20 },                        # wsd000330
+  { move = "wsd000330", level = 20 },                        # wsd000330
 ]
 
 [[edit.cards]]
-id = 0xC48BE196  # DF/MF · fire
+id = "c06033050"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Piroquinese cósmica[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]宇宙のパイロキネシス[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]宇宙念力火[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]宇宙念力火[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033050"
+head = "_face/06_GO3/c06033050/c06033050.g4tx"
+hair = "#8D8B7F"
+face = "#F7E6CC"
+iris = "#5E5E60"
+skin = "#F7E6CC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001290"  # Sam Samurai
-moves = [
-  { move = 0x2D3E5454, level = 1 },                         # Clone Shot
-  { move = 0x332CCDC9, level = 35 },                        # Heel Kick
-  { move = 0xB5B7108F, level = 45 },                        # Shadow Stitch
-  { move = 0x37A1B17B, level = 58 },                        # Fire Rooster
-]
+id = "sam_samurai"  # Sam Samurai
+
+[edit.moves]
+whs00160 = 1  # Clone Shot
+whs00570 = 35  # Heel Kick
+whd00090 = 45  # Shadow Stitch
+whs00370 = 58  # Fire Rooster
 
 [[edit.cards]]
-id = 0x43B4F621  # FW/DF · forest
+id = "c01001290"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 252, technique = 243, pressure = 211, physical = 196, intelligence = 228, agility = 197, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Espada do samurai[C]\\nQuando um colega «Ilusioni
 description.ja = "[CPASSIVE01]侍の刀[C]\\n「トリックスター」の味方がボール保持中：キック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]武士之剑[C]\\n「幻术师」的队友持球时：踢力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]武士之劍[C]\\n「幻術師」的隊友持球時：踢力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001290"
+head = "_face/01_IE1/c01001290/c01001290.g4tx"
+hair = "#786555"
+face = "#C0985E"
+iris = "#000000"
+skin = "#C0985E"

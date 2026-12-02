@@ -467,7 +467,7 @@ remove = [
     { parameter = "NullLayerName" },
 ]
 
-# ---- the ATRIBUTOS gauges, attached to the radar base
+# ---- the ATRIBUTOS gauges, attached to the radar base: 8 rows and 8 overlays (the segmented bar's talent and gain)
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_page_stat_bar"
 from = "team13_16_beans_gauge"
@@ -535,7 +535,7 @@ add_layer = { name = "victoryroaddeluxe_page_band", object = "victoryroaddeluxe_
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"
-add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 8, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_band" }] }
+add_layer = { name = "victoryroaddeluxe_page_stat_bar", object = "victoryroaddeluxe_page_stat_bar", count = 16, align = ["right", "middle"], scale = 0.20000000298023224, after = "victoryroaddeluxe_page_band", groups = [{ group = "personal_plate_menu", flags = [0, 0, 0, 0, 1, 0], after = "victoryroaddeluxe_page_band" }] }
 
 [[VRFW.MenuPatch]]
 menu = "personal_plate_menu"

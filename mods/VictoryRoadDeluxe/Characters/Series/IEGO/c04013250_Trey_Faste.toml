@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013250"  # Trey Faste
-moves = [
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0xD8794890, level = 16 },                        # Kangaroo Kick
-  { move = 0x179492C5, level = 22 },                        # Center Scythe Slice
-  { move = 0xCABBA212, level = 32 },                        # Menacing Glare
-]
+id = "trey_faste"  # Trey Faste
+
+[edit.moves]
+who00760 = 15  # Boomerang Bluff
+who00490 = 16  # Kangaroo Kick
+whd01280 = 22  # Center Scythe Slice
+who01150 = 32  # Menacing Glare
 
 [[edit.cards]]
-id = 0x2A5077B1  # MF/DF · forest
+id = "c04013250"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013250"
+head = "_face/04_GO1/c04013250/c04013250.g4tx"
+hair = "#719D91"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

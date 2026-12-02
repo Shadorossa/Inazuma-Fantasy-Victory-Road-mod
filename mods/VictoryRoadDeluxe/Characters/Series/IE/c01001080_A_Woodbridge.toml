@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001080"  # A. Woodbridge
-moves = [
-  { move = 0x6B1CF436, level = 1 },                         # Bewildered
-  { move = 0x3663DB4C, level = 26 },                        # Utter Gutsiness Bat
-  { move = 0x4F58F805, level = 38 },                        # Coil Turn
-  { move = 0x4890FB67, level = 43 },                        # Twin Boost
-]
+id = "a_woodbridge"  # A. Woodbridge
+
+[edit.moves]
+who00140 = 1  # Bewildered
+whs00270 = 26  # Utter Gutsiness Bat
+whd00030 = 38  # Coil Turn
+whs00020 = 43  # Twin Boost
 
 [[edit.cards]]
-id = 0x592B130E  # MF/FW · wind
+id = "c01001080"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 235, technique = 227, pressure = 215, physical = 154, intelligence = 227, agility = 205, freedom = 289 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Robô de aço[C]\\nPoder de [CR]Baque Ultrassônic
 description.ja = "[CPASSIVE01]鋼鉄のロボット[C]\\nチーム全員の[CR]ド根性バット[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁机器人[C]\\n全队[CR]毅力大球棒[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵機器人[C]\\n全隊[CR]用毅力揮棒[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001080"
+head = "_face/01_IE1/c01001080/c01001080.g4tx"
+hair = "#CE7974"
+face = "#FDC7A1"
+iris = "#100501"
+skin = "#FDC7A1"

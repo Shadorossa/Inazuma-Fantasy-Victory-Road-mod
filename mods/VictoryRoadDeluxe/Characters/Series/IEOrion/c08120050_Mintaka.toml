@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120050"  # Mintaka
-moves = [
-  { move = 0x2FB941B3, level = 13 },                        # Stone Prison
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x1F0836D6, level = 30 },                        # Comet Shot
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "mintaka"  # Mintaka
+
+[edit.moves]
+whd00670 = 13  # Stone Prison
+whd00230 = 20  # Shooting Star
+whs00140 = 30  # Comet Shot
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x703DCF30  # MF/DF · fire
+id = "c08120050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 231, technique = 223, pressure = 184, physical = 166, intelligence = 207, agility = 185, freedom = 259 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cometa fugaz[C]\\nPoder de [CR]Estrela Cadente[C],
 description.ja = "[CPASSIVE01]儚き彗星[C]\\n火属性の味方全員の[CR]シューティングスター[C], [CR]彗星シュート[C], [CR]プライムレジェンド[C]と[CR]スターゲイザー[C]の威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]转瞬彗星[C]\\n所有火属性的队友的[CR]流星抢断[C], [CR]彗星飞射[C], [CR]创世传说[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]轉瞬彗星[C]\\n所有火屬性的隊友的[CR]流星抄截[C], [CR]彗星射門[C], [CR]創世傳說[C]和[CR]星辰之雨[C]的威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120050"
+head = "_face/08_ORION/c08120050/c08120050.g4tx"
+hair = "#FFD98E"
+face = "#FCD3B7"
+iris = "#49292C"
+skin = "#FCD3B7"

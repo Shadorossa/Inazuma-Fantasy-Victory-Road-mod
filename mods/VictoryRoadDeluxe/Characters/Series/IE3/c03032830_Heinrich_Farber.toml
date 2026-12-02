@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032830"  # Heinrich Farber
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x19C3F43D, level = 20 },                        # Eternal Blizzard
-  { move = 0xB37CD264, level = 30 },                        # Am-Bush
-  { move = 0x7DAF3139, level = 54 },                        # Emperor Penguin No. 2
-]
+id = "heinrich_farber"  # Heinrich Farber
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+whs00440 = 20  # Eternal Blizzard
+whd00590 = 30  # Am-Bush
+whs00400 = 54  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x76465F6A  # DF/FW · wind
+id = "c03032830"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 194, technique = 208, pressure = 227, physical = 250, intelligence = 288, agility = 221, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pinguim de Colónia[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]ケルンのペンギン[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]科隆企鹅[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]科隆企鵝[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032830"
+head = "_face/03_IE3/c03032830/c03032830.g4tx"
+hair = "#B5B27C"
+face = "#ECB990"
+iris = "#65A0BC"
+skin = "#ECB990"

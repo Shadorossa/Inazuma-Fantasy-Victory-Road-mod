@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013040"  # Sei Lightning
-moves = [
-  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
-  { move = 0xC66BD10D, level = 33 },                        # Zigzag Spark
-  { move = 0x56FBAD3B, level = 45 },                        # Seal Matrix
-  { move = 0xDBFD9CFE, level = 65 },                        # Big Ball Trick
-]
+id = "sei_lightning"  # Sei Lightning
+
+[edit.moves]
+who00790 = 26  # Criss-Cross
+who00080 = 33  # Zigzag Spark
+who00860 = 45  # Seal Matrix
+who00690 = 65  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x30CF929E  # MF/DF · mountain
+id = "c04013040"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 235, technique = 327, pressure = 169, physical = 236, intelligence = 205, agility = 232, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque[C]\\nQuando alguém da sua equipa re
 description.ja = "[CPASSIVE01]カウンター[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]反击[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]反擊[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013040"
+head = "_face/04_GO1/c04013040/c04013040.g4tx"
+hair = "#FEE688"
+face = "#F0CFB0"
+iris = "#5EB5D3"
+skin = "#F0CFB0"

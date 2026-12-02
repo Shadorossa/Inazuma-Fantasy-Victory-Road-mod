@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050030"  # Berdy Caster
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x8F1F3A5D, level = 20 },                        # Sniper Shot
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-]
+id = "berdy_caster"  # Berdy Caster
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whs10080 = 20  # Sniper Shot
+who00080 = 30  # Zigzag Spark
+who00800 = 38  # Ball Lightning
 
 [[edit.cards]]
-id = 0x0629224E  # FW/MF · forest
+id = "c11050030"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Investida coletiva[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]みんなで猛攻[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体猛攻[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體猛攻[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050030"
+head = "_face/11_VICTORY/c11050030/c11050030.g4tx"
+hair = "#2A4356"
+face = "#F3BFAA"
+iris = "#044D7A"
+skin = "#EEBCAD"

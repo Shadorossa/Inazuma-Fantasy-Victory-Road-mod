@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010190"  # Starla Thorn
-moves = [
-  { move = 0x7D518E45, level = 13 },                        # Amp Beat
-  { move = 0x5643C944, level = 20 },                        # Killer Slide
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0x8C990270, level = 38 },                        # Gunshot
-]
+
+[edit.moves]
+who10170 = 13  # Amp Beat
+whd00020 = 20  # Killer Slide
+who01000 = 30  # Plasma Cut
+whs01170 = 38  # Gunshot
 
 [[edit.cards]]
-id = 0x08840633  # MF/FW · fire
+id = "c11010190"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 246, technique = 262, pressure = 181, physical = 205, intelligence = 224, agility = 177, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eco que Levanta o Ânimo[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]士気を高めるこだま[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]振奋士气的回响[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]振奮士氣的回響[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010190"
+head = "_face/11_VICTORY/c11010190/c11010190.g4tx"
+hair = "#F8CABB"
+face = "#FEE0D6"
+iris = "#1F262E"
+skin = "#FEE0D6"

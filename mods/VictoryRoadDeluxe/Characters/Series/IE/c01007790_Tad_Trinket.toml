@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007790"  # Tad Trinket
-moves = [
-  { move = 0x7EEA4EE9, level = 12 },                        # Blade Attack
-  { move = 0x7A67325B, level = 29 },                        # Flame Dance
-  { move = 0x011AAF4B, level = 30 },                        # Gyro Head
-  { move = 0x52CEB5F6, level = 36 },                        # Iron Wall
-]
+id = "tad_trinket"  # Tad Trinket
 VRFW.MoveGrades = [
   { Move = 0x7EEA4EE9, Grade = 1 },                         # Blade Attack
 ]
 
+[edit.moves]
+whd00210 = 12  # Blade Attack
+whd00410 = 29  # Flame Dance
+whs00550 = 30  # Gyro Head
+whd00620 = 36  # Iron Wall
+
 [[edit.cards]]
-id = 0x60146B16  # MF/DF · fire
+id = "c01007790"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Finta desperta[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]目覚めたフェイント[C]\\nピッチ上の同じシリーズの味方1人につき：\\n移動速度[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]清醒假动作[C]\\n场上每有1名同系列的队友：移动速度[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]清醒假動作[C]\\n場上每有1名同系列的隊友：移動速度[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007790"
+head = "_face/01_IE1/c01007790/c01007790.g4tx"
+hair = "#605069"
+face = "#E7B06F"
+iris = "#CE772F"
+skin = "#E7B06F"

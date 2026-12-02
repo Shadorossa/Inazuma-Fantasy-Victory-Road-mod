@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711080"  # Joyce Deckard
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "joyce_deckard"  # Joyce Deckard
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whd00730 = 20  # Hunter's Net
+whd00900 = 30  # Mystic Mist
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xB5E40A98  # DF/MF · forest
+id = "c11711080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poção da Floresta[C]\\nAo sofrer falta: tensão 
 description.ja = "[CPASSIVE01]森の秘薬[C]\\nファウルを受けた時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]森林魔药[C]\\n被犯规时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]森林魔藥[C]\\n被犯規時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711080"
+head = "_face/11_VICTORY/c11711080/c11711080.g4tx"
+hair = "#E88F27"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

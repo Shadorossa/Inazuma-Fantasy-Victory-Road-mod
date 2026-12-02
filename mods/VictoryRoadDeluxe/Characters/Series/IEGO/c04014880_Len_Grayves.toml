@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014880"  # Len Grayves
-moves = [
-  { move = 0xA2FB4736, level = 15 },                        # Flying Fish
-  { move = 0x928B9BED, level = 30 },                        # Optimal Trajectory
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0xB4C3946A, level = 52 },                        # Ephemeral Boost
-]
+id = "len_grayves"  # Len Grayves
+
+[edit.moves]
+whs01640 = 15  # Flying Fish
+whs01560 = 30  # Optimal Trajectory
+whs01530 = 39  # Warhead
+whs02040 = 52  # Ephemeral Boost
 
 [[edit.cards]]
-id = 0x0FBEB493  # FW/MF · wind
+id = "c04014880"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 255, technique = 204, pressure = 207, physical = 188, intelligence = 201, agility = 184, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014880"
+head = "_face/04_GO1/c04014880/c04014880.g4tx"
+hair = "#6898A7"
+face = "#F8C89A"
+iris = "#B17B5E"
+skin = "#F8C89A"

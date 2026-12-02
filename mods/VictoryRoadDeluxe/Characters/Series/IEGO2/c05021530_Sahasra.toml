@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021530"  # Sahasra
-moves = [
-  { move = 0x93885A64, level = 1 },                         # Fire Drill
-  { move = 0xD0A1DBC3, level = 15 },                        # Bungee Ball Burst
-  { move = 0x1876DB66, level = 30 },                        # Disaster Strike
-  { move = 0xC8760A18, level = 43 },                        # Falling Planet
-]
+id = "sahasra"  # Sahasra
+
+[edit.moves]
+whd01070 = 1  # Fire Drill
+who00990 = 15  # Bungee Ball Burst
+whs02080 = 30  # Disaster Strike
+whs02110 = 43  # Falling Planet
 
 [[edit.cards]]
-id = 0x329B7F5D  # DF/MF · fire
+id = "c05021530"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mil muros de fogo[C]\\nSe estiver a perder: poder 
 description.ja = "[CPASSIVE01]千の炎の壁[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]千重火墙[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]千重火牆[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021530"
+head = "_face/05_GO2/c05021530/c05021530.g4tx"
+hair = "#E4E9D5"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

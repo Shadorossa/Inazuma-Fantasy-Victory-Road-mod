@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007810"  # Kurt Price
-moves = [
-  { move = 0x3069B219, level = 14 },                        # Super Sumo Stomp
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0x53CD747F, level = 26 },                        # Tarzan Kick
-  { move = 0xB1FBC783, level = 55 },                        # Reflect Buster
-]
+id = "kurt_price"  # Kurt Price
 VRFW.MoveGrades = [
   { Move = 0x3069B219, Grade = 1 },                         # Super Sumo Stomp
 ]
 
+[edit.moves]
+whd00360 = 14  # Super Sumo Stomp
+who00140 = 15  # Bewildered
+whs00330 = 26  # Tarzan Kick
+whs00280 = 55  # Reflect Buster
+
 [[edit.cards]]
-id = 0xA391A623  # MF/FW · forest
+id = "c01007810"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 267, technique = 243, pressure = 193, physical = 154, intelligence = 207, agility = 173, freedom = 417 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Pulso tranquilo[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]落ち着いた脈動[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]安稳脉搏[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]安穩脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007810"
+head = "_face/01_IE1/c01007810/c01007810.g4tx"
+hair = "#A84B18"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

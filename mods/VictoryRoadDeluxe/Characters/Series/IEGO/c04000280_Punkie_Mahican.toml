@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000280"  # Punkie Mahican
-moves = [
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0x4031A7F5, level = 15 },                        # Mole Fake
-  { move = 0x14D1ED15, level = 22 },                        # Jumping Jack
-  { move = 0x19BA3BFC, level = 42 },                        # Dance on Air
-]
+id = "punkie_mahican"  # Punkie Mahican
+
+[edit.moves]
+who00760 = 15  # Boomerang Bluff
+who00170 = 15  # Mole Fake
+whs01490 = 22  # Jumping Jack
+who00810 = 42  # Dance on Air
 
 [[edit.cards]]
-id = 0xB02B8FA2  # MF/FW · mountain
+id = "c04000280"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Crista rebelde[C]\\nQuando um adversário comete f
 description.ja = "[CPASSIVE01]反逆のトサカ[C]\\n相手のファウル時：フィジカル[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]叛逆鸡冠头[C]\\n对手犯规时：体格[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]叛逆雞冠頭[C]\\n對手犯規時：體格[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000280"
+head = "_face/04_GO1/c04000280/c04000280.g4tx"
+hair = "#E4A363"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

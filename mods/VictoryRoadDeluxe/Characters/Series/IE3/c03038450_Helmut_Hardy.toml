@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038450"  # Helmut Hardy
-moves = [
-  { move = 0x33ED6677, level = 25 },                        # Doppelganger
-  { move = 0x29B328E6, level = 41 },                        # Spectacle Crash
-  { move = 0x0CF4E55C, level = 45 },                        # Double Touch
-  { move = 0x31ABD82E, level = 47 },                        # Circus Block
-]
+id = "helmut_hardy"  # Helmut Hardy
 VRFW.MoveGrades = [
   { Move = 0x29B328E6, Grade = 2 },                         # Spectacle Crash
 ]
 
+[edit.moves]
+whd00160 = 25  # Doppelganger
+whs00760 = 41  # Spectacle Crash
+who00300 = 45  # Double Touch
+whd00260 = 47  # Circus Block
+
 [[edit.cards]]
-id = 0x46BBE1EC  # MF/DF · fire
+id = "c03038450"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 289, technique = 317, pressure = 155, physical = 128, intelligence = 236, agility = 146, freedom = 225 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Análise da brasa[C]\\nTécnica [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]熾火の分析[C]\\n火属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之分析[C]\\n所有火属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之分析[C]\\n所有火屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038450"
+head = "_face/03_IE3/c03038450/c03038450.g4tx"
+hair = "#E9E3CF"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

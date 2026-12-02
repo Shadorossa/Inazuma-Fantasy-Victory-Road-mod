@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027550"  # Craig Placid
-moves = [
-  { move = 0x19025F83, level = 17 },                        # Quick Draw
-  { move = 0x41F3CDC2, level = 27 },                        # Scorching Tackle
-  { move = 0xA8E0F6C2, level = 35 },                        # Kung Fu Header
-  { move = 0x574008CD, level = 46 },                        # Kung Fu Fighting
-]
+id = "craig_placid"  # Craig Placid
+
+[edit.moves]
+whd00050 = 17  # Quick Draw
+who00070 = 27  # Scorching Tackle
+whs00290 = 35  # Kung Fu Header
+whs00530 = 46  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0x840DB989  # FW/MF · fire
+id = "c02027550"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 238, technique = 216, pressure = 204, physical = 177, intelligence = 205, agility = 192, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lampejo de fumo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]煙の輝き[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]烟之光芒[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]煙之光芒[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027550"
+head = "_face/02_IE2/c02027550/c02027550.g4tx"
+hair = "#2C2929"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

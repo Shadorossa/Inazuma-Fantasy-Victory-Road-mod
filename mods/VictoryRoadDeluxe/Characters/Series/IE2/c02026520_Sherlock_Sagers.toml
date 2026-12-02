@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026520"  # Sherlock Sagers
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xC0FD6AFB, level = 10 },                        # Fireball Head
-  { move = 0xE9968761, level = 32 },                        # Rocket Kobushi
-  { move = 0xB907E20C, level = 51 },                        # Procyon Net
-]
+id = "sherlock_sagers"  # Sherlock Sagers
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00260 = 10  # Fireball Head
+whk00150 = 32  # Rocket Kobushi
+whk00430 = 51  # Procyon Net
 
 [[edit.cards]]
-id = 0x73F0482B  # GK/MF · forest
+id = "c02026520"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado de raiz[C]\\nPoder dos remates que sofre d
 description.ja = "[CPASSIVE01]根の錠前[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]树根之锁[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]樹根之鎖[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026520"
+head = "_face/02_IE2/c02026520/c02026520.g4tx"
+hair = "#424D55"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

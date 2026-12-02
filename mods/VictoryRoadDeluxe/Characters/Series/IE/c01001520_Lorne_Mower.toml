@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001520"  # Lorne Mower
-moves = [
-  { move = 0xBFCC20E7, level = 1 },                         # Wood Chopper
-  { move = 0x5C38F92C, level = 1 },                         # Mistral
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0x5E7E4775, level = 33 },                        # Table-Turner
-]
+id = "lorne_mower"  # Lorne Mower
+
+[edit.moves]
+whk00130 = 1  # Wood Chopper
+whk00180 = 1  # Mistral
+whk00110 = 30  # Toughness Block
+whk00280 = 33  # Table-Turner
 
 [[edit.cards]]
-id = 0xA50F396F  # GK/FW · mountain
+id = "c01001520"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 165, technique = 127, pressure = 281, physical = 252, intelligence = 204, agility = 282, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segunda ceifa[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]二度目の刈り入れ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]第二次收割[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]第二次收割[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001520"
+head = "_face/01_IE1/c01001520/c01001520.g4tx"
+hair = "#B39E9B"
+face = "#FFB45A"
+iris = ""
+skin = "#FFB45A"

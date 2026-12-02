@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030270"  # Matt Fischer
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0x322F0C40, level = 36 },                        # Spider Web
-  { move = 0x637C031A, level = 38 },                        # No Escape
-  { move = 0x2BF596BF, level = 42 },                        # Tsunami Boost
-]
+id = "matt_fischer"  # Matt Fischer
+
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+whd00060 = 36  # Spider Web
+whd00400 = 38  # No Escape
+whs00460 = 42  # Tsunami Boost
 
 [[edit.cards]]
-id = 0xB5B4D733  # MF/DF · fire
+id = "c03030270"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 248, technique = 262, pressure = 184, physical = 167, intelligence = 230, agility = 188, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Isca bem lançada[C]\\nTécnica [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]絶妙なルアー[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]抛得漂亮的诱饵[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]拋得漂亮的誘餌[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030270"
+head = "_face/03_IE3/c03030270/c03030270.g4tx"
+hair = "#E5D591"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

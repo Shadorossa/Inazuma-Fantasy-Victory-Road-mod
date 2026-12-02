@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005330"  # Lincoln Hawking
-moves = [
-  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
-  { move = 0x7FE98F60, level = 30 },                        # Ganymede Ray
-  { move = 0xDD365E15, level = 52 },                        # Mole Shuffle
-  { move = 0x29728358, level = 64 },                        # Planet Shield
-]
+id = "lincoln_hawking"  # Lincoln Hawking
+
+[edit.moves]
+whs00330 = 1  # Tarzan Kick
+whs00700 = 30  # Ganymede Ray
+who00390 = 52  # Mole Shuffle
+whd00370 = 64  # Planet Shield
 
 [[edit.cards]]
-id = 0x37FBE3CB  # FW/MF · mountain
+id = "c01005330"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 252, technique = 238, pressure = 236, physical = 165, intelligence = 240, agility = 185, freedom = 329 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arranque enérgico[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]力強い発進[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]强劲起步[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]強勁起步[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005330"
+head = "_face/01_IE1/c01005330/c01005330.g4tx"
+hair = "#C9C6A5"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

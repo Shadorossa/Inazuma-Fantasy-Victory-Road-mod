@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038700"  # Newt Perfect
-moves = [
-  { move = 0x29B328E6, level = 12 },                        # Spectacle Crash
-  { move = 0x58E8FC83, level = 29 },                        # Rolling Hell
-  { move = 0x53CD747F, level = 32 },                        # Tarzan Kick
-  { move = 0x5AAE42DA, level = 57 },                        # Triple Dash
-]
+id = "newt_perfect"  # Newt Perfect
+
+[edit.moves]
+whs00760 = 12  # Spectacle Crash
+who00060 = 29  # Rolling Hell
+whs00330 = 32  # Tarzan Kick
+who00360 = 57  # Triple Dash
 
 [[edit.cards]]
-id = 0x398AABF0  # FW/MF · fire
+id = "c03038700"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Voo do fogo[C]\\nQuando um colega «Acrobata» enc
 description.ja = "[CPASSIVE01]炎の飛翔[C]\\n「アクロバット」の味方のチェインシュート時：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之飞翔[C]\\n「杂技型」的队友连锁射门时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]火焰之飛翔[C]\\n「雜技型」的隊友連鎖射門時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038700"
+head = "_face/03_IE3/c03038700/c03038700.g4tx"
+hair = "#6B512E"
+face = "#ECB279"
+iris = ""
+skin = "#ECB279"

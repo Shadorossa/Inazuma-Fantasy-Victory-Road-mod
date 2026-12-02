@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010390"  # Drew Faxon
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x1F0836D6, level = 18 },                        # Comet Shot
-  { move = 0x18019E0A, level = 33 },                        # Double Grenade
-  { move = 0x4890FB67, level = 48 },                        # Twin Boost
-]
+id = "drew_faxon"  # Drew Faxon
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whs00140 = 18  # Comet Shot
+whs00540 = 33  # Double Grenade
+whs00020 = 48  # Twin Boost
 
 [[edit.cards]]
-id = 0xC7AAD2C3  # FW/MF · forest
+id = "c01010390"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 281, technique = 266, pressure = 197, physical = 163, intelligence = 223, agility = 174, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Drible letal[C]\\nQuando a sua equipa marca:\\npod
 description.ja = "[CPASSIVE01]致命的なドリブル[C]\\n自チームのゴール時：\\n「トリックスター」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]致命盘带[C]\\n己方进球时：所有「幻术师」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]\\n（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]致命盤帶[C]\\n己方進球時：所有「幻術師」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]\\n（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010390"
+head = "_face/01_IE1/c01010390/c01010390.g4tx"
+hair = "#D17922"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

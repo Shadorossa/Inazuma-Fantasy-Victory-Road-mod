@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026880"  # Lehman Rind
-moves = [
-  { move = 0xAAA6489B, level = 15 },                        # Spiral Shot
-  { move = 0x6ADE9E01, level = 28 },                        # Illusory Ball
-  { move = 0x55C71D2A, level = 34 },                        # About Face
-  { move = 0x2AF65736, level = 46 },                        # Bamboo Pattern
-]
+id = "lehman_rind"  # Lehman Rind
+
+[edit.moves]
+whs00190 = 15  # Spiral Shot
+who00040 = 28  # Illusory Ball
+whd00220 = 34  # About Face
+whd00170 = 46  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x81C733F2  # MF/DF · forest
+id = "c02026880"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 122, control = 290, technique = 306, pressure = 151, physical = 178, intelligence = 221, agility = 155, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia do carvalhal[C]\\nQuando um colega da sua
 description.ja = "[CPASSIVE01]樫林の同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]橡树林共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]橡樹林共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026880"
+head = "_face/02_IE2/c02026880/c02026880.g4tx"
+hair = "#AC4A06"
+face = "#FFB45A"
+iris = ""
+skin = "#FFB45A"

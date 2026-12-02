@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050030"  # Thomas Murdock
 birthday = { month = 6, day = 3 }
-moves = [
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x2F78EA0D, level = 20 },                        # Triangle Z
-  { move = 0x7207C577, level = 30 },                        # Boost Glider
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-]
+
+[edit.moves]
+whs00320 = 13  # Back Tornado
+whs00260 = 20  # Triangle Z
+who00150 = 30  # Boost Glider
+who00230 = 30  # Moonsault
 
 [[edit.cards]]
-id = 0xA95317EA  # FW/MF · wind
+id = "c07050030"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 269, technique = 259, pressure = 157, physical = 131, intelligence = 196, agility = 153, freedom = 231 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Triângulo de irmãos[C]\\nPoder de [CR]Triângulo
 description.ja = "[CPASSIVE01]兄弟のトライアングル[C]\\n[CR]トライアングルＺ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]兄弟三角[C]\\n[CR]三角Z[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]兄弟三角[C]\\n[CR]死亡三角洲Z[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050030"
+head = "_face/01_IE1/c01001700/c01001700.g4tx"
+hair = "#B37E6E"
+face = "#DCA057"
+iris = ""
+skin = "#DCA057"

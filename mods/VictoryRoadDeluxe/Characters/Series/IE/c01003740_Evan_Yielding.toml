@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003740"  # Evan Yielding
-moves = [
-  { move = 0x1ECA5CE1, level = 10 },                        # Wrath Shot
-  { move = 0x520F1E48, level = 15 },                        # Psycho Shot
-  { move = 0x568262FA, level = 37 },                        # Dark Tornado
-  { move = 0xADAFE047, level = 57 },                        # Dual Strike
-]
+id = "evan_yielding"  # Evan Yielding
+
+[edit.moves]
+whs00040 = 10  # Wrath Shot
+whs00230 = 15  # Psycho Shot
+whs00430 = 37  # Dark Tornado
+whs00590 = 57  # Dual Strike
 
 [[edit.cards]]
-id = 0x5AD8820C  # FW/MF · forest
+id = "c01003740"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 238, technique = 203, pressure = 212, physical = 176, intelligence = 198, agility = 170, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Batida audaz[C]\\nPor cada colega «Cérebro» em 
 description.ja = "[CPASSIVE01]大胆な一撃[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大胆一击[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]大膽一擊[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003740"
+head = "_face/01_IE1/c01003740/c01003740.g4tx"
+hair = "#4C482D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

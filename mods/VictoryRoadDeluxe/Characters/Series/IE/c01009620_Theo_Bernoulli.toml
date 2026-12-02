@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009620"  # Theo Bernoulli
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x60397CCA, level = 15 },                        # Cross Drive
-  { move = 0x7A67325B, level = 39 },                        # Flame Dance
-  { move = 0x47380F29, level = 48 },                        # Echo Ball
-]
+id = "theo_bernoulli"  # Theo Bernoulli
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+whs00210 = 15  # Cross Drive
+whd00410 = 39  # Flame Dance
+who00570 = 48  # Echo Ball
 
 [[edit.cards]]
-id = 0x62FDAFD9  # MF/DF · forest
+id = "c01009620"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 220, technique = 205, pressure = 223, physical = 219, intelligence = 221, agility = 213, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira precisa[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]正確な防壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准屏障[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準屏障[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009620"
+head = "_face/01_IE1/c01009620/c01009620.g4tx"
+hair = "#CBCA92"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

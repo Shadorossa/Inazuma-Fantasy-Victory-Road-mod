@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031010"  # Indigo Lazuli
-moves = [
-  { move = 0xA6D711A6, level = 1 },                         # Full Power Shield
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x8B31808E, level = 25 },                        # Wormhole
-  { move = 0xF64674CB, level = 65 },                        # Fist of Justice
-]
+id = "indigo_lazuli"  # Indigo Lazuli
 VRFW.MoveGrades = [
   { Move = 0xA6D711A6, Grade = 1 },                         # Full Power Shield
 ]
 
+[edit.moves]
+whk00120 = 1  # Full Power Shield
+whk00020 = 13  # Power Shield
+whk00410 = 25  # Wormhole
+whk00440 = 65  # Fist of Justice
+
 [[edit.cards]]
-id = 0x58D6C3BE  # GK/DF · mountain
+id = "c03031010"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 192, technique = 171, pressure = 277, physical = 155, intelligence = 232, agility = 248, freedom = 301 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Lápis-lazúli[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]ラピスラズリ[C]\\nピッチ上の[CPASSIVE01]チームＫ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]青金石[C]\\n场上每有1名[CPASSIVE01]K小队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]青金石[C]\\n場上每有1名[CPASSIVE01]K小隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031010"
+head = "_face/03_IE3/c03031010/c03031010.g4tx"
+hair = "#6E564A"
+face = "#D6A05A"
+iris = "#583321"
+skin = "#D6A05A"

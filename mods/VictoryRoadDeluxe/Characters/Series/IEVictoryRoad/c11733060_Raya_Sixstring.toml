@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733060"  # Raya Sixstring
-moves = [
-  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
-  { move = 0x1FC99D68, level = 20 },                        # Snow Angel
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "raya_sixstring"  # Raya Sixstring
+
+[edit.moves]
+whs01640 = 1  # Flying Fish
+whd00550 = 20  # Snow Angel
+whd00120 = 30  # Hurricane Arrows
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xFBAEBCFD  # DF/GK · wind
+id = "c11733060"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dedos velozes[C]\\nTempo de recarga [CPASSIVE01]-1
 description.ja = "[CPASSIVE01]速弾きの指[C]\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]飞快的手指[C]\\n冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]飛快的手指[C]\\n冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733060"
+head = "_face/11_VICTORY/c11733060/c11733060.g4tx"
+hair = "#AC9472"
+face = "#FEE0D6"
+iris = "#9ABEBE"
+skin = "#FEE0D6"

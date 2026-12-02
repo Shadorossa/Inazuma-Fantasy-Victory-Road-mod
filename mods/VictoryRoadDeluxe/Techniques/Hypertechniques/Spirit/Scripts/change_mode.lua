@@ -195,10 +195,12 @@ end
 function Change.Candidates(b)
   local base = u32(b)
   local ctx = refusal_context()
-  -- the base and the rules read once; each partner is the club index's row (no game read per partner)
-  local rules, card = VictoryRoadDeluxe.Pairing.Rules(SYSTEM), VictoryRoadDeluxe.Pairing.Card(base)
+  -- the base, the rules and the stored pairs read once (one Pairing.Checker); each partner is the club index's row (no
+  -- game read per partner)
+  local check = VictoryRoadDeluxe.Pairing.Checker(VictoryRoadDeluxe.Pairing.Rules(SYSTEM), VictoryRoadDeluxe.Pairing.Card(base),
+    ctx.stored)
   local view = VictoryRoadDeluxe.Pairing.CandidateRows(SYSTEM, base, function(p)
-    return refusal_after_check(VictoryRoadDeluxe.Pairing.CheckCards(rules, card, p, ctx.stored), base, p.hdl, ctx) == 0
+    return refusal_after_check(check(p), base, p.hdl, ctx) == 0
   end)
   local n, allowed, refused = VictoryRoadDeluxe.Pairing.Pick(view)
   return n > 0 and CODE.ok or CODE.no_partner, n, allowed, refused

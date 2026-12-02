@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807250"  # Celia Hills
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x4E9A9232, level = 20 },                        # Spinning Cut
-  { move = 0xC16279D1, level = 30 },                        # Field of Force
-  { move = 0x32EEA7FE, level = 38 },                        # Death Zone 2
-]
 celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
 celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
 
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00130 = 20  # Spinning Cut
+who00480 = 30  # Field of Force
+whs00470 = 38  # Death Zone 2
+
 [[edit.cards]]
-id = 0xEA936402  # MF/DF · wind
+id = "c11807250"  # MF/DF · wind
 growth = "normal"
 stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 375 }
 cells = { rogue_rarity = 4 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Morte súbita de Celia[C]\\nAo ganhar com uma supe
 description.ja = "[CPASSIVE01]春奈のサドンデス[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]春奈的突然死亡[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]春奈的突然死亡[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807250"
+head = "_face/02_IE2/c02024740/c02024740.g4tx"
+hair = "#565562"
+face = "#FEC19B"
+iris = "#28302B"
+skin = "#FEC19B"

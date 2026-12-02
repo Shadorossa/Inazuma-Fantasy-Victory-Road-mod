@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027870"  # Phil Pagoda
-moves = [
-  { move = 0xBE0E4AD0, level = 11 },                        # Fireball Knuckle
-  { move = 0xC0FD6AFB, level = 11 },                        # Fireball Head
-  { move = 0xA553C5C8, level = 35 },                        # Clone Block
-  { move = 0xC379BE95, level = 52 },                        # Counter Strike
-]
+id = "phil_pagoda"  # Phil Pagoda
+
+[edit.moves]
+whk00030 = 11  # Fireball Knuckle
+whk00260 = 11  # Fireball Head
+whk00320 = 35  # Clone Block
+whk00060 = 52  # Counter Strike
 
 [[edit.cards]]
-id = 0xBEE34858  # GK/FW · mountain
+id = "c02027870"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho da cordilheira[C]\\nPor cada colega de Mo
 description.ja = "[CPASSIVE01]山脈の閂[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山脉门闩[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山脈門閂[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027870"
+head = "_face/02_IE2/c02027870/c02027870.g4tx"
+hair = "#E9E9C0"
+face = "#ECB990"
+iris = "#3D464E"
+skin = "#ECB990"

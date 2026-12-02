@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013550"  # Pepe Bell
-moves = [
-  { move = 0x7D6E9A87, level = 3 },                         # The Wall
-  { move = 0xBBA44137, level = 15 },                        # Great Wall
-  { move = 0x179492C5, level = 19 },                        # Center Scythe Slice
-  { move = 0xB37CD264, level = 46 },                        # Am-Bush
-]
+id = "pepe_bell"  # Pepe Bell
+
+[edit.moves]
+whd00010 = 3  # The Wall
+whd00890 = 15  # Great Wall
+whd01280 = 19  # Center Scythe Slice
+whd00590 = 46  # Am-Bush
 
 [[edit.cards]]
-id = 0x2F1F6134  # DF/MF · mountain
+id = "c04013550"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 203, technique = 201, pressure = 200, physical = 235, intelligence = 240, agility = 190, freedom = 351 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013550"
+head = "_face/04_GO1/c04013550/c04013550.g4tx"
+hair = "#428351"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

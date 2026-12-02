@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050080"  # Flanko Midspringle
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0x57BEB7B1, level = 20 },                        # Endeavor Rush
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0x0455B9CE, level = 38 },                        # Run Ball Run
-]
+id = "flanko_midspringle"  # Flanko Midspringle
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who10040 = 20  # Endeavor Rush
+who00050 = 30  # Dash Accelerator
+whs00250 = 38  # Run Ball Run
 
 [[edit.cards]]
-id = 0xE5DDFB85  # FW/DF · forest
+id = "c11050080"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corrida pelo corredor[C]\\nAo fazer um sprint:\\np
 description.ja = "[CPASSIVE01]廊下の競走[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]走廊赛跑[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]走廊賽跑[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050080"
+head = "_face/11_VICTORY/c11050080/c11050080.g4tx"
+hair = "#363D29"
+face = "#DEADA0"
+iris = "#3C5A4E"
+skin = "#DEADA0"

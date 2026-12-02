@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030860"  # Khalil Haddaoui
-moves = [
-  { move = 0x7F15DC5F, level = 1 },                         # Desert Drift
-  { move = 0x066442FB, level = 6 },                         # Gusher Crusher
-  { move = 0x414BA9BD, level = 27 },                        # Pincer Pinch
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "khalil_haddaoui"  # Khalil Haddaoui
+
+[edit.moves]
+who01180 = 1  # Desert Drift
+whs02490 = 6  # Gusher Crusher
+whd00830 = 27  # Pincer Pinch
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF3004C03  # MF/DF · fire
+id = "c06030860"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jato abrasador[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]灼熱の噴流[C]\\nピッチ上の[CPASSIVE01]シャムシール[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]灼热喷流[C]\\n场上每有1名[CPASSIVE01]波斯弯刀[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]灼熱噴流[C]\\n場上每有1名[CPASSIVE01]波斯彎刀[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030860"
+head = "_face/06_GO3/c06030860/c06030860.g4tx"
+hair = "#2F2933"
+face = "#C8956C"
+iris = "#AD2704"
+skin = "#CA956B"

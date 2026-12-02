@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010220"  # Pike Tucker
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x7C6D5B0E, level = 19 },                        # Astro Break
-  { move = 0x7EEA4EE9, level = 27 },                        # Blade Attack
-  { move = 0x121A2FFE, level = 35 },                        # Mirage Shot
-]
+id = "pike_tucker"  # Pike Tucker
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+whs00500 = 19  # Astro Break
+whd00210 = 27  # Blade Attack
+whs01190 = 35  # Mirage Shot
 
 [[edit.cards]]
-id = 0x259C613F  # FW/DF · fire
+id = "c01010220"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute veloz de fogo[C]\\nCom a bola, no meio-campo
 description.ja = "[CPASSIVE01]炎の素早い強打[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]火之迅捷击球[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]火之迅捷擊球[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010220"
+head = "_face/01_IE1/c01010220/c01010220.g4tx"
+hair = "#B37E6E"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

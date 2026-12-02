@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012030"  # Manny Saboy
-moves = [
-  { move = 0xF6E75EE9, level = 3 },                         # Headbanger
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x81FC5E34, level = 14 },                        # Driving Header
-  { move = 0x066442FB, level = 41 },                        # Gusher Crusher
-]
+id = "manny_saboy"  # Manny Saboy
+
+[edit.moves]
+whs01520 = 3  # Headbanger
+whs01610 = 4  # Sonic Shot
+whs02460 = 14  # Driving Header
+whs02490 = 41  # Gusher Crusher
 
 [[edit.cards]]
-id = 0xC732633C  # FW/MF · fire
+id = "c04012030"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 257, technique = 231, pressure = 143, physical = 205, intelligence = 162, agility = 182, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012030"
+head = "_face/04_GO1/c04012030/c04012030.g4tx"
+hair = "#D66E5A"
+face = "#E4A363"
+iris = "#DFD672"
+skin = "#E4A363"

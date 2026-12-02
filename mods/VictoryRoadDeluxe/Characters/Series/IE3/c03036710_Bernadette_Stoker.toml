@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036710"  # Bernadette Stoker
-moves = [
-  { move = 0xC19E2AEE, level = 1 },                         # Pegasus Shot
-  { move = 0x6ADE9E01, level = 32 },                        # Illusory Ball
-  { move = 0xAD6E4BF9, level = 44 },                        # Harvest
-  { move = 0x94405906, level = 55 },                        # Grand Fenrir
-]
+id = "bernadette_stoker"  # Bernadette Stoker
+
+[edit.moves]
+whs01200 = 1  # Pegasus Shot
+who00040 = 32  # Illusory Ball
+whd00180 = 44  # Harvest
+whs01060 = 55  # Grand Fenrir
 
 [[edit.cards]]
-id = 0xC04EED82  # FW/MF · fire
+id = "c03036710"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 435, control = 213, technique = 162, pressure = 122, physical = 254, intelligence = 126, agility = 171, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Finalização da brasa[C]\\nPor cada colega de Fog
 description.ja = "[CPASSIVE01]熾火のフィニッシュ[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]余烬之终结一击[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]餘燼之終結一擊[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036710"
+head = "_face/03_IE3/c03036710/c03036710.g4tx"
+hair = "#785F4B"
+face = "#E4A363"
+iris = "#B17366"
+skin = "#E4A363"

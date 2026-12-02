@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07040120"  # Jack Wallside
 birthday = { month = 7, day = 28 }
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
 VRFW.MoveGrades = [
   { Move = 0x7D6E9A87, Grade = 1 },                         # The Wall
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kabeyama"]
 celebration_auto = "VictoryRoadDeluxe.cross_kabeyama"
 
+[edit.moves]
+whd00010 = 13  # The Wall
+who00110 = 20  # Super Armadillo
+who00170 = 30  # Mole Fake
+whd00200 = 38  # Mega Quake
+
 [[edit.cards]]
-id = 0x8CEA652C  # DF/MF · mountain
+id = "c07040120"  # DF/MF · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, freedom = 297 }
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Parede mestra[C]\\nQuando um colega guarda-redes f
 description.ja = "[CPASSIVE01]達人の壁[C]\\nGKの味方のセーブ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]大师之墙[C]\\n门将的队友扑救成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]大師之牆[C]\\n門將的隊友撲救成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040120"
+head = "_face/01_IE1/c01000030/c01000030.g4tx"
+hair = "#355F49"
+face = "#E5A671"
+iris = "#2C2B26"
+skin = "#E5A671"

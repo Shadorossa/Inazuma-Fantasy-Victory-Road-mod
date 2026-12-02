@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031240"  # Yuri Avelin
-moves = [
-  { move = 0x0E8FA384, level = 1 },                         # Warsaw
-  { move = 0xB58AE80E, level = 21 },                        # Silk Road
-  { move = 0x660EED1E, level = 30 },                        # Low Scythe Slice
-  { move = 0x4A17EE80, level = 45 },                        # Hunter's Net
-]
+id = "yuri_avelin"  # Yuri Avelin
+
+[edit.moves]
+whd01290 = 1  # Warsaw
+who01200 = 21  # Silk Road
+who01190 = 30  # Low Scythe Slice
+whd00730 = 45  # Hunter's Net
 
 [[edit.cards]]
-id = 0x741DCC32  # DF/MF · forest
+id = "c06031240"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso técnico[C]\\nTécnica [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]技巧の鼓動[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]技术脉动[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]技術脈動[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031240"
+head = "_face/06_GO3/c06031240/c06031240.g4tx"
+hair = "#E2E2E2"
+face = "#FFE1B1"
+iris = "#766D67"
+skin = "#FFE1B1"

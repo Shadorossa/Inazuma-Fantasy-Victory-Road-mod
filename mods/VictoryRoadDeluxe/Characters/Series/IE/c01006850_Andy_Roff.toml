@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006850"  # Andy Roff
-moves = [
-  { move = 0x7CACF0B0, level = 10 },                        # Horn Train
-  { move = 0x2B343D01, level = 21 },                        # Cyclone
-  { move = 0x41F3CDC2, level = 24 },                        # Scorching Tackle
-  { move = 0xC19E2AEE, level = 47 },                        # Pegasus Shot
-]
+id = "andy_roff"  # Andy Roff
+
+[edit.moves]
+whd00110 = 10  # Horn Train
+whd00070 = 21  # Cyclone
+who00070 = 24  # Scorching Tackle
+whs01200 = 47  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x7F410442  # DF/MF · mountain
+id = "c01006850"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto férreo[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]鉄の本能[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁本能[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵本能[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006850"
+head = "_face/01_IE1/c01006850/c01006850.g4tx"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = "#010207"
+skin = "#E7B06F"

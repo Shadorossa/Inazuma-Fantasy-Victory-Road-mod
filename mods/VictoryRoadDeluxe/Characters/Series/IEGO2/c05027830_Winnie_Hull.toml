@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027830"  # Winnie Hull
-moves = [
-  { move = 0xA37D1A41, level = 17 },                        # Hyper-Swiper
-  { move = 0x585098FC, level = 37 },                        # Slice and Dice
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x0E0A3F7A, level = 55 },                        # Spatial Portal
-]
+id = "winnie_hull"  # Winnie Hull
+
+[edit.moves]
+whd00980 = 17  # Hyper-Swiper
+whd00820 = 37  # Slice and Dice
+whd00880 = 38  # Side Swipe
+whd00840 = 55  # Spatial Portal
 
 [[edit.cards]]
-id = 0x1F28B3D2  # DF/MF · wind
+id = "c05027830"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Saída com ímpeto II[C]\\nNo início de cada part
 description.ja = "[CPASSIVE01]勢いあるキックオフ II[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]气势开球 II[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]氣勢開球 II[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027830"
+head = "_face/05_GO2/c05027830/c05027830.g4tx"
+hair = "#42394E"
+face = "#DBC6A9"
+iris = "#C74F7C"
+skin = "#DBC6A9"

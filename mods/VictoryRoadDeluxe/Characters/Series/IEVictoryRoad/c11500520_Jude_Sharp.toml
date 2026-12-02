@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500520"  # Jude Sharp
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xC9B4602F, level = 20 },                        # Final Death Zone
-  { move = 0x7DAF3139, level = 30 },                        # Emperor Penguin No. 2
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
 celebrations = ["VictoryRoadDeluxe.cross_kidou"]
 celebration_auto = "VictoryRoadDeluxe.cross_kidou"
 
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs02010 = 20  # Final Death Zone
+whs00400 = 30  # Emperor Penguin No. 2
+who00480 = 38  # Field of Force
+
 [[edit.cards]]
-id = 0x81D4CF27  # MF/DF · wind
+id = "c11500520"  # MF/DF · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, freedom = 271 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Estratega do campo[C]\\nPor cada colega da saga IE
 description.ja = "[CPASSIVE01]フィールドの策士[C]\\nピッチ上のIE1シリーズの味方1人につき：\\nインテリジェンス[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]球场策略家[C]\\n场上每有1名IE1系列的队友：智力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]球場策略家[C]\\n場上每有1名IE1系列的隊友：智力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500520"
+head = "_face/11_VICTORY/c11500520/c11500520.g4tx"
+hair = "#947D47"
+face = "#F4CAA2"
+iris = "#CF9B7E"
+skin = "#F4CAA2"

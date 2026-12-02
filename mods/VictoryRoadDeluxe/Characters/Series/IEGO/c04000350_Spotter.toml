@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000350"  # Spotter
-moves = [
-  { move = 0xAA67E325, level = 3 },                         # Desert Blast
-  { move = 0xB58AE80E, level = 25 },                        # Silk Road
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0xAE5C7145, level = 42 },                        # Fangtasmagoria
-]
+id = "spotter"  # Spotter
+
+[edit.moves]
+whd00580 = 3  # Desert Blast
+who01200 = 25  # Silk Road
+whd00780 = 35  # Cyclone Sprint
+whs02250 = 42  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x04479BD8  # MF/DF · mountain
+id = "c04000350"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 194, technique = 292, pressure = 197, physical = 230, intelligence = 180, agility = 196, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Olho de espião[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]スパイの眼[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]间谍之眼[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]間諜之眼[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000350"
+head = "_face/04_GO1/c04000350/c04000350.g4tx"
+hair = "#153C3B"
+face = "#D9D3C7"
+iris = "#A28482"
+skin = "#D9D3C7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037050"  # Shadi Mesmer
-moves = [
-  { move = 0x5405771D, level = 15 },                        # Supreme Spin
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x70417B2E, level = 33 },                        # Deceptor Dribble
-  { move = 0x5643C944, level = 40 },                        # Killer Slide
-]
+id = "shadi_mesmer"  # Shadi Mesmer
+
+[edit.moves]
+whd00320 = 15  # Supreme Spin
+whd00620 = 20  # Iron Wall
+who00250 = 33  # Deceptor Dribble
+whd00020 = 40  # Killer Slide
 
 [[edit.cards]]
-id = 0x19D15966  # DF/MF · mountain
+id = "c03037050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Galope da montanha[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]山の疾駆[C]\\n「トリックスター」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之飞奔[C]\\n所有「幻术师」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之飛奔[C]\\n所有「幻術師」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037050"
+head = "_face/03_IE3/c03037050/c03037050.g4tx"
+hair = "#594B61"
+face = "#C9956B"
+iris = "#82868D"
+skin = "#C9956B"

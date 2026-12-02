@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160020"  # Wryn Twincrest
-moves = [
-  { move = 0x8AF3EAB9, level = 20 },                        # Hammer of Fury
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0x9B916289, level = 30 },                        # Jurassic Jaws
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-]
+id = "wryn_twincrest"  # Wryn Twincrest
+
+[edit.moves]
+whk00510 = 20  # Hammer of Fury
+whk01100 = 30  # Song of the Three Kingdoms
+whs01960 = 30  # Jurassic Jaws
+whk00870 = 38  # Snakebite
 
 [[edit.cards]]
-id = 0x3CB48FDE  # GK/FW · mountain
+id = "c07160020"  # GK/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canção dos três reinos[C]\\nPor cada aliado de 
 description.ja = "[CPASSIVE01]三国の歌[C]\\nピッチ上の[CPASSIVE01]緑ヶ丘中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三国之歌[C]\\n场上每有1名[CPASSIVE01]绿丘中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三國之歌[C]\\n場上每有1名[CPASSIVE01]綠丘中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160020"
+head = "_face/07_ARES/c07160020/c07160020.g4tx"
+hair = "#594638"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

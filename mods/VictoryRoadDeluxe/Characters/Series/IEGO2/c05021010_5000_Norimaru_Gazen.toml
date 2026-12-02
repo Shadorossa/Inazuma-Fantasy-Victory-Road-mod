@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021010_5000"  # Norimaru Gazen
-moves = [
-  { move = 0xE546F47E, level = 1 },                         # Dust Devil
-  { move = 0x62DEE8B1, level = 38 },                        # Jumping Whack
-  { move = 0xEA12530F, level = 38 },                        # Double Rocket
-  { move = 0x9B3048AB, level = 51 },                        # Shadow Catch
-]
+
+[edit.moves]
+whk01080 = 1  # Dust Devil
+whk01070 = 38  # Jumping Whack
+whk00350 = 38  # Double Rocket
+whk00800 = 51  # Shadow Catch
 
 [[edit.cards]]
-id = 0x56F6E3C6  # GK/MF · mountain
+id = "c05021010_5000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 193, technique = 197, pressure = 221, physical = 274, intelligence = 204, agility = 235, freedom = 367 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021010_5000"
+head = "_face/05_GO2/c05021010/c05021010.g4tx"
+hair = "#D1D2D6"
+face = "#BA8D6C"
+iris = "#4D5256"
+skin = "#BA8D6C"

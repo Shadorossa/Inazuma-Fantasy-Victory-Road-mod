@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010210"  # Antonia Felicier
-moves = [
-  { move = 0x644ABF04, level = 13 },                        # Look! A Rice Ball
-  { move = 0x6E53E2B3, level = 20 },                        # Angel Ball
-  { move = 0x8A936B25, level = 30 },                        # Goopy Gloopy Goo
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-]
+
+[edit.moves]
+who10160 = 13  # Look! A Rice Ball
+who00640 = 20  # Angel Ball
+whd01060 = 30  # Goopy Gloopy Goo
+whd00170 = 38  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xC21B3262  # DF/MF · forest
+id = "c11010210"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 197, technique = 207, pressure = 227, physical = 263, intelligence = 279, agility = 194, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Prece ao Céu do Arroz[C]\\nQuando alguém da sua 
 description.ja = "[CPASSIVE01]稲穂の空への祈り[C]\\n自チームの選手のセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]向稻田之天祈祷[C]\\n己方球员扑救成功时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]向稻田之天祈禱[C]\\n己方球員撲救成功時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010210"
+head = "_face/11_VICTORY/c11010210/c11010210.g4tx"
+hair = "#232929"
+face = "#FEE0D6"
+iris = "#D7AFA7"
+skin = "#FDE0D6"

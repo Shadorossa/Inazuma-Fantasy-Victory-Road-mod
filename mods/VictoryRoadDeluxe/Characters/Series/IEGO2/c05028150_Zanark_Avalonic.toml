@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028150"  # Zanark Avalonic
 moves = [
-  { move = 0x04941270, level = 1 },                         # Vac Attack
-  { move = 0x1876DB66, level = 3 },                         # Disaster Strike
-  { move = 0xD0A1DBC3, level = 18 },                        # Bungee Ball Burst
-  { move = 0x93885A64, level = 48 },                        # Fire Drill
+  { move = "whd00640", level = 1 },                         # Vac Attack
+  { move = "whs02080", level = 3 },                         # Disaster Strike
+  { move = "who00990", level = 18 },                        # Bungee Ball Burst
+  { move = "whd01070", level = 48 },                        # Fire Drill
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1E515B2E, level = 20 },                        # wkd00670
+  { move = "wkd00670", level = 20 },                        # wkd00670
 ]
 
 [[edit.cards]]
-id = 0x1EC03F8D  # FW/MF · mountain
+id = "c05028150"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, freedom = 297 }
 cells = { rogue_rarity = 5 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Decreto do soberano[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]支配者の勅令[C]\\n[CPASSIVE01]ザナーク・ドメイン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]君主敕令[C]\\n[CPASSIVE01]扎纳克领域[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]君主敕令[C]\\n[CPASSIVE01]扎納克領域[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028150"
+head = "_face/05_GO2/c05028150/c05028150.g4tx"
+hair = "#CECDC9"
+face = "#C77454"
+iris = "#F567B9"
+skin = "#C77454"

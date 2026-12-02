@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010510"  # Tom Stevenson
-moves = [
-  { move = 0x7CACF0B0, level = 11 },                        # Horn Train
-  { move = 0x6B1CF436, level = 17 },                        # Bewildered
-  { move = 0x427719AC, level = 28 },                        # Gale Dash
-  { move = 0x7BA5586C, level = 46 },                        # Mad Express
-]
+id = "tom_stevenson"  # Tom Stevenson
+
+[edit.moves]
+whd00110 = 11  # Horn Train
+who00140 = 17  # Bewildered
+who00270 = 28  # Gale Dash
+whd00510 = 46  # Mad Express
 
 [[edit.cards]]
-id = 0x0BFE2479  # DF/MF · fire
+id = "c01010510"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 207, technique = 207, pressure = 228, physical = 224, intelligence = 275, agility = 190, freedom = 265 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fervor aceso[C]\\nA cada 60 s: tensão da sua equi
 description.ja = "[CPASSIVE01]燃え立つ熱意[C]\\n60秒ごと：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]炽烈热忱[C]\\n每60秒：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]熾烈熱忱[C]\\n每60秒：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010510"
+head = "_face/01_IE1/c01010510/c01010510.g4tx"
+hair = "#836857"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

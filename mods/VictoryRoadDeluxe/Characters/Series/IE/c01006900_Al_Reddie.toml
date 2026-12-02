@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006900"  # Al Reddie
-moves = [
-  { move = 0x33ED6677, level = 7 },                         # Doppelganger
-  { move = 0xC7A9BB3A, level = 20 },                        # Whirlwind Cut
-  { move = 0x3F00EDE9, level = 37 },                        # Dash Storm
-  { move = 0xB2BEB853, level = 50 },                        # Whale Guard
-]
+id = "al_reddie"  # Al Reddie
+
+[edit.moves]
+whd00160 = 7  # Doppelganger
+who00180 = 20  # Whirlwind Cut
+who00220 = 37  # Dash Storm
+whd00490 = 50  # Whale Guard
 
 [[edit.cards]]
-id = 0x03F49A30  # MF/DF · forest
+id = "c01006900"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 271, technique = 277, pressure = 167, physical = 181, intelligence = 216, agility = 157, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Miragem versátil[C]\\nQuando a sua equipa marca:\
 description.ja = "[CPASSIVE01]万能の蜃気楼[C]\\n自チームのゴール時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]万能海市蜃楼[C]\\n己方进球时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]萬能海市蜃樓[C]\\n己方進球時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006900"
+head = "_face/01_IE1/c01006900/c01006900.g4tx"
+hair = "#CAE6D8"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731010"  # Louise Basson
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x06B22DB5, level = 20 },                        # Gyro-Blocker
-  { move = 0xF309624E, level = 30 },                        # Dual Smash
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "louise_basson"  # Louise Basson
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whk01030 = 20  # Gyro-Blocker
+whk00340 = 30  # Dual Smash
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x1EE6E2B1  # GK/MF · forest
+id = "c11731010"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso de ferro[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]鉄の鼓動[C]\\n各ハーフの最後の3分の1：\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁脉搏[C]\\n每个半场的最后三分之一：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵脈搏[C]\\n每個半場的最後三分之一：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731010"
+head = "_face/11_VICTORY/c11731010/c11731010.g4tx"
+hair = "#DB7230"
+face = "#FEDACA"
+iris = "#48B5A0"
+skin = "#FFDACA"

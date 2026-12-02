@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037570"  # Leighton Bolt
-moves = [
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x6C6C932B, level = 23 },                        # Megaton Head
-  { move = 0x5E233E68, level = 51 },                        # Super Elastico
-  { move = 0xDD365E15, level = 56 },                        # Mole Shuffle
-]
+id = "leighton_bolt"  # Leighton Bolt
 VRFW.MoveGrades = [
   { Move = 0x6C6C932B, Grade = 2 },                         # Megaton Head
 ]
 
+[edit.moves]
+who00200 = 20  # Heaven's Time
+whs00910 = 23  # Megaton Head
+who00560 = 51  # Super Elastico
+who00390 = 56  # Mole Shuffle
+
 [[edit.cards]]
-id = 0x2D2CF90F  # DF/MF · wind
+id = "c03037570"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 192, technique = 198, pressure = 244, physical = 243, intelligence = 288, agility = 205, freedom = 230 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Ferocidade do vento[C]\\nPor cada colega «Rebelde
 description.ja = "[CPASSIVE01]風の猛々しさ[C]\\nピッチ上の「反逆者」の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之凶猛[C]\\n场上每有1名「叛逆」的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之兇猛[C]\\n場上每有1名「叛逆」的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037570"
+head = "_face/03_IE3/c03037570/c03037570.g4tx"
+hair = "#E7CA5B"
+face = "#B47641"
+iris = "#001C8E"
+skin = "#B47641"

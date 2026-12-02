@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808090"  # Wilson Ip
-moves = [
-  { move = 0xECD991E4, level = 13 },                        # The Stinger
-  { move = 0xA553C5C8, level = 20 },                        # Clone Block
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "wilson_ip"  # Wilson Ip
+
+[edit.moves]
+whk00650 = 13  # The Stinger
+whk00320 = 20  # Clone Block
+whk00800 = 30  # Shadow Catch
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x1DC1EF36  # GK/DF · forest
+id = "c11808090"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda dupla[C]\\nFísico [CPASSIVE01]+2%[C] para 
 description.ja = "[CPASSIVE01]二重の構え[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]双重守势[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]雙重守勢[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808090"
+head = "_face/11_VICTORY/c11808090/c11808090.g4tx"
+hair = "#3E4649"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FCC7A1"

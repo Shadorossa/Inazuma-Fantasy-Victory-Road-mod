@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120040"  # Tod Ironside
-moves = [
-  { move = 0xDF70E04C, level = 13 },                        # Rodeo Clown
-  { move = 0x1F0836D6, level = 20 },                        # Comet Shot
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0xDEB28A7B, level = 30 },                        # Monkey Turn
-]
 VRFW.MoveGrades = [
   { Move = 0x1F0836D6, Grade = 1 },                         # Comet Shot
 ]
 
+[edit.moves]
+who00090 = 13  # Rodeo Clown
+whs00140 = 20  # Comet Shot
+who00050 = 30  # Dash Accelerator
+who00190 = 30  # Monkey Turn
+
 [[edit.cards]]
-id = 0x9F6E8E98  # DF/MF · fire
+id = "c07120040"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Pequeno gigante[C]\\nPor cada aliado «Muralha» d
 description.ja = "[CPASSIVE01]小さな巨人[C]\\nピッチ上の「壁」のDFの[CPASSIVE01]雷門中[C]の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+10％[C]（最大2人）"
 description.zh_hans = "[CPASSIVE01]小巨人[C]\\n场上每有1名「铁壁」的后卫的[CPASSIVE01]雷门中学[C]的队友：\\n[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+10%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]小巨人[C]\\n場上每有1名「鐵壁」的後衛的[CPASSIVE01]雷門中學[C]的隊友：\\n[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+10%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120040"
+head = "_face/07_ARES/c07120040/c07120040.g4tx"
+hair = "#80511B"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FCC7A1"

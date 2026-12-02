@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036290"  # Jen Erris
-moves = [
-  { move = 0xBC48F489, level = 11 },                        # Claw Slash
-  { move = 0x5B3151F0, level = 20 },                        # Nitro Slap
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0xF2CB0879, level = 68 },                        # Mugen the Hand
-]
+id = "jen_erris"  # Jen Erris
+
+[edit.moves]
+whk00330 = 11  # Claw Slash
+whk00580 = 20  # Nitro Slap
+whk00300 = 38  # Beast Fang
+whk00240 = 68  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x0E5CA561  # GK/DF · fire
+id = "c03036290"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Ferrolho do fogo[C]\\nPoder de [CR]Mão Invencíve
 description.ja = "[CPASSIVE01]炎の閂[C]\\n[CR]ムゲン・ザ・ハンド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰门闩[C]\\n[CR]无限之手[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰門閂[C]\\n[CR]無限之手[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036290"
+head = "_face/03_IE3/c03036290/c03036290.g4tx"
+hair = "#F68F93"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

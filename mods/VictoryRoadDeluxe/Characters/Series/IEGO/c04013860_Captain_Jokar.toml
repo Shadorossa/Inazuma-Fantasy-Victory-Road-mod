@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013860"  # Captain Jokar
-moves = [
-  { move = 0xDA3FF6C9, level = 19 },                        # Criss-Cross
-  { move = 0xC513565C, level = 23 },                        # Doom Spear
-  { move = 0x19C3F43D, level = 26 },                        # Eternal Blizzard
-  { move = 0xEDBAD1F1, level = 52 },                        # Brimstone Rain
-]
+id = "captain_jokar"  # Captain Jokar
+
+[edit.moves]
+who00790 = 19  # Criss-Cross
+whs01400 = 23  # Doom Spear
+whs00440 = 26  # Eternal Blizzard
+whs01630 = 52  # Brimstone Rain
 
 [[edit.cards]]
-id = 0x0CEAA1A4  # FW/MF · forest
+id = "c04013860"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 251, technique = 217, pressure = 177, physical = 230, intelligence = 196, agility = 161, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linhagem do Ressalto[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]リバウンドの系譜[C]\\nチーム全員の[CPASSIVE01]バウンサーラビット[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反弹之系[C]\\n全队[CPASSIVE01]弹跃之兔[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反彈之系[C]\\n全隊[CPASSIVE01]彈躍之兔[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013860"
+head = "_face/04_GO1/c04013860/c04013860.g4tx"
+hair = "#9E4037"
+face = ""
+iris = ""
+skin = "#DAC6A8"

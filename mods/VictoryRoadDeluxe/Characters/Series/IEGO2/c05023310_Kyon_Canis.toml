@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023310"  # Kyon Canis
 moves = [
-  { move = 0xC513565C, level = 1 },                         # Doom Spear
-  { move = 0x650FA58E, level = 17 },                        # Spin Out
-  { move = 0xDE4ED944, level = 42 },                        # Snowstorm Leopard
-  { move = 0x5E5AF1A9, level = 67 },                        # Northern Impact
+  { move = "whs01400", level = 1 },                         # Doom Spear
+  { move = "who00940", level = 17 },                        # Spin Out
+  { move = "whs01710", level = 42 },                        # Snowstorm Leopard
+  { move = "whs00930", level = 67 },                        # Northern Impact
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1BA629D4, level = 43 },                        # wko00930
+  { move = "wko00930", level = 43 },                        # wko00930
 ]
 
 [[edit.cards]]
-id = 0xAE29A9E6  # FW/MF · mountain
+id = "c05023310"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 246, technique = 254, pressure = 182, physical = 170, intelligence = 201, agility = 185, freedom = 259 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Faro de caçador[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]狩人の嗅覚[C]\\n[CPASSIVE01]ザ・ラグーン[C]の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]猎手嗅觉[C]\\n[CPASSIVE01]拉古那尔队[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]獵手嗅覺[C]\\n[CPASSIVE01]拉古那爾隊[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023310"
+head = "_face/05_GO2/c05023310/c05023310.g4tx"
+hair = "#A2C4F4"
+face = "#F6E5CB"
+iris = "#B6FEF6"
+skin = "#F6E5CB"

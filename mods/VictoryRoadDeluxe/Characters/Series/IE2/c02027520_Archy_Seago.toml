@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027520"  # Archy Seago
-moves = [
-  { move = 0x79224D8B, level = 13 },                        # Freeze Shot
-  { move = 0x7DAF3139, level = 28 },                        # Emperor Penguin No. 2
-  { move = 0x039DBAAC, level = 42 },                        # Land of Ice
-  { move = 0xBF6D0AC5, level = 75 },                        # Emperor Penguin No. 3
-]
+id = "archy_seago"  # Archy Seago
+
+[edit.moves]
+whs00200 = 13  # Freeze Shot
+whs00400 = 28  # Emperor Penguin No. 2
+whd00240 = 42  # Land of Ice
+whs01050 = 75  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0xCB4C2F4E  # FW/DF · wind
+id = "c02027520"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 273, technique = 274, pressure = 177, physical = 178, intelligence = 223, agility = 177, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Clarão de redemoinho[C]\\nQuando um colega «Acro
 description.ja = "[CPASSIVE01]渦の閃光[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]漩涡闪光[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]漩渦閃光[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027520"
+head = "_face/02_IE2/c02027520/c02027520.g4tx"
+hair = "#39717B"
+face = "#ECB990"
+iris = "#5E9EAA"
+skin = "#ECB990"

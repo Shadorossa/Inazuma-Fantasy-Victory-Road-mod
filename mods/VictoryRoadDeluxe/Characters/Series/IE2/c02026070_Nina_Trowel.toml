@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026070"  # Nina Trowel
-moves = [
-  { move = 0x4F58F805, level = 10 },                        # Coil Turn
-  { move = 0x18C035B4, level = 21 },                        # Ghost Pull
-  { move = 0x7CACF0B0, level = 21 },                        # Horn Train
-  { move = 0x4BD584B7, level = 37 },                        # Power Charge
-]
+id = "nina_trowel"  # Nina Trowel
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+whd00150 = 21  # Ghost Pull
+whd00110 = 21  # Horn Train
+whd00630 = 37  # Power Charge
 
 [[edit.cards]]
-id = 0x084C7E85  # DF/GK · mountain
+id = "c02026070"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 193, technique = 170, pressure = 188, physical = 232, intelligence = 204, agility = 174, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira da cordilheira[C]\\nQuando um adversár
 description.ja = "[CPASSIVE01]山脈の塹壕[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山脉战壕[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山脈戰壕[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026070"
+head = "_face/02_IE2/c02026070/c02026070.g4tx"
+hair = "#C4ACC2"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

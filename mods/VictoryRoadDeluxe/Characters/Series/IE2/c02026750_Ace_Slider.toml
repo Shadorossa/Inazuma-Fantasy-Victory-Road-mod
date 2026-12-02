@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026750"  # Ace Slider
-moves = [
-  { move = 0xDA628FD4, level = 15 },                        # Sliding Goal
-  { move = 0x5E7E4775, level = 20 },                        # Table-Turner
-  { move = 0xBD8A9EBE, level = 38 },                        # Infinite Wall
-  { move = 0xA6D711A6, level = 42 },                        # Full Power Shield
-]
+id = "ace_slider"  # Ace Slider
+
+[edit.moves]
+whk00070 = 15  # Sliding Goal
+whk00280 = 20  # Table-Turner
+whk00230 = 38  # Infinite Wall
+whk00120 = 42  # Full Power Shield
 
 [[edit.cards]]
-id = 0x3F350A82  # GK/MF · mountain
+id = "c02026750"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vedação de falésia[C]\\nPor cada colega de Mont
 description.ja = "[CPASSIVE01]断崖の柵[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]悬崖围栏[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]懸崖圍欄[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026750"
+head = "_face/02_IE2/c02026750/c02026750.g4tx"
+hair = "#645A2C"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

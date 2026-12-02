@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160040"  # Marcelline Memoir
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
-  { move = 0x568262FA, level = 30 },                        # Dark Tornado
-]
+id = "marcelline_memoir"  # Marcelline Memoir
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00040 = 20  # Illusory Ball
+who00420 = 30  # Meteor Shower
+whs00430 = 30  # Dark Tornado
 
 [[edit.cards]]
-id = 0xC5941DFC  # MF/FW · forest
+id = "c11160040"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 240, technique = 247, pressure = 190, physical = 208, intelligence = 220, agility = 181, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Memórias de uma dama[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]貴婦人の回想録[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]淑女回忆录[C]\\n每个半场的最后三分之一：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]淑女回憶錄[C]\\n每個半場的最後三分之一：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160040"
+head = "_face/11_VICTORY/c11160040/c11160040.g4tx"
+hair = "#F4BB9D"
+face = "#FEE0D6"
+iris = "#676278"
+skin = "#FEE0D6"

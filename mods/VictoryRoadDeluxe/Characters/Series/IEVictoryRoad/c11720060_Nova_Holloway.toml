@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11720060"  # Nova Holloway
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x8AF3EAB9, level = 20 },                        # Hammer of Fury
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-]
+id = "nova_holloway"  # Nova Holloway
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whk00510 = 20  # Hammer of Fury
+whk01100 = 30  # Song of the Three Kingdoms
+whk00870 = 38  # Snakebite
 
 [[edit.cards]]
-id = 0xD47B3AA3  # GK/DF · mountain
+id = "c11720060"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Martelada de gravidade[C]\\nPoder dos remates que 
 description.ja = "[CPASSIVE01]重力ハンマー[C]\\n「野獣」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]重力之锤[C]\\n所受「野兽」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]重力之錘[C]\\n所受「野獸」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720060"
+head = "_face/11_VICTORY/c11720060/c11720060.g4tx"
+hair = "#9D9D9D"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

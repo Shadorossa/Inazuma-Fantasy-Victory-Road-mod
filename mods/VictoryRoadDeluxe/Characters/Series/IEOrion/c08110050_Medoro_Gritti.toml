@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110050"  # Medoro Gritti
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+id = "medoro_gritti"  # Medoro Gritti
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+who00300 = 20  # Double Touch
+who00220 = 30  # Dash Storm
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x379DB5E0  # MF/FW · fire
+id = "c08110050"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Paso doble de tempestade[C]\\nVelocidade de movime
 description.ja = "[CPASSIVE01]嵐のパソドブレ[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风暴斗牛舞[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風暴鬥牛舞[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110050"
+head = "_face/08_ORION/c08110050/c08110050.g4tx"
+hair = "#BDCB7C"
+face = "#BE8E68"
+iris = "#0083A9"
+skin = "#BE8E68"

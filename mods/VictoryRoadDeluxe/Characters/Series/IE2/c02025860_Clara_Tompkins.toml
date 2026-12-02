@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025860"  # Clara Tompkins
-moves = [
-  { move = 0x6DD736DD, level = 20 },                        # Ribbon Shower
-  { move = 0x01DB04F5, level = 26 },                        # Defence Scan
-  { move = 0x27D9B69F, level = 36 },                        # Prima Donna
-  { move = 0xB5B7108F, level = 43 },                        # Shadow Stitch
-]
+id = "clara_tompkins"  # Clara Tompkins
+
+[edit.moves]
+who00440 = 20  # Ribbon Shower
+whd00140 = 26  # Defence Scan
+who00330 = 36  # Prima Donna
+whd00090 = 43  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x0DF1B192  # DF/MF · wind
+id = "c02025860"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barricada de rajada[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]突風のバリケード[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]阵风路障[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]陣風路障[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025860"
+head = "_face/02_IE2/c02025860/c02025860.g4tx"
+hair = "#A93A25"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

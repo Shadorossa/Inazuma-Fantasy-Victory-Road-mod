@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012630"  # Dylan Quint
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x0BFD4D80, level = 17 },                        # Grand Slam
-  { move = 0xC2E6ADBF, level = 32 },                        # Log Roll
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "dylan_quint"  # Dylan Quint
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+who00700 = 17  # Grand Slam
+who00680 = 32  # Log Roll
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xC3BF1F8E  # MF/DF · wind
+id = "c04012630"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ajuda na defesa[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]守備の助け[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守支援[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守支援[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012630"
+head = "_face/04_GO1/c04012630/c04012630.g4tx"
+hair = "#645338"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#EFCFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020160"  # Aren Yarrow
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x73C5AF40, level = 20 },                        # Dash Accelerator
-  { move = 0x55C71D2A, level = 30 },                        # About Face
-  { move = 0x259F08C6, level = 38 },                        # Whirlwind Twister
-]
+id = "aren_yarrow"  # Aren Yarrow
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00050 = 20  # Dash Accelerator
+whd00220 = 30  # About Face
+who00030 = 38  # Whirlwind Twister
 
 [[edit.cards]]
-id = 0x67C65588  # MF/GK · wind
+id = "c07020160"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 240, technique = 257, pressure = 220, physical = 177, intelligence = 247, agility = 192, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estragar a festa[C]\\nTensão ganha [CPASSIVE01]-5
 description.ja = "[CPASSIVE01]水を差す[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]扫兴[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]掃興[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020160"
+head = "_face/07_ARES/c07020160/c07020160.g4tx"
+hair = "#9AA97E"
+face = "#BE8E68"
+iris = "#7D7B6C"
+skin = "#BE8E68"

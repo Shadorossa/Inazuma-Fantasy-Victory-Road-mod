@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210210"  # Torin Sandels
-moves = [
-  { move = 0xC6978232, level = 13 },                        # Dinosaur Roar
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whs01600 = 13  # Dinosaur Roar
+whd01140 = 20  # Particle Accelerator
+who00510 = 30  # Bewilder Blast
+whd00970 = 30  # Fractal Repeller
 
 [[edit.cards]]
-id = 0x8FD39369  # MF/DF · mountain
+id = "c11210210"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 240, technique = 271, pressure = 201, physical = 216, intelligence = 243, agility = 180, freedom = 238 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Lições ao entardecer[C]\\nVelocidade de moviment
 description.ja = "[CPASSIVE01]夕暮れの授業[C]\\n[CPASSIVE01]プラトス[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]黄昏课堂[C]\\n所有[CPASSIVE01]普拉托斯[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]黃昏課堂[C]\\n所有[CPASSIVE01]普拉托斯[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210210"
+head = "_face/11_VICTORY/c11210210/c11210210.g4tx"
+hair = "#3B498E"
+face = "#B3705D"
+iris = "#FC2ABE"
+skin = "#B3705D"

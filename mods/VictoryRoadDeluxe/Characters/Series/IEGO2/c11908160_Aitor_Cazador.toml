@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908160"  # Aitor Cazador
-moves = [
-  { move = 0x4A17EE80, level = 1 },                         # Hunter's Net
-  { move = 0xC324C788, level = 25 },                        # Blast Mine
-  { move = 0x6ADE9E01, level = 37 },                        # Illusory Ball
-  { move = 0x0E0A3F7A, level = 63 },                        # Spatial Portal
-]
+
+[edit.moves]
+whd00730 = 1  # Hunter's Net
+who00780 = 25  # Blast Mine
+who00040 = 37  # Illusory Ball
+whd00840 = 63  # Spatial Portal
 
 [[edit.cards]]
-id = 0x50C74A6B  # DF/MF · forest
+id = "c11908160"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Caçador da mata[C]\\nPor cada adversário «Fera�
 description.ja = "[CPASSIVE01]茂みの狩人[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]密林猎手[C]\\n场上每有1名「野兽」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]密林獵手[C]\\n場上每有1名「野獸」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908160"
+head = "_face/05_GO2/c05029430/c05029430.g4tx"
+hair = "#AC98B3"
+face = "#F1B67C"
+iris = "#70C0C6"
+skin = "#F1B67C"

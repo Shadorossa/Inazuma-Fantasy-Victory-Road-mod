@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700500"  # Eli Hoopsen
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "eli_hoopsen"  # Eli Hoopsen
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00280 = 20  # Three-Legged Rush
+who00870 = 30  # Acrobatic Keep
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xFE2A0CAE  # MF/FW · mountain
+id = "c11700500"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bola Dócil II II[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]従順なボール II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]温顺之球 II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]溫順之球 II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700500"
+head = "_face/11_VICTORY/c11700500/c11700500.g4tx"
+hair = "#48443F"
+face = "#FFD7AD"
+iris = "#C687B6"
+skin = "#FFD7AD"

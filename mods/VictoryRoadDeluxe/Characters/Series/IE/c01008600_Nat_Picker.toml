@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008600"  # Nat Picker
-moves = [
-  { move = 0x3EC287DE, level = 12 },                        # Bubble Gum
-  { move = 0x025FD09B, level = 32 },                        # Volcano Cut
-  { move = 0x3A4FFB6C, level = 48 },                        # The Ikaros
-  { move = 0xC21AFE80, level = 51 },                        # Whirlwind Drop
-]
+id = "nat_picker"  # Nat Picker
+
+[edit.moves]
+who00320 = 12  # Bubble Gum
+whd00340 = 32  # Volcano Cut
+who00520 = 48  # The Ikaros
+whs01000 = 51  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0xE877AA3E  # MF/DF · fire
+id = "c01008600"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 235, technique = 189, pressure = 225, physical = 149, intelligence = 174, agility = 165, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Galope ágil[C]\\nSe estiver a perder: poder de [C
 description.ja = "[CPASSIVE01]敏捷な疾駆[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷飞驰[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷飛馳[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008600"
+head = "_face/01_IE1/c01008600/c01008600.g4tx"
+hair = "#A7310B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

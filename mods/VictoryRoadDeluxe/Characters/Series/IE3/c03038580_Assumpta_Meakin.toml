@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038580"  # Assumpta Meakin
-moves = [
-  { move = 0x3D4653B0, level = 19 },                        # Poison Fog
-  { move = 0x2C3D95DD, level = 20 },                        # Sleeping Dust
-  { move = 0x78E027BC, level = 42 },                        # Shine Drive
-  { move = 0xB5B7108F, level = 46 },                        # Shadow Stitch
-]
+id = "assumpta_meakin"  # Assumpta Meakin
+
+[edit.moves]
+who00120 = 19  # Poison Fog
+whd00470 = 20  # Sleeping Dust
+whs00300 = 42  # Shine Drive
+whd00090 = 46  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xF2D7F596  # DF/MF · fire
+id = "c03038580"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Névoa das cinzas[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]残り火の霧[C]\\n各ハーフの最後の3分の1：\\n「野獣」の味方全員のプレッシャー[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]残烬之雾[C]\\n每个半场的最后三分之一：\\n所有「野兽」的队友的压迫[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]殘燼之霧[C]\\n每個半場的最後三分之一：\\n所有「野獸」的隊友的壓迫[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038580"
+head = "_face/03_IE3/c03038580/c03038580.g4tx"
+hair = "#34344D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

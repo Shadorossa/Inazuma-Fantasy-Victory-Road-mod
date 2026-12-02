@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032100"  # Avinash Chowdhury
-moves = [
-  { move = 0x3D4653B0, level = 1 },                         # Poison Fog
-  { move = 0x8C990270, level = 20 },                        # Gunshot
-  { move = 0x568262FA, level = 25 },                        # Dark Tornado
-  { move = 0x28B0E96F, level = 50 },                        # Heavy Mettle
-]
+id = "avinash_chowdhury"  # Avinash Chowdhury
+
+[edit.moves]
+who00120 = 1  # Poison Fog
+whs01170 = 20  # Gunshot
+whs00430 = 25  # Dark Tornado
+whd00270 = 50  # Heavy Mettle
 
 [[edit.cards]]
-id = 0x52BA3726  # FW/MF · wind
+id = "c03032100"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa venenosa[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]毒霧[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のプレッシャー[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]毒雾[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的压迫[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]毒霧[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的壓迫[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032100"
+head = "_face/03_IE3/c03032100/c03032100.g4tx"
+hair = "#B0BCCC"
+face = "#AC8C75"
+iris = "#8A8542"
+skin = "#AC8C75"

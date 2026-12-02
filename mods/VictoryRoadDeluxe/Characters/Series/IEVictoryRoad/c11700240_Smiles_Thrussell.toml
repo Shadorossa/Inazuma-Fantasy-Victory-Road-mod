@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700240"  # Smiles Thrussell
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "smiles_thrussell"  # Smiles Thrussell
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whd00600 = 20  # Gravestone
+whd00670 = 30  # Stone Prison
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x9F09DF2F  # DF/MF · mountain
+id = "c11700240"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro de Fãs[C]\\nPor cada colega de Montanha em c
 description.ja = "[CPASSIVE01]ファンの壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]粉丝之墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]粉絲之牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700240"
+head = "_face/11_VICTORY/c11700240/c11700240.g4tx"
+hair = "#C5C5C5"
+face = "#FFDCC9"
+iris = "#D9A99D"
+skin = "#FFDCC9"

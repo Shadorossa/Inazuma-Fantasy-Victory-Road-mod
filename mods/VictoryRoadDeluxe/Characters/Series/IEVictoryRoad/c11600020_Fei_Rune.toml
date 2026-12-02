@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11600020"  # Fei Rune
 moves = [
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0xF94FAAA7, level = 30 },                        # Decoy Deploy
-  { move = 0x00AF8010, level = 38 },                        # Splitting Hares
+  { move = "whs01940", level = 13 },                        # Bouncing Bunny
+  { move = "who00810", level = 30 },                        # Dance on Air
+  { move = "who01070", level = 30 },                        # Decoy Deploy
+  { move = "whs02190", level = 38 },                        # Splitting Hares
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9C30BFB6, level = 20 },                        # wks02050
+  { move = "wks02050", level = 20 },                        # wks02050
 ]
 celebrations = ["VictoryRoadDeluxe.cross_fei"]
 celebration_auto = "VictoryRoadDeluxe.cross_fei"
 
 [[edit.cards]]
-id = 0x018B7F62  # FW/MF · forest
+id = "c11600020"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 317 }
 cells = { rogue_rarity = 5 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Coelho da sorte[C]\\nCom um colega com keshin em c
 description.ja = "[CPASSIVE01]幸運のウサギ[C]\\n化身を持つの味方がピッチにいる間：キック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]幸运兔[C]\\n场上有拥有化身的队友时：踢力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]幸運兔[C]\\n場上有擁有化身的隊友時：踢力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600020"
+head = "_face/11_VICTORY/c11600020/c11600020.g4tx"
+hair = "#8ECE89"
+face = "#FECBB8"
+iris = "#19D9C0"
+skin = "#FECBB8"

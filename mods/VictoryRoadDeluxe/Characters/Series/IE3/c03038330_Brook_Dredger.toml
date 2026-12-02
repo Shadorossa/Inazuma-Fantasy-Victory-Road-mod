@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038330"  # Brook Dredger
-moves = [
-  { move = 0x2CFC3E63, level = 27 },                        # Dragon Crash
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0x73C5AF40, level = 36 },                        # Dash Accelerator
-  { move = 0x18C035B4, level = 50 },                        # Ghost Pull
-]
+id = "brook_dredger"  # Brook Dredger
+
+[edit.moves]
+whs00060 = 27  # Dragon Crash
+who00510 = 30  # Bewilder Blast
+who00050 = 36  # Dash Accelerator
+whd00150 = 50  # Ghost Pull
 
 [[edit.cards]]
-id = 0x15AE50EF  # MF/DF · mountain
+id = "c03038330"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 263, technique = 243, pressure = 176, physical = 143, intelligence = 196, agility = 166, freedom = 417 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ímpeto da montanha[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]山の勢い[C]\\n山属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之冲劲[C]\\n所有山属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之衝勁[C]\\n所有山屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038330"
+head = "_face/03_IE3/c03038330/c03038330.g4tx"
+hair = "#353E51"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

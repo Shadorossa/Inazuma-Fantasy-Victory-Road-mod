@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210360"  # Hugo Severian
-moves = [
-  { move = 0x19B4B151, level = 13 },                        # Great Blaster
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-]
+
+[edit.moves]
+whs02180 = 13  # Great Blaster
+whd00790 = 20  # Ozone Flayer
+whs01970 = 30  # Plasma Ball
+who00810 = 30  # Dance on Air
 
 [[edit.cards]]
-id = 0xC1506F99  # FW/MF · wind
+id = "c11210360"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 340, control = 246, technique = 252, pressure = 197, physical = 196, intelligence = 220, agility = 167, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Grande canhonaço[C]\\nNo meio-campo adversário:\
 description.ja = "[CPASSIVE01]大砲の一撃[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]巨炮轰击[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]巨砲轟擊[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210360"
+head = "_face/11_VICTORY/c11210360/c11210360.g4tx"
+hair = "#C0C0C0"
+face = "#FFDECD"
+iris = "#FF73FF"
+skin = "#FFDECD"

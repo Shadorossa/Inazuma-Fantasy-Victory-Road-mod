@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004110"  # Hayden Whyrl
-moves = [
-  { move = 0xA2FB4736, level = 21 },                        # Flying Fish
-  { move = 0x19C3F43D, level = 43 },                        # Eternal Blizzard
-  { move = 0x7E2BE557, level = 47 },                        # Legendary Wolf
-  { move = 0x650FA58E, level = 64 },                        # Spin Out
-]
+id = "hayden_whyrl"  # Hayden Whyrl
+
+[edit.moves]
+whs01640 = 21  # Flying Fish
+whs00440 = 43  # Eternal Blizzard
+whs00600 = 47  # Legendary Wolf
+who00940 = 64  # Spin Out
 
 [[edit.cards]]
-id = 0xECCD1DE5  # FW/MF · wind
+id = "c04004110"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cardume alado[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]翼ある魚群[C]\\nピッチ上の[CPASSIVE01]青葉学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]飞翼鱼群[C]\\n场上每有1名[CPASSIVE01]青叶学园[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飛翼魚群[C]\\n場上每有1名[CPASSIVE01]青葉學園[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004110"
+head = "_face/04_GO1/c04004110/c04004110.g4tx"
+hair = "#F3E8D4"
+face = "#BA8D6C"
+iris = "#3D2A25"
+skin = "#BA8D6C"

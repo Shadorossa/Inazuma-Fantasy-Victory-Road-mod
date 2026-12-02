@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "edit_avatar11"  # Avatar
-moves = [
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xB813E775, level = 25 },                        # Flaming Firebird
-]
+
+[edit.moves]
+whs01580 = 1  # Doom Dive Drive
+whd00610 = 1  # Racing Flame
+who00670 = 15  # Pyrokinetic
+whs03190 = 25  # Flaming Firebird
 
 [[edit.cards]]
-id = 0x5EAEF7EA  # FW/MF · fire
+id = "edit_avatar11"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"

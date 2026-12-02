@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006000"  # Pascal Richter
-moves = [
-  { move = 0x520F1E48, level = 12 },                        # Psycho Shot
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x67F17FA8, level = 41 },                        # Mega Quake
-  { move = 0x637C031A, level = 70 },                        # No Escape
-]
+id = "pascal_richter"  # Pascal Richter
+
+[edit.moves]
+whs00230 = 12  # Psycho Shot
+whd00040 = 30  # Earthquake
+whd00200 = 41  # Mega Quake
+whd00400 = 70  # No Escape
 
 [[edit.cards]]
-id = 0x0C25A1BF  # MF/DF · mountain
+id = "c01006000"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 273, technique = 282, pressure = 147, physical = 193, intelligence = 207, agility = 165, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra paciente[C]\\nSe estiver a perder:\\ntempo 
 description.ja = "[CPASSIVE01]忍耐の影[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]耐心暗影[C]\\n落后时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]耐心暗影[C]\\n落後時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006000"
+head = "_face/01_IE1/c01006000/c01006000.g4tx"
+hair = "#A74B18"
+face = "#E7B070"
+iris = "#000000"
+skin = "#E7B070"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028730"  # Virgil Amber
-moves = [
-  { move = 0xDA628FD4, level = 1 },                         # Sliding Goal
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x8FBCFC3C, level = 52 },                        # Blazing Knuckle
-  { move = 0xF64674CB, level = 70 },                        # Fist of Justice
-]
+id = "virgil_amber"  # Virgil Amber
+
+[edit.moves]
+whk00070 = 1  # Sliding Goal
+whk00020 = 13  # Power Shield
+whk00210 = 52  # Blazing Knuckle
+whk00440 = 70  # Fist of Justice
 
 [[edit.cards]]
-id = 0x89B0DA37  # GK/MF · mountain
+id = "c02028730"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 204, technique = 185, pressure = 201, physical = 247, intelligence = 197, agility = 251, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rede do planalto[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]台地の網[C]\\n「アクロバット」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]高原之网[C]\\n所受「杂技型」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]高原之網[C]\\n所受「雜技型」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028730"
+head = "_face/02_IE2/c02028730/c02028730.g4tx"
+hair = "#8D4E27"
+face = "#ECB990"
+iris = "#111110"
+skin = "#ECB990"

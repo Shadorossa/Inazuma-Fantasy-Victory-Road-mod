@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002150"  # Mitch Grumble
-moves = [
-  { move = 0x6ADE9E01, level = 17 },                        # Illusory Ball
-  { move = 0xC66BD10D, level = 32 },                        # Zigzag Spark
-  { move = 0x07D16DA0, level = 35 },                        # Inazuma-1
-  { move = 0xB5B7108F, level = 47 },                        # Shadow Stitch
-]
+id = "mitch_grumble"  # Mitch Grumble
+
+[edit.moves]
+who00040 = 17  # Illusory Ball
+who00080 = 32  # Zigzag Spark
+whs00050 = 35  # Inazuma-1
+whd00090 = 47  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xFFF2A89A  # MF/DF · wind
+id = "c01002150"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 259, technique = 217, pressure = 194, physical = 169, intelligence = 186, agility = 178, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truques de recreio[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]休み時間のワザ[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]课间把戏[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]課間把戲[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002150"
+head = "_face/01_IE1/c01002150/c01002150.g4tx"
+hair = "#5F5C31"
+face = "#FFDDAD"
+iris = ""
+skin = "#FFDDAD"

@@ -1,0 +1,46 @@
+type = "VRFW.Game.SpriteRedirect"
+schema = 1
+# Game kit items with no icon in icon_item07.g4tx: their keys are served from the mod's own atlas (image.toml beside it).
+
+[[add]]
+id = "kit_icons"
+atlas = "#/menu/200_icon/02_icon_item/icon_item07.g4tx"
+own_atlas = "#/menu/200_icon/02_icon_item/basicqol_kit_icons.g4tx"
+sprites = ["uni_u031801", "uni_u050801", "uni_u111201_st02"]
+
+[[add.embed]]
+type = "VRFW.Image"
+# Icons of the three game kit items that ship without one, built at start from the game kit icon of the same model
+# (served through kit_icons.toml beside it).
+schema = 1
+atlas = "#/menu/200_icon/02_icon_item/basicqol_kit_icons.g4tx"
+
+[[add.embed.VRFW.ImageTexture]]
+id = "uni_u031801"
+recipe = "icon_of_uni_u031001"
+size = [256, 256]
+
+[[add.embed.VRFW.ImageTexture]]
+id = "uni_u050801"
+recipe = "icon_of_uni_u040101"
+size = [256, 256]
+
+[[add.embed.VRFW.ImageTexture]]
+id = "uni_u111201_st02"
+recipe = "icon_of_uni_u111201"
+size = [256, 256]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "icon_of_uni_u031001"
+game = "#/menu/200_icon/02_icon_item/icon_item07.g4tx"
+texture = "uni_u031001"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "icon_of_uni_u040101"
+game = "#/menu/200_icon/02_icon_item/icon_item07.g4tx"
+texture = "uni_u040101"
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "icon_of_uni_u111201"
+game = "#/menu/200_icon/02_icon_item/icon_item07.g4tx"
+texture = "uni_u111201"

@@ -695,7 +695,7 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_pick(need)
 end
 
 -- Sends the difficulty to the tournament, then closes the grid.
-function VictoryRoadDeluxe.battle_bay_tournament_grid_start(a1, a2, prev)
+function VictoryRoadDeluxe.battle_bay_tournament_grid_start()
   local idx = 0
   local okd, d = pcall(GetSelectDifficultyIdx)
   if okd and type(d) == "number" then
@@ -721,12 +721,13 @@ function VictoryRoadDeluxe.battle_bay_tournament_grid_start(a1, a2, prev)
     funcLuaCommand(320421347, VictoryRoadDeluxe.battle_bay_tournament.GRID_MENU)
     return
   end
-  if info.campaign and prev ~= nil then
-    VictoryRoadDeluxe.battle_bay_tournament_log("the game started its own campaign (the Decide hook did not run): a plain campaign")
-    prev(a1, a2)
+  -- The game's own Campaign start ran instead of the draw (the Decide hook failed): never played as a plain Campaign
+  -- under the tournament's name; the grid stays and the Campaign's block comes back at the stadium menu's sync.
+  if info.campaign then
+    VictoryRoadDeluxe.battle_bay_tournament_grid_fail("the game started its own Campaign: the Decide hook did not draw the run (log of battle_bay_tournament.lua)")
     return
   end
-  VictoryRoadDeluxe.battle_bay_tournament_grid_fail("no tournament after the start (log of scripts/tournament.lua)")
+  VictoryRoadDeluxe.battle_bay_tournament_grid_fail("no tournament after the start (log of battle_bay_tournament.lua)")
 end
 
 function VictoryRoadDeluxe.battle_bay_tournament_grid_close_groups(why)
@@ -789,7 +790,7 @@ do
       if a1 == VictoryRoadDeluxe.battle_bay_tournament.START_BTN and info.configured then
         VictoryRoadDeluxe.battle_bay_tournament_grid.start_sent = true
         VictoryRoadDeluxe.battle_bay_tournament_grid.co = coroutine.create(function()
-          VictoryRoadDeluxe.battle_bay_tournament_grid_start(a1, a2, decide)
+          VictoryRoadDeluxe.battle_bay_tournament_grid_start()
         end)
         return 1
       end
@@ -838,7 +839,7 @@ do
         G.start_sent = true
         VictoryRoadDeluxe.battle_bay_tournament_log("start: the run is drawn (the start pressed), the difficulty goes to the tournament")
         G.co = coroutine.create(function()
-          VictoryRoadDeluxe.battle_bay_tournament_grid_start(nil, nil, nil)
+          VictoryRoadDeluxe.battle_bay_tournament_grid_start()
         end)
       elseif type(info.failed) == "string" and info.failed ~= "" then
         local why = info.failed

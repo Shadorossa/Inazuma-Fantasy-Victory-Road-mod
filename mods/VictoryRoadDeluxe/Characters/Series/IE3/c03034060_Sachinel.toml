@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034060"  # Sachinel
-moves = [
-  { move = 0x6E53E2B3, level = 1 },                         # Angel Ball
-  { move = 0x6633159F, level = 20 },                        # Gravitation
-  { move = 0x3A3634AD, level = 57 },                        # Excalibur
-  { move = 0x21127474, level = 75 },                        # Ultra Moon
-]
+id = "sachinel"  # Sachinel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00300 = 20  # Gravitation
+whs00970 = 57  # Excalibur
+who00630 = 75  # Ultra Moon
 
 [[edit.cards]]
-id = 0x2049A54B  # MF/FW · mountain
+id = "c03034060"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 250, technique = 270, pressure = 224, physical = 166, intelligence = 265, agility = 201, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lua de arcanjo[C]\\nAo ganhar com [CR]Super Lua[C]
 description.ja = "[CPASSIVE01]大天使の月[C]\\n[CR]ウルトラムーン[C]の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]大天使之月[C]\\n[CR]至高之月[C]成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]大天使之月[C]\\n[CR]至高之月[C]成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034060"
+head = "_face/03_IE3/c03034060/c03034060.g4tx"
+hair = "#A085B8"
+face = "#EDB991"
+iris = "#3E1926"
+skin = "#EDB991"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11720070"  # Lyra Nazar
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0xC19E2AEE, level = 20 },                        # Pegasus Shot
-  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "lyra_nazar"  # Lyra Nazar
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+whs01200 = 20  # Pegasus Shot
+whs00520 = 30  # Acrobat Bomber
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0xCD600BE2  # FW/DF · forest
+id = "c11720070"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Luz do triângulo[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]トライアングルの光[C]\\n[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]三角之光[C]\\n[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]三角之光[C]\\n[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720070"
+head = "_face/11_VICTORY/c11720070/c11720070.g4tx"
+hair = "#3E382C"
+face = "#D3A898"
+iris = "#A18D6A"
+skin = "#D3A898"

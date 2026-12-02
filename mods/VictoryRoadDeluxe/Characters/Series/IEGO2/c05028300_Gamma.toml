@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028300"  # Gamma
 moves = [
-  { move = 0xD32B8500, level = 10 },                        # Atomic Spin
-  { move = 0xD262F964, level = 38 },                        # Format Disk
-  { move = 0xE35B59DB, level = 38 },                        # Twin Sun Smash
-  { move = 0x1BF20F08, level = 67 },                        # Omega Assault
+  { move = "whs02200", level = 10 },                        # Atomic Spin
+  { move = "who01040", level = 38 },                        # Format Disk
+  { move = "whs02120", level = 38 },                        # Twin Sun Smash
+  { move = "whs02280", level = 67 },                        # Omega Assault
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF30EB722, level = 20 },                        # wko00680
+  { move = "wko00680", level = 20 },                        # wko00680
 ]
 
 [[edit.cards]]
-id = 0x60331FA6  # FW/MF · forest
+id = "c05028300"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 289, technique = 242, pressure = 167, physical = 163, intelligence = 242, agility = 182, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ordem de carga[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]突撃命令[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]冲锋命令[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]衝鋒命令[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028300"
+head = "_face/05_GO2/c05028300/c05028300.g4tx"
+hair = "#84AEAD"
+face = "#C77454"
+iris = "#A40154"
+skin = "#C77454"

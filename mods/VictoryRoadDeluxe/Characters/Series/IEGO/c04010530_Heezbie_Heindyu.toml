@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010530"  # Heezbie Heindyu
-moves = [
-  { move = 0xEBD03938, level = 23 },                        # Utter Gutsiness Catch
-  { move = 0xC13F00CC, level = 29 },                        # Flower Power
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "heezbie_heindyu"  # Heezbie Heindyu
+
+[edit.moves]
+whk00250 = 23  # Utter Gutsiness Catch
+whk00360 = 29  # Flower Power
+whk00740 = 30  # Anchors Aweigh
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x6BF0695C  # GK/DF · forest
+id = "c04010530"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010530"
+head = "_face/04_GO1/c04010530/c04010530.g4tx"
+hair = "#8C884C"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

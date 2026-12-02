@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050060"  # Moby Tidbitt
-moves = [
-  { move = 0x57BEB7B1, level = 13 },                        # Endeavor Rush
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x2E7B2B84, level = 30 },                        # Thief's Eye
-  { move = 0xACAC21CE, level = 38 },                        # Fake Ball
-]
+id = "moby_tidbitt"  # Moby Tidbitt
+
+[edit.moves]
+who10040 = 13  # Endeavor Rush
+who00110 = 20  # Super Armadillo
+whd00770 = 30  # Thief's Eye
+whd00080 = 38  # Fake Ball
 
 [[edit.cards]]
-id = 0x7B5ED60B  # MF/GK · mountain
+id = "c11050060"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Banquete interminável[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]終わらない晩餐会[C]\\nピッチ上の[CPASSIVE01]西ノ宮中[C]の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]无尽盛宴[C]\\n场上每有1名[CPASSIVE01]西之宫中学[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無盡盛宴[C]\\n場上每有1名[CPASSIVE01]西之宮中學[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050060"
+head = "_face/11_VICTORY/c11050060/c11050060.g4tx"
+hair = "#BA7A96"
+face = "#F0C4A2"
+iris = "#AF663A"
+skin = "#F1C5A2"

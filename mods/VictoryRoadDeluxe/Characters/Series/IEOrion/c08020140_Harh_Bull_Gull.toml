@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020140"  # Harh Bull-gull
-moves = [
-  { move = 0x1E0BF75F, level = 13 },                        # Mega Wall
-  { move = 0xABA58912, level = 20 },                        # Ignited Steal
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "harh_bull_gull"  # Harh Bull-gull
+
+[edit.moves]
+whd00450 = 13  # Mega Wall
+whd00480 = 20  # Ignited Steal
+who00510 = 30  # Bewilder Blast
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0xA3B847E3  # DF/FW · fire
+id = "c08020140"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Muralha de fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の壁[C]\\nピッチ上の火属性の味方1人につき：\\n[CR]イグナイトスティール[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰之墙[C]\\n场上每有1名火属性的队友：[CR]燃火抢断[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰之牆[C]\\n場上每有1名火屬性的隊友：[CR]燃火抄截[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020140"
+head = "_face/08_ORION/c08020140/c08020140.g4tx"
+hair = "#3A4C64"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

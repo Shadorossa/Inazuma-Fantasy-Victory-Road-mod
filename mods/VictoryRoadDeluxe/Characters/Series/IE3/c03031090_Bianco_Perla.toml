@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031090"  # Bianco Perla
-moves = [
-  { move = 0x30A819A7, level = 1 },                         # Twin Boost F
-  { move = 0x142DBE2A, level = 15 },                        # Foul Offence
-  { move = 0x17A96A44, level = 35 },                        # Clone Faker
-  { move = 0x7DAF3139, level = 42 },                        # Emperor Penguin No. 2
-]
+id = "bianco_perla"  # Bianco Perla
 VRFW.MoveGrades = [
   { Move = 0x30A819A7, Grade = 1 },                         # Twin Boost F
 ]
 
+[edit.moves]
+whs00770 = 1  # Twin Boost F
+who00210 = 15  # Foul Offence
+who00010 = 35  # Clone Faker
+whs00400 = 42  # Emperor Penguin No. 2
+
 [[edit.cards]]
-id = 0x900F49B6  # FW/MF · mountain
+id = "c03031090"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Pérola negra[C]\\nPoder das supertécnicas [CPASS
 description.ja = "[CPASSIVE01]黒真珠[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]黑珍珠[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]黑珍珠[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031090"
+head = "_face/03_IE3/c03031090/c03031090.g4tx"
+hair = "#ABB68C"
+face = "#FFD6BA"
+iris = "#45490D"
+skin = "#FFD6BA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701040"  # Coby Cogsworth
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "coby_cogsworth"  # Coby Cogsworth
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00090 = 20  # Shadow Stitch
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x24316C24  # DF/MF · forest
+id = "c11701040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa de Última Hora[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]土壇場の守り[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后关头的防守[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後關頭的防守[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701040"
+head = "_face/11_VICTORY/c11701040/c11701040.g4tx"
+hair = "#CAE476"
+face = "#FECBB8"
+iris = "#65D8C7"
+skin = "#FECBB8"

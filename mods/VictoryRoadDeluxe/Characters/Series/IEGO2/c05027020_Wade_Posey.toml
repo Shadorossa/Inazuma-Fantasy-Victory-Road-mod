@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027020"  # Wade Posey
-moves = [
-  { move = 0xDF8CB373, level = 12 },                        # Sonic Shot
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x39CB2F02, level = 17 },                        # Dragster
-  { move = 0x035C1112, level = 27 },                        # Gungnir
-]
+id = "wade_posey"  # Wade Posey
+
+[edit.moves]
+whs01610 = 12  # Sonic Shot
+whs01560 = 13  # Optimal Trajectory
+who00720 = 17  # Dragster
+whs00650 = 27  # Gungnir
 
 [[edit.cards]]
-id = 0x0820D32B  # FW/MF · forest
+id = "c05027020"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 228, technique = 193, pressure = 158, physical = 217, intelligence = 154, agility = 213, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Campo próprio[C]\\nNo meio-campo adversário: pod
 description.ja = "[CPASSIVE01]自陣[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]本方阵地[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]本方陣地[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027020"
+head = "_face/05_GO2/c05027020/c05027020.g4tx"
+hair = "#FBC660"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

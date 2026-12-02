@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003510"  # Chaz Biggins
-moves = [
-  { move = 0x166B0073, level = 9 },                         # Super Armadillo
-  { move = 0x4031A7F5, level = 20 },                        # Mole Fake
-  { move = 0x1162A8AF, level = 39 },                        # Bewilder Blast
-  { move = 0x316A7390, level = 40 },                        # Land Dragon
-]
+id = "chaz_biggins"  # Chaz Biggins
+
+[edit.moves]
+who00110 = 9  # Super Armadillo
+who00170 = 20  # Mole Fake
+who00510 = 39  # Bewilder Blast
+whs00670 = 40  # Land Dragon
 
 [[edit.cards]]
-id = 0x242BA227  # FW/MF · mountain
+id = "c01003510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 203, technique = 146, pressure = 228, physical = 208, intelligence = 154, agility = 208, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar veloz[C]\\nCom a bola, no meio-campo advers�
 description.ja = "[CPASSIVE01]迅速な眼差し[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷目光[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷目光[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003510"
+head = "_face/01_IE1/c01003510/c01003510.g4tx"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

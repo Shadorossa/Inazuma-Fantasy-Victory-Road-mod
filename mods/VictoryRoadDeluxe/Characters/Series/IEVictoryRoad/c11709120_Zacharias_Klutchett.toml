@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709120"  # Zacharias Klutchett
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "zacharias_klutchett"  # Zacharias Klutchett
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who00800 = 20  # Ball Lightning
+whs00020 = 30  # Twin Boost
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xB61D897A  # MF/FW · fire
+id = "c11709120"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Liberdade de movimento[C]\\nAgilidade [CPASSIVE01]
 description.ja = "[CPASSIVE01]動きの自由[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]行动自由[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]行動自由[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709120"
+head = "_face/11_VICTORY/c11709120/c11709120.g4tx"
+hair = "#DE644F"
+face = "#FDC0A1"
+iris = "#5F4538"
+skin = "#FDC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036940"  # Derry Farmer
-moves = [
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0xDCF43422, level = 24 },                        # Aurora Dribble
-  { move = 0x259F08C6, level = 33 },                        # Whirlwind Twister
-  { move = 0x29B328E6, level = 54 },                        # Spectacle Crash
-]
+id = "derry_farmer"  # Derry Farmer
+
+[edit.moves]
+whd00110 = 1  # Horn Train
+who00290 = 24  # Aurora Dribble
+who00030 = 33  # Whirlwind Twister
+whs00760 = 54  # Spectacle Crash
 
 [[edit.cards]]
-id = 0xB7A734CD  # MF/DF · forest
+id = "c03036940"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 266, technique = 258, pressure = 177, physical = 162, intelligence = 209, agility = 158, freedom = 305 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Tática da folhagem[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]木の葉の戦術[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]树叶之战术[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]樹葉之戰術[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036940"
+head = "_face/03_IE3/c03036940/c03036940.g4tx"
+hair = "#6C6D30"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

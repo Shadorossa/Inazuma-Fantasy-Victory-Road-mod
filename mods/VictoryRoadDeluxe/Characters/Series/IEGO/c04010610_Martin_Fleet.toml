@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010610"  # Martin Fleet
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0xFD9FAF08, level = 31 },                        # Twist 'n' Clout
-  { move = 0x06B22DB5, level = 51 },                        # Gyro-Blocker
-]
+id = "martin_fleet"  # Martin Fleet
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk00780 = 19  # Whip Crack
+whk01190 = 31  # Twist 'n' Clout
+whk01030 = 51  # Gyro-Blocker
 
 [[edit.cards]]
-id = 0x5B80B587  # GK/MF · forest
+id = "c04010610"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ajuda na defesa[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]守備の助け[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守支援[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守支援[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010610"
+head = "_face/04_GO1/c04010610/c04010610.g4tx"
+hair = "#B1AAA6"
+face = "#FFD6BA"
+iris = "#8AADD9"
+skin = "#FFD6BA"

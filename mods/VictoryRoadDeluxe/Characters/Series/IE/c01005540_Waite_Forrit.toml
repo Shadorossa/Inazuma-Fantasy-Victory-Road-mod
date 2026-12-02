@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005540"  # Waite Forrit
-moves = [
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0xDD365E15, level = 28 },                        # Mole Shuffle
-  { move = 0x574008CD, level = 40 },                        # Kung Fu Fighting
-  { move = 0xB37CD264, level = 59 },                        # Am-Bush
-]
+id = "waite_forrit"  # Waite Forrit
+
+[edit.moves]
+who00140 = 15  # Bewildered
+who00390 = 28  # Mole Shuffle
+whs00530 = 40  # Kung Fu Fighting
+whd00590 = 59  # Am-Bush
 
 [[edit.cards]]
-id = 0x7C3709BE  # MF/DF · mountain
+id = "c01005540"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 248, technique = 250, pressure = 188, physical = 186, intelligence = 220, agility = 170, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Artimanha ágil[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]俊敏な小細工[C]\\nボール保持中、敵陣：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷诡计[C]\\n持球时、在对方半场：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷詭計[C]\\n持球時、在對方半場：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005540"
+head = "_face/01_IE1/c01005540/c01005540.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

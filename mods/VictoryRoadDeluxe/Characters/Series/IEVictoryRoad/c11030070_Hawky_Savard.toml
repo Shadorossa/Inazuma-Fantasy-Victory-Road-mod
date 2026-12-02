@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030070"  # Hawky Savard
-moves = [
-  { move = 0x4EA586F0, level = 13 },                        # Grand Glow
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0x79224D8B, level = 30 },                        # Freeze Shot
-  { move = 0xB60E3C60, level = 38 },                        # Plasma Cut
-]
+id = "hawky_savard"  # Hawky Savard
+
+[edit.moves]
+who10050 = 13  # Grand Glow
+whd10030 = 20  # Foil Formula
+whs00200 = 30  # Freeze Shot
+who01000 = 38  # Plasma Cut
 
 [[edit.cards]]
-id = 0xED0512EA  # MF/GK · wind
+id = "c11030070"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Falcão das neves[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]雪の鷹[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]雪鹰[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雪鷹[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030070"
+head = "_face/11_VICTORY/c11030070/c11030070.g4tx"
+hair = "#7191AF"
+face = "#FEDACA"
+iris = "#37717C"
+skin = "#FFDACA"

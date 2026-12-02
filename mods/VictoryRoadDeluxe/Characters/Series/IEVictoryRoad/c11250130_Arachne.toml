@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250130"  # Arachne
-moves = [
-  { move = 0x7748D3F2, level = 13 },                        # Devil Ball
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
-]
+
+[edit.moves]
+who00650 = 13  # Devil Ball
+who00420 = 20  # Meteor Shower
+whd01050 = 30  # La Flamme
+whd00540 = 30  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x4A23E972  # MF/DF · fire
+id = "c11250130"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 231, technique = 289, pressure = 215, physical = 165, intelligence = 223, agility = 165, freedom = 371 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sonho Envenenado[C]\\nAo sofrer falta: tensão da 
 description.ja = "[CPASSIVE01]毒に染まる夢[C]\\nファウルを受けた時：相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]毒梦[C]\\n被犯规时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]毒夢[C]\\n被犯規時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250130"
+head = "_face/11_VICTORY/c11250130/c11250130.g4tx"
+hair = "#2BA5B4"
+face = "#C77454"
+iris = "#9E0436"
+skin = "#C77354"

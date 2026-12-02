@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021270"  # Krypto
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x3B8D915B, level = 1 },                         # Meteor Shower
-  { move = 0x105C91A7, level = 42 },                        # Slingshot
-  { move = 0x2296A01A, level = 53 },                        # Southern Cross
-]
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs01290 = 42  # Slingshot
+who00430 = 53  # Southern Cross
 
 [[edit.cards]]
-id = 0x961F9252  # MF/DF · wind
+id = "c02021270"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 250, technique = 266, pressure = 196, physical = 186, intelligence = 236, agility = 189, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rasto de cometa[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]彗星の尾[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]彗星尾迹[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]彗星尾跡[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021270"
+head = "_face/02_IE2/c02021270/c02021270.g4tx"
+hair = "#B9B88B"
+face = "#FFE1B2"
+iris = "#B33A49"
+skin = "#FFE1B2"

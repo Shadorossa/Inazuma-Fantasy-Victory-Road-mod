@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000690"  # Moe Sart
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "moe_sart"  # Moe Sart
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whd00770 = 13  # Thief's Eye
+whs00310 = 38  # Divine Arrows
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xAE39163F  # FW/DF · forest
+id = "c04000690"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 261, technique = 174, pressure = 217, physical = 159, intelligence = 200, agility = 146, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute de óculos[C]\\nQuando um colega «Cérebro�
 description.ja = "[CPASSIVE01]メガネシュート[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]眼镜射门[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]眼鏡射門[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000690"
+head = "_face/04_GO1/c04000690/c04000690.g4tx"
+hair = "#A6B28E"
+face = "#FEC887"
+iris = ""
+skin = "#FFC988"

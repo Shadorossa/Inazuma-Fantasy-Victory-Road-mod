@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010230"  # Gary Osoto
-moves = [
-  { move = 0x166B0073, level = 18 },                        # Super Armadillo
-  { move = 0x3069B219, level = 25 },                        # Super Sumo Stomp
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x29728358, level = 42 },                        # Planet Shield
-]
+id = "gary_osoto"  # Gary Osoto
+
+[edit.moves]
+who00110 = 18  # Super Armadillo
+whd00360 = 25  # Super Sumo Stomp
+who00070 = 29  # Scorching Tackle
+whd00370 = 42  # Planet Shield
 
 [[edit.cards]]
-id = 0x3C87507E  # DF/MF · wind
+id = "c01010230"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eficiência serena[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]穏やかな効率[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]平静效率[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]平靜效率[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010230"
+head = "_face/01_IE1/c01010230/c01010230.g4tx"
+hair = "#5C5832"
+face = "#E8B06F"
+iris = "#708D93"
+skin = "#E8B06F"

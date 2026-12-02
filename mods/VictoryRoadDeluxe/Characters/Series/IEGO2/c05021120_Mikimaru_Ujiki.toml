@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021120"  # Mikimaru Ujiki
-moves = [
-  { move = 0xE546F47E, level = 3 },                         # Dust Devil
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0xB01D1B68, level = 30 },                        # Power Spike
-]
+id = "mikimaru_ujiki"  # Mikimaru Ujiki
+
+[edit.moves]
+whk01080 = 3  # Dust Devil
+whk00760 = 13  # Combustion Catch
+whk00020 = 20  # Power Shield
+whk00830 = 30  # Power Spike
 
 [[edit.cards]]
-id = 0x2C89E6C0  # GK/MF · forest
+id = "c05021120"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 215, technique = 196, pressure = 220, physical = 201, intelligence = 215, agility = 221, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma da névoa[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]霧の静けさ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]雾之宁静[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]霧之寧靜[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021120"
+head = "_face/05_GO2/c05021120/c05021120.g4tx"
+hair = "#BAB7B0"
+face = "#FECA88"
+iris = ""
+skin = "#FFCA88"

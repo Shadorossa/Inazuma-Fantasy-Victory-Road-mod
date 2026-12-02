@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013580"  # Hal Istic
-moves = [
-  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
-  { move = 0x332CCDC9, level = 20 },                        # Heel Kick
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0xC2E6ADBF, level = 29 },                        # Log Roll
-]
+id = "hal_istic"  # Hal Istic
+
+[edit.moves]
+whs01520 = 12  # Headbanger
+whs00570 = 20  # Heel Kick
+whs01510 = 22  # Bouncing Bomb
+who00680 = 29  # Log Roll
 
 [[edit.cards]]
-id = 0x9AB11F79  # FW/MF · forest
+id = "c04013580"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 271, technique = 196, pressure = 150, physical = 169, intelligence = 177, agility = 193, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013580"
+head = "_face/04_GO1/c04013580/c04013580.g4tx"
+hair = "#578EA8"
+face = "#FFE1B1"
+iris = "#79A678"
+skin = "#FFE1B1"

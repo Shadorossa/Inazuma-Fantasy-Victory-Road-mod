@@ -1,78 +1,54 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Fubuki Himekawa: forward, wind, on the retail c000201 (small) skeleton, girls' group, wearing her own clothes (Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa/Kits/fubuki_outfit.toml; force_kit 1: no team kit replaces them).
 # Authored stats, inside the range of the 26 forward cards of this mod: kick in their lower half, technique, agility and luck in their upper half.
 [[add]]
 id = "fubuki"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 210
-name.ja = "Fubuki Himekawa"
-name.en = "Fubuki Himekawa"
-name.zh_hans = "Fubuki Himekawa"
-name.zh_hant = "Fubuki Himekawa"
-name.es = "Fubuki Himekawa"
-name.fr = "Fubuki Himekawa"
-name.de = "Fubuki Himekawa"
-name.it = "Fubuki Himekawa"
-name.pt = "Fubuki Himekawa"
-short.ja = "Fubuki"
-short.en = "Fubuki"
-short.zh_hans = "Fubuki"
-short.zh_hant = "Fubuki"
-short.es = "Fubuki"
-short.fr = "Fubuki"
-short.de = "Fubuki"
-short.it = "Fubuki"
-short.pt = "Fubuki"
-upper.ja = "FUBUKI HIMEKAWA"
-upper.en = "FUBUKI HIMEKAWA"
-upper.zh_hans = "FUBUKI HIMEKAWA"
-upper.zh_hant = "FUBUKI HIMEKAWA"
-upper.es = "FUBUKI HIMEKAWA"
-upper.fr = "FUBUKI HIMEKAWA"
-upper.de = "FUBUKI HIMEKAWA"
-upper.it = "FUBUKI HIMEKAWA"
-upper.pt = "FUBUKI HIMEKAWA"
-description.ja = "[吹雪/ふぶき]のように[舞/ま]う[少女/しょうじょ]。\n[冷/つめ]たい[風/かぜ]のシュートでゴールを[狙/ねら]う。"
-description.en = "A girl who dances like a snowstorm\nand aims for goal with icy wind shots."
-description.es = "Una chica que baila como una ventisca\ny busca la portería con tiros de viento helado."
-description.fr = "Une fille qui danse comme une tempête de neige\net vise le but avec des tirs de vent glacé."
-description.de = "Ein Mädchen, das wie ein Schneesturm tanzt\nund mit eisigen Windschüssen aufs Tor zielt."
-description.it = "Una ragazza che danza come una bufera\ne punta alla porta con tiri di vento gelido."
-description.pt = "Uma rapariga que dança como uma nevasca\ne procura a baliza com remates de vento gelado."
-description.zh_hans = "如暴风雪般起舞的少女，\n用冰冷的风之射门瞄准球门。"
-description.zh_hant = "如暴風雪般起舞的少女，\n用冰冷的風之射門瞄準球門。"
+name = { all = "Fubuki Himekawa" }
+short = { all = "Fubuki" }
+upper = { all = "FUBUKI HIMEKAWA" }
+description = { all = """
+A girl who dances like a snowstorm
+and aims for goal with icy wind shots.""", es = """
+Una chica que baila como una ventisca
+y busca la portería con tiros de viento helado.""", fr = """
+Une fille qui danse comme une tempête de neige
+et vise le but avec des tirs de vent glacé.""", de = """
+Ein Mädchen, das wie ein Schneesturm tanzt
+und mit eisigen Windschüssen aufs Tor zielt.""", it = """
+Una ragazza che danza come una bufera
+e punta alla porta con tiri di vento gelido.""", pt = """
+Uma rapariga que dança como uma nevasca
+e procura a baliza com remates de vento gelado.""", ja = """
+[吹雪/ふぶき]のように[舞/ま]う[少女/しょうじょ]。
+[冷/つめ]たい[風/かぜ]のシュートでゴールを[狙/ねら]う。""", zh_hans = """
+如暴风雪般起舞的少女，
+用冰冷的风之射门瞄准球门。""", zh_hant = """
+如暴風雪般起舞的少女，
+用冰冷的風之射門瞄準球門。""" }
+team = 0
 
 [add.base_row]
-id = 0x19E7F986  # crc32("c90710000")
-name = "c90710000"
-name_text = 0xF1637D3F  # crc32("c90710000_name")
-short_name_text = 0xD08258A9  # crc32("c90710000_short")
-upper_name_text = 0x31F51797  # crc32("c90710000_upper")
-description_text = 0x9B708313  # crc32("c90710000_description")
-model = 0x883FBAD2
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 
 [add.new_model]
-id = 0x883FBAD2  # crc32("c90710000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0x74E8088B  # crc32("c90710000_body"), Tables/guest_bodies.toml
+body = "c90710000_body"  # crc32("c90710000_body"), Tables/guest_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90710000/c90710000.g4md"
-clothes = 0x85A88599  # crc32("u90710000_10"), her outfit, Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa/Kits/fubuki_outfit.toml
-skin_color = 0xFFE3C6FF  # her skin: the most common colour of her face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+clothes = "u90710000_10"  # crc32("u90710000_10"), her outfit, Characters/Series/IEYokaiWatch/c90710000_Fubuki_Himekawa/Kits/fubuki_outfit.toml
+skin_color = "#FFE3C6"  # her skin: the most common colour of her face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0xB9549BEA  # crc32("c90710000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 210
 element = "wind"
 position = "fw"
@@ -85,3 +61,91 @@ moves = [
     { move = "whs02810", level = 38 },                    # Polar Pike (shot, wind, 540)
     { move = "whs02590", level = 60 },                    # Stargazer (shot, wind, 640)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Fubuki Himekawa: Blizzard — each goal of her team, her shot technique power +3 % (max 3)
+[[add.embed.add]]
+id = "c90710000_blizzard"
+blocks = ["fubuki_when_goal_by_team", "fubuki_stack_max3", "fubuki_techniquepower_self_shoot_3", "fubuki_card_c90710000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90710000"
+passive = "c90710000_blizzard"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90710000"
+tags = ["rookie", "striker"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Fubuki Himekawa: Blizzard
+[[add.embed.VRFW.Trigger]]
+id = "fubuki_when_goal_by_team"
+on = "match:goal"
+by = "team"
+
+[[add.embed.VRFW.Stack]]
+id = "fubuki_stack_max3"
+max = 3
+
+[[add.embed.VRFW.TechniquePower]]
+id = "fubuki_techniquepower_self_shoot_3"
+value = 3
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "fubuki_card_c90710000"
+passive = "own_c90710000"
+unlock = "always"
+
+# Fubuki Himekawa's miximax colours: her own model has no game character to lend him colour keys, so this mod declares them.
+# Her blue hair is the hair colour, her pale skin the face and body skin, and the green iris her iris (each the most
+# common colour of its zone, measured by the model build).
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90710000"
+head = "_face/90_FANTASY/c90710000/c90710000.g4tx"
+hair = "#526584"
+face = "#FFE3C6"
+iris = "#73CBA5"
+skin = "#FFE3C6"
+# The painted zones of her head: skin and eyes on the face atlas, the hair on the head texture.
+zones = { face = "c90710000_face.png", hair = "c90710000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90710000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blizzard[C]\\nEach goal of her team:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max. 3)"
+description.es = "[CPASSIVE01]Ventisca[C]\\nCon cada gol de su equipo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Blizzard[C]\\nÀ chaque but de son équipe :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max. 3)"
+description.de = "[CPASSIVE01]Schneesturm[C]\\nBei jedem Tor ihres Teams:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Bufera[C]\\nA ogni gol della sua squadra:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Nevasca[C]\\nA cada golo da sua equipa:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]吹雪[C]\\nチームがゴールするたびに：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3回）"
+description.zh_hans = "[CPASSIVE01]暴风雪[C]\\n本队每次进球：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3次）"
+description.zh_hant = "[CPASSIVE01]暴風雪[C]\\n本隊每次進球：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3次）"

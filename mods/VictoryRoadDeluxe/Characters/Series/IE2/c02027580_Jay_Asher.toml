@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027580"  # Jay Asher
-moves = [
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x322F0C40, level = 35 },                        # Spider Web
-  { move = 0x70417B2E, level = 44 },                        # Deceptor Dribble
-  { move = 0x68982058, level = 55 },                        # Armadillo Circus
-]
+id = "jay_asher"  # Jay Asher
+
+[edit.moves]
+whd00400 = 30  # No Escape
+whd00060 = 35  # Spider Web
+who00250 = 44  # Deceptor Dribble
+who00340 = 55  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x31A3C7C4  # DF/MF · mountain
+id = "c02027580"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 204, technique = 215, pressure = 212, physical = 259, intelligence = 279, agility = 200, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Retaguarda do cume[C]\\nPor cada colega de Montanh
 description.ja = "[CPASSIVE01]頂の後衛[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山顶后卫[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山頂後衛[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027580"
+head = "_face/02_IE2/c02027580/c02027580.g4tx"
+hair = "#C39854"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

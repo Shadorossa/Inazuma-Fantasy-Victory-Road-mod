@@ -18,9 +18,9 @@ local function card_skin_button_part()
     LOCAL_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,      -- (layer, x, y, z, instance)
     TEXT = @crc:CMND_SET_MENU_TEXT_STRING@,
   }
-  -- What the button shows: for which player, whether it shows, the card frame drawn, the pieces' places.
+  -- What the button shows: for which player, whether it shows, the card drawn (player, look, place), the pieces' places.
   -- `opened`: the instances the menu opened ("layer:instance"), recorded at their OnOpenLayer (Board.open_layer below).
-  local state = {chara = nil, owned = false, declared = nil, frame = nil, card_at = nil, covered = false, on = false,
+  local state = {chara = nil, owned = false, declared = nil, card_at = nil, covered = false, on = false,
     placed = {}, opened = {}, failed = false, told = nil}
 
   local function open(layer, instance)
@@ -41,7 +41,7 @@ local function card_skin_button_part()
       return false
     end
     if state.chara ~= chara then
-      state.chara, state.frame = chara, nil
+      state.chara = chara
       state.owned = type(VRFW.host.command(VRFW.commands.VRFW_CARD_SKIN_LIST, chara)) == "table"
     end
     return state.owned
@@ -80,21 +80,17 @@ local function card_skin_button_part()
   end
 
   -- The small card in the look the player wears: the player's card (VRFW.player_card.draw_owned: the card object of the
-  -- layer, which a mod's card layout may give), drawn again when the player, its place or his look changes. The card's
-  -- y is passed negated: draw_owned takes y down (its place is in the large card's pixels, y up).
+  -- layer, which a mod's card layout may give; the card commands draw the worn look's frame and its rarity frame
+  -- effect), drawn again when the player, its place or his look changes. The card's y is passed negated: draw_owned
+  -- takes y down (its place is in the large card's pixels, y up).
   local function draw_card(chara, cx, cy)
     if not open(L.skin_card, 0) then
       return
     end
-    local at = chara .. ":" .. string.format("%.1f,%.1f", cx, cy)
+    local at = chara .. ":" .. tostring(VRFW.card_style.drawn_look(chara)) .. ":" .. string.format("%.1f,%.1f", cx, cy)
     if state.card_at ~= at then
-      state.card_at, state.frame = at, nil
+      state.card_at = at
       VRFW.player_card.draw_owned(L.skin_card, 0, chara, cx, -cy, B.card_size, {priority = S.priority.skin_card})
-    end
-    local frame = VRFW.card_style.card_frame(chara)
-    if frame ~= state.frame then
-      state.frame = frame
-      VRFW.card_style.paint_frame(L.skin_card, 0, frame)
     end
   end
 
@@ -152,7 +148,7 @@ local function card_skin_button_part()
     state.placed[placed_key(layer, instance, "at")] = nil
     state.placed[placed_key(layer, instance, "on")] = false
     if layer == L.skin_card then
-      state.frame, state.card_at = nil, nil
+      state.card_at = nil
     end
   end
 

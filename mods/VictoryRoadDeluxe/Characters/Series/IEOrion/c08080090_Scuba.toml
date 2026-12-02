@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080090"  # Scuba
-moves = [
-  { move = 0x1C4D4906, level = 13 },                        # Whirlpool
-  { move = 0x46FA651E, level = 20 },                        # Water Veil
-  { move = 0xB2BEB853, level = 30 },                        # Whale Guard
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-]
+id = "scuba"  # Scuba
+
+[edit.moves]
+whd00750 = 13  # Whirlpool
+who00470 = 20  # Water Veil
+whd00490 = 30  # Whale Guard
+whs03080 = 30  # Cannonball
 
 [[edit.cards]]
-id = 0x5D644B38  # DF/FW · wind
+id = "c08080090"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do recife[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]サンゴ礁の壁[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]礁石之墙[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]礁石之牆[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080090"
+head = "_face/08_ORION/c08080090/c08080090.g4tx"
+hair = "#251E14"
+face = "#FDC7A1"
+iris = "#7491A1"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130120"  # Augusto Gomez
-moves = [
-  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0xB7300568, level = 38 },                        # Double Tornado
-]
+id = "augusto_gomez"  # Augusto Gomez
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whs01290 = 20  # Slingshot
+who00510 = 30  # Bewilder Blast
+whs00780 = 38  # Double Tornado
 
 [[edit.cards]]
-id = 0xF5966A99  # MF/FW · mountain
+id = "c07130120"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 248, technique = 258, pressure = 194, physical = 190, intelligence = 234, agility = 186, freedom = 263 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Toureiro vencedor[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]勝利の闘牛士[C]\\nピッチ上の[CPASSIVE01]バルセロナ・オーブ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]胜利斗牛士[C]\\n场上每有1名[CPASSIVE01]巴塞罗那之珠[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]勝利鬥牛士[C]\\n場上每有1名[CPASSIVE01]巴塞隆納之珠[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130120"
+head = "_face/07_ARES/c07130120/c07130120.g4tx"
+hair = "#C95152"
+face = "#FDC7A1"
+iris = "#D7D049"
+skin = "#FDC7A1"

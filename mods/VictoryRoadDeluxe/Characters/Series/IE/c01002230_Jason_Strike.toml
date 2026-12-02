@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002230"  # Jason Strike
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x06130797, level = 14 },                        # Rolling Kick
-  { move = 0x7EEA4EE9, level = 37 },                        # Blade Attack
-  { move = 0x7A67325B, level = 48 },                        # Flame Dance
-]
+id = "jason_strike"  # Jason Strike
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whs00150 = 14  # Rolling Kick
+whd00210 = 37  # Blade Attack
+whd00410 = 48  # Flame Dance
 
 [[edit.cards]]
-id = 0xABEEB145  # DF/FW · fire
+id = "c01002230"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 228, technique = 251, pressure = 186, physical = 221, intelligence = 290, agility = 173, freedom = 234 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Roubo relâmpago[C]\\nQuando um adversário «Velo
 description.ja = "[CPASSIVE01]稲妻の奪取[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]闪电抢断[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]閃電搶斷[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002230"
+head = "_face/01_IE1/c01002230/c01002230.g4tx"
+hair = "#8A693C"
+face = "#EEAC6B"
+iris = "#3F372E"
+skin = "#EFAD6B"

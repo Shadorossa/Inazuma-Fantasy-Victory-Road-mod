@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012530"  # Ruth Byron
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x332CCDC9, level = 18 },                        # Heel Kick
-  { move = 0x457EB170, level = 25 },                        # Pyrokinetic
-  { move = 0xCF7FA2C4, level = 33 },                        # Gold Rush
-]
+id = "ruth_byron"  # Ruth Byron
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+whs00570 = 18  # Heel Kick
+who00670 = 25  # Pyrokinetic
+whs02510 = 33  # Gold Rush
 
 [[edit.cards]]
-id = 0xC1F9A1D7  # FW/MF · fire
+id = "c04012530"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 257, technique = 221, pressure = 180, physical = 182, intelligence = 184, agility = 170, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012530"
+head = "_face/04_GO1/c04012530/c04012530.g4tx"
+hair = "#CE3A5E"
+face = "#F8C89A"
+iris = "#8F102E"
+skin = "#F8C89A"

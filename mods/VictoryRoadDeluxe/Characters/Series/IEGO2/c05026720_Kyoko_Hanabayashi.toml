@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026720"  # Kyoko Hanabayashi
-moves = [
-  { move = 0x9349F1DA, level = 4 },                         # Zephyr Shot
-  { move = 0xA2FB4736, level = 22 },                        # Flying Fish
-  { move = 0x39CB2F02, level = 25 },                        # Dragster
-  { move = 0xB3CA3CB6, level = 39 },                        # Parkour Power
-]
+id = "kyoko_hanabayashi"  # Kyoko Hanabayashi
+
+[edit.moves]
+whs01460 = 4  # Zephyr Shot
+whs01640 = 22  # Flying Fish
+who00720 = 25  # Dragster
+whs02440 = 39  # Parkour Power
 
 [[edit.cards]]
-id = 0xB5D3A2CB  # FW/MF · wind
+id = "c05026720"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 278, technique = 244, pressure = 157, physical = 181, intelligence = 204, agility = 158, freedom = 335 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Paixão da sereia[C]\\nCom a bola, no meio-campo a
 description.ja = "[CPASSIVE01]人魚の情熱[C]\\nボール保持中、敵陣：\\n[CR]フライングフィッシュ[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]人鱼的热情[C]\\n持球时、在对方半场：[CR]飞鱼迅射[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]人魚的熱情[C]\\n持球時、在對方半場：[CR]飛魚躍動[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026720"
+head = "_face/05_GO2/c05026720/c05026720.g4tx"
+hair = "#464148"
+face = "#E4A363"
+iris = "#95AA6F"
+skin = "#E4A363"

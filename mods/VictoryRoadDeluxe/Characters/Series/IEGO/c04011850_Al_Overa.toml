@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011850"  # Al Overa
-moves = [
-  { move = 0x3EC287DE, level = 13 },                        # Bubble Gum
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x4031A7F5, level = 27 },                        # Mole Fake
-  { move = 0xD1E62D0A, level = 35 },                        # Mushroom Hop
-]
+id = "al_overa"  # Al Overa
+
+[edit.moves]
+who00320 = 13  # Bubble Gum
+who00670 = 22  # Pyrokinetic
+who00170 = 27  # Mole Fake
+who01240 = 35  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x8DCE3AEC  # MF/DF · mountain
+id = "c04011850"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pirueta final[C]\\nQuando um colega «Acrobata» g
 description.ja = "[CPASSIVE01]最後のピルエット[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]最终旋转[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]最終旋轉[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011850"
+head = "_face/04_GO1/c04011850/c04011850.g4tx"
+hair = "#55726E"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

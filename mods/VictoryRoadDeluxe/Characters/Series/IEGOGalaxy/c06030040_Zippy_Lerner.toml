@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030040"  # Zippy Lerner
+id = "zippy_lerner"  # Zippy Lerner
 moves = [
-  { move = 0x2E7B2B84, level = 5 },                         # Thief's Eye
-  { move = 0x12E67CC1, level = 8 },                         # Future Eye
-  { move = 0xED7B7A4F, level = 13 },                        # Defence Equation
-  { move = 0x0F4DC9B3, level = 30 },                        # Logicstical Sync
+  { move = "whd00770", level = 5 },                         # Thief's Eye
+  { move = "who00710", level = 8 },                         # Future Eye
+  { move = "whd01220", level = 13 },                        # Defence Equation
+  { move = "whd01390", level = 30 },                        # Logicstical Sync
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF0F12DC3, level = 20 },                        # wsd000160
+  { move = "wsd000160", level = 20 },                        # wsd000160
 ]
 
 [[edit.cards]]
-id = 0xCF257F39  # DF/MF · wind
+id = "c06030040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030040"
+head = "_face/06_GO3/c06030040/c06030040.g4tx"
+hair = "#C0A0AF"
+face = "#FFE0B1"
+iris = "#D9AE8A"
+skin = "#FFE1B1"

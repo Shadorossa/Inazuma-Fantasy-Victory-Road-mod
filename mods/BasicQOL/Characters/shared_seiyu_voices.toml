@@ -1,0 +1,24 @@
+type = "VRFW.Sound"
+if_option = "shared_seiyu_voices"
+schema = 1
+
+# Shared seiyu (option row shared_seiyu_voices): different characters with the same Japanese voice actor share their
+# technique, keshin and armour shouts as a voice family (docs/internal/types/sound.md «Voice family»): a member gets only
+# the cues it lacks, from the first member below that has it. Unlike the person families of voice_families.toml, the
+# members may differ in body type and age group (the build checks neither). A bank may sit in one family only (a bank
+# named by two is a build ERROR): a character with a person family in voice_families.toml needs that family merged here.
+
+# Elliot Ember / Haizaki Ryouhei (Ares, c07020010: body type 2, middle school) and Bash Lancer / Baddap Sleed
+# (Inazuma Eleven 3, Ogre captain, c03033690: standard kit body, type 0, age group «other»; his card c11250060 plays
+# that bank). Shouts in the ja banks: Elliot Ember 17, Bash Lancer 3.
+[[VRFW.VoiceFamily]]
+Name = "BasicQOL.ElliotEmberSharedSeiyuVoices"
+Members = ["c07020010", "c03033690"]
+
+# Lucas Star / Hikaru Ichihoshi and Philip Star / Mitsuru Ichihoshi (Orion brothers, one Japanese voice actor): Orion
+# c08010020 / c08010010 (standard kit body, type 0, age group «other»), cards c11908130 / c11908120 (body type 2,
+# middle school). Shouts in the ja banks: c08010020 3, the others 0. The card c11908320 of Lucas Star has no bank: it
+# plays c11908130 (Series/IEOrion/c11908320_Lucas_Star.toml).
+[[VRFW.VoiceFamily]]
+Name = "BasicQOL.StarBrothersSharedSeiyuVoices"
+Members = ["c08010020", "c08010010", "c11908130", "c11908120"]

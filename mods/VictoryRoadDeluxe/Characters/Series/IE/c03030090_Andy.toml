@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030090"  # Andy
-moves = [
-  { move = 0xEF3DC416, level = 3 },                         # Skytree Hop
-  { move = 0x17110E3B, level = 21 },                        # Jumbo Sandwich
-  { move = 0x5DA7EA06, level = 28 },                        # Boomerang Bluff
-  { move = 0xA23AEC88, level = 31 },                        # Copy Cut
-]
+id = "andy"  # Andy
+
+[edit.moves]
+whd01120 = 3  # Skytree Hop
+whd00850 = 21  # Jumbo Sandwich
+who00760 = 28  # Boomerang Bluff
+whd01250 = 31  # Copy Cut
 
 [[edit.cards]]
-id = 0x28B32ED3  # DF/MF · mountain
+id = "c03030090"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda constante da montanha[C]\\nQuando um colega
 description.ja = "[CPASSIVE01]山の不変の守り[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之不变守卫[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之不變守衛[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030090"
+head = "_face/03_IE3/c03030090/c03030090.g4tx"
+hair = "#645631"
+face = "#F1B67C"
+iris = "#010101"
+skin = "#F1B67A"

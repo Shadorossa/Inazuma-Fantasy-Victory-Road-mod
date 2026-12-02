@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036160"  # Iwers Mogan
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x9349F1DA, level = 23 },                        # Zephyr Shot
-  { move = 0x7E2BE557, level = 36 },                        # Legendary Wolf
-  { move = 0xEDBAD1F1, level = 51 },                        # Brimstone Rain
-]
+id = "iwers_mogan"  # Iwers Mogan
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01460 = 23  # Zephyr Shot
+whs00600 = 36  # Legendary Wolf
+whs01630 = 51  # Brimstone Rain
 
 [[edit.cards]]
-id = 0xD9BA2850  # FW/MF · wind
+id = "c06036160"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 262, technique = 231, pressure = 221, physical = 188, intelligence = 243, agility = 170, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate do vento[C]\\nPoder de [CPASSIVE01]remate[C
 description.ja = "[CPASSIVE01]風のシュート[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射门[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射門[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036160"
+head = "_face/06_GO3/c06036160/c06036160.g4tx"
+hair = "#364363"
+face = "#C0DBD2"
+iris = "#A43433"
+skin = "#C0DBD2"

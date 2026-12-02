@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220320"  # Rourik Bhatt
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x7C1494CF, level = 20 },                        # Tornado Tunnel
-  { move = 0xC9BAEA82, level = 30 },                        # Eye of the Storm
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00950 = 20  # Tornado Tunnel
+who00980 = 30  # Eye of the Storm
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0xE29CD04D  # MF/DF · fire
+id = "c11220320"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 244, technique = 246, pressure = 184, physical = 208, intelligence = 220, agility = 185, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Redemoinho de Cinzas[C]\\nPor cada colega de Fogo 
 description.ja = "[CPASSIVE01]灰の旋風[C]\\nピッチ上の火属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]灰烬旋风[C]\\n场上每有1名火属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灰燼旋風[C]\\n場上每有1名火屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220320"
+head = "_face/11_VICTORY/c11220320/c11220320.g4tx"
+hair = "#58325B"
+face = "#F2C5A6"
+iris = "#FE09B9"
+skin = "#F2C5A6"

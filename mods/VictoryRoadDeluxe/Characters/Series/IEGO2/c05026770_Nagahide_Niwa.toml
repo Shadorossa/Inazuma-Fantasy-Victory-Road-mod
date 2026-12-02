@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026770"  # Nagahide Niwa
-moves = [
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0xAF150D21, level = 5 },                         # Swallow Counter
-  { move = 0x1C4D4906, level = 10 },                        # Whirlpool
-  { move = 0x64CDCFB9, level = 61 },                        # Rising Dragon
-]
+id = "nagahide_niwa"  # Nagahide Niwa
+
+[edit.moves]
+who00740 = 1  # Easy Breezy
+who01010 = 5  # Swallow Counter
+whd00750 = 10  # Whirlpool
+who00840 = 61  # Rising Dragon
 
 [[edit.cards]]
-id = 0xC8A4568E  # MF/DF · wind
+id = "c05026770"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré de Niwa[C]\\nQuando um colega «Ilusionista�
 description.ja = "[CPASSIVE01]丹羽の潮[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nテクニック[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]丹羽之潮[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：技术[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]丹羽之潮[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：技術[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026770"
+head = "_face/05_GO2/c05026770/c05026770.g4tx"
+hair = "#4D4E7A"
+face = "#F0CFB0"
+iris = "#8684B0"
+skin = "#EFCFB0"

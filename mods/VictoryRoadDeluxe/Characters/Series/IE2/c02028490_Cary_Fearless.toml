@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028490"  # Cary Fearless
-moves = [
-  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x18019E0A, level = 38 },                        # Double Grenade
-  { move = 0xB4B4D106, level = 47 },                        # Dragon Cannon
-]
+id = "cary_fearless"  # Cary Fearless
+
+[edit.moves]
+whs00570 = 17  # Heel Kick
+who00070 = 29  # Scorching Tackle
+whs00540 = 38  # Double Grenade
+whs00580 = 47  # Dragon Cannon
 
 [[edit.cards]]
-id = 0x71198CE4  # FW/MF · fire
+id = "c02028490"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia em bloco[C]\\nTempo de recarga [CPASSIVE0
 description.ja = "[CPASSIVE01]一丸の同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]全队的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028490"
+head = "_face/02_IE2/c02028490/c02028490.g4tx"
+hair = "#9F1A1A"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

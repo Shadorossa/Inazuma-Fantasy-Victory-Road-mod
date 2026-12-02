@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020630"  # Kilo
-moves = [
-  { move = 0xDCC9CCA3, level = 3 },                         # Tesla Coil
-  { move = 0x457EB170, level = 20 },                        # Pyrokinetic
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xF7E49F60, level = 47 },                        # Magnetism
-]
+
+[edit.moves]
+whd01000 = 3  # Tesla Coil
+who00670 = 20  # Pyrokinetic
+who00630 = 30  # Ultra Moon
+whd01030 = 47  # Magnetism
 
 [[edit.cards]]
-id = 0x8861A661  # DF/MF · forest
+id = "c05020630"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corpo de aço da floresta[C]\\nPor cada colega «M
 description.ja = "[CPASSIVE01]森の鋼の体[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林钢躯[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林鋼軀[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020630"
+head = "_face/05_GO2/c05020630/c05020630.g4tx"
+hair = "#4A1111"
+face = "#C77454"
+iris = "#C2CA75"
+skin = "#C77354"

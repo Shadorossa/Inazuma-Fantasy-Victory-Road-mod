@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Earth and Space Routes: the original chains gx_01, gx_02, gx_03, gx_04, gx_05, gx_10, gx_11 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
@@ -76,15 +76,15 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 [[VRFW.Chain.Tile]]
 Id = "start"
 Kind = "start"
-Pos = [11, 4]
-Links = ["s4c04", "s4c22", "s6c00"]
+Pos = [11, 3]
+Links = ["m01", "l19", "s2l17", "s3l13", "s4l14", "s6l15"]
 
   # 1: A Nuestra Bola (gx_01, original level 16; new team)
 [[VRFW.Chain.Tile]]
 Id = "m01"
 Kind = "match"
-Pos = [12, 3]
-Links = ["start", "l19"]  # no lone rival hanging off the start (owner 2026-11-24)
+Pos = [11, 2]
+Links = ["m11"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m01"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -110,8 +110,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m02"
 Kind = "match"
-Pos = [10, 2]
-Links = ["s2l17", "m03"]
+Pos = [13, 2]
+Links = ["m03"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m02"
 Level = 105
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -137,8 +137,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m03"
 Kind = "match"
-Pos = [10, 1]
-Links = ["s2l17"]
+Pos = [14, 1]
+Links = ["s4c27"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m03"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Rusty Pendant» (original drop)
@@ -164,8 +164,8 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "m04"
 Kind = "match"
-Pos = [7, 2]
-Links = ["m05", "s2c22", "m07"]
+Pos = [9, 2]
+Links = ["m07"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m04"
 Level = 107
 [[VRFW.Chain.Tile.Drop]]  # «Bright sandals» (original drop)
@@ -191,8 +191,8 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "m05"
 Kind = "match"
-Pos = [6, 2]
-Links = ["m07", "s3l13"]
+Pos = [7, 1]
+Links = ["s4c04"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m05"
 Level = 110
 [[VRFW.Chain.Tile.Drop]]  # «Charming Camel» (original drop)
@@ -218,8 +218,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m06"
 Kind = "match"
-Pos = [5, 4]
-Links = ["m08", "s3l13"]
+Pos = [9, 4]
+Links = ["m08"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m06"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -245,7 +245,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m07"
 Kind = "match"
-Pos = [6, 1]
+Pos = [8, 1]
+Links = ["m05"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m07"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Sports gloves» (original drop)
@@ -271,8 +272,8 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "m08"
 Kind = "match"
-Pos = [4, 3]
-Links = ["s4l14"]
+Pos = [8, 4]
+Links = ["s4c09"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m08"
 Level = 97
 [[VRFW.Chain.Tile.Drop]]  # «Runaway Train» (original drop)
@@ -298,8 +299,8 @@ Chance = 5
 [[VRFW.Chain.Tile]]
 Id = "m09"
 Kind = "match"
-Pos = [14, 4]
-Links = ["s4c27", "s4c32"]
+Pos = [13, 4]
+Links = ["m10"]
 Team = "tm_cro_legend_GO3_11"
 Level = 105
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -325,8 +326,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m10"
 Kind = "match"
-Pos = [16, 3]
-Links = ["s4c30", "s4c32"]
+Pos = [14, 3]
+Links = ["m12"]
 Team = "tm_cro_legend_GO3_06"
 Level = 109
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -352,8 +353,8 @@ Chance = 25
 [[VRFW.Chain.Tile]]
 Id = "m11"
 Kind = "match"
-Pos = [8, 4]
-Links = ["s4c01"]
+Pos = [11, 1]
+Links = ["s4c32"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m11"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -379,8 +380,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m12"
 Kind = "match"
-Pos = [18, 3]
-Links = ["s4c30", "s5c21", "s5l15"]
+Pos = [15, 3]
+Links = ["s5l15", "m14"]
 Team = "tm_cro_legend_GO3_07"
 Level = 113
 [[VRFW.Chain.Tile.Drop]]  # «Fire Drill» (original drop)
@@ -407,7 +408,7 @@ Chance = 10
 Id = "m13"
 Kind = "match"
 Pos = [17, 2]
-Links = ["s5c07", "s5l15"]
+Links = ["m15", "s5c07"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m13"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Astro Break» (original drop)
@@ -433,8 +434,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m14"
 Kind = "match"
-Pos = [18, 5]
-Links = ["s5c23"]
+Pos = [16, 3]
+Links = ["s5c21"]
 Team = "tm_cro_legend_GO3_08"
 Level = 96
 [[VRFW.Chain.Tile.Drop]]  # «Flower Plower» (original drop)
@@ -460,8 +461,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m15"
 Kind = "match"
-Pos = [15, 2]
-Links = ["m16", "s5c07"]
+Pos = [18, 2]
+Links = ["m16"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m15"
 Level = 104
 [[VRFW.Chain.Tile.Drop]]  # «Kabuki Break» (original drop)
@@ -487,8 +488,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m16"
 Kind = "match"
-Pos = [14, 2]
-Links = ["s6l15"]
+Pos = [19, 2]
+Links = ["s6c00"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m16"
 Level = 109
 [[VRFW.Chain.Tile.Drop]]  # «Goopy Gloopy Goo» (original drop)
@@ -514,8 +515,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m17"
 Kind = "match"
-Pos = [10, 6]
-Links = ["s6c04", "s7l19"]
+Pos = [11, 5]
+Links = ["s7l19", "s7c21"]
 Team = "tm_cro_legend_GO3_05"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Pixie Dolls» (original drop)
@@ -541,8 +542,8 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "m18"
 Kind = "match"
-Pos = [7, 6]
-Links = ["s7c21", "s8l14"]
+Pos = [9, 6]
+Links = ["m19"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m18"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Hunter's Net» (original drop)
@@ -568,8 +569,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m19"
 Kind = "match"
-Pos = [4, 5]
-Links = ["s8c11"]
+Pos = [8, 5]
+Links = ["s4c22"]
 Team = "VictoryRoadDeluxe.gx_earth_space_m19"
 Level = 94
 [[VRFW.Chain.Tile.Drop]]  # «Shot Pocket» (original drop)
@@ -597,207 +598,153 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "l19"
 Kind = "blocked"
-Pos = [11, 3]
-Links = ["m02", "start"]
+Pos = [12, 2]
+Links = ["m02"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000914"  # VictoryRoadDeluxe.gx_pass_odaiba_2 «Pase de Odaiba 2», owned after the win of gx_earth_space m01 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
 Id = "s2l17"
 Kind = "blocked"
-Pos = [9, 2]
+Pos = [10, 2]
+Links = ["m04"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000915"  # VictoryRoadDeluxe.gx_pass_riverbank_2 «Pase de la Ribera 2», owned after the win of gx_earth_space m02 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
-Id = "s2c22"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m02 (owner 2026-11-25: no two rewards in a row)
-Pos = [8, 2]
-Links = ["s2l17"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-
-[[VRFW.Chain.Tile]]
 Id = "s3l13"
 Kind = "blocked"
-Pos = [5, 3]
+Pos = [10, 3]
+Links = ["m06"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000916"  # VictoryRoadDeluxe.gx_pass_steel_tower_1 «Pase de la Torre de Acero 1», owned after the win of gx_earth_space m05 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
-Id = "s4c01"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m08 (owner 2026-11-25: no two rewards in a row)
-Pos = [9, 4]
-Links = ["s4c04"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
-Id = "s4c04"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m08 (owner 2026-11-25: no two rewards in a row)
-Pos = [10, 4]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
 Id = "s4c09"
 Kind = "chest"
-Pos = [2, 2]
-Links = ["s4l14"]
+Pos = [7, 5]
 [[VRFW.Chain.Tile.Reward]]
 Item = "eq_ac0100101"  # stand-in for «accesorio»
 
 [[VRFW.Chain.Tile]]
 Id = "s4l14"
 Kind = "blocked"
-Pos = [3, 3]
+Pos = [12, 3]
+Links = ["m09"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000917"  # VictoryRoadDeluxe.gx_pass_spaceport «Pase del Puerto Espacial», owned after the win of gx_earth_space m08 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
-Id = "s4c22"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m08 (owner 2026-11-25: no two rewards in a row)
-Pos = [12, 4]
-Links = ["s4c27"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
 Id = "s4c27"
 Kind = "chest"
-Pos = [13, 5]
+Pos = [15, 1]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x7FE98F60  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s4c30"
 Kind = "chest"
-Pos = [17, 4]
+Pos = [5, 1]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x41AEB4DF  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s4c32"
 Kind = "chest"
-Pos = [15, 4]
+Pos = [12, 1]
 [[VRFW.Chain.Tile.Reward]]
 Item = "ht30170"  # same name (ITEM_SPECIAL_TACTICS_INFO)
 
 [[VRFW.Chain.Tile]]
 Id = "s5c07"
 Kind = "chest"
-Pos = [16, 2]
+Pos = [17, 1]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x803E3403  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s5l15"
 Kind = "blocked"
-Pos = [18, 2]
+Pos = [16, 2]
+Links = ["m13"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000918"  # VictoryRoadDeluxe.gx_pass_fluth «Pase de Fluth», owned after the win of gx_earth_space m12 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
-Id = "s5c21"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m12 (owner 2026-11-25: no two rewards in a row)
-Pos = [19, 4]
-Links = ["s5c23"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08", "m09", "m10", "m12"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
 Id = "s5c23"
 Kind = "chest"
-Pos = [19, 5]
+Pos = [18, 4]
 [[VRFW.Chain.Tile.Reward]]
 Item = "em050233"  # same name (ITEM_EMBLEM_INFO)
 
 [[VRFW.Chain.Tile]]
-Id = "s6c00"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m16 (owner 2026-11-25: no two rewards in a row)
-Pos = [11, 5]
-Links = ["s6c04"]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08", "m09", "m10", "m12", "m13", "m15", "m16"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
-Id = "s6c04"
-Kind = "blocked"  # was a chest on the road; its reward drops from tile m16 (owner 2026-11-25: no two rewards in a row)
-Pos = [11, 6]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"  # was a chest on the road, then a win lock
-Tiles = ["m02", "m04", "m05", "m06", "m08", "m09", "m10", "m12", "m13", "m15", "m16"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
 Id = "s6c08"
 Kind = "chest"
-Pos = [15, 3]
-Links = ["s6l15"]
+Pos = [21, 2]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0xECB91078  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "s6l15"
 Kind = "blocked"
-Pos = [14, 3]
+Pos = [11, 4]
+Links = ["m17"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000919"  # VictoryRoadDeluxe.gx_pass_galactic «Pase Galáctico», owned after the win of gx_earth_space m16 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
 Id = "s7l19"
 Kind = "blocked"
-Pos = [9, 6]
+Pos = [10, 5]
+Links = ["m18"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000920"  # VictoryRoadDeluxe.gx_pass_limited «Pase Limitado», owned after story match fbtl_cro06_140_010 / fbtl_cro06_150_010 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
 Id = "s7c21"
 Kind = "chest"
-Pos = [8, 6]
-Links = ["s7l19"]
+Pos = [12, 4]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
 Id = "s8c11"
 Kind = "chest"
-Pos = [5, 6]
-Links = ["s8l14"]
+Pos = [6, 5]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
-Id = "s8l14"
-Kind = "blocked"
-Pos = [6, 5]
+Id = "s4c04"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+Pos = [6, 1]
+Links = ["s4c30"]
 [[VRFW.Chain.Tile.Requires]]
-Item = "ke000920"  # VictoryRoadDeluxe.gx_pass_limited «Pase Limitado», owned after story match fbtl_cro06_140_010 / fbtl_cro06_150_010 (Items/chain_passes.toml)
+PreviousRank = "S"  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
 
-  # an empty chest closing the road after m11 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
 [[VRFW.Chain.Tile]]
-Id = "c_end1"
-Kind = "chest"
-Pos = [7, 4]
-Links = ["m11"]
+Id = "s4c22"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+Pos = [7, 6]
+Links = ["s8c11"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
 
-  # an empty chest closing the road after m14 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
 [[VRFW.Chain.Tile]]
-Id = "c_end2"
-Kind = "chest"
-Pos = [17, 5]
-Links = ["m14"]
+Id = "s5c21"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+Pos = [17, 4]
+Links = ["s5c23"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
 
-  # an empty chest closing the road after m19 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
 [[VRFW.Chain.Tile]]
-Id = "c_end3"
-Kind = "chest"
-Pos = [3, 6]
-Links = ["m19"]
+Id = "s6c00"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01; was a chest on the road, then a road lock)
+Pos = [20, 2]
+Links = ["s6c08"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of its road (owner 2026-12-01: rank S only before a road's last chest)
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_gx_earth_space_01"

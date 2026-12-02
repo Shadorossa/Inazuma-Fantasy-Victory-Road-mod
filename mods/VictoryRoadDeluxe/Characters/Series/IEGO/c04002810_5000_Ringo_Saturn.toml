@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002810_5000"  # Ringo Saturn
-moves = [
-  { move = 0xCD6AEF2D, level = 1 },                         # All-Star
-  { move = 0xD471DE6C, level = 30 },                        # Snakebite
-  { move = 0x53E9C2A3, level = 60 },                        # Capable Hands
-  { move = 0xE647BCEE, level = 62 },                        # God Hand V
-]
+
+[edit.moves]
+whk00860 = 1  # All-Star
+whk00870 = 30  # Snakebite
+whk00880 = 60  # Capable Hands
+whk00850 = 62  # God Hand V
 
 [[edit.cards]]
-id = 0x23CE58E4  # GK/MF · mountain
+id = "c04002810_5000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 212, technique = 186, pressure = 216, physical = 263, intelligence = 215, agility = 225, freedom = 385 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002810_5000"
+head = "_face/04_GO1/c04002810/c04002810.g4tx"
+hair = "#7A4E24"
+face = "#D6A05A"
+iris = "#2EA396"
+skin = "#D6A05A"

@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+schema = 3
+# Finn Eleven: a community team (key evt_ct_ft_community_finn_eleven), sent by its owner Finnderman12 as a document
+# with screenshots of his own squad. 4-3-3 Delta, slots 11-15 bench; his goalkeeper and captain is Finn, his community
+# character (Characters/Series/IECommunity/c90800070_Finn). Each member plays the moves of his screenshot in the same order, wears the shirt number
+# of the owner's list and is the first version of that player in the game.
+# A member loadout has 6 slots and a keshin or a miximax takes one of them, so they only appear on a player with a free
+# slot. Nightfall (Gabriel Garcia's sixth move) is not ported yet: its slot holds his keshin until it is
+# (docs/plans/mods/inazumafantasy-port-gaps.md).
+
+[[add]]
+order = 5  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+level = 1
+formation = "4_3_3_delta"  # 4-3-3 Delta
+emblem = "em900003"  # Flash, the crest of the owner's screenshot
+tactics = ["wht30100", "wht30220", "wht30320"]  # Catenaccio Counter, Virtuoso Vulcano, Puppet Master
+stadium = "s87g001"  # Chrono Stadium
+roster = "exact"
+flags = { author = "Finnderman12" }
+name = "Finn Eleven"
+[add.kit]
+of = "tm_cro_go1_1200"  # Eternal Light
+flip = true  # its away kit
+
+[[add.member]]  # Finn · GK; his keshin does not fit
+player = "finn"
+number = 12
+captain = true
+moves = { whk00860 = 1, whk93001 = 1, whk00510 = 1, whk00710 = 1, whk00240 = 1, whk01010 = 1 }
+
+[[add.member]]  # Keenan Sharpe · DF; his keshin does not fit
+player = "c06030030"
+number = 87
+moves = { who00760 = 1, whd01250 = 1, whd01390 = 1, who01300 = 1, whd00380 = 1, rho10050 = 1 }
+
+[[add.member]]  # Gabriel Garcia · DF; his miximax does not fit, Nightfall waits for its port
+player = "c04000030"
+number = 3
+moves = { whd00720 = 1, whd00900 = 1, whd00380 = 1, rhd10050 = 1, who00430 = 1 }
+aura = "wkd00650"  # keshin Brynhildr
+
+[[add.member]]  # Aitor Cazador · DF; his mode change does not fit
+player = "c04000150"
+number = 2
+moves = { whd00730 = 1, who00780 = 1, who00040 = 1, whd00840 = 1, whd00380 = 1, rho10040 = 1 }
+
+[[add.member]]  # Shawn Froste · DF; his mode change does not fit
+player = "c02023290"
+number = 4
+moves = { whd00240 = 1, whs00440 = 1, whs00600 = 1, whd00550 = 1, whs00950 = 1, whs01100 = 1 }
+
+[[add.member]]  # Jude Sharp · MF; his miximax does not fit
+player = "c01000300"
+number = 8
+moves = { who00040 = 1, whs00470 = 1, whs00770 = 1, whs00400 = 1, whs01050 = 1, whs01380 = 1 }
+
+[[add.member]]  # Riccardo Di Rigo · MF; his keshin and miximax do not fit
+player = "c04000090"
+number = 6
+moves = { whd01270 = 1, who00730 = 1, whs01570 = 1, who00850 = 1, who01310 = 1, whs01630 = 1 }
+
+[[add.member]]  # Arion Sherwind · MF; his keshin and miximax do not fit
+player = "c04000080"
+number = 7
+moves = { whd00980 = 1, who00740 = 1, whs02140 = 1, whs01760 = 1, whs01700 = 1, whs02350 = 1 }
+
+[[add.member]]  # Bailong · FW; his keshin and miximax do not fit
+player = "c04003500"
+number = 10
+moves = { whs01670 = 1, who00820 = 1, whs01990 = 1, whs01680 = 1, whs02180 = 1, whs02350 = 1 }
+
+[[add.member]]  # Victor Blade · FW; his keshin and miximax do not fit
+player = "c04000100"
+number = 11
+moves = { whs01470 = 1, whs01580 = 1, whs02480 = 1, whs01660 = 1, whs02180 = 1, whs02650 = 1 }
+
+[[add.member]]  # Lucian Dark · FW; his keshin does not fit
+player = "c04000170"
+number = 9
+moves = { whs00400 = 1, whs01480 = 1, rho10050 = 1, whs01690 = 1, who00820 = 1, rhs10020 = 1 }
+
+[[add.member]]  # Ruger Baran · FW; his keshin does not fit
+player = "c06032120"
+number = 46
+moves = { whs02640 = 1, whs00390 = 1, whd00420 = 1, who00040 = 1, who01290 = 1, who00100 = 1 }
+
+[[add.member]]  # Lucas Star · MF; his aura does not fit
+player = "c08010020"
+number = 14
+moves = { who01450 = 1, whs03230 = 1, whs03280 = 1, whd00790 = 1, rho10040 = 1, whd00780 = 1 }
+
+[[add.member]]  # Hurley Kane · DF; his aura does not fit
+player = "c02024040"
+number = 5
+moves = { whs00460 = 1, whs00990 = 1, whd00750 = 1, whd00490 = 1, whd00530 = 1, whs01160 = 1 }
+
+[[add.member]]  # Xavier Schiller · FW; his aura does not fit
+player = "c07100020"
+number = 18
+moves = { whs02960 = 1, whs02970 = 1, who00430 = 1, who00210 = 1, whs02980 = 1, whs03250 = 1 }
+
+[[add.member]]  # Xene · FW; his aura does not fit
+player = "c02021510"
+number = 16
+moves = { whs00510 = 1, who00430 = 1, whs00810 = 1, whd00290 = 1, whs01430 = 1, whs00820 = 1 }

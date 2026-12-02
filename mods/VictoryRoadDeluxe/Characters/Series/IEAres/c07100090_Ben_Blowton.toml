@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100090"  # Ben Blowton
+id = "ben_blowton"  # Ben Blowton
 birthday = { month = 8, day = 19 }
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0x4D1E465C, level = 20 },                        # Fake Bomber
-  { move = 0x166B0073, level = 30 },                        # Super Armadillo
-  { move = 0x79E3E635, level = 38 },                        # Racing Flame
-]
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+whd00330 = 20  # Fake Bomber
+who00110 = 30  # Super Armadillo
+whd00610 = 38  # Racing Flame
 
 [[edit.cards]]
-id = 0x5000A3B5  # MF/DF · fire
+id = "c07100090"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Saída com fogo[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]炎の飛び出し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]烈火出击[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]烈火出擊[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100090"
+head = "_face/02_IE2/c02020850/c02020850.g4tx"
+hair = "#D79C26"
+face = "#FDC7A1"
+iris = "#286369"
+skin = "#FCC7A1"

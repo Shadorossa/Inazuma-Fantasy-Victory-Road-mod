@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030830"  # David Buckingham
-moves = [
-  { move = 0x2FB941B3, level = 1 },                         # Stone Prison
-  { move = 0x6ADE9E01, level = 16 },                        # Illusory Ball
-  { move = 0x142DBE2A, level = 34 },                        # Foul Offence
-  { move = 0x7DAF3139, level = 57 },                        # Emperor Penguin No. 2
-]
+id = "david_buckingham"  # David Buckingham
+
+[edit.moves]
+whd00670 = 1  # Stone Prison
+who00040 = 16  # Illusory Ball
+who00210 = 34  # Foul Offence
+whs00400 = 57  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0xDC4F97E1  # DF/MF · mountain
+id = "c03030830"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 220, technique = 242, pressure = 248, physical = 224, intelligence = 339, agility = 209, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sentinela do palácio[C]\\nPoder de [CPASSIVE01]bl
 description.ja = "[CPASSIVE01]宮殿の番人[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]宫殿哨兵[C]\\n所有[CPASSIVE01]女王骑士[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]宮殿哨兵[C]\\n所有[CPASSIVE01]女王騎士[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030830"
+head = "_face/03_IE3/c03030830/c03030830.g4tx"
+hair = "#BC8F30"
+face = "#EDB991"
+iris = ""
+skin = "#EDB991"

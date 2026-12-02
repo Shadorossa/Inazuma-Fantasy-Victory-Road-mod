@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006710"  # Willow Withers
-moves = [
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-  { move = 0x3F00EDE9, level = 51 },                        # Dash Storm
-]
+id = "willow_withers"  # Willow Withers
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+who00140 = 25  # Bewildered
+whd00580 = 38  # Desert Blast
+who00220 = 51  # Dash Storm
 
 [[edit.cards]]
-id = 0x1071867B  # MF/DF · forest
+id = "c01006710"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 128, control = 255, technique = 258, pressure = 185, physical = 184, intelligence = 221, agility = 171, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Feitiço ágil[C]\\nAo ganhar um duelo: poder de [
 description.ja = "[CPASSIVE01]敏捷な呪文[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷咒语[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷咒語[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006710"
+head = "_face/01_IE1/c01006710/c01006710.g4tx"
+hair = "#62536A"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

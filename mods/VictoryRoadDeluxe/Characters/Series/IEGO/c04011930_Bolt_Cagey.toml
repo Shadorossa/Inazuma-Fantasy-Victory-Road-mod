@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011930"  # Bolt Cagey
-moves = [
-  { move = 0xADD8A52B, level = 4 },                         # Matchlock Bullet
-  { move = 0x322F0C40, level = 14 },                        # Spider Web
-  { move = 0xC4D13C6B, level = 30 },                        # Katana Kick
-  { move = 0xB37CD264, level = 38 },                        # Am-Bush
-]
+id = "bolt_cagey"  # Bolt Cagey
+
+[edit.moves]
+whs02050 = 4  # Matchlock Bullet
+whd00060 = 14  # Spider Web
+whs01500 = 30  # Katana Kick
+whd00590 = 38  # Am-Bush
 
 [[edit.cards]]
-id = 0xDA56F75D  # FW/DF · wind
+id = "c04011930"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011930"
+head = "_face/04_GO1/c04011930/c04011930.g4tx"
+hair = "#6B8FA3"
+face = "#FABC71"
+iris = "#515968"
+skin = "#FABC71"

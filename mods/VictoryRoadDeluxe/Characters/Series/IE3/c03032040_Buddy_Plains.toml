@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032040"  # Buddy Plains
-moves = [
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x0A3F27B7, level = 13 },                        # Foul Offence 3
-  { move = 0x3526A49C, level = 20 },                        # Road Roller
-  { move = 0x06D2AC29, level = 20 },                        # Diabolical Cut
-]
+id = "buddy_plains"  # Buddy Plains
+
+[edit.moves]
+who00350 = 1  # Foul Offence 2
+who00600 = 13  # Foul Offence 3
+whd00460 = 20  # Road Roller
+whd00540 = 20  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x37149815  # DF/MF · forest
+id = "c03032040"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 182, technique = 173, pressure = 239, physical = 216, intelligence = 258, agility = 201, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rolo compressor[C]\\nQuando um colega «Fera» gan
 description.ja = "[CPASSIVE01]ロードローラー[C]\\n「野獣」の味方のデュエル勝利時：フィジカル[CPASSIVE01]+4％[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]压路机[C]\\n「野兽」的队友赢得对决时：体格[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]壓路機[C]\\n「野獸」的隊友贏得對決時：體格[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032040"
+head = "_face/03_IE3/c03032040/c03032040.g4tx"
+hair = "#902C44"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

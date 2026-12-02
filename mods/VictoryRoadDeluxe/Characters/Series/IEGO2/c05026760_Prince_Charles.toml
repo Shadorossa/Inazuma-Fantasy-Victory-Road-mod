@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026760"  # Prince Charles
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xDBFD9CFE, level = 8 },                         # Big Ball Trick
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x0E0A3F7A, level = 57 },                        # Spatial Portal
-]
+id = "prince_charles"  # Prince Charles
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00690 = 8  # Big Ball Trick
+whd00900 = 20  # Mystic Mist
+whd00840 = 57  # Spatial Portal
 
 [[edit.cards]]
-id = 0xD1BF67CF  # DF/MF · forest
+id = "c05026760"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Porte de príncipe, ânimo de rei[C]\\nNo início 
 description.ja = "[CPASSIVE01]王子の風格、王の気概[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]王子风范，君王气魄[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]王子風範，君王氣魄[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026760"
+head = "_face/05_GO2/c05026760/c05026760.g4tx"
+hair = "#E8E8E8"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

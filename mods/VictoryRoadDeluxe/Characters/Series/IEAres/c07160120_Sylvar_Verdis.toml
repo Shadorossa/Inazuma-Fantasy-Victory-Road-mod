@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160120"  # Sylvar Verdis
-moves = [
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "sylvar_verdis"  # Sylvar Verdis
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x3D76E5E9  # DF/MF · forest
+id = "c07160120"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 197, technique = 205, pressure = 228, physical = 230, intelligence = 271, agility = 209, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arranque fantasma[C]\\nAo recuperar a bola:\\ntens
 description.ja = "[CPASSIVE01]幻の加速[C]\\nボール奪取時：相手チームのテンション[CPASSIVE01]-1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]幽灵加速[C]\\n抢断成功时：对方的气势[CPASSIVE01]-1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]幽靈加速[C]\\n搶斷成功時：對方的氣勢[CPASSIVE01]-1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160120"
+head = "_face/07_ARES/c07160120/c07160120.g4tx"
+hair = "#6B865B"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

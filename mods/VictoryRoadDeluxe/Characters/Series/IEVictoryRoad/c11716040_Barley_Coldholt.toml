@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716040"  # Barley Coldholt
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "barley_coldholt"  # Barley Coldholt
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+whd00900 = 20  # Mystic Mist
+whd00180 = 30  # Harvest
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x84867D2D  # DF/FW · forest
+id = "c11716040"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Colheita do chá gelado[C]\\nPor cada adversário 
 description.ja = "[CPASSIVE01]冷茶の収穫[C]\\nピッチ上の「神秘」の相手1人につき：\\nインテリジェンス[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷茶丰收[C]\\n场上每有1名「神秘」的对手：智力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷茶豐收[C]\\n場上每有1名「神秘」的對手：智力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716040"
+head = "_face/11_VICTORY/c11716040/c11716040.g4tx"
+hair = "#50463C"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

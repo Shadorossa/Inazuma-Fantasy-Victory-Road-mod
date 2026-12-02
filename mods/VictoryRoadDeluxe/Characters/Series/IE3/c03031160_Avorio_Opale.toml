@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031160"  # Avorio Opale
-moves = [
-  { move = 0x3F00EDE9, level = 1 },                         # Dash Storm
-  { move = 0x30A819A7, level = 20 },                        # Twin Boost F
-  { move = 0x7FE98F60, level = 46 },                        # Ganymede Ray
-  { move = 0x06D2AC29, level = 58 },                        # Diabolical Cut
-]
+id = "avorio_opale"  # Avorio Opale
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+whs00770 = 20  # Twin Boost F
+whs00700 = 46  # Ganymede Ray
+whd00540 = 58  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x16553F4E  # FW/MF · forest
+id = "c03031160"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Opala de marfim[C]\\nCom um colega «Ilusionista»
 description.ja = "[CPASSIVE01]象牙のオパール[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]象牙蛋白石[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]象牙蛋白石[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031160"
+head = "_face/03_IE3/c03031160/c03031160.g4tx"
+hair = "#D1AE8C"
+face = "#FFDDAD"
+iris = "#000000"
+skin = "#FFDDAD"

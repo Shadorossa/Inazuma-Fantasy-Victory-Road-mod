@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011380"  # Callum Rocke
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x98E76F75, level = 5 },                         # Rapid Fire
-  { move = 0x13D845C9, level = 20 },                        # Samba Strike
-  { move = 0x660EED1E, level = 34 },                        # Low Scythe Slice
-]
+id = "callum_rocke"  # Callum Rocke
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs02470 = 5  # Rapid Fire
+whs01090 = 20  # Samba Strike
+who01190 = 34  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x3435AB40  # FW/MF · fire
+id = "c04011380"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 252, technique = 221, pressure = 181, physical = 186, intelligence = 182, agility = 170, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011380"
+head = "_face/04_GO1/c04011380/c04011380.g4tx"
+hair = "#DED7CE"
+face = "#E4A363"
+iris = "#B2360F"
+skin = "#E4A363"

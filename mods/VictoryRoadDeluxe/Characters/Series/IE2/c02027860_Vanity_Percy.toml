@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027860"  # Vanity Percy
-moves = [
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0xC13F00CC, level = 33 },                        # Flower Power
-  { move = 0xD9E65BBA, level = 46 },                        # Aurora Curtain
-  { move = 0x922AB1CF, level = 46 },                        # Safety First
-]
+id = "vanity_percy"  # Vanity Percy
+
+[edit.moves]
+whk00190 = 12  # Killer Blade
+whk00360 = 33  # Flower Power
+whk00270 = 46  # Aurora Curtain
+whk00400 = 46  # Safety First
 
 [[edit.cards]]
-id = 0xA7F87919  # GK/DF · mountain
+id = "c02027860"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sentinela da encosta[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山腹の歩哨[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山坡哨兵[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山坡哨兵[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027860"
+head = "_face/02_IE2/c02027860/c02027860.g4tx"
+hair = "#2C443D"
+face = "#DAC6A8"
+iris = "#A83039"
+skin = "#DAC6A8"

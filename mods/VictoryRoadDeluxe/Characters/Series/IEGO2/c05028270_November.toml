@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028270"  # November
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0x585098FC, level = 23 },                        # Slice and Dice
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x86F5F6E8, level = 57 },                        # Cupid's Arrow
-]
+
+[edit.moves]
+who00940 = 1  # Spin Out
+whd00820 = 23  # Slice and Dice
+whd00700 = 38  # Dawnrise
+whs02060 = 57  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0x2EB0E356  # MF/DF · fire
+id = "c05028270"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brinde após o gol[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]ゴール後の乾杯[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]进球后的干杯[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]進球後的乾杯[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028270"
+head = "_face/05_GO2/c05028270/c05028270.g4tx"
+hair = "#728F95"
+face = "#C77454"
+iris = "#A20031"
+skin = "#C77454"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11723080"  # Zinnia Crylic
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x1B854A64, level = 20 },                        # Cosmic Blast
-  { move = 0x4C1D87D5, level = 30 },                        # Bed of Roses
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "zinnia_crylic"  # Zinnia Crylic
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whs00740 = 20  # Cosmic Blast
+whs00620 = 30  # Bed of Roses
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0x584DB8C3  # FW/MF · forest
+id = "c11723080"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cama de Rosas[C]\\nQuando um colega ganha com uma 
 description.ja = "[CPASSIVE01]薔薇の寝床[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]玫瑰之床[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]玫瑰之床[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11723080"
+head = "_face/11_VICTORY/c11723080/c11723080.g4tx"
+hair = "#A73A3F"
+face = "#FFDCC9"
+iris = "#131B2D"
+skin = "#FFDCC9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021060"  # Pandora
-moves = [
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x514A6198, level = 30 },                        # Asteroid Belt
-  { move = 0x46FA651E, level = 38 },                        # Water Veil
-]
+id = "pandora"  # Pandora
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+who00410 = 1  # Warp Drive
+whd00420 = 30  # Asteroid Belt
+who00470 = 38  # Water Veil
 
 [[edit.cards]]
-id = 0x8C80777D  # MF/GK · wind
+id = "c02021060"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 236, technique = 257, pressure = 220, physical = 185, intelligence = 246, agility = 188, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esperança de Pandora[C]\\nQuando a sua equipa mar
 description.ja = "[CPASSIVE01]パンドラの希望[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]潘多拉的希望[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]潘朵拉的希望[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021060"
+head = "_face/02_IE2/c02021060/c02021060.g4tx"
+hair = "#523351"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

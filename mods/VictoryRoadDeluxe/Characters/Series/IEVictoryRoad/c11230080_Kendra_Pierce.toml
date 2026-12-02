@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230080"  # Kendra Pierce
-moves = [
-  { move = 0x660EED1E, level = 1 },                         # Low Scythe Slice
-  { move = 0x74B5C85D, level = 13 },                        # Security Shot
-  { move = 0x19025F83, level = 20 },                        # Quick Draw
-  { move = 0xF9C4BCF4, level = 30 },                        # Double Helix
-]
+id = "kendra_pierce"  # Kendra Pierce
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+whs00800 = 13  # Security Shot
+whd00050 = 20  # Quick Draw
+whs02330 = 30  # Double Helix
 
 [[edit.cards]]
-id = 0x2755AF2E  # MF/FW · forest
+id = "c11230080"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Uma Palavra ao Ouvido de Cada Companheira[C]\\nTé
 description.ja = "[CPASSIVE01]仲間ひとりひとりへの耳打ち[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]在每位队友耳边低语[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]在每位隊友耳邊低語[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230080"
+head = "_face/11_VICTORY/c11230080/c11230080.g4tx"
+hair = "#D9C4B3"
+face = "#B37657"
+iris = "#224D43"
+skin = "#B37657"

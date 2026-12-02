@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032810"  # Thorsten Welger
-moves = [
-  { move = 0xC7F4C227, level = 7 },                         # Shot Trap
-  { move = 0x46A71C03, level = 13 },                        # Black Hole
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0xECD991E4, level = 50 },                        # The Stinger
-]
+id = "thorsten_welger"  # Thorsten Welger
+
+[edit.moves]
+whk00660 = 7  # Shot Trap
+whk00390 = 13  # Black Hole
+whk00500 = 38  # Dimensional Hand
+whk00650 = 50  # The Stinger
 
 [[edit.cards]]
-id = 0x44703DE8  # GK/DF · forest
+id = "c03032810"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 213, technique = 220, pressure = 234, physical = 230, intelligence = 247, agility = 263, freedom = 211 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Armadilha de aço[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]鋼の罠[C]\\nピッチ上の[CPASSIVE01]ブロッケンボーグ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁陷阱[C]\\n场上每有1名[CPASSIVE01]布罗肯堡[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵陷阱[C]\\n場上每有1名[CPASSIVE01]布洛肯要塞[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032810"
+head = "_face/03_IE3/c03032810/c03032810.g4tx"
+hair = "#464941"
+face = "#EEAC6B"
+iris = ""
+skin = "#EEAC6B"

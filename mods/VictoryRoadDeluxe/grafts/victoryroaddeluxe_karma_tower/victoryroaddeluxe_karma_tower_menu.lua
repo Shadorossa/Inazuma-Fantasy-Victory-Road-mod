@@ -1604,11 +1604,9 @@ local function EndMode()
   end
 end
 
--- frame-calls: own screen: polls the pointer each frame (no engine input event yet); the model cards, the texture loads and the fade step only while one waits, and DrawAll runs only when dirty
+-- frame-calls: own screen: polls the pointer each frame (no engine input event yet); the model cards and the fade step only while one waits, and DrawAll runs only when dirty
 function Step()
   Star.step()
-  -- the texture loads move on every frame (a picture whose atlas was not in memory yet draws once it is in)
-  Kit.settle()
   RootFade()
   if state.closing then
     state.close_frames = state.close_frames + 1

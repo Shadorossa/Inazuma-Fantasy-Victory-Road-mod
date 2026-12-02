@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719110"  # Heron Champs
-moves = [
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0x95823331, level = 20 },                        # The Tube
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "heron_champs"  # Heron Champs
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whs01160 = 20  # The Tube
+who00380 = 30  # Aikido
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xA050F309  # FW/MF · wind
+id = "c11719110"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Leopardo das Neves[C]\\nQuando um adversário «Mu
 description.ja = "[CPASSIVE01]雪豹[C]\\n「壁」の相手がボール保持中：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]雪豹[C]\\n「铁壁」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]雪豹[C]\\n「鐵壁」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719110"
+head = "_face/11_VICTORY/c11719110/c11719110.g4tx"
+hair = "#56C7C5"
+face = "#F1B787"
+iris = "#2779A8"
+skin = "#F1B787"

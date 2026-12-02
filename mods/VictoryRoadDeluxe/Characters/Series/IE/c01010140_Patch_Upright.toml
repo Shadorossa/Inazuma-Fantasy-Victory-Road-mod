@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010140"  # Patch Upright
-moves = [
-  { move = 0x01DB04F5, level = 18 },                        # Defence Scan
-  { move = 0x33ED6677, level = 26 },                        # Doppelganger
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x10A0C298, level = 41 },                        # Warp Drive
-]
+id = "patch_upright"  # Patch Upright
+
+[edit.moves]
+whd00140 = 18  # Defence Scan
+whd00160 = 26  # Doppelganger
+whs00180 = 30  # Patriot Shot
+who00410 = 41  # Warp Drive
 
 [[edit.cards]]
-id = 0x718078E0  # DF/MF · fire
+id = "c01010140"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 224, technique = 234, pressure = 165, physical = 232, intelligence = 252, agility = 180, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bramido implacável[C]\\nCom um colega defesa de F
 description.ja = "[CPASSIVE01]容赦なき咆哮[C]\\n火属性のDFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]无情咆哮[C]\\n场上有火属性的后卫的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]無情咆哮[C]\\n場上有火屬性的後衛的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010140"
+head = "_face/01_IE1/c01010140/c01010140.g4tx"
+hair = "#355F49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

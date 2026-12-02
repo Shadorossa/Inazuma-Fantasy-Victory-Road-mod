@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130050"  # Xavi Casals
-moves = [
-  { move = 0x613ABD43, level = 13 },                        # Dawnrise
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x5E233E68, level = 30 },                        # Super Elastico
-  { move = 0xBDAE2862, level = 38 },                        # Hellfire
-]
+id = "xavi_casals"  # Xavi Casals
+
+[edit.moves]
+whd00700 = 13  # Dawnrise
+who00630 = 20  # Ultra Moon
+who00560 = 30  # Super Elastico
+whs00980 = 38  # Hellfire
 
 [[edit.cards]]
-id = 0xBB159669  # MF/DF · wind
+id = "c07130050"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Ultra lua[C]\\nTécnica [CPASSIVE01]+4%[C] para ca
 description.ja = "[CPASSIVE01]ウルトラムーン[C]\\n[CPASSIVE01]バルセロナ・オーブ[C]の味方全員のテクニック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]极限之月[C]\\n所有[CPASSIVE01]巴塞罗那之珠[C]的队友的技术[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]極限之月[C]\\n所有[CPASSIVE01]巴塞隆納之珠[C]的隊友的技術[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130050"
+head = "_face/07_ARES/c07130050/c07130050.g4tx"
+hair = "#57575F"
+face = "#FFDECD"
+iris = "#588491"
+skin = "#FFDECD"

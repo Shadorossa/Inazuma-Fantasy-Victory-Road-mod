@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000100_5100"  # Victor Blade
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x1F7F73BA, level = 13 },                        # Bicycle Slash
-  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
-]
 celebrations = ["VictoryRoadDeluxe.cross_tsurugi"]
 celebration_auto = "VictoryRoadDeluxe.cross_tsurugi"
 
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whs01580 = 1  # Doom Dive Drive
+whs02480 = 13  # Bicycle Slash
+whs01660 = 20  # Supernatural Strike
+
 [[edit.cards]]
-id = 0xB5C20ACA  # FW/MF · fire
+id = "c04000100_5100"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000100_5100"
+head = "_face/04_GO1/c04000100/c04000100.g4tx"
+hair = "#2F456E"
+face = "#F1D5BD"
+iris = "#EEAF4B"
+skin = "#F1D5BD"

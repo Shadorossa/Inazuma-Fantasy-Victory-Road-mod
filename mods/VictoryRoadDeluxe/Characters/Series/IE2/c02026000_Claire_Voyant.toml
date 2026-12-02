@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026000"  # Claire Voyant
-moves = [
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0x4C1D87D5, level = 30 },                        # Bed of Roses
-  { move = 0x2C3D95DD, level = 49 },                        # Sleeping Dust
-  { move = 0x3F00EDE9, level = 60 },                        # Dash Storm
-]
+id = "claire_voyant"  # Claire Voyant
+
+[edit.moves]
+who00230 = 20  # Moonsault
+whs00620 = 30  # Bed of Roses
+whd00470 = 49  # Sleeping Dust
+who00220 = 60  # Dash Storm
 
 [[edit.cards]]
-id = 0x470DE842  # MF/DF · forest
+id = "c02026000"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 247, technique = 259, pressure = 209, physical = 184, intelligence = 246, agility = 197, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Batuta da folhagem[C]\\nQuando um colega «Fera» 
 description.ja = "[CPASSIVE01]茂みのタクト[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶指挥棒[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉指揮棒[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026000"
+head = "_face/02_IE2/c02026000/c02026000.g4tx"
+hair = "#4E1F49"
+face = "#D6A05A"
+iris = "#EB6100"
+skin = "#D6A05A"

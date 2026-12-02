@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120020"  # Steve Grim
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x79224D8B, level = 38 },                        # Freeze Shot
-]
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00080 = 20  # Zigzag Spark
+whd00070 = 30  # Cyclone
+whs00200 = 38  # Freeze Shot
 
 [[edit.cards]]
-id = 0xC934291E  # MF/DF · wind
+id = "c07120020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Primeira linha[C]\\nPoder de [CPASSIVE01]drible[C]
 description.ja = "[CPASSIVE01]最前線[C]\\n「ルーキー」の[CPASSIVE01]雷門中[C]の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]第一线[C]\\n所有「新人」的[CPASSIVE01]雷门中学[C]的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]第一線[C]\\n所有「新人」的[CPASSIVE01]雷門中學[C]的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120020"
+head = "_face/01_IE1/c01000060/c01000060.g4tx"
+hair = "#533F26"
+face = "#EFBC85"
+iris = "#7E5138"
+skin = "#EFBC85"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020450"  # Charlie
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0xF6E75EE9, level = 10 },                        # Headbanger
-  { move = 0xE196F1D1, level = 39 },                        # Burning Bomb
-  { move = 0xEFFC6FA8, level = 52 },                        # Warhead
-]
+id = "charlie"  # Charlie
+
+[edit.moves]
+who00940 = 1  # Spin Out
+whs01520 = 10  # Headbanger
+who01160 = 39  # Burning Bomb
+whs01530 = 52  # Warhead
 
 [[edit.cards]]
-id = 0xDDBFD589  # MF/FW · fire
+id = "c05020450"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cabeçada em boa fase[C]\\nSe não estiver a perde
 description.ja = "[CPASSIVE01]好調のヘディング[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]顺风头球[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]順風頭球[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020450"
+head = "_face/05_GO2/c05020450/c05020450.g4tx"
+hair = "#E9F6CA"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026310"  # Sandra Mudd
-moves = [
-  { move = 0x627FC293, level = 23 },                        # Meteor Attack
-  { move = 0x60397CCA, level = 34 },                        # Cross Drive
-  { move = 0xAA67E325, level = 46 },                        # Desert Blast
-  { move = 0xB1FBC783, level = 52 },                        # Reflect Buster
-]
+id = "sandra_mudd"  # Sandra Mudd
+
+[edit.moves]
+whs00110 = 23  # Meteor Attack
+whs00210 = 34  # Cross Drive
+whd00580 = 46  # Desert Blast
+whs00280 = 52  # Reflect Buster
 
 [[edit.cards]]
-id = 0x5C50675A  # FW/DF · forest
+id = "c02026310"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 288, technique = 281, pressure = 143, physical = 194, intelligence = 200, agility = 167, freedom = 239 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso de musgo[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]苔の勢い[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]苔藓冲劲[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]苔蘚衝勁[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026310"
+head = "_face/02_IE2/c02026310/c02026310.g4tx"
+hair = "#654D3F"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

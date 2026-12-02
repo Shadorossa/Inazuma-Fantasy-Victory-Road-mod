@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003450"  # Percy Coldstair
-moves = [
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x5F989B9E, level = 16 },                        # Wyvern Crash
-  { move = 0x4E9A9232, level = 27 },                        # Spinning Cut
-  { move = 0x34E4CEAB, level = 47 },                        # Barbarian Shield
-]
+id = "percy_coldstair"  # Percy Coldstair
+
+[edit.moves]
+whd00030 = 8  # Coil Turn
+whs00830 = 16  # Wyvern Crash
+whd00130 = 27  # Spinning Cut
+whd00560 = 47  # Barbarian Shield
 
 [[edit.cards]]
-id = 0x41850D14  # DF/MF · forest
+id = "c01003450"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estandarte da equipe[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]チームの旗印[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队旗帜[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊旗幟[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003450"
+head = "_face/01_IE1/c01003450/c01003450.g4tx"
+hair = "#246386"
+face = "#F1B67C"
+iris = "#924D2F"
+skin = "#F1B67A"

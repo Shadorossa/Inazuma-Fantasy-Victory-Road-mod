@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # B423C040 しんしのグローブ, GO/Chrono Stone/Galaxy
+id = "gentleman_gloves"
+base = "eq_mi0107901"
+category = "gloves"
+icon_key = "eq_mi9661904"
+icon_png = "eq_mi9661904_Gentlemans_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes señorito"
+name.en = "Gentleman's gloves"
+name.fr = "Gants de gentleman"
+name.de = "Gentleman-Handschuhe"
+name.it = "Guanti gentiluomo"
+name.pt = "Luvas de Cavalheiro"
+name.ja = "しんしのグローブ"
+name.zh_hans = "绅士手套"
+name.zh_hant = "紳士手套"
+description.es = "Unos guantes perfectos para un caballero\ndistinguido al que le guste lo clásico."
+description.en = "These high-quality gloves are fit for an\nEnglish gentleman, goalkeeping after tea."
+description.fr = "Des gants auxquels même les plus\nexigeants gentlemen ont succombé."
+description.de = "Ganz famose Handschuhe, mit denen\nsich jede Situation wie von selbst klärt!"
+description.it = "Guanti dallo stile distinto, ideati per un\nvero gentiluomo."
+description.pt = "Estas luvas de alta qualidade servem a um\ncavalheiro inglês, a defender depois do chá."
+description.ja = "高品質なグローブ。\n紅茶の後にゴールを守る英国紳士向け。"
+description.zh_hans = "高品质的手套，\n适合喝完下午茶守门的英国绅士。"
+description.zh_hant = "高品質的手套，\n適合喝完下午茶守門的英國紳士。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0.5571
+agility = 0.4429
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_mi0107901
+item = "VictoryRoadDeluxe.gentleman_gloves"
+costs = [{ currency = "tk_si000001", count = 10 }, { currency = "tk_si000004", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0107901
+item = "VictoryRoadDeluxe.gentleman_gloves"
+price = 3
+currency = "tk_bb000001"

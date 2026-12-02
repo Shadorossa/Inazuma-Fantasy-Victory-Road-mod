@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031630"  # Ottorino Nobili
-moves = [
-  { move = 0x34E4CEAB, level = 20 },                        # Barbarian Shield
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x4BD584B7, level = 38 },                        # Power Charge
-  { move = 0x7FE98F60, level = 56 },                        # Ganymede Ray
-]
+id = "ottorino_nobili"  # Ottorino Nobili
+
+[edit.moves]
+whd00560 = 20  # Barbarian Shield
+whd00670 = 30  # Stone Prison
+whd00630 = 38  # Power Charge
+whs00700 = 56  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x6E6DDD8E  # DF/FW · forest
+id = "c03031630"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 186, technique = 194, pressure = 259, physical = 236, intelligence = 298, agility = 224, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Escudo da linhagem[C]\\nCom um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]家門の盾[C]\\n[CPASSIVE01]オルフェウス[C]の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]血统之盾[C]\\n场上有[CPASSIVE01]吟游诗人[C]的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]血統之盾[C]\\n場上有[CPASSIVE01]吟遊詩人[C]的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031630"
+head = "_face/03_IE3/c03031630/c03031630.g4tx"
+hair = "#9A5846"
+face = "#FFDEAD"
+iris = "#000000"
+skin = "#FFDEAD"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714060"  # Readon Booke
-moves = [
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0xDCC9CCA3, level = 30 },                        # Tesla Coil
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "readon_booke"  # Readon Booke
+
+[edit.moves]
+whs01560 = 13  # Optimal Trajectory
+whd00900 = 20  # Mystic Mist
+whd01000 = 30  # Tesla Coil
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x1CB9D724  # DF/FW · forest
+id = "c11714060"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Leitura da Lâmina[C]\\nAo ganhar um duelo: inteli
 description.ja = "[CPASSIVE01]刃を読む眼[C]\\nデュエル勝利時：インテリジェンス[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]读刃[C]\\n赢得对决时：智力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]讀刃[C]\\n贏得對決時：智力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714060"
+head = "_face/11_VICTORY/c11714060/c11714060.g4tx"
+hair = "#4F565C"
+face = "#FECBB8"
+iris = "#9A6581"
+skin = "#FECBB8"

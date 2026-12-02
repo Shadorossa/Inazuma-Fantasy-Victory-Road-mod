@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027310"  # Bon Homie
-moves = [
-  { move = 0x4031A7F5, level = 2 },                         # Mole Fake
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x56FBAD3B, level = 24 },                        # Seal Matrix
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-]
+id = "bon_homie"  # Bon Homie
+
+[edit.moves]
+who00170 = 2  # Mole Fake
+who00930 = 13  # Heart Beat
+who00860 = 24  # Seal Matrix
+who00790 = 30  # Criss-Cross
 
 [[edit.cards]]
-id = 0x214B3EB1  # MF/DF · fire
+id = "c05027310"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 309, technique = 236, pressure = 155, physical = 127, intelligence = 242, agility = 208, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sequência pessoal[C]\\nAo ganhar com uma superté
 description.ja = "[CPASSIVE01]個人の好調[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：テクニック[CPASSIVE01]+2％[C]\\n（相手の得点まで、最大5回累積）"
 description.zh_hans = "[CPASSIVE01]个人连势[C]\\n[CPASSIVE01]盘带[C]技成功时：技术[CPASSIVE01]+2%[C]\\n（直到对方进球，最多叠加5次）"
 description.zh_hant = "[CPASSIVE01]個人連勢[C]\\n[CPASSIVE01]盤帶[C]技成功時：技術[CPASSIVE01]+2%[C]\\n（直到對方進球，最多疊加5次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027310"
+head = "_face/05_GO2/c05027310/c05027310.g4tx"
+hair = "#E1E4E9"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

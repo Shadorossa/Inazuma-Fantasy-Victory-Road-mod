@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036080"  # Rebus Stumper
-moves = [
-  { move = 0x695A4A6F, level = 5 },                         # Magic
-  { move = 0x322F0C40, level = 44 },                        # Spider Web
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-  { move = 0x8C990270, level = 54 },                        # Gunshot
-]
+id = "rebus_stumper"  # Rebus Stumper
+
+[edit.moves]
+who00240 = 5  # Magic
+whd00060 = 44  # Spider Web
+who00040 = 47  # Illusory Ball
+whs01170 = 54  # Gunshot
 
 [[edit.cards]]
-id = 0x14C3404E  # MF/DF · wind
+id = "c03036080"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 246, technique = 242, pressure = 197, physical = 163, intelligence = 223, agility = 190, freedom = 305 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Mente do vento[C]\\nTécnica [CPASSIVE01]+3%[C] pa
 description.ja = "[CPASSIVE01]風の精神[C]\\n「頭脳派」の味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之心智[C]\\n所有「智将」的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之心智[C]\\n所有「智將」的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036080"
+head = "_face/03_IE3/c03036080/c03036080.g4tx"
+hair = "#8D4336"
+face = "#ECB990"
+iris = "#000000"
+skin = "#E9B98F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038740"  # Joachim Zooner
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x0CF4E55C, level = 28 },                        # Double Touch
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x5405771D, level = 35 },                        # Supreme Spin
-]
+id = "joachim_zooner"  # Joachim Zooner
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00300 = 28  # Double Touch
+who00220 = 30  # Dash Storm
+whd00320 = 35  # Supreme Spin
 
 [[edit.cards]]
-id = 0x5DE66EF4  # MF/DF · wind
+id = "c03038740"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 257, technique = 286, pressure = 219, physical = 161, intelligence = 273, agility = 205, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pressão de líder do vento[C]\\nSe estiver a ganh
 description.ja = "[CPASSIVE01]風の首位の圧力[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之领先压迫[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之領先壓迫[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038740"
+head = "_face/03_IE3/c03038740/c03038740.g4tx"
+hair = "#B39DA2"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

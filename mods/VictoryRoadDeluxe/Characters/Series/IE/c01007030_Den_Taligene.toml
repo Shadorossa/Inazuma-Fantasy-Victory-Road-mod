@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007030"  # Den Taligene
-moves = [
-  { move = 0x0CF4E55C, level = 8 },                         # Double Touch
-  { move = 0x7A67325B, level = 25 },                        # Flame Dance
-  { move = 0x34256515, level = 33 },                        # Dynamite Shot
-  { move = 0x427719AC, level = 67 },                        # Gale Dash
-]
+id = "den_taligene"  # Den Taligene
+
+[edit.moves]
+who00300 = 8  # Double Touch
+whd00410 = 25  # Flame Dance
+whs00170 = 33  # Dynamite Shot
+who00270 = 67  # Gale Dash
 
 [[edit.cards]]
-id = 0x9FB49519  # MF/DF · fire
+id = "c01007030"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 313, control = 238, technique = 221, pressure = 157, physical = 134, intelligence = 177, agility = 146, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trecho tenso[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]張り詰めた局面[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧绷阶段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊繃階段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007030"
+head = "_face/01_IE1/c01007030/c01007030.g4tx"
+hair = "#7F501A"
+face = "#E7B06D"
+iris = "#000000"
+skin = "#E9B271"

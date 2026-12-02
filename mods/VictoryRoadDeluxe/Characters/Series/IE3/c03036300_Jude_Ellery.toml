@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036300"  # Jude Ellery
-moves = [
-  { move = 0xD8794890, level = 10 },                        # Kangaroo Kick
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0x68982058, level = 42 },                        # Armadillo Circus
-  { move = 0x485150D9, level = 52 },                        # Body Shield
-]
+id = "jude_ellery"  # Jude Ellery
+
+[edit.moves]
+who00490 = 10  # Kangaroo Kick
+whd00300 = 13  # Gravitation
+who00340 = 42  # Armadillo Circus
+whd00430 = 52  # Body Shield
 
 [[edit.cards]]
-id = 0xDE5C741F  # MF/DF · mountain
+id = "c03036300"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Liberdade de jogo da montanha[C]\\nAgilidade [CPAS
 description.ja = "[CPASSIVE01]山の自由なプレー[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之自由发挥[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之自由發揮[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036300"
+head = "_face/03_IE3/c03036300/c03036300.g4tx"
+hair = "#F17213"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

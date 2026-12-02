@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038130"  # Serge Major
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xDF70E04C, level = 30 },                        # Rodeo Clown
-  { move = 0xDCF43422, level = 54 },                        # Aurora Dribble
-  { move = 0x4890FB67, level = 62 },                        # Twin Boost
-]
+id = "serge_major"  # Serge Major
+
+[edit.moves]
+who00300 = 13  # Double Touch
+who00090 = 30  # Rodeo Clown
+who00290 = 54  # Aurora Dribble
+whs00020 = 62  # Twin Boost
 
 [[edit.cards]]
-id = 0x162A8481  # DF/MF · fire
+id = "c03038130"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ferrolho das cinzas[C]\\nPoder de [CPASSIVE01]bloq
 description.ja = "[CPASSIVE01]残り火の閂[C]\\n自チームのDFの[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]残烬之门闩[C]\\n己方后卫的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]殘燼之門閂[C]\\n己方後衛的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038130"
+head = "_face/03_IE3/c03038130/c03038130.g4tx"
+hair = "#F7F2B6"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

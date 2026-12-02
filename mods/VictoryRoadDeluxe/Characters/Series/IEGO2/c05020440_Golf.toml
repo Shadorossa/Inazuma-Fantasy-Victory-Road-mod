@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020440"  # Golf
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0x650FA58E, level = 9 },                         # Spin Out
-  { move = 0xAC91D94F, level = 42 },                        # Major Miner
-  { move = 0x457EB170, level = 43 },                        # Pyrokinetic
-]
+id = "golf"  # Golf
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+who00940 = 9  # Spin Out
+who01210 = 42  # Major Miner
+who00670 = 43  # Pyrokinetic
 
 [[edit.cards]]
-id = 0xC4A4E4C8  # DF/MF · wind
+id = "c05020440"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Giro de patrulha[C]\\nQuando um colega «Velocista
 description.ja = "[CPASSIVE01]巡回ターン[C]\\n「スピードスター」の味方のダッシュ時：\\nプレッシャー[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]巡逻回旋[C]\\n「速度型」的队友冲刺时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]巡邏迴旋[C]\\n「速度型」的隊友衝刺時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020440"
+head = "_face/05_GO2/c05020440/c05020440.g4tx"
+hair = "#808080"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

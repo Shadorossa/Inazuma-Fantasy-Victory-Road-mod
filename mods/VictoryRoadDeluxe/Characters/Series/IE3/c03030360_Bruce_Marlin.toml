@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030360"  # Bruce Marlin
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0x1F0836D6, level = 5 },                         # Comet Shot
-  { move = 0xD8794890, level = 22 },                        # Kangaroo Kick
-  { move = 0x121A2FFE, level = 59 },                        # Mirage Shot
-]
+id = "bruce_marlin"  # Bruce Marlin
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+whs00140 = 5  # Comet Shot
+who00490 = 22  # Kangaroo Kick
+whs01190 = 59  # Mirage Shot
 
 [[edit.cards]]
-id = 0xAD6D8C45  # FW/MF · mountain
+id = "c03030360"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Arpão de longo alcance[C]\\nQuando um aliado de [
 description.ja = "[CPASSIVE01]ロングレンジハープーン[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]远程鱼叉[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]遠程魚叉[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030360"
+head = "_face/03_IE3/c03030360/c03030360.g4tx"
+hair = "#DBAF17"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

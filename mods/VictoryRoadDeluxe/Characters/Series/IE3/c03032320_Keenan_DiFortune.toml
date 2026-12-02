@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032320"  # Keenan DiFortune
-moves = [
-  { move = 0xDD6B2708, level = 1 },                         # Majin the Hand
-  { move = 0xB8C5883B, level = 25 },                        # God Hand X
-  { move = 0xA1DEB97A, level = 38 },                        # Soul Hand
-  { move = 0xF2CB0879, level = 65 },                        # Mugen the Hand
-]
+id = "keenan_difortune"  # Keenan DiFortune
+
+[edit.moves]
+whk00470 = 1  # Majin the Hand
+whk00530 = 25  # God Hand X
+whk00520 = 38  # Soul Hand
+whk00240 = 65  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x630881CA  # GK/MF · forest
+id = "c03032320"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 223, technique = 211, pressure = 190, physical = 207, intelligence = 203, agility = 220, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortuna sorridente[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]微笑む幸運[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]微笑的幸运[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]微笑的幸運[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032320"
+head = "_face/03_IE3/c03032320/c03032320.g4tx"
+hair = "#506E25"
+face = "#B47641"
+iris = "#BB2C01"
+skin = "#B47641"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023220"  # Anas Eidah
-moves = [
-  { move = 0xB9676390, level = 9 },                         # Particle Accelerator
-  { move = 0x1F7F73BA, level = 19 },                        # Bicycle Slash
-  { move = 0xF9C4BCF4, level = 24 },                        # Double Helix
-  { move = 0x7D6E9A87, level = 39 },                        # The Wall
-]
+id = "anas_eidah"  # Anas Eidah
+
+[edit.moves]
+whd01140 = 9  # Particle Accelerator
+whs02480 = 19  # Bicycle Slash
+whs02330 = 24  # Double Helix
+whd00010 = 39  # The Wall
 
 [[edit.cards]]
-id = 0x84C69012  # DF/FW · mountain
+id = "c05023220"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da lagoa[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]潟湖の防壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]泻湖城墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]瀉湖城牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023220"
+head = "_face/05_GO2/c05023220/c05023220.g4tx"
+hair = "#C4E4DF"
+face = "#F8C79C"
+iris = "#E1494E"
+skin = "#F8C79C"

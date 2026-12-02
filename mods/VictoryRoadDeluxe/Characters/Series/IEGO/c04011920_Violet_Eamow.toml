@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011920"  # Violet Eamow
-moves = [
-  { move = 0x6B1CF436, level = 14 },                        # Bewildered
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0xB0BC314A, level = 33 },                        # Spin Meister
-  { move = 0xAC1ACF1C, level = 51 },                        # Flower Plower
-]
+id = "violet_eamow"  # Violet Eamow
+
+[edit.moves]
+who00140 = 14  # Bewildered
+who00730 = 26  # Hey Presto
+whs01950 = 33  # Spin Meister
+whs02150 = 51  # Flower Plower
 
 [[edit.cards]]
-id = 0xC34DC61C  # FW/MF · wind
+id = "c04011920"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 267, technique = 220, pressure = 193, physical = 161, intelligence = 220, agility = 185, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011920"
+head = "_face/04_GO1/c04011920/c04011920.g4tx"
+hair = "#6A5170"
+face = "#F0CFB0"
+iris = "#B34A4E"
+skin = "#EFCFB0"

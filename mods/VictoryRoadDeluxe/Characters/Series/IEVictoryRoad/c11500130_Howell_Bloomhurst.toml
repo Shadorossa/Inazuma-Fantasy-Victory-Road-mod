@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500130"  # Howell Bloomhurst
-moves = [
-  { move = 0x23AA7551, level = 13 },                        # Force Flash
-  { move = 0x3BF45E9A, level = 30 },                        # Triple Boost
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x5EDD8114, level = 38 },                        # Spring Thunderclap
-]
+id = "howell_bloomhurst"  # Howell Bloomhurst
+
+[edit.moves]
+whs10040 = 13  # Force Flash
+whs00870 = 30  # Triple Boost
+whd00390 = 30  # Double Cyclone
+whs10010 = 38  # Spring Thunderclap
 
 [[edit.cards]]
-id = 0x9FC656BA  # MF/FW · mountain
+id = "c11500130"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ensaio geral[C]\\nTempo de recarga [CPASSIVE01]-3%
 description.ja = "[CPASSIVE01]リハーサル[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]彩排[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]彩排[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500130"
+head = "_face/11_VICTORY/c11500130/c11500130.g4tx"
+hair = "#413139"
+face = "#B07D6C"
+iris = "#000000"
+skin = "#B07D6C"

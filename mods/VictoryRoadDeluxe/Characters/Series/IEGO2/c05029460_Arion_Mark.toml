@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029460"  # Mark Evans
 birthday = { month = 8, day = 22 }
 moves = [
-  { move = 0xF64674CB, level = 1 },                         # Fist of Justice
-  { move = 0x93E8DBF8, level = 40 },                        # Dimensional Hand
-  { move = 0x8AF3EAB9, level = 42 },                        # Hammer of Fury
-  { move = 0xEE9F2FBD, level = 60 },                        # God Catch
+  { move = "whk00440", level = 1 },                         # Fist of Justice
+  { move = "whk00500", level = 40 },                        # Dimensional Hand
+  { move = "whk00510", level = 42 },                        # Hammer of Fury
+  { move = "whk00550", level = 60 },                        # God Catch
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x62256EE2, level = 1 },                         # wks00330
+  { move = "wks00330", level = 1 },                         # wks00330
 ]
 VRFW.MoveGrades = [
   { Move = 0xF64674CB, Grade = 1 },                         # Fist of Justice
@@ -22,7 +22,7 @@ celebrations = ["VictoryRoadDeluxe.cross_endo"]
 celebration_auto = "VictoryRoadDeluxe.cross_endo"
 
 [[edit.cards]]
-id = 0x8B9AC9C0  # MF/DF · mountain
+id = "c05029460"  # MF/DF · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 247, control = 269, technique = 213, pressure = 235, physical = 184, intelligence = 278, agility = 215, freedom = 225 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Punho da justiça[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]正義の鉄拳[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]正义之拳[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]正義之拳[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029460"
+head = "_face/05_GO2/c05029460/c05029460.g4tx"
+hair = "#5A4033"
+face = "#F1B67C"
+iris = "#615A6C"
+skin = "#F0B57B"

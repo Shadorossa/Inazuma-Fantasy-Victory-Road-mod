@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080070"  # Judge
-moves = [
-  { move = 0x36A270F2, level = 13 },                        # Rolling Slide
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-]
+id = "judge"  # Judge
+
+[edit.moves]
+whd00660 = 13  # Rolling Slide
+whd00180 = 20  # Harvest
+who00600 = 30  # Foul Offence 3
+who00210 = 30  # Foul Offence
 
 [[edit.cards]]
-id = 0xC3E766B6  # DF/MF · fire
+id = "c08080070"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 176, technique = 131, pressure = 223, physical = 216, intelligence = 227, agility = 208, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cartão amarelo[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]イエローカード[C]\\n[CPASSIVE01]ネイビー・インベーダー[C]の味方のデュエル勝利時：\\n相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]黄牌[C]\\n[CPASSIVE01]藏青入侵者[C]的队友赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]黃牌[C]\\n[CPASSIVE01]藏青入侵者[C]的隊友贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080070"
+head = "_face/08_ORION/c08080070/c08080070.g4tx"
+hair = "#4B4340"
+face = "#FEC5A4"
+iris = "#FE0100"
+skin = "#FEC5A4"

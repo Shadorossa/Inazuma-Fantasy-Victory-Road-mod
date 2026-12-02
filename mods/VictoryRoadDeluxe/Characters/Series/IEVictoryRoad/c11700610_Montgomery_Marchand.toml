@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11700610"  # Montgomery Marchand
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xB01D1B68, level = 20 },                        # Power Spike
-  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whk00830 = 20  # Power Spike
+whk00840 = 30  # Shot Stopper
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0xE57783B6  # GK/DF · fire
+id = "c11700610"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ânimo das Líderes de Torcida[C]\\nAo fazer uma d
 description.ja = "[CPASSIVE01]チアガールの士気[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]啦啦队的士气[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]啦啦隊的士氣[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700610"
+head = "_face/11_VICTORY/c11700610/c11700610.g4tx"
+hair = "#404948"
+face = "#D3A898"
+iris = "#69D5D5"
+skin = "#D3A898"

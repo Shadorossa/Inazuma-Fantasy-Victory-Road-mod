@@ -2330,7 +2330,6 @@ function Step()
   end
   -- Redraws once every texture being waited for finished loading.
   if Kit.waiting then
-    Kit.settle()
     if not Kit.pending() then
       DrawAll()
     end

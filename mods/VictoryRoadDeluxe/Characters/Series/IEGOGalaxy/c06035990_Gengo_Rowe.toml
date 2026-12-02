@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035990"  # Gengo Rowe
-moves = [
-  { move = 0xE4849E49, level = 6 },                         # Wild Dunk
-  { move = 0x1C2DC89A, level = 37 },                        # Menace Elbow
-  { move = 0x922AB1CF, level = 38 },                        # Safety First
-  { move = 0xE6C22010, level = 52 },                        # Claw de Force
-]
+id = "gengo_rowe"  # Gengo Rowe
+
+[edit.moves]
+whk01180 = 6  # Wild Dunk
+whk01220 = 37  # Menace Elbow
+whk00400 = 38  # Safety First
+whk01280 = 52  # Claw de Force
 
 [[edit.cards]]
-id = 0x4284CAC9  # GK/MF · wind
+id = "c06035990"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 221, technique = 209, pressure = 159, physical = 211, intelligence = 193, agility = 246, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do vento[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]風の守護者[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之守护者[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之守護者[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035990"
+head = "_face/06_GO3/c06035990/c06035990.g4tx"
+hair = "#657181"
+face = "#C0DBD2"
+iris = "#1A98C1"
+skin = "#C0DBD2"

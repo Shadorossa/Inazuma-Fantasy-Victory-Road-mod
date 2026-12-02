@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003290"  # Fivier Saviola
 moves = [
-  { move = 0x3297683F, level = 13 },                        # Warp Step
-  { move = 0xB37CD264, level = 49 },                        # Am-Bush
-  { move = 0xA2BF7076, level = 50 },                        # Side Swipe
-  { move = 0xEDBAD1F1, level = 66 },                        # Brimstone Rain
+  { move = "who00820", level = 13 },                        # Warp Step
+  { move = "whd00590", level = 49 },                        # Am-Bush
+  { move = "whd00880", level = 50 },                        # Side Swipe
+  { move = "whs01630", level = 66 },                        # Brimstone Rain
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9B4E5206, level = 20 },                        # wks00190
+  { move = "wks00190", level = 20 },                        # wks00190
 ]
 
 [[edit.cards]]
-id = 0xBB85110D  # MF/DF · forest
+id = "c04003290"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Garoa ácida[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]酸の霧雨[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]酸性细雨[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]酸性細雨[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003290"
+head = "_face/04_GO1/c04003290/c04003290.g4tx"
+hair = "#C8D2D4"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

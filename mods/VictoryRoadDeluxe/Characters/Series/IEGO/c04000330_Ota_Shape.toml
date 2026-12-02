@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000330"  # Ota Shape
-moves = [
-  { move = 0x17110E3B, level = 7 },                         # Jumbo Sandwich
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0xDD0BA694, level = 42 },                        # Okehazama Ravine
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-]
+id = "ota_shape"  # Ota Shape
+
+[edit.moves]
+whd00850 = 7  # Jumbo Sandwich
+whd00900 = 20  # Mystic Mist
+whd01100 = 42  # Okehazama Ravine
+whd00010 = 62  # The Wall
 
 [[edit.cards]]
-id = 0x521D3C5E  # DF/MF · forest
+id = "c04000330"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tampão da floresta[C]\\nPoder de [CPASSIVE01]bloq
 description.ja = "[CPASSIVE01]森の栓[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林堵截[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林堵截[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000330"
+head = "_face/04_GO1/c04000330/c04000330.g4tx"
+hair = "#394618"
+face = "#F8C89A"
+iris = "#BE8865"
+skin = "#F8C89A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013180"  # Leon Proudler
-moves = [
-  { move = 0xCABBA212, level = 12 },                        # Menacing Glare
-  { move = 0x81FC5E34, level = 23 },                        # Driving Header
-  { move = 0x82788A5A, level = 45 },                        # Straight Counter
-  { move = 0x7F15DC5F, level = 49 },                        # Desert Drift
-]
+id = "leon_proudler"  # Leon Proudler
+
+[edit.moves]
+who01150 = 12  # Menacing Glare
+whs02460 = 23  # Driving Header
+whs02660 = 45  # Straight Counter
+who01180 = 49  # Desert Drift
 
 [[edit.cards]]
-id = 0x9DB8B7A5  # FW/MF · mountain
+id = "c04013180"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 220, technique = 255, pressure = 163, physical = 246, intelligence = 154, agility = 188, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013180"
+head = "_face/04_GO1/c04013180/c04013180.g4tx"
+hair = "#FFCCA7"
+face = "#C9956B"
+iris = "#8269DA"
+skin = "#C9956B"

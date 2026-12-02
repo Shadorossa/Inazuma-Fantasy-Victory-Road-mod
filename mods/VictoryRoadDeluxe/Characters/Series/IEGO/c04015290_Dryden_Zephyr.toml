@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015290"  # Dryden Zephyr
-moves = [
-  { move = 0x141046AB, level = 11 },                        # Overnight Fortress
-  { move = 0x7F15DC5F, level = 25 },                        # Desert Drift
-  { move = 0xBA221C40, level = 56 },                        # Dragon's Tail
-  { move = 0x2B8C597E, level = 67 },                        # Fugue Wave
-]
+id = "dryden_zephyr"  # Dryden Zephyr
+
+[edit.moves]
+whd01080 = 11  # Overnight Fortress
+who01180 = 25  # Desert Drift
+whs01750 = 56  # Dragon's Tail
+who00830 = 67  # Fugue Wave
 
 [[edit.cards]]
-id = 0xA38E6761  # MF/DF · mountain
+id = "c04015290"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Transe do deserto[C]\\nQuando um colega «Místico
 description.ja = "[CPASSIVE01]砂漠のトランス[C]\\n「神秘」の味方がボール保持中：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]沙漠恍惚[C]\\n「神秘」的队友持球时：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]沙漠恍惚[C]\\n「神秘」的隊友持球時：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015290"
+head = "_face/04_GO1/c04015290/c04015290.g4tx"
+hair = "#5D5795"
+face = "#F1B67C"
+iris = "#C19EA2"
+skin = "#F1B67C"

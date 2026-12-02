@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170050"  # Norwin Naeve
-moves = [
-  { move = 0x4890FB67, level = 13 },                        # Twin Boost
-  { move = 0xE35B59DB, level = 20 },                        # Twin Sun Smash
-  { move = 0x12E67CC1, level = 30 },                        # Future Eye
-  { move = 0x3BF45E9A, level = 38 },                        # Triple Boost
-]
+id = "norwin_naeve"  # Norwin Naeve
+
+[edit.moves]
+whs00020 = 13  # Twin Boost
+whs02120 = 20  # Twin Sun Smash
+who00710 = 30  # Future Eye
+whs00870 = 38  # Triple Boost
 
 [[edit.cards]]
-id = 0xE1EF050D  # FW/MF · fire
+id = "c11170050"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 244, technique = 212, pressure = 176, physical = 213, intelligence = 186, agility = 188, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Duplo Impulso do Advogado[C]\\nQuando um colega de
 description.ja = "[CPASSIVE01]弁護士のダブルドライブ[C]\\n火属性の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]律师的双重冲击[C]\\n火属性的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]律師的雙重衝擊[C]\\n火屬性的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170050"
+head = "_face/11_VICTORY/c11170050/c11170050.g4tx"
+hair = "#8B7869"
+face = "#F2C5A6"
+iris = "#3D9797"
+skin = "#F2C5A6"

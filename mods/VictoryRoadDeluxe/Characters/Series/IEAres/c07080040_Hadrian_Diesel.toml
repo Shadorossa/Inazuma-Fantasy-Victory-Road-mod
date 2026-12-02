@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07080040"  # Hadrian Diesel
+id = "hadrian_diesel"  # Hadrian Diesel
 birthday = { month = 3, day = 12 }
-moves = [
-  { move = 0xB4757AB8, level = 13 },                        # Divine Stamp
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x613ABD43, level = 30 },                        # Dawnrise
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-]
+
+[edit.moves]
+whd00190 = 13  # Divine Stamp
+who00220 = 20  # Dash Storm
+whd00700 = 30  # Dawnrise
+whs00310 = 38  # Divine Arrows
 
 [[edit.cards]]
-id = 0x1E82459C  # DF/MF · wind
+id = "c07080040"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 197, technique = 193, pressure = 257, physical = 221, intelligence = 298, agility = 207, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de luta[C]\\nSe estiver a perder:\\nagil
 description.ja = "[CPASSIVE01]闘志[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]斗志[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鬥志[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080040"
+head = "_face/07_ARES/c07080040/c07080040.g4tx"
+hair = "#9DAEBE"
+face = "#BA835A"
+iris = "#78CEC5"
+skin = "#BA835A"

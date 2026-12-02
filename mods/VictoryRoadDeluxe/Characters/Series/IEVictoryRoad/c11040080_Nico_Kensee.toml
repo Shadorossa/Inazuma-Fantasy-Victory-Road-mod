@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11040080"  # Nico Kensee
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whd00610 = 20  # Racing Flame
+whd00910 = 38  # Wall of Atlantis
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xD8BDD235  # DF/MF · fire
+id = "c11040080"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Muro de Atlântida[C]\\nQuando um colega «Nobre»
 description.ja = "[CPASSIVE01]アトランティスの壁[C]\\n「貴族」の味方がボール保持中：\\n[CR]アトランティスウォール[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]亚特兰蒂斯之墙[C]\\n「贵族」的队友持球时：[CR]亚特兰蒂斯之壁[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]亞特蘭提斯之牆[C]\\n「貴族」的隊友持球時：[CR]亞特蘭提斯之壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040080"
+head = "_face/11_VICTORY/c11040080/c11040080.g4tx"
+hair = "#B26F75"
+face = "#FFDECD"
+iris = "#5D6B78"
+skin = "#FFDAC9"

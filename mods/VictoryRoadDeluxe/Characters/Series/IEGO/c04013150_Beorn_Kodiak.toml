@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013150"  # Beorn Kodiak
-moves = [
-  { move = 0x2E1BAA18, level = 16 },                        # Crocodile Crush
-  { move = 0xE546F47E, level = 19 },                        # Dust Devil
-  { move = 0x1C2DC89A, level = 48 },                        # Menace Elbow
-  { move = 0x4B3099D5, level = 53 },                        # Stomper Stopper
-]
+id = "beorn_kodiak"  # Beorn Kodiak
+
+[edit.moves]
+whk01200 = 16  # Crocodile Crush
+whk01080 = 19  # Dust Devil
+whk01220 = 48  # Menace Elbow
+whk00990 = 53  # Stomper Stopper
 
 [[edit.cards]]
-id = 0x2816C9E8  # GK/MF · wind
+id = "c04013150"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 193, technique = 173, pressure = 201, physical = 301, intelligence = 189, agility = 263, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013150"
+head = "_face/04_GO1/c04013150/c04013150.g4tx"
+hair = "#A3A7AD"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

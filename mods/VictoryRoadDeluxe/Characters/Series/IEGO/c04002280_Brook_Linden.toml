@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002280"  # Brook Linden
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0xF88DC090, level = 1 },                         # Z Slash
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-]
+id = "brook_linden"  # Brook Linden
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+who01170 = 1  # Z Slash
+whs00570 = 22  # Heel Kick
+whd00610 = 30  # Racing Flame
 
 [[edit.cards]]
-id = 0x1A224729  # MF/DF · fire
+id = "c04002280"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 309, technique = 173, pressure = 244, physical = 128, intelligence = 319, agility = 143, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウインド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]再度振作[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]再度振作[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002280"
+head = "_face/04_GO1/c04002280/c04002280.g4tx"
+hair = "#DCE0D1"
+face = "#C9966B"
+iris = "#6EA2C9"
+skin = "#C9956B"

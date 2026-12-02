@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014420"  # Dirk Point
-moves = [
-  { move = 0x2CFC3E63, level = 31 },                        # Dragon Crash
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0xC324C788, level = 36 },                        # Blast Mine
-  { move = 0x6F918884, level = 56 },                        # Easy Breezy
-]
+id = "dirk_point"  # Dirk Point
+
+[edit.moves]
+whs00060 = 31  # Dragon Crash
+whs01530 = 34  # Warhead
+who00780 = 36  # Blast Mine
+who00740 = 56  # Easy Breezy
 
 [[edit.cards]]
-id = 0xFC4BA57D  # MF/FW · wind
+id = "c04014420"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Finalizador do Vento[C]\\nPoder de [CPASSIVE01]rem
 description.ja = "[CPASSIVE01]風のストライカー[C]\\n風属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之射手[C]\\n所有风属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之射手[C]\\n所有風屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014420"
+head = "_face/04_GO1/c04014420/c04014420.g4tx"
+hair = "#565E2F"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

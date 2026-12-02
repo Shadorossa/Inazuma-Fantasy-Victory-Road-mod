@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023440"  # Max Fortune
-moves = [
-  { move = 0x259F08C6, level = 1 },                         # Whirlwind Twister
-  { move = 0x1A868BED, level = 14 },                        # Clone Defence
-  { move = 0x574008CD, level = 27 },                        # Kung Fu Fighting
-  { move = 0xB4757AB8, level = 42 },                        # Divine Stamp
-]
+id = "max_fortune"  # Max Fortune
+
+[edit.moves]
+who00030 = 1  # Whirlwind Twister
+whd00250 = 14  # Clone Defence
+whs00530 = 27  # Kung Fu Fighting
+whd00190 = 42  # Divine Stamp
 
 [[edit.cards]]
-id = 0x13B675A8  # DF/MF · forest
+id = "c02023440"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 188, technique = 185, pressure = 198, physical = 265, intelligence = 240, agility = 198, freedom = 217 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Fortuna do monge[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]僧の福運[C]\\n[CPASSIVE01]漫遊寺中[C]の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]僧人的福运[C]\\n[CPASSIVE01]漫游寺[C]的队友拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]僧人的福運[C]\\n[CPASSIVE01]漫遊寺[C]的隊友攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023440"
+head = "_face/02_IE2/c02023440/c02023440.g4tx"
+hair = "#CE9C72"
+face = "#EDB991"
+iris = "#000000"
+skin = "#EDB991"

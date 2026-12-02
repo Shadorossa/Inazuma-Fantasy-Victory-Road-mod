@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160080"  # Aveline Morrin
-moves = [
-  { move = 0xED7B7A4F, level = 1 },                         # Defence Equation
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "aveline_morrin"  # Aveline Morrin
+
+[edit.moves]
+whd01220 = 1  # Defence Equation
+who00220 = 20  # Dash Storm
+who00200 = 30  # Heaven's Time
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xC65B6754  # MF/GK · wind
+id = "c07160080"  # MF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Anjo do vento[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]風の天使[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之天使[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之天使[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160080"
+head = "_face/07_ARES/c07160080/c07160080.g4tx"
+hair = "#3E3E3E"
+face = "#FFDECD"
+iris = "#FD7F94"
+skin = "#FFDECD"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500300"  # Niro Vannaburg
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0xC19E2AEE, level = 20 },                        # Pegasus Shot
-  { move = 0x0455B9CE, level = 30 },                        # Run Ball Run
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "niro_vannaburg"  # Niro Vannaburg
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whs01200 = 20  # Pegasus Shot
+whs00250 = 30  # Run Ball Run
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xB76FD117  # FW/MF · forest
+id = "c11500300"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Pergunta armadilha[C]\\nPor cada adversário «Cé
 description.ja = "[CPASSIVE01]ひっかけ問題[C]\\nピッチ上の「頭脳派」の相手1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]陷阱题[C]\\n场上每有1名「智将」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]陷阱題[C]\\n場上每有1名「智將」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500300"
+head = "_face/11_VICTORY/c11500300/c11500300.g4tx"
+hair = "#89817E"
+face = "#FDC0A1"
+iris = "#775A51"
+skin = "#FDC0A1"

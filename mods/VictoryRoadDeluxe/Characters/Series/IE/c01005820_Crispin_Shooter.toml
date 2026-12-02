@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005820"  # Crispin Shooter
-moves = [
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0x8DFA4265, level = 12 },                        # Toughness Block
-  { move = 0xA6D711A6, level = 33 },                        # Full Power Shield
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-]
+id = "crispin_shooter"  # Crispin Shooter
+
+[edit.moves]
+whk00090 = 9  # Pressure Punch
+whk00110 = 12  # Toughness Block
+whk00120 = 33  # Full Power Shield
+whk00300 = 38  # Beast Fang
 
 [[edit.cards]]
-id = 0x22B53D6B  # GK/DF · fire
+id = "c01005820"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Coragem persistente[C]\\nSe estiver a perder:\\nt�
 description.ja = "[CPASSIVE01]食らいつく勇気[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]固执勇气[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]固執勇氣[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005820"
+head = "_face/01_IE1/c01005820/c01005820.g4tx"
+hair = "#376F48"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

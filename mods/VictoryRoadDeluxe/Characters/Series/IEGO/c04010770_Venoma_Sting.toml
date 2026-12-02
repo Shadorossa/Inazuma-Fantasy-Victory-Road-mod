@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010770"  # Venoma Sting
-moves = [
-  { move = 0xF14FDC17, level = 3 },                         # Shot Pocket
-  { move = 0xC13F00CC, level = 7 },                         # Flower Power
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x34844F37, level = 60 },                        # White Hole
-]
+id = "venoma_sting"  # Venoma Sting
+
+[edit.moves]
+whk00040 = 3  # Shot Pocket
+whk00360 = 7  # Flower Power
+whk00740 = 35  # Anchors Aweigh
+whk01010 = 60  # White Hole
 
 [[edit.cards]]
-id = 0x0C187836  # GK/MF · fire
+id = "c04010770"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 188, technique = 180, pressure = 196, physical = 211, intelligence = 143, agility = 300, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010770"
+head = "_face/04_GO1/c04010770/c04010770.g4tx"
+hair = "#905C8C"
+face = "#DBC6A9"
+iris = "#EDE594"
+skin = "#DBC6A9"

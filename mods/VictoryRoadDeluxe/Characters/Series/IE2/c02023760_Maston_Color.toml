@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023760"  # Maston Color
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0x3069B219, level = 31 },                        # Super Sumo Stomp
-  { move = 0xDD365E15, level = 40 },                        # Mole Shuffle
-]
+id = "maston_color"  # Maston Color
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00240 = 1  # Magic
+whd00360 = 31  # Super Sumo Stomp
+who00390 = 40  # Mole Shuffle
 
 [[edit.cards]]
-id = 0x23C6A973  # MF/DF · mountain
+id = "c02023760"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 221, technique = 215, pressure = 236, physical = 200, intelligence = 239, agility = 198, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cores da equipa[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]チームカラー[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]球队本色[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]球隊本色[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023760"
+head = "_face/02_IE2/c02023760/c02023760.g4tx"
+hair = "#624E6B"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

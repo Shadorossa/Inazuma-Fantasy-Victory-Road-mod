@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011350"  # Axel Lottle
-moves = [
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x660EED1E, level = 13 },                        # Low Scythe Slice
-  { move = 0x0CF4E55C, level = 22 },                        # Double Touch
-  { move = 0xC2E6ADBF, level = 28 },                        # Log Roll
-]
+id = "axel_lottle"  # Axel Lottle
+
+[edit.moves]
+who00700 = 12  # Grand Slam
+who01190 = 13  # Low Scythe Slice
+who00300 = 22  # Double Touch
+who00680 = 28  # Log Roll
 
 [[edit.cards]]
-id = 0x819BD50D  # MF/DF · wind
+id = "c04011350"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 275, technique = 273, pressure = 161, physical = 147, intelligence = 213, agility = 174, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011350"
+head = "_face/04_GO1/c04011350/c04011350.g4tx"
+hair = "#C97C84"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

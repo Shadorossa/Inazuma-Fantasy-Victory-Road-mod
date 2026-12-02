@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210100"  # Dariusius Henletos
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xF626F557, level = 30 },                        # Electric Impedance
-  { move = 0xF806D6C3, level = 38 },                        # Shell Burst
-]
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+who00810 = 20  # Dance on Air
+whd01130 = 30  # Electric Impedance
+whs02230 = 38  # Shell Burst
 
 [[edit.cards]]
-id = 0x948E1C71  # MF/DF · mountain
+id = "c11210100"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 240, technique = 251, pressure = 194, physical = 221, intelligence = 230, agility = 188, freedom = 293 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Diálogo socrático[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]ソクラテス式問答[C]\\n[CPASSIVE01]プラトス[C]の味方がボール保持中：テクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]苏格拉底式对话[C]\\n[CPASSIVE01]普拉托斯[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]蘇格拉底式對話[C]\\n[CPASSIVE01]普拉托斯[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210100"
+head = "_face/11_VICTORY/c11210100/c11210100.g4tx"
+hair = "#DED077"
+face = "#F0BA98"
+iris = "#515F8E"
+skin = "#F0BA98"

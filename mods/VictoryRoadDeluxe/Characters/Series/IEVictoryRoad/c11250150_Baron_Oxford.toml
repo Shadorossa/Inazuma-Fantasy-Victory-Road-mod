@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250150"  # Baron Oxford
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x78218C02, level = 30 },                        # Duskfall
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-]
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00790 = 20  # Criss-Cross
+whd00710 = 30  # Duskfall
+who00810 = 30  # Dance on Air
 
 [[edit.cards]]
-id = 0x1C794EF4  # DF/MF · mountain
+id = "c11250150"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 180, technique = 203, pressure = 147, physical = 238, intelligence = 167, agility = 162, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cavaleiro de Boas Maneiras[C]\\nPor cada aliado de
 description.ja = "[CPASSIVE01]礼節の騎士[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]彬彬有礼的骑士[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]彬彬有禮的騎士[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250150"
+head = "_face/11_VICTORY/c11250150/c11250150.g4tx"
+hair = "#0E757C"
+face = "#B3705D"
+iris = "#AA102C"
+skin = "#B3705D"

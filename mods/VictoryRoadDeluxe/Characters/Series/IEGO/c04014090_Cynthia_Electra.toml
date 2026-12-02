@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014090"  # Cynthia Electra
-moves = [
-  { move = 0xA3392D01, level = 24 },                        # Rainbow Bubble Burst
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x900C8E0A, level = 35 },                        # Maestro's Call
-  { move = 0x0AC37488, level = 48 },                        # Heavenly Drive
-]
+id = "cynthia_electra"  # Cynthia Electra
+
+[edit.moves]
+whs01740 = 24  # Rainbow Bubble Burst
+whs01640 = 30  # Flying Fish
+whd01270 = 35  # Maestro's Call
+whs01080 = 48  # Heavenly Drive
 
 [[edit.cards]]
-id = 0x18B6D46A  # FW/DF · fire
+id = "c04014090"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 274, control = 254, technique = 244, pressure = 188, physical = 190, intelligence = 205, agility = 166, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014090"
+head = "_face/04_GO1/c04014090/c04014090.g4tx"
+hair = "#7CD3C2"
+face = "#EFCEB0"
+iris = "#4174A1"
+skin = "#EFCEB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038240"  # Eva Chatton
-moves = [
-  { move = 0x06130797, level = 18 },                        # Rolling Kick
-  { move = 0x53CD747F, level = 31 },                        # Tarzan Kick
-  { move = 0x568262FA, level = 45 },                        # Dark Tornado
-  { move = 0x38094535, level = 54 },                        # Sub-Terfuge
-]
+id = "eva_chatton"  # Eva Chatton
+
+[edit.moves]
+whs00150 = 18  # Rolling Kick
+whs00330 = 31  # Tarzan Kick
+whs00430 = 45  # Dark Tornado
+who00620 = 54  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x5B2DAC1F  # FW/MF · wind
+id = "c03038240"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Giro do vento[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]風の回転[C]\\n「スピードスター」の味方のチェインシュート時：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]风之回旋[C]\\n「速度型」的队友连锁射门时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]風之迴旋[C]\\n「速度型」的隊友連鎖射門時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038240"
+head = "_face/03_IE3/c03038240/c03038240.g4tx"
+hair = "#F5E6B7"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

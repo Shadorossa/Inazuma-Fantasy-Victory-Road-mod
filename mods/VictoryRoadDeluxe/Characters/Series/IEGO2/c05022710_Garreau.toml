@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022710"  # Garreau
 moves = [
-  { move = 0x035C1112, level = 4 },                         # Gungnir
-  { move = 0x7F15DC5F, level = 28 },                        # Desert Drift
-  { move = 0x6ADE9E01, level = 48 },                        # Illusory Ball
-  { move = 0x1C8CE2B8, level = 65 },                        # God Knows
+  { move = "whs00650", level = 4 },                         # Gungnir
+  { move = "who01180", level = 28 },                        # Desert Drift
+  { move = "who00040", level = 48 },                        # Illusory Ball
+  { move = "whs00340", level = 65 },                        # God Knows
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x50130C60, level = 20 },                        # wks00310
+  { move = "wks00310", level = 20 },                        # wks00310
 ]
 
 [[edit.cards]]
-id = 0x119C665F  # MF/FW · mountain
+id = "c05022710"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pedra que rola[C]\\nQuando um colega «Veterano» 
 description.ja = "[CPASSIVE01]転がる岩[C]\\n「ベテラン」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]滚石[C]\\n「老将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]滾石[C]\\n「老將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022710"
+head = "_face/05_GO2/c05022710/c05022710.g4tx"
+hair = "#F4F4F6"
+face = "#C9966B"
+iris = ""
+skin = "#C49370"

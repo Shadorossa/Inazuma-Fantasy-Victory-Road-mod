@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033080"  # Bindal Hermit
+id = "bindal_hermit"  # Bindal Hermit
 moves = [
-  { move = 0x7D536206, level = 14 },                        # Atlas Sword
-  { move = 0xF7E49F60, level = 38 },                        # Magnetism
-  { move = 0x91CEE43D, level = 38 },                        # Phalanx
-  { move = 0xC9BAEA82, level = 54 },                        # Eye of the Storm
+  { move = "who01280", level = 14 },                        # Atlas Sword
+  { move = "whd01030", level = 38 },                        # Magnetism
+  { move = "whd01370", level = 38 },                        # Phalanx
+  { move = "who00980", level = 54 },                        # Eye of the Storm
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x510C5BED, level = 20 },                        # wss000360
+  { move = "wss000360", level = 20 },                        # wss000360
 ]
 
 [[edit.cards]]
-id = 0x71259FDB  # MF/DF · fire
+id = "c06033080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Espada de Atlas[C]\\nTécnica [CPASSIVE01]+4%[C] p
 description.ja = "[CPASSIVE01]アトラスの剣[C]\\n[CPASSIVE01]ビッグバン[C]の味方全員のテクニック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]阿特拉斯之剑[C]\\n所有[CPASSIVE01]大爆炸[C]的队友的技术[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]阿特拉斯之劍[C]\\n所有[CPASSIVE01]大霹靂[C]的隊友的技術[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033080"
+head = "_face/06_GO3/c06033080/c06033080.g4tx"
+hair = "#D9BFC0"
+face = "#DAC7A9"
+iris = ""
+skin = "#DAC7A9"

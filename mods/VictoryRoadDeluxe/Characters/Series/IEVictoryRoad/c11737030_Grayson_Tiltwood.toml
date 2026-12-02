@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737030"  # Grayson Tiltwood
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "grayson_tiltwood"  # Grayson Tiltwood
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00690 = 20  # Big Ball Trick
+who00850 = 38  # Athena's Anthem
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x09BBDFEF  # MF/DF · forest
+id = "c11737030"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passes Limpos para Todos II II II[C]\\nControlo [C
 description.ja = "[CPASSIVE01]全員にクリーンパス II II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]人人精准传球 II II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]人人精準傳球 II II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737030"
+head = "_face/11_VICTORY/c11737030/c11737030.g4tx"
+hair = "#5B8B99"
+face = "#FEE0D6"
+iris = "#363636"
+skin = "#FEE0D6"

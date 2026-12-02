@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012960"  # Aaron Newgate
-moves = [
-  { move = 0x7D6E9A87, level = 25 },                        # The Wall
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0xEF3DC416, level = 33 },                        # Skytree Hop
-  { move = 0xBB21DDC9, level = 35 },                        # Trina Tumble
-]
+id = "aaron_newgate"  # Aaron Newgate
+
+[edit.moves]
+whd00010 = 25  # The Wall
+whd00500 = 30  # Whirlwind Force
+whd01120 = 33  # Skytree Hop
+whd01240 = 35  # Trina Tumble
 
 [[edit.cards]]
-id = 0xB594ACF6  # DF/MF · mountain
+id = "c04012960"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 203, technique = 281, pressure = 194, physical = 193, intelligence = 240, agility = 211, freedom = 371 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso final[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最後のひと押し[C]\\n各ハーフの最後の3分の1：必殺技の威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺[C]\\n每个半场的最后三分之一：必杀技威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺[C]\\n每個半場的最後三分之一：必殺技威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012960"
+head = "_face/04_GO1/c04012960/c04012960.g4tx"
+hair = "#5C5946"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012510"  # Cory Alberts
-moves = [
-  { move = 0xC2E6ADBF, level = 5 },                         # Log Roll
-  { move = 0xA2FB4736, level = 17 },                        # Flying Fish
-  { move = 0xE8F5C774, level = 27 },                        # Megalodon
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-]
+id = "cory_alberts"  # Cory Alberts
+
+[edit.moves]
+who00680 = 5  # Log Roll
+whs01640 = 17  # Flying Fish
+whs01130 = 27  # Megalodon
+whs00510 = 58  # Meteor Blade
 
 [[edit.cards]]
-id = 0xF3CFC355  # FW/MF · wind
+id = "c04012510"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 257, technique = 234, pressure = 184, physical = 177, intelligence = 189, agility = 169, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha do Vento[C]\\nFísico [CPASSIVE01]+3%[C] p
 description.ja = "[CPASSIVE01]風の群れ[C]\\n風属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之群[C]\\n所有风属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之群[C]\\n所有風屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012510"
+head = "_face/04_GO1/c04012510/c04012510.g4tx"
+hair = "#A63235"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038170"  # Curtis Carson
-moves = [
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0xAB6422AC, level = 5 },                         # Phantom Shot
-  { move = 0x3D4653B0, level = 27 },                        # Poison Fog
-  { move = 0x06D2AC29, level = 46 },                        # Diabolical Cut
-]
+id = "curtis_carson"  # Curtis Carson
 VRFW.MoveGrades = [
   { Move = 0x0F703132, Grade = 2 },                         # Black Magic
 ]
 
+[edit.moves]
+who00100 = 1  # Black Magic
+whs00090 = 5  # Phantom Shot
+who00120 = 27  # Poison Fog
+whd00540 = 46  # Diabolical Cut
+
 [[edit.cards]]
-id = 0x72464185  # DF/MF · fire
+id = "c03038170"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Espírito do azarão do ardor[C]\\nSe estiver a pe
 description.ja = "[CPASSIVE01]灼熱の逆境の闘志[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]灼热之逆境斗志[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱之逆境鬥志[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038170"
+head = "_face/03_IE3/c03038170/c03038170.g4tx"
+hair = "#E1D3B8"
+face = "#FFE1B2"
+iris = "#C53D01"
+skin = "#FFE1B2"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110030"  # Luke Blank
+id = "luke_blank"  # Luke Blank
 birthday = { month = 3, day = 19 }
-moves = [
-  { move = 0xC7A9BB3A, level = 13 },                        # Whirlwind Cut
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x7EEA4EE9, level = 30 },                        # Blade Attack
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+
+[edit.moves]
+who00180 = 13  # Whirlwind Cut
+whs00030 = 20  # Fire Tornado
+whd00210 = 30  # Blade Attack
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x978F628F  # MF/FW · wind
+id = "c07110030"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 251, technique = 269, pressure = 194, physical = 176, intelligence = 235, agility = 188, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso técnico[C]\\nTécnica [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]技巧の鼓動[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]技术脉动[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]技術脈動[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110030"
+head = "_face/07_ARES/c07110030/c07110030.g4tx"
+hair = "#33678C"
+face = "#FDC7A1"
+iris = "#1A3B4A"
+skin = "#FDC7A1"

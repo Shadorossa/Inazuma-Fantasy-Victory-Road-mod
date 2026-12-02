@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004950"  # Stu Shiner
-moves = [
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0x94E17324, level = 15 },                        # Tornado Catch
-  { move = 0xA7157B91, level = 21 },                        # Power Shield
-  { move = 0xF08DB620, level = 32 },                        # Whirlwind
-]
+id = "stu_shiner"  # Stu Shiner
+
+[edit.moves]
+whk00090 = 10  # Pressure Punch
+whk00100 = 15  # Tornado Catch
+whk00020 = 21  # Power Shield
+whk00140 = 32  # Whirlwind
 
 [[edit.cards]]
-id = 0xD48AA6FE  # GK/DF · wind
+id = "c01004950"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda atenta[C]\\nAo ganhar um duelo: poder de [C
 description.ja = "[CPASSIVE01]油断なき守り[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]警觉守卫[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]警覺守衛[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004950"
+head = "_face/01_IE1/c01004950/c01004950.g4tx"
+hair = "#A84819"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

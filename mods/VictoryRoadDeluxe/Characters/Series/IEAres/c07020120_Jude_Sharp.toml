@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07020120"  # Jude Sharp
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x4890FB67, level = 20 },                        # Twin Boost
-  { move = 0x30A819A7, level = 30 },                        # Twin Boost F
-  { move = 0xB039ADB4, level = 38 },                        # Inazuma Break
-]
 celebrations = ["VictoryRoadDeluxe.cross_kidou"]
 celebration_auto = "VictoryRoadDeluxe.cross_kidou"
 
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00020 = 20  # Twin Boost
+whs00770 = 30  # Twin Boost F
+whs00380 = 38  # Inazuma Break
+
 [[edit.cards]]
-id = 0x03AA908C  # MF/FW · wind
+id = "c07020120"  # MF/FW · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 281, control = 258, technique = 282, pressure = 200, physical = 181, intelligence = 259, agility = 157, freedom = 271 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Desenvoltura[C]\\nInteligência [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]身軽さ[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]从容[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]從容[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020120"
+head = "_face/01_IE1/c01000300/c01000300.g4tx"
+hair = "#947D47"
+face = "#E8BD92"
+iris = "#9D3234"
+skin = "#E8BD92"

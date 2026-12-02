@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003520"  # Sly O'Hands
-moves = [
-  { move = 0x4523C86D, level = 8 },                         # Killer Blade
-  { move = 0x5C38F92C, level = 12 },                        # Mistral
-  { move = 0xF08DB620, level = 30 },                        # Whirlwind
-  { move = 0xF2CB0879, level = 61 },                        # Mugen the Hand
-]
+id = "sly_o_hands"  # Sly O'Hands
+
+[edit.moves]
+whk00190 = 8  # Killer Blade
+whk00180 = 12  # Mistral
+whk00140 = 30  # Whirlwind
+whk00240 = 61  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x0F06F1E4  # GK/MF · wind
+id = "c01003520"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 228, technique = 242, pressure = 223, physical = 225, intelligence = 258, agility = 258, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião seguro[C]\\nSe estiver a perder:\\ntempo 
 description.ja = "[CPASSIVE01]確実な要塞[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥堡垒[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥堡壘[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003520"
+head = "_face/01_IE1/c01003520/c01003520.g4tx"
+hair = "#C9E5D7"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

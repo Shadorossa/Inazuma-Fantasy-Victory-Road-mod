@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029090"  # Alex Dauger
-moves = [
-  { move = 0x5405771D, level = 14 },                        # Supreme Spin
-  { move = 0x00196EC2, level = 24 },                        # Earthquake
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-  { move = 0x4CDC2C6B, level = 51 },                        # Shooting Star
-]
+id = "alex_dauger"  # Alex Dauger
+
+[edit.moves]
+whd00320 = 14  # Supreme Spin
+whd00040 = 24  # Earthquake
+who00220 = 38  # Dash Storm
+whd00230 = 51  # Shooting Star
 
 [[edit.cards]]
-id = 0xCEAC435D  # DF/MF · mountain
+id = "c02029090"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 192, technique = 197, pressure = 236, physical = 248, intelligence = 281, agility = 215, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Corte de sílex[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]火打ち石の切り込み[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]燧石切入[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]燧石切入[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029090"
+head = "_face/02_IE2/c02029090/c02029090.g4tx"
+hair = "#8E5C3B"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

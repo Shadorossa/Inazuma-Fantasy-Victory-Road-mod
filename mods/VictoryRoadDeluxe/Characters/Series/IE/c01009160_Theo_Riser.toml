@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009160"  # Theo Riser
-moves = [
-  { move = 0x259F08C6, level = 15 },                        # Whirlwind Twister
-  { move = 0xAAA6489B, level = 20 },                        # Spiral Shot
-  { move = 0x60397CCA, level = 29 },                        # Cross Drive
-  { move = 0x18019E0A, level = 35 },                        # Double Grenade
-]
+id = "theo_riser"  # Theo Riser
+
+[edit.moves]
+who00030 = 15  # Whirlwind Twister
+whs00190 = 20  # Spiral Shot
+whs00210 = 29  # Cross Drive
+whs00540 = 35  # Double Grenade
 
 [[edit.cards]]
-id = 0x03DE7C58  # MF/FW · fire
+id = "c01009160"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 130, control = 265, technique = 269, pressure = 224, physical = 161, intelligence = 257, agility = 201, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo paciente[C]\\nAo ganhar um duelo: tensão
 description.ja = "[CPASSIVE01]忍耐の計算[C]\\nデュエル勝利時：獲得テンション[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]耐心计算[C]\\n赢得对决时：获得的气势[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]耐心計算[C]\\n贏得對決時：獲得的氣勢[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009160"
+head = "_face/01_IE1/c01009160/c01009160.g4tx"
+hair = "#355F4B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

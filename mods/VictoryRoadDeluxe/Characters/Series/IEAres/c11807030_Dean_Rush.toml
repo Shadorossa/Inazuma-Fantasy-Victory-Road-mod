@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807030"  # Dean Rush
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "dean_rush"  # Dean Rush
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+who01000 = 20  # Plasma Cut
+who00070 = 30  # Scorching Tackle
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xBF4D17EA  # MF/DF · fire
+id = "c11807030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Placagem abrasadora[C]\\nAo sofrer falta: poder de
 description.ja = "[CPASSIVE01]灼熱のタックル[C]\\nファウルを受けた時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（20秒間）"
 description.zh_hans = "[CPASSIVE01]灼热擒抱[C]\\n被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]（持续20秒）"
 description.zh_hant = "[CPASSIVE01]灼熱擒抱[C]\\n被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]（持續20秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807030"
+head = "_face/11_VICTORY/c11807030/c11807030.g4tx"
+hair = "#414D5D"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

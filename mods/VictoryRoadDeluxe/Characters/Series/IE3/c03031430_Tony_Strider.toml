@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031430"  # Tony Strider
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x4BD584B7, level = 15 },                        # Power Charge
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x7CACF0B0, level = 50 },                        # Horn Train
-]
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whd00630 = 15  # Power Charge
+whs00180 = 30  # Patriot Shot
+whd00110 = 50  # Horn Train
 
 [[edit.cards]]
-id = 0x6DE909E0  # DF/FW · fire
+id = "c03031430"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Chute patriota[C]\\nQuando um colega médio tem a 
 description.ja = "[CPASSIVE01]愛国のシュート[C]\\nMFの味方がボール保持中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]爱国射门[C]\\n中场的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]愛國射門[C]\\n中場的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031430"
+head = "_face/03_IE3/c03031430/c03031430.g4tx"
+hair = "#C09E45"
+face = "#ECB385"
+iris = "#6F977E"
+skin = "#ECB385"

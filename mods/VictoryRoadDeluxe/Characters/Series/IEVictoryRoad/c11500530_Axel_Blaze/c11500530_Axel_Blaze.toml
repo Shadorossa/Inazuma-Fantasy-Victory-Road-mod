@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500530"  # Axel Blaze
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0xEAB3792D, level = 20 },                        # Grand Fire
-  { move = 0x00D8C57C, level = 30 },                        # Fireball Storm
-  { move = 0x0B011EBF, level = 38 },                        # Fireball Screw
-]
 VRFW.MoveGrades = [
   { Move = 0x518BCA26, Grade = 1 },                         # Fire Tornado
 ]
 celebrations = ["VictoryRoadDeluxe.cross_goenji"]
 celebration_auto = "VictoryRoadDeluxe.cross_goenji"
 
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+whs01230 = 20  # Grand Fire
+whs00450 = 30  # Fireball Storm
+whs01180 = 38  # Fireball Screw
+
 [[edit.cards]]
-id = 0x98CFFE66  # FW/DF · fire
+id = "c11500530"  # FW/DF · fire
 growth = "normal"
 stats = { kick = 328, control = 244, technique = 258, pressure = 184, physical = 208, intelligence = 205, agility = 185, freedom = 247 }
 cells = { rogue_rarity = 5 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Tempestade de fogo[C]\\nCom um adversário de [CPA
 description.ja = "[CPASSIVE01]炎の嵐[C]\\n[CPASSIVE01]世宇子中[C]の相手がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]烈火风暴[C]\\n场上有[CPASSIVE01]世宇子[C]的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]烈火風暴[C]\\n場上有[CPASSIVE01]世宇子[C]的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500530"
+head = "_face/11_VICTORY/c11500530/c11500530.g4tx"
+hair = "#FAD9AE"
+face = "#D8955E"
+iris = "#4B372C"
+skin = "#D8955E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010750"  # Les Abel
-moves = [
-  { move = 0x3C843987, level = 9 },                         # Flurry Dash
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x592A96B4, level = 31 },                        # Afterimage
-  { move = 0x60397CCA, level = 36 },                        # Cross Drive
-]
+id = "les_abel"  # Les Abel
+
+[edit.moves]
+who00020 = 9  # Flurry Dash
+whs00070 = 12  # Grenade Shot
+who00160 = 31  # Afterimage
+whs00210 = 36  # Cross Drive
 
 [[edit.cards]]
-id = 0x6C163513  # FW/MF · fire
+id = "c01010750"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 267, technique = 243, pressure = 184, physical = 182, intelligence = 201, agility = 181, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha veloz[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]素早い小細工[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷诡计[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷詭計[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010750"
+head = "_face/01_IE1/c01010750/c01010750.g4tx"
+hair = "#9AC1BE"
+face = "#E7B06F"
+iris = "#B78934"
+skin = "#E7B06F"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038010"  # Judge Jury
-moves = [
-  { move = 0x66F2BE21, level = 1 },                         # Leaping Thunder
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x427719AC, level = 41 },                        # Gale Dash
-  { move = 0xA7B451B3, level = 42 },                        # Paladin Strike
-]
+id = "judge_jury"  # Judge Jury
 VRFW.MoveGrades = [
   { Move = 0x66F2BE21, Grade = 2 },                         # Leaping Thunder
 ]
 
+[edit.moves]
+whs00710 = 1  # Leaping Thunder
+who00300 = 13  # Double Touch
+who00270 = 41  # Gale Dash
+whs01140 = 42  # Paladin Strike
+
 [[edit.cards]]
-id = 0x25DE8C34  # MF/FW · fire
+id = "c03038010"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 246, technique = 259, pressure = 200, physical = 159, intelligence = 240, agility = 203, freedom = 335 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Análise do fogo[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]炎の分析[C]\\n「ストライカー」の味方のデュエル勝利時：\\nテクニック[CPASSIVE01]+4％[C]（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之分析[C]\\n「射手」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]火焰之分析[C]\\n「射手」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038010"
+head = "_face/03_IE3/c03038010/c03038010.g4tx"
+hair = "#314F8D"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

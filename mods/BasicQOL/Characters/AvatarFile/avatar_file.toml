@@ -35,3 +35,16 @@ game = "CharaEditLayer"
 [[VRFW.Struct]]
 name = "BasicQOL.AvatarEditSetting"
 game = "CharaEditSetting"
+
+# Avatar file: the «Export» guide entry of the avatar attribute screen (set by the avatar editor's script) and the export
+# itself on that screen (docs/mods/basicqol.md «Avatar file»).
+[[VRFW.Command.embed]]
+type = "VRFW.Game.LuaPatch"
+
+[[VRFW.Command.embed.add]]
+script = "chara_edit_menu"
+folder = "Patches/chara_edit_menu"
+
+[[VRFW.Command.embed.add]]
+script = "chara_edit_recipe_menu"
+folder = "Patches/chara_edit_recipe_menu"

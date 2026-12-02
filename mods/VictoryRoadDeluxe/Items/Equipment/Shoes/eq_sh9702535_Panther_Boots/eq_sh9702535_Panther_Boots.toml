@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C26AE1E1 パンサーシューズ, GO/Chrono Stone/Galaxy
+id = "panther_boots"
+base = "eq_sh081301"
+category = "shoes"
+icon_key = "eq_sh9702535"
+icon_png = "eq_sh9702535_Panther_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas pantera"
+name.en = "Panther boots"
+name.fr = "Crampons panthère"
+name.de = "Pantherschuhe"
+name.it = "Scarpini pantera"
+name.pt = "Chuteiras Pantera"
+name.ja = "パンサーシューズ"
+name.zh_hans = "黑豹球鞋"
+name.zh_hant = "黑豹球鞋"
+description.es = "Estas botas son tan gráciles y veloces\ncomo una pantera."
+description.en = "These football boots are as swift and\nsure as a panther in the treetops."
+description.fr = "Des crampons étudiés pour conférer à\nleur porteur la grâce d'une panthère."
+description.de = "Flink und geschmeidig wie ein Panther,\nder durch die Baumwipfel springt."
+description.it = "Scarpini da calcio leggeri e agili, come\nuna pantera sulle tracce della preda."
+description.pt = "Estas chuteiras são tão rápidas e seguras\ncomo uma pantera no topo das árvores."
+description.ja = "木々を駆ける黒豹のように\n素早く確実なシューズ。"
+description.zh_hans = "如树梢上的黑豹般\n敏捷而稳健的足球鞋。"
+description.zh_hant = "如樹梢上的黑豹般\n敏捷而穩健的足球鞋。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 1.0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.panther_boots"
+costs = [{ currency = "tk_hr000004", count = 5 }, { currency = "tk_hr000006", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.panther_boots"
+price = 6
+currency = "tk_bb000001"

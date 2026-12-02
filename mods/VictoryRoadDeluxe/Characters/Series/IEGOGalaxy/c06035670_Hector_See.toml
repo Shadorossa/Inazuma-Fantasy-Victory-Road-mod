@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035670"  # Hector See
-moves = [
-  { move = 0x2A4E3349, level = 1 },                         # Heart Beat
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x43B5739B, level = 49 },                        # Lightning Bolt
-]
+id = "hector_see"  # Hector See
+
+[edit.moves]
+who00930 = 1  # Heart Beat
+whs00030 = 20  # Fire Tornado
+who00520 = 38  # The Ikaros
+who00370 = 49  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xD75BA07A  # MF/FW · fire
+id = "c06035670"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035670"
+head = "_face/06_GO3/c06035670/c06035670.g4tx"
+hair = "#E8DBE5"
+face = "#54517E"
+iris = ""
+skin = "#9DA2A7"

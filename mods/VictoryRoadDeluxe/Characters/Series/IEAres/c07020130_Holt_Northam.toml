@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020130"  # Holt Northam
-moves = [
-  { move = 0x0A02DF36, level = 13 },                        # Containment Field
-  { move = 0x5643C944, level = 20 },                        # Killer Slide
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC7A9BB3A, level = 38 },                        # Whirlwind Cut
-]
+id = "holt_northam"  # Holt Northam
+
+[edit.moves]
+whd01490 = 13  # Containment Field
+whd00020 = 20  # Killer Slide
+who00630 = 30  # Ultra Moon
+who00180 = 38  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x1AB1A1CD  # DF/MF · forest
+id = "c07020130"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Muralha do Polo[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]極地の城壁[C]\\n[CPASSIVE01]星章学園[C]の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]极地城墙[C]\\n[CPASSIVE01]星章[C]的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]極地城牆[C]\\n[CPASSIVE01]星章[C]的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020130"
+head = "_face/07_ARES/c07020130/c07020130.g4tx"
+hair = "#CAD9B8"
+face = "#FFDECD"
+iris = "#E573A6"
+skin = "#FFDECD"

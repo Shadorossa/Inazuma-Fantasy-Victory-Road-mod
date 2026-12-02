@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030880"  # Tamir Nasr
-moves = [
-  { move = 0x7F15DC5F, level = 1 },                         # Desert Drift
-  { move = 0xBA221C40, level = 19 },                        # Dragon's Tail
-  { move = 0x0E8FA384, level = 30 },                        # Warsaw
-  { move = 0x4A17EE80, level = 45 },                        # Hunter's Net
-]
+id = "tamir_nasr"  # Tamir Nasr
+
+[edit.moves]
+who01180 = 1  # Desert Drift
+whs01750 = 19  # Dragon's Tail
+whd01290 = 30  # Warsaw
+whd00730 = 45  # Hunter's Net
 
 [[edit.cards]]
-id = 0x6D83618D  # MF/DF · mountain
+id = "c06030880"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cauda de dragão[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]竜の尾[C]\\n各ハーフの最後の3分の1：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]龙尾[C]\\n每个半场的最后三分之一：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]龍尾[C]\\n每個半場的最後三分之一：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030880"
+head = "_face/06_GO3/c06030880/c06030880.g4tx"
+hair = "#005782"
+face = "#C9966B"
+iris = "#030303"
+skin = "#C9966B"

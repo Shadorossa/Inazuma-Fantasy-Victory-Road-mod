@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724110"  # Clyde Dalen
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "clyde_dalen"  # Clyde Dalen
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who01010 = 20  # Swallow Counter
+who00520 = 38  # The Ikaros
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x159A5104  # MF/DF · fire
+id = "c11724110"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Recuperar o fôlego[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]息を整える[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]喘过气来[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]喘過氣來[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724110"
+head = "_face/11_VICTORY/c11724110/c11724110.g4tx"
+hair = "#FFCC67"
+face = "#FFDAC7"
+iris = "#A57358"
+skin = "#FFDAC7"

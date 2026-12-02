@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007280"  # Bob Lioteck
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0xE9968761, level = 21 },                        # Rocket Kobushi
-  { move = 0xDBA0E5E3, level = 41 },                        # Gigant Wall
-]
+id = "bob_lioteck"  # Bob Lioteck
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00090 = 12  # Pressure Punch
+whk00150 = 21  # Rocket Kobushi
+whk00170 = 41  # Gigant Wall
 
 [[edit.cards]]
-id = 0x7FC498BC  # GK/DF · fire
+id = "c01007280"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira segura[C]\\nSe estiver a perder: poder 
 description.ja = "[CPASSIVE01]確かな塹壕[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]稳固战壕[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]穩固戰壕[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007280"
+head = "_face/01_IE1/c01007280/c01007280.g4tx"
+hair = "#E4CDA2"
+face = "#C89150"
+iris = "#6D9595"
+skin = "#C89150"

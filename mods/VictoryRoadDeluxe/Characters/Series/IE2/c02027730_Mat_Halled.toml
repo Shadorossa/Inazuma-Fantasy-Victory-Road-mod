@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027730"  # Mat Halled
-moves = [
-  { move = 0x7EEA4EE9, level = 7 },                         # Blade Attack
-  { move = 0x6C6C932B, level = 31 },                        # Megaton Head
-  { move = 0xB7F1AED6, level = 45 },                        # Double Cyclone
-  { move = 0xDD365E15, level = 46 },                        # Mole Shuffle
-]
+id = "mat_halled"  # Mat Halled
+
+[edit.moves]
+whd00210 = 7  # Blade Attack
+whs00910 = 31  # Megaton Head
+whd00390 = 45  # Double Cyclone
+who00390 = 46  # Mole Shuffle
 
 [[edit.cards]]
-id = 0xD1D3CA61  # DF/MF · fire
+id = "c02027730"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 193, technique = 157, pressure = 257, physical = 205, intelligence = 292, agility = 194, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia de brasa viva[C]\\nAo ganhar um bloqueio: t
 description.ja = "[CPASSIVE01]熾火の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]炭火连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]炭火連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027730"
+head = "_face/02_IE2/c02027730/c02027730.g4tx"
+hair = "#C8CBC4"
+face = "#C9966B"
+iris = "#AD3802"
+skin = "#C9966B"

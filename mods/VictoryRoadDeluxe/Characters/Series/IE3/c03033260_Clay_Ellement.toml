@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033260"  # Clay Ellement
-moves = [
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x31ABD82E, level = 25 },                        # Circus Block
-  { move = 0x8D5B6847, level = 57 },                        # Odin Sword
-]
+id = "clay_ellement"  # Clay Ellement
 VRFW.MoveGrades = [
   { Move = 0x01DB04F5, Grade = 1 },                         # Defence Scan
 ]
 
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whd00670 = 20  # Stone Prison
+whd00260 = 25  # Circus Block
+whs01070 = 57  # Odin Sword
+
 [[edit.cards]]
-id = 0xBE1A499C  # MF/DF · mountain
+id = "c03033260"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 252, technique = 273, pressure = 227, physical = 212, intelligence = 270, agility = 215, freedom = 225 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Ritmo vivo da montanha[C]\\nTempo de recarga [CPAS
 description.ja = "[CPASSIVE01]山の軽快なリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]山之轻快节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]山之輕快節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033260"
+head = "_face/03_IE3/c03033260/c03033260.g4tx"
+hair = "#76697B"
+face = "#F1B67B"
+iris = "#534152"
+skin = "#F1B67A"

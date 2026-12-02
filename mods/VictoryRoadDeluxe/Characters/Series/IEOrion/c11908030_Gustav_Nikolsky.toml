@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11908030"  # Gustav Nikolsky
-moves = [
-  { move = 0x1A868BED, level = 13 },                        # Clone Defence
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x14A6A879, level = 38 },                        # Regal Eagle
-]
+id = "gustav_nikolsky"  # Gustav Nikolsky
+
+[edit.moves]
+whd00250 = 13  # Clone Defence
+who00290 = 20  # Aurora Dribble
+whd00400 = 30  # No Escape
+whs03150 = 38  # Regal Eagle
 
 [[edit.cards]]
-id = 0x2C72D419  # DF/MF · forest
+id = "c11908030"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 184, technique = 178, pressure = 236, physical = 196, intelligence = 259, agility = 194, freedom = 275 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Escudo sem escapatória[C]\\nPor cada colega da su
 description.ja = "[CPASSIVE01]逃げ場なき盾[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无处可逃之盾[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無處可逃之盾[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908030"
+head = "_face/11_VICTORY/c11908030/c11908030.g4tx"
+hair = "#C9CFCF"
+face = "#F4DCC4"
+iris = "#517F96"
+skin = "#F4DCC4"

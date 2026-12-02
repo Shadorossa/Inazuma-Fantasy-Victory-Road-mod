@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008660"  # Pat Greene
-moves = [
-  { move = 0x0CF4E55C, level = 16 },                        # Double Touch
-  { move = 0x4F58F805, level = 21 },                        # Coil Turn
-  { move = 0x427719AC, level = 31 },                        # Gale Dash
-  { move = 0xB5B7108F, level = 40 },                        # Shadow Stitch
-]
+id = "pat_greene"  # Pat Greene
+
+[edit.moves]
+who00300 = 16  # Double Touch
+whd00030 = 21  # Coil Turn
+who00270 = 31  # Gale Dash
+whd00090 = 40  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xBE2D0DB8  # MF/DF · fire
+id = "c01008660"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 246, technique = 217, pressure = 143, physical = 197, intelligence = 158, agility = 163, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização forte[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]強いフィニッシュ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]强力终结[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]強力終結[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008660"
+head = "_face/01_IE1/c01008660/c01008660.g4tx"
+hair = "#D1B868"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004070"  # Penn Minim
-moves = [
-  { move = 0xC2E6ADBF, level = 25 },                        # Log Roll
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-  { move = 0x0DCADC54, level = 31 },                        # Emperor Penguin 7
-  { move = 0x650FA58E, level = 40 },                        # Spin Out
-]
+id = "penn_minim"  # Penn Minim
+
+[edit.moves]
+who00680 = 25  # Log Roll
+whs01130 = 30  # Megalodon
+whs01480 = 31  # Emperor Penguin 7
+who00940 = 40  # Spin Out
 
 [[edit.cards]]
-id = 0xBB55D054  # MF/FW · wind
+id = "c04004070"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 306, technique = 166, pressure = 188, physical = 192, intelligence = 277, agility = 157, freedom = 230 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Tubarão da maré[C]\\nPoder de [CR]Megalodonte[C]
 description.ja = "[CPASSIVE01]潮のサメ[C]\\nチーム全員の[CR]メガロドン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]潮汐鲨鱼[C]\\n全队[CR]史前巨鲨[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]潮汐鯊魚[C]\\n全隊[CR]史前巨鯊[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004070"
+head = "_face/04_GO1/c04004070/c04004070.g4tx"
+hair = "#D3D3D3"
+face = "#FECA88"
+iris = "#261C16"
+skin = "#FFC988"

@@ -1,0 +1,34 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Professor Layton Accessory: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_sp0107801"
+passive = "item_eq_sp0107801"
+[edit.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.5857
+physical = 0.2429
+intelligence = 0.1714
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+# eq_sp0107801: U: Layton (puzzles)
+[[edit.embed.add]]
+id = "item_eq_sp0107801"
+blocks = ["wears_eq_sp0107801", "game_focus_value_3"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_sp0107801"
+items = ["eq_sp0107801"]

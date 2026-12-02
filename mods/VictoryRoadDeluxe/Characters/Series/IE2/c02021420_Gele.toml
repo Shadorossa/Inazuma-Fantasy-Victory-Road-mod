@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021420"  # Gele
-moves = [
-  { move = 0xAEEA9F97, level = 1 },                         # Sigma Zone
-  { move = 0xAA67E325, level = 28 },                        # Desert Blast
-  { move = 0x43B5739B, level = 53 },                        # Lightning Bolt
-  { move = 0x34E4CEAB, level = 65 },                        # Barbarian Shield
-]
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 194, technique = 215, pressure = 254, physical = 230, intelligence = 301, agility = 188, freedom = 221 }
 cells = { rogue_rarity = 3 }
+
+[edit.moves]
+whd00380 = 1  # Sigma Zone
+whd00580 = 28  # Desert Blast
+who00370 = 53  # Lightning Bolt
+whd00560 = 65  # Barbarian Shield
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -63,3 +63,15 @@ description.pt = "[CPASSIVE01]Areia no vento[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]風の中の砂[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风中之沙[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風中之沙[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021420"
+head = "_face/02_IE2/c02021420/c02021420.g4tx"
+hair = "#6F5A48"
+face = "#DAC6A8"
+iris = "#FFDA10"
+skin = "#DAC6A8"

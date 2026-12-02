@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050050"  # Buzzard Al-Sahma
-moves = [
-  { move = 0x00A10ABD, level = 13 },                        # Ball Lightning
-  { move = 0x12DB8440, level = 20 },                        # Red Hot Shower
-  { move = 0x10A0C298, level = 30 },                        # Warp Drive
-  { move = 0xABA58912, level = 38 },                        # Ignited Steal
-]
+id = "buzzard_al_sahma"  # Buzzard Al-Sahma
+
+[edit.moves]
+who00800 = 13  # Ball Lightning
+whd01580 = 20  # Red Hot Shower
+who00410 = 30  # Warp Drive
+whd00480 = 38  # Ignited Steal
 
 [[edit.cards]]
-id = 0x0941C085  # MF/DF · fire
+id = "c08050050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 228, technique = 201, pressure = 169, physical = 171, intelligence = 182, agility = 188, freedom = 271 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Raio ofuscante[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]目くらましの光線[C]\\n[CPASSIVE01]アラブの火の鳥軍団[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炫目射线[C]\\n[CPASSIVE01]阿拉伯火鸟军团[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]炫目射線[C]\\n[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050050"
+head = "_face/08_ORION/c08050050/c08050050.g4tx"
+hair = "#7C0000"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

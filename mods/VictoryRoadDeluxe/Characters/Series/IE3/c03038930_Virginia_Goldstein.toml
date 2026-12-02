@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038930"  # Virginia Goldstein
-moves = [
-  { move = 0x86F5F6E8, level = 3 },                         # Cupid's Arrow
-  { move = 0xDDCA0D2A, level = 5 },                         # Bouncing Bomb
-  { move = 0x0C08B663, level = 22 },                        # Doom Dive Drive
-  { move = 0xF806D6C3, level = 62 },                        # Shell Burst
-]
+id = "virginia_goldstein"  # Virginia Goldstein
+
+[edit.moves]
+whs02060 = 3  # Cupid's Arrow
+whs01510 = 5  # Bouncing Bomb
+whs01580 = 22  # Doom Dive Drive
+whs02230 = 62  # Shell Burst
 
 [[edit.cards]]
-id = 0x1839D539  # FW/MF · fire
+id = "c03038930"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 327, control = 248, technique = 238, pressure = 180, physical = 181, intelligence = 201, agility = 186, freedom = 252 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presságio das cinzas[C]\\nPor cada colega de Fogo
 description.ja = "[CPASSIVE01]残り火の予兆[C]\\nピッチ上の火属性の味方1人につき：プレッシャー[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]灰烬之预兆[C]\\n场上每有1名火属性的队友：压迫[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灰燼之預兆[C]\\n場上每有1名火屬性的隊友：壓迫[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038930"
+head = "_face/03_IE3/c03038930/c03038930.g4tx"
+hair = "#A44764"
+face = "#F8C89A"
+iris = "#184B4F"
+skin = "#F8C89A"

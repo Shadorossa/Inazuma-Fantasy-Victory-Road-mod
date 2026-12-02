@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732080"  # Millicent Vociere
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x1876DB66, level = 38 },                        # Disaster Strike
-]
+id = "millicent_vociere"  # Millicent Vociere
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00870 = 20  # Acrobatic Keep
+who00840 = 30  # Rising Dragon
+whs02080 = 38  # Disaster Strike
 
 [[edit.cards]]
-id = 0xDD91F616  # MF/FW · mountain
+id = "c11732080"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Largada com Ímpeto II[C]\\nNo início de cada par
 description.ja = "[CPASSIVE01]勢いのある立ち上がり II[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]气势开局 II[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]氣勢開局 II[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732080"
+head = "_face/11_VICTORY/c11732080/c11732080.g4tx"
+hair = "#629A7D"
+face = "#FEE0D6"
+iris = "#A8D767"
+skin = "#FEE0D6"

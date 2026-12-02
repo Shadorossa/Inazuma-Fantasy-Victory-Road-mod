@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036690"  # Jigo Jetok
-moves = [
-  { move = 0x2D9F7E76, level = 4 },                         # Breath Taker
-  { move = 0xF14FDC17, level = 22 },                        # Shot Pocket
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-  { move = 0x822B79EA, level = 38 },                        # Somersault Stamp
-]
+id = "jigo_jetok"  # Jigo Jetok
+
+[edit.moves]
+whk01000 = 4  # Breath Taker
+whk00040 = 22  # Shot Pocket
+whk00790 = 38  # Crystal Barrier
+whk00810 = 38  # Somersault Stamp
 
 [[edit.cards]]
-id = 0x5B6D221A  # GK/MF · wind
+id = "c06036690"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 239, technique = 171, pressure = 194, physical = 219, intelligence = 230, agility = 228, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036690"
+head = "_face/06_GO3/c06036690/c06036690.g4tx"
+hair = "#9EA1A8"
+face = "#EBE1D5"
+iris = ""
+skin = "#9DA1A7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023920"  # Wiley Cracker
-moves = [
-  { move = 0xDA628FD4, level = 1 },                         # Sliding Goal
-  { move = 0xBE0E4AD0, level = 1 },                         # Fireball Knuckle
-  { move = 0xEBD03938, level = 36 },                        # Utter Gutsiness Catch
-  { move = 0xC379BE95, level = 52 },                        # Counter Strike
-]
+id = "wiley_cracker"  # Wiley Cracker
+
+[edit.moves]
+whk00070 = 1  # Sliding Goal
+whk00030 = 1  # Fireball Knuckle
+whk00250 = 36  # Utter Gutsiness Catch
+whk00060 = 52  # Counter Strike
 
 [[edit.cards]]
-id = 0x4D34417D  # GK/MF · fire
+id = "c02023920"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 204, technique = 197, pressure = 236, physical = 246, intelligence = 227, agility = 278, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Punho de bluff[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]ハッタリの拳[C]\\n「ストライカー」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]虚张之拳[C]\\n所受「射手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]虛張之拳[C]\\n所受「射手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023920"
+head = "_face/02_IE2/c02023920/c02023920.g4tx"
+hair = "#8D886D"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

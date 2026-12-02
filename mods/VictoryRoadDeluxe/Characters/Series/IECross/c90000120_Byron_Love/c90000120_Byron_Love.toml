@@ -1,104 +1,96 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "byron_love"  # Byron Love
-base = "c01001900"  # template: Byron Love
+template = "c01001900"  # template: Byron Love
 order = 42
 celebrations = ["VictoryRoadDeluxe.cross_afuro"]
 celebration_auto = "VictoryRoadDeluxe.cross_afuro"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c01001900"
 
 [add.base_row]
-id = 0x2175C658
-name = "c90000120"
-voice_bank = 0x37D7ACFB
-team_1 = 0x654AA7B3  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
-team_2 = 0x9BAD3311  # the template's team_1 (the team of origin)
+id = "byron_love"
+team_2 = "the_template_s_team_1"  # the template's team_1 (the team of origin)
 team_3 = 0x1F3FF22B  # the template's team_2
 in_ie1 = 0
 in_ie2 = 1
 in_ie3 = 0
 
 [add.new_model]
-id = 0x2DA1B7E9
-from = 0xAEF0CABA  # model of Byron Love (c01001900)
+id = "c90000120_model"
+from = "c01001900"  # model of Byron Love (c01001900)
 order = 1
 [add.new_model.cells]
-clothes = 0x5CA3D35A  # the Shin Zeus kit (u911001_10, cross_new_kits.toml)
+clothes = "u911001_10"  # the Shin Zeus kit (u911001_10, cross_new_kits.toml)
 shoes = 0x51BDA31D
 # no gloves: 0xF8766717 is Zeus's goalkeeper glove; a field player wears none (retail Byron: 0)
 head_mesh_path = "_face/12_CROSS/c90000120/c90000120.g4md"
 
 [[add.cards]]
-id = 0xFFF7C51A  # MF/FW · forest
-from = 0x9E23A289  # template: Byron Love (c01001900)
+id = "byron_love_card"  # MF/FW · mountain
+element = "mountain"  # owner 2026-12-01: mountain, as his God Knows Machina (the template card is forest)
+from = "c01001900"  # template: Byron Love (c01001900)
 order = 52
 growth_pattern = 1
-moves = [
-    { move = 0x725E6924, level = 1 },                     # God Knows Machina
-    { move = 0x1C8CE2B8, level = 13 },                    # God Knows
-    { move = 0x0D368F6B, level = 20 },                    # Heaven's Time
-    { move = 0x7577A26A, level = 30 },                    # God Break
-    { move = 0xBCE9DEAB, level = 38 },                    # Chaos Break
-    { move = 0x61FB16FD, level = 43 },                    # Divine Arrows
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-  ]
+
+[add.cards.moves]
+whs95020 = 1  # God Knows Machina
+whs00340 = 13  # God Knows
+who00200 = 20  # Heaven's Time
+whs00900 = 30  # God Break
+whs01250 = 38  # Chaos Break
+whs00310 = 43  # Divine Arrows
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000120"  # byron_love
+id = "0x2175C658"
+head = "_face/12_CROSS/c90000120/c90000120.g4tx"
+hair = "#CACB92"
+face = "#F6D5AA"
+iris = "#C44000"
+skin = "#F6D5AA"
+zones = { face = "c90000120_face.png", hair = "c90000120_hair.png" }
 
 # Byron Love (Zeus): Heaven's Time — in the 2nd half: the rival team's move speed -3 %
 [[edit]]
 id = "VictoryRoadDeluxe.byron_love"
 
 [[edit.cards]]
-id = 0xFFF7C51A
+id = "byron_love_card"
 growth = "normal"
 stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, freedom = 209 }  # own stats: copy of c01001900 (GX)
 
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "heavens_time"
+name.en = "Heaven's Time"
+name.es = "Tiempo celestial"
+name.fr = "Temps céleste"
+name.de = "Himmlische Zeit"
+name.it = "Tempo celeste"
+name.pt = "Tempo celestial"
+name.ja = "ヘヴンズタイム"
+name.zh_hans = "天堂时间"
+name.zh_hant = "天堂時間"
+icon = "VictoryRoadDeluxe.passive_speed_rival_present"
+when = "second_half"
+move_speed = "-3%"
+target = "opponents"
+
+# his archetype tags
 [[edit.embed]]
 type = "VRFW.Passive"
 schema = 1
 if_option = "own_passives"
 
-[[edit.embed.add]]
-id = "c90000120_heavens_time"
-blocks = ["cross_half_2", "cross_movespeed_opponents_minus3", "cross_card_c90000120"]
-icon = "VictoryRoadDeluxe.passive_speed_rival_present"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
+[[edit.embed.VRFW.CharacterTags]]
 character = "VictoryRoadDeluxe.byron_love"
-passive = "c90000120_heavens_time"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cross_card_c90000120"
-passive = "own_c90000120"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "own_c90000120"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]Heaven's Time[C]\\nIn the second half:\\nmove speed [CPASSIVE01]-3%[C] for the whole rival team"
-description.es = "[CPASSIVE01]Tiempo celestial[C]\\nEn la segunda parte:\\nvelocidad de movimiento [CPASSIVE01]-3 %[C] para todo el equipo rival"
-description.fr = "[CPASSIVE01]Temps céleste[C]\\nEn seconde mi-temps :\\nvitesse de déplacement [CPASSIVE01]-3 %[C] pour toute l'équipe adverse"
-description.de = "[CPASSIVE01]Himmlische Zeit[C]\\nIn der zweiten Halbzeit:\\nLaufgeschwindigkeit [CPASSIVE01]-3 %[C] für das ganze gegnerische Team"
-description.it = "[CPASSIVE01]Tempo celeste[C]\\nNel secondo tempo:\\nvelocità di movimento [CPASSIVE01]-3%[C] per tutta la squadra avversaria"
-description.pt = "[CPASSIVE01]Tempo celestial[C]\\nNa segunda parte:\\nvelocidade de movimento [CPASSIVE01]-3%[C] para toda a equipa adversária"
-description.ja = "[CPASSIVE01]ヘヴンズタイム[C]\\n後半：相手チーム全員の移動速度[CPASSIVE01]-3％[C]"
-description.zh_hans = "[CPASSIVE01]天堂时间[C]\\n下半场：对方全队移动速度[CPASSIVE01]-3%[C]"
-description.zh_hant = "[CPASSIVE01]天堂時間[C]\\n下半場：對方全隊移動速度[CPASSIVE01]-3%[C]"
+tags = ["veteran", "brain"]

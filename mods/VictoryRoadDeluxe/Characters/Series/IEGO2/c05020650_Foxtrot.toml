@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020650"  # Foxtrot
-moves = [
-  { move = 0x650FA58E, level = 7 },                         # Spin Out
-  { move = 0xD9BB22A7, level = 19 },                        # Air Ride
-  { move = 0x457EB170, level = 21 },                        # Pyrokinetic
-  { move = 0x1C4D4906, level = 48 },                        # Whirlpool
-]
+id = "foxtrot"  # Foxtrot
+
+[edit.moves]
+who00940 = 7  # Spin Out
+who00590 = 19  # Air Ride
+who00670 = 21  # Pyrokinetic
+whd00750 = 48  # Whirlpool
 
 [[edit.cards]]
-id = 0xDE3B01E7  # MF/DF · wind
+id = "c05020650"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cavalgada contagiante[C]\\nPoder de [CPASSIVE01]dr
 description.ja = "[CPASSIVE01]伝染する騎行[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]感染般的奔驰[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]感染般的奔馳[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020650"
+head = "_face/05_GO2/c05020650/c05020650.g4tx"
+hair = "#EED5AD"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E6CC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031080"  # Mei Chaptri
-moves = [
-  { move = 0x660EED1E, level = 1 },                         # Low Scythe Slice
-  { move = 0x20D01E43, level = 16 },                        # Hey Presto
-  { move = 0x2C3D95DD, level = 27 },                        # Sleeping Dust
-  { move = 0x568262FA, level = 40 },                        # Dark Tornado
-]
+id = "mei_chaptri"  # Mei Chaptri
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+who00730 = 16  # Hey Presto
+whd00470 = 27  # Sleeping Dust
+whs00430 = 40  # Dark Tornado
 
 [[edit.cards]]
-id = 0xDB2C5750  # MF/DF · fire
+id = "c06031080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pó do sono[C]\\nCom a bola:\\ntécnica [CPASSIVE0
 description.ja = "[CPASSIVE01]眠りの粉[C]\\nボール保持中：相手チーム全員のテクニック[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]睡眠之粉[C]\\n持球时：对方全队技术[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]睡眠之粉[C]\\n持球時：對方全隊技術[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031080"
+head = "_face/06_GO3/c06031080/c06031080.g4tx"
+hair = "#785454"
+face = "#E4A363"
+iris = "#030303"
+skin = "#E4A363"

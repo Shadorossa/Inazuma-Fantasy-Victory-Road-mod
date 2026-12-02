@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013750"  # Esteban Range
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xFD9FAF08, level = 26 },                        # Twist 'n' Clout
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0xDF2D9951, level = 55 },                        # Close Counter
-]
+id = "esteban_range"  # Esteban Range
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk01190 = 26  # Twist 'n' Clout
+whk00900 = 38  # Gravity Point
+whk00770 = 55  # Close Counter
 
 [[edit.cards]]
-id = 0x2C9BB55A  # GK/DF · forest
+id = "c04013750"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 207, technique = 209, pressure = 174, physical = 235, intelligence = 174, agility = 224, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013750"
+head = "_face/04_GO1/c04013750/c04013750.g4tx"
+hair = "#454350"
+face = "#C9966B"
+iris = "#686E4A"
+skin = "#C9966B"

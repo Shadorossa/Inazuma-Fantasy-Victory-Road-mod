@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500310"  # Heather Lovella
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x4890FB67, level = 20 },                        # Twin Boost
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-]
+id = "heather_lovella"  # Heather Lovella
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whs00020 = 20  # Twin Boost
+whs00980 = 30  # Hellfire
+whs02320 = 38  # No Future
 
 [[edit.cards]]
-id = 0xAE74E056  # FW/MF · fire
+id = "c11500310"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso da Reta Final[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]終盤の追い込み[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺的推进[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺的推進[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500310"
+head = "_face/11_VICTORY/c11500310/c11500310.g4tx"
+hair = "#352B3E"
+face = "#F5CDBE"
+iris = "#5E4E53"
+skin = "#F5CDBE"

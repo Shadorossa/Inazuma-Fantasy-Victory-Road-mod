@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007380"  # Boe Tyer
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xA7157B91, level = 16 },                        # Power Shield
-  { move = 0xA6D711A6, level = 34 },                        # Full Power Shield
-  { move = 0xC7F4C227, level = 56 },                        # Shot Trap
-]
+id = "boe_tyer"  # Boe Tyer
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00020 = 16  # Power Shield
+whk00120 = 34  # Full Power Shield
+whk00660 = 56  # Shot Trap
 
 [[edit.cards]]
-id = 0x7E06F28B  # GK/MF · fire
+id = "c01007380"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte desperto[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]目覚めた砦[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]清醒堡垒[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]清醒堡壘[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007380"
+head = "_face/01_IE1/c01007380/c01007380.g4tx"
+hair = "#A74B1A"
+face = "#E7B070"
+iris = ""
+skin = "#E7B070"

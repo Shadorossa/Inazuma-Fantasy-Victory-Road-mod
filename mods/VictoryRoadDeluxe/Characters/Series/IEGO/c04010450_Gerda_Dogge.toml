@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010450"  # Gerda Dogge
-moves = [
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0x2CFC3E63, level = 37 },                        # Dragon Crash
-  { move = 0x568262FA, level = 45 },                        # Dark Tornado
-  { move = 0x65766A4F, level = 53 },                        # Meteor Blade
-]
+id = "gerda_dogge"  # Gerda Dogge
+
+[edit.moves]
+who00730 = 19  # Hey Presto
+whs00060 = 37  # Dragon Crash
+whs00430 = 45  # Dark Tornado
+whs00510 = 53  # Meteor Blade
 
 [[edit.cards]]
-id = 0x3C68A4ED  # FW/MF · forest
+id = "c04010450"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010450"
+head = "_face/04_GO1/c04010450/c04010450.g4tx"
+hair = "#32495A"
+face = "#F1B67B"
+iris = "#C65A1A"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706060"  # Ripley Swaydon
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0x1FC99D68, level = 20 },                        # Snow Angel
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "ripley_swaydon"  # Ripley Swaydon
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+whd00550 = 20  # Snow Angel
+whd00790 = 30  # Ozone Flayer
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x8BD0361F  # DF/FW · wind
+id = "c11706060"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Anjo de neve e espuma[C]\\nQuando um adversário �
 description.ja = "[CPASSIVE01]雪と泡の天使[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]雪与浪花之天使[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]雪與浪花之天使[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706060"
+head = "_face/11_VICTORY/c11706060/c11706060.g4tx"
+hair = "#DFD5BC"
+face = "#C38C77"
+iris = "#99D985"
+skin = "#C38C77"

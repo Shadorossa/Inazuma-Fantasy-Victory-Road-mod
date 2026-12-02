@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013620"  # Florence Orderly
-moves = [
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x039DBAAC, level = 44 },                        # Land of Ice
-]
+id = "florence_orderly"  # Florence Orderly
+
+[edit.moves]
+whd00810 = 20  # Pancake Defence
+whd00790 = 20  # Ozone Flayer
+whd00880 = 38  # Side Swipe
+whd00240 = 44  # Land of Ice
 
 [[edit.cards]]
-id = 0x621849AA  # DF/MF · wind
+id = "c04013620"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Linhagem do Gelo[C]\\nNo seu meio-campo: poder de 
 description.ja = "[CPASSIVE01]氷の系譜[C]\\n自陣：[CR]アイスグランド[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]冰之血统[C]\\n在己方半场：[CR]冰天雪地[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]冰之血統[C]\\n在己方半場：[CR]冰天雪地[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013620"
+head = "_face/04_GO1/c04013620/c04013620.g4tx"
+hair = "#91AE59"
+face = "#F0CFB0"
+iris = "#D9890B"
+skin = "#F0CFB0"

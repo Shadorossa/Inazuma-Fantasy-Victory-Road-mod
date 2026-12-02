@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090030"  # Lachlan Hartwood
-moves = [
-  { move = 0x65B7C1F1, level = 13 },                        # Sumo Stomp
-  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
-  { move = 0x3069B219, level = 38 },                        # Super Sumo Stomp
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "lachlan_hartwood"  # Lachlan Hartwood
+
+[edit.moves]
+whd00100 = 13  # Sumo Stomp
+whs00520 = 30  # Acrobat Bomber
+whd00360 = 38  # Super Sumo Stomp
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0xC3D9CF4F  # MF/FW · forest
+id = "c11090030"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sem amarras[C]\\nVelocidade de movimento [CPASSIVE
 description.ja = "[CPASSIVE01]しがらみなし[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无拘无束[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無拘無束[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090030"
+head = "_face/11_VICTORY/c11090030/c11090030.g4tx"
+hair = "#404040"
+face = "#FECBB8"
+iris = "#000000"
+skin = "#FECBB8"

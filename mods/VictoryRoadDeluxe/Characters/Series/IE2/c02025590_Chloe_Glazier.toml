@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025590"  # Chloe Glazier
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x261BDCA8, level = 31 },                        # Moonsault
-  { move = 0x54C4DCA3, level = 44 },                        # Butterfly Trance
-  { move = 0x0710C61E, level = 51 },                        # Perimeter Zone
-]
+id = "chloe_glazier"  # Chloe Glazier
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00230 = 31  # Moonsault
+whs00730 = 44  # Butterfly Trance
+whd00440 = 51  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x82B13E0E  # DF/MF · wind
+id = "c02025590"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda de turbilhão[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]つむじ風の守り[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]旋风守卫[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]旋風守衛[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025590"
+head = "_face/02_IE2/c02025590/c02025590.g4tx"
+hair = "#C97F7C"
+face = "#F8C89A"
+iris = "#5E5E42"
+skin = "#F8C89A"

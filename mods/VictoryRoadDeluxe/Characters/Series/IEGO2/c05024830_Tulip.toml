@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024830"  # Tulip
 moves = [
-  { move = 0x0D0B77EA, level = 3 },                         # Floral Fiesta
-  { move = 0xA8215D7C, level = 30 },                        # The Mountain
-  { move = 0xC324C788, level = 33 },                        # Blast Mine
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
+  { move = "whd01090", level = 3 },                         # Floral Fiesta
+  { move = "whd00680", level = 30 },                        # The Mountain
+  { move = "who00780", level = 33 },                        # Blast Mine
+  { move = "whd00200", level = 38 },                        # Mega Quake
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x03C716DD, level = 43 },                        # wkd00060
+  { move = "wkd00060", level = 43 },                        # wkd00060
 ]
 
 [[edit.cards]]
-id = 0x0D9D1C3C  # DF/MF · mountain
+id = "c05024830"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Tulipa de aço[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]鋼のチューリップ[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]钢铁郁金香[C]\\n场上每有1名「铁壁」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵鬱金香[C]\\n場上每有1名「鐵壁」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024830"
+head = "_face/05_GO2/c05024830/c05024830.g4tx"
+hair = "#F4DEAF"
+face = "#DAC5A8"
+iris = "#FE8919"
+skin = "#DAC5A8"

@@ -3,7 +3,7 @@ INCLUDE("LUA_PROG_COMMON")
 
 -- The framework names are read in Names() at the first callback: VRFW exists only once the patch files ran, after this
 -- chunk loaded (docs/framework/recipes.md, menu screen scripts).
-local CMD, C, L, L_LINE, L_BACKDROP, CASETA, GUIDE, LINE_TEXT, FN, PLATE, CREST, FILTER
+local CMD, C, L, L_LINE, L_BACKDROP, CASETA, GUIDE, LINE_TEXT, FN, PLATE, CREST, FILTER, SOURCES
 local SY_MOVE, SY_PAGE, SY_ERROR, SY_BACK
 local TXT_BOX_W = 384               -- the text node's box width: a centred style centres on it
 
@@ -13,7 +13,16 @@ local function Names()
     SEARCH = VRFW.commands.BASICQOL_ALBUM_SEARCH,
     FILTER_INFO = VRFW.commands.BASICQOL_ALBUM_FILTER_INFO,
     FILTER_COUNT = VRFW.commands.BASICQOL_ALBUM_FILTER_COUNT,
-    FILTER_SET = VRFW.commands.BASICQOL_ALBUM_FILTER_SET }
+    FILTER_SET = VRFW.commands.BASICQOL_ALBUM_FILTER_SET,
+    SOURCES = VRFW.commands.BASICQOL_ALBUM_SOURCES }
+  -- what the «where to get him» window asks on the press: each team's matches, a Taisen Route's title, the gacha pools
+  SOURCES = {
+    BEATEN = VRFW.commands.VRFW_TEAM_BEATEN,               -- (team) -> rival, chain tiles, chain won, pieces, story, chain keys
+    CHAIN_FIND = VRFW.commands.VRFW_TEAM_CHAIN_FIND,       -- (chain key) -> index, -1 = none
+    CHAIN_GET = VRFW.commands.VRFW_TEAM_CHAIN_GET,         -- (index) -> key, mod, host, pachanga, title
+    GACHA_OF = VRFW.commands.VRFW_GACHA_OF_CHARACTER,      -- (chara_base) -> pool indexes
+    GACHA_TEXTS = VRFW.commands.VRFW_GACHA_TEXTS,          -- (index) -> command, banner, no cost, count, title text ids
+  }
   C = {
     TEXT_GET = VRFW.commands.TEXT_GET, LANG = VRFW.commands.GET_LANGUAGE_CODE, SND = VRFW.commands.SND_PLAY, VISIBLE = VRFW.commands.SET_LAYER_VISIBLE, POS = VRFW.commands.SET_LAYER_LOCAL_POS,
     SCALE = VRFW.commands.SET_LAYER_LOCAL_SCALE, MESH_VISIBLE = VRFW.commands.SET_MESH_VISIBLE, TEXT_VISIBLE = 2735666188, SET_TEXT = VRFW.commands.SET_MENU_TEXT_STRING,
@@ -24,7 +33,7 @@ local function Names()
   -- the page's layers (content\menus\album.toml)
   L = { PLATE = VRFW.crc32("basicqol_alb_plate"), ICON = VRFW.crc32("basicqol_alb_icon"), FACE = VRFW.crc32("basicqol_alb_face"), TEXT = VRFW.crc32("basicqol_alb_text"), CREST = VRFW.crc32("basicqol_alb_crest"),
     FILTER_PLATE = VRFW.crc32("basicqol_alb_fw_plate"), FILTER_ICON = VRFW.crc32("basicqol_alb_fw_icon"),
-    FILTER_TEXT = VRFW.crc32("basicqol_alb_fw_text") }
+    FILTER_TEXT = VRFW.crc32("basicqol_alb_fw_text"), FW_CREST = VRFW.crc32("basicqol_alb_fw_crest") }
   L_LINE = VRFW.crc32("mainmenu90_05_content_guide_line01")
   L_BACKDROP = VRFW.crc32("basicqol_alb_backdrop")
   CASETA = { MENU = VRFW.crc32("play_guide_top_menu"), CROSS_CALL = 830228314 --[[(menu, global function, ...)]],
@@ -71,7 +80,7 @@ local STYLE = {
 }
 local P = { x = 60, width = 900, type_y = 168, type_h = 44, tabs_y = 206, tab_h = 58, tab_gap = 4, key_w = 46,
   band_y = 274, band_h = 40, top = 280, cols = 2, rows = 10, row_h = 50, row_gap = 4, col_gap = 14, bar_gap = 10, face = 50, extra_icon = 25, extra_gap = 6, extra_unit = 13.25, box_body = 114, box_gap = 8, box_pad = 10, name_pad = 22,
-  extra_scale = 0.75, name_scale = 0.95, name_min = 0.78, name_unit = 15.5, band_text_x = 36, band_right = 70, band_count_w = 260, crest = 34, page_y = 878, badge_x = 1880, badge_y = 912, badge_h = 44 }
+  extra_scale = 0.75, name_scale = 0.95, name_min = 0.78, name_unit = 15.5, band_text_x = 36, band_right = 70, band_count_w = 260, crest = 34, row_crest = 44, page_y = 878, badge_x = 1880, badge_y = 912, badge_h = 44 }
 P.col_w = math.floor((P.width - P.col_gap) / 2)
 local ROW = { cap = 32, left = 26.125, right = 11, slant = 15.125, edge_inset = 5 }  -- edge_inset: the plate's visible top and bottom margin
 local PER_PAGE = P.cols * P.rows
@@ -93,7 +102,7 @@ local OWNED_BAR = { w = 32, h = 44, pad = 2, owned = "album_owned_bar", missing 
 -- the tick of a marked row (the filter window's sprites), over the row's bar
 local MARK_TICK = { tex = "#/menu/10_win/win07/win07_04/win07_04.g4tx", base = "icon_base01", check = "icon_check01", dx = 2, check_dx = -4, check_w = 44, size = 32 }
 -- a locked row (Interface/Album/Scripts/lib/album_unlocks.lua: none of his teams beaten yet, never in the club): the game's padlock in
--- the row's box and in place of his face
+-- the row's box, and in place of his face when his row has no crest (row field 15)
 local LOCK = { atlas = "#/menu/102_team/team00/team00_01/team00_01.g4tx", sprite = "icon_lock01" }
 -- the bust's bottom meets the row plate's bottom edge
 local FACE_LIFT = 3
@@ -277,9 +286,9 @@ local function EndFrame()
       VRFW.face_icon.forget(L.FACE, i)
       S.face_sig[i], S.face_key[i] = nil, nil
     end
-    if layer == L.CREST then
-      S.crests[i] = nil
-      VRFW.paint.off(L.CREST, i, CREST.PAINT)
+    if S.crests[layer] ~= nil then
+      S.crests[layer][i] = nil
+      VRFW.paint.off(layer, i, CREST.PAINT)
     end
   end)
 end
@@ -331,9 +340,13 @@ local function PlateOpen(r)
   ParamSet(PLATE.CARD, param)
   ParamSet(PLATE.SET_OWNER, r.owner or 0)
   DressTeam(r)
+  -- a plate still closing (a locked row was just left) is revived by the open: it keeps the player it showed and never
+  -- reads the open params, so it takes the row through PLATE.SET once up (PlateStep -> PlateApply)
+  local revived = PlateExists()
   VRFW.host.command(C.OPEN_MENU, PLATE.MENU)
-  S.plate = { state = "opening", at = S.frame, seen = false, param = param, pending = nil }
-  Log("plate open asked: param", param, "level", level, "rarity", rar)
+  S.plate = { state = "opening", at = S.frame, seen = false, param = (not revived) and param or nil,
+    pending = revived and r or nil }
+  Log("plate open asked: param", param, "level", level, "rarity", rar, revived and "(closing plate revived)" or "")
 end
 
 local function PlateApply()
@@ -465,7 +478,7 @@ end
 -- the row extras of the first offered AlbumActions entry with RowExtras
 local function LoadRowExtras()
   S.extra_retries = S.extra_retries - 1
-  local a = Page.album_action("RowExtras", "function")
+  local a = VRFW.album.action("RowExtras", "function")
   if a == nil then
     S.extra_retries = 0
     return
@@ -534,7 +547,8 @@ local function LoadPage()
     S.rows[k] = { base = tonumber(e[1]) or 0, param = tonumber(e[2]) or 0, name = tostring(e[3] or ""),
       team = tostring(e[4] or ""), game = tostring(e[5] or ""), owned = e[6] == true, level = tonumber(e[7]) or 1,
       rarity = tonumber(e[8]) or 0, dress_team = tonumber(e[9]) or 0, teams = {}, hidden = e[11] == true,
-      buyable = e[12] ~= false, owner = tonumber(e[13]) or 0, staff = e[14] ~= "" and e[14] or nil }
+      buyable = e[12] ~= false, owner = tonumber(e[13]) or 0, staff = e[14] ~= "" and e[14] or nil,
+      crest = tonumber(e[15]) or 0 }
     for _, t in ipairs(type(e[10]) == "table" and e[10] or {}) do
       S.rows[k].teams[#S.rows[k].teams + 1] = { tonumber(t[1]) or 0, tostring(t[2] or "") }
     end
@@ -595,18 +609,24 @@ local function CrestPaint(id)
   end
 end
 
--- a team crest on basicqol_alb_crest centred at (cx, cy)
-local function Crest(id, cx, cy, px)
-  local i = Kit.slot(L.CREST)
+-- a team crest on crest layer `layer` (basicqol_alb_crest, or the window's basicqol_alb_fw_crest) centred at (cx, cy)
+local function CrestOn(layer, id, cx, cy, px)
+  local i = Kit.slot(layer)
   if i == nil then return end
   local s = px / CREST.PX
-  Kit.show(L.CREST, i)
-  Kit.set(L.CREST, i, "sc", C.SCALE, L.CREST, s, s, 1, i)
-  Kit.set(L.CREST, i, "pos", C.POS, L.CREST, cx - CREST.CX * s, -cy, 0, i)
-  if S.crests[i] == id then return end
-  if S.crests[i] ~= nil then M(C.RESET_FACE, L.CREST, i, CREST.TEX) end
-  S.crests[i] = id
-  VRFW.paint.on(L.CREST, i, CREST.PAINT, CrestPaint(id))
+  local shown = S.crests[layer]
+  Kit.show(layer, i)
+  Kit.set(layer, i, "sc", C.SCALE, layer, s, s, 1, i)
+  Kit.set(layer, i, "pos", C.POS, layer, cx - CREST.CX * s, -cy, 0, i)
+  if shown[i] == id then return end
+  if shown[i] ~= nil then M(C.RESET_FACE, layer, i, CREST.TEX) end
+  shown[i] = id
+  VRFW.paint.on(layer, i, CREST.PAINT, CrestPaint(id))
+end
+
+-- a team crest on the page centred at (cx, cy)
+local function Crest(id, cx, cy, px)
+  CrestOn(L.CREST, id, cx, cy, px)
 end
 
 local function DrawStripBar(gl, y, h)
@@ -779,6 +799,8 @@ local function DrawRow(r, k)
   local fx = rx + ROW.right + OWNED_BAR.w - 2 * OWNED_BAR.pad + P.bar_gap
   if r.base ~= 0 then
     Face(r, fx + P.face / 2, cy - FACE_LIFT, P.face)
+  elseif r.hidden and r.crest ~= 0 then
+    Crest(r.crest, fx + P.face / 2, cy, P.row_crest)
   elseif r.hidden then
     Quad(L.ICON, LOCK.atlas, LOCK.sprite, fx + (P.face - P.extra_icon) / 2, cy - P.extra_icon / 2, P.extra_icon, P.extra_icon)
   end
@@ -1289,6 +1311,112 @@ local function DrawFilterWindow()
   WindowText(W.shown .. " / " .. S.filter_info.total, 1370, 916, "section")
 end
 
+-- The «where to get him» window of a locked row (owner 2026-11-30): the filter window's plate sized to its lines, the
+-- row's crest and the player's name on top, one line per place (kind, then where), «and N more» past the
+-- [config.album] source_lines, «Not available yet» when nothing is known. Asked once on the press, never per frame.
+local SOURCE_WIN = { x = 460, w = 1000, mid_y = 540, head_h = 120, line_h = 56, foot_h = 84, pad_x = 60, place_x = 330,
+  crest = 56, text_px = 28 }
+
+-- two parts of a place («<series> · <team>»), either may be empty
+local function SourcePlace(a, b)
+  if a == "" then return b end
+  if b == "" then return a end
+  return Fill(Tx("SourcePlace"), a, b)
+end
+
+-- the title of Taisen Route `key` in the game's language ("" when the route is unknown)
+local function ChainTitle(key)
+  local i = tonumber((VRFW.host.command(SOURCES.CHAIN_FIND, key)))
+  if i == nil or i < 0 then return "" end
+  local title = select(5, VRFW.host.command(SOURCES.CHAIN_GET, i))
+  return type(title) == "string" and title or ""
+end
+
+-- the name of gacha pool `i` ("" when it declares no title)
+local function GachaTitle(i)
+  local title = tonumber((select(5, VRFW.host.command(SOURCES.GACHA_TEXTS, i)))) or 0
+  return title ~= 0 and RetailText(title) or ""
+end
+
+-- the places of locked row data `t` (CMND_BASICQOL_ALBUM_SOURCES), each once: per team its Chronicle matches, its
+-- Taisen Routes and its story match, then the gacha pools of his character; { { kind, place } }
+local function SourceLines(t)
+  local lines, seen = {}, {}
+  local function add(kind, place)
+    local key = kind .. "\0" .. place
+    if seen[key] then return end
+    seen[key] = true
+    lines[#lines + 1] = { kind = Tx(kind), place = place }
+  end
+  for _, team in ipairs(type(t.teams) == "table" and t.teams or {}) do
+    local id, name, series = tonumber(team[1]) or 0, tostring(team[2] or ""), tostring(team[3] or "")
+    local rival, _, _, pieces, story, chains = VRFW.host.command(SOURCES.BEATEN, id)
+    if rival == true then
+      if type(pieces) == "string" and pieces ~= "" then add("SourceChronicle", SourcePlace(series, name)) end
+      for key in string.gmatch(type(chains) == "string" and chains or "", "[^,]+") do add("SourceChain", ChainTitle(key)) end
+      if type(story) == "string" and story ~= "" then add("SourceStory", name) end
+    end
+  end
+  for _, i in ipairs({ VRFW.host.command(SOURCES.GACHA_OF, tonumber(t.base) or 0) }) do
+    if type(i) == "number" and i > 0 then add("SourceGacha", GachaTitle(i)) end
+  end
+  return lines
+end
+
+local function SourcesOpen()
+  local t = VRFW.host.command(CMD.SOURCES, S.kind, S.group, S.page, PER_PAGE, S.sel)
+  if type(t) ~= "table" then
+    Log("sources refused", tostring(t))
+    Snd(SY_ERROR)
+    return
+  end
+  local ok, lines = pcall(SourceLines, t)
+  if not ok then
+    Log("sources error", tostring(lines))
+    lines = {}
+  end
+  local shown = {}
+  for k = 1, math.min(#lines, math.max(1, tonumber(t.lines) or 1)) do shown[k] = lines[k] end
+  S.sources = { name = tostring(t.name or ""), crest = tonumber(t.crest) or 0, lines = shown, more = #lines - #shown }
+  S.hover = nil
+  Snd(FILTER.SOUND_OK)
+  S.dirty = true
+end
+
+local function SourcesClose()
+  S.sources = nil
+  Snd(SY_BACK)
+  S.dirty = true
+end
+
+local function DrawSources()
+  local W, G = S.sources, SOURCE_WIN
+  local rows = math.max(1, #W.lines + (W.more > 0 and 1 or 0))
+  local h = G.head_h + rows * G.line_h + G.foot_h
+  local y0 = G.mid_y - h / 2
+  Quad(L.FILTER_PLATE, FILTER.WINDOW, "win_filter_base01", G.x, y0, G.w, h)
+  local tx = G.x + G.pad_x
+  if W.crest ~= 0 then
+    CrestOn(L.FW_CREST, W.crest, tx + G.crest / 2, y0 + G.head_h / 2, G.crest)
+    tx = tx + G.crest + 16
+  end
+  WindowText(Fit(Fill(Tx("SourcesTitle"), W.name), G.x + G.w - G.pad_x - tx, G.text_px), tx, y0 + G.head_h / 2, "section")
+  local room = G.w - G.place_x - G.pad_x
+  for k, line in ipairs(W.lines) do
+    local y = y0 + G.head_h + (k - 0.5) * G.line_h
+    WindowText(line.kind, G.x + G.pad_x, y, "section")
+    if line.place ~= "" then WindowText(Fit(line.place, room, G.text_px), G.x + G.place_x, y, "section") end
+  end
+  local last_y = y0 + G.head_h + (rows - 0.5) * G.line_h
+  if #W.lines == 0 then
+    WindowTextCentred(Tx("SourcesNone"), G.x + G.w / 2, last_y, "section", G.text_px)
+  elseif W.more > 0 then
+    WindowText(Fill(Tx("SourcesMore"), W.more), G.x + G.place_x, last_y, "section")
+  end
+  local close = Tx("SourcesClose")
+  WindowText(close, G.x + G.w - G.pad_x - Units(close) * G.text_px * GLYPH, y0 + h - G.foot_h / 2, "section")
+end
+
 local function Draw()
   BeginFrame()
   if S.ready and S.ok then
@@ -1321,6 +1449,7 @@ local function Draw()
     DrawHover()
     if S.search == nil then DrawFilterButton() end
     if S.filter_window ~= nil then DrawFilterWindow() end
+    if S.sources ~= nil then DrawSources() end
   elseif S.ready then
     Text(Tx("Unavailable"), P.x + 40, P.top, "head")
   end
@@ -1438,11 +1567,15 @@ local function PointerStep()
   local ev = S.ptr.poll()
   if ev.changed then
     local h = ev.hot ~= nil and S.zones[ev.hot] or nil
-    local lit = (S.filter_window == nil and h ~= nil and HOVER_LIT[h.kind]) and ev.hot or nil
+    local lit = (S.filter_window == nil and S.sources == nil and h ~= nil and HOVER_LIT[h.kind]) and ev.hot or nil
     if lit ~= S.hover then
       S.hover = lit
       S.dirty = true
     end
+  end
+  if S.sources ~= nil then
+    if ev.click ~= nil then SourcesClose() end   -- a click anywhere closes the window
+    return nil
   end
   local z = ev.hot ~= nil and S.zones[ev.hot] or nil
   if z == nil then return nil end
@@ -1527,7 +1660,7 @@ local ACTION_PAGE = {
     if S.cover then M(C.VISIBLE, L_BACKDROP, 0, true) end
     VRFW.host.command(CASETA.CROSS_CALL, CASETA.MENU, GUIDE.REFRESH_NAME, S.multi)
     for _, param in ipairs(type(signed) == "table" and signed or {}) do Unmark(param) end
-    local many = Page.album_action("RunMany", "function")
+    local many = VRFW.album.action("RunMany", "function")
     if S.multi and many ~= nil then S.balance = many.Balance() end
     ReloadClub()
     S.reloaded = true
@@ -1553,7 +1686,7 @@ local function ToggleMark(r)
     Unmark(r.param)
     Snd(SY_MOVE)
   else
-    local a = Page.album_action("RunMany", "function")
+    local a = VRFW.album.action("RunMany", "function")
     if a == nil or r.owned or r.lock or r.param == 0 or S.marked >= a.MarkLimit() then
       Snd(SY_ERROR)
       return
@@ -1581,10 +1714,10 @@ Accept = function(by_pointer)
     return
   end
   if r.lock then
-    Snd(SY_ERROR)
+    SourcesOpen()
     return
   end
-  local a = Page.album_action("Run", "function")
+  local a = VRFW.album.action("Run", "function")
   if a == nil then return end
   if not r.owned and not r.buyable then
     NotBuyable(r)
@@ -1663,7 +1796,7 @@ end
 -- X: leaves the marks in place, so a filter (Start, outside the mode) can be used between two rounds of marking
 MultiToggle = function()
   if S.task ~= nil or not S.ok then return end
-  local a = Page.album_action("RunMany", "function")
+  local a = VRFW.album.action("RunMany", "function")
   if a == nil then return end
   S.balance = a.Balance()
   Snd(SY_PAGE)
@@ -1672,7 +1805,7 @@ end
 
 RecruitMarked = function()
   if S.task ~= nil then return end
-  local a = Page.album_action("RunMany", "function")
+  local a = VRFW.album.action("RunMany", "function")
   if a == nil or S.marked == 0 then
     Snd(SY_ERROR)
     return
@@ -1712,8 +1845,11 @@ function OnInit()
   Kit = VRFW.screen_kit.new({ tex_ready = TexReady })
   S.texts = {}
   if VRFW.face_icon ~= nil then VRFW.face_icon.forget(L.FACE) end
-  for i in pairs(S.crests or {}) do VRFW.paint.off(L.CREST, i, CREST.PAINT) end   -- the last opening's crests
-  S.crests, S.first_page, S.kits = {}, true, {}
+  for layer, shown in pairs(S.crests or {}) do   -- the last opening's crests
+    for i in pairs(shown) do VRFW.paint.off(layer, i, CREST.PAINT) end
+  end
+  S.crests, S.first_page, S.kits = { [L.CREST] = {}, [L.FW_CREST] = {} }, true, {}
+  S.sources = nil
   S.wins = { added = 0, done = false }
   Load()
 end
@@ -1751,6 +1887,10 @@ end
 function OnFunction(a1, a2)
   local act = FN[a2] or FN[a1]
   if act == nil or not S.ready or S.task ~= nil then return end
+  if S.sources ~= nil then
+    if act == "accept" then SourcesClose() end
+    return 1
+  end
   if S.filter_window ~= nil then
     local handler = FILTER_ACT[act]
     if handler ~= nil then handler() end
@@ -1762,6 +1902,10 @@ end
 
 function OnBack(a1)
   if S.task ~= nil then return 1 end
+  if S.sources ~= nil then
+    SourcesClose()
+    return 1
+  end
   if S.filter_window ~= nil then
     FilterCancel()
     return 1
@@ -1797,7 +1941,7 @@ function Step()
     return
   end
   local wheel = Page.wheel()
-  if wheel ~= 0 then
+  if wheel ~= 0 and S.sources == nil then
     if S.filter_window ~= nil then FilterMove(wheel) else Move(wheel, true) end
   end
   PointerStep()

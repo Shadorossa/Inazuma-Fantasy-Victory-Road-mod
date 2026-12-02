@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027370"  # Ruff LeGrand
-moves = [
-  { move = 0x4B3099D5, level = 8 },                         # Stomper Stopper
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-  { move = 0xB01D1B68, level = 41 },                        # Power Spike
-  { move = 0xF400CA92, level = 54 },                        # Anchors Aweigh
-]
+id = "ruff_legrand"  # Ruff LeGrand
+
+[edit.moves]
+whk00990 = 8  # Stomper Stopper
+whk00900 = 38  # Gravity Point
+whk00830 = 41  # Power Spike
+whk00740 = 54  # Anchors Aweigh
 
 [[edit.cards]]
-id = 0x77119937  # GK/DF · forest
+id = "c05027370"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leitura do adversário da floresta[C]\\nPor cada a
 description.ja = "[CPASSIVE01]森の相手読み[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林的读敌[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林的讀敵[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027370"
+head = "_face/05_GO2/c05027370/c05027370.g4tx"
+hair = "#DDC984"
+face = "#F8C89A"
+iris = "#92C9EA"
+skin = "#F8C89A"

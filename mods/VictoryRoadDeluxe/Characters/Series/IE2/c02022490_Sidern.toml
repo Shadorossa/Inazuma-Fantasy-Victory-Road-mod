@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022490"  # Sidern
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x4BD584B7, level = 22 },                        # Power Charge
-  { move = 0x37A1B17B, level = 40 },                        # Fire Rooster
-  { move = 0xAE2B3429, level = 60 },                        # Atomic Flare
-]
+id = "sidern"  # Sidern
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whd00630 = 22  # Power Charge
+whs00370 = 40  # Fire Rooster
+whs00790 = 60  # Atomic Flare
 
 [[edit.cards]]
-id = 0x1EA46C80  # FW/MF · fire
+id = "c02022490"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 248, technique = 236, pressure = 194, physical = 193, intelligence = 212, agility = 181, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pássaro de fogo atómico[C]\\nPoder de [CR]Brilho
 description.ja = "[CPASSIVE01]アトミック火の鳥[C]\\n[CPASSIVE01]プロミネンス[C]の味方全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]原子火鸟[C]\\n所有[CPASSIVE01]太阳火焰[C]的队友的[CR]原子风暴[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]原子火鳥[C]\\n所有[CPASSIVE01]太陽火焰[C]的隊友的[CR]原子風暴[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022490"
+head = "_face/02_IE2/c02022490/c02022490.g4tx"
+hair = "#736F70"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

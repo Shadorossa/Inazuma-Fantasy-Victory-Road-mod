@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035490"  # Teodorus Toxsin
-moves = [
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0xD3A09353, level = 22 },                        # Hoopsie-Daisy
-  { move = 0x49933AEE, level = 30 },                        # Perfect Tower
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-]
+id = "teodorus_toxsin"  # Teodorus Toxsin
+
+[edit.moves]
+whd00980 = 1  # Hyper-Swiper
+who01140 = 22  # Hoopsie-Daisy
+whd00530 = 30  # Perfect Tower
+whd01310 = 38  # Waterfall
 
 [[edit.cards]]
-id = 0x4A5C599A  # DF/MF · wind
+id = "c06035490"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do vento[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]風の城壁[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之城墙[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之城牆[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035490"
+head = "_face/06_GO3/c06035490/c06035490.g4tx"
+hair = "#FEDC90"
+face = "#B7DCE5"
+iris = "#C63DBE"
+skin = "#B7DCE5"

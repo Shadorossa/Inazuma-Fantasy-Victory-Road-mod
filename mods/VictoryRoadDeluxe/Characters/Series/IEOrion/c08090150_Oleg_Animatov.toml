@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090150"  # Oleg Animatov
-moves = [
-  { move = 0x14A6A879, level = 13 },                        # Regal Eagle
-  { move = 0x5BE73EBE, level = 20 },                        # One for All
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "oleg_animatov"  # Oleg Animatov
+
+[edit.moves]
+whs03150 = 13  # Regal Eagle
+whs03120 = 20  # One for All
+who00750 = 30  # Frosticle
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xCD7347B3  # MF/FW · wind
+id = "c08090150"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 301, control = 244, technique = 258, pressure = 196, physical = 153, intelligence = 240, agility = 170, freedom = 225 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Lâmina de patinação[C]\\nPor cada colega de Ven
 description.ja = "[CPASSIVE01]スケートの刃[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]冰刀之刃[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冰刀之刃[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090150"
+head = "_face/08_ORION/c08090150/c08090150.g4tx"
+hair = "#EBA277"
+face = "#FEDCB7"
+iris = "#8BC6D6"
+skin = "#FEDCB7"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038940"  # Norton Waters
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0xB2BEB853, level = 15 },                        # Whale Guard
-  { move = 0x2BF596BF, level = 53 },                        # Tsunami Boost
-  { move = 0xAA67E325, level = 68 },                        # Desert Blast
-]
+id = "norton_waters"  # Norton Waters
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+whd00490 = 15  # Whale Guard
+whs00460 = 53  # Tsunami Boost
+whd00580 = 68  # Desert Blast
 
 [[edit.cards]]
-id = 0x577843FE  # DF/FW · mountain
+id = "c03038940"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso final da montanha[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]山のラストプッシュ[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之终盘发力[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之終盤發力[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038940"
+head = "_face/03_IE3/c03038940/c03038940.g4tx"
+hair = "#6184A1"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

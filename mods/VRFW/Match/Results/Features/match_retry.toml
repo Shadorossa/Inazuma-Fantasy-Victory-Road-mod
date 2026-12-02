@@ -1,0 +1,43 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# A new match never inherits another match's retry snapshot (Match/Results/Scripts/match_retry.lua, docs/framework/match-retry.md).
+# The game copies the snapshot's team blocks (subbed-off flags included) into every match it sets up while the snapshot
+# is saved and kept; it clears the snapshot only on one exit path of the match scene.
+
+# The retry snapshot [struct.MatchRetrySnapshot].
+[[VRFW.Global]]
+name = "Match.RetryBuffer"
+game = "Match.RetryBuffer"
+
+# The phase status (its PhaseStatus.MatchSetupFromSnapshot byte picks the match setup's team build).
+[[VRFW.Global]]
+name = "vrfw_phase_status"
+base = "game_root"
+chain = ["Game.RootPhaseStatus"]
+
+# The running match info (the subbed-off flags of both teams after the setup).
+[[VRFW.Global]]
+name = "vrfw_retry_match_info"
+base = "game_root"
+chain = ["Game.RootMatch"]
+
+# The game's clear of the snapshot: memset of its first Match.RetrySnapshotClearSize bytes, then its constructor.
+[[VRFW.Function]]
+name = "Crt.MemSet"
+game = "Crt.MemSet"
+
+[[VRFW.Function]]
+name = "Match.RetryBufferInit"
+game = "Match.RetryBufferInit"
+
+# The two restarts of a match from the snapshot: their request is the one Match.StartRequest gets next.
+[[VRFW.Hook]]
+name = "MatchRetry.FromExit"
+game = "Match.RetryStartFromExit"
+kind = "call"
+
+[[VRFW.Hook]]
+name = "MatchRetry.FromResult"
+game = "Match.RetryStartFromResult"
+kind = "call"

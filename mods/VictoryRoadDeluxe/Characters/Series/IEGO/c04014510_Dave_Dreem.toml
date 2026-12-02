@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014510"  # Dave Dreem
-moves = [
-  { move = 0xBBA44137, level = 15 },                        # Great Wall
-  { move = 0x530CDFC1, level = 24 },                        # Mystifying Mist
-  { move = 0x141046AB, level = 32 },                        # Overnight Fortress
-  { move = 0x19BA3BFC, level = 49 },                        # Dance on Air
-]
+id = "dave_dreem"  # Dave Dreem
+
+[edit.moves]
+whd00890 = 15  # Great Wall
+whd00720 = 24  # Mystifying Mist
+whd01080 = 32  # Overnight Fortress
+who00810 = 49  # Dance on Air
 
 [[edit.cards]]
-id = 0xD6A49C89  # DF/MF · forest
+id = "c04014510"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 193, technique = 142, pressure = 244, physical = 265, intelligence = 266, agility = 169, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Domínio do ar[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014510"
+head = "_face/04_GO1/c04014510/c04014510.g4tx"
+hair = "#FDF3CD"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

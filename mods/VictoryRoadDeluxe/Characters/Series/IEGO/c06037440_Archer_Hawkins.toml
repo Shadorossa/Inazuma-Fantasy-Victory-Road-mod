@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037440"  # Archer Hawkins
-moves = [
-  { move = 0x04941270, level = 1 },                         # Vac Attack
-  { move = 0x8A52C09B, level = 4 },                         # Doomsword Slash
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0x7B64F3D2, level = 40 },                        # Hawk Shot
-]
+
+[edit.moves]
+whd00640 = 1  # Vac Attack
+whs01470 = 4  # Doomsword Slash
+who00210 = 30  # Foul Offence
+whs00100 = 40  # Hawk Shot
 
 [[edit.cards]]
-id = 0x55FBEF5C  # DF/MF · wind
+id = "c06037440"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Falcão em voo[C]\\nQuando um colega ganha com [CR
 description.ja = "[CPASSIVE01]飛翔する鷹[C]\\n味方の[CR]ホークショット[C]の成功時：\\n自チームのテンション[CPASSIVE01]+2[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]飞翔之鹰[C]\\n队友的[CR]飞鹰射门[C]成功时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]飛翔之鷹[C]\\n隊友的[CR]飛鷹射門[C]成功時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037440"
+head = "_face/06_GO3/c06037440/c06037440.g4tx"
+hair = "#8A5F68"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67A"

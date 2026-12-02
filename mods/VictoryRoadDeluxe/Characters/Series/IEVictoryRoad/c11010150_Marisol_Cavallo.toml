@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010150"  # Marisol Cavallo
-moves = [
-  { move = 0x193D4B41, level = 13 },                        # Frost Finesse
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0xB0F8060A, level = 38 },                        # Ozone Flayer
-]
+
+[edit.moves]
+who10130 = 13  # Frost Finesse
+whd00240 = 20  # Land of Ice
+who00290 = 30  # Aurora Dribble
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xA431493F  # DF/GK · fire
+id = "c11010150"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Elegância no Gelo[C]\\nPoder dos remates que sofr
 description.ja = "[CPASSIVE01]氷上の優雅[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]冰上优雅[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]冰上優雅[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010150"
+head = "_face/11_VICTORY/c11010150/c11010150.g4tx"
+hair = "#615F69"
+face = "#FEE0D6"
+iris = "#3A384E"
+skin = "#FEE0D6"

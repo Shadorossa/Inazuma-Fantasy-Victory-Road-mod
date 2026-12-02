@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738040"  # Edith Endenwald
-moves = [
-  { move = 0xC5B27C7E, level = 20 },                        # Storm Rider
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "edith_endenwald"  # Edith Endenwald
+
+[edit.moves]
+whk00560 = 20  # Storm Rider
+whk00790 = 30  # Crystal Barrier
+whk00440 = 38  # Fist of Justice
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x1E99597E  # GK/DF · wind
+id = "c11738040"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Tempestade de Papel[C]\\nAo fazer uma defesa: tens
 description.ja = "[CPASSIVE01]紙の嵐[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]纸张风暴[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]紙張風暴[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738040"
+head = "_face/11_VICTORY/c11738040/c11738040.g4tx"
+hair = "#F4E9D7"
+face = "#FEDACA"
+iris = "#E0DA6C"
+skin = "#FFDACA"

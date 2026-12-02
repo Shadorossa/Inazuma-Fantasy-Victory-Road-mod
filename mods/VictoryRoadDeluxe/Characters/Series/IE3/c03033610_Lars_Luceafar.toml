@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03033610"  # Lars Luceafăr
-moves = [
-  { move = 0x5977EFA9, level = 1 },                         # High Voltage
-  { move = 0xBB415C55, level = 1 },                         # Needle Hammer
-  { move = 0x906C0F96, level = 1 },                         # Electric Trap
-  { move = 0xB01D1B68, level = 19 },                        # Power Spike
-]
 VRFW.MoveGrades = [
   { Move = 0x5977EFA9, Grade = 2 },                         # High Voltage
   { Move = 0xBB415C55, Grade = 1 },                         # Needle Hammer
   { Move = 0x906C0F96, Grade = 1 },                         # Electric Trap
 ]
 
+[edit.moves]
+whk00680 = 1  # High Voltage
+whk00730 = 1  # Needle Hammer
+whk00700 = 1  # Electric Trap
+whk00830 = 19  # Power Spike
+
 [[edit.cards]]
-id = 0xF6527787  # GK/MF · mountain
+id = "c03033610"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 198, technique = 194, pressure = 274, physical = 227, intelligence = 250, agility = 271, freedom = 325 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Armadilha elétrica[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]電撃の罠[C]\\nピッチ上の[CPASSIVE01]王牙学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]电击陷阱[C]\\n场上每有1名[CPASSIVE01]王牙[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]電擊陷阱[C]\\n場上每有1名[CPASSIVE01]王牙[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033610"
+head = "_face/03_IE3/c03033610/c03033610.g4tx"
+hair = "#F5E58F"
+face = "#AE8066"
+iris = "#000000"
+skin = "#AE8066"

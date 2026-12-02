@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009870"  # Tyson Moodey
-moves = [
-  { move = 0x44E1A25A, level = 15 },                        # Pressure Punch
-  { move = 0xA7157B91, level = 19 },                        # Power Shield
-  { move = 0xA6D711A6, level = 33 },                        # Full Power Shield
-  { move = 0xF309624E, level = 45 },                        # Dual Smash
-]
+id = "tyson_moodey"  # Tyson Moodey
+
+[edit.moves]
+whk00090 = 15  # Pressure Punch
+whk00020 = 19  # Power Shield
+whk00120 = 33  # Full Power Shield
+whk00340 = 45  # Dual Smash
 
 [[edit.cards]]
-id = 0x15147696  # GK/MF · forest
+id = "c01009870"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Resistência incansável[C]\\nRecuperação de fô
 description.ja = "[CPASSIVE01]疲れ知らずの持久力[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不倦耐力[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不倦耐力[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009870"
+head = "_face/01_IE1/c01009870/c01009870.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

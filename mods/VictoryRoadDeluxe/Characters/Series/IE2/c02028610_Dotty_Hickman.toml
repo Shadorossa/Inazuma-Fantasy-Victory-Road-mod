@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028610"  # Dotty Hickman
-moves = [
-  { move = 0x1F0836D6, level = 20 },                        # Comet Shot
-  { move = 0x4E5B398C, level = 32 },                        # Acrobat Bomber
-  { move = 0x2B343D01, level = 42 },                        # Cyclone
-  { move = 0xC42D6F54, level = 57 },                        # Aikido
-]
+id = "dotty_hickman"  # Dotty Hickman
+
+[edit.moves]
+whs00140 = 20  # Comet Shot
+whs00520 = 32  # Acrobat Bomber
+whd00070 = 42  # Cyclone
+who00380 = 57  # Aikido
 
 [[edit.cards]]
-id = 0xBA44D282  # MF/FW · wind
+id = "c02028610"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso de turbilhão[C]\\nQuando um colega da sua p
 description.ja = "[CPASSIVE01]つむじ風の鼓動[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋风脉动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋風脈動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028610"
+head = "_face/02_IE2/c02028610/c02028610.g4tx"
+hair = "#CDA812"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

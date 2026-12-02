@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009840"  # Rory Circles
-moves = [
-  { move = 0x65B7C1F1, level = 20 },                        # Sumo Stomp
-  { move = 0x3EC287DE, level = 31 },                        # Bubble Gum
-  { move = 0x00196EC2, level = 43 },                        # Earthquake
-  { move = 0x38094535, level = 49 },                        # Sub-Terfuge
-]
+id = "rory_circles"  # Rory Circles
+
+[edit.moves]
+whd00100 = 20  # Sumo Stomp
+who00320 = 31  # Bubble Gum
+whd00040 = 43  # Earthquake
+who00620 = 49  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x3E392555  # MF/DF · mountain
+id = "c01009840"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca certeira[C]\\nSe estiver a perder: velocid
 description.ja = "[CPASSIVE01]的確な火花[C]\\nビハインド中：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]精确火花[C]\\n落后时：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]精確火花[C]\\n落後時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009840"
+head = "_face/01_IE1/c01009840/c01009840.g4tx"
+hair = "#F9D7B1"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

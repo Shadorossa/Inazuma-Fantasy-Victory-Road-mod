@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026710"  # Luke Severin
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xB4B4D106, level = 41 },                        # Dragon Cannon
-  { move = 0x427719AC, level = 50 },                        # Gale Dash
-  { move = 0x65766A4F, level = 50 },                        # Meteor Blade
-]
+id = "luke_severin"  # Luke Severin
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00580 = 41  # Dragon Cannon
+who00270 = 50  # Gale Dash
+whs00510 = 50  # Meteor Blade
 
 [[edit.cards]]
-id = 0x5B59CF86  # MF/FW · fire
+id = "c02026710"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 247, technique = 243, pressure = 169, physical = 198, intelligence = 201, agility = 178, freedom = 325 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Batuta em brasa[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]真っ赤なタクト[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽红指挥棒[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾紅指揮棒[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026710"
+head = "_face/02_IE2/c02026710/c02026710.g4tx"
+hair = "#C6DBB5"
+face = "#B47641"
+iris = "#DFB021"
+skin = "#B47641"

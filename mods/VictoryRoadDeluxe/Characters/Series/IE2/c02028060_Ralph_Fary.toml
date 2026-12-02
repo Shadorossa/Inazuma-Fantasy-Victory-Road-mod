@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028060"  # Ralph Fary
-moves = [
-  { move = 0x34256515, level = 16 },                        # Dynamite Shot
-  { move = 0x78E027BC, level = 32 },                        # Shine Drive
-  { move = 0x58E8FC83, level = 46 },                        # Rolling Hell
-  { move = 0xADAFE047, level = 55 },                        # Dual Strike
-]
+id = "ralph_fary"  # Ralph Fary
+
+[edit.moves]
+whs00170 = 16  # Dynamite Shot
+whs00300 = 32  # Shine Drive
+who00060 = 46  # Rolling Hell
+whs00590 = 55  # Dual Strike
 
 [[edit.cards]]
-id = 0xF18838F7  # FW/MF · forest
+id = "c02028060"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate de folhagem[C]\\nPor cada colega de Florest
 description.ja = "[CPASSIVE01]落ち葉のシュート[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]落叶射门[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]落葉射門[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028060"
+head = "_face/02_IE2/c02028060/c02028060.g4tx"
+hair = "#F1CBF0"
+face = "#D6A05A"
+iris = "#888768"
+skin = "#D6A05A"

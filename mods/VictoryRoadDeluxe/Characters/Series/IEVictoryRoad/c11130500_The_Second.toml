@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11130500"  # The Second
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0xE35B59DB, level = 20 },                        # Twin Sun Smash
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs02120 = 20  # Twin Sun Smash
+whd01110 = 30  # Acrobotics
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x6FD39563  # MF/DF · forest
+id = "c11130500"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 243, technique = 234, pressure = 188, physical = 205, intelligence = 213, agility = 186, freedom = 259 }

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712020"  # Bechet Ardevout
-moves = [
-  { move = 0xDDCA0D2A, level = 13 },                        # Bouncing Bomb
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "bechet_ardevout"  # Bechet Ardevout
+
+[edit.moves]
+whs01510 = 13  # Bouncing Bomb
+who01010 = 20  # Swallow Counter
+who00600 = 30  # Foul Offence 3
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x5DBE4DFC  # MF/FW · fire
+id = "c11712020"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Golpe de leque[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]軍配の一撃[C]\\n[CPASSIVE01]相撲部[C]の味方のデュエル勝利時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]军配一击[C]\\n[CPASSIVE01]相扑社[C]的队友赢得对决时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]軍配一擊[C]\\n[CPASSIVE01]相撲社[C]的隊友贏得對決時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712020"
+head = "_face/11_VICTORY/c11712020/c11712020.g4tx"
+hair = "#8B8B8B"
+face = "#FDC0A1"
+iris = "#D7957E"
+skin = "#FDC0A1"

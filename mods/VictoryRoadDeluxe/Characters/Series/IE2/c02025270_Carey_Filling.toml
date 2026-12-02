@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025270"  # Carey Filling
-moves = [
-  { move = 0xACAC21CE, level = 19 },                        # Fake Ball
-  { move = 0x41F3CDC2, level = 26 },                        # Scorching Tackle
-  { move = 0x4BD584B7, level = 39 },                        # Power Charge
-  { move = 0x78E027BC, level = 49 },                        # Shine Drive
-]
+id = "carey_filling"  # Carey Filling
+
+[edit.moves]
+whd00080 = 19  # Fake Ball
+who00070 = 26  # Scorching Tackle
+whd00630 = 39  # Power Charge
+whs00300 = 49  # Shine Drive
 
 [[edit.cards]]
-id = 0x197D0505  # DF/MF · forest
+id = "c02025270"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 221, technique = 198, pressure = 194, physical = 224, intelligence = 225, agility = 181, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia de balneário[C]\\nTempo de recarga [CPAS
 description.ja = "[CPASSIVE01]ロッカールームの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025270"
+head = "_face/02_IE2/c02025270/c02025270.g4tx"
+hair = "#C97F7C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

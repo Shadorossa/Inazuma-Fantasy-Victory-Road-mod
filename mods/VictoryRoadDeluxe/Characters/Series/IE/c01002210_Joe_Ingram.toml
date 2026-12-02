@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002210"  # Joe Ingram
-moves = [
-  { move = 0x94E17324, level = 1 },                         # Tornado Catch
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0xF08DB620, level = 32 },                        # Whirlwind
-  { move = 0xF5C2A0A5, level = 45 },                        # Capoeira Grab
-]
+id = "joe_ingram"  # Joe Ingram
+
+[edit.moves]
+whk00100 = 1  # Tornado Catch
+whk00130 = 20  # Wood Chopper
+whk00140 = 32  # Whirlwind
+whk00640 = 45  # Capoeira Grab
 
 [[edit.cards]]
-id = 0x99D8D3C7  # GK/FW · fire
+id = "c01002210"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 108, control = 197, technique = 180, pressure = 257, physical = 213, intelligence = 225, agility = 244, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Aguaceiro de ânimo[C]\\nSe estiver a perder:\\nt�
 description.ja = "[CPASSIVE01]士気の豪雨[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]士气骤雨[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]士氣驟雨[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002210"
+head = "_face/01_IE1/c01002210/c01002210.g4tx"
+hair = "#A93B06"
+face = "#FFB45A"
+iris = "#372F26"
+skin = "#FFB55A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028800"  # Susan Doiley
-moves = [
-  { move = 0x0CF4E55C, level = 15 },                        # Double Touch
-  { move = 0x6DD736DD, level = 21 },                        # Ribbon Shower
-  { move = 0x27D9B69F, level = 35 },                        # Prima Donna
-  { move = 0x21127474, level = 41 },                        # Ultra Moon
-]
+id = "susan_doiley"  # Susan Doiley
+
+[edit.moves]
+who00300 = 15  # Double Touch
+who00440 = 21  # Ribbon Shower
+who00330 = 35  # Prima Donna
+who00630 = 41  # Ultra Moon
 
 [[edit.cards]]
-id = 0xA9C1CEC9  # MF/DF · forest
+id = "c02028800"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso do plantel[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]チームの勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]阵容的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]陣容的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028800"
+head = "_face/02_IE2/c02028800/c02028800.g4tx"
+hair = "#B48595"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

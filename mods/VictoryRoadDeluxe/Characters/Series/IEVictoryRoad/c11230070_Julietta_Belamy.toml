@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230070"  # Julietta Belamy
-moves = [
-  { move = 0x613ABD43, level = 1 },                         # Dawnrise
-  { move = 0xD262F964, level = 13 },                        # Format Disk
-  { move = 0x2B8C597E, level = 20 },                        # Fugue Wave
-  { move = 0x4E22F64D, level = 30 },                        # Transporter Device
-]
+id = "julietta_belamy"  # Julietta Belamy
+
+[edit.moves]
+whd00700 = 1  # Dawnrise
+who01040 = 13  # Format Disk
+who00830 = 20  # Fugue Wave
+who00970 = 30  # Transporter Device
 
 [[edit.cards]]
-id = 0xA0CDB3E1  # DF/MF · wind
+id = "c11230070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeira Luz da Defesa[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]守備の第一の光[C]\\nピッチ上の[CPASSIVE01]ゲートキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]防线的第一缕光[C]\\n场上每有1名[CPASSIVE01]守门人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]防線的第一縷光[C]\\n場上每有1名[CPASSIVE01]守關者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230070"
+head = "_face/11_VICTORY/c11230070/c11230070.g4tx"
+hair = "#24272E"
+face = "#FFE4D3"
+iris = "#D9B1A5"
+skin = "#FFE4D3"

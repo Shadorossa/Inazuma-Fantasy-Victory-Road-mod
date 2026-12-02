@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008280"  # Gore Lyath
-moves = [
-  { move = 0x7D6E9A87, level = 14 },                        # The Wall
-  { move = 0xDD365E15, level = 29 },                        # Mole Shuffle
-  { move = 0x52CEB5F6, level = 40 },                        # Iron Wall
-  { move = 0x1E0BF75F, level = 60 },                        # Mega Wall
-]
+id = "gore_lyath"  # Gore Lyath
+
+[edit.moves]
+whd00010 = 14  # The Wall
+who00390 = 29  # Mole Shuffle
+whd00620 = 40  # Iron Wall
+whd00450 = 60  # Mega Wall
 
 [[edit.cards]]
-id = 0x27A788EA  # MF/DF · fire
+id = "c01008280"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu sutil[C]\\nSe estiver a perder:\\ntempo de re
 description.ja = "[CPASSIVE01]巧妙なベール[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]微妙面纱[C]\\n落后时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]微妙面紗[C]\\n落後時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008280"
+head = "_face/01_IE1/c01008280/c01008280.g4tx"
+hair = "#A7310B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

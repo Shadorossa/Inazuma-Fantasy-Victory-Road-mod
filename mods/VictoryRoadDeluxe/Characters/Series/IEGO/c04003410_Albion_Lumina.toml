@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003410"  # Albion Lumina
-moves = [
-  { move = 0xD471DE6C, level = 1 },                         # Snakebite
-  { move = 0x89773ED7, level = 38 },                        # Celestial Zone
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-  { move = 0x1FA91CF4, level = 51 },                        # Negative Feedback
-]
+id = "albion_lumina"  # Albion Lumina
+
+[edit.moves]
+whk00870 = 1  # Snakebite
+whk00710 = 38  # Celestial Zone
+whk00790 = 48  # Crystal Barrier
+whk01020 = 51  # Negative Feedback
 
 [[edit.cards]]
-id = 0x77D1E7B7  # GK/DF · mountain
+id = "c04003410"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 227, technique = 169, pressure = 254, physical = 219, intelligence = 267, agility = 255, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mais cinco minutos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]あと5分[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]再来五分钟[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]再來五分鐘[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003410"
+head = "_face/04_GO1/c04003410/c04003410.g4tx"
+hair = "#6BA295"
+face = "#F7E6CC"
+iris = "#E6DB4E"
+skin = "#F7E6CC"

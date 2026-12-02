@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002740"  # Dom Foreman
-moves = [
-  { move = 0x259F08C6, level = 1 },                         # Whirlwind Twister
-  { move = 0x2EBA803A, level = 38 },                        # Dirt Ball
-  { move = 0xDD365E15, level = 49 },                        # Mole Shuffle
-  { move = 0x7207C577, level = 55 },                        # Boost Glider
-]
+id = "dom_foreman"  # Dom Foreman
+
+[edit.moves]
+who00030 = 1  # Whirlwind Twister
+whs00360 = 38  # Dirt Ball
+who00390 = 49  # Mole Shuffle
+who00150 = 55  # Boost Glider
 
 [[edit.cards]]
-id = 0xE264E569  # MF/FW · mountain
+id = "c01002740"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Raízes[C]\\nControlo [CPASSIVE01]+5%[C]\\npara ca
 description.ja = "[CPASSIVE01]ルーツ[C]\\n[CPASSIVE01]雷門ＯＢ[C]の味方全員のコントロール[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]根源[C]\\n所有[CPASSIVE01]雷门OB[C]的队友的控球[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]根源[C]\\n所有[CPASSIVE01]雷門OB[C]的隊友的控球[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002740"
+head = "_face/01_IE1/c01002740/c01002740.g4tx"
+hair = "#D5C4B2"
+face = "#BF944A"
+iris = "#000000"
+skin = "#BF944A"

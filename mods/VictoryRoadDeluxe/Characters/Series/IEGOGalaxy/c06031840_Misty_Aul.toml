@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031840"  # Misty Aul
-moves = [
-  { move = 0x9EA7BBCD, level = 4 },                         # Magmire
-  { move = 0xECB91078, level = 10 },                        # Volcanic Flight
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xAF150D21, level = 48 },                        # Swallow Counter
-]
+id = "misty_aul"  # Misty Aul
+
+[edit.moves]
+who01230 = 4  # Magmire
+whd01320 = 10  # Volcanic Flight
+whd00430 = 38  # Body Shield
+who01010 = 48  # Swallow Counter
 
 [[edit.cards]]
-id = 0x798A49E4  # MF/DF · mountain
+id = "c06031840"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso coletivo[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]全員の勢い[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]集体冲劲[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]集體衝勁[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031840"
+head = "_face/06_GO3/c06031840/c06031840.g4tx"
+hair = "#7B6478"
+face = "#9DA2A8"
+iris = "#E4DD35"
+skin = "#9DA2A7"

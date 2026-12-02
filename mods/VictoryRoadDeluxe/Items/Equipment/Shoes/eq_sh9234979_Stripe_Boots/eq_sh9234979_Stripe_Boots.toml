@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 5C0E7442 ストライプシューズ, GO/Chrono Stone/Galaxy
+id = "stripe_boots"
+base = "eq_sh042301"
+category = "shoes"
+icon_key = "eq_sh9234979"
+icon_png = "eq_sh9234979_Stripe_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas de barras"
+name.en = "Stripe boots"
+name.fr = "Crampons rayés"
+name.de = "Streifenschuhe"
+name.it = "Scarpini striati"
+name.pt = "Chuteiras Listradas"
+name.ja = "ストライプシューズ"
+name.zh_hans = "条纹球鞋"
+name.zh_hant = "條紋球鞋"
+description.es = "Están decoradas con barras sencillas\nque les dan un toque artístico."
+description.en = "These football boots are decorated with\nan inspiring set of stripes."
+description.fr = "Des crampons au design inspiré,\nagrémentés de jolies rayures parallèles."
+description.de = "Mit zwei einfachen Streifen als klares,\nstilvolles Dekor."
+description.it = "Scarpini da calcio decorati con\nun motivo semplice ma ispirato."
+description.pt = "Estas chuteiras estão decoradas com\num conjunto de riscas inspirador."
+description.ja = "やる気を高めるストライプが\n入ったサッカーシューズ。"
+description.zh_hans = "饰有鼓舞人心的条纹的\n足球鞋。"
+description.zh_hant = "飾有鼓舞人心的條紋的\n足球鞋。"
+[add.scale_stats]
+kick = 0
+control = 0.6714
+technique = 0.3286
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_sh042301
+item = "VictoryRoadDeluxe.stripe_boots"
+costs = [{ currency = "tk_vi000003", count = 6 }, { currency = "tk_hr000009", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh042301
+item = "VictoryRoadDeluxe.stripe_boots"
+price = 7
+currency = "tk_bb000001"

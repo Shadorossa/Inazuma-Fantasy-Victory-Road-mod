@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026280"  # Jerry Bateman
-moves = [
-  { move = 0x011AAF4B, level = 14 },                        # Gyro Head
-  { move = 0x60397CCA, level = 18 },                        # Cross Drive
-  { move = 0x79224D8B, level = 18 },                        # Freeze Shot
-  { move = 0x21127474, level = 27 },                        # Ultra Moon
-]
+id = "jerry_bateman"  # Jerry Bateman
+
+[edit.moves]
+whs00550 = 14  # Gyro Head
+whs00210 = 18  # Cross Drive
+whs00200 = 18  # Freeze Shot
+who00630 = 27  # Ultra Moon
 
 [[edit.cards]]
-id = 0x8C50B624  # FW/MF · forest
+id = "c02026280"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 252, technique = 215, pressure = 189, physical = 161, intelligence = 188, agility = 169, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Farol de casca[C]\\nQuando um colega «Canhoneiro�
 description.ja = "[CPASSIVE01]樹皮の灯台[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]树皮灯塔[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]樹皮燈塔[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026280"
+head = "_face/02_IE2/c02026280/c02026280.g4tx"
+hair = "#83626B"
+face = "#FABC71"
+iris = "#B47F6F"
+skin = "#FABC71"

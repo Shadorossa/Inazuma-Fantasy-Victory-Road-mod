@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026340"  # Chris Country
-moves = [
-  { move = 0x039DBAAC, level = 23 },                        # Land of Ice
-  { move = 0x17A96A44, level = 34 },                        # Clone Faker
-  { move = 0x3663DB4C, level = 46 },                        # Utter Gutsiness Bat
-  { move = 0x79224D8B, level = 46 },                        # Freeze Shot
-]
+id = "chris_country"  # Chris Country
+
+[edit.moves]
+whd00240 = 23  # Land of Ice
+who00010 = 34  # Clone Faker
+whs00270 = 46  # Utter Gutsiness Bat
+whs00200 = 46  # Freeze Shot
 
 [[edit.cards]]
-id = 0x2127931F  # MF/DF · wind
+id = "c02026340"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 219, technique = 193, pressure = 236, physical = 159, intelligence = 221, agility = 178, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último empurrão do capitão[C]\\nNo último ter�
 description.ja = "[CPASSIVE01]キャプテンの最後の一押し[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]队长的最后一推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的最後一推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026340"
+head = "_face/02_IE2/c02026340/c02026340.g4tx"
+hair = "#77A9BC"
+face = "#FFE1B1"
+iris = "#BF695D"
+skin = "#FFE1B1"

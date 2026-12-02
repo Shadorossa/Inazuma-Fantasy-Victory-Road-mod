@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036700"  # Ken Park
+id = "ken_park"  # Ken Park
 moves = [
-  { move = 0x37601AC5, level = 10 },                        # Card Shark
-  { move = 0xB13A6C3D, level = 13 },                        # Zigzag Flame
-  { move = 0xCF7FA2C4, level = 29 },                        # Gold Rush
-  { move = 0x066442FB, level = 45 },                        # Gusher Crusher
+  { move = "whd00760", level = 10 },                        # Card Shark
+  { move = "whd00690", level = 13 },                        # Zigzag Flame
+  { move = "whs02510", level = 29 },                        # Gold Rush
+  { move = "whs02490", level = 45 },                        # Gusher Crusher
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x68B9C2A6, level = 20 },                        # wsd000480
+  { move = "wsd000480", level = 20 },                        # wsd000480
 ]
 
 [[edit.cards]]
-id = 0x8B6DF364  # DF/FW · fire
+id = "c06036700"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Defesa reforçada[C]\\nPor cada colega «Muralha»
 description.ja = "[CPASSIVE01]強化ディフェンス[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]强化防守[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]強化防守[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036700"
+head = "_face/06_GO3/c06036700/c06036700.g4tx"
+hair = "#DCC251"
+face = "#DCC251"
+iris = "#A28132"
+skin = "#DCC251"

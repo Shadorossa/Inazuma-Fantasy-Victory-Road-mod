@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140100"  # Garrison Hayfield
-moves = [
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xB01D1B68, level = 38 },                        # Power Spike
-]
+id = "garrison_hayfield"  # Garrison Hayfield
+
+[edit.moves]
+whk00760 = 13  # Combustion Catch
+whk00130 = 20  # Wood Chopper
+whd00810 = 30  # Pancake Defence
+whk00830 = 38  # Power Spike
 
 [[edit.cards]]
-id = 0xDAFAE1AF  # GK/DF · mountain
+id = "c11140100"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 196, technique = 158, pressure = 231, physical = 278, intelligence = 211, agility = 263, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerrar fileiras[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]隊列を固めろ[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧密列阵[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊密列陣[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140100"
+head = "_face/11_VICTORY/c11140100/c11140100.g4tx"
+hair = "#52433E"
+face = "#E4A77B"
+iris = "#C28160"
+skin = "#E4A77B"

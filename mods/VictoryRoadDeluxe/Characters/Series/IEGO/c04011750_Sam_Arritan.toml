@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011750"  # Sam Arritan
-moves = [
-  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
-  { move = 0x1F7F73BA, level = 41 },                        # Bicycle Slash
-  { move = 0x768AB9C5, level = 43 },                        # Frosticle
-  { move = 0x1EBD198D, level = 56 },                        # Magic Amp
-]
+id = "sam_arritan"  # Sam Arritan
+
+[edit.moves]
+who00790 = 26  # Criss-Cross
+whs02480 = 41  # Bicycle Slash
+who00750 = 43  # Frosticle
+whs02580 = 56  # Magic Amp
 
 [[edit.cards]]
-id = 0x86927DD1  # FW/MF · fire
+id = "c04011750"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 252, technique = 221, pressure = 181, physical = 186, intelligence = 182, agility = 170, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011750"
+head = "_face/04_GO1/c04011750/c04011750.g4tx"
+hair = "#A11243"
+face = "#FFC988"
+iris = "#48C093"
+skin = "#FFC988"

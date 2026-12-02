@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000460"  # Ray Mannings
-moves = [
-  { move = 0x18C035B4, level = 1 },                         # Ghost Pull
-  { move = 0x0F703132, level = 9 },                         # Black Magic
-  { move = 0x7FE98F60, level = 28 },                        # Ganymede Ray
-  { move = 0x09BBF3D9, level = 39 },                        # Dark Whirlwind
-]
+id = "ray_mannings"  # Ray Mannings
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+who00100 = 9  # Black Magic
+whs00700 = 28  # Ganymede Ray
+who00400 = 39  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x781DF139  # MF/DF · wind
+id = "c01000460"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Médium[C]\\nCom um colega «Capitão» da sua pr�
 description.ja = "[CPASSIVE01]霊媒師[C]\\n「キャプテン」の同じチームの味方がピッチにいる間：\\n相手チーム全員のテンション消費[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]灵媒[C]\\n场上有「队长」的同队的队友时：对方全队气势消耗[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]靈媒[C]\\n場上有「隊長」的同隊的隊友時：對方全隊氣勢消耗[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000460"
+head = "_face/01_IE1/c01000460/c01000460.g4tx"
+hair = "#453D14"
+face = "#CDB48C"
+iris = "#000000"
+skin = "#CEB58C"

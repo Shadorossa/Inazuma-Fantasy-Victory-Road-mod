@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002900"  # Sol Daystar
 moves = [
-  { move = 0x65766A4F, level = 1 },                         # Meteor Blade
-  { move = 0xAE2B3429, level = 12 },                        # Atomic Flare
-  { move = 0x20D01E43, level = 16 },                        # Hey Presto
-  { move = 0xB60E3C60, level = 25 },                        # Plasma Cut
+  { move = "whs00510", level = 1 },                         # Meteor Blade
+  { move = "whs00790", level = 12 },                        # Atomic Flare
+  { move = "who00730", level = 16 },                        # Hey Presto
+  { move = "who01000", level = 25 },                        # Plasma Cut
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2F22467C, level = 20 },                        # wks00040
+  { move = "wks00040", level = 20 },                        # wks00040
 ]
 
 [[edit.cards]]
-id = 0xDEAE22C0  # FW/MF · fire
+id = "c04002900"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 290, control = 246, technique = 281, pressure = 239, physical = 147, intelligence = 248, agility = 128, freedom = 225 }
 cells = { rogue_rarity = 4 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Coroa solar[C]\\nPor cada aliado de [CPASSIVE01]In
 description.ja = "[CPASSIVE01]太陽のコロナ[C]\\nピッチ上の[CPASSIVE01]新雲学園[C]の味方1人につき：\\n全パラメータ[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]日冕[C]\\n场上每有1名[CPASSIVE01]新云[C]的队友：全部参数[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]日冕[C]\\n場上每有1名[CPASSIVE01]新雲[C]的隊友：全部參數[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002900"
+head = "_face/04_GO1/c04002900/c04002900.g4tx"
+hair = "#F87F14"
+face = "#FEE0B2"
+iris = "#659AA8"
+skin = "#FEE0B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140150"  # Jewel Tremaine
-moves = [
-  { move = 0x27D9B69F, level = 13 },                        # Prima Donna
-  { move = 0x54C4DCA3, level = 20 },                        # Butterfly Trance
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0xDBFD9CFE, level = 38 },                        # Big Ball Trick
-]
+id = "jewel_tremaine"  # Jewel Tremaine
+
+[edit.moves]
+who00330 = 13  # Prima Donna
+whs00730 = 20  # Butterfly Trance
+who00250 = 30  # Deceptor Dribble
+who00690 = 38  # Big Ball Trick
 
 [[edit.cards]]
-id = 0xA78D15EA  # MF/GK · forest
+id = "c11140150"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 231, technique = 225, pressure = 198, physical = 212, intelligence = 212, agility = 188, freedom = 247 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pérola da costa[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]海辺の真珠[C]\\n[CPASSIVE01]海カモメサッカークラブ[C]の味方がボール保持中：\\nテクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]海岸明珠[C]\\n[CPASSIVE01]海鸥足球俱乐部[C]的队友持球时：技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]海岸明珠[C]\\n[CPASSIVE01]海鷗足球俱樂部[C]的隊友持球時：技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140150"
+head = "_face/11_VICTORY/c11140150/c11140150.g4tx"
+hair = "#A67776"
+face = "#FEDACA"
+iris = "#39312E"
+skin = "#FFDACA"

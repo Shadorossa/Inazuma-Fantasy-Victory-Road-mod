@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006510"  # Mat Char
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x06130797, level = 16 },                        # Rolling Kick
-  { move = 0x58E8FC83, level = 36 },                        # Rolling Hell
-  { move = 0x2F78EA0D, level = 57 },                        # Triangle Z
-]
+id = "mat_char"  # Mat Char
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+whs00150 = 16  # Rolling Kick
+who00060 = 36  # Rolling Hell
+whs00260 = 57  # Triangle Z
 
 [[edit.cards]]
-id = 0x13F55215  # FW/MF · forest
+id = "c01006510"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 252, technique = 219, pressure = 200, physical = 180, intelligence = 198, agility = 189, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano certeiro[C]\\nCom um colega da sua própria
 description.ja = "[CPASSIVE01]的確な欺き[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「トリックスター」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]精确欺骗[C]\\n场上有同队的同属性的队友时：\\n所有「幻术师」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]精確欺騙[C]\\n場上有同隊的同屬性的隊友時：\\n所有「幻術師」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006510"
+head = "_face/01_IE1/c01006510/c01006510.g4tx"
+hair = "#43586D"
+face = "#A68768"
+iris = "#0D0200"
+skin = "#A68768"

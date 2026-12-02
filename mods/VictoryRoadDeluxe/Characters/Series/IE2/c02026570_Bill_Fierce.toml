@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026570"  # Bill Fierce
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x6B1CF436, level = 29 },                        # Bewildered
-  { move = 0x7A67325B, level = 44 },                        # Flame Dance
-]
+id = "bill_fierce"  # Bill Fierce
 VRFW.MoveGrades = [
   { Move = 0x7EEA4EE9, Grade = 1 },                         # Blade Attack
 ]
 
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whd00210 = 22  # Blade Attack
+who00140 = 29  # Bewildered
+whd00410 = 44  # Flame Dance
+
 [[edit.cards]]
-id = 0x0E87BC6E  # MF/DF · forest
+id = "c02026570"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 231, technique = 219, pressure = 201, physical = 190, intelligence = 212, agility = 188, freedom = 267 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Batuta de musgo[C]\\nQuando um colega «Goleador»
 description.ja = "[CPASSIVE01]苔のタクト[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]苔藓指挥棒[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]苔蘚指揮棒[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026570"
+head = "_face/02_IE2/c02026570/c02026570.g4tx"
+hair = "#F1B3A9"
+face = "#FABC71"
+iris = ""
+skin = "#F9BC70"

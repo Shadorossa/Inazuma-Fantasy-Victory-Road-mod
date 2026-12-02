@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009500"  # Ed Dupee
-moves = [
-  { move = 0x0F703132, level = 12 },                        # Black Magic
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x7A67325B, level = 48 },                        # Flame Dance
-  { move = 0xB37CD264, level = 54 },                        # Am-Bush
-]
+id = "ed_dupee"  # Ed Dupee
+
+[edit.moves]
+who00100 = 12  # Black Magic
+who00190 = 13  # Monkey Turn
+whd00410 = 48  # Flame Dance
+whd00590 = 54  # Am-Bush
 
 [[edit.cards]]
-id = 0x528D7302  # DF/MF · forest
+id = "c01009500"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 135, control = 194, technique = 159, pressure = 235, physical = 205, intelligence = 221, agility = 161, freedom = 408 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Trincheira implacável[C]\\nCom um colega da sua p
 description.ja = "[CPASSIVE01]容赦なき塹壕[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]无情战壕[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]無情戰壕[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009500"
+head = "_face/01_IE1/c01009500/c01009500.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = "#61756A"
+skin = "#E7B06F"

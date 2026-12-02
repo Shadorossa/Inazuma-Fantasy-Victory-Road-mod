@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003360"  # Naji Khamsa
-moves = [
-  { move = 0x20D01E43, level = 5 },                         # Hey Presto
-  { move = 0x65766A4F, level = 48 },                        # Meteor Blade
-  { move = 0x2CFC3E63, level = 51 },                        # Dragon Crash
-  { move = 0x04941270, level = 58 },                        # Vac Attack
-]
+id = "naji_khamsa"  # Naji Khamsa
+
+[edit.moves]
+who00730 = 5  # Hey Presto
+whs00510 = 48  # Meteor Blade
+whs00060 = 51  # Dragon Crash
+whd00640 = 58  # Vac Attack
 
 [[edit.cards]]
-id = 0x3DDF67F5  # DF/MF · forest
+id = "c04003360"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Agora você me vê[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]ほら見えた[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]现在你看见我了[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]現在你看見我了[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003360"
+head = "_face/04_GO1/c04003360/c04003360.g4tx"
+hair = "#C8D2D4"
+face = "#F1B67B"
+iris = "#B6AA00"
+skin = "#F1B67B"

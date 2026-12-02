@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031270"
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x592A96B4, level = 28 },                        # Afterimage
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x5AAE42DA, level = 65 },                        # Triple Dash
-]
+id = "sergio_p_rez"
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+who00160 = 28  # Afterimage
+who00080 = 30  # Zigzag Spark
+who00360 = 65  # Triple Dash
 
 [[edit.cards]]
-id = 0x0D08B056  # MF/DF · forest
+id = "c03031270"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 224, technique = 216, pressure = 259, physical = 184, intelligence = 259, agility = 224, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tango de um toque[C]\\nControlo [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]ワンタッチ・タンゴ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]一脚探戈[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]一腳探戈[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031270"
+head = "_face/03_IE3/c03031270/c03031270.g4tx"
+hair = "#76504D"
+face = "#FFD6BA"
+iris = "#C68F59"
+skin = "#FFD6BA"

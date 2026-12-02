@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021070"  # Ginji Santetsu
-moves = [
-  { move = 0xAF150D21, level = 3 },                         # Swallow Counter
-  { move = 0xDD0BA694, level = 30 },                        # Okehazama Ravine
-  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
-  { move = 0xB4C3946A, level = 56 },                        # Ephemeral Boost
-]
+id = "ginji_santetsu"  # Ginji Santetsu
+
+[edit.moves]
+who01010 = 3  # Swallow Counter
+whd01100 = 30  # Okehazama Ravine
+whd00730 = 38  # Hunter's Net
+whs02040 = 56  # Ephemeral Boost
 
 [[edit.cards]]
-id = 0x503C78B2  # MF/FW · forest
+id = "c05021070"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo de ninja de rua[C]\\nQuando um colega «Ilus
 description.ja = "[CPASSIVE01]町忍びの足運び[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]街头忍者步[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]街頭忍者步[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021070"
+head = "_face/05_GO2/c05021070/c05021070.g4tx"
+hair = "#87750F"
+face = "#F8C89A"
+iris = "#5D510F"
+skin = "#F8C89A"

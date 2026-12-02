@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028010"  # Elias Lens
-moves = [
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0x4E9A9232, level = 39 },                        # Spinning Cut
-  { move = 0x74B5C85D, level = 47 },                        # Security Shot
-  { move = 0x637C031A, level = 55 },                        # No Escape
-]
+id = "elias_lens"  # Elias Lens
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+whd00130 = 39  # Spinning Cut
+whs00800 = 47  # Security Shot
+whd00400 = 55  # No Escape
 
 [[edit.cards]]
-id = 0xBEC9AE30  # MF/DF · forest
+id = "c02028010"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 217, technique = 198, pressure = 235, physical = 197, intelligence = 225, agility = 216, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ponte de musgo[C]\\nQuando um colega «Goleador» 
 description.ja = "[CPASSIVE01]苔の橋[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]苔藓之桥[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]苔蘚之橋[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028010"
+head = "_face/02_IE2/c02028010/c02028010.g4tx"
+hair = "#7A5E94"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

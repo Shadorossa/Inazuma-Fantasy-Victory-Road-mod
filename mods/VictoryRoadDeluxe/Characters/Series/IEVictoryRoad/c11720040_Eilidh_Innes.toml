@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11720040"  # Eilidh Innes
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "eilidh_innes"  # Eilidh Innes
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+who01010 = 30  # Swallow Counter
+who00520 = 38  # The Ikaros
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xE64D5821  # MF/DF · fire
+id = "c11720040"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bola com cabeça[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]頭脳派ボール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]有头脑的球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]有頭腦的球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720040"
+head = "_face/11_VICTORY/c11720040/c11720040.g4tx"
+hair = "#DECAC1"
+face = "#FEDACA"
+iris = "#FFE240"
+skin = "#FFDACA"

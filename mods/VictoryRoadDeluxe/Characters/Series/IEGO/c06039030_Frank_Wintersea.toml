@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039030"  # Frank Wintersea
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xE196F1D1, level = 24 },                        # Burning Bomb
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "frank_wintersea"  # Frank Wintersea
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+who00940 = 13  # Spin Out
+who01160 = 24  # Burning Bomb
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xFD6CA674  # DF/MF · wind
+id = "c06039030"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mar no inverno[C]\\nAo ganhar um bloqueio:\\ntens�
 description.ja = "[CPASSIVE01]冬の海[C]\\nブロック成功時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]冬日之海[C]\\n拦截成功时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]冬日之海[C]\\n攔截成功時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039030"
+head = "_face/06_GO3/c06039030/c06039030.g4tx"
+hair = "#A7967A"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

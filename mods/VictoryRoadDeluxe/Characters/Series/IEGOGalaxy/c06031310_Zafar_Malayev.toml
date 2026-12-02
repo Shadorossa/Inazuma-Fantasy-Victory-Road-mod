@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031310"  # Zafar Malayev
-moves = [
-  { move = 0xCF7FA2C4, level = 1 },                         # Gold Rush
-  { move = 0xDF8CB373, level = 21 },                        # Sonic Shot
-  { move = 0xB3CA3CB6, level = 36 },                        # Parkour Power
-  { move = 0x65766A4F, level = 50 },                        # Meteor Blade
-]
+id = "zafar_malayev"  # Zafar Malayev
+
+[edit.moves]
+whs02510 = 1  # Gold Rush
+whs01610 = 21  # Sonic Shot
+whs02440 = 36  # Parkour Power
+whs00510 = 50  # Meteor Blade
 
 [[edit.cards]]
-id = 0x08A85240  # FW/MF · wind
+id = "c06031310"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 271, technique = 190, pressure = 240, physical = 163, intelligence = 261, agility = 198, freedom = 231 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Gume do meteoro[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]流星の刃[C]\\n[CPASSIVE01]ストームウルフ[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]流星之刃[C]\\n所有[CPASSIVE01]风暴之狼[C]的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]流星之刃[C]\\n所有[CPASSIVE01]風暴之狼[C]的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031310"
+head = "_face/06_GO3/c06031310/c06031310.g4tx"
+hair = "#D1D7EF"
+face = "#BB8652"
+iris = "#B6937F"
+skin = "#BB8652"

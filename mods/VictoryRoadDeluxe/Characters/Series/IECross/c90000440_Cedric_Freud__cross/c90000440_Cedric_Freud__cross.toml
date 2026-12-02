@@ -1,29 +1,25 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "cedric_freud_cross"  # Cedric Freud (Cross)
-base = "c11010050"
+template = "c11010050"
 order = 88
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x5AE78D56  # crc32("c90000440")
-name = "c90000440"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010050 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010050 (the team of origin)
 
 [add.new_model]
-id = 0xE48FD36B  # crc32("c90000440_model")
-from = 0x95204B3B  # model of c11010050
+from = "c11010050"  # model of c11010050
 order = 96
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000440/c90000440.g4md"
 
 [[add.cards]]
-id = 0x0FA8CFBE  # crc32("c90000440_card")
-from = 0xA5F32308  # Cedric Freud's first card (c11010050)
+from = "c11010050"  # Cedric Freud's first card (c11010050)
 order = 93
 element = "forest"
 position = "mf"
@@ -32,3 +28,17 @@ growth_pattern = 0
 
 [add.recruit]
 beside = "c11010050"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000440"  # cedric_freud_cross
+id = "0x5AE78D56"
+head = "_face/90_CROSS/c90000440/c90000440.g4tx"
+hair = "#3F2B29"
+face = "#EEE1D9"
+iris = "#B57754"
+skin = "#EEE1D9"
+zones = { face = "c90000440_face.png", hair = "c90000440_hair.png" }

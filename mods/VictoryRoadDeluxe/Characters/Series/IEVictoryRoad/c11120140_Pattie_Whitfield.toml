@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120140"  # Pattie Whitfield
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xBBA44137, level = 30 },                        # Great Wall
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x768AB9C5, level = 38 },                        # Frosticle
-]
+id = "pattie_whitfield"  # Pattie Whitfield
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00890 = 30  # Great Wall
+who01030 = 38  # Sword of the King
+who00750 = 38  # Frosticle
 
 [[edit.cards]]
-id = 0x31D6D10B  # DF/MF · mountain
+id = "c11120140"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Doce mas firme[C]\\nPoder de [CPASSIVE01]bloqueio 
 description.ja = "[CPASSIVE01]甘くても固い[C]\\n山属性のDFの味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]甜美而坚定[C]\\n所有山属性的后卫的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]甜美而堅定[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120140"
+head = "_face/11_VICTORY/c11120140/c11120140.g4tx"
+hair = "#DBE9EA"
+face = "#FEE0D6"
+iris = "#57596D"
+skin = "#FEE0D6"

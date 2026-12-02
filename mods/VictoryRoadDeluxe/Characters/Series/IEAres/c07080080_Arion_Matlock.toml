@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080080"  # Arion Matlock
 birthday = { month = 4, day = 28 }
-moves = [
-  { move = 0x0D368F6B, level = 13 },                        # Heaven's Time
-  { move = 0xB4757AB8, level = 20 },                        # Divine Stamp
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+
+[edit.moves]
+who00200 = 13  # Heaven's Time
+whd00190 = 20  # Divine Stamp
+whd00070 = 30  # Cyclone
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xB2370A90  # MF/DF · forest
+id = "c07080080"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Pés de Hermes[C]\\nQuando um colega «Divino» fa
 description.ja = "[CPASSIVE01]ヘルメスの足[C]\\n「神」の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]赫尔墨斯之足[C]\\n「神圣」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]赫爾墨斯之足[C]\\n「神聖」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080080"
+head = "_face/01_IE1/c01001870/c01001870.g4tx"
+hair = "#9FA7A9"
+face = "#FEDCB7"
+iris = "#D8AA8F"
+skin = "#FDDCB7"

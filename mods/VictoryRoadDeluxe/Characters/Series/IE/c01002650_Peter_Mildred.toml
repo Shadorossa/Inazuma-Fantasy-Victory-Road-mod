@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002650"  # Peter Mildred
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x18019E0A, level = 37 },                        # Double Grenade
-  { move = 0x17A96A44, level = 44 },                        # Clone Faker
-]
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+whd00140 = 1  # Defence Scan
+whs00540 = 37  # Double Grenade
+who00010 = 44  # Clone Faker
 
 [[edit.cards]]
-id = 0xFABDBE1F  # MF/DF · forest
+id = "c01002650"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Controle de veterano[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]ベテランコントロール[C]\\nピッチ上の[CPASSIVE01]雷門ＯＢ[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]老将控球[C]\\n场上每有1名[CPASSIVE01]雷门OB[C]的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]老將控球[C]\\n場上每有1名[CPASSIVE01]雷門OB[C]的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002650"
+head = "_face/01_IE1/c01002650/c01002650.g4tx"
+hair = "#B18D75"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

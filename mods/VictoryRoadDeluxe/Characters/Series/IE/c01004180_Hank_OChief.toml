@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004180"  # Hank O'Chief
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0x44E1A25A, level = 15 },                        # Pressure Punch
-  { move = 0xA6D711A6, level = 25 },                        # Full Power Shield
-  { move = 0x8FBCFC3C, level = 54 },                        # Blazing Knuckle
-]
+id = "hank_o_chief"  # Hank O'Chief
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00090 = 15  # Pressure Punch
+whk00120 = 25  # Full Power Shield
+whk00210 = 54  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x6F37890B  # GK/DF · fire
+id = "c01004180"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião firme[C]\\nSe estiver a perder:\\ntempo d
 description.ja = "[CPASSIVE01]堅固な要塞[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]稳固堡垒[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]穩固堡壘[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004180"
+head = "_face/01_IE1/c01004180/c01004180.g4tx"
+hair = "#CEB223"
+face = "#C89053"
+iris = "#000000"
+skin = "#C89053"

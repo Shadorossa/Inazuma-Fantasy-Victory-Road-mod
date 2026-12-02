@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709100"  # Dashiell Fass
-moves = [
-  { move = 0xF7E49F60, level = 13 },                        # Magnetism
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "dashiell_fass"  # Dashiell Fass
+
+[edit.moves]
+whd01030 = 13  # Magnetism
+who00690 = 20  # Big Ball Trick
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x842BEBF8  # MF/DF · forest
+id = "c11709100"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Magnetismo do esquadrão[C]\\nPor cada colega de F
 description.ja = "[CPASSIVE01]部隊の磁力[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]小队磁力[C]\\n场上每有1名林属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]小隊磁力[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709100"
+head = "_face/11_VICTORY/c11709100/c11709100.g4tx"
+hair = "#DBCB52"
+face = "#EFA679"
+iris = "#000000"
+skin = "#EFA679"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030100"  # Piers Thornton
+id = "piers_thornton"  # Piers Thornton
 birthday = { month = 10, day = 18 }
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x7EEA4EE9, level = 20 },                        # Blade Attack
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0xB4757AB8, level = 38 },                        # Divine Stamp
-]
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00210 = 20  # Blade Attack
+whd00230 = 30  # Shooting Star
+whd00190 = 38  # Divine Stamp
 
 [[edit.cards]]
-id = 0x0CFCDBBE  # DF/MF · fire
+id = "c07030100"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 194, technique = 184, pressure = 247, physical = 234, intelligence = 289, agility = 212, freedom = 323 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Selo divino[C]\\nPor cada aliado de [CPASSIVE01]Ac
 description.ja = "[CPASSIVE01]神の封印[C]\\nピッチ上の[CPASSIVE01]王帝月ノ宮中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]神之封印[C]\\n场上每有1名[CPASSIVE01]王帝月之宫[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]神之封印[C]\\n場上每有1名[CPASSIVE01]王帝月之宮[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030100"
+head = "_face/07_ARES/c07030100/c07030100.g4tx"
+hair = "#626262"
+face = "#DDA159"
+iris = "#2B2024"
+skin = "#DDA159"

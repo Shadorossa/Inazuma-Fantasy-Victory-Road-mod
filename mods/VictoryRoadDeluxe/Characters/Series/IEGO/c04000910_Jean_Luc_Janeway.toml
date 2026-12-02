@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000910"  # Jean-Luc Janeway
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0x457EB170, level = 27 },                        # Pyrokinetic
-  { move = 0xF88DC090, level = 27 },                        # Z Slash
-  { move = 0xE0DF8DB5, level = 58 },                        # No Future
-]
+id = "jean_luc_janeway"  # Jean-Luc Janeway
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+who00670 = 27  # Pyrokinetic
+who01170 = 27  # Z Slash
+whs02320 = 58  # No Future
 
 [[edit.cards]]
-id = 0x6DBCDB0A  # FW/MF · fire
+id = "c04000910"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Rumo ao desconhecido[C]\\nPoder de [CPASSIVE01]rem
 description.ja = "[CPASSIVE01]未知への航路[C]\\nFWの[CPASSIVE01]天河原中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]驶向未知[C]\\n所有前锋的[CPASSIVE01]天河原[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]駛向未知[C]\\n所有前鋒的[CPASSIVE01]天河原[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000910"
+head = "_face/04_GO1/c04000910/c04000910.g4tx"
+hair = "#D5675A"
+face = "#F0CFB0"
+iris = "#355C61"
+skin = "#F0CFB0"

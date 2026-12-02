@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028300"  # Selma Heaver
-moves = [
-  { move = 0xD824318D, level = 17 },                        # Swan Dive
-  { move = 0xC2BBD4A2, level = 30 },                        # Wild Claw
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-  { move = 0x922AB1CF, level = 53 },                        # Safety First
-]
+id = "selma_heaver"  # Selma Heaver
+
+[edit.moves]
+whk00370 = 17  # Swan Dive
+whk00160 = 30  # Wild Claw
+whk00200 = 38  # Tsunami Wall
+whk00400 = 53  # Safety First
 
 [[edit.cards]]
-id = 0xA5942128  # GK/DF · wind
+id = "c02028300"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Rede de altitude[C]\\nNa segunda parte:\\npoder de
 description.ja = "[CPASSIVE01]高地の網[C]\\n後半：チーム全員の[CR]スワンダイブ[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]高地之网[C]\\n下半场：全队[CR]天鹅俯冲[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]高地之網[C]\\n下半場：全隊[CR]天鵝俯衝[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028300"
+head = "_face/02_IE2/c02028300/c02028300.g4tx"
+hair = "#713539"
+face = "#D6A05A"
+iris = "#8C5B5C"
+skin = "#D6A05A"

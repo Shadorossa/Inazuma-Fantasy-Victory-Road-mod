@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090110"  # Spike Gleeson
 birthday = { month = 2, day = 6 }
-moves = [
-  { move = 0xDF70E04C, level = 13 },                        # Rodeo Clown
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-]
+
+[edit.moves]
+who00090 = 13  # Rodeo Clown
+whd00060 = 30  # Spider Web
+who00290 = 38  # Aurora Dribble
+whd00090 = 38  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x5F57F25E  # DF/MF · forest
+id = "c07090110"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 212, technique = 227, pressure = 184, physical = 228, intelligence = 267, agility = 186, freedom = 247 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sombra dupla[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]ダブルシャドウ[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]双重暗影[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]雙重暗影[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090110"
+head = "_face/02_IE2/c02023240/c02023240.g4tx"
+hair = "#C5C8CD"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

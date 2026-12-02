@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013110"  # Will Golightly
-moves = [
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x4FE09C7A, level = 35 },                        # Acrobatic Keep
-  { move = 0xEFFC6FA8, level = 44 },                        # Warhead
-  { move = 0x066442FB, level = 51 },                        # Gusher Crusher
-]
+id = "will_golightly"  # Will Golightly
+
+[edit.moves]
+whd00730 = 20  # Hunter's Net
+who00870 = 35  # Acrobatic Keep
+whs01530 = 44  # Warhead
+whs02490 = 51  # Gusher Crusher
 
 [[edit.cards]]
-id = 0x4C7A0CEC  # DF/FW · fire
+id = "c04013110"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 203, technique = 189, pressure = 274, physical = 208, intelligence = 324, agility = 242, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pirueta final[C]\\nQuando um colega «Acrobata» g
 description.ja = "[CPASSIVE01]最後のピルエット[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]最终旋转[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]最終旋轉[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013110"
+head = "_face/04_GO1/c04013110/c04013110.g4tx"
+hair = "#982602"
+face = "#FFE1B2"
+iris = "#5D838C"
+skin = "#FFE1B2"

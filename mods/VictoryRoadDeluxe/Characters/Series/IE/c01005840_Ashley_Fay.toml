@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005840"  # Ashley Fay
-moves = [
-  { move = 0x5049A011, level = 10 },                        # Spinning Shot
-  { move = 0xB633C4E1, level = 27 },                        # Photon Crash
-  { move = 0x18019E0A, level = 32 },                        # Double Grenade
-  { move = 0x47380F29, level = 48 },                        # Echo Ball
-]
+id = "ashley_fay"  # Ashley Fay
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+whd00290 = 27  # Photon Crash
+whs00540 = 32  # Double Grenade
+who00570 = 48  # Echo Ball
 
 [[edit.cards]]
-id = 0x74EF9AED  # FW/MF · wind
+id = "c01005840"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 230, technique = 181, pressure = 182, physical = 189, intelligence = 162, agility = 180, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadência alegre[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]陽気な律動[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]欢快节奏[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]歡快節奏[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005840"
+head = "_face/01_IE1/c01005840/c01005840.g4tx"
+hair = "#DAD7A0"
+face = "#F0CF9A"
+iris = "#000000"
+skin = "#F0CF9A"

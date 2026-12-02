@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004770"  # Jim Sweatman
-moves = [
-  { move = 0xD824318D, level = 10 },                        # Swan Dive
-  { move = 0x94E17324, level = 13 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 50 },                        # Whirlwind
-  { move = 0x96A7CD7D, level = 70 },                        # Tsunami Wall
-]
+id = "jim_sweatman"  # Jim Sweatman
+
+[edit.moves]
+whk00370 = 10  # Swan Dive
+whk00100 = 13  # Tornado Catch
+whk00140 = 50  # Whirlwind
+whk00200 = 70  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xEC22E976  # GK/DF · wind
+id = "c01004770"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha fechada[C]\\nCom um colega da sua própria
 description.ja = "[CPASSIVE01]閉ざされた城壁[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]封闭城墙[C]\\n场上有同队的同属性的队友时：获得的气势[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]封閉城牆[C]\\n場上有同隊的同屬性的隊友時：獲得的氣勢[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004770"
+head = "_face/01_IE1/c01004770/c01004770.g4tx"
+hair = "#744F56"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

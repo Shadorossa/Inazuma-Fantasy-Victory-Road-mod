@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036710"  # Ezra Gin
-moves = [
-  { move = 0xF14FDC17, level = 1 },                         # Shot Pocket
-  { move = 0x8B31808E, level = 24 },                        # Wormhole
-  { move = 0x1FA91CF4, level = 36 },                        # Negative Feedback
-  { move = 0x9AF2229C, level = 48 },                        # Gravity Point
-]
+id = "ezra_gin"  # Ezra Gin
+
+[edit.moves]
+whk00040 = 1  # Shot Pocket
+whk00410 = 24  # Wormhole
+whk01020 = 36  # Negative Feedback
+whk00900 = 48  # Gravity Point
 
 [[edit.cards]]
-id = 0x9276C225  # GK/MF · fire
+id = "c06036710"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 194, technique = 239, pressure = 205, physical = 235, intelligence = 197, agility = 231, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do fogo[C]\\nPor cada colega de Fogo em 
 description.ja = "[CPASSIVE01]炎の守護者[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之守护者[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之守護者[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036710"
+head = "_face/06_GO3/c06036800/c06036800.g4tx"
+hair = "#9DA2A8"
+face = "#9DA2A8"
+iris = "#877D83"
+skin = "#9DA2A8"

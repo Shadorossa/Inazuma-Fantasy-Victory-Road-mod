@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008910"  # Dougie McFlea
-moves = [
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x21127474, level = 36 },                        # Ultra Moon
-  { move = 0x1A868BED, level = 48 },                        # Clone Defence
-]
+id = "dougie_mcflea"  # Dougie McFlea
+
+[edit.moves]
+who00230 = 20  # Moonsault
+who00070 = 29  # Scorching Tackle
+who00630 = 36  # Ultra Moon
+whd00250 = 48  # Clone Defence
 
 [[edit.cards]]
-id = 0xFA30DC42  # MF/DF · wind
+id = "c01008910"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 259, technique = 269, pressure = 198, physical = 170, intelligence = 239, agility = 176, freedom = 325 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra astuta[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]狡猾な影[C]\\n味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]狡黠暗影[C]\\n队友赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]狡黠暗影[C]\\n隊友贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008910"
+head = "_face/01_IE1/c01008910/c01008910.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005200"  # Onslow Ball
-moves = [
-  { move = 0xDF70E04C, level = 5 },                         # Rodeo Clown
-  { move = 0x0455B9CE, level = 24 },                        # Run Ball Run
-  { move = 0x1D8F2331, level = 42 },                        # Yo-Yo Ball
-  { move = 0x132416F6, level = 51 },                        # Dog Run
-]
+id = "onslow_ball"  # Onslow Ball
+
+[edit.moves]
+who00090 = 5  # Rodeo Clown
+whs00250 = 24  # Run Ball Run
+whd00650 = 42  # Yo-Yo Ball
+who00610 = 51  # Dog Run
 
 [[edit.cards]]
-id = 0x1D14DA3F  # DF/MF · forest
+id = "c01005200"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça constante[C]\\nQuando a sua equipa marca:
 description.ja = "[CPASSIVE01]不断の鎧[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]不懈铠甲[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]不懈鎧甲[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005200"
+head = "_face/01_IE1/c01005200/c01005200.g4tx"
+hair = "#D0B669"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

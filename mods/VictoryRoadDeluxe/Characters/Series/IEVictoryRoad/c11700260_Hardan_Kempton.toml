@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700260"  # Hardan Kempton
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "hardan_kempton"  # Hardan Kempton
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00690 = 20  # Big Ball Trick
+who00650 = 38  # Devil Ball
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xAD3FBDAD  # MF/DF · forest
+id = "c11700260"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Bola Falsa[C]\\nQuando um adversário «Cérebro»
 description.ja = "[CPASSIVE01]偽のボール[C]\\n「頭脳派」の相手がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]假球[C]\\n「智将」的对手持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]假球[C]\\n「智將」的對手持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700260"
+head = "_face/11_VICTORY/c11700260/c11700260.g4tx"
+hair = "#5B4B4D"
+face = "#FFDCC9"
+iris = "#000000"
+skin = "#FFDCC9"

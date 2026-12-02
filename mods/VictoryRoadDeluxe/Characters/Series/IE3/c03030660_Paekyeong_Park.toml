@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030660"  # Paekyeong Park
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x5FE1545F, level = 1 },                         # Flame Veil
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0xABA58912, level = 30 },                        # Ignited Steal
-]
+id = "paekyeong_park"  # Paekyeong Park
 VRFW.MoveGrades = [
   { Move = 0x79E3E635, Grade = 1 },                         # Racing Flame
 ]
 
+[edit.moves]
+whd00610 = 1  # Racing Flame
+who00460 = 1  # Flame Veil
+who00070 = 20  # Scorching Tackle
+whd00480 = 30  # Ignited Steal
+
 [[edit.cards]]
-id = 0xABA64EAE  # MF/DF · mountain
+id = "c03030660"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 230, technique = 227, pressure = 261, physical = 208, intelligence = 282, agility = 239, freedom = 213 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Faixa preta[C]\\nPor cada aliado de [CPASSIVE01]Dr
 description.ja = "[CPASSIVE01]黒帯[C]\\nピッチ上の[CPASSIVE01]ファイアードラゴン[C]の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]黑带[C]\\n场上每有1名[CPASSIVE01]火焰神龙[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]黑帶[C]\\n場上每有1名[CPASSIVE01]火焰神龍[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030660"
+head = "_face/03_IE3/c03030660/c03030660.g4tx"
+hair = "#7C6C58"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

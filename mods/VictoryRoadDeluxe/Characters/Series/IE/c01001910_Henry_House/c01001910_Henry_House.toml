@@ -1,0 +1,102 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "henry_house"  # Henry House
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whd00370 = 1  # Planet Shield
+whs00310 = 10  # Divine Arrows
+whs00900 = 80  # God Break
+
+[[edit.cards]]
+id = "c01001910"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 140, control = 242, technique = 255, pressure = 235, physical = 227, intelligence = 265, agility = 220, freedom = 375 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Henry House: Crown of Hera
+[[edit.embed.add]]
+id = "c01001910_crown_of_hera"
+blocks = ["ie1_move_whs00310", "ie1_techniquepower_team_8", "ie1_card_c01001910"]
+icon = "VictoryRoadDeluxe.passive_wind_team"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001910"
+passive = "c01001910_crown_of_hera"
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001910"
+tags = ["divine", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whs00310"
+moves = ["whs00310"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001910"
+passive = "signature_c01001910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crown of Hera[C]\\nPower of [CR]Divine Arrows[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Corona de Hera[C]\\nPoder de [CR]Flecha divina[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Couronne d'Héra[C]\\nPuissance de [CR]Flèche céleste[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Krone der Hera[C]\\nStärke von [CR]Göttlicher Pfeil[C] [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Corona di Era[C]\\nPotenza di [CR]Freccia Saettante[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Coroa de Hera[C]\\nPoder de [CR]Flecha Divina[C] [CPASSIVE01]+8%[C] para toda a equipa"
+description.ja = "[CPASSIVE01]ヘラの王冠[C]\\nチーム全員の[CR]ディバインアロー[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]赫拉之冠[C]\\n全队[CR]神圣飞箭[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]赫拉之冠[C]\\n全隊[CR]神聖飛箭[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001910"
+head = "_face/01_IE1/c01001910/c01001910.g4tx"
+hair = "#A16445"
+face = "#FDC7A1"
+iris = "#D79B7E"
+skin = "#FCC7A1"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (tools/VictoryRoadDeluxe/cross_series_frozen_assets.tsv). The voice fill of the mod
+# (Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 1
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"
+normalize = "none"

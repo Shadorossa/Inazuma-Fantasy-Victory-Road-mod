@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028830"  # Bobbie Tomey
-moves = [
-  { move = 0x627FC293, level = 11 },                        # Meteor Attack
-  { move = 0xB3BD79DA, level = 26 },                        # Patriot Shot
-  { move = 0xDD365E15, level = 42 },                        # Mole Shuffle
-  { move = 0xB1FBC783, level = 56 },                        # Reflect Buster
-]
+id = "bobbie_tomey"  # Bobbie Tomey
+
+[edit.moves]
+whs00110 = 11  # Meteor Attack
+whs00180 = 26  # Patriot Shot
+who00390 = 42  # Mole Shuffle
+whs00280 = 56  # Reflect Buster
 
 [[edit.cards]]
-id = 0x82EC9D0A  # FW/MF · forest
+id = "c02028830"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chicotada do sub-bosque[C]\\nAo marcar: remate [CP
 description.ja = "[CPASSIVE01]下草の鞭打ち[C]\\nゴール時：キック[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]灌木鞭击[C]\\n进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]灌木鞭擊[C]\\n進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028830"
+head = "_face/02_IE2/c02028830/c02028830.g4tx"
+hair = "#B14747"
+face = "#FFE1B1"
+iris = "#625A75"
+skin = "#FFE1B1"

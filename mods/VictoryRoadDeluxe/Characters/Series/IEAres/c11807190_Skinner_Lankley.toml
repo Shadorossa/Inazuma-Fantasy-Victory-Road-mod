@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807190"  # Skinner Lankley
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0xA7B451B3, level = 30 },                        # Paladin Strike
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "skinner_lankley"  # Skinner Lankley
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00280 = 20  # Three-Legged Rush
+whs01140 = 30  # Paladin Strike
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0x44609557  # FW/MF · mountain
+id = "c11807190"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 247, technique = 216, pressure = 186, physical = 196, intelligence = 196, agility = 196, freedom = 289 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Investida tripla[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]三連突進[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]三重冲撞[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]三重衝撞[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807190"
+head = "_face/11_VICTORY/c11807190/c11807190.g4tx"
+hair = "#4A3635"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

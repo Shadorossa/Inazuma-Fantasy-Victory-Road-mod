@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001500_5000"  # Davy Jones
-moves = [
-  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
-  { move = 0x2354CA2D, level = 20 },                        # Wind God's Dance
-  { move = 0xB0F8060A, level = 47 },                        # Ozone Flayer
-  { move = 0x7DAF3139, level = 62 },                        # Emperor Penguin No. 2
-]
+
+[edit.moves]
+whs01640 = 1  # Flying Fish
+who00530 = 20  # Wind God's Dance
+whd00790 = 47  # Ozone Flayer
+whs00400 = 62  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x27317A44  # FW/MF · wind
+id = "c04001500_5000"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 270, technique = 238, pressure = 174, physical = 207, intelligence = 212, agility = 158, freedom = 417 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001500_5000"
+head = "_face/04_GO1/c04001500/c04001500.g4tx"
+hair = "#6D839A"
+face = "#F8C79C"
+iris = "#834A2C"
+skin = "#F8C79C"

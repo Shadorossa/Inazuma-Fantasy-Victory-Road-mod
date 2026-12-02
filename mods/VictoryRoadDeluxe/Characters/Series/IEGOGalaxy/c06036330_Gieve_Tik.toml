@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036330"  # Gieve & Tik
+id = "gieve_tik"  # Gieve & Tik
 moves = [
-  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
-  { move = 0xE8F5C774, level = 21 },                        # Megalodon
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0xA4B51923, level = 34 },                        # The Typhoon
+  { move = "whs01610", level = 1 },                         # Sonic Shot
+  { move = "whs01130", level = 21 },                        # Megalodon
+  { move = "who00750", level = 30 },                        # Frosticle
+  { move = "whs00990", level = 34 },                        # The Typhoon
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF43DBBD2, level = 20 },                        # wso000460
+  { move = "wso000460", level = 20 },                        # wso000460
 ]
 
 [[edit.cards]]
-id = 0xA749087B  # FW/MF · wind
+id = "c06036330"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 247, technique = 223, pressure = 194, physical = 178, intelligence = 207, agility = 197, freedom = 255 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dupla ameaça[C]\\nPor cada colega «Goleador» em
 description.ja = "[CPASSIVE01]二重の脅威[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重威胁[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重威脅[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036330"
+head = "_face/06_GO3/c06036330/c06036330.g4tx"
+hair = "#75A1BE"
+face = "#F8C89A"
+iris = "#AFCC70"
+skin = "#F8C89A"

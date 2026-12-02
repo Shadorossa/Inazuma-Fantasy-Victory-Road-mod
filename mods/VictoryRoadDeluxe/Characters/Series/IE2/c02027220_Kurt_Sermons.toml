@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027220"  # Kurt Sermons
-moves = [
-  { move = 0xA7157B91, level = 18 },                        # Power Shield
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0x47657634, level = 49 },                        # Flame Breath
-  { move = 0x5DFA931B, level = 70 },                        # Triple Defence
-]
+id = "kurt_sermons"  # Kurt Sermons
+
+[edit.moves]
+whk00020 = 18  # Power Shield
+whk00110 = 20  # Toughness Block
+whk00290 = 49  # Flame Breath
+whk00080 = 70  # Triple Defence
 
 [[edit.cards]]
-id = 0xCE0339CB  # GK/MF · mountain
+id = "c02027220"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado de pedreira[C]\\nPor cada colega com uma s
 description.ja = "[CPASSIVE01]石切り場の錠前[C]\\nピッチ上の[CPASSIVE01]ファイアトルネード[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]采石场之锁[C]\\n场上每有1名持有[CPASSIVE01]烈焰龙卷风[C]系技能的队友：\\n[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]採石場之鎖[C]\\n場上每有1名持有[CPASSIVE01]烈焰龍捲風[C]系技能的隊友：\\n[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027220"
+head = "_face/02_IE2/c02027220/c02027220.g4tx"
+hair = "#CB6200"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

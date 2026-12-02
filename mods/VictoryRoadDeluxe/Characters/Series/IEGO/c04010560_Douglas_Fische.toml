@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010560"  # Douglas Fische
-moves = [
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x660EED1E, level = 22 },                        # Low Scythe Slice
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0x6A66FA7E, level = 29 },                        # Killer Whale
-]
+id = "douglas_fische"  # Douglas Fische
+
+[edit.moves]
+who00700 = 19  # Grand Slam
+who01190 = 22  # Low Scythe Slice
+who00680 = 27  # Log Roll
+whd00800 = 29  # Killer Whale
 
 [[edit.cards]]
-id = 0x16879D19  # DF/MF · wind
+id = "c04010560"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 203, technique = 193, pressure = 212, physical = 227, intelligence = 239, agility = 178, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010560"
+head = "_face/04_GO1/c04010560/c04010560.g4tx"
+hair = "#375567"
+face = "#BA8D6C"
+iris = "#EF6C8A"
+skin = "#BA8D6C"

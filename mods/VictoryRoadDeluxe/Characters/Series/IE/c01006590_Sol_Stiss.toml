@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006590"  # Sol Stiss
-moves = [
-  { move = 0x4890FB67, level = 15 },                        # Twin Boost
-  { move = 0x17A96A44, level = 26 },                        # Clone Faker
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x37A1B17B, level = 60 },                        # Fire Rooster
-]
+id = "sol_stiss"  # Sol Stiss
+
+[edit.moves]
+whs00020 = 15  # Twin Boost
+who00010 = 26  # Clone Faker
+whd00410 = 30  # Flame Dance
+whs00370 = 60  # Fire Rooster
 
 [[edit.cards]]
-id = 0xDB2CD81D  # FW/MF · mountain
+id = "c01006590"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 288, technique = 274, pressure = 138, physical = 209, intelligence = 189, agility = 169, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Recuperação teimosa[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]意地っ張りな巻き返し[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强反弹[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強反彈[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006590"
+head = "_face/01_IE1/c01006590/c01006590.g4tx"
+hair = "#947D47"
+face = "#C89150"
+iris = "#000000"
+skin = "#C59252"

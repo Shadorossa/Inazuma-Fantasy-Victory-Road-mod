@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026740"  # Aslei Rune
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x650FA58E, level = 10 },                        # Spin Out
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x00AF8010, level = 58 },                        # Splitting Hares
-]
+id = "aslei_rune"  # Aslei Rune
+
+[edit.moves]
+who00710 = 1  # Future Eye
+who00940 = 10  # Spin Out
+who01010 = 30  # Swallow Counter
+whs02190 = 58  # Splitting Hares
 
 [[edit.cards]]
-id = 0xE389054D  # MF/FW · forest
+id = "c05026740"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olho que antecipa a festa[C]\\nQuando a sua equipa
 description.ja = "[CPASSIVE01]宴を見越す眼[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]预见庆典之眼[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]預見慶典之眼[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026740"
+head = "_face/05_GO2/c05026740/c05026740.g4tx"
+hair = "#A9D0B3"
+face = "#FFE1B2"
+iris = "#02C4AD"
+skin = "#FFE1B2"

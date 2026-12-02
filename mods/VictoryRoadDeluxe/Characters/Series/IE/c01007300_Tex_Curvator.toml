@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007300"  # Tex Curvator
-moves = [
-  { move = 0x49529150, level = 10 },                        # Snake Shot
-  { move = 0xA8E0F6C2, level = 21 },                        # Kung Fu Header
-  { move = 0xDD365E15, level = 27 },                        # Mole Shuffle
-  { move = 0x60F8D774, level = 39 },                        # Gravestone
-]
+id = "tex_curvator"  # Tex Curvator
+
+[edit.moves]
+whs00120 = 10  # Snake Shot
+whs00290 = 21  # Kung Fu Header
+who00390 = 27  # Mole Shuffle
+whd00600 = 39  # Gravestone
 
 [[edit.cards]]
-id = 0xB6DF7883  # FW/MF · mountain
+id = "c01007300"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Unhada afiada[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]鋭い爪撃[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]锋利爪击[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋒利爪擊[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007300"
+head = "_face/01_IE1/c01007300/c01007300.g4tx"
+hair = "#918C6F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

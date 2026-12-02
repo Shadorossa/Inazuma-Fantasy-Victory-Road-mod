@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006940"  # Drew Straws
-moves = [
-  { move = 0x5049A011, level = 9 },                         # Spinning Shot
-  { move = 0x5643C944, level = 15 },                        # Killer Slide
-  { move = 0x4890FB67, level = 33 },                        # Twin Boost
-  { move = 0xE8F5C774, level = 41 },                        # Megalodon
-]
+id = "drew_straws"  # Drew Straws
+
+[edit.moves]
+whs00130 = 9  # Spinning Shot
+whd00020 = 15  # Killer Slide
+whs00020 = 33  # Twin Boost
+whs01130 = 41  # Megalodon
 
 [[edit.cards]]
-id = 0x67985F34  # FW/DF · forest
+id = "c01006940"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 254, technique = 227, pressure = 193, physical = 167, intelligence = 200, agility = 170, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Calma serena[C]\\nCusto de tensão [CPASSIVE01]-2%
 description.ja = "[CPASSIVE01]穏やかな静けさ[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]平静平静[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]平靜平靜[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006940"
+head = "_face/01_IE1/c01006940/c01006940.g4tx"
+hair = "#43586D"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250080"  # Grisley Bear
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-]
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+who00070 = 20  # Scorching Tackle
+whd00620 = 30  # Iron Wall
+who00790 = 30  # Criss-Cross
 
 [[edit.cards]]
-id = 0xA8155A8E  # FW/MF · fire
+id = "c11250080"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 331, control = 198, technique = 200, pressure = 216, physical = 240, intelligence = 135, agility = 140, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pata de Urso na Encosta[C]\\nPor cada colega «Fer
 description.ja = "[CPASSIVE01]斜面を踏みしめる熊の足[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山坡上的熊掌[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山坡上的熊掌[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250080"
+head = "_face/11_VICTORY/c11250080/c11250080.g4tx"
+hair = "#1E4457"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

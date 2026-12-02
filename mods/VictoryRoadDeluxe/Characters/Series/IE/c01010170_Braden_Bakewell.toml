@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010170"  # Braden Bakewell
-moves = [
-  { move = 0x011AAF4B, level = 15 },                        # Gyro Head
-  { move = 0x166B0073, level = 25 },                        # Super Armadillo
-  { move = 0x78E027BC, level = 32 },                        # Shine Drive
-  { move = 0x3069B219, level = 42 },                        # Super Sumo Stomp
-]
+id = "braden_bakewell"  # Braden Bakewell
+
+[edit.moves]
+whs00550 = 15  # Gyro Head
+who00110 = 25  # Super Armadillo
+whs00300 = 32  # Shine Drive
+whd00360 = 42  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0x5AAD2B23  # FW/MF · mountain
+id = "c01010170"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque vivo[C]\\nNo início de cada parte: tens�
 description.ja = "[CPASSIVE01]活き活きとした始動[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]鲜活启动[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]鮮活啟動[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010170"
+head = "_face/01_IE1/c01010170/c01010170.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#82748B"
+skin = "#E7B06F"

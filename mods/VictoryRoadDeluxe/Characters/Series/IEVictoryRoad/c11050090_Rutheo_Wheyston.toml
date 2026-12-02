@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050090"  # Rutheo Wheyston
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0xAD6E4BF9, level = 38 },                        # Harvest
-]
+id = "rutheo_wheyston"  # Rutheo Wheyston
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00850 = 20  # Jumbo Sandwich
+who00160 = 30  # Afterimage
+whd00180 = 38  # Harvest
 
 [[edit.cards]]
-id = 0xFCC6CAC4  # DF/FW · forest
+id = "c11050090"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 190, technique = 194, pressure = 221, physical = 265, intelligence = 255, agility = 194, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Colheita da quinta[C]\\nPor cada colega de Florest
 description.ja = "[CPASSIVE01]屋敷の収穫[C]\\nピッチ上の林属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]庄园丰收[C]\\n场上每有1名林属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]莊園豐收[C]\\n場上每有1名林屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050090"
+head = "_face/11_VICTORY/c11050090/c11050090.g4tx"
+hair = "#6A6197"
+face = "#FED5B8"
+iris = "#59736B"
+skin = "#FED5B8"

@@ -1,0 +1,33 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Menu.Input type, schema 1 (content\inputs): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Menu.Input"
+version = 1
+
+[add.entry.Action]
+# written [[VRFW.Menu.InputAction]]; an action is named by its id (<mod>.<name>), e.g. a team momentum's start_action
+entry_table = "VRFW.Menu.InputAction"
+provides = "input_action"
+id = { type = "string", required = true }
+command = { type = "string", required = true }
+ctrl = { type = "any", required = true }
+category = { type = "string", required = true }
+label = { type = "string", required = true }
+pad = { type = "string", required = true }
+keyboard = { type = "string", required = true }
+screens = { type = "strings" }
+
+[add.entry.Command]
+entry_table = "command"
+ctrl = { type = "string", required = true }
+pad = { type = "numbers" }
+keyboard = { type = "ints" }
+mouse = { type = "numbers" }
+
+[add.entry.Command.id]
+type = "string"
+required = true
+v1_key = "name"

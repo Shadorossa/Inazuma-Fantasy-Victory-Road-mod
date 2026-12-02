@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038250"  # Pezi Miste
-moves = [
-  { move = 0x73C5AF40, level = 22 },                        # Dash Accelerator
-  { move = 0x7CACF0B0, level = 31 },                        # Horn Train
-  { move = 0x1A868BED, level = 48 },                        # Clone Defence
-  { move = 0x4741C0E8, level = 55 },                        # Steeple Shot
-]
+id = "pezi_miste"  # Pezi Miste
+
+[edit.moves]
+who00050 = 22  # Dash Accelerator
+whd00110 = 31  # Horn Train
+whd00250 = 48  # Clone Defence
+whs00920 = 55  # Steeple Shot
 
 [[edit.cards]]
-id = 0x42369D5E  # DF/MF · forest
+id = "c03038250"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 200, technique = 196, pressure = 207, physical = 221, intelligence = 250, agility = 197, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Galope da folhagem[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]木の葉の疾駆[C]\\n「トリックスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]树叶之飞奔[C]\\n「幻术师」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]樹葉之飛奔[C]\\n「幻術師」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038250"
+head = "_face/03_IE3/c03038250/c03038250.g4tx"
+hair = ""
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002340"  # Alan Most
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x65B7C1F1, level = 32 },                        # Sumo Stomp
-  { move = 0x07D16DA0, level = 54 },                        # Inazuma-1
-]
+id = "alan_most"  # Alan Most
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00110 = 20  # Super Armadillo
+whd00100 = 32  # Sumo Stomp
+whs00050 = 54  # Inazuma-1
 
 [[edit.cards]]
-id = 0xE56D4DB5  # DF/MF · mountain
+id = "c01002340"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 212, technique = 173, pressure = 181, physical = 286, intelligence = 205, agility = 176, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tatu[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSI
 description.ja = "[CPASSIVE01]アルマジロ[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]犰狳[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]犰狳[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002340"
+head = "_face/01_IE1/c01002340/c01002340.g4tx"
+hair = "#927B45"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

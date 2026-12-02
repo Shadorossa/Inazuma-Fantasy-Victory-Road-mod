@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036130"  # Earl Bird
-moves = [
-  { move = 0xBE0E4AD0, level = 11 },                        # Fireball Knuckle
-  { move = 0x46A71C03, level = 13 },                        # Black Hole
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0xF309624E, level = 47 },                        # Dual Smash
-]
+id = "earl_bird"  # Earl Bird
 VRFW.MoveGrades = [
   { Move = 0xBE0E4AD0, Grade = 2 },                         # Fireball Knuckle
 ]
 
+[edit.moves]
+whk00030 = 11  # Fireball Knuckle
+whk00390 = 13  # Black Hole
+whk00470 = 30  # Majin the Hand
+whk00340 = 47  # Dual Smash
+
 [[edit.cards]]
-id = 0xF6F5F3B2  # GK/DF · forest
+id = "c03036130"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 136, control = 207, technique = 186, pressure = 247, physical = 159, intelligence = 219, agility = 227, freedom = 381 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Passe preciso da floresta[C]\\nControlo [CPASSIVE0
 description.ja = "[CPASSIVE01]森の正確なパス[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林精准传球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林精準傳球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036130"
+head = "_face/03_IE3/c03036130/c03036130.g4tx"
+hair = "#786233"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722090"  # Aria Fondue
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x025FD09B, level = 20 },                        # Volcano Cut
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "aria_fondue"  # Aria Fondue
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whd00340 = 20  # Volcano Cut
+whd00530 = 38  # Perfect Tower
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF9EAEEE7  # DF/MF · fire
+id = "c11722090"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sem espaço para driblar[C]\\nPoder de [CPASSIVE01
 description.ja = "[CPASSIVE01]ドリブルの隙なし[C]\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]无处盘带[C]\\n对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]無處盤帶[C]\\n對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722090"
+head = "_face/11_VICTORY/c11722090/c11722090.g4tx"
+hair = "#E19F8F"
+face = "#FEDACA"
+iris = "#7A8696"
+skin = "#FFD9C9"

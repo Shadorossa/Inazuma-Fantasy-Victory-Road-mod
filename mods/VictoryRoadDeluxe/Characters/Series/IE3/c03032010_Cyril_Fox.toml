@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032010"  # Cyril Fox
-moves = [
-  { move = 0x91AE65A1, level = 2 },                         # Giant Spider
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0xA25A6D14, level = 38 },                        # The End
-  { move = 0x4523C86D, level = 45 },                        # Killer Blade
-]
+id = "cyril_fox"  # Cyril Fox
 VRFW.MoveGrades = [
   { Move = 0x91AE65A1, Grade = 1 },                         # Giant Spider
 ]
 
+[edit.moves]
+whk00600 = 2  # Giant Spider
+whk00120 = 30  # Full Power Shield
+whk00720 = 38  # The End
+whk00190 = 45  # Killer Blade
+
 [[edit.cards]]
-id = 0x4A636C50  # GK/MF · mountain
+id = "c03032010"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 228, technique = 231, pressure = 252, physical = 163, intelligence = 261, agility = 232, freedom = 225 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Raposa no galinheiro[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]鶏小屋の狐[C]\\nピッチ上の[CPASSIVE01]チーム・ガルシルド[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]鸡舍里的狐狸[C]\\n场上每有1名[CPASSIVE01]贾尔席多队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雞舍裡的狐狸[C]\\n場上每有1名[CPASSIVE01]賈爾席多隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032010"
+head = "_face/03_IE3/c03032010/c03032010.g4tx"
+hair = "#DFE0D2"
+face = "#C9946C"
+iris = ""
+skin = "#C9946C"

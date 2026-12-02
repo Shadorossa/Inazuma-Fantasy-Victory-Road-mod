@@ -1,15 +1,9 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024310"  # Kevin Dragonfly
 birthday = { month = 5, day = 24 }
-moves = [
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0xE937AD43, level = 1 },                         # Dragon Slayer
-  { move = 0x5F989B9E, level = 18 },                        # Wyvern Crash
-  { move = 0x10D90D59, level = 32 },                        # Wyvern Blizzard
-]
 VRFW.MoveGrades = [
   { Move = 0x2CFC3E63, Grade = 1 },                         # Dragon Crash
   { Move = 0x5F989B9E, Grade = 1 },                         # Wyvern Crash
@@ -17,8 +11,14 @@ VRFW.MoveGrades = [
 celebrations = ["VictoryRoadDeluxe.cross_someoka"]
 celebration_auto = "VictoryRoadDeluxe.cross_someoka"
 
+[edit.moves]
+whs00060 = 1  # Dragon Crash
+whs01030 = 1  # Dragon Slayer
+whs00830 = 18  # Wyvern Crash
+whs00840 = 32  # Wyvern Blizzard
+
 [[edit.cards]]
-id = 0xF659AFD1  # FW/MF · forest
+id = "c02024310"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, freedom = 284 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Serpe acorrentada[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]鎖のワイバーン[C]\\n[CPASSIVE01]ダークエンペラーズ[C]の味方全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]锁链飞龙[C]\\n所有[CPASSIVE01]暗黑帝王[C]的队友的[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鎖鏈飛龍[C]\\n所有[CPASSIVE01]暗黑帝王[C]的隊友的[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024310"
+head = "_face/02_IE2/c02024310/c02024310.g4tx"
+hair = "#C1706C"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

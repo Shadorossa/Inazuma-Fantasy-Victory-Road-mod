@@ -1,37 +1,65 @@
 type = "VRFW.Team"
-schema = 2
+schema = 3
 # Inazuma Battle Eleven: the rivals' team of the anime's 5th anniversary (key evt_ct_ft_inazuma_battle_eleven); F-Dot Prison, slot 11 bench, 19 coach.
 # Kit: Royal Academy's kit with the team's own shirts (Kits/battle_eleven.toml); crest: the silver «5th» crest.
 
 [[add]]
-id = "ct_ft_inazuma_battle_eleven"
-key = "evt_ct_ft_inazuma_battle_eleven"
 level = 1
-formation = 0x93E074B8  # F-Dot Prison
+formation = "f_dot_prison"  # F-Dot Prison
 kit = "strikers_uni_battle_eleven"  # Royal Academy's kit with its own shirts (Kits/battle_eleven.toml)
 roster = "exact"
-member = [
-  { card = 0xC04535D4, slot = 0, number = 1, rarity_step = 1 },                   # Dvalin (c02021210) · GK
-  { card = 0xA28E9F95, slot = 1, number = 2, rarity_step = 1 },                   # Beta (c05020700) · FW
-  { card = 0x0E914939, slot = 2, number = 3, rarity_step = 1 },                   # Ozrock Boldar (c06032900) · FW
-  { card = 0x19B62C9E, slot = 3, number = 99, rarity_step = 1 },                  # Zanark Avalonic (c05021500) · FW
-  { card = 0x759C0EF5, slot = 4, number = 8, rarity_step = 1 },                   # Caleb Stonewall (c02023700, Royal Academy Redux) · MF
-  { card = 0xC50A2351, slot = 5, number = 18, captain = true, rarity_step = 1 },  # Xene (c02021510) · FW
-  { card = 0xB73298A7, slot = 6, number = 20, rarity_step = 1 },                  # Simeon Ayp (c05023300) · FW
-  { card = 0x5CCBF050, slot = 7, number = 11, rarity_step = 1 },                  # Falco Flashman (c06038020) · FW
-  { card = 0xBF18D266, slot = 8, number = 7, rarity_step = 1 },                   # Fei Rune (c05020110) · FW
-  { card = 0x6F08BCC1, slot = 9, number = 9, rarity_step = 1 },                   # Bailong (c04003500) · FW
-  { card = 0x3E8BFD8F, slot = 10, number = 10, rarity_step = 1 },                 # Bash Lancer (c03033690) · FW
-  { card = 0x49E7B83E, slot = 11, number = 19, rarity_step = 1 },                 # Hector Helio (c03032210) · GK
-  { card = 0x833D7977, slot = 19, number = 0 },                                   # Ray Dark (c11801020) · coach
-]
-name.en = "Inazuma Battle Eleven"
-name.es = "Inazuma Battle Eleven"
-name.fr = "Inazuma Battle Eleven"
-name.de = "Inazuma Battle Eleven"
-name.it = "Inazuma Battle Eleven"
-name.pt = "Inazuma Battle Eleven"
-name.ja = "イナズマ・バトルイレブン"
-name.zh_hans = "闪电战斗十一人"
-name.zh_hant = "閃電戰鬥十一人"
-emblem = "VictoryRoadDeluxe.ct_ft_inazuma_battle_eleven"
+name = { all = "Inazuma Battle Eleven", ja = "イナズマ・バトルイレブン", zh_hans = "闪电战斗十一人", zh_hant = "閃電戰鬥十一人" }
+
+[[add.member]]  # Dvalin (c02021210) · GK
+card = "c02021210"
+number = 1
+
+[[add.member]]  # Beta (c05020700) · FW
+card = "c05020700"
+number = 2
+
+[[add.member]]  # Ozrock Boldar (c06032900) · FW
+card = "c06032900"
+number = 3
+
+[[add.member]]  # Zanark Avalonic (c05021500) · FW
+card = "c05021500"
+number = 99
+
+[[add.member]]  # Caleb Stonewall (c02023700, Royal Academy Redux) · MF
+card = "c02023700"
+number = 8
+
+[[add.member]]  # Xene (c02021510) · FW
+card = "c02021510"
+number = 18
+captain = true
+
+[[add.member]]  # Simeon Ayp (c05023300) · FW
+card = "c05023300"
+number = 20
+
+[[add.member]]  # Falco Flashman (c06038020) · FW
+card = "c06038020"
+number = 11
+
+[[add.member]]  # Fei Rune (c05020110) · FW
+card = "c05020110"
+number = 7
+
+[[add.member]]  # Bailong (c04003500) · FW
+card = "c04003500"
+number = 9
+
+[[add.member]]  # Bash Lancer (c03033690) · FW
+card = "c03033690"
+number = 10
+
+[[add.member]]  # Hector Helio (c03032210) · GK
+card = "c03032210"
+number = 19
+
+[[add.member]]  # Ray Dark (c11801020) · coach
+card = "c11801020"
+slot = 19
+number = 0

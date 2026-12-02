@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110140"  # Lenora Graves
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x592A96B4, level = 20 },                        # Afterimage
-  { move = 0x18C035B4, level = 30 },                        # Ghost Pull
-  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
-]
+id = "lenora_graves"  # Lenora Graves
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00160 = 20  # Afterimage
+whd00150 = 30  # Ghost Pull
+whs01590 = 38  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0x7676ABDB  # FW/GK · fire
+id = "c11110140"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 227, technique = 201, pressure = 190, physical = 216, intelligence = 181, agility = 189, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra de túmulo[C]\\nCom um colega «Místico» 
 description.ja = "[CPASSIVE01]墓の影[C]\\n「神秘」の味方がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]墓影[C]\\n场上有「神秘」的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]墓影[C]\\n場上有「神秘」的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110140"
+head = "_face/11_VICTORY/c11110140/c11110140.g4tx"
+hair = "#537DAF"
+face = "#FEE0D6"
+iris = "#C6223D"
+skin = "#FDE0D6"

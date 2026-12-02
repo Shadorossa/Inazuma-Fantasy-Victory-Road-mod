@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003110"  # Ringo Stagg
-moves = [
-  { move = 0x7EEA4EE9, level = 12 },                        # Blade Attack
-  { move = 0x025FD09B, level = 21 },                        # Volcano Cut
-  { move = 0xDCF43422, level = 39 },                        # Aurora Dribble
-  { move = 0xB37CD264, level = 55 },                        # Am-Bush
-]
+id = "ringo_stagg"  # Ringo Stagg
+
+[edit.moves]
+whd00210 = 12  # Blade Attack
+whd00340 = 21  # Volcano Cut
+who00290 = 39  # Aurora Dribble
+whd00590 = 55  # Am-Bush
 
 [[edit.cards]]
-id = 0x23220AFB  # DF/MF · wind
+id = "c01003110"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 189, technique = 185, pressure = 238, physical = 230, intelligence = 267, agility = 209, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda tenaz[C]\\nAo ganhar um duelo:\\npoder de [
 description.ja = "[CPASSIVE01]粘り強い守り[C]\\nデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]顽强守卫[C]\\n赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]頑強守衛[C]\\n贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003110"
+head = "_face/01_IE1/c01003110/c01003110.g4tx"
+hair = "#80511B"
+face = "#D5A05E"
+iris = "#000000"
+skin = "#D5A05E"

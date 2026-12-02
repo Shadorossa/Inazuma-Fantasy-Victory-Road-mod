@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026080"  # Harriet Reaching
-moves = [
-  { move = 0xE9968761, level = 16 },                        # Rocket Kobushi
-  { move = 0xD9E65BBA, level = 33 },                        # Aurora Curtain
-  { move = 0xA553C5C8, level = 48 },                        # Clone Block
-  { move = 0xEA12530F, level = 60 },                        # Double Rocket
-]
+id = "harriet_reaching"  # Harriet Reaching
+
+[edit.moves]
+whk00150 = 16  # Rocket Kobushi
+whk00270 = 33  # Aurora Curtain
+whk00320 = 48  # Clone Block
+whk00350 = 60  # Double Rocket
 
 [[edit.cards]]
-id = 0x8FD4624A  # GK/MF · wind
+id = "c02026080"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 223, technique = 225, pressure = 203, physical = 234, intelligence = 227, agility = 240, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia ao apito[C]\\nTempo de recarga [CPASSIVE0
 description.ja = "[CPASSIVE01]笛の合図の同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]哨响时的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]哨響時的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026080"
+head = "_face/02_IE2/c02026080/c02026080.g4tx"
+hair = "#643800"
+face = "#D59F59"
+iris = ""
+skin = "#D59F59"

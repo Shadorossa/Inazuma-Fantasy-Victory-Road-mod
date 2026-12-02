@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719060"  # Evander Greenvale
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x1B854A64, level = 20 },                        # Cosmic Blast
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "evander_greenvale"  # Evander Greenvale
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whs00740 = 20  # Cosmic Blast
+whs01190 = 30  # Mirage Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xEED30FF9  # FW/MF · forest
+id = "c11719060"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Miragem de Força[C]\\nPor cada colega «Cérebro�
 description.ja = "[CPASSIVE01]力の蜃気楼[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]力量幻影[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]力量幻影[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719060"
+head = "_face/11_VICTORY/c11719060/c11719060.g4tx"
+hair = "#747A4A"
+face = "#BE8768"
+iris = "#E75059"
+skin = "#BE8768"

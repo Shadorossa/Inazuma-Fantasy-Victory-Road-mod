@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004140"  # Guy Dance
-moves = [
-  { move = 0x73C5AF40, level = 12 },                        # Dash Accelerator
-  { move = 0x166B0073, level = 23 },                        # Super Armadillo
-  { move = 0x0455B9CE, level = 33 },                        # Run Ball Run
-  { move = 0xB4757AB8, level = 46 },                        # Divine Stamp
-]
+id = "guy_dance"  # Guy Dance
+
+[edit.moves]
+who00050 = 12  # Dash Accelerator
+who00110 = 23  # Super Armadillo
+whs00250 = 33  # Run Ball Run
+whd00190 = 46  # Divine Stamp
 
 [[edit.cards]]
-id = 0xC382C607  # MF/DF · mountain
+id = "c01004140"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 126, control = 262, technique = 271, pressure = 211, physical = 193, intelligence = 250, agility = 186, freedom = 289 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço fluido[C]\\nAo ganhar um duelo: tempo de 
 description.ja = "[CPASSIVE01]流麗な呪文[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]流畅咒语[C]\\n赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]流暢咒語[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004140"
+head = "_face/01_IE1/c01004140/c01004140.g4tx"
+hair = "#C1706C"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012540"  # Ambrose Ericson
-moves = [
-  { move = 0xDBA0E5E3, level = 7 },                         # Gigant Wall
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xE647BCEE, level = 38 },                        # God Hand V
-  { move = 0xF5C2A0A5, level = 46 },                        # Capoeira Grab
-]
+id = "ambrose_ericson"  # Ambrose Ericson
+
+[edit.moves]
+whk00170 = 7  # Gigant Wall
+whk00780 = 12  # Whip Crack
+whk00850 = 38  # God Hand V
+whk00640 = 46  # Capoeira Grab
 
 [[edit.cards]]
-id = 0x8EB83710  # GK/MF · mountain
+id = "c04012540"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 205, technique = 186, pressure = 207, physical = 243, intelligence = 190, agility = 228, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012540"
+head = "_face/04_GO1/c04012540/c04012540.g4tx"
+hair = "#F16D2E"
+face = "#FFC988"
+iris = "#A5603E"
+skin = "#FFC988"

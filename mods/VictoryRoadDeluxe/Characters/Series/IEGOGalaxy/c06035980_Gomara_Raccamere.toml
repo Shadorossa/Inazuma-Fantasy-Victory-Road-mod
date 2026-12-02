@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035980"  # Gomara Raccamere
-moves = [
-  { move = 0xC6978232, level = 22 },                        # Dinosaur Roar
-  { move = 0x232D05EC, level = 35 },                        # Tiger Drive
-  { move = 0xF5A22139, level = 38 },                        # Bindweed
-  { move = 0xF4A1E0B0, level = 50 },                        # Entropic Arrows
-]
+id = "gomara_raccamere"  # Gomara Raccamere
+
+[edit.moves]
+whs01600 = 22  # Dinosaur Roar
+whs00960 = 35  # Tiger Drive
+whd01330 = 38  # Bindweed
+whs01620 = 50  # Entropic Arrows
 
 [[edit.cards]]
-id = 0x5B9FFB88  # FW/MF · mountain
+id = "c06035980"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 211, technique = 282, pressure = 181, physical = 150, intelligence = 171, agility = 231, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035980"
+head = "_face/06_GO3/c06035980/c06035980.g4tx"
+hair = "#343537"
+face = "#9EA1A8"
+iris = ""
+skin = "#9EA1A8"

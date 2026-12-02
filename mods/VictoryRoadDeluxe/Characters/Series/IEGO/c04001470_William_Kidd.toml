@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001470"  # William Kidd
-moves = [
-  { move = 0x2354CA2D, level = 1 },                         # Wind God's Dance
-  { move = 0xA2FB4736, level = 19 },                        # Flying Fish
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-]
+id = "william_kidd"  # William Kidd
+
+[edit.moves]
+who00530 = 1  # Wind God's Dance
+whs01640 = 19  # Flying Fish
+who00680 = 27  # Log Roll
+whs01610 = 30  # Sonic Shot
 
 [[edit.cards]]
-id = 0x8B8288BA  # MF/FW · forest
+id = "c04001470"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 297, technique = 185, pressure = 189, physical = 182, intelligence = 250, agility = 155, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dardo do corsário[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]海賊の矢[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]海盗飞镖[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]海盜飛鏢[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001470"
+head = "_face/04_GO1/c04001470/c04001470.g4tx"
+hair = "#458E95"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

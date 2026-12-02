@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028150"  # Claire Hostess
-moves = [
-  { move = 0x1D4E888F, level = 14 },                        # Condor Dive
-  { move = 0x6DD736DD, level = 29 },                        # Ribbon Shower
-  { move = 0x7B64F3D2, level = 29 },                        # Hawk Shot
-  { move = 0x4DDFEDE2, level = 37 },                        # Eagle Buster
-]
+id = "claire_hostess"  # Claire Hostess
+
+[edit.moves]
+whs00240 = 14  # Condor Dive
+who00440 = 29  # Ribbon Shower
+whs00100 = 29  # Hawk Shot
+whs00720 = 37  # Eagle Buster
 
 [[edit.cards]]
-id = 0xDB670103  # FW/MF · fire
+id = "c02028150"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 250, technique = 231, pressure = 180, physical = 181, intelligence = 198, agility = 176, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Investida em brasa[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]真っ赤な猛攻[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽红猛攻[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾紅猛攻[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028150"
+head = "_face/02_IE2/c02028150/c02028150.g4tx"
+hair = "#F8A199"
+face = "#D6A05A"
+iris = "#364834"
+skin = "#D6A05A"

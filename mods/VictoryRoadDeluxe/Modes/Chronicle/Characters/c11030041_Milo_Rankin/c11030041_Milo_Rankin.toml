@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_27"  # sheet number 27, head c11030041
+template = "stan_proud"
+row = "c11030041"
+voice = "none"
+
+[add.base_row]
+name_text = 0x132C7119
+short_name_text = 0x1318D195
+upper_name_text = 0x209F6F1E
+model = 0x81FC198C
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_27_card"
+from = "c05027040"
+rank = 3
+element = "mountain"
+position = "fw"
+sub_position = "fw"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11030041"  # face_27
+head = "_face/11_VICTORY/c11030041/c11030041.g4tx"
+hair = "#2A2A2A"
+face = "#E4A77B"
+iris = "#B79D6C"
+skin = "#E4A77B"
+zones = { face = "c11030041_face.png", hair = "c11030041_hair.png" }

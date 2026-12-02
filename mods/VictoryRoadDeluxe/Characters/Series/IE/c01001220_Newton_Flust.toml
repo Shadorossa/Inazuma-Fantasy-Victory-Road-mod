@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001220"  # Newton Flust
-moves = [
-  { move = 0xB5B7108F, level = 1 },                         # Shadow Stitch
-  { move = 0x6B1CF436, level = 22 },                        # Bewildered
-  { move = 0x1A868BED, level = 32 },                        # Clone Defence
-  { move = 0x8C990270, level = 57 },                        # Gunshot
-]
+id = "newton_flust"  # Newton Flust
+
+[edit.moves]
+whd00090 = 1  # Shadow Stitch
+who00140 = 22  # Bewildered
+whd00250 = 32  # Clone Defence
+whs01170 = 57  # Gunshot
 
 [[edit.cards]]
-id = 0xA0402FEA  # DF/MF · mountain
+id = "c01001220"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 185, technique = 185, pressure = 225, physical = 252, intelligence = 262, agility = 204, freedom = 255 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Clones de Fujibayashi[C]\\nPoder de [CR]Multi-Fint
 description.ja = "[CPASSIVE01]藤林の分身[C]\\nチーム全員の[CR]分身フェイント[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]藤林的分身[C]\\n全队[CR]分身过人[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]藤林的分身[C]\\n全隊[CR]分身欺敵之術[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001220"
+head = "_face/01_IE1/c01001220/c01001220.g4tx"
+hair = "#947D47"
+face = "#EDAD6B"
+iris = "#8E2C1A"
+skin = "#EDAD6B"

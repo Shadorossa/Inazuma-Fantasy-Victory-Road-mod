@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035260"  # Derika Cachil
-moves = [
-  { move = 0xF400CA92, level = 10 },                        # Anchors Aweigh
-  { move = 0xA7157B91, level = 25 },                        # Power Shield
-  { move = 0x2E1BAA18, level = 36 },                        # Crocodile Crush
-  { move = 0xE6C22010, level = 49 },                        # Claw de Force
-]
+id = "derika_cachil"  # Derika Cachil
+
+[edit.moves]
+whk00740 = 10  # Anchors Aweigh
+whk00020 = 25  # Power Shield
+whk01200 = 36  # Crocodile Crush
+whk01280 = 49  # Claw de Force
 
 [[edit.cards]]
-id = 0xC94939E7  # GK/MF · wind
+id = "c06035260"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 184, technique = 208, pressure = 230, physical = 262, intelligence = 205, agility = 263, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do vento[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]風の守護者[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之守护者[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之守護者[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035260"
+head = "_face/06_GO3/c06035260/c06035260.g4tx"
+hair = "#BA5865"
+face = "#C0DBD2"
+iris = "#C69ACB"
+skin = "#C0DBD2"

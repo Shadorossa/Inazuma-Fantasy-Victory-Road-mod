@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024610"  # Colin Binder
-moves = [
-  { move = 0xC05C40D9, level = 1 },                         # Sweet Deal
-  { move = 0x7A67325B, level = 19 },                        # Flame Dance
-  { move = 0x0710C61E, level = 31 },                        # Perimeter Zone
-  { move = 0x70417B2E, level = 48 },                        # Deceptor Dribble
-]
+id = "colin_binder"  # Colin Binder
+
+[edit.moves]
+whs01300 = 1  # Sweet Deal
+whd00410 = 19  # Flame Dance
+whd00440 = 31  # Perimeter Zone
+who00250 = 48  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0xF0926D3A  # MF/DF · fire
+id = "c02024610"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 267, technique = 298, pressure = 155, physical = 188, intelligence = 231, agility = 169, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso ardente[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]燃える拍子[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024610"
+head = "_face/02_IE2/c02024610/c02024610.g4tx"
+hair = "#D9D0CE"
+face = "#C69349"
+iris = "#D84702"
+skin = "#C69349"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028100"  # Ryoma Nishiki
 moves = [
-  { move = 0x4FE09C7A, level = 1 },                         # Acrobatic Keep
-  { move = 0xC4D13C6B, level = 25 },                        # Katana Kick
-  { move = 0xB4B4D106, level = 30 },                        # Dragon Cannon
-  { move = 0x64CDCFB9, level = 34 },                        # Rising Dragon
+  { move = "who00870", level = 1 },                         # Acrobatic Keep
+  { move = "whs01500", level = 25 },                        # Katana Kick
+  { move = "whs00580", level = 30 },                        # Dragon Cannon
+  { move = "who00840", level = 34 },                        # Rising Dragon
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x3639773D, level = 20 },                        # wks00050
+  { move = "wks00050", level = 20 },                        # wks00050
 ]
 
 [[edit.cards]]
-id = 0x63B7CBC8  # MF/FW · mountain
+id = "c05028100"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Fio do samurai acrobata[C]\\nQuando um aliado de [
 description.ja = "[CPASSIVE01]軽業侍の刃[C]\\n[CPASSIVE01]雷門中[C]の味方の必殺技の成功時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]杂技武士之刃[C]\\n[CPASSIVE01]雷门中学[C]的队友的必杀技成功时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雜技武士之刃[C]\\n[CPASSIVE01]雷門中學[C]的隊友的必殺技成功時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028100"
+head = "_face/05_GO2/c05028100/c05028100.g4tx"
+hair = "#254B78"
+face = "#E4A363"
+iris = "#117972"
+skin = "#E4A363"

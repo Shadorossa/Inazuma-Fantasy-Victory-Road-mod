@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706030"  # Davis Tarvish
-moves = [
-  { move = 0x232D05EC, level = 20 },                        # Tiger Drive
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0xD8851BAF, level = 38 },                        # Unicorn Boost
-]
+id = "davis_tarvish"  # Davis Tarvish
+
+[edit.moves]
+whs00960 = 20  # Tiger Drive
+whs01290 = 30  # Slingshot
+who01020 = 30  # Black Tide Ride
+whs01210 = 38  # Unicorn Boost
 
 [[edit.cards]]
-id = 0xF6A7C25A  # FW/MF · mountain
+id = "c11706030"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mola de areia[C]\\nQuando um colega de Montanha ga
 description.ja = "[CPASSIVE01]砂のバネ[C]\\n山属性の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]沙之弹簧[C]\\n山属性的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]沙之彈簧[C]\\n山屬性的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706030"
+head = "_face/11_VICTORY/c11706030/c11706030.g4tx"
+hair = "#EAA355"
+face = "#CC875E"
+iris = "#426D85"
+skin = "#CC875E"

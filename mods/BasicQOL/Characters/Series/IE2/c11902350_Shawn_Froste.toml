@@ -1,0 +1,11 @@
+type = "VRFW.Character"
+schema = 3
+
+# Borrowed voice bank: this Inazuma Eleven 2 row of Shawn Froste has no bank of its own
+# (no sound_asset/<lang>/c11902350.acb) and its chara_base row names none (voice_bank = 0 = the missing own bank), so
+# the game plays it silent. It names his base Inazuma Eleven 2 bank c02023380 (same series, age group and body),
+# crc32("c02023380"), and so shares the shouts of BasicQOL.ShawnFrosteVoices (Characters/voice_families.toml).
+# Only ja/ has that bank.
+[[edit]]
+id = "c11902350"
+base = { voice_bank = "c02023380" }

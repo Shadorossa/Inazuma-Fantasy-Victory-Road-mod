@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003230"  # Eljas Viisi
 moves = [
-  { move = 0xA2BF7076, level = 11 },                        # Side Swipe
-  { move = 0x81FC5E34, level = 14 },                        # Driving Header
-  { move = 0x660EED1E, level = 44 },                        # Low Scythe Slice
-  { move = 0xAF28F5A0, level = 64 },                        # The Tower
+  { move = "whd00880", level = 11 },                        # Side Swipe
+  { move = "whs02460", level = 14 },                        # Driving Header
+  { move = "who01190", level = 44 },                        # Low Scythe Slice
+  { move = "whd00280", level = 64 },                        # The Tower
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4F025474, level = 20 },                        # wkd00210
+  { move = "wkd00210", level = 20 },                        # wkd00210
 ]
 
 [[edit.cards]]
-id = 0x416AF987  # DF/MF · wind
+id = "c04003230"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Peça do quinteto[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]クインテットの一角[C]\\nピッチ上の[CPASSIVE01]ドラゴンリンク[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]五重奏之一[C]\\n场上每有1名[CPASSIVE01]巨龙联队[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]五重奏之一[C]\\n場上每有1名[CPASSIVE01]巨龍聯隊[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003230"
+head = "_face/04_GO1/c04003230/c04003230.g4tx"
+hair = "#C8D2D4"
+face = "#E4A363"
+iris = "#8F8FCB"
+skin = "#E4A363"

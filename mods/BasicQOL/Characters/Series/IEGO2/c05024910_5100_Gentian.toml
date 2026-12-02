@@ -1,0 +1,13 @@
+type = "VRFW.Character"
+schema = 3
+
+# Own voice bank (docs/mods/basicqol.md «Own voice banks»): the game has a voice bank of its own for this character
+# (sound_asset/ja/<id>.acb, a full set of match lines), but its chara_base row names a generic scout voice in voice_bank
+# (column 9), so the game never plays it. voice_bank = 0 is «the row's own bank» (the bank named like the row's internal
+# name); a row with no bank of its own names its base character's bank, crc32(<base id>). Only ja/ has the bank: with
+# English voices the row stays silent where the scout voice spoke.
+
+# His outfit row (card 0x02ECD795): his bank, crc32("c05024910").
+[[edit]]
+id = "c05024910_5100"
+base = { voice_bank = "c05024910" }

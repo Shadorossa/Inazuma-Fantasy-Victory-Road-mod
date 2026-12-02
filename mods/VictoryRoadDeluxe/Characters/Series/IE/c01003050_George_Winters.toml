@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003050"  # George Winters
-moves = [
-  { move = 0xB1FBC783, level = 1 },                         # Reflect Buster
-  { move = 0xDF70E04C, level = 10 },                        # Rodeo Clown
-  { move = 0x1A868BED, level = 40 },                        # Clone Defence
-  { move = 0x22EF6FDB, level = 66 },                        # Dark Phoenix
-]
+id = "george_winters"  # George Winters
+
+[edit.moves]
+whs00280 = 1  # Reflect Buster
+who00090 = 10  # Rodeo Clown
+whd00250 = 40  # Clone Defence
+whs00860 = 66  # Dark Phoenix
 
 [[edit.cards]]
-id = 0x468CA5C8  # FW/MF · forest
+id = "c01003050"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 317, control = 254, technique = 234, pressure = 221, physical = 162, intelligence = 239, agility = 180, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Inverno magnífico[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]華麗なる冬[C]\\nピッチ上の[CPASSIVE01]華麗なる四人[C]の味方1人につき：\\nキック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]华丽之冬[C]\\n场上每有1名[CPASSIVE01]华丽四人组[C]的队友：踢力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]華麗之冬[C]\\n場上每有1名[CPASSIVE01]華麗四人組[C]的隊友：踢力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003050"
+head = "_face/01_IE1/c01003050/c01003050.g4tx"
+hair = "#345E48"
+face = "#F1B67C"
+iris = "#6C9398"
+skin = "#F1B67C"

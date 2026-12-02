@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028550_5000"  # Aye Nort
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0xDF8CB373, level = 10 },                        # Sonic Shot
-  { move = 0xE35B59DB, level = 44 },                        # Twin Sun Smash
-  { move = 0xAC91D94F, level = 53 },                        # Major Miner
-]
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whs01610 = 10  # Sonic Shot
+whs02120 = 44  # Twin Sun Smash
+who01210 = 53  # Major Miner
 
 [[edit.cards]]
-id = 0x46FA7FEA  # FW/MF · mountain
+id = "c05028550_5000"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 254, technique = 227, pressure = 147, physical = 166, intelligence = 167, agility = 223, freedom = 238 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028550_5000"
+head = "_face/05_GO2/c05028550/c05028550.g4tx"
+hair = "#CBC9BD"
+face = "#F7E6CC"
+iris = ""
+skin = "#F6E5CB"

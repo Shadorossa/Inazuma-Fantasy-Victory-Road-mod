@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050090"  # Ricky Clover
 birthday = { month = 9, day = 18 }
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x627FC293, level = 30 },                        # Meteor Attack
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-]
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00120 = 20  # Hurricane Arrows
+whs00110 = 30  # Meteor Attack
+whs00320 = 38  # Back Tornado
 
 [[edit.cards]]
-id = 0x53BCFF60  # DF/FW · mountain
+id = "c07050090"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 212, technique = 211, pressure = 205, physical = 186, intelligence = 262, agility = 178, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Giro contra o vento[C]\\nQuando um colega ganha um
 description.ja = "[CPASSIVE01]向かい風の旋回[C]\\n味方のブロック成功時：移動速度[CPASSIVE01]+4％[C]（15秒間）"
 description.zh_hans = "[CPASSIVE01]逆风回旋[C]\\n队友拦截成功时：移动速度[CPASSIVE01]+4%[C]（持续15秒）"
 description.zh_hant = "[CPASSIVE01]逆風迴旋[C]\\n隊友攔截成功時：移動速度[CPASSIVE01]+4%[C]（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050090"
+head = "_face/01_IE1/c01001650/c01001650.g4tx"
+hair = "#3A5068"
+face = "#E0A660"
+iris = "#000000"
+skin = "#E0A660"

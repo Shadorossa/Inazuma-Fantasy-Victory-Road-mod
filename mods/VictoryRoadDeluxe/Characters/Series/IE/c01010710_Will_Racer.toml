@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010710"  # Will Racer
-moves = [
-  { move = 0x1F0836D6, level = 16 },                        # Comet Shot
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x039DBAAC, level = 29 },                        # Land of Ice
-  { move = 0x1FC99D68, level = 41 },                        # Snow Angel
-]
+id = "will_racer"  # Will Racer
+
+[edit.moves]
+whs00140 = 16  # Comet Shot
+whd00210 = 22  # Blade Attack
+whd00240 = 29  # Land of Ice
+whd00550 = 41  # Snow Angel
 
 [[edit.cards]]
-id = 0x087AF017  # FW/DF · mountain
+id = "c01010710"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 246, technique = 219, pressure = 205, physical = 173, intelligence = 205, agility = 192, freedom = 329 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Chute letal da montanha[C]\\nPor cada colega da su
 description.ja = "[CPASSIVE01]山の致命的な強打[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之致命击球[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之致命擊球[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010710"
+head = "_face/01_IE1/c01010710/c01010710.g4tx"
+hair = "#625066"
+face = "#EAB36F"
+iris = "#000000"
+skin = "#EAB36F"

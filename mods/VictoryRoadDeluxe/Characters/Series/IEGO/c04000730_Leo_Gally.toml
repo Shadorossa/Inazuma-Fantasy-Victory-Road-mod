@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000730"  # Leo Gally
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0x4A17EE80, level = 39 },                        # Hunter's Net
-  { move = 0xEF3DC416, level = 39 },                        # Skytree Hop
-]
+id = "leo_gally"  # Leo Gally
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+who00850 = 38  # Athena's Anthem
+whd00730 = 39  # Hunter's Net
+whd01120 = 39  # Skytree Hop
 
 [[edit.cards]]
-id = 0x55149482  # DF/MF · forest
+id = "c04000730"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rede de caça lógica[C]\\nAo ganhar um duelo:\\na
 description.ja = "[CPASSIVE01]論理の狩り網[C]\\nデュエル勝利時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]逻辑猎网[C]\\n赢得对决时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]邏輯獵網[C]\\n贏得對決時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000730"
+head = "_face/04_GO1/c04000730/c04000730.g4tx"
+hair = "#BC3A5D"
+face = "#ECB990"
+iris = "#BF7D66"
+skin = "#ECB990"

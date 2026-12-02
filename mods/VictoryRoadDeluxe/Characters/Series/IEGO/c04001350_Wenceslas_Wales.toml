@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001350"  # Wenceslas Wales
-moves = [
-  { move = 0x8A52C09B, level = 4 },                         # Doomsword Slash
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x4A17EE80, level = 44 },                        # Hunter's Net
-]
+id = "wenceslas_wales"  # Wenceslas Wales
+
+[edit.moves]
+whs01470 = 4  # Doomsword Slash
+whs01510 = 22  # Bouncing Bomb
+whs00570 = 22  # Heel Kick
+whd00730 = 44  # Hunter's Net
 
 [[edit.cards]]
-id = 0xBCFBFCBD  # FW/DF · fire
+id = "c04001350"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Desprezo real[C]\\nAo ganhar um duelo, com um adve
 description.ja = "[CPASSIVE01]王者の侮蔑[C]\\nデュエル勝利時、[CPASSIVE01]雷門中[C]の相手がピッチにいる間：\\n相手チームのテンション[CPASSIVE01]-3[C]"
 description.zh_hans = "[CPASSIVE01]王者的轻蔑[C]\\n赢得对决时、场上有[CPASSIVE01]雷门中学[C]的对手时：对方的气势[CPASSIVE01]-3[C]"
 description.zh_hant = "[CPASSIVE01]王者的輕蔑[C]\\n贏得對決時、場上有[CPASSIVE01]雷門中學[C]的對手時：對方的氣勢[CPASSIVE01]-3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001350"
+head = "_face/04_GO1/c04001350/c04001350.g4tx"
+hair = "#4C5179"
+face = "#F1B67B"
+iris = "#C03B3C"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716010"  # Sabine Jellis
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x8A936B25, level = 20 },                        # Goopy Gloopy Goo
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "sabine_jellis"  # Sabine Jellis
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd01060 = 20  # Goopy Gloopy Goo
+whd00610 = 30  # Racing Flame
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xF9F18968  # DF/MF · fire
+id = "c11716010"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Doçura enganadora[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]見せかけの甘さ[C]\\nピッチ上の[CPASSIVE01]茶道部[C]の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]迷惑的甜美[C]\\n场上每有1名[CPASSIVE01]茶道社[C]的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]迷惑的甜美[C]\\n場上每有1名[CPASSIVE01]茶道社[C]的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716010"
+head = "_face/11_VICTORY/c11716010/c11716010.g4tx"
+hair = "#3A1C1C"
+face = "#FEE0D6"
+iris = "#8C8CC2"
+skin = "#FEE0D6"

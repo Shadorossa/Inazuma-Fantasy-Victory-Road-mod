@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080150"  # Leticia Legatus
-moves = [
-  { move = 0xFE199725, level = 13 },                        # Royal Shield
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0xDA3FF6C9, level = 38 },                        # Criss-Cross
-]
+id = "leticia_legatus"  # Leticia Legatus
+
+[edit.moves]
+whk10060 = 13  # Royal Shield
+whk00020 = 20  # Power Shield
+whk00120 = 30  # Full Power Shield
+who00790 = 38  # Criss-Cross
 
 [[edit.cards]]
-id = 0xA9212B4E  # GK/MF · fire
+id = "c11080150"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 205, technique = 193, pressure = 219, physical = 255, intelligence = 217, agility = 228, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vantagem trancada[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]鍵をかけたリード[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]锁住的领先[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鎖住的領先[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080150"
+head = "_face/11_VICTORY/c11080150/c11080150.g4tx"
+hair = "#352E62"
+face = "#FEDACA"
+iris = "#D9A99D"
+skin = "#FFDACA"

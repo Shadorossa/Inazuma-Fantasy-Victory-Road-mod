@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08120040"  # Bellatrix
-moves = [
-  { move = 0xAC91D94F, level = 13 },                        # Major Miner
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0x72BFA108, level = 30 },                        # Wall of Atlantis
-]
+
+[edit.moves]
+who01210 = 13  # Major Miner
+who00790 = 20  # Criss-Cross
+whd00970 = 30  # Fractal Repeller
+whd00910 = 30  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x6926FE71  # MF/DF · mountain
+id = "c08120040"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 223, technique = 208, pressure = 182, physical = 184, intelligence = 192, agility = 189, freedom = 275 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Pinguim de outro mundo[C]\\nPoder de [CR]Pinguins 
 description.ja = "[CPASSIVE01]異世界のペンギン[C]\\nチーム全員の[CR]スペースペンギン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]异界企鹅[C]\\n全队[CR]太空企鹅[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]異界企鵝[C]\\n全隊[CR]太空企鵝[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120040"
+head = "_face/08_ORION/c08120040/c08120040.g4tx"
+hair = "#DDE3D7"
+face = "#AE8066"
+iris = "#000000"
+skin = "#AE8066"

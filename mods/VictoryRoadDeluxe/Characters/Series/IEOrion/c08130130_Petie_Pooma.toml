@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130130"  # Petie Pooma
-moves = [
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whd00410 = 20  # Flame Dance
+who00250 = 30  # Deceptor Dribble
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x1AC52B31  # MF/DF · forest
+id = "c08130130"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 119, control = 236, technique = 189, pressure = 140, physical = 215, intelligence = 162, agility = 151, freedom = 375 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Ciclone duplo[C]\\nPoder de [CR]Ciclone Duplo[C] [
 description.ja = "[CPASSIVE01]ダブルサイクロン[C]\\nチーム全員の[CR]ダブルサイクロン[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]双重旋风[C]\\n全队[CR]双重气旋[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]雙重旋風[C]\\n全隊[CR]雙倍氣旋[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130130"
+head = "_face/03_IE3/c03031550/c03031550.g4tx"
+hair = "#492B13"
+face = "#AE8066"
+iris = ""
+skin = "#AE8066"

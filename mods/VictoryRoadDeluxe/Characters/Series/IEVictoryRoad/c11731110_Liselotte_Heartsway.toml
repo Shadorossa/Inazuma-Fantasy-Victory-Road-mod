@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731110"  # Liselotte Heartsway
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0xADAFE047, level = 38 },                        # Dual Strike
-]
+id = "liselotte_heartsway"  # Liselotte Heartsway
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+who00010 = 20  # Clone Faker
+who00650 = 38  # Devil Ball
+whs00590 = 38  # Dual Strike
 
 [[edit.cards]]
-id = 0x1F248886  # MF/FW · forest
+id = "c11731110"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Coração de dragão[C]\\nCom um aliado de [CPASSI
 description.ja = "[CPASSIVE01]竜の心[C]\\n[CPASSIVE01]吹奏楽部[C]の味方がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]龙之心[C]\\n场上有[CPASSIVE01]管乐社[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]龍之心[C]\\n場上有[CPASSIVE01]管樂社[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731110"
+head = "_face/11_VICTORY/c11731110/c11731110.g4tx"
+hair = "#E86650"
+face = "#FEDACA"
+iris = "#487271"
+skin = "#FFDACA"

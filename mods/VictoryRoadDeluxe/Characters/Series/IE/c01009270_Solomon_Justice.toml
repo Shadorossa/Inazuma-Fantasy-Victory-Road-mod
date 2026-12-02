@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009270"  # Solomon Justice
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x6B1CF436, level = 17 },                        # Bewildered
-  { move = 0x142DBE2A, level = 26 },                        # Foul Offence
-  { move = 0xB5B7108F, level = 35 },                        # Shadow Stitch
-]
+id = "solomon_justice"  # Solomon Justice
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+who00140 = 17  # Bewildered
+who00210 = 26  # Foul Offence
+whd00090 = 35  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x1883F340  # MF/DF · forest
+id = "c01009270"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização paciente[C]\\nCom um colega da sua p
 description.ja = "[CPASSIVE01]忍耐のフィニッシュ[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]耐心终结[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]耐心終結[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009270"
+head = "_face/01_IE1/c01009270/c01009270.g4tx"
+hair = "#A74B1A"
+face = "#E7B070"
+iris = "#000000"
+skin = "#E7B070"

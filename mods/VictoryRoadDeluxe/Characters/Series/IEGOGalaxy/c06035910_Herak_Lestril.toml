@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035910"  # Herak Lestril
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0xCABBA212, level = 19 },                        # Menacing Glare
-  { move = 0x4A17EE80, level = 33 },                        # Hunter's Net
-  { move = 0x7FE98F60, level = 46 },                        # Ganymede Ray
-]
+id = "herak_lestril"  # Herak Lestril
+
+[edit.moves]
+whd00010 = 1  # The Wall
+who01150 = 19  # Menacing Glare
+whd00730 = 33  # Hunter's Net
+whs00700 = 46  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x8A5D40C1  # DF/MF · mountain
+id = "c06035910"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035910"
+head = "_face/06_GO3/c06035910/c06035910.g4tx"
+hair = "#D4E289"
+face = "#9EA1A8"
+iris = "#000000"
+skin = "#9EA1A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038960"  # Ernest Goodman
-moves = [
-  { move = 0x2296A01A, level = 19 },                        # Southern Cross
-  { move = 0x61FB16FD, level = 25 },                        # Divine Arrows
-  { move = 0x3A3634AD, level = 59 },                        # Excalibur
-  { move = 0xB576BB31, level = 75 },                        # The Earth
-]
+id = "ernest_goodman"  # Ernest Goodman
+
+[edit.moves]
+who00430 = 19  # Southern Cross
+whs00310 = 25  # Divine Arrows
+whs00970 = 59  # Excalibur
+whs00480 = 75  # The Earth
 
 [[edit.cards]]
-id = 0x654E217C  # MF/FW · wind
+id = "c03038960"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 242, technique = 247, pressure = 203, physical = 163, intelligence = 228, agility = 186, freedom = 293 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Dom da brisa[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]そよ風の天賦[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のテクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]微风之天赋[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]微風之天賦[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038960"
+head = "_face/03_IE3/c03038960/c03038960.g4tx"
+hair = "#354757"
+face = "#F1B67B"
+iris = "#437A70"
+skin = "#F1B67B"

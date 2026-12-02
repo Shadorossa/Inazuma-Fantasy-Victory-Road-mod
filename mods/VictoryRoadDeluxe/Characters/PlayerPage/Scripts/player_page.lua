@@ -18,10 +18,6 @@ local setting = VRFW.config
 local Stats = VRFW.character.stats
 local Id = VRFW.ids
 
--- The own stats of every card, read once at load: the first Luck of the ATRIBUTOS page then reads a kept table
--- instead of reading the whole character index inside a frame.
-if Stats.ready() then Stats.cards() end
-
 -- The framework's menu capture probe ([debug] capture_pause_probe), or nil when it is not running.
 local function probe()
   if type(VRFW.render) ~= "table" or type(VRFW.render.capture_pause) ~= "function" then return nil end
@@ -65,7 +61,9 @@ end
 
 --- The Luck of card `card` at `level`: his own stat on the stat curve, else the average of the seven shown stats.
 function P.Luck(card, level, ...)
-  local own = Stats.ready() and Stats.at(Id.unsigned(card), Stats.INDEX.luck, level) or nil
+  -- the framework's published tables, not a copy of every card kept in this script (6130 cards, 1.7 MB; a Luck call
+  -- took 19 ms in the owner log of 2026-12-01)
+  local own = Stats.published_at(Id.unsigned(card), Stats.INDEX.luck, level)
   if own ~= nil then return own end
   local values = {}
   for i = Stats.INDEX.kick, Stats.INDEX.agility do

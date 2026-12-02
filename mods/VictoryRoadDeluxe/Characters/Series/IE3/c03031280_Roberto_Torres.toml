@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031280"  # Roberto Torres
-moves = [
-  { move = 0x132416F6, level = 1 },                         # Dog Run
-  { move = 0xABA58912, level = 30 },                        # Ignited Steal
-  { move = 0x2B343D01, level = 31 },                        # Cyclone
-  { move = 0x52CEB5F6, level = 52 },                        # Iron Wall
-]
+id = "roberto_torres"  # Roberto Torres
+
+[edit.moves]
+who00610 = 1  # Dog Run
+whd00480 = 30  # Ignited Steal
+whd00070 = 31  # Cyclone
+whd00620 = 52  # Iron Wall
 
 [[edit.cards]]
-id = 0x8A90AC99  # MF/DF · wind
+id = "c03031280"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 220, technique = 219, pressure = 228, physical = 193, intelligence = 239, agility = 201, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Braços longos, equipe segura[C]\\nPoder de [CPASS
 description.ja = "[CPASSIVE01]長い腕、安心のチーム[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]长臂护队[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]長臂護隊[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031280"
+head = "_face/03_IE3/c03031280/c03031280.g4tx"
+hair = "#264462"
+face = "#EFA77E"
+iris = "#000000"
+skin = "#EFA77E"

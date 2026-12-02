@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026330"  # Pete Manter
-moves = [
-  { move = 0x19025F83, level = 12 },                        # Quick Draw
-  { move = 0x322F0C40, level = 28 },                        # Spider Web
-  { move = 0x70417B2E, level = 36 },                        # Deceptor Dribble
-  { move = 0xB5B7108F, level = 48 },                        # Shadow Stitch
-]
+id = "pete_manter"  # Pete Manter
+
+[edit.moves]
+whd00050 = 12  # Quick Draw
+whd00060 = 28  # Spider Web
+who00250 = 36  # Deceptor Dribble
+whd00090 = 48  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x6E6605D8  # MF/DF · mountain
+id = "c02026330"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ponte de sílex[C]\\nQuando um colega «Goleador»
 description.ja = "[CPASSIVE01]火打ち石の橋[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]燧石之桥[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]燧石之橋[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026330"
+head = "_face/02_IE2/c02026330/c02026330.g4tx"
+hair = "#5F7B6F"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807130"  # Robert Cottontail
-moves = [
-  { move = 0x5E7E4775, level = 13 },                        # Table-Turner
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "robert_cottontail"  # Robert Cottontail
+
+[edit.moves]
+whk00280 = 13  # Table-Turner
+whk00110 = 20  # Toughness Block
+whk01030 = 30  # Gyro-Blocker
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0xBE8F7DDD  # GK/FW · forest
+id = "c11807130"  # GK/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vento a favor[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]追い風[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]顺风[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]順風[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807130"
+head = "_face/11_VICTORY/c11807130/c11807130.g4tx"
+hair = "#9C646D"
+face = "#E4A77B"
+iris = ""
+skin = "#E4A77A"

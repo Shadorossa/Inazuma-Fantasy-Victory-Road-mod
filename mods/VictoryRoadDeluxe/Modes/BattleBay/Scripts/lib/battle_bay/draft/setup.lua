@@ -84,31 +84,20 @@ local CFG = {
   seed = tonumber(VRFW.config("campaign.seed", 0)) or 0,
 }
 
--- The Draft tile's declaration: { key, formation, level, members = { { slot, card } } }; nil, why when it does not fit.
-local function draft_decl(record)
-  if type(record.key) ~= "string" then
-    return nil, "the team has no key"
-  end
-  local formation = VRFW.ids.parse(record.formation, { hash_names = true })
-  if not formation then
+-- The Draft tile's team as built (VRFW.teams.members): { id, key, formation, level, members = { { slot, card } } }; nil,
+-- why when it does not fit.
+local function draft_decl(team)
+  if team.formation == 0 then
     return nil, "the team has no formation"
   end
-  if type(record.member) ~= "table" then
-    return nil, "the team has no member list"
+  if #team.members == 0 then
+    return nil, "the team has no members"
   end
   local members = {}
-  for _, m in ipairs(record.member) do
-    if type(m) ~= "table" or type(m.slot) ~= "number" then
-      return nil, "a member without slot"
-    end
-    local card = VRFW.ids.parse(m.card, { hash_names = true })
-    if not card then
-      return nil, "a member without card"
-    end
-    members[#members + 1] = { slot = floor(m.slot) % 256, card = card }
+  for _, m in ipairs(team.members) do
+    if m.card ~= 0 then members[#members + 1] = { slot = floor(m.slot) % 256, card = m.card } end
   end
-  local level = type(record.level) == "number" and math.max(0, floor(record.level)) or 0
-  return { key = record.key, formation = formation, level = level, members = members }
+  return { id = team.id, key = team.internal, formation = team.formation, level = math.max(0, team.level), members = members }
 end
 
 local function find_decl(id)
@@ -120,7 +109,7 @@ local function find_decl(id)
 end
 
 local DECL, DECL_ERR = find_decl(CFG.team)
-local TEAM = DECL and VRFW.crc32(DECL.key) or 0
+local TEAM = DECL and DECL.id or 0
 
 if DECL then
   info(string.format("team %s = %s (%s), %d members, formation %s, level %d", CFG.team, DECL.key, VRFW.ids.hex_text(TEAM),

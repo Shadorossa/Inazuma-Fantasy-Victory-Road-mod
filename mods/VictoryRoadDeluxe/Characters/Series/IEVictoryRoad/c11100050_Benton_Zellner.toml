@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100050"  # Benton Zellner
-moves = [
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0xC324C788, level = 20 },                        # Blast Mine
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "benton_zellner"  # Benton Zellner
+
+[edit.moves]
+whs01610 = 13  # Sonic Shot
+who00780 = 20  # Blast Mine
+whs01640 = 30  # Flying Fish
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x53CFD91D  # MF/GK · wind
+id = "c11100050"  # MF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 228, technique = 224, pressure = 205, physical = 213, intelligence = 217, agility = 188, freedom = 242 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Som do Chute de Longe[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]ロングシュートの響き[C]\\n[CPASSIVE01]伐天・陽花戸中[C]の味方のダッシュ時：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]远射之声[C]\\n[CPASSIVE01]伐天·阳花户中学[C]的队友冲刺时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]遠射之聲[C]\\n[CPASSIVE01]伐天·陽花戶中學[C]的隊友衝刺時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100050"
+head = "_face/11_VICTORY/c11100050/c11100050.g4tx"
+hair = "#72618D"
+face = "#E7B497"
+iris = "#FF0053"
+skin = "#E7B497"

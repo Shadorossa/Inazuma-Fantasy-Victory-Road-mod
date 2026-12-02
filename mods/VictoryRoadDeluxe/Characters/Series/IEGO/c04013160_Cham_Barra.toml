@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013160"  # Cham Barra
-moves = [
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x79E3E635, level = 18 },                        # Racing Flame
-  { move = 0x81FC5E34, level = 50 },                        # Driving Header
-  { move = 0xB9676390, level = 55 },                        # Particle Accelerator
-]
+id = "cham_barra"  # Cham Barra
+
+[edit.moves]
+who00700 = 12  # Grand Slam
+whd00610 = 18  # Racing Flame
+whs02460 = 50  # Driving Header
+whd01140 = 55  # Particle Accelerator
 
 [[edit.cards]]
-id = 0x033B9A2B  # DF/MF · fire
+id = "c04013160"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 207, technique = 224, pressure = 288, physical = 236, intelligence = 335, agility = 194, freedom = 259 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Matilha de Fogo[C]\\nFísico [CPASSIVE01]+3%[C] pa
 description.ja = "[CPASSIVE01]火の群れ[C]\\n火属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火之群[C]\\n所有火属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火之群[C]\\n所有火屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013160"
+head = "_face/04_GO1/c04013160/c04013160.g4tx"
+hair = "#9A595B"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

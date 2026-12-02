@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014270"  # Harriet Pynn
-moves = [
-  { move = 0x822B79EA, level = 8 },                         # Somersault Stamp
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0xDF2D9951, level = 38 },                        # Close Counter
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "harriet_pynn"  # Harriet Pynn
+
+[edit.moves]
+whk00810 = 8  # Somersault Stamp
+whk01020 = 30  # Negative Feedback
+whk00770 = 38  # Close Counter
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x85B12D8A  # GK/MF · wind
+id = "c04014270"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 219, technique = 235, pressure = 203, physical = 230, intelligence = 209, agility = 211, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos do Vento[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]風の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]风之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]風之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014270"
+head = "_face/04_GO1/c04014270/c04014270.g4tx"
+hair = "#473C7A"
+face = "#FFE1B3"
+iris = "#66C19E"
+skin = "#FFE1B3"

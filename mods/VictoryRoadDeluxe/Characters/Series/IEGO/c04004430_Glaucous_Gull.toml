@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004430"  # Glaucous Gull
-moves = [
-  { move = 0xF5638A87, level = 13 },                        # Elemental Destroyer
-  { move = 0x2354CA2D, level = 22 },                        # Wind God's Dance
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-  { move = 0x25276CB9, level = 58 },                        # Solar Surprise
-]
+id = "glaucous_gull"  # Glaucous Gull
+
+[edit.moves]
+whs01720 = 13  # Elemental Destroyer
+who00530 = 22  # Wind God's Dance
+whs01710 = 38  # Snowstorm Leopard
+whd00870 = 58  # Solar Surprise
 
 [[edit.cards]]
-id = 0xD830BD8C  # FW/MF · wind
+id = "c04004430"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 250, technique = 213, pressure = 169, physical = 198, intelligence = 184, agility = 161, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vento antigo[C]\\nAo fazer um sprint:\\nvelocidade
 description.ja = "[CPASSIVE01]古き風[C]\\nダッシュ時：移動速度[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旧日之风[C]\\n冲刺时：移动速度[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]舊日之風[C]\\n衝刺時：移動速度[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004430"
+head = "_face/04_GO1/c04004430/c04004430.g4tx"
+hair = "#584B69"
+face = "#C77454"
+iris = "#618C92"
+skin = "#C77454"

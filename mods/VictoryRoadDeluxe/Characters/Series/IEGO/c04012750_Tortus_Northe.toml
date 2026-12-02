@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012750"  # Tortus Northe
-moves = [
-  { move = 0x2E7B2B84, level = 4 },                         # Thief's Eye
-  { move = 0x0E0A3F7A, level = 51 },                        # Spatial Portal
-  { move = 0xF626F557, level = 53 },                        # Electric Impedance
-  { move = 0xEC78BBC6, level = 72 },                        # Black Ash
-]
+id = "tortus_northe"  # Tortus Northe
+
+[edit.moves]
+whd00770 = 4  # Thief's Eye
+whd00840 = 51  # Spatial Portal
+whd01130 = 53  # Electric Impedance
+whs01730 = 72  # Black Ash
 
 [[edit.cards]]
-id = 0x9427D23F  # MF/DF · forest
+id = "c04012750"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 200, technique = 296, pressure = 217, physical = 185, intelligence = 213, agility = 189, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012750"
+head = "_face/04_GO1/c04012750/c04012750.g4tx"
+hair = "#5D585A"
+face = "#BA8D6C"
+iris = "#70AB78"
+skin = "#BA8D6C"

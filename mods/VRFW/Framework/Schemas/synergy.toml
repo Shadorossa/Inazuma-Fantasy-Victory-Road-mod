@@ -1,0 +1,96 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the reworked synergies (type VRFW.Synergy, schema 1): every key the framework's run time reads, for
+# vrfw check and the ModManager forms.
+schema = 1
+
+[[add]]
+label = "Synergies"
+label_es = "Sinergias"
+doc = "Pools of players picked by criteria over the game's data, and the synergies that need members of those pools."
+doc_es = "Grupos de jugadores elegidos por criterios sobre los datos del juego, y las sinergias que necesitan miembros de esos grupos."
+id = "VRFW.Synergy"
+version = 1
+
+# How this format changes the game's synergy (the editor's model).
+[add.model]
+extends = "game.synergy"
+record = "Synergy"  # the entry that reworks one game synergy
+record_key = "key"  # its key naming the game synergy
+group = "SynergyPool"  # The entry the slots draw their players from.
+replaces = ["conditions"]  # the game's condition characters (SYNERGY_FLAG_EXEC_COND)
+keeps = ["name", "kind", "icon", "effects"]  # what stays the game's
+panel_rows = 6
+one_per_synergy = true
+
+[add.entry.SynergyPool]
+provides = ["pool", "synergy_pool"]
+doc = "a pool of players: criteria over the game's data (all given criteria must hold; at least one)"
+teams = { type = "ids", ref = "team", doc = "belong team ids (chara_base team_1..team_3: any of the three); the order is the panel's crest order" }
+series = { type = "strings", ref = "series", doc = "source series: names of the series registry (the chara_base in_<name> columns) or aliases of [defaults.series_names]" }
+role = { type = "string", values = ["manager", "coach"], doc = "a staff card: the character has a manager / coach card" }
+gender = { type = "string", values = ["male", "female"], doc = "chara_base gender" }
+charas = { type = "ids", ref = "character", doc = "characters always in the pool (chara_base keys)" }
+exclude = { type = "ids", ref = "character", doc = "characters never in the pool (with any_version, every version of them)" }
+exclude_cards = { type = "ids", ref = "character", doc = "cards never in the pool; never their other versions (a card that must not count although his person does)" }
+captains_of = { type = "ids", ref = "team", doc = "belong team ids: the captains of the game's teams (team_config captain column) named like those belong teams join the pool" }
+captains_of_teams = { type = "strings", ref = "team", doc = "game team keys (team_config): the captains of those teams join the pool" }
+all_captains = { type = "bool", default = false, doc = "the captain of every game team (team_config captain column) joins the pool" }
+rosters = { type = "strings", doc = "game team keys (team_config): every member of those teams joins the pool (the squad a team really plays with, when its players' belong teams are other clubs)" }
+captain_overrides = { type = "records", doc = "a game team's captain replaced by the declared character (the data's captain is wrong or not wanted)", fields = { team = { type = "string", required = true, doc = "game team key (team_config)" }, captain = { type = "string", ref = "character", required = true, doc = "the captain" } } }
+crests = { type = "records", doc = "exactly these crests in an empty row: a belong team's emblem of an era, or a game team's own emblem", fields = { team = { type = "string", ref = "team", doc = "belong team" }, era = { type = "string", values = ["ie", "go", "ares", "vr"], doc = "which era's emblem" }, game_team = { type = "string", doc = "game team key (team_config): its emblem" }, emblem = { type = "string", doc = "the emblem's item key (0x…)" } } }
+crest_eras = { type = "bool", default = false, doc = "a team pool's empty row shows the crests of every era of its teams (a pool of one era's series shows that era's crest)" }
+show_candidates = { type = "bool", default = false, doc = "an empty row of this pool draws its players as minifaces (first 8 persons), without team crests (pools of at most 8 persons do it anyway)" }
+hint = { type = "string", ref = "text_key", doc = "text key of an empty slot of this pool; {team} = the name of the pool's first team" }
+
+[add.entry.SynergyPool.id]
+type = "name"
+required = true
+doc = "the pool's name (a-z 0-9 _), key <mod>.<name>"
+v1_key = "name"
+
+[add.entry.Synergy]
+doc = "a game synergy whose condition characters are replaced by a nexus and slots filled from pools"
+key = { type = "string", required = true, ref = "synergy", doc = "the game synergy's key (sp04003, sf02002…)" }
+shop_lock = { type = "string", item = "key", doc = "the [[VRFW.Shop.RowLock]] (<mod>.<id>) the shop rows of this synergy's item wait for (docs/framework/shop-locks.md); none = its rows wait for nothing" }
+same_person = { type = "any", doc = "groups of characters that are one person for distinct = \"person\" ([[\"c05020110\", \"c11600020\"]]; docs/framework/synergy.md)" }
+nexus = { type = "ids", ref = "character", person = true, doc = "one of these characters must be in the team (versions of one person); empty = no nexus" }
+pool = { type = "string", ref = "pool", doc = "one pool for every slot (with count); a pool of this mod, or <mod>.<name>" }
+count = { type = "int", min = 1, max = 6, doc = "slots filled from pool (with pool); nexus + count ≤ 6" }
+slots = { type = "strings", ref = "pool", doc = "one pool per slot (replaces pool + count); each slot filled by a different person" }
+rule = { type = "string", default = "min", values = ["min", "exact"], doc = "min: at least count players; exact: exactly count (slots need min)" }
+distinct = { type = "string", default = "person", values = ["person", "character"], doc = "person: two versions of one person count once" }
+skip_nexus_team = { type = "bool", default = false, doc = "with slots and a nexus: the slots whose pool names a belong team of the nexus are not in play" }
+nexus_pool = { type = "string", ref = "pool", doc = "the nexus = the members of this pool (instead of the `nexus` character list)" }
+need = { type = "int", min = 1, doc = "with slots: how many of the slots must be filled (each by a different person of a different pool); default all" }
+slot_members = { type = "bool", default = false, doc = "with slots: each slot row shows its team's crest and players (every slot pool needs teams)" }
+hint = { type = "string", ref = "text_key", doc = "text key of an empty slot (when its pool has no hint)" }
+placeholder = { type = "string", ref = "character", doc = "the character an empty slot's row is drawn with (default: a pool character not in the team)" }
+
+[add.entry.SynergyRules]
+doc = "rules for every synergy of the game and of the mods"
+doc_es = "reglas para todas las sinergias del juego y de los mods"
+any_version = { type = "bool", default = false, doc = "a character a synergy names (a game synergy's condition, a nexus, a pool's charas / exclude) is met by any version of him: every character with his name in ja and en (VRFW.persons)" }
+own_person = { type = "ids", ref = "character", doc = "cards that are no version of the others with their name (VRFW.persons): the game data names two persons alike" }
+same_person = { type = "any", doc = "groups of characters that are one person everywhere (VRFW.persons), applied after own_person: [[\"c03030040\", \"c07100010\"]]" }
+equip = { type = "string", values = ["distinct_category"], doc = "distinct_category: a team's synergy slots take synergies of any category, never two of one category (an older save's later slot that breaks it stays equipped and inactive; docs/framework/synergy.md §10)" }
+
+[add.entry.SynergyCategory]
+provides = ["synergy_category"]
+doc = "a synergy category: its name, colour and icon plates, and the synergies (item keys) in it; a synergy is in one category at most"
+doc_es = "una categoría de sinergias: su nombre, color y placas de icono, y las sinergias (claves de objeto) que contiene; una sinergia está como mucho en una categoría"
+extends = { type = "string", ref = "synergy_category", doc = "adds `synergies` to a category another mod declares (<mod>.<id>); only extends and synergies are allowed then" }
+order = { type = "int", default = 0, doc = "the category's place in the synergy list (lower first)" }
+name = { type = "string", ref = "text_key", doc = "text key of the category's name" }
+description = { type = "string", ref = "text_key", doc = "text key of the category's one-line description" }
+colour = { type = "string", doc = "the category's colour, \"#RRGGBB\"" }
+sheet = { type = "string", doc = "the sprite sheet of the plates (a game atlas path, \"#/menu/....g4tx\"; a mod's sprites reach it through a VRFW.Game.SpriteRedirect)" }
+plate = { type = "string", doc = "sprite name of the icon plate drawn in place of the flag / tower frame" }
+plate_active = { type = "string", doc = "sprite name of the active overlay drawn over the plate (default plate)" }
+plate_off = { type = "string", doc = "sprite name of the greyed plate: a list row the rule refuses for the slot (default plate)" }
+tab_icon = { type = "string", doc = "sprite name of the category's tab in the synergy screen's tab bar, from `sheet` (144 x 96, the retail list tab icon size), shown on the focused tab; without it the tab shows the game's synergy flag" }
+tab_icon_off = { type = "string", doc = "sprite name of the tab when it is not focused (default: tab_icon + \"_off\" when tab_icon is given)" }
+synergies = { type = "strings", ref = "synergy", doc = "the synergies in the category (item keys: sf02001, sp04003…); an empty list is valid" }
+
+[add.entry.SynergyCategory.id]
+type = "name"
+doc = "the category's name (a-z 0-9 _), key <mod>.<id>; required unless extends"

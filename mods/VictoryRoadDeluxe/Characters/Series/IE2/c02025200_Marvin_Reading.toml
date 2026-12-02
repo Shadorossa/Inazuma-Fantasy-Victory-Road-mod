@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025200"  # Marvin Reading
-moves = [
-  { move = 0x5C38F92C, level = 18 },                        # Mistral
-  { move = 0xF08DB620, level = 27 },                        # Whirlwind
-  { move = 0xD9E65BBA, level = 39 },                        # Aurora Curtain
-  { move = 0xDCA94D3F, level = 42 },                        # Flash Upper
-]
+id = "marvin_reading"  # Marvin Reading
+
+[edit.moves]
+whk00180 = 18  # Mistral
+whk00140 = 27  # Whirlwind
+whk00270 = 39  # Aurora Curtain
+whk00570 = 42  # Flash Upper
 
 [[edit.cards]]
-id = 0x563C93C2  # GK/MF · fire
+id = "c02025200"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 212, technique = 190, pressure = 134, physical = 211, intelligence = 142, agility = 174, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rede ardente[C]\\nPor cada colega de Fogo em campo
 description.ja = "[CPASSIVE01]燃えるネット[C]\\nピッチ上の火属性の味方1人につき：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热之网[C]\\n场上每有1名火属性的队友：[CPASSIVE01]击球[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱之網[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025200"
+head = "_face/02_IE2/c02025200/c02025200.g4tx"
+hair = "#5F7B6F"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012840"  # Anthea Tussore
-moves = [
-  { move = 0x900C8E0A, level = 4 },                         # Maestro's Call
-  { move = 0xD3A09353, level = 12 },                        # Hoopsie-Daisy
-  { move = 0xAAD10DF7, level = 25 },                        # Mermaid Smash
-  { move = 0x6DD736DD, level = 37 },                        # Ribbon Shower
-]
+id = "anthea_tussore"  # Anthea Tussore
+
+[edit.moves]
+whd01270 = 4  # Maestro's Call
+who01140 = 12  # Hoopsie-Daisy
+whs02450 = 25  # Mermaid Smash
+who00440 = 37  # Ribbon Shower
 
 [[edit.cards]]
-id = 0x8660A443  # MF/DF · wind
+id = "c04012840"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 263, technique = 198, pressure = 198, physical = 147, intelligence = 246, agility = 170, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Antecipação[C]\\nPor cada adversário «Ilusioni
 description.ja = "[CPASSIVE01]先読み[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]预判[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]預判[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012840"
+head = "_face/04_GO1/c04012840/c04012840.g4tx"
+hair = "#F0E79A"
+face = "#FFE1B1"
+iris = "#82494F"
+skin = "#FFE1B1"

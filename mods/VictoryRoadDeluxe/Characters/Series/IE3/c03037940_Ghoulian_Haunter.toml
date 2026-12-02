@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037940"  # Ghoulian Haunter
-moves = [
-  { move = 0x70417B2E, level = 8 },                         # Deceptor Dribble
-  { move = 0x520F1E48, level = 11 },                        # Psycho Shot
-  { move = 0x28B0E96F, level = 33 },                        # Heavy Mettle
-  { move = 0x121A2FFE, level = 38 },                        # Mirage Shot
-]
+id = "ghoulian_haunter"  # Ghoulian Haunter
+
+[edit.moves]
+who00250 = 8  # Deceptor Dribble
+whs00230 = 11  # Psycho Shot
+whd00270 = 33  # Heavy Mettle
+whs01190 = 38  # Mirage Shot
 
 [[edit.cards]]
-id = 0x0F1B53A8  # FW/MF · wind
+id = "c03037940"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 252, technique = 213, pressure = 182, physical = 182, intelligence = 181, agility = 177, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fintas do vento[C]\\nCom um colega avançado em ca
 description.ja = "[CPASSIVE01]風のフェイント[C]\\nFWの味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]风之假动作[C]\\n场上有前锋的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]風之假動作[C]\\n場上有前鋒的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037940"
+head = "_face/03_IE3/c03037940/c03037940.g4tx"
+hair = "#413C3A"
+face = "#D7E7ED"
+iris = "#111A1D"
+skin = "#DAC6A8"

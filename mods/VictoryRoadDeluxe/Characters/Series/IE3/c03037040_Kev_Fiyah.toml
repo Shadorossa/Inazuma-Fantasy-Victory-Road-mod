@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037040"  # Kev Fiyah
-moves = [
-  { move = 0x6B1CF436, level = 11 },                        # Bewildered
-  { move = 0xAA67E325, level = 24 },                        # Desert Blast
-  { move = 0x4F58F805, level = 35 },                        # Coil Turn
-  { move = 0xB13A6C3D, level = 42 },                        # Zigzag Flame
-]
+id = "kev_fiyah"  # Kev Fiyah
+
+[edit.moves]
+who00140 = 11  # Bewildered
+whd00580 = 24  # Desert Blast
+whd00030 = 35  # Coil Turn
+whd00690 = 42  # Zigzag Flame
 
 [[edit.cards]]
-id = 0x00CA6827  # DF/MF · wind
+id = "c03037040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Bastião do vento[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]風の砦[C]\\n風属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之堡垒[C]\\n所有风属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之堡壘[C]\\n所有風屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037040"
+head = "_face/03_IE3/c03037040/c03037040.g4tx"
+hair = "#CEC0A4"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

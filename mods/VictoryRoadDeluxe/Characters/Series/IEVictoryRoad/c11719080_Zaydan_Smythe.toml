@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719080"  # Zaydan Smythe
-moves = [
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "zaydan_smythe"  # Zaydan Smythe
+
+[edit.moves]
+whd00620 = 20  # Iron Wall
+who01020 = 30  # Black Tide Ride
+whd00170 = 30  # Bamboo Pattern
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x70502277  # DF/MF · mountain
+id = "c11719080"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho Final[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後の閂[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]终局门闩[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]終局門閂[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719080"
+head = "_face/11_VICTORY/c11719080/c11719080.g4tx"
+hair = "#B88FB7"
+face = "#F2C5A6"
+iris = "#333544"
+skin = "#F2C5A6"

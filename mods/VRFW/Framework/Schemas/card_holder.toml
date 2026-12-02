@@ -1,0 +1,25 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.CardHolder]]: a mod's store that holds owned players (team templates, docks, team
+# slots), so no framework service takes a copy it holds (docs/framework/card-box.md §2c); an unknown key, wrong type or
+# out-of-range value drops that declaration with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.CardHolder"
+version = 1
+kind_folder = "Characters/Bank/CardHolders"
+label = "Player holder"
+label_es = "Almacén de jugadores"
+doc = "A mod's store that keeps owned players in its teams (templates, docks, team slots): the copies it holds are never released as loose duplicates."
+doc_es = "Almacén de un mod que guarda jugadores propios en sus equipos (plantillas, docks, huecos de equipo): las copias que guarda nunca se liberan como duplicadas sueltas."
+
+[add.entry.Holder]
+doc = "VRFW.call_export(\"VRFW\", \"CardHolders.Held\") calls the mod's exported function `held` for the active save slot and joins every answer"
+held = { type = "string", required = true, doc = "the name of the function in the mod's [exports] functions (called as <prefix>.<name>()): answers a list of card id texts (docs/framework/card-id.md), or nil and why when its store is not readable (then nothing is released)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.Holder.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004450"  # Alfonse Way
-moves = [
-  { move = 0xB3BD79DA, level = 16 },                        # Patriot Shot
-  { move = 0x41F3CDC2, level = 18 },                        # Scorching Tackle
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0xB5B7108F, level = 36 },                        # Shadow Stitch
-]
+id = "alfonse_way"  # Alfonse Way
+
+[edit.moves]
+whs00180 = 16  # Patriot Shot
+who00070 = 18  # Scorching Tackle
+whd00210 = 22  # Blade Attack
+whd00090 = 36  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xDC5235AD  # MF/DF · mountain
+id = "c01004450"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 232, technique = 186, pressure = 203, physical = 166, intelligence = 173, agility = 153, freedom = 397 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reação cabeça-dura[C]\\nSe estiver a perder:\\n
 description.ja = "[CPASSIVE01]強情な反応[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]倔强反应[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]倔強反應[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004450"
+head = "_face/01_IE1/c01004450/c01004450.g4tx"
+hair = "#9C7E73"
+face = "#C3995F"
+iris = "#775F3E"
+skin = "#C3995F"

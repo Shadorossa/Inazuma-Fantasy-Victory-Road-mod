@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120010"  # Betelgeuse
-moves = [
-  { move = 0x627FC293, level = 13 },                        # Meteor Attack
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x8C990270, level = 38 },                        # Gunshot
-]
+id = "betelgeuse"  # Betelgeuse
+
+[edit.moves]
+whs00110 = 13  # Meteor Attack
+who00790 = 20  # Criss-Cross
+whd00230 = 30  # Shooting Star
+whs01170 = 38  # Gunshot
 
 [[edit.cards]]
-id = 0x14510A34  # FW/GK · fire
+id = "c08120010"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 344, control = 217, technique = 192, pressure = 194, physical = 171, intelligence = 181, agility = 184, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Supergigante vermelha[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]赤色超巨星[C]\\n[CPASSIVE01]シャドウ・オブ・オリオン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]红超巨星[C]\\n[CPASSIVE01]俄里翁之影[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]紅超巨星[C]\\n[CPASSIVE01]獵戶座之影[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120010"
+head = "_face/08_ORION/c08120010/c08120010.g4tx"
+hair = "#38363B"
+face = "#FDD8BE"
+iris = "#2BBBB1"
+skin = "#FDD8BE"

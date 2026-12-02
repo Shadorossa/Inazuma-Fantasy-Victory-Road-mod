@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021810"  # Vee Wai
 moves = [
-  { move = 0x35462500, level = 10 },                        # Crescent Cross
-  { move = 0xFD9FAF08, level = 18 },                        # Twist 'n' Clout
-  { move = 0x5AF33BC7, level = 39 },                        # God Hand
-  { move = 0xE6C22010, level = 53 },                        # Claw de Force
+  { move = "whk01110", level = 10 },                        # Crescent Cross
+  { move = "whk01190", level = 18 },                        # Twist 'n' Clout
+  { move = "whk00480", level = 39 },                        # God Hand
+  { move = "whk01280", level = 53 },                        # Claw de Force
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0ABB2633, level = 20 },                        # wkk00723
+  { move = "wkk00723", level = 20 },                        # wkk00723
 ]
 
 [[edit.cards]]
-id = 0x08758E8C  # GK/MF · forest
+id = "c05021810"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 215, technique = 196, pressure = 262, physical = 176, intelligence = 252, agility = 240, freedom = 375 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Cruz da meia-lua[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]三日月の十字[C]\\nピッチ上の[CPASSIVE01]パーフェクト・カスケイド[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]新月十字[C]\\n场上每有1名[CPASSIVE01]完美病毒[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]新月十字[C]\\n場上每有1名[CPASSIVE01]完美病毒[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021810"
+head = "_face/05_GO2/c05021810/c05021810.g4tx"
+hair = "#9B8587"
+face = "#F7E6CC"
+iris = "#B61632"
+skin = "#F7E6CC"

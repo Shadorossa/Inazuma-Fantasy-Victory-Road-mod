@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060510"  # Anita Navarro
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0x50E88A33, level = 20 },                        # Fist Beam
-  { move = 0xE9968761, level = 30 },                        # Rocket Kobushi
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "anita_navarro"  # Anita Navarro
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whk01050 = 20  # Fist Beam
+whk00150 = 30  # Rocket Kobushi
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0x7574F8F7  # GK/MF · fire
+id = "c11060510"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Guardiã do Leste[C]\\nQuando um colega guarda-red
 description.ja = "[CPASSIVE01]東の守護者[C]\\nGKの味方のセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]东方守护者[C]\\n门将的队友扑救成功时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]東方守護者[C]\\n門將的隊友撲救成功時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060510"
+head = "_face/11_VICTORY/c11060510/c11060510.g4tx"
+hair = "#AE3E18"
+face = "#F1B787"
+iris = "#4F2F1A"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006160"  # Fred Makepeace
-moves = [
-  { move = 0x19025F83, level = 10 },                        # Quick Draw
-  { move = 0x039DBAAC, level = 21 },                        # Land of Ice
-  { move = 0x1FC99D68, level = 41 },                        # Snow Angel
-  { move = 0x50880BAF, level = 56 },                        # Frozen Steal
-]
+id = "fred_makepeace"  # Fred Makepeace
+
+[edit.moves]
+whd00050 = 10  # Quick Draw
+whd00240 = 21  # Land of Ice
+whd00550 = 41  # Snow Angel
+whd00520 = 56  # Frozen Steal
 
 [[edit.cards]]
-id = 0x5BBD6C0E  # DF/MF · forest
+id = "c01006160"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça teimosa[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]意地っ張りな鎧[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]倔强铠甲[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]倔強鎧甲[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006160"
+head = "_face/01_IE1/c01006160/c01006160.g4tx"
+hair = "#9D7F74"
+face = "#E7AF72"
+iris = "#56A06B"
+skin = "#E7B06F"

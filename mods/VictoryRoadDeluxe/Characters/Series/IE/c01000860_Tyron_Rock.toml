@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000860"  # Tyron Rock
-moves = [
-  { move = 0x142DBE2A, level = 1 },                         # Foul Offence
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0xB3BD79DA, level = 1 },                         # Patriot Shot
-  { move = 0x01DB04F5, level = 27 },                        # Defence Scan
-]
+
+[edit.moves]
+who00210 = 1  # Foul Offence
+who00350 = 1  # Foul Offence 2
+whs00180 = 1  # Patriot Shot
+whd00140 = 27  # Defence Scan
 
 [[edit.cards]]
-id = 0x7107085D  # MF/FW · fire
+id = "c01000860"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 288, technique = 311, pressure = 151, physical = 142, intelligence = 227, agility = 132, freedom = 325 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Míssil guiado[C]\\nPoder de [CR]Chute Patriota[C]
 description.ja = "[CPASSIVE01]誘導ミサイル[C]\\nチーム全員の[CR]パトリオットシュート[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]制导导弹[C]\\n全队[CR]爱国者飞弹射门[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]制導飛彈[C]\\n全隊[CR]愛國者飛彈射門[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000860"
+head = "_face/01_IE1/c01000860/c01000860.g4tx"
+hair = "#747239"
+face = "#FEDAB8"
+iris = "#425D4F"
+skin = "#FEDAB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035450"  # Sambas Soya
-moves = [
-  { move = 0x8B90AAAC, level = 1 },                         # Fortissimo
-  { move = 0xF88DC090, level = 19 },                        # Z Slash
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-  { move = 0xD4222DDC, level = 45 },                        # Kabuki Break
-]
+id = "sambas_soya"  # Sambas Soya
+
+[edit.moves]
+whs01570 = 1  # Fortissimo
+who01170 = 19  # Z Slash
+whd01310 = 38  # Waterfall
+whs02600 = 45  # Kabuki Break
 
 [[edit.cards]]
-id = 0xE6E91696  # FW/MF · forest
+id = "c06035450"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 269, technique = 223, pressure = 227, physical = 193, intelligence = 250, agility = 201, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última bala[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]最後の弾丸[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后一颗子弹[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後一顆子彈[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035450"
+head = "_face/06_GO3/c06035450/c06035450.g4tx"
+hair = "#34393D"
+face = "#B7DCE5"
+iris = "#16D371"
+skin = "#B7DCE5"

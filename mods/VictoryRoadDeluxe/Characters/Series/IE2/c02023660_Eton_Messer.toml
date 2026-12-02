@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023660"  # Eton Messer
-moves = [
-  { move = 0x1ECA5CE1, level = 1 },                         # Wrath Shot
-  { move = 0x1A472053, level = 1 },                         # Double Wrath Shot
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x5B6C28ED, level = 42 },                        # Invisible Fake
-]
+id = "eton_messer"  # Eton Messer
+
+[edit.moves]
+whs00040 = 1  # Wrath Shot
+whs00640 = 1  # Double Wrath Shot
+whd00140 = 1  # Defence Scan
+who00260 = 42  # Invisible Fake
 
 [[edit.cards]]
-id = 0x2204C344  # MF/DF · forest
+id = "c02023660"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cem toques para todos[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]みんなに百のタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]百次触球献全队[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]百次觸球獻全隊[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023660"
+head = "_face/02_IE2/c02023660/c02023660.g4tx"
+hair = "#DAC6A8"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

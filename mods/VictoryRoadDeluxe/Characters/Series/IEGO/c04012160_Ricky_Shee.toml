@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012160"  # Ricky Shee
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x79E3E635, level = 7 },                         # Racing Flame
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0x05567847, level = 32 },                        # Runaway Train
-]
+id = "ricky_shee"  # Ricky Shee
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+whd00610 = 7  # Racing Flame
+whd00620 = 30  # Iron Wall
+whd00740 = 32  # Runaway Train
 
 [[edit.cards]]
-id = 0xBB87FD4E  # DF/MF · wind
+id = "c04012160"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 200, technique = 207, pressure = 211, physical = 209, intelligence = 224, agility = 215, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012160"
+head = "_face/04_GO1/c04012160/c04012160.g4tx"
+hair = "#3B4D43"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

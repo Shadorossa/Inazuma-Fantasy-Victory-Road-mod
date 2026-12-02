@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130070"  # Jazzmine Skylark
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x2B343D01, level = 20 },                        # Cyclone
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "jazzmine_skylark"  # Jazzmine Skylark
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whd00070 = 20  # Cyclone
+who00750 = 30  # Frosticle
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x2659C14F  # DF/MF · wind
+id = "c11130070"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 193, technique = 184, pressure = 201, physical = 271, intelligence = 238, agility = 194, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dança entre as Chamas[C]\\nQuando um colega de Fo
 description.ja = "[CPASSIVE01]炎の中の舞[C]\\n火属性の味方がボール保持中：移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]烈焰之舞[C]\\n火属性的队友持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]烈焰之舞[C]\\n火屬性的隊友持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130070"
+head = "_face/11_VICTORY/c11130070/c11130070.g4tx"
+hair = "#FEFBAE"
+face = "#FFDCC9"
+iris = "#554B66"
+skin = "#FFDCC9"

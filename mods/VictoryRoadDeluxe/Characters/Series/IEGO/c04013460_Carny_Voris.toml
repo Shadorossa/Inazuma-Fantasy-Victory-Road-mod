@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013460"  # Carny Voris
-moves = [
-  { move = 0x8917BF4B, level = 21 },                        # Willy-Willy
-  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
-  { move = 0x05567847, level = 39 },                        # Runaway Train
-  { move = 0xECB91078, level = 47 },                        # Volcanic Flight
-]
+id = "carny_voris"  # Carny Voris
+
+[edit.moves]
+whd01260 = 21  # Willy-Willy
+whd00800 = 35  # Killer Whale
+whd00740 = 39  # Runaway Train
+whd01320 = 47  # Volcanic Flight
 
 [[edit.cards]]
-id = 0x05F058C0  # DF/MF · mountain
+id = "c04013460"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha de Montanha[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]山の群れ[C]\\n山属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之群[C]\\n所有山属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之群[C]\\n所有山屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013460"
+head = "_face/04_GO1/c04013460/c04013460.g4tx"
+hair = "#F7E5CB"
+face = "#AC8864"
+iris = "#CDB8A8"
+skin = "#AC8864"

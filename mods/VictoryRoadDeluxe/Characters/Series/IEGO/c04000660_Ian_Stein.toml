@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000660"  # Ian Stein
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "ian_stein"  # Ian Stein
+
+[edit.moves]
+who00710 = 1  # Future Eye
+whd00770 = 13  # Thief's Eye
+whd00730 = 30  # Hunter's Net
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0x29A10AF0  # MF/DF · forest
+id = "c04000660"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 255, technique = 288, pressure = 176, physical = 174, intelligence = 184, agility = 147, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Primeira lição[C]\\nTécnica [CPASSIVE01]+3%[C] 
 description.ja = "[CPASSIVE01]最初の授業[C]\\n[CPASSIVE01]栄都学園[C]の味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]第一课[C]\\n所有[CPASSIVE01]荣都[C]的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]第一課[C]\\n所有[CPASSIVE01]榮都[C]的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000660"
+head = "_face/04_GO1/c04000660/c04000660.g4tx"
+hair = "#4A5A7E"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 2B853FD4 げんえいグローブ, GO/Chrono Stone/Galaxy
+id = "mirage_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9381446"
+icon_png = "eq_mi9381446_Mirage_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Espejismo"
+name.en = "Mirage gloves"
+name.fr = "Gants Mirages"
+name.de = "Mirage-Handschuhe"
+name.it = "Guanti Miraggio"
+name.pt = "Luvas do Instituto Genei"
+name.ja = "げんえいグローブ"
+name.zh_hans = "幻影手套"
+name.zh_hant = "幻影手套"
+description.es = "Con los guantes del Espejismo no te hará\nfalta guardarte ningún as en la manga."
+description.en = "You won't need to keep any tricks up\nyour sleeve with Mirage's gloves."
+description.fr = "Pas besoin de prendre de gants quand on\ndispose de ceux du collège des Mirages."
+description.de = "Mit den Handschuhen der Mirage\nwird jeder Fang zum Kunstgriff!"
+description.it = "Guanti della squadra dell'Istituto Mirag-\ngio, la loro affidabilità è reale."
+description.pt = "Com as luvas do Mirage não precisas\nde guardar truques na manga."
+description.ja = "幻影学園のグローブなら、\n切り札を隠す必要はない。"
+description.zh_hans = "有了幻影学园的手套，\n就不必再藏什么绝招。"
+description.zh_hant = "有了幻影學園的手套，\n就不必再藏什麼絕招。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0.5714
+pressure = 0
+physical = -0.1429
+intelligence = 0
+agility = 0.2857
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.mirage_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.mirage_gloves"
+price = 1
+currency = "tk_bb000001"

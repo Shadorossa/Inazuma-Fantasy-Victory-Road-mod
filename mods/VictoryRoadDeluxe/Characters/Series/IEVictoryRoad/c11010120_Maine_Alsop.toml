@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010120"  # Maine Alsop
-moves = [
-  { move = 0x22681F66, level = 13 },                        # Solution Boost
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0x2E7B2B84, level = 30 },                        # Thief's Eye
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+
+[edit.moves]
+whs10140 = 13  # Solution Boost
+who00730 = 20  # Hey Presto
+whd00770 = 30  # Thief's Eye
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0xEB70DFF8  # MF/DF · mountain
+id = "c11010120"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cabeça Fria na Volta ao Jogo[C]\\nControlo [CPASS
 description.ja = "[CPASSIVE01]試合再開の冷静な頭[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]重返赛场的冷静头脑[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]重返賽場的冷靜頭腦[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010120"
+head = "_face/11_VICTORY/c11010120/c11010120.g4tx"
+hair = "#2B2B2D"
+face = "#FECBB8"
+iris = "#3AB0BE"
+skin = "#FECBB8"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027090"  # Achilles Chinner
-moves = [
-  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
-  { move = 0x44E1A25A, level = 24 },                        # Pressure Punch
-  { move = 0xC0FD6AFB, level = 38 },                        # Fireball Head
-  { move = 0xDCA94D3F, level = 38 },                        # Flash Upper
-]
+id = "achilles_chinner"  # Achilles Chinner
 VRFW.MoveGrades = [
   { Move = 0x8DFA4265, Grade = 2 },                         # Toughness Block
 ]
 
+[edit.moves]
+whk00110 = 14  # Toughness Block
+whk00090 = 24  # Pressure Punch
+whk00260 = 38  # Fireball Head
+whk00570 = 38  # Flash Upper
+
 [[edit.cards]]
-id = 0x2E73346E  # GK/DF · mountain
+id = "c02027090"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Fecho do banco[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]ベンチの締め[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的收尾[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的收尾[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027090"
+head = "_face/02_IE2/c02027090/c02027090.g4tx"
+hair = "#4C7674"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

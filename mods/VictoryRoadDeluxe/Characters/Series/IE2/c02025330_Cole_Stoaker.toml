@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025330"  # Cole Stoaker
-moves = [
-  { move = 0xC636A810, level = 8 },                         # Combustion Catch
-  { move = 0xE9968761, level = 15 },                        # Rocket Kobushi
-  { move = 0xC2BBD4A2, level = 15 },                        # Wild Claw
-  { move = 0x9765A74A, level = 50 },                        # Beast Fang
-]
+id = "cole_stoaker"  # Cole Stoaker
+
+[edit.moves]
+whk00760 = 8  # Combustion Catch
+whk00150 = 15  # Rocket Kobushi
+whk00160 = 15  # Wild Claw
+whk00300 = 50  # Beast Fang
 
 [[edit.cards]]
-id = 0x7CD3AA36  # GK/DF · mountain
+id = "c02025330"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 204, technique = 157, pressure = 221, physical = 193, intelligence = 171, agility = 212, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso de balneário[C]\\nNo início de cada par
 description.ja = "[CPASSIVE01]ロッカールームの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]更衣室的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]更衣室的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025330"
+head = "_face/02_IE2/c02025330/c02025330.g4tx"
+hair = "#404F48"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

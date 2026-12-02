@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036630"  # Dotmar Tricks
-moves = [
-  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
-  { move = 0x98E76F75, level = 17 },                        # Rapid Fire
-  { move = 0x066442FB, level = 32 },                        # Gusher Crusher
-  { move = 0x05124F07, level = 45 },                        # Fission and Fusion
-]
+id = "dotmar_tricks"  # Dotmar Tricks
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+whs02470 = 17  # Rapid Fire
+whs02490 = 32  # Gusher Crusher
+whs01980 = 45  # Fission and Fusion
 
 [[edit.cards]]
-id = 0xA182CA90  # FW/MF · fire
+id = "c06036630"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Última bala[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]最後の弾丸[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后一颗子弹[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後一顆子彈[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036630"
+head = "_face/06_GO3/c06036630/c06036630.g4tx"
+hair = "#DE3032"
+face = "#E1A632"
+iris = ""
+skin = "#E7E7E7"

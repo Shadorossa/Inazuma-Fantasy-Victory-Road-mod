@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100030"  # Jordan Greenway
 birthday = { month = 9, day = 26 }
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x10A0C298, level = 20 },                        # Warp Drive
-  { move = 0x1B854A64, level = 30 },                        # Cosmic Blast
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-]
 VRFW.MoveGrades = [
   { Move = 0x7C6D5B0E, Grade = 1 },                         # Astro Break
 ]
 
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00410 = 20  # Warp Drive
+whs00740 = 30  # Cosmic Blast
+who00370 = 38  # Lightning Bolt
+
 [[edit.cards]]
-id = 0xAAEF4B3F  # MF/FW · forest
+id = "c07100030"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Plano traçado[C]\\nInteligência [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]描かれた計画[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]既定计划[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]既定計畫[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100030"
+head = "_face/07_ARES/c07100030/c07100030.g4tx"
+hair = "#8FB64B"
+face = "#F6C9A0"
+iris = "#B78965"
+skin = "#F4C99E"

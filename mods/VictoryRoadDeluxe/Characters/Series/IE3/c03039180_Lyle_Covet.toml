@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039180"  # Lyle Covet
-moves = [
-  { move = 0x7D6E9A87, level = 12 },                        # The Wall
-  { move = 0x3663DB4C, level = 24 },                        # Utter Gutsiness Bat
-  { move = 0x65B7C1F1, level = 35 },                        # Sumo Stomp
-  { move = 0x1F0836D6, level = 38 },                        # Comet Shot
-]
+id = "lyle_covet"  # Lyle Covet
 VRFW.MoveGrades = [
   { Move = 0x1F0836D6, Grade = 2 },                         # Comet Shot
 ]
 
+[edit.moves]
+whd00010 = 12  # The Wall
+whs00270 = 24  # Utter Gutsiness Bat
+whd00100 = 35  # Sumo Stomp
+whs00140 = 38  # Comet Shot
+
 [[edit.cards]]
-id = 0x4D623A2F  # FW/DF · fire
+id = "c03039180"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Ferocidade da brasa[C]\\nFísico [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]熾火の獰猛[C]\\n火属性の味方全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之凶猛[C]\\n所有火属性的队友的体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之兇猛[C]\\n所有火屬性的隊友的體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039180"
+head = "_face/03_IE3/c03039180/c03039180.g4tx"
+hair = "#B6B5B5"
+face = "#D79E60"
+iris = ""
+skin = "#D79E60"

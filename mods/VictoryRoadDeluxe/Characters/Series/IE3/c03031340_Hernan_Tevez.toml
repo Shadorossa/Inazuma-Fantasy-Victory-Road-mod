@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031340"
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x132416F6, level = 30 },                        # Dog Run
-  { move = 0x21127474, level = 57 },                        # Ultra Moon
-]
+id = "hern_n_t_vez"
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+whd00260 = 20  # Circus Block
+who00610 = 30  # Dog Run
+who00630 = 57  # Ultra Moon
 
 [[edit.cards]]
-id = 0x27E789A2  # DF/MF · wind
+id = "c03031340"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Coração do bairro[C]\\nPor cada adversário de [
 description.ja = "[CPASSIVE01]下町の心[C]\\nピッチ上の[CPASSIVE01]ユニコーン[C]の相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]街区之心[C]\\n场上每有1名[CPASSIVE01]独角兽[C]的对手：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]街區之心[C]\\n場上每有1名[CPASSIVE01]獨角獸[C]的對手：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031340"
+head = "_face/03_IE3/c03031340/c03031340.g4tx"
+hair = "#A74103"
+face = "#ECB990"
+iris = "#8E8738"
+skin = "#ECB990"

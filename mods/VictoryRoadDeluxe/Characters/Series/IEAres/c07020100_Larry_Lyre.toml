@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020100"  # Larry Lyre
+id = "larry_lyre"  # Larry Lyre
 birthday = { month = 7, day = 7 }
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0xABA58912, level = 30 },                        # Ignited Steal
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00410 = 20  # Flame Dance
+whd00480 = 30  # Ignited Steal
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x319CF20E  # DF/FW · fire
+id = "c07020100"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Carrinho inflamado[C]\\nAo recuperar a bola:\\nvel
 description.ja = "[CPASSIVE01]燃えるタックル[C]\\nボール奪取時：移動速度[CPASSIVE01]+4％[C]（15秒間）"
 description.zh_hans = "[CPASSIVE01]燃烧铲断[C]\\n抢断成功时：移动速度[CPASSIVE01]+4%[C]（持续15秒）"
 description.zh_hant = "[CPASSIVE01]燃燒鏟斷[C]\\n搶斷成功時：移動速度[CPASSIVE01]+4%[C]（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020100"
+head = "_face/07_ARES/c07020100/c07020100.g4tx"
+hair = "#AD556B"
+face = "#F6C9A0"
+iris = "#AF9382"
+skin = "#F5C9A0"

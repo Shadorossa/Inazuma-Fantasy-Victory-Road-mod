@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007260"  # Frank Meyer
-moves = [
-  { move = 0x3EC287DE, level = 18 },                        # Bubble Gum
-  { move = 0x7A67325B, level = 33 },                        # Flame Dance
-  { move = 0x78E027BC, level = 41 },                        # Shine Drive
-  { move = 0x17A96A44, level = 43 },                        # Clone Faker
-]
+id = "frank_meyer"  # Frank Meyer
+
+[edit.moves]
+who00320 = 18  # Bubble Gum
+whd00410 = 33  # Flame Dance
+whs00300 = 41  # Shine Drive
+who00010 = 43  # Clone Faker
 
 [[edit.cards]]
-id = 0xE147B532  # MF/DF · fire
+id = "c01007260"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 232, technique = 221, pressure = 212, physical = 182, intelligence = 221, agility = 198, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Análise ágil[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]敏捷な分析[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]敏捷分析[C]\\n场上每有1名「智将」的队友：冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]敏捷分析[C]\\n場上每有1名「智將」的隊友：冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007260"
+head = "_face/01_IE1/c01007260/c01007260.g4tx"
+hair = "#D1B224"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

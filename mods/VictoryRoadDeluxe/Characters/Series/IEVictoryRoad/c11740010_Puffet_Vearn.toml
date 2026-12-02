@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11740010"  # Puffet Vearn
-moves = [
-  { move = 0x3069B219, level = 13 },                        # Super Sumo Stomp
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0xB7474004, level = 38 },                        # Dough Ray Me
-]
+id = "puffet_vearn"  # Puffet Vearn
+
+[edit.moves]
+whd00360 = 13  # Super Sumo Stomp
+whd00660 = 30  # Rolling Slide
+whd00710 = 38  # Duskfall
+whs02240 = 38  # Dough Ray Me
 
 [[edit.cards]]
-id = 0x147A59C4  # DF/FW · fire
+id = "c11740010"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 192, technique = 184, pressure = 216, physical = 251, intelligence = 250, agility = 194, freedom = 263 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mão do presidente[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]会長の手[C]\\nピッチ上の[CPASSIVE01]生徒会[C]の味方1人につき：プレッシャー[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]会长之手[C]\\n场上每有1名[CPASSIVE01]学生会[C]的队友：压迫[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]會長之手[C]\\n場上每有1名[CPASSIVE01]學生會[C]的隊友：壓迫[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11740010"
+head = "_face/11_VICTORY/c11740010/c11740010.g4tx"
+hair = "#612D39"
+face = "#D3A898"
+iris = "#323C48"
+skin = "#D3A898"

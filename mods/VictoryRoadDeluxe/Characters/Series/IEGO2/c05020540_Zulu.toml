@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020540"  # Zulu
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0xDCC9CCA3, level = 14 },                        # Tesla Coil
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x05124F07, level = 51 },                        # Fission and Fusion
-]
+id = "zulu"  # Zulu
+
+[edit.moves]
+who00940 = 1  # Spin Out
+whd01000 = 14  # Tesla Coil
+who00840 = 30  # Rising Dragon
+whs01980 = 51  # Fission and Fusion
 
 [[edit.cards]]
-id = 0xC5668EFF  # MF/DF · mountain
+id = "c05020540"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fusão de fôlegos[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]息吹の融合[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]气息融合[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]氣息融合[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020540"
+head = "_face/05_GO2/c05020540/c05020540.g4tx"
+hair = "#FFDBAB"
+face = "#BA8D6C"
+iris = "#8B6F64"
+skin = "#BA8D6C"

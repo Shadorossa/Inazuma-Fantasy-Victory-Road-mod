@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007120"  # Cam Vass
-moves = [
-  { move = 0x94E17324, level = 12 },                        # Tornado Catch
-  { move = 0xE854ED56, level = 17 },                        # Warp Space
-  { move = 0xF08DB620, level = 30 },                        # Whirlwind
-  { move = 0x47657634, level = 44 },                        # Flame Breath
-]
+id = "cam_vass"  # Cam Vass
+
+[edit.moves]
+whk00100 = 12  # Tornado Catch
+whk00050 = 17  # Warp Space
+whk00140 = 30  # Whirlwind
+whk00290 = 44  # Flame Breath
 
 [[edit.cards]]
-id = 0x876DCE6F  # GK/DF · fire
+id = "c01007120"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mordida firme[C]\\nPoder de [CPASSIVE01]bloqueio[C
 description.ja = "[CPASSIVE01]揺るぎない噛みつき[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚定撕咬[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅定撕咬[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007120"
+head = "_face/01_IE1/c01007120/c01007120.g4tx"
+hair = "#898B42"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

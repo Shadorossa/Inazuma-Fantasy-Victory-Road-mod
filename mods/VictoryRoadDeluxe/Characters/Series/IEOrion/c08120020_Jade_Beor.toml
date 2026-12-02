@@ -1,62 +1,47 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120020"  # Jade Beor
+id = "jade_beor"  # Jade Beor
 
 [[edit.cards]]
-id = 0x3F7C59F7  # FW/MF · forest
-moves = [
-    { move = 0x3E49918D, level = 13 },                      # Orion's Shade
-    { move = 0x59A180E7, level = 20 },                      # Shadow Swarm
-    { move = 0xBC6C4255, level = 30 },                      # Neo Galaxy
-    { move = 0xA5777314, level = 38 },                      # Assault Shot
-  ]
+id = "c08120020"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 362, control = 251, technique = 238, pressure = 178, physical = 167, intelligence = 212, agility = 170, freedom = 251 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x06644770  # special card, list of card 0x3F7C59F7
-moves = [
-    { move = 0x3E49918D, level = 13 },                      # Orion's Shade
-    { move = 0x59A180E7, level = 20 },                      # Shadow Swarm
-    { move = 0xBC6C4255, level = 30 },                      # Neo Galaxy
-    { move = 0xA5777314, level = 38 },                      # Assault Shot
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs03060 = 13  # Orion's Shade
+whs03220 = 20  # Shadow Swarm
+whs00880 = 30  # Neo Galaxy
+whs00890 = 38  # Assault Shot
 
 [[edit.cards]]
-id = 0xA80CD6E1  # special card, list of card 0x3F7C59F7
-moves = [
-    { move = 0x3E49918D, level = 13 },                      # Orion's Shade
-    { move = 0x59A180E7, level = 20 },                      # Shadow Swarm
-    { move = 0xBC6C4255, level = 30 },                      # Neo Galaxy
-    { move = 0xA5777314, level = 38 },                      # Assault Shot
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08120020@hero7"  # special card, list of card 0x3F7C59F7
+
+[edit.cards.moves]
+whs03060 = 13  # Orion's Shade
+whs03220 = 20  # Shadow Swarm
+whs00880 = 30  # Neo Galaxy
+whs00890 = 38  # Assault Shot
 
 [[edit.cards]]
-id = 0xB3E8BD4A  # special card, list of card 0x3F7C59F7
-moves = [
-    { move = 0x3E49918D, level = 13 },                      # Orion's Shade
-    { move = 0x59A180E7, level = 20 },                      # Shadow Swarm
-    { move = 0xBC6C4255, level = 30 },                      # Neo Galaxy
-    { move = 0xA5777314, level = 38 },                      # Assault Shot
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08120020@hero6"  # special card, list of card 0x3F7C59F7
+
+[edit.cards.moves]
+whs03060 = 13  # Orion's Shade
+whs03220 = 20  # Shadow Swarm
+whs00880 = 30  # Neo Galaxy
+whs00890 = 38  # Assault Shot
+
+[[edit.cards]]
+id = "c08120020@fabled"  # special card, list of card 0x3F7C59F7
+
+[edit.cards.moves]
+whs03060 = 13  # Orion's Shade
+whs03220 = 20  # Shadow Swarm
+whs00880 = 30  # Neo Galaxy
+whs00890 = 38  # Assault Shot
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -107,3 +92,15 @@ description.pt = "[CPASSIVE01]Sombra da constelação[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]星座の影[C]\\nピッチ上の[CPASSIVE01]オリオンの刻印[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星座之影[C]\\n场上每有1名[CPASSIVE01]猎户座的刻印[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]星座之影[C]\\n場上每有1名[CPASSIVE01]獵戶座的刻印[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120020"
+head = "_face/08_ORION/c08120020/c08120020.g4tx"
+hair = "#E7E7E7"
+face = "#FCD6BF"
+iris = "#60BFA0"
+skin = "#FBD6BF"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021470"  # Kiwill
-moves = [
-  { move = 0x2296A01A, level = 1 },                         # Southern Cross
-  { move = 0xAAA6489B, level = 24 },                        # Spiral Shot
-  { move = 0xC0A013E6, level = 50 },                        # Liar Shot
-  { move = 0xAEEA9F97, level = 67 },                        # Sigma Zone
-]
+id = "kiwill"  # Kiwill
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 246, technique = 278, pressure = 216, physical = 184, intelligence = 255, agility = 181, freedom = 230 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+who00430 = 1  # Southern Cross
+whs00190 = 24  # Spiral Shot
+who00580 = 50  # Liar Shot
+whd00380 = 67  # Sigma Zone
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -64,3 +64,15 @@ description.pt = "[CPASSIVE01]Rumo partilhado[C]\\nTécnica [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]共有する針路[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共同航向[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共同航向[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021470"
+head = "_face/02_IE2/c02021470/c02021470.g4tx"
+hair = "#9D6091"
+face = "#FFE1B1"
+iris = "#EB6876"
+skin = "#FFE1B1"

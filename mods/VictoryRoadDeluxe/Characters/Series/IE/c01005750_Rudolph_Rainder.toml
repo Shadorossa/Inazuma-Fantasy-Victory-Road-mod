@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005750"  # Rudolph Rainder
-moves = [
-  { move = 0xACAC21CE, level = 12 },                        # Fake Ball
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0x4D1E465C, level = 42 },                        # Fake Bomber
-  { move = 0xAD6E4BF9, level = 54 },                        # Harvest
-]
+id = "rudolph_rainder"  # Rudolph Rainder
+
+[edit.moves]
+whd00080 = 12  # Fake Ball
+whd00140 = 20  # Defence Scan
+whd00330 = 42  # Fake Bomber
+whd00180 = 54  # Harvest
 
 [[edit.cards]]
-id = 0x66A8EC91  # DF/MF · fire
+id = "c01005750"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 185, technique = 151, pressure = 242, physical = 203, intelligence = 224, agility = 171, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira dura[C]\\nQuando a sua equipa marca:\\n
 description.ja = "[CPASSIVE01]硬い塹壕[C]\\n自チームのゴール時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]坚硬战壕[C]\\n己方进球时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]堅硬戰壕[C]\\n己方進球時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005750"
+head = "_face/01_IE1/c01005750/c01005750.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

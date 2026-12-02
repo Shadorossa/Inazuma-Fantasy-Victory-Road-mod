@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003470"  # Rocky Shears
-moves = [
-  { move = 0x8DFA4265, level = 8 },                         # Toughness Block
-  { move = 0xE9968761, level = 16 },                        # Rocket Kobushi
-  { move = 0xEBD03938, level = 33 },                        # Utter Gutsiness Catch
-  { move = 0xA553C5C8, level = 41 },                        # Clone Block
-]
+id = "rocky_shears"  # Rocky Shears
+
+[edit.moves]
+whk00110 = 8  # Toughness Block
+whk00150 = 16  # Rocket Kobushi
+whk00250 = 33  # Utter Gutsiness Catch
+whk00320 = 41  # Clone Block
 
 [[edit.cards]]
-id = 0x73B36F96  # GK/MF · mountain
+id = "c01003470"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 208, technique = 200, pressure = 244, physical = 215, intelligence = 234, agility = 250, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza fechada[C]\\nPor cada colega da sua saga
 description.ja = "[CPASSIVE01]閉ざされた要害[C]\\nピッチ上の同じシリーズの味方1人につき：\\n獲得テンション[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]封闭要塞[C]\\n场上每有1名同系列的队友：获得的气势[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]封閉要塞[C]\\n場上每有1名同系列的隊友：獲得的氣勢[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003470"
+head = "_face/01_IE1/c01003470/c01003470.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

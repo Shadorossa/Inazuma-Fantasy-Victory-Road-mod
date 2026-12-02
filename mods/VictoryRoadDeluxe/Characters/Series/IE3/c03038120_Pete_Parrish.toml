@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038120"  # Pete Parrish
-moves = [
-  { move = 0x79E3E635, level = 2 },                         # Racing Flame
-  { move = 0xF88DC090, level = 20 },                        # Z Slash
-  { move = 0xB0BC314A, level = 33 },                        # Spin Meister
-  { move = 0xADD8A52B, level = 41 },                        # Matchlock Bullet
-]
+id = "pete_parrish"  # Pete Parrish
+
+[edit.moves]
+whd00610 = 2  # Racing Flame
+who01170 = 20  # Z Slash
+whs01950 = 33  # Spin Meister
+whs02050 = 41  # Matchlock Bullet
 
 [[edit.cards]]
-id = 0x0F31B5C0  # FW/MF · fire
+id = "c03038120"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 244, technique = 209, pressure = 186, physical = 173, intelligence = 189, agility = 192, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mãos seguras do fogo[C]\\nPoder de [CPASSIVE01]de
 description.ja = "[CPASSIVE01]炎の堅実な手[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之稳健双手[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之穩健雙手[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038120"
+head = "_face/03_IE3/c03038120/c03038120.g4tx"
+hair = "#CBCCAD"
+face = "#F0CFB0"
+iris = "#565226"
+skin = "#F0CFB0"

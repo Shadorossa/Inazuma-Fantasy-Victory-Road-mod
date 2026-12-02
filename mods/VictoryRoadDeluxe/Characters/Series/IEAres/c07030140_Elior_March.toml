@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030140"  # Elior March
-moves = [
-  { move = 0x8331F63E, level = 13 },                        # Divine Dummy
-  { move = 0x4F58F805, level = 20 },                        # Coil Turn
-  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-]
+id = "elior_march"  # Elior March
+
+[edit.moves]
+who01420 = 13  # Divine Dummy
+whd00030 = 20  # Coil Turn
+whd00720 = 30  # Mystifying Mist
+whs00820 = 30  # Space Penguin
 
 [[edit.cards]]
-id = 0x68901EBA  # DF/FW · wind
+id = "c07030140"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pinguim espacial[C]\\nPoder de [CR]Pinguins Espaci
 description.ja = "[CPASSIVE01]スペースペンギン[C]\\nチーム全員の[CR]スペースペンギン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]太空企鹅[C]\\n全队[CR]太空企鹅[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]太空企鵝[C]\\n全隊[CR]太空企鵝[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030140"
+head = "_face/07_ARES/c07030140/c07030140.g4tx"
+hair = "#EAEAE8"
+face = "#FEDAB8"
+iris = "#EFE366"
+skin = "#FEDAB8"

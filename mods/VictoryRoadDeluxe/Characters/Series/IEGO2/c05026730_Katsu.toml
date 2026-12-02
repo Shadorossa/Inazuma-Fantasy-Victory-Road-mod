@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026730"  # Katsu
-moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x4031A7F5, level = 12 },                        # Mole Fake
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0x6BA49049, level = 47 },                        # Mystic Mist
-]
+id = "katsu"  # Katsu
+
+[edit.moves]
+whd00720 = 1  # Mystifying Mist
+who00170 = 12  # Mole Fake
+whd01000 = 13  # Tesla Coil
+whd00900 = 47  # Mystic Mist
 
 [[edit.cards]]
-id = 0xACC8938A  # DF/MF · forest
+id = "c05026730"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 88, control = 216, technique = 143, pressure = 238, physical = 212, intelligence = 298, agility = 197, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Névoa da floresta encantada[C]\\nPor cada colega 
 description.ja = "[CPASSIVE01]魔法の森の霧[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]魔法森林之雾[C]\\n场上每有1名「幻术师」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]魔法森林之霧[C]\\n場上每有1名「幻術師」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026730"
+head = "_face/05_GO2/c05026730/c05026730.g4tx"
+hair = "#433741"
+face = "#ECB990"
+iris = "#1E1E1E"
+skin = "#ECB990"

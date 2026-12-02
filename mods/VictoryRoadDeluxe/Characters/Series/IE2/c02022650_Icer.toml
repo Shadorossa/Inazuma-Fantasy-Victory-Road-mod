@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022650"  # Icer
-moves = [
-  { move = 0x50880BAF, level = 1 },                         # Frozen Steal
-  { move = 0x514A6198, level = 1 },                         # Asteroid Belt
-  { move = 0x79224D8B, level = 15 },                        # Freeze Shot
-  { move = 0x94405906, level = 75 },                        # Grand Fenrir
-]
+id = "icer"  # Icer
+
+[edit.moves]
+whd00520 = 1  # Frozen Steal
+whd00420 = 1  # Asteroid Belt
+whs00200 = 15  # Freeze Shot
+whs01060 = 75  # Grand Fenrir
 
 [[edit.cards]]
-id = 0xB195F7E2  # MF/DF · wind
+id = "c02022650"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Finta de pé gelado[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]凍てつく足のフェイント[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]冰足假动作[C]\\n场上每有1名风属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]冰足假動作[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022650"
+head = "_face/02_IE2/c02022650/c02022650.g4tx"
+hair = "#915466"
+face = "#FABC71"
+iris = "#952B1D"
+skin = "#FABC71"

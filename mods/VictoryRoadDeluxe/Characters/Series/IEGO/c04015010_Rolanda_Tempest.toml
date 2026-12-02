@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015010"  # Rolanda Tempest
-moves = [
-  { move = 0x56FBAD3B, level = 27 },                        # Seal Matrix
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0x828A53C8, level = 39 },                        # Plasma Ball
-  { move = 0x3C843987, level = 48 },                        # Flurry Dash
-]
+id = "rolanda_tempest"  # Rolanda Tempest
+
+[edit.moves]
+who00860 = 27  # Seal Matrix
+who00780 = 34  # Blast Mine
+whs01970 = 39  # Plasma Ball
+who00020 = 48  # Flurry Dash
 
 [[edit.cards]]
-id = 0x68D33907  # MF/FW · mountain
+id = "c04015010"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mau-olhado[C]\\nPor cada colega «Místico» em ca
 description.ja = "[CPASSIVE01]邪視[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]邪眼[C]\\n场上每有1名「神秘」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]邪眼[C]\\n場上每有1名「神秘」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015010"
+head = "_face/04_GO1/c04015010/c04015010.g4tx"
+hair = "#D89E30"
+face = "#F0CFB0"
+iris = "#A071A5"
+skin = "#F0CFB0"

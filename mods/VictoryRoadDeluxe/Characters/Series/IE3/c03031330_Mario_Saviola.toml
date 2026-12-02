@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031330"  # Mario Saviola
-moves = [
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0x4890FB67, level = 12 },                        # Twin Boost
-  { move = 0x5405771D, level = 34 },                        # Supreme Spin
-  { move = 0x316A7390, level = 62 },                        # Land Dragon
-]
+id = "mario_saviola"  # Mario Saviola
+
+[edit.moves]
+who00240 = 1  # Magic
+whs00020 = 12  # Twin Boost
+whd00320 = 34  # Supreme Spin
+whs00670 = 62  # Land Dragon
 
 [[edit.cards]]
-id = 0x68A61F65  # FW/MF · fire
+id = "c03031330"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 243, technique = 215, pressure = 217, physical = 186, intelligence = 211, agility = 215, freedom = 329 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Giro da Bombonera[C]\\nQuando um colega «Ilusioni
 description.ja = "[CPASSIVE01]ボンボネーラ・ターン[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]糖果盒旋转[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]糖果盒旋轉[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031330"
+head = "_face/03_IE3/c03031330/c03031330.g4tx"
+hair = "#E8840B"
+face = "#EFAF6E"
+iris = "#CB8756"
+skin = "#EFAF6E"

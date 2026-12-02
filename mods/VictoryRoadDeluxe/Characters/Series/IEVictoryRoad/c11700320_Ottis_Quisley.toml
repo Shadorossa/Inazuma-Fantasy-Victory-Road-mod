@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700320"  # Ottis Quisley
-moves = [
-  { move = 0x1FA91CF4, level = 20 },                        # Negative Feedback
-  { move = 0x922AB1CF, level = 30 },                        # Safety First
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "ottis_quisley"  # Ottis Quisley
+
+[edit.moves]
+whk01020 = 20  # Negative Feedback
+whk00400 = 30  # Safety First
+who00200 = 30  # Heaven's Time
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xC891129E  # GK/MF · wind
+id = "c11700320"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mãos que inspiram[C]\\nAo fazer uma defesa: tens�
 description.ja = "[CPASSIVE01]鼓舞する手[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]激励之手[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]激勵之手[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700320"
+head = "_face/11_VICTORY/c11700320/c11700320.g4tx"
+hair = "#D4C0A3"
+face = "#FDC0A1"
+iris = "#B76E47"
+skin = "#FDC0A1"

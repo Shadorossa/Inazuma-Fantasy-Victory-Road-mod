@@ -1,19 +1,31 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000090_5100"  # Riccardo Di Rigo
-moves = [
-  { move = 0x900C8E0A, level = 1 },                         # Maestro's Call
-  { move = 0x8B90AAAC, level = 1 },                         # Fortissimo
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0x7DD6FEF8, level = 52 },                        # Athena's Anthem
-]
 celebrations = ["VictoryRoadDeluxe.cross_shindo"]
 celebration_auto = "VictoryRoadDeluxe.cross_shindo"
 
+[edit.moves]
+whd01270 = 1  # Maestro's Call
+whs01570 = 1  # Fortissimo
+who00730 = 1  # Hey Presto
+who00850 = 52  # Athena's Anthem
+
 [[edit.cards]]
-id = 0xECF04F87  # MF/DF · forest
+id = "c04000090_5100"  # MF/DF · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, freedom = 221 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000090_5100"
+head = "_face/04_GO1/c04000090/c04000090.g4tx"
+hair = "#837471"
+face = "#F8C79C"
+iris = "#874D3F"
+skin = "#F8C79C"

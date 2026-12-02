@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028080"  # Remy Diggun
-moves = [
-  { move = 0x01DB04F5, level = 12 },                        # Defence Scan
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0x322F0C40, level = 37 },                        # Spider Web
-  { move = 0x38094535, level = 43 },                        # Sub-Terfuge
-]
+id = "remy_diggun"  # Remy Diggun
+
+[edit.moves]
+whd00140 = 12  # Defence Scan
+who00140 = 26  # Bewildered
+whd00060 = 37  # Spider Web
+who00620 = 43  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x6F0B1579  # DF/MF · forest
+id = "c02028080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça do tronco[C]\\nQuando um adversário «Ca
 description.ja = "[CPASSIVE01]幹の鎧[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树干铠甲[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹幹鎧甲[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028080"
+head = "_face/02_IE2/c02028080/c02028080.g4tx"
+hair = "#75635A"
+face = "#ECB990"
+iris = "#506E8D"
+skin = "#ECB990"

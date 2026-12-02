@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037560"  # Chauncey Slinka
-moves = [
-  { move = 0x4D1E465C, level = 8 },                         # Fake Bomber
-  { move = 0x2A4E3349, level = 12 },                        # Heart Beat
-  { move = 0x3B8D915B, level = 31 },                        # Meteor Shower
-  { move = 0x65766A4F, level = 59 },                        # Meteor Blade
-]
+id = "chauncey_slinka"  # Chauncey Slinka
 VRFW.MoveGrades = [
   { Move = 0x4D1E465C, Grade = 2 },                         # Fake Bomber
 ]
 
+[edit.moves]
+whd00330 = 8  # Fake Bomber
+who00930 = 12  # Heart Beat
+who00420 = 31  # Meteor Shower
+whs00510 = 59  # Meteor Blade
+
 [[edit.cards]]
-id = 0x3437C84E  # MF/FW · forest
+id = "c03037560"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Mente da floresta[C]\\nQuando um colega «Capitão
 description.ja = "[CPASSIVE01]森の精神[C]\\n「キャプテン」の味方のデュエル勝利時：\\nテクニック[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林之心智[C]\\n「队长」的队友赢得对决时：技术[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林之心智[C]\\n「隊長」的隊友贏得對決時：技術[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037560"
+head = "_face/03_IE3/c03037560/c03037560.g4tx"
+hair = "#7E6ABF"
+face = "#DBC6A9"
+iris = "#3B3949"
+skin = "#DBC6A9"

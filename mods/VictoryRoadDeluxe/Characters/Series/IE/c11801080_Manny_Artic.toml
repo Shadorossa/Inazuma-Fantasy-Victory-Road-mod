@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11801080"  # Manny Artic
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "manny_artic"  # Manny Artic
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00600 = 20  # Gravestone
+whd00170 = 30  # Bamboo Pattern
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x79D291FD  # MF/DF · mountain
+id = "c11801080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 251, technique = 231, pressure = 181, physical = 203, intelligence = 208, agility = 184, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Manual de classe[C]\\nTécnica [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]授業マニュアル[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]课堂手册[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]課堂手冊[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801080"
+head = "_face/11_VICTORY/c11801080/c11801080.g4tx"
+hair = "#3F271D"
+face = "#E4BE9B"
+iris = "#000000"
+skin = "#E4BE9B"

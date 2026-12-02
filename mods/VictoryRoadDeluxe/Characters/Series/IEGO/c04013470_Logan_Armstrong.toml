@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013470"  # Logan Armstrong
-moves = [
-  { move = 0x17110E3B, level = 16 },                        # Jumbo Sandwich
-  { move = 0x7D6E9A87, level = 30 },                        # The Wall
-  { move = 0x6A66FA7E, level = 38 },                        # Killer Whale
-  { move = 0xA3F886BF, level = 50 },                        # Rock Hammer
-]
+id = "logan_armstrong"  # Logan Armstrong
+
+[edit.moves]
+whd00850 = 16  # Jumbo Sandwich
+whd00010 = 30  # The Wall
+whd00800 = 38  # Killer Whale
+whd01350 = 50  # Rock Hammer
 
 [[edit.cards]]
-id = 0x1CEB6981  # DF/MF · mountain
+id = "c04013470"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013470"
+head = "_face/04_GO1/c04013470/c04013470.g4tx"
+hair = "#FFD94C"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

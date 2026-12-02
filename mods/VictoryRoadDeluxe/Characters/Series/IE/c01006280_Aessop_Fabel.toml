@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006280"  # Aessop Fabel
-moves = [
-  { move = 0x33ED6677, level = 9 },                         # Doppelganger
-  { move = 0x0CF4E55C, level = 14 },                        # Double Touch
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x518BCA26, level = 41 },                        # Fire Tornado
-]
+id = "aessop_fabel"  # Aessop Fabel
+
+[edit.moves]
+whd00160 = 9  # Doppelganger
+who00300 = 14  # Double Touch
+whd00410 = 30  # Flame Dance
+whs00030 = 41  # Fire Tornado
 
 [[edit.cards]]
-id = 0xC778FFD9  # DF/MF · fire
+id = "c01006280"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 190, technique = 180, pressure = 196, physical = 236, intelligence = 227, agility = 174, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira tenaz[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]粘り強い防壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]顽强屏障[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]頑強屏障[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006280"
+head = "_face/01_IE1/c01006280/c01006280.g4tx"
+hair = "#A74B18"
+face = "#E7B06F"
+iris = "#97BA5C"
+skin = "#E7B06F"

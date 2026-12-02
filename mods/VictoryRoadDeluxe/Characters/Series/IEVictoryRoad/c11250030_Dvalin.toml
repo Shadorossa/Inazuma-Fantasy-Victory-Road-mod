@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250030"  # Dvalin
 moves = [
-  { move = 0x8B31808E, level = 1 },                         # Wormhole
-  { move = 0x8E7E960B, level = 13 },                        # Drill Smasher
-  { move = 0xB8C5883B, level = 30 },                        # God Hand X
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
+  { move = "whk00410", level = 1 },                         # Wormhole
+  { move = "whk00310", level = 13 },                        # Drill Smasher
+  { move = "whk00530", level = 30 },                        # God Hand X
+  { move = "whs00180", level = 30 },                        # Patriot Shot
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x0ABB2633, level = 20 },                        # wkk00723
+  { move = "wkk00723", level = 20 },                        # wkk00723
 ]
 VRFW.MoveGrades = [
   { Move = 0x8B31808E, Grade = 1 },                         # Wormhole
@@ -20,7 +20,7 @@ VRFW.MoveGrades = [
 ]
 
 [[edit.cards]]
-id = 0x4BE18345  # GK/FW · fire
+id = "c11250030"  # GK/FW · fire
 growth = "normal"
 stats = { kick = 247, control = 205, technique = 209, pressure = 244, physical = 243, intelligence = 243, agility = 243, freedom = 242 }
 cells = { rogue_rarity = 5 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Calma no Olho da Tempestade[C]\\nCusto de tensão 
 description.ja = "[CPASSIVE01]嵐の目の静けさ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]风暴之眼的平静[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]風暴之眼的平靜[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250030"
+head = "_face/11_VICTORY/c11250030/c11250030.g4tx"
+hair = "#D2D79D"
+face = "#B3705D"
+iris = ""
+skin = "#B3705D"

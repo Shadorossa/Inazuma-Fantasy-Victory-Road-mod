@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003300"  # David Quintola
 moves = [
-  { move = 0xF4A1E0B0, level = 11 },                        # Entropic Arrows
-  { move = 0x9FEEC7A9, level = 46 },                        # Gigaton Head
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0xDCC9CCA3, level = 65 },                        # Tesla Coil
+  { move = "whs01620", level = 11 },                        # Entropic Arrows
+  { move = "whs02070", level = 46 },                        # Gigaton Head
+  { move = "whs01540", level = 50 },                        # Ballista Barrage
+  { move = "whd01000", level = 65 },                        # Tesla Coil
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x6B85C073  # FW/DF · mountain
+id = "c04003300"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 234, technique = 244, pressure = 163, physical = 167, intelligence = 170, agility = 180, freedom = 339 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Quinto elemento[C]\\nPor cada colega do grupo [CPA
 description.ja = "[CPASSIVE01]第五元素[C]\\nピッチ上の[CPASSIVE01]ドラゴンリンク[C]系の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]第五元素[C]\\n场上每有1名[CPASSIVE01]巨龙联队[C]系的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]第五元素[C]\\n場上每有1名[CPASSIVE01]巨龍聯隊[C]系的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003300"
+head = "_face/04_GO1/c04003300/c04003300.g4tx"
+hair = "#C8D2D4"
+face = "#BA8D6C"
+iris = "#6A543C"
+skin = "#BA8D6C"

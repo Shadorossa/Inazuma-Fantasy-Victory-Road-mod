@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037000"  # Laititia Cheeseman
-moves = [
-  { move = 0x27D9B69F, level = 24 },                        # Prima Donna
-  { move = 0x54C4DCA3, level = 34 },                        # Butterfly Trance
-  { move = 0x06130797, level = 34 },                        # Rolling Kick
-  { move = 0x1D8F2331, level = 40 },                        # Yo-Yo Ball
-]
+id = "laititia_cheeseman"  # Laititia Cheeseman
+
+[edit.moves]
+who00330 = 24  # Prima Donna
+whs00730 = 34  # Butterfly Trance
+whs00150 = 34  # Rolling Kick
+whd00650 = 40  # Yo-Yo Ball
 
 [[edit.cards]]
-id = 0x64A6AD23  # MF/FW · forest
+id = "c03037000"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 243, technique = 235, pressure = 205, physical = 162, intelligence = 224, agility = 182, freedom = 397 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo da floresta[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]森の計算[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之计算[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之計算[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037000"
+head = "_face/03_IE3/c03037000/c03037000.g4tx"
+hair = "#6A726A"
+face = "#ECB990"
+iris = "#836F3C"
+skin = "#ECB990"

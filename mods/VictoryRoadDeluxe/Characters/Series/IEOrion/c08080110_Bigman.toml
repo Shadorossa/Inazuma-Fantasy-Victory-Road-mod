@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080110"  # Bigman
-moves = [
-  { move = 0x023F5107, level = 13 },                        # Aegis Protocol
-  { move = 0xECD991E4, level = 20 },                        # The Stinger
-  { move = 0x4523C86D, level = 30 },                        # Killer Blade
-  { move = 0xB907E20C, level = 38 },                        # Procyon Net
-]
+id = "bigman"  # Bigman
+
+[edit.moves]
+whk01630 = 13  # Aegis Protocol
+whk00650 = 20  # The Stinger
+whk00190 = 30  # Killer Blade
+whk00430 = 38  # Procyon Net
 
 [[edit.cards]]
-id = 0x947FAB07  # GK/MF · forest
+id = "c08080110"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 193, technique = 169, pressure = 248, physical = 192, intelligence = 224, agility = 255, freedom = 279 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]O gigante do gol[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]ゴールの巨人[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]球门巨人[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]球門巨人[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080110"
+head = "_face/08_ORION/c08080110/c08080110.g4tx"
+hair = "#50BB7C"
+face = "#FDC6A2"
+iris = "#59C5F3"
+skin = "#FDC7A1"

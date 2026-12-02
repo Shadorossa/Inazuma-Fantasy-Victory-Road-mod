@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023510_5000"  # Luke Kayon
-moves = [
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0xC513565C, level = 51 },                        # Doom Spear
-  { move = 0x02E93E49, level = 71 },                        # Werewolf Howl
-]
+
+[edit.moves]
+whs01580 = 1  # Doom Dive Drive
+who00840 = 20  # Rising Dragon
+whs01400 = 51  # Doom Spear
+whs02290 = 71  # Werewolf Howl
 
 [[edit.cards]]
-id = 0x30E0C524  # FW/MF · mountain
+id = "c05023510_5000"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 347, control = 259, technique = 288, pressure = 216, physical = 169, intelligence = 242, agility = 171, freedom = 247 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023510_5000"
+head = "_face/05_GO2/c05023510/c05023510.g4tx"
+hair = "#FFEDD5"
+face = "#DAC7A9"
+iris = "#5B54BC"
+skin = "#DAC7A9"

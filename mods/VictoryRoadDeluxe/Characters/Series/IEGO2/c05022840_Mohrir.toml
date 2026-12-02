@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022840"  # Mohrir
-moves = [
-  { move = 0x0D0B77EA, level = 1 },                         # Floral Fiesta
-  { move = 0x6BA49049, level = 10 },                        # Mystic Mist
-  { move = 0x20D01E43, level = 30 },                        # Hey Presto
-  { move = 0x0E0A3F7A, level = 58 },                        # Spatial Portal
-]
+id = "mohrir"  # Mohrir
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+whd00900 = 10  # Mystic Mist
+who00730 = 30  # Hey Presto
+whd00840 = 58  # Spatial Portal
 
 [[edit.cards]]
-id = 0x67B7D527  # DF/MF · forest
+id = "c05022840"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa do jardim[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]庭園の霧[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]庭院薄雾[C]\\n场上每有1名「神秘」的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]庭院薄霧[C]\\n場上每有1名「神秘」的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022840"
+head = "_face/05_GO2/c05022840/c05022840.g4tx"
+hair = "#C0C283"
+face = "#F7E5CB"
+iris = "#66A091"
+skin = "#F7E5CB"

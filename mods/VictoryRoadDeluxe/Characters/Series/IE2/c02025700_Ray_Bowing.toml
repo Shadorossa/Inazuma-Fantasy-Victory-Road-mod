@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025700"  # Ray Bowing
-moves = [
-  { move = 0xAB6422AC, level = 16 },                        # Phantom Shot
-  { move = 0x568262FA, level = 27 },                        # Dark Tornado
-  { move = 0x60F8D774, level = 34 },                        # Gravestone
-  { move = 0x61FB16FD, level = 56 },                        # Divine Arrows
-]
+id = "ray_bowing"  # Ray Bowing
+
+[edit.moves]
+whs00090 = 16  # Phantom Shot
+whs00430 = 27  # Dark Tornado
+whd00600 = 34  # Gravestone
+whs00310 = 56  # Divine Arrows
 
 [[edit.cards]]
-id = 0x50F75129  # FW/DF · wind
+id = "c02025700"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 248, technique = 239, pressure = 221, physical = 196, intelligence = 232, agility = 205, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pólvora do poente[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]西風の火薬[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]西风火药[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]西風火藥[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025700"
+head = "_face/02_IE2/c02025700/c02025700.g4tx"
+hair = "#706376"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

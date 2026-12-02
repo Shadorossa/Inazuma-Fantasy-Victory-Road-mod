@@ -1,0 +1,105 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the passive configuration service (docs/framework/passive-config.md): the per-player passive choices, their slot rules and where they apply.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Passive.Config"
+version = 1
+label = "Passive configuration"
+label_es = "Configuración de pasivas"
+doc = "Which passives a player may choose for his 5 slots (the slot rules decide which of them a player uses), how the choices apply in a match and the modes without passives."
+doc_es = "Qué pasivas puede elegir un jugador para sus 5 ranuras (las reglas de ranuras deciden cuáles usa), cómo se aplican en un partido y los modos sin pasivas."
+
+[add.entry.Policy]
+entry_table = "policy"
+single = true
+doc = "turns the service on: the declaring mod owns the tunables; only the first active mod in load order that declares a policy is used"
+config = { type = "string", required = true, doc = "the declaring mod's [config.<name>] table with max_slots, unlock, always_unlocked, allow_duplicates" }
+
+[add.entry.Slots]
+entry_table = "slots"
+single = true
+doc = "the slot rules; the last active mod in load order that declares them wins (a WARN names the replaced one)"
+kinds = { type = "strings", values = ["any", "special", "general", "archetype", "none"], doc = "the kind of each of the 5 slots (default general, general, general, archetype, archetype); none = always empty and locked for a player (a staff card uses every slot); with a special or none slot every player's defaults come from the kinds: the archetype slots from his base archetype passives, then the list of his archetype" }
+order = { type = "ints", min = 1, max = 5, doc = "the slots 1-5 each once: the order in which configured slots count against max_slots (none = free choice)" }
+archetype = { type = "bool", doc = "true with at least one archetype slot (archetype mode): the player's archetype comes from his archetype slots, and a player obtained after the save's watermark starts without archetype passives" }
+unlock = { type = "string", values = ["configured", "all"], doc = "configured: only configured slots work in a match; all: every non-empty slot of a configurable player works (the policy's unlock wins when set)" }
+special_tile = { type = "any", doc = "sprite name or id of the special slot's plate tile" }
+place_layouts = { type = "table", doc = "the passive layout each roster place gives a card, decided by the place, not by the card (player = the slot kinds above, staff = every slot with the role's passives, card = the card's own, none = no passive at all: every slot empty and of kind none, and no plate offers the card a passive page); a place not named: card. The card keeps its stored choices of each layout apart: a layout's choices neither show nor apply in the other. Menus and matches, CPU teams too", fields = { player = { type = "string", values = ["player", "staff", "card", "none"], doc = "a pitch, bench or reserve place of a team" }, staff = { type = "string", values = ["player", "staff", "card", "none"], doc = "a manager place (role manager) or the coach place (role coach)" }, outside = { type = "string", values = ["player", "staff", "card", "none"], doc = "in no team (album, card lists, scouts)" } } }
+
+[add.entry.Lock]
+entry_table = "lock"
+doc = "slots that stay the game's for some rarities"
+rarities = { type = "ints", required = true, min = 0, doc = "card rarities" }
+slots = { type = "ints", required = true, min = 1, max = 5, doc = "slots 1-5 those rarities cannot configure" }
+
+[add.entry.PlayerArchetype]
+entry_table = "player_archetype"
+single = true
+doc = "derive a player's archetype from the archetype passives of his archetype slots"
+derive = { type = "bool", doc = "true: the archetype icon and build come from those passives" }
+without = { type = "string", values = ["game", "none"], doc = "no archetype passive: game = the game's own archetype, none = no archetype" }
+
+[add.entry.Offer]
+entry_table = "passive"
+doc = "a passive of the declaring mod offered in the lists (the game's own ps1NNNN passives are offered from the loaded tables)"
+holders = { type = "strings", values = ["player", "staff"], doc = "who may hold it: player = the player lists, staff = every staff role (coach, manager) beside its items' passives; none = by its kind (an archetype passive players, a general one staff)" }
+passive = { type = "any", required = true, doc = "passive key or id" }
+exclusive = { type = "bool", doc = "true: never offered (a character's own passive); none = exclusive when a character carries it as his own" }
+title = { type = "string", doc = "text key of the title the plate shows for it in the special slot" }
+requires_option = { type = "string", doc = "an option row (\"<row>\" of the declaring mod or \"<Mod>.<row>\"): while it is off the passive is hidden (in no list, every slot holding it reads empty, a stored choice shows its slot's default) and kept on the cards and in the stored choices; read when the service starts" }
+
+[add.entry.Special]
+entry_table = "special"
+doc = "a passive the special slot may hold"
+passive = { type = "any", required = true, doc = "passive key or id" }
+characters = { type = "ids", doc = "chara_param or chara_base ids (or keys) allowed to pick it; none = everyone" }
+title = { type = "string", doc = "text key of the title the plate shows for it" }
+
+[add.entry.EffectIcon]
+entry_table = "effect_icon"
+doc = "the icon the lists show for a passive effect"
+effect = { type = "any", required = true, doc = "effect key or id" }
+sprite = { type = "any", doc = "sprite name or id of the team buff icon atlas (a retail sprite such as icon_teambuff18); one of sprite or icon is required" }
+icon = { type = "string", doc = "a declared [[VRFW.Icon]] of the passive_icon kind, \"<mod>.<name>\" (resolved when first asked); used when no sprite is given" }
+
+[add.entry.RewardHandler]
+entry_table = "reward_handler"
+doc = "a basic effect function whose effects make a passive a reward passive (its own list category)"
+function = { type = "any", required = true, doc = "function id of soccer_basic_effect_config" }
+
+[add.entry.RewardEffect]
+entry_table = "reward_effect"
+doc = "a reward basic effect id, used when soccer_basic_effect_config is not readable"
+effect = { type = "any", required = true, doc = "basic effect id" }
+
+[add.entry.StaffRole]
+entry_table = "staff_role"
+doc = "a staff card (coach, manager) whose passives come from the items of one kind"
+name = { type = "name", required = true, doc = "the role's name (logs)" }
+badge = { type = "any", required = true, doc = "the role badge item key or id the card holds" }
+item_kind = { type = "int", required = true, min = 0, doc = "item_config kind column of the role's passive items" }
+
+[add.entry.PositionDefault]
+entry_table = "position_default"
+doc = "the list categories a general slot falls back to for a main position (position 0 = any position not declared)"
+position = { type = "int", required = true, min = 0, doc = "chara_param main position" }
+categories = { type = "ints", required = true, min = 1, doc = "passive categories in order of preference" }
+
+[add.entry.OffMode]
+entry_table = "off_mode"
+doc = "a game mode (VRFW.Framework.GameMode key) in which no player carries a passive"
+mode = { type = "string", required = true, doc = "the mode key, e.g. a mode's context key" }
+
+[add.entry.NoSweepMode]
+entry_table = "no_sweep_mode"
+doc = "a game mode (VRFW.Framework.GameMode key) whose mode:enter starts no sweep of the saved players: the game holds no loaded save there, so the next save load or mode change sweeps instead"
+mode = { type = "string", required = true, doc = "the mode key" }
+reason = { type = "string", required = true, doc = "why the saved players are not the save's while that mode runs" }
+
+[add.entry.Card]
+entry_table = "card"
+doc = "the card kind of some rarities (logs; Diamond cards keep their Diamond passives apart in the staff lists); every kind follows the same slot rules as a full card"
+kind = { type = "string", required = true, values = ["hero", "diamond", "prime"], doc = "the card kind" }
+rarities = { type = "ints", required = true, min = 0, doc = "card rarities of that kind" }

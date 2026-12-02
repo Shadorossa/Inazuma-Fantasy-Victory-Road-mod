@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027610"  # Senkuro Hajime
-moves = [
-  { move = 0x7C6D5B0E, level = 8 },                         # Astro Break
-  { move = 0xDE4ED944, level = 15 },                        # Snowstorm Leopard
-  { move = 0x15138722, level = 40 },                        # Will-o'-the-Wisp Shot
-  { move = 0x828A53C8, level = 46 },                        # Plasma Ball
-]
+id = "senkuro_hajime"  # Senkuro Hajime
+
+[edit.moves]
+whs00500 = 8  # Astro Break
+whs01710 = 15  # Snowstorm Leopard
+whs01590 = 40  # Will-o'-the-Wisp Shot
+whs01970 = 46  # Plasma Ball
 
 [[edit.cards]]
-id = 0x2780FC5A  # FW/MF · forest
+id = "c05027610"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 257, technique = 225, pressure = 205, physical = 153, intelligence = 220, agility = 207, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso da floresta[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]森の勢い[C]\\n「ストライカー」の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林冲劲[C]\\n「射手」的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林衝勁[C]\\n「射手」的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027610"
+head = "_face/05_GO2/c05027610/c05027610.g4tx"
+hair = "#AFA694"
+face = "#F8C89A"
+iris = "#585947"
+skin = "#F8C89A"

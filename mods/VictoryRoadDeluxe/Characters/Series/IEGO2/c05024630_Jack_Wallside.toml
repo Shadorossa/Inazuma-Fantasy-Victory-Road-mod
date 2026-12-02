@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024630"  # Jack Wallside
 birthday = { month = 7, day = 28 }
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x1B44E1DA, level = 23 },                        # Stone Wall
-  { move = 0xA8215D7C, level = 35 },                        # The Mountain
-  { move = 0x72BFA108, level = 56 },                        # Wall of Atlantis
-]
 VRFW.MoveGrades = [
   { Move = 0x7D6E9A87, Grade = 1 },                         # The Wall
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kabeyama"]
 celebration_auto = "VictoryRoadDeluxe.cross_kabeyama"
 
+[edit.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
 [[edit.cards]]
-id = 0x07033136  # DF/MF · mountain
+id = "c05024630"  # DF/MF · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 151, control = 196, technique = 150, pressure = 294, physical = 204, intelligence = 329, agility = 198, freedom = 213 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]O muro que não cai[C]\\nPor cada colega da saga I
 description.ja = "[CPASSIVE01]崩れぬ壁[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]不倒之墙[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]不倒之牆[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024630"
+head = "_face/05_GO2/c05024630/c05024630.g4tx"
+hair = "#355F49"
+face = "#BB8652"
+iris = "#2C2B26"
+skin = "#BB8652"

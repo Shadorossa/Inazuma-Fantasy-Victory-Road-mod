@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728070"  # Castor Fatica
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "castor_fatica"  # Castor Fatica
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whd00260 = 20  # Circus Block
+whd00400 = 30  # No Escape
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x08D4230D  # DF/MF · mountain
+id = "c11728070"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dique de contenção[C]\\nNo seu meio-campo: poder
 description.ja = "[CPASSIVE01]防波堤[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]拦水坝[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]攔水壩[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728070"
+head = "_face/11_VICTORY/c11728070/c11728070.g4tx"
+hair = "#805978"
+face = "#FEDACA"
+iris = "#8AD8D8"
+skin = "#FFDACA"

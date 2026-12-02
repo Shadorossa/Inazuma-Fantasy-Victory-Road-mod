@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005870"  # Terrence Anthem
-moves = [
-  { move = 0x5643C944, level = 9 },                         # Killer Slide
-  { move = 0x4D1E465C, level = 21 },                        # Fake Bomber
-  { move = 0x3D4653B0, level = 27 },                        # Poison Fog
-  { move = 0x47380F29, level = 71 },                        # Echo Ball
-]
+id = "terrence_anthem"  # Terrence Anthem
+
+[edit.moves]
+whd00020 = 9  # Killer Slide
+whd00330 = 21  # Fake Bomber
+who00120 = 27  # Poison Fog
+who00570 = 71  # Echo Ball
 
 [[edit.cards]]
-id = 0x5FC2C92E  # DF/MF · fire
+id = "c01005870"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 192, technique = 185, pressure = 223, physical = 236, intelligence = 254, agility = 186, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça implacável[C]\\nSe estiver a perder: pod
 description.ja = "[CPASSIVE01]容赦なき鎧[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]无情铠甲[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]無情鎧甲[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005870"
+head = "_face/01_IE1/c01005870/c01005870.g4tx"
+hair = "#A7310B"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

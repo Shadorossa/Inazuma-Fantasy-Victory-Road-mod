@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013530"  # Moos Akka
-moves = [
-  { move = 0x6B1CF436, level = 17 },                        # Bewildered
-  { move = 0xEFFC6FA8, level = 25 },                        # Warhead
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x0CF4E55C, level = 46 },                        # Double Touch
-]
+id = "moos_akka"  # Moos Akka
+
+[edit.moves]
+who00140 = 17  # Bewildered
+whs01530 = 25  # Warhead
+who00730 = 26  # Hey Presto
+who00300 = 46  # Double Touch
 
 [[edit.cards]]
-id = 0x7945C6B2  # MF/FW · fire
+id = "c04013530"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013530"
+head = "_face/04_GO1/c04013530/c04013530.g4tx"
+hair = "#865E98"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

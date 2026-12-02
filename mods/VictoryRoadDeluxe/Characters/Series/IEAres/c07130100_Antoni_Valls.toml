@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130100"  # Antoni Valls
-moves = [
-  { move = 0x2FB941B3, level = 13 },                        # Stone Prison
-  { move = 0x47380F29, level = 20 },                        # Echo Ball
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-]
+id = "antoni_valls"  # Antoni Valls
+
+[edit.moves]
+whd00670 = 13  # Stone Prison
+who00570 = 20  # Echo Ball
+who00590 = 30  # Air Ride
+who00220 = 30  # Dash Storm
 
 [[edit.cards]]
-id = 0xC7A0081B  # DF/MF · wind
+id = "c07130100"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 198, technique = 190, pressure = 235, physical = 230, intelligence = 279, agility = 209, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eco do vento[C]\\nPor cada colega de Vento em camp
 description.ja = "[CPASSIVE01]風のこだま[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之回响[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之迴響[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130100"
+head = "_face/07_ARES/c07130100/c07130100.g4tx"
+hair = "#006FAF"
+face = "#FDC7A1"
+iris = "#604975"
+skin = "#FDC7A1"

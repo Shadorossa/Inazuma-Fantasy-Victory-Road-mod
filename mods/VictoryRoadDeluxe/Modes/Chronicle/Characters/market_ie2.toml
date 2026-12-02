@@ -1,51 +1,36 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "ebirina"  # Ebirina
-base = "c02029240"
-name.en = "Ebirina"
-name.ja = "エビリーナ"
-name.es = "Ebirina"
-name.fr = "Ebirina"
-name.de = "Ebirina"
-name.it = "Ebirina"
-name.pt = "Ebirina"
-name.zh_hans = "Ebirina"
-name.zh_hant = "Ebirina"
-description.es = "Es susceptible a los productos de AEON,\nasí que los compra sin saber si realmente son útiles."
-description.en = "She's easily swayed by AEON products,\nso she buys them without knowing if they're actually useful."
-description.fr = "Elle est influençable face aux produits AEON,\ndonc elle les achète sans savoir s'ils sont vraiment utiles."
-description.de = "Sie ist anfällig für AEON-Produkte\nund kauft sie, ohne zu wissen, ob sie wirklich nützlich sind."
-description.it = "È facilmente influenzabile dai prodotti AEON,\nquindi li compra senza sapere se siano davvero utili."
-description.pt = "Ela é suscetível aos produtos da AEON,\nentão os compra sem saber se são realmente úteis."
-description.ja = "イオンの商品にすぐ心を奪われ、\n役に立つかもわからずに買ってしまう。"
-description.zh_hans = "很容易被永旺的商品吸引，\n不管有没有用都会买下来。"
-description.zh_hant = "很容易被永旺的商品吸引，\n不管有沒有用都會買下來。"
-short.ja = "エビリーナ"
-short.en = "Ebirina"
-short.es = "Ebirina"
-short.fr = "Ebirina"
-short.de = "Ebirina"
-short.it = "Ebirina"
-short.pt = "Ebirina"
-short.zh_hans = "Ebirina"
-short.zh_hant = "Ebirina"
-upper.ja = "エビリーナ"
-upper.en = "EBIRINA"
-upper.es = "EBIRINA"
-upper.fr = "EBIRINA"
-upper.de = "EBIRINA"
-upper.it = "EBIRINA"
-upper.pt = "EBIRINA"
-upper.zh_hans = "EBIRINA"
-upper.zh_hant = "EBIRINA"
+template = "in_chikita"
+name = { all = "Ebirina", ja = "エビリーナ" }
+description = { all = """
+She's easily swayed by AEON products,
+so she buys them without knowing if they're actually useful.""", es = """
+Es susceptible a los productos de AEON,
+así que los compra sin saber si realmente son útiles.""", fr = """
+Elle est influençable face aux produits AEON,
+donc elle les achète sans savoir s'ils sont vraiment utiles.""", de = """
+Sie ist anfällig für AEON-Produkte
+und kauft sie, ohne zu wissen, ob sie wirklich nützlich sind.""", it = """
+È facilmente influenzabile dai prodotti AEON,
+quindi li compra senza sapere se siano davvero utili.""", pt = """
+Ela é suscetível aos produtos da AEON,
+então os compra sem saber se são realmente úteis.""", ja = """
+イオンの商品にすぐ心を奪われ、
+役に立つかもわからずに買ってしまう。""", zh_hans = """
+很容易被永旺的商品吸引，
+不管有没有用都会买下来。""", zh_hant = """
+很容易被永旺的商品吸引，
+不管有沒有用都會買下來。""" }
+short = { all = "Ebirina", ja = "エビリーナ" }
+upper = { all = "EBIRINA", ja = "エビリーナ" }
+row = "c02025310"
 
 [add.base_row]
-id = 0xE711C6C6
-name = "c02025310"
 name_text = 0x210EE5A1
 short_name_text = 0x210EE5A1
 upper_name_text = 0x210EE5A1
@@ -54,35 +39,56 @@ gender = 2
 description_text = 0x4862E9AD
 
 [[add.cards]]
-id = 0xFFF7C4FB
-from = 0x061964FB
+id = "market_ie2_ebirina_card"
+from = "c05028040"
 growth_pattern = 1
-cells = { c6 = 9, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x2B343D01, level = 1 },
-    { move = 0x70417B2E, level = 13 },
-    { move = 0x27D9B69F, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00070 = 1  # Cyclone
+who00250 = 13  # Deceptor Dribble
+who00330 = 20  # Prima Donna
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02025310"
+head = "_face/02_IE2/c02025310/c02025310.g4tx"
+hair = "#916659"
+face = "#ECB990"
+iris = "#747239"
+skin = "#ECB990"
 
 [[add]]
 id = "shuu_maimai"  # Shuu Maimai
-base = "c02029240"
+template = "in_chikita"
 name = "Shuu Maimai"
 short = "Mai Mai"
-description.es = "Da la imagen de una hermana mayor\nresponsable, pero, en secreto, es un poco sentimental."
-description.en = "She gives off the image of a responsible\nolder sister, but secretly, she's a bit sentimental."
-description.fr = "Elle donne l'image d'une grande sœur\nresponsable, mais, secrètement, elle est un peu sentimentale."
-description.de = "Sie wirkt wie eine verantwortungsbewusste\nältere Schwester, ist aber insgeheim etwas sentimental."
-description.it = "Dà l'immagine di una sorella maggiore\nresponsabile, ma, segretamente, è un po' sentimentale."
-description.pt = "Ela passa a imagem de uma irmã mais velha\nresponsável, mas, secretamente, é um pouco sentimental."
-description.ja = "しっかり者のお姉さんに見えるけど、\n実はちょっぴり感傷的。"
-description.zh_hans = "看起来像可靠的大姐姐，\n其实有点多愁善感。"
-description.zh_hant = "看起來像可靠的大姊姊，\n其實有點多愁善感。"
+description = { all = """
+She gives off the image of a responsible
+older sister, but secretly, she's a bit sentimental.""", es = """
+Da la imagen de una hermana mayor
+responsable, pero, en secreto, es un poco sentimental.""", fr = """
+Elle donne l'image d'une grande sœur
+responsable, mais, secrètement, elle est un peu sentimentale.""", de = """
+Sie wirkt wie eine verantwortungsbewusste
+ältere Schwester, ist aber insgeheim etwas sentimental.""", it = """
+Dà l'immagine di una sorella maggiore
+responsabile, ma, segretamente, è un po' sentimentale.""", pt = """
+Ela passa a imagem de uma irmã mais velha
+responsável, mas, secretamente, é um pouco sentimental.""", ja = """
+しっかり者のお姉さんに見えるけど、
+実はちょっぴり感傷的。""", zh_hans = """
+看起来像可靠的大姐姐，
+其实有点多愁善感。""", zh_hant = """
+看起來像可靠的大姊姊，
+其實有點多愁善感。""" }
+row = "c02026260"
 
 [add.base_row]
-id = 0xBB2795D8
-name = "c02026260"
 name_text = 0x0C41E6FC
 short_name_text = 0x32BC6885
 upper_name_text = 0x32BC6885
@@ -91,62 +97,59 @@ gender = 2
 description_text = 0x54F1496A
 
 [[add.cards]]
-id = 0xFFF7C4FC
-from = 0x061964FB
+id = "market_ie2_shuu_maimai_card"
+from = "c05028040"
 growth_pattern = 1
-cells = { c6 = 9, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x19025F83, level = 1 },
-    { move = 0xB3BD79DA, level = 13 },
-    { move = 0x7EEA4EE9, level = 20 },
-    { move = 0x5B6C28ED, level = 30 },
-    { move = 0x49933AEE, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00050 = 1  # Quick Draw
+whs00180 = 13  # Patriot Shot
+whd00210 = 20  # Blade Attack
+who00260 = 30  # Invisible Fake
+whd00530 = 38  # Perfect Tower
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02026260"
+head = "_face/02_IE2/c02026260/c02026260.g4tx"
+hair = "#B05D15"
+face = "#FFE1B1"
+iris = "#60BEBE"
+skin = "#FFDEAD"
 
 [[add]]
 id = "hide_king"  # Hide King
-base = "c02029240"
-name.en = "Hide King"
-name.ja = "ヒデ"
-name.es = "Hide King"
-name.fr = "Hide King"
-name.de = "Hide King"
-name.it = "Hide King"
-name.pt = "Hide King"
-name.zh_hans = "Hide King"
-name.zh_hant = "Hide King"
-short.en = "Hide"
-short.ja = "ヒデ"
-short.es = "Hide"
-short.fr = "Hide"
-short.de = "Hide"
-short.it = "Hide"
-short.pt = "Hide"
-short.zh_hans = "Hide"
-short.zh_hant = "Hide"
-description.es = "Quiere bailar tango, pero le da vergüenza\nbuscar una pareja."
-description.en = "He wants to dance tango, but he's too shy\nto look for a partner."
-description.fr = "Il veut danser le tango, mais il a honte\nde chercher une partenaire."
-description.de = "Er möchte Tango tanzen, schämt sich aber,\nsich eine Partnerin zu suchen."
-description.it = "Vuole ballare il tango, ma si vergogna\ndi cercare una partner."
-description.pt = "Ele quer dançar tango, mas tem vergonha\nde procurar uma parceira."
-description.ja = "タンゴを踊りたいけれど、\n恥ずかしくてパートナーを探せない。"
-description.zh_hans = "想跳探戈，却害羞得\n不敢去找舞伴。"
-description.zh_hant = "想跳探戈，卻害羞得\n不敢去找舞伴。"
-upper.ja = "ヒデ"
-upper.en = "HIDE"
-upper.es = "HIDE"
-upper.fr = "HIDE"
-upper.de = "HIDE"
-upper.it = "HIDE"
-upper.pt = "HIDE"
-upper.zh_hans = "HIDE"
-upper.zh_hant = "HIDE"
+template = "in_chikita"
+name = { all = "Hide King", ja = "ヒデ" }
+short = { all = "Hide", ja = "ヒデ" }
+description = { all = """
+He wants to dance tango, but he's too shy
+to look for a partner.""", es = """
+Quiere bailar tango, pero le da vergüenza
+buscar una pareja.""", fr = """
+Il veut danser le tango, mais il a honte
+de chercher une partenaire.""", de = """
+Er möchte Tango tanzen, schämt sich aber,
+sich eine Partnerin zu suchen.""", it = """
+Vuole ballare il tango, ma si vergogna
+di cercare una partner.""", pt = """
+Ele quer dançar tango, mas tem vergonha
+de procurar uma parceira.""", ja = """
+タンゴを踊りたいけれど、
+恥ずかしくてパートナーを探せない。""", zh_hans = """
+想跳探戈，却害羞得
+不敢去找舞伴。""", zh_hant = """
+想跳探戈，卻害羞得
+不敢去找舞伴。""" }
+upper = { all = "HIDE", ja = "ヒデ" }
+row = "c02028550"
 
 [add.base_row]
-id = 0x759AA7AD
-name = "c02028550"
 name_text = 0x02FB0A4A
 short_name_text = 0x1F6A891D
 upper_name_text = 0x1F6A891D
@@ -154,99 +157,110 @@ model = 0xECBDC1EC
 description_text = 0x56E9B22A
 
 [[add.cards]]
-id = 0xFFF7C4FD
-from = 0x3D9ED3F0
+id = "market_ie2_hide_king_card"
+from = "c01000010_5"
 position = "df"
 sub_position = "mf"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x33ED6677, level = 1 },
-    { move = 0x261BDCA8, level = 13 },
-    { move = 0x7EEA4EE9, level = 20 },
-    { move = 0x4E9A9232, level = 30 },
-    { move = 0x7A67325B, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00160 = 1  # Doppelganger
+who00230 = 13  # Moonsault
+whd00210 = 20  # Blade Attack
+whd00130 = 30  # Spinning Cut
+whd00410 = 38  # Flame Dance
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02028550"
+head = "_face/02_IE2/c02028550/c02028550.g4tx"
+hair = "#345666"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"
 
 [[edit]]
-id = "c11902060"  # Astram B. Schiller
+id = "astram_b_schiller"  # Astram B. Schiller
 base_row = { flag_31 = 0 }
 
 [[edit.cards]]
-id = 0xFFF7C515
-from = 0x105DB7FF
+id = "market_ie2_astram_b_schiller_card"
+from = "c07020010@hero7"
 position = "gk"
 growth_pattern = 1
 rank = 3
 ability_board = 0
 special_rarity = 0
 cells = { c6 = 9, flag_37 = 1 }
-moves = [
-    { move = 0x8B31808E, level = 13 },
-    { move = 0xB907E20C, level = 20 },
-    { move = 0xA01CD34D, level = 30 },
-    { move = 0xF2CB0879, level = 38 },
-    { move = 0xAD6E4BF9, level = 43 },
-    { move = 0x00000000, level = 0 },
-  ]
+
+[edit.cards.moves]
+whk00410 = 13  # Wormhole
+whk00430 = 20  # Procyon Net
+whk00420 = 30  # Temporal Wall
+whk00240 = 38  # Mugen the Hand
+whd00180 = 43  # Harvest
 
 [[edit]]
 id = "c11902340"  # Xavier Foster
-base_row = { model = 0xC7A9639C, voice_bank = 0x6CFE2D23, flag_31 = 0 }
+base_row = { model = 0xC7A9639C, voice_bank = "c02021510", flag_31 = 0 }
 model_row = { force_kit = 1 }
 
 [[edit.cards]]
-id = 0xFFF7C516
-from = 0xC50A2351
-moves = [
-    { move = 0xC3D894B7, level = 1 },
-    { move = 0x65766A4F, level = 13 },
-    { move = 0x6DAEF91C, level = 20 },
-    { move = 0xB633C4E1, level = 30 },
-    { move = 0x2296A01A, level = 38 },
-    { move = 0xDAC3A5F6, level = 43 },
-  ]
+id = "market_ie2_c11902340_card"
+from = "c02021510"
+
+[edit.cards.moves]
+whs01100 = 1  # The Dawn
+whs00510 = 13  # Meteor Blade
+whs00810 = 20  # Supernova
+whd00290 = 30  # Photon Crash
+who00430 = 38  # Southern Cross
+whs01110 = 43  # Big Bang
 
 [[edit]]
 id = "c02023390"  # Shawn Froste
-base_row = { voice_bank = 0x94203E9C }
+base_row = { voice_bank = "c02023370" }
 
 [[edit.cards]]
-id = 0xFFF7C51B
-from = 0x3DD430EE
+id = "market_ie2_c02023390_card"
+from = "c02023370"
 growth_pattern = 1
-moves = [
-    { move = 0x039DBAAC, level = 1 },
-    { move = 0x19C3F43D, level = 13 },
-    { move = 0xDCF43422, level = 20 },
-    { move = 0x79224D8B, level = 30 },
-    { move = 0x5E5AF1A9, level = 38 },
-    { move = 0xB7F1AED6, level = 43 },
-  ]
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 13  # Eternal Blizzard
+who00290 = 20  # Aurora Dribble
+whs00200 = 30  # Freeze Shot
+whs00930 = 38  # Northern Impact
+whd00390 = 43  # Double Cyclone
 
 [[edit]]
 id = "c02024320"  # Nathan Swift
-base_row = { voice_bank = 0xB28C9293 }
+base_row = { voice_bank = "c01000020" }
 
 [[edit.cards]]
-id = 0xFFF7C51E
-from = 0xEF429E90
+id = "market_ie2_c02024320_card"
+from = "c02024300"
 growth_pattern = 1
-moves = [
-    { move = 0x37A1B17B, level = 1 },
-    { move = 0x22EF6FDB, level = 13 },
-    { move = 0x3C843987, level = 20 },
-    { move = 0x1A868BED, level = 30 },
-    { move = 0x17A96A44, level = 38 },
-    { move = 0x3BF45E9A, level = 43 },
-  ]
+
+[edit.cards.moves]
+whs00370 = 1  # Fire Rooster
+whs00860 = 13  # Dark Phoenix
+who00020 = 20  # Flurry Dash
+whd00250 = 30  # Clone Defence
+who00010 = 38  # Clone Faker
+whs00870 = 43  # Triple Boost
 
 [[edit]]
 id = "VictoryRoadDeluxe.ebirina"
 
 [[edit.cards]]
-id = 0xFFF7C4FB
+id = "market_ie2_ebirina_card"
 growth = "normal"
 stats = { kick = 151, control = 288, technique = 308, pressure = 159, physical = 174, intelligence = 231, agility = 166, freedom = 335 }
 
@@ -254,7 +268,7 @@ stats = { kick = 151, control = 288, technique = 308, pressure = 159, physical =
 id = "VictoryRoadDeluxe.shuu_maimai"
 
 [[edit.cards]]
-id = 0xFFF7C4FC
+id = "market_ie2_shuu_maimai_card"
 growth = "normal"
 stats = { kick = 274, control = 231, technique = 235, pressure = 212, physical = 163, intelligence = 236, agility = 174, freedom = 224 }
 
@@ -262,6 +276,6 @@ stats = { kick = 274, control = 231, technique = 235, pressure = 212, physical =
 id = "VictoryRoadDeluxe.hide_king"
 
 [[edit.cards]]
-id = 0xFFF7C4FD
+id = "market_ie2_hide_king_card"
 growth = "normal"
 stats = { kick = 154, control = 186, technique = 178, pressure = 266, physical = 244, intelligence = 281, agility = 216, freedom = 397 }

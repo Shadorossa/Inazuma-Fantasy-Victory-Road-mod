@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035510"  # Kazar Kibane
-moves = [
-  { move = 0xA9062A29, level = 1 },                         # Ultrasonic
-  { move = 0x58B5859E, level = 15 },                        # Whip Crack
-  { move = 0x8B31808E, level = 28 },                        # Wormhole
-  { move = 0x9EA7BBCD, level = 30 },                        # Magmire
-]
+id = "kazar_kibane"  # Kazar Kibane
+
+[edit.moves]
+whk00820 = 1  # Ultrasonic
+whk00780 = 15  # Whip Crack
+whk00410 = 28  # Wormhole
+who01230 = 30  # Magmire
 
 [[edit.cards]]
-id = 0x8347B9A5  # GK/MF · forest
+id = "c06035510"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 220, technique = 158, pressure = 219, physical = 236, intelligence = 224, agility = 227, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nControlo [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]確かな手[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳健之手[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩健之手[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035510"
+head = "_face/06_GO3/c06035510/c06035510.g4tx"
+hair = "#50AF5E"
+face = "#50AF5E"
+iris = ""
+skin = "#9DA2A7"

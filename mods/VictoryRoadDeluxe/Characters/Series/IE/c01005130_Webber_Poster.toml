@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005130"  # Webber Poster
-moves = [
-  { move = 0x01DB04F5, level = 13 },                        # Defence Scan
-  { move = 0x261BDCA8, level = 26 },                        # Moonsault
-  { move = 0x0455B9CE, level = 37 },                        # Run Ball Run
-  { move = 0xDF70E04C, level = 40 },                        # Rodeo Clown
-]
+id = "webber_poster"  # Webber Poster
+
+[edit.moves]
+whd00140 = 13  # Defence Scan
+who00230 = 26  # Moonsault
+whs00250 = 37  # Run Ball Run
+who00090 = 40  # Rodeo Clown
 
 [[edit.cards]]
-id = 0x347F37A5  # MF/DF · fire
+id = "c01005130"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 244, technique = 219, pressure = 162, physical = 189, intelligence = 174, agility = 170, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização precisa[C]\\nCom um colega médio de
 description.ja = "[CPASSIVE01]精密なフィニッシュ[C]\\n火属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]精确终结[C]\\n场上有火属性的中场的队友时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]精確終結[C]\\n場上有火屬性的中場的隊友時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005130"
+head = "_face/01_IE1/c01005130/c01005130.g4tx"
+hair = "#C9C6A5"
+face = "#E7B06F"
+iris = "#605D32"
+skin = "#E7B06F"

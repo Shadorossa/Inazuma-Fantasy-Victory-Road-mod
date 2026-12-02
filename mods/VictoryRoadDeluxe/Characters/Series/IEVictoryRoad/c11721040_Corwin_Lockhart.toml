@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721040"  # Corwin Lockhart
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "corwin_lockhart"  # Corwin Lockhart
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00200 = 30  # Heaven's Time
+whd00070 = 30  # Cyclone
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x5EF13F44  # DF/MF · wind
+id = "c11721040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Rotação de brisa[C]\\nVelocidade de movimento [C
 description.ja = "[CPASSIVE01]そよ風のローテーション[C]\\n[CPASSIVE01]バレーボール部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]微风轮转[C]\\n所有[CPASSIVE01]排球社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]微風輪轉[C]\\n所有[CPASSIVE01]排球社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721040"
+head = "_face/11_VICTORY/c11721040/c11721040.g4tx"
+hair = "#4A5666"
+face = "#FEDACA"
+iris = "#DDDA71"
+skin = "#FFDACA"

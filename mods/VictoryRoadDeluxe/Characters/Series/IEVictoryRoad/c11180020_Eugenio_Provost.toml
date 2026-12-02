@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180020"  # Eugenio Provost
-moves = [
-  { move = 0xF14FDC17, level = 13 },                        # Shot Pocket
-  { move = 0x35462500, level = 20 },                        # Crescent Cross
-  { move = 0x50E88A33, level = 30 },                        # Fist Beam
-  { move = 0x06B22DB5, level = 38 },                        # Gyro-Blocker
-]
+id = "eugenio_provost"  # Eugenio Provost
+
+[edit.moves]
+whk00040 = 13  # Shot Pocket
+whk01110 = 20  # Crescent Cross
+whk01050 = 30  # Fist Beam
+whk01030 = 38  # Gyro-Blocker
 
 [[edit.cards]]
-id = 0x2CFE041B  # GK/MF · fire
+id = "c11180020"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 197, technique = 159, pressure = 219, physical = 262, intelligence = 204, agility = 265, freedom = 252 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Raio Guardião[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]守護の閃光[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]守护光线[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]守護光線[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180020"
+head = "_face/11_VICTORY/c11180020/c11180020.g4tx"
+hair = "#E38CEB"
+face = "#FEE0D6"
+iris = "#CBF47E"
+skin = "#FEE0D6"

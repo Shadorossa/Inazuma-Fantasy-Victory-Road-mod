@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001040"  # Fürimmer Jung
-moves = [
-  { move = 0x17110E3B, level = 1 },                         # Jumbo Sandwich
-  { move = 0x4A17EE80, level = 39 },                        # Hunter's Net
-  { move = 0x179492C5, level = 39 },                        # Center Scythe Slice
-  { move = 0x5739C70C, level = 56 },                        # Guided Collide
-]
+id = "f_rimmer_jung"  # Fürimmer Jung
+
+[edit.moves]
+whd00850 = 1  # Jumbo Sandwich
+whd00730 = 39  # Hunter's Net
+whd01280 = 39  # Center Scythe Slice
+who00960 = 56  # Guided Collide
 
 [[edit.cards]]
-id = 0xA7A673A5  # DF/MF · forest
+id = "c04001040"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 207, technique = 279, pressure = 184, physical = 281, intelligence = 232, agility = 139, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sempre jovem[C]\\nPor cada aliado de [CPASSIVE01]M
 description.ja = "[CPASSIVE01]永遠の若さ[C]\\nピッチ上の[CPASSIVE01]万能坂中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]永远年轻[C]\\n场上每有1名[CPASSIVE01]万能坂[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]永遠年輕[C]\\n場上每有1名[CPASSIVE01]萬能坂[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001040"
+head = "_face/04_GO1/c04001040/c04001040.g4tx"
+hair = "#302D3E"
+face = "#BA8D6C"
+iris = "#435724"
+skin = "#BA8D6C"

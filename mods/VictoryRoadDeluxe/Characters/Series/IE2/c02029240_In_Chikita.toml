@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029240"  # In Chikita
-moves = [
-  { move = 0xACAC21CE, level = 15 },                        # Fake Ball
-  { move = 0x6C6C932B, level = 15 },                        # Megaton Head
-  { move = 0x7A67325B, level = 27 },                        # Flame Dance
-  { move = 0xDD365E15, level = 48 },                        # Mole Shuffle
-]
+id = "in_chikita"  # In Chikita
+
+[edit.moves]
+whd00080 = 15  # Fake Ball
+whs00910 = 15  # Megaton Head
+whd00410 = 27  # Flame Dance
+who00390 = 48  # Mole Shuffle
 
 [[edit.cards]]
-id = 0x7886E97E  # FW/MF · fire
+id = "c02029240"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança da faísca[C]\\nQuando um colega de Fogo te
 description.ja = "[CPASSIVE01]火花の舞[C]\\n火属性の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火花之舞[C]\\n火属性的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火花之舞[C]\\n火屬性的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029240"
+head = "_face/02_IE2/c02029240/c02029240.g4tx"
+hair = "#59513A"
+face = "#FABC71"
+iris = "#D49158"
+skin = "#FABC71"

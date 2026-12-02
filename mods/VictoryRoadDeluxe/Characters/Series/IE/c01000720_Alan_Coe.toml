@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000720"  # Alan Coe
-moves = [
-  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
-  { move = 0xDEB28A7B, level = 30 },                        # Monkey Turn
-  { move = 0x0455B9CE, level = 48 },                        # Run Ball Run
-  { move = 0x6ADE9E01, level = 51 },                        # Illusory Ball
-]
+id = "alan_coe"  # Alan Coe
+
+[edit.moves]
+whs00330 = 1  # Tarzan Kick
+who00190 = 30  # Monkey Turn
+whs00250 = 48  # Run Ball Run
+who00040 = 51  # Illusory Ball
 
 [[edit.cards]]
-id = 0x1E378A64  # MF/FW · forest
+id = "c01000720"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 275, technique = 285, pressure = 174, physical = 150, intelligence = 227, agility = 154, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Soneca do coala[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]コアラの昼寝[C]\\nピッチ上の[CPASSIVE01]野生中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]考拉午睡[C]\\n场上每有1名[CPASSIVE01]野生[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無尾熊午睡[C]\\n場上每有1名[CPASSIVE01]野生[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000720"
+head = "_face/01_IE1/c01000720/c01000720.g4tx"
+hair = "#AF8E74"
+face = "#FFB45A"
+iris = "#000000"
+skin = "#FFB45A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190140"  # Yetzy Klaus
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-]
+id = "yetzy_klaus"  # Yetzy Klaus
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+whd00150 = 20  # Ghost Pull
+who01020 = 30  # Black Tide Ride
+whd00730 = 30  # Hunter's Net
 
 [[edit.cards]]
-id = 0x4606E01A  # DF/MF · wind
+id = "c11190140"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Maré do Abismo[C]\\nPor cada colega «Ilusionista
 description.ja = "[CPASSIVE01]深淵の潮[C]\\nピッチ上の「トリックスター」の同じチームの味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]深渊之潮[C]\\n场上每有1名「幻术师」的同队的队友：\\n对方全队控球[CPASSIVE01]-2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]深淵之潮[C]\\n場上每有1名「幻術師」的同隊的隊友：\\n對方全隊控球[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190140"
+head = "_face/11_VICTORY/c11190140/c11190140.g4tx"
+hair = "#232740"
+face = "#FFDCC9"
+iris = "#8EBFC7"
+skin = "#FFDCC9"

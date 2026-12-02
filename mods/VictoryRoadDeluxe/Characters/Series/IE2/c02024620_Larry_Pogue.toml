@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024620"  # Larry Pogue
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0xC05C40D9, level = 12 },                        # Sweet Deal
-  { move = 0x4F9953BB, level = 24 },                        # Baby Corodragon
-  { move = 0x1A472053, level = 44 },                        # Double Wrath Shot
-]
+id = "larry_pogue"  # Larry Pogue
 VRFW.MoveGrades = [
   { Move = 0xC05C40D9, Grade = 1 },                         # Sweet Deal
 ]
 
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs01300 = 12  # Sweet Deal
+whs00420 = 24  # Baby Corodragon
+whs00640 = 44  # Double Wrath Shot
+
 [[edit.cards]]
-id = 0xDBBF3EF9  # FW/MF · forest
+id = "c02024620"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Patada da folhagem[C]\\nQuando um colega «Canhone
 description.ja = "[CPASSIVE01]茂みの爪撃[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]枝叶爪击[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]枝葉爪擊[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024620"
+head = "_face/02_IE2/c02024620/c02024620.g4tx"
+hair = "#C83339"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

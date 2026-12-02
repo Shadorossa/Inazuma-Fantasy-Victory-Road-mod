@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080060"  # Asten Royds
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x0F4F25F0, level = 30 },                        # The Stronghold
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "asten_royds"  # Asten Royds
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whd00400 = 20  # No Escape
+whd10060 = 30  # The Stronghold
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x83CE12BA  # DF/GK · mountain
+id = "c11080060"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 177, technique = 178, pressure = 244, physical = 292, intelligence = 259, agility = 193, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Peso da coroa[C]\\nSe estiver a ganhar: poder de [
 description.ja = "[CPASSIVE01]王冠の重み[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]王冠之重[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]王冠之重[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080060"
+head = "_face/11_VICTORY/c11080060/c11080060.g4tx"
+hair = "#465268"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

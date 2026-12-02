@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024910_5100"  # Gentian
-moves = [
-  { move = 0xAC1ACF1C, level = 2 },                         # Flower Plower
-  { move = 0x0D0B77EA, level = 14 },                        # Floral Fiesta
-  { move = 0xF7E49F60, level = 41 },                        # Magnetism
-  { move = 0x8917BF4B, level = 42 },                        # Willy-Willy
-]
+
+[edit.moves]
+whs02150 = 2  # Flower Plower
+whd01090 = 14  # Floral Fiesta
+whd01030 = 41  # Magnetism
+whd01260 = 42  # Willy-Willy
 
 [[edit.cards]]
-id = 0x02ECD795  # FW/DF · mountain
+id = "c05024910_5100"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 313, control = 257, technique = 271, pressure = 132, physical = 190, intelligence = 176, agility = 207, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024910_5100"
+head = "_face/05_GO2/c05024910/c05024910.g4tx"
+hair = "#EECE94"
+face = "#B3885A"
+iris = "#FE8515"
+skin = "#B3885A"

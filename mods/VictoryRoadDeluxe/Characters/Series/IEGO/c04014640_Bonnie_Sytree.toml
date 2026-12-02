@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014640"  # Bonnie Sytree
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x6F918884, level = 26 },                        # Easy Breezy
-  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
-]
+id = "bonnie_sytree"  # Bonnie Sytree
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+who00710 = 13  # Future Eye
+who00740 = 26  # Easy Breezy
+whd00720 = 31  # Mystifying Mist
 
 [[edit.cards]]
-id = 0xA995D695  # MF/DF · fire
+id = "c04014640"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Antecipação[C]\\nPor cada adversário «Ilusioni
 description.ja = "[CPASSIVE01]先読み[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]预判[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]預判[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014640"
+head = "_face/04_GO1/c04014640/c04014640.g4tx"
+hair = "#E8DF7E"
+face = "#FFE1B1"
+iris = "#D5AAD5"
+skin = "#FFE1B1"

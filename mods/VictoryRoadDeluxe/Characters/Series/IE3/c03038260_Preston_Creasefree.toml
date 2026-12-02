@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038260"  # Preston Creasefree
-moves = [
-  { move = 0x74CC079C, level = 15 },                        # Big Fan
-  { move = 0x2EBA803A, level = 48 },                        # Dirt Ball
-  { move = 0x039DBAAC, level = 55 },                        # Land of Ice
-  { move = 0x7F2824DE, level = 60 },                        # Dual Storm
-]
+id = "preston_creasefree"  # Preston Creasefree
+
+[edit.moves]
+who00450 = 15  # Big Fan
+whs00360 = 48  # Dirt Ball
+whd00240 = 55  # Land of Ice
+whd00310 = 60  # Dual Storm
 
 [[edit.cards]]
-id = 0x691BCE9D  # MF/DF · fire
+id = "c03038260"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 246, technique = 247, pressure = 205, physical = 171, intelligence = 234, agility = 178, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tática das cinzas[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]残り火の戦術[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]灰烬之战术[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灰燼之戰術[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038260"
+head = "_face/03_IE3/c03038260/c03038260.g4tx"
+hair = "#253346"
+face = "#F1B67B"
+iris = "#16567A"
+skin = "#F1B67B"

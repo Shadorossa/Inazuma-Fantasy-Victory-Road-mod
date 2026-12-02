@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037320"  # Irina Swift
-moves = [
-  { move = 0x332CCDC9, level = 9 },                         # Heel Kick
-  { move = 0x0CF4E55C, level = 12 },                        # Double Touch
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0xB4757AB8, level = 38 },                        # Divine Stamp
-]
+id = "irina_swift"  # Irina Swift
 VRFW.MoveGrades = [
   { Move = 0x332CCDC9, Grade = 1 },                         # Heel Kick
 ]
 
+[edit.moves]
+whs00570 = 9  # Heel Kick
+who00300 = 12  # Double Touch
+who00160 = 13  # Afterimage
+whd00190 = 38  # Divine Stamp
+
 [[edit.cards]]
-id = 0x54D671F8  # FW/MF · forest
+id = "c03037320"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Arranque ardente do matagal[C]\\nNo início de cad
 description.ja = "[CPASSIVE01]茂みの燃える立ち上がり[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]密林之炽热开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]密林之熾熱開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037320"
+head = "_face/03_IE3/c03037320/c03037320.g4tx"
+hair = "#F0CC90"
+face = "#D6A05A"
+iris = "#384C10"
+skin = "#D6A05A"

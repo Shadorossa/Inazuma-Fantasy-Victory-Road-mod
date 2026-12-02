@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009140"  # Attley Hightable
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0x4523C86D, level = 19 },                        # Killer Blade
-  { move = 0x5C38F92C, level = 26 },                        # Mistral
-  { move = 0xA3980723, level = 48 },                        # Colosseum Guard
-]
+id = "attley_hightable"  # Attley Hightable
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00190 = 19  # Killer Blade
+whk00180 = 26  # Mistral
+whk00620 = 48  # Colosseum Guard
 
 [[edit.cards]]
-id = 0x31E81EDA  # GK/MF · forest
+id = "c01009140"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça atenta da floresta[C]\\nPor cada colega d
 description.ja = "[CPASSIVE01]森の油断なき鎧[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]森之警觉铠甲[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]森之警覺鎧甲[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009140"
+head = "_face/01_IE1/c01009140/c01009140.g4tx"
+hair = "#506070"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

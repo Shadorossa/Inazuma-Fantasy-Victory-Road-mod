@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007230"  # Mack Ramey
-moves = [
-  { move = 0x7D6E9A87, level = 15 },                        # The Wall
-  { move = 0x67F17FA8, level = 33 },                        # Mega Quake
-  { move = 0x3526A49C, level = 50 },                        # Road Roller
-  { move = 0x3069B219, level = 59 },                        # Super Sumo Stomp
-]
+id = "mack_ramey"  # Mack Ramey
+
+[edit.moves]
+whd00010 = 15  # The Wall
+whd00200 = 33  # Mega Quake
+whd00460 = 50  # Road Roller
+whd00360 = 59  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0x9C304177  # DF/MF · mountain
+id = "c01007230"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 197, technique = 177, pressure = 181, physical = 246, intelligence = 207, agility = 171, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pisada constante[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]不変の踏み込み[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不变踏步[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不變踏步[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007230"
+head = "_face/01_IE1/c01007230/c01007230.g4tx"
+hair = "#76914A"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

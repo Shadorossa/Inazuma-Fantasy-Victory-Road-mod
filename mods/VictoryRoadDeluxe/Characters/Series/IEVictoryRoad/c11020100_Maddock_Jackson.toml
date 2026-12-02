@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020100"  # Maddock Jackson
-moves = [
-  { move = 0x7432B8E0, level = 13 },                        # Bahamut Crash
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0xBDAE2862, level = 30 },                        # Hellfire
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "maddock_jackson"  # Maddock Jackson
+
+[edit.moves]
+whs10120 = 13  # Bahamut Crash
+who00070 = 20  # Scorching Tackle
+whs00980 = 30  # Hellfire
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x9EE6C7AA  # MF/FW · fire
+id = "c11020100"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Raiva contida[C]\\nQuando um colega de Fogo ganha 
 description.ja = "[CPASSIVE01]秘めた怒り[C]\\n火属性の味方のデュエル勝利時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]压抑的怒火[C]\\n火属性的队友赢得对决时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]壓抑的怒火[C]\\n火屬性的隊友贏得對決時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020100"
+head = "_face/11_VICTORY/c11020100/c11020100.g4tx"
+hair = "#642A3E"
+face = "#F2C5A6"
+iris = "#74C9B4"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024630"  # Rob Cardson
-moves = [
-  { move = 0x5405771D, level = 1 },                         # Supreme Spin
-  { move = 0x6C155CEA, level = 1 },                         # Card Slap
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-  { move = 0x637C031A, level = 51 },                        # No Escape
-]
+id = "rob_cardson"  # Rob Cardson
+
+[edit.moves]
+whd00320 = 1  # Supreme Spin
+who00540 = 1  # Card Slap
+whd00340 = 38  # Volcano Cut
+whd00400 = 51  # No Escape
 
 [[edit.cards]]
-id = 0xC2A40FB8  # DF/MF · fire
+id = "c02024630"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 159, technique = 146, pressure = 293, physical = 277, intelligence = 281, agility = 242, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marcação acesa[C]\\nAo ganhar um bloqueio: tens�
 description.ja = "[CPASSIVE01]燃えるマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]炽烈盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]熾烈盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024630"
+head = "_face/02_IE2/c02024630/c02024630.g4tx"
+hair = "#50546D"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

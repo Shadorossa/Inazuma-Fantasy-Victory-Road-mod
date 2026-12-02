@@ -7,6 +7,9 @@ local Block = {}
 Block.RIVALS = Grid.RIVALS
 -- The save documents another Battle Bay mode keeps the Campaign's fields in while it plays its own matches with them.
 Block.LENT_DOCUMENTS = { "battle_bay_tournament_campaign.json", "battle_bay_daily_campaign.json", "battle_bay_net_campaign.json" }
+-- The lent copies that are staged (written with the game's save of the slot, like the run they belong to; a released
+-- copy leaves a staged «no copy» document); the others are written and set aside at once.
+Block.STAGED = { ["battle_bay_tournament_campaign.json"] = true }
 
 -- The active save slot.
 Block.slot = VRFW.save.doc.slot
@@ -82,9 +85,11 @@ local function store_of(name)
   if not store then
     store = VRFW.save.doc.new(name, {
       aside = false,
+      stage = Block.STAGED[name] == true,
       log = "VictoryRoadDeluxe.BattleBayCampaignBlock",
       default = function() return nil end,
       decode = function(doc)
+        if doc.none then return doc end
         if type(doc.rivals) ~= "table" then return nil, "unreadable" end
         return doc
       end,
@@ -95,6 +100,28 @@ local function store_of(name)
 end
 
 local info, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayCampaignBlock")
+
+-- The copy kept in save document `name`; nil when none (no document, a «no copy» one, or an unreadable one).
+local function held(name)
+  local doc, state = store_of(name):load(Block.slot())
+  if state ~= "ok" or doc.none then
+    return nil
+  end
+  return doc
+end
+
+-- Drops the copy kept in save document `name`: a staged «no copy» document for a staged copy, else the document set
+-- aside; true, or false and why.
+function Block.release(name)
+  if not Block.STAGED[name] then
+    return VRFW.save.doc.set_aside(name, Block.slot())
+  end
+  if held(name) == nil then
+    return true
+  end
+  local done, why = store_of(name):write({ v = 1, none = true }, Block.slot())
+  return done == true, why
+end
 
 -- Keeps a copy of the Campaign's fields in save document `name` before another mode borrows them; true when written.
 function Block.snapshot(name)
@@ -107,7 +134,7 @@ function Block.snapshot(name)
   for position = 1, Block.RIVALS do
     doc.rivals[position] = block.rivals[position] or 0
   end
-  local done, why = store_of(name):write(doc, Block.slot(), true)
+  local done, why = store_of(name):write(doc, Block.slot())
   if not done then
     warn(name .. " not written (" .. tostring(why) .. "): the Campaign's fields are not lent")
     return false
@@ -119,18 +146,19 @@ end
 
 -- The copy kept in save document `name`, nil when none.
 function Block.kept(name)
-  return (store_of(name):load(Block.slot()))
+  return held(name)
 end
 
--- Whether save document `name` holds a kept copy.
+-- Whether save document `name` holds a kept copy (an unreadable one counts: its restore reports it).
 function Block.has_snapshot(name)
-  return type(VRFW.save.doc.read_text(name, Block.slot())) == "string"
+  local doc, state = store_of(name):load(Block.slot())
+  return state ~= "new" and not (state == "ok" and doc.none)
 end
 
 -- Writes the copy kept in save document `name` back and puts the document aside; true when the fields came back.
 function Block.restore(name)
   local doc, state = store_of(name):load(Block.slot())
-  if state == "new" then
+  if state == "new" or (state == "ok" and doc.none) then
     return false
   end
   if state ~= "ok" then
@@ -145,8 +173,8 @@ function Block.restore(name)
   if before and doc.clears and before.clears ~= doc.clears then
     warn(string.format("the Campaign's clear count changed while its fields were lent (%d -> %d)", doc.clears, before.clears))
   end
-  local aside, why = VRFW.save.doc.set_aside(name, Block.slot())
-  if not aside then
+  local released, why = Block.release(name)
+  if not released then
     warn(name .. " stays on record after the fields came back: " .. tostring(why))
   end
   info(string.format("the Campaign's fields back from %s (player %s, rival 1 %s, match %d)", name,
@@ -157,7 +185,7 @@ end
 -- Whether another mode borrows the Campaign's fields (one of Block.LENT_DOCUMENTS is kept in the slot).
 function Block.lent()
   for _, name in ipairs(Block.LENT_DOCUMENTS) do
-    if type(VRFW.save.doc.read_text(name, Block.slot())) == "string" then
+    if Block.has_snapshot(name) then
       return true
     end
   end

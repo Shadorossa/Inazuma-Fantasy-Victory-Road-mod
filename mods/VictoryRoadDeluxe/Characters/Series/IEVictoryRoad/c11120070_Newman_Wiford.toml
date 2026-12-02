@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120070"  # Newman Wiford
-moves = [
-  { move = 0x1A868BED, level = 13 },                        # Clone Defence
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
-]
+id = "newman_wiford"  # Newman Wiford
+
+[edit.moves]
+whd00250 = 13  # Clone Defence
+whd00770 = 20  # Thief's Eye
+who00080 = 30  # Zigzag Spark
+whd00730 = 38  # Hunter's Net
 
 [[edit.cards]]
-id = 0x1B39E8FF  # MF/FW · forest
+id = "c11120070"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cada duelo conta[C]\\nQuando alguém da sua equipa
 description.ja = "[CPASSIVE01]一つ一つの競り合い[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]每场对抗都算数[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]每場對抗都算數[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120070"
+head = "_face/11_VICTORY/c11120070/c11120070.g4tx"
+hair = "#373B56"
+face = "#F2C5A6"
+iris = "#1A1C3C"
+skin = "#F2C5A6"

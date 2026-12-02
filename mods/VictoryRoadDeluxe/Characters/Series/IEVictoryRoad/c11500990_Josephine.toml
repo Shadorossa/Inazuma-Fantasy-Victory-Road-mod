@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500990"  # Josephine
-moves = [
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0xC21AFE80, level = 20 },                        # Whirlwind Drop
-  { move = 0x07D16DA0, level = 30 },                        # Inazuma-1
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-]
+
+[edit.moves]
+who00030 = 13  # Whirlwind Twister
+whs01000 = 20  # Whirlwind Drop
+whs00050 = 30  # Inazuma-1
+who00380 = 30  # Aikido
 
 [[edit.cards]]
-id = 0x6B3AEF88  # FW/MF · wind
+id = "c11500990"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Taco de pura coragem[C]\\nSe estiver a perder: pod
 description.ja = "[CPASSIVE01]勇気だけのバット[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]纯粹勇气之棒[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]純粹勇氣之棒[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500990"
+head = "_face/11_VICTORY/c11500990/c11500990.g4tx"
+hair = "#4C4442"
+face = "#E9EBEA"
+iris = "#9DC8EB"
+skin = "#E9EBEA"

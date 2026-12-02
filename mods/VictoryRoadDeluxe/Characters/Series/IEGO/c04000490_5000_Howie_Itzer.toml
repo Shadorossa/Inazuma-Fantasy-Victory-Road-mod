@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000490_5000"  # Howie Itzer
-moves = [
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0xD8794890, level = 24 },                        # Kangaroo Kick
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0xA3392D01, level = 62 },                        # Rainbow Bubble Burst
-]
+
+[edit.moves]
+who00730 = 19  # Hey Presto
+who00490 = 24  # Kangaroo Kick
+who00780 = 34  # Blast Mine
+whs01740 = 62  # Rainbow Bubble Burst
 
 [[edit.cards]]
-id = 0x69782B4A  # FW/MF · forest
+id = "c04000490_5000"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 257, technique = 255, pressure = 177, physical = 216, intelligence = 188, agility = 153, freedom = 271 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000490_5000"
+head = "_face/04_GO1/c04000491/c04000491.g4tx"
+hair = "#60CEB2"
+face = "#AC8864"
+iris = "#C15C51"
+skin = "#AC8864"

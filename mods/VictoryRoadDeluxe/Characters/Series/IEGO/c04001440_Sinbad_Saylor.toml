@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001440"  # Sinbad Saylor
-moves = [
-  { move = 0x6A66FA7E, level = 1 },                         # Killer Whale
-  { move = 0x2354CA2D, level = 21 },                        # Wind God's Dance
-  { move = 0xF6E75EE9, level = 29 },                        # Headbanger
-  { move = 0x332CCDC9, level = 29 },                        # Heel Kick
-]
+id = "sinbad_saylor"  # Sinbad Saylor
+
+[edit.moves]
+whd00800 = 1  # Killer Whale
+who00530 = 21  # Wind God's Dance
+whs01520 = 29  # Headbanger
+whs00570 = 29  # Heel Kick
 
 [[edit.cards]]
-id = 0xA0AFDB79  # DF/MF · fire
+id = "c04001440"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sete mares[C]\\nNo último terço de cada parte:\\
 description.ja = "[CPASSIVE01]七つの海[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]七海[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]七海[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001440"
+head = "_face/04_GO1/c04001440/c04001440.g4tx"
+hair = "#444446"
+face = "#F1B67C"
+iris = "#BA4E41"
+skin = "#F1B67C"

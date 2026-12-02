@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030020"  # Trina Verdure
+id = "trina_verdure"  # Trina Verdure
 moves = [
-  { move = 0x0CF4E55C, level = 12 },                        # Double Touch
-  { move = 0xBB21DDC9, level = 13 },                        # Trina Tumble
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x867EE0BB, level = 42 },                        # Verdure Vortex
+  { move = "who00300", level = 12 },                        # Double Touch
+  { move = "whd01240", level = 13 },                        # Trina Tumble
+  { move = "whd00060", level = 20 },                        # Spider Web
+  { move = "who01320", level = 42 },                        # Verdure Vortex
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xC3052576, level = 20 },                        # wsd000040
+  { move = "wsd000040", level = 20 },                        # wsd000040
 ]
 
 [[edit.cards]]
-id = 0x997FD8BF  # DF/MF · forest
+id = "c06030020"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Raízes profundas[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]深き根[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]深根[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]深根[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030020"
+head = "_face/06_GO3/c06030020/c06030020.g4tx"
+hair = "#304D2E"
+face = "#F1B67C"
+iris = "#B27A4D"
+skin = "#F1B67C"

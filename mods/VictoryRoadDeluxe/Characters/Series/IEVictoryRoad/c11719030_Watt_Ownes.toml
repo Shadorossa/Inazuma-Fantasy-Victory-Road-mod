@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719030"  # Watt Ownes
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "watt_ownes"  # Watt Ownes
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+who00800 = 20  # Ball Lightning
+who00520 = 38  # The Ikaros
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x93A4FBBC  # MF/DF · fire
+id = "c11719030"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Largada Incendiada[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]燃え上がる立ち上がり[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]热血起步[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]熱血起步[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719030"
+head = "_face/11_VICTORY/c11719030/c11719030.g4tx"
+hair = "#78492F"
+face = "#B3775D"
+iris = "#3E9A99"
+skin = "#B3775D"

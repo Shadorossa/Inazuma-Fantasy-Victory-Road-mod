@@ -1,0 +1,24 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema of the VRFW.Rule.Behaviour type, schema 1 (Match/Rules/Behaviours): fields read from the records the mods ship. `vrfw check` validates the files with it and the ModManager draws their forms from it.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Rule.Behaviour"
+version = 1
+label = "Behaviour rules"
+label_es = "Reglas de comportamiento"
+
+[add.entry.Rule]
+entry_table = "rule"
+id = { type = "name", required = true }
+on = { type = "string", required = true }
+do = { type = "table", required = true }
+when = { type = "table" }
+priority = { type = "int" }
+enabled = { type = "bool" }
+cooldown_s = { type = "number", min = 0, doc = "seconds before the rule fires again for the same actor" }
+once_per_match = { type = "bool", default = false, doc = "at most once per match per actor" }
+text = { type = "string" }
+scale = { type = "table", doc = "the trigger's own multipliers and added amounts scale with a count of the actor: by = \"goals\" (his goals of the match), max = where the count stops; at 0 the rule does not fire" }
+hold = { type = "bool", default = false, doc = "match:actor_tick only: the rule's set_stat changes on the actor are held while its conditions hold for him and taken back as soon as one stops holding" }

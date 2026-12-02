@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027510"  # Kyohi Sho
-moves = [
-  { move = 0xC13F00CC, level = 13 },                        # Flower Power
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xCD6AEF2D, level = 31 },                        # All-Star
-  { move = 0x2C5D1441, level = 58 },                        # Song of the Three Kingdoms
-]
+id = "kyohi_sho"  # Kyohi Sho
+
+[edit.moves]
+whk00360 = 13  # Flower Power
+whk00990 = 13  # Stomper Stopper
+whk00860 = 31  # All-Star
+whk01100 = 58  # Song of the Three Kingdoms
 
 [[edit.cards]]
-id = 0x25C64203  # GK/MF · forest
+id = "c05027510"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 221, technique = 190, pressure = 250, physical = 178, intelligence = 261, agility = 284, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fé nos seus da floresta[C]\\nQuando um colega da 
 description.ja = "[CPASSIVE01]森の仲間への信頼[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林对同伴的信任[C]\\n同队的队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林對同伴的信任[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027510"
+head = "_face/05_GO2/c05027510/c05027510.g4tx"
+hair = "#C989A3"
+face = "#F6E5CB"
+iris = "#451D25"
+skin = "#F6E5CB"

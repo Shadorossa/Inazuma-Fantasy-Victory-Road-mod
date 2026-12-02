@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180070"  # Synthian Volkel
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "synthian_volkel"  # Synthian Volkel
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+whd00090 = 20  # Shadow Stitch
+who00160 = 30  # Afterimage
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x5189F05E  # DF/MF · forest
+id = "c11180070"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 193, technique = 188, pressure = 207, physical = 269, intelligence = 244, agility = 200, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fio que Enreda[C]\\nPor cada colega de Floresta em
 description.ja = "[CPASSIVE01]絡みつく糸[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]缠绕之线[C]\\n场上每有1名林属性的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]纏繞之線[C]\\n場上每有1名林屬性的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180070"
+head = "_face/11_VICTORY/c11180070/c11180070.g4tx"
+hair = "#EAF6D2"
+face = "#F2C5A6"
+iris = "#83E0CD"
+skin = "#F2C5A6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022960"  # Veneth
-moves = [
-  { move = 0xF9C4BCF4, level = 4 },                         # Double Helix
-  { move = 0xBBE07677, level = 11 },                        # Sidewinder
-  { move = 0x4FE09C7A, level = 32 },                        # Acrobatic Keep
-  { move = 0xD0A1DBC3, level = 38 },                        # Bungee Ball Burst
-]
+id = "veneth"  # Veneth
+
+[edit.moves]
+whs02330 = 4  # Double Helix
+whs01650 = 11  # Sidewinder
+who00870 = 32  # Acrobatic Keep
+who00990 = 38  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x5443DD92  # FW/MF · mountain
+id = "c05022960"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 261, technique = 236, pressure = 193, physical = 192, intelligence = 213, agility = 196, freedom = 321 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Serpente da encosta[C]\\nNo meio-campo adversário
 description.ja = "[CPASSIVE01]斜面の大蛇[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]山坡之蛇[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]山坡之蛇[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022960"
+head = "_face/05_GO2/c05022960/c05022960.g4tx"
+hair = "#FFF5D9"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

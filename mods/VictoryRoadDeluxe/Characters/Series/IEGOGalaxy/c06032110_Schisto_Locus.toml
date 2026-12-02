@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032110"  # Schisto Locus
-moves = [
-  { move = 0xAB1367C0, level = 6 },                         # Giant Beanstalk
-  { move = 0xD1E62D0A, level = 19 },                        # Mushroom Hop
-  { move = 0xF88DC090, level = 33 },                        # Z Slash
-  { move = 0xC513565C, level = 47 },                        # Doom Spear
-]
+id = "schisto_locus"  # Schisto Locus
+
+[edit.moves]
+whs02550 = 6  # Giant Beanstalk
+who01240 = 19  # Mushroom Hop
+who01170 = 33  # Z Slash
+whs01400 = 47  # Doom Spear
 
 [[edit.cards]]
-id = 0x199929C0  # FW/MF · forest
+id = "c06032110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 244, technique = 211, pressure = 216, physical = 167, intelligence = 224, agility = 223, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escaravelho duplo[C]\\nQuando um colega de Florest
 description.ja = "[CPASSIVE01]ダブルビートル[C]\\n林属性の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]双重甲虫[C]\\n林属性的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]雙重甲蟲[C]\\n林屬性的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032110"
+head = "_face/06_GO3/c06032110/c06032110.g4tx"
+hair = "#A99F96"
+face = "#F7E2F5"
+iris = "#2095B1"
+skin = "#F7E2F5"

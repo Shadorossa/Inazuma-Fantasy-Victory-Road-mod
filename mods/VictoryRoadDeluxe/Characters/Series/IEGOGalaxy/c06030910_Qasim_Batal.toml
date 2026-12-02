@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030910"  # Qasim Batal
-moves = [
-  { move = 0x066442FB, level = 1 },                         # Gusher Crusher
-  { move = 0x39CB2F02, level = 18 },                        # Dragster
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-  { move = 0xB3CA3CB6, level = 47 },                        # Parkour Power
-]
+id = "qasim_batal"  # Qasim Batal
+
+[edit.moves]
+whs02490 = 1  # Gusher Crusher
+who00720 = 18  # Dragster
+whs01710 = 38  # Snowstorm Leopard
+whs02440 = 47  # Parkour Power
 
 [[edit.cards]]
-id = 0xBD83B0F3  # FW/MF · wind
+id = "c06030910"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 278, technique = 204, pressure = 209, physical = 178, intelligence = 242, agility = 193, freedom = 231 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Bico do falcão[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]鷹のくちばし[C]\\n[CPASSIVE01]シャムシール[C]の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]鹰喙[C]\\n[CPASSIVE01]波斯弯刀[C]的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鷹喙[C]\\n[CPASSIVE01]波斯彎刀[C]的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030910"
+head = "_face/06_GO3/c06030910/c06030910.g4tx"
+hair = "#4B525A"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500380"  # Alphonse Wreckenbach
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "alphonse_wreckenbach"  # Alphonse Wreckenbach
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs00030 = 20  # Fire Tornado
+whs00020 = 30  # Twin Boost
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x7FB65B1F  # FW/MF · fire
+id = "c11500380"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Smash relâmpago[C]\\nPor cada colega da saga Ares
 description.ja = "[CPASSIVE01]稲妻スマッシュ[C]\\nピッチ上のAresシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]闪电扣杀[C]\\n场上每有1名Ares系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]閃電扣殺[C]\\n場上每有1名Ares系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500380"
+head = "_face/11_VICTORY/c11500380/c11500380.g4tx"
+hair = "#2F2620"
+face = "#FDC0A1"
+iris = "#725126"
+skin = "#FDC0A1"

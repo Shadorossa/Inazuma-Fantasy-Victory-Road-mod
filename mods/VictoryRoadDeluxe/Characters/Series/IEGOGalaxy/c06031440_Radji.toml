@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031440"  # R'adji
-moves = [
-  { move = 0xDE8F72FA, level = 6 },                         # Under Miner
-  { move = 0xE452F107, level = 27 },                        # Dust Javelin
-  { move = 0xAC91D94F, level = 41 },                        # Major Miner
-  { move = 0xC324C788, level = 50 },                        # Blast Mine
-]
+id = "r_adji"  # R'adji
+
+[edit.moves]
+whd01300 = 6  # Under Miner
+whs02520 = 27  # Dust Javelin
+who01210 = 41  # Major Miner
+who00780 = 50  # Blast Mine
 
 [[edit.cards]]
-id = 0x7090B080  # DF/MF · mountain
+id = "c06031440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dardo de poeira[C]\\nPor cada jogador «Fera» em 
 description.ja = "[CPASSIVE01]塵の投げ槍[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]尘之标枪[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]塵之標槍[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031440"
+head = "_face/06_GO3/c06031440/c06031440.g4tx"
+hair = "#BA8D6C"
+face = "#BA8D6C"
+iris = "#613D13"
+skin = "#BA8D6C"

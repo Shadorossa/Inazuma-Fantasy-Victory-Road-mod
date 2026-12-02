@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032710"
-moves = [
-  { move = 0x4AD6453E, level = 38 },                        # Back Tornado
-  { move = 0x105C91A7, level = 40 },                        # Slingshot
-  { move = 0x750E6DAB, level = 46 },                        # Matador Feint
-  { move = 0x4890FB67, level = 60 },                        # Twin Boost
-]
+id = "davi_peroqu"
+
+[edit.moves]
+whs00320 = 38  # Back Tornado
+whs01290 = 40  # Slingshot
+who00550 = 46  # Matador Feint
+whs00020 = 60  # Twin Boost
 
 [[edit.cards]]
-id = 0x4F2C7AD5  # FW/MF · forest
+id = "c03032710"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rebote envenenado[C]\\nNo meio-campo adversário:\
 description.ja = "[CPASSIVE01]毒の跳ね返り[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]毒性反弹[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]毒性反彈[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032710"
+head = "_face/03_IE3/c03032710/c03032710.g4tx"
+hair = "#989898"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

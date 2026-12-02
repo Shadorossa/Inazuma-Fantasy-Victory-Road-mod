@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035920"  # Kagraro Ephemera
-moves = [
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0xD1E62D0A, level = 30 },                        # Mushroom Hop
-  { move = 0x4A17EE80, level = 32 },                        # Hunter's Net
-  { move = 0xB37CD264, level = 45 },                        # Am-Bush
-]
+id = "kagraro_ephemera"  # Kagraro Ephemera
+
+[edit.moves]
+who00040 = 1  # Illusory Ball
+who01240 = 30  # Mushroom Hop
+whd00730 = 32  # Hunter's Net
+whd00590 = 45  # Am-Bush
 
 [[edit.cards]]
-id = 0xA1701302  # DF/MF · forest
+id = "c06035920"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035920"
+head = "_face/06_GO3/c06035920/c06035920.g4tx"
+hair = "#854261"
+face = "#C0DBD2"
+iris = ""
+skin = "#C0DBD2"

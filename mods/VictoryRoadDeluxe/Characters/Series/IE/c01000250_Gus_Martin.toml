@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000250"  # Gus Martin
 birthday = { month = 5, day = 10 }
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x17A96A44, level = 1 },                         # Clone Faker
-  { move = 0x0E0A3F7A, level = 6 },                         # Spatial Portal
-  { move = 0x01DB04F5, level = 31 },                        # Defence Scan
-]
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00010 = 1  # Clone Faker
+whd00840 = 6  # Spatial Portal
+whd00140 = 31  # Defence Scan
 
 [[edit.cards]]
-id = 0x57BDDE48  # DF/MF · forest
+id = "c01000250"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Passe limpo[C]\\nControlo [CPASSIVE01]+3%[C] para 
 description.ja = "[CPASSIVE01]クリーンパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]干净传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]乾淨傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000250"
+head = "_face/01_IE1/c01000250/c01000250.g4tx"
+hair = "#5F4012"
+face = "#FDC7A1"
+iris = ""
+skin = "#FCC7A1"

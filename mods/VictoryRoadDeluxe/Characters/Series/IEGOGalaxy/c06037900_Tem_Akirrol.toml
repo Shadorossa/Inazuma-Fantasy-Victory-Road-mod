@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037900"  # Tem Akirrol
-moves = [
-  { move = 0xF400CA92, level = 1 },                         # Anchors Aweigh
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x1E6B76C3, level = 61 },                        # Penguin the Hand
-]
+id = "tem_akirrol"  # Tem Akirrol
+
+[edit.moves]
+whk00740 = 1  # Anchors Aweigh
+whk00790 = 30  # Crystal Barrier
+whk00890 = 38  # Bridge to Nowhere
+whk01120 = 61  # Penguin the Hand
 
 [[edit.cards]]
-id = 0x394FB90B  # GK/FW · wind
+id = "c06037900"  # GK/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 223, technique = 189, pressure = 209, physical = 239, intelligence = 227, agility = 225, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guardião do vento[C]\\nPor cada colega de Vento e
 description.ja = "[CPASSIVE01]風の守護者[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之守护者[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之守護者[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037900"
+head = "_face/06_GO3/c06037900/c06037900.g4tx"
+hair = "#6581A6"
+face = "#B7DCE5"
+iris = "#9F3575"
+skin = "#B7DCE5"

@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100020"  # Xavier Schiller
 birthday = { month = 1, day = 2 }
 
 [[edit.cards]]
-id = 0xB3F47A7E  # FW/MF · forest
-moves = [
-    { move = 0x8924CD67, level = 13 },                      # The Detonator
-    { move = 0x903FFC26, level = 20 },                      # Zigzag Zoom
-    { move = 0x2296A01A, level = 30 },                      # Southern Cross
-    { move = 0x142DBE2A, level = 30 },                      # Foul Offence
-  ]
+id = "c07100020"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 292, control = 266, technique = 261, pressure = 197, physical = 181, intelligence = 234, agility = 178, freedom = 259 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x0D4C419A  # special card, list of card 0xB3F47A7E
-moves = [
-    { move = 0x8924CD67, level = 13 },                      # The Detonator
-    { move = 0x903FFC26, level = 20 },                      # Zigzag Zoom
-    { move = 0x2296A01A, level = 30 },                      # Southern Cross
-    { move = 0x142DBE2A, level = 30 },                      # Foul Offence
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs02960 = 13  # The Detonator
+whs02970 = 20  # Zigzag Zoom
+who00430 = 30  # Southern Cross
+who00210 = 30  # Foul Offence
 
 [[edit.cards]]
-id = 0x2484F568  # special card, list of card 0xB3F47A7E
-moves = [
-    { move = 0x8924CD67, level = 13 },                      # The Detonator
-    { move = 0x903FFC26, level = 20 },                      # Zigzag Zoom
-    { move = 0x2296A01A, level = 30 },                      # Southern Cross
-    { move = 0x142DBE2A, level = 30 },                      # Foul Offence
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c07100020@hero5"  # special card, list of card 0xB3F47A7E
+
+[edit.cards.moves]
+whs02960 = 13  # The Detonator
+whs02970 = 20  # Zigzag Zoom
+who00430 = 30  # Southern Cross
+who00210 = 30  # Foul Offence
 
 [[edit.cards]]
-id = 0x3F609EC3  # special card, list of card 0xB3F47A7E
-moves = [
-    { move = 0x8924CD67, level = 13 },                      # The Detonator
-    { move = 0x903FFC26, level = 20 },                      # Zigzag Zoom
-    { move = 0x2296A01A, level = 30 },                      # Southern Cross
-    { move = 0x142DBE2A, level = 30 },                      # Foul Offence
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c07100020@hero6"  # special card, list of card 0xB3F47A7E
+
+[edit.cards.moves]
+whs02960 = 13  # The Detonator
+whs02970 = 20  # Zigzag Zoom
+who00430 = 30  # Southern Cross
+who00210 = 30  # Foul Offence
+
+[[edit.cards]]
+id = "c07100020@fabled"  # special card, list of card 0xB3F47A7E
+
+[edit.cards.moves]
+whs02960 = 13  # The Detonator
+whs02970 = 20  # Zigzag Zoom
+who00430 = 30  # Southern Cross
+who00210 = 30  # Foul Offence
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -109,3 +94,15 @@ description.pt = "[CPASSIVE01]Estrela sombria[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]ダークスター[C]\\nピッチ上の[CPASSIVE01]永世学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗星[C]\\n场上每有1名[CPASSIVE01]永世[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗星[C]\\n場上每有1名[CPASSIVE01]永世[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100020"
+head = "_face/07_ARES/c07100020/c07100020.g4tx"
+hair = "#929292"
+face = "#FEDBBD"
+iris = "#D698A5"
+skin = "#FEDBBD"

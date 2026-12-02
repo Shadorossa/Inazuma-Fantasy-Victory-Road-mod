@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028470"  # Kay Zirro
 moves = [
-  { move = 0xCB79C825, level = 11 },                        # In-Line Stampede
-  { move = 0x585098FC, level = 17 },                        # Slice and Dice
-  { move = 0x98E76F75, level = 40 },                        # Rapid Fire
-  { move = 0x0BFD4D80, level = 44 },                        # Grand Slam
+  { move = "who01050", level = 11 },                        # In-Line Stampede
+  { move = "whd00820", level = 17 },                        # Slice and Dice
+  { move = "whs02470", level = 40 },                        # Rapid Fire
+  { move = "who00700", level = 44 },                        # Grand Slam
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 1 },                         # wko00721
+  { move = "wko00721", level = 1 },                         # wko00721
 ]
 
 [[edit.cards]]
-id = 0x2A3D9FE4  # MF/DF · fire
+id = "c05028470"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Fogo rápido[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]速射[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]パーフェクト・カスケイド[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]速射[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]完美病毒[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]速射[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]完美病毒[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028470"
+head = "_face/05_GO2/c05028470/c05028470.g4tx"
+hair = "#67645B"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E5CB"

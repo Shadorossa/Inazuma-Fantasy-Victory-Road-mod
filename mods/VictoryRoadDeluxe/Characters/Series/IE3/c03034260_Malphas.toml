@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034260"  # Malphas
-moves = [
-  { move = 0x7748D3F2, level = 1 },                         # Devil Ball
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x06D2AC29, level = 48 },                        # Diabolical Cut
-  { move = 0x71831119, level = 72 },                        # Foul Offence 2
-]
+id = "malphas"  # Malphas
+
+[edit.moves]
+who00650 = 1  # Devil Ball
+who00700 = 12  # Grand Slam
+whd00540 = 48  # Diabolical Cut
+who00350 = 72  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x23CD7125  # MF/DF · wind
+id = "c03034260"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Casco do inferno[C]\\nQuando um adversário «Divi
 description.ja = "[CPASSIVE01]地獄の蹄[C]\\n「神」の相手がボール保持中：\\n[CR]デーモンカット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]地狱之蹄[C]\\n「神圣」的对手持球时：[CR]恶魔狙杀[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]地獄之蹄[C]\\n「神聖」的對手持球時：[CR]惡魔狙殺[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034260"
+head = "_face/03_IE3/c03034260/c03034260.g4tx"
+hair = "#D1CBCF"
+face = "#B47641"
+iris = "#7F4C77"
+skin = "#B47641"

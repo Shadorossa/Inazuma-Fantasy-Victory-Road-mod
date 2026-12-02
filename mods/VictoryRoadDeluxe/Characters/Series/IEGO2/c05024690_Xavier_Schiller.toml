@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024690"  # Xavier Schiller
 birthday = { month = 1, day = 2 }
-moves = [
-  { move = 0x65766A4F, level = 1 },                         # Meteor Blade
-  { move = 0x1755397B, level = 16 },                        # Dark Energy Star
-  { move = 0xDAC3A5F6, level = 30 },                        # Big Bang
-  { move = 0x00A10ABD, level = 50 },                        # Ball Lightning
-]
+
+[edit.moves]
+whs00510 = 1  # Meteor Blade
+whs01690 = 16  # Dark Energy Star
+whs01110 = 30  # Big Bang
+who00800 = 50  # Ball Lightning
 
 [[edit.cards]]
-id = 0xFDECD9BC  # FW/MF · fire
+id = "c05024690"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 329, control = 255, technique = 251, pressure = 215, physical = 177, intelligence = 240, agility = 177, freedom = 251 }
 cells = { rogue_rarity = 5 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Alvorada do veterano[C]\\nQuando um colega «Veter
 description.ja = "[CPASSIVE01]ベテランの夜明け[C]\\n「ベテラン」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]老将的黎明[C]\\n「老将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]老將的黎明[C]\\n「老將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024690"
+head = "_face/05_GO2/c05024690/c05024690.g4tx"
+hair = "#B8493E"
+face = "#F0CFB0"
+iris = "#449680"
+skin = "#F0CFB0"

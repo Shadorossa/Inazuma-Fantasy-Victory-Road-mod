@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004090"  # Francis Tuffnot
-moves = [
-  { move = 0x6F918884, level = 11 },                        # Easy Breezy
-  { move = 0xE8F5C774, level = 12 },                        # Megalodon
-  { move = 0x62BE692D, level = 40 },                        # Whirlwind Force
-  { move = 0x87BC8A8C, level = 48 },                        # Hydro Flow
-]
+id = "francis_tuffnot"  # Francis Tuffnot
+
+[edit.moves]
+who00740 = 11  # Easy Breezy
+whs01130 = 12  # Megalodon
+whd00500 = 40  # Whirlwind Force
+who01220 = 48  # Hydro Flow
 
 [[edit.cards]]
-id = 0x25D6FDDA  # DF/MF · wind
+id = "c04004090"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa de megalodonte[C]\\nPor cada adversário «G
 description.ja = "[CPASSIVE01]メガロドンの牙[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]巨齿鲨之牙[C]\\n场上每有1名「射手」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]巨齒鯊之牙[C]\\n場上每有1名「射手」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004090"
+head = "_face/04_GO1/c04004090/c04004090.g4tx"
+hair = "#45517B"
+face = "#F1B67C"
+iris = "#8A4E8C"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031460"  # N'ameeb
-moves = [
-  { move = 0xDE8F72FA, level = 3 },                         # Under Miner
-  { move = 0xAC91D94F, level = 16 },                        # Major Miner
-  { move = 0x4A17EE80, level = 38 },                        # Hunter's Net
-  { move = 0xBB21DDC9, level = 48 },                        # Trina Tumble
-]
+id = "n_ameeb"  # N'ameeb
+
+[edit.moves]
+whd01300 = 3  # Under Miner
+who01210 = 16  # Major Miner
+whd00730 = 38  # Hunter's Net
+whd01240 = 48  # Trina Tumble
 
 [[edit.cards]]
-id = 0x42A6D202  # DF/MF · forest
+id = "c06031460"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trina enraizada[C]\\nPor cada colega de Floresta e
 description.ja = "[CPASSIVE01]根を張るトリーナ[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]扎根的特丽娜[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]紮根的特麗娜[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031460"
+head = "_face/06_GO3/c06031460/c06031460.g4tx"
+hair = "#E4A363"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

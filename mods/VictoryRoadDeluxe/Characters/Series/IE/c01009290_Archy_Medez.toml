@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009290"  # Archy Medez
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0xF14FDC17, level = 13 },                        # Shot Pocket
-  { move = 0xD9E65BBA, level = 27 },                        # Aurora Curtain
-  { move = 0xC5B27C7E, level = 48 },                        # Storm Rider
-]
+id = "archy_medez"  # Archy Medez
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00040 = 13  # Shot Pocket
+whk00270 = 27  # Aurora Curtain
+whk00560 = 48  # Storm Rider
 
 [[edit.cards]]
-id = 0x8600DECE  # GK/FW · wind
+id = "c01009290"  # GK/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha serena do ar[C]\\nAo ganhar um duelo: pode
 description.ja = "[CPASSIVE01]空の穏やかな城壁[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空之平静城墙[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空之平靜城牆[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009290"
+head = "_face/01_IE1/c01009290/c01009290.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

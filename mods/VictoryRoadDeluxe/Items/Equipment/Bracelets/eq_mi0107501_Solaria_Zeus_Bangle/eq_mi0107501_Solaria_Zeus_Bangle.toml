@@ -1,0 +1,40 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# The game's Solaria-Zeus Bangle: its stat shape as fractions of the equipment scale S (equipment_bonus.toml),
+# two raises summing to S and one lowering of S/7; its passive and wears block are embedded below.
+schema = 2
+
+[[edit]]
+id = "eq_mi0107501"
+element = "mountain"
+passive = "item_eq_mi0107501"
+[edit.scale_stats]
+kick = 0
+control = 0.1857
+technique = 0.6714
+pressure = 0
+physical = 0.1429
+intelligence = 0
+agility = 0
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+# eq_mi0107501: U: Solaria-Zeus
+[[edit.embed.add]]
+id = "item_eq_mi0107501"
+blocks = ["wears_eq_mi0107501", "power_4_block"]
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+[[edit.embed.VRFW.Wears]]
+id = "wears_eq_mi0107501"
+items = ["eq_mi0107501"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "power_4_block"
+kinds = ["block"]
+value = 4

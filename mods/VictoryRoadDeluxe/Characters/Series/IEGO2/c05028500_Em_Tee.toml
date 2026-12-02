@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028500"  # Em Tee
 moves = [
-  { move = 0xE35B59DB, level = 12 },                        # Twin Sun Smash
-  { move = 0x19C3F43D, level = 23 },                        # Eternal Blizzard
-  { move = 0xDF8CB373, level = 33 },                        # Sonic Shot
-  { move = 0xCF7FA2C4, level = 45 },                        # Gold Rush
+  { move = "whs02120", level = 12 },                        # Twin Sun Smash
+  { move = "whs00440", level = 23 },                        # Eternal Blizzard
+  { move = "whs01610", level = 33 },                        # Sonic Shot
+  { move = "whs02510", level = 45 },                        # Gold Rush
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 43 },                        # wks00720
+  { move = "wks00720", level = 43 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x64BE6314  # FW/MF · mountain
+id = "c05028500"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 262, technique = 225, pressure = 186, physical = 189, intelligence = 211, agility = 219, freedom = 305 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Veio de ouro[C]\\nQuando um colega «Cérebro» te
 description.ja = "[CPASSIVE01]金の鉱脈[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]金矿脉[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]金礦脈[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028500"
+head = "_face/05_GO2/c05028500/c05028500.g4tx"
+hair = "#908E81"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

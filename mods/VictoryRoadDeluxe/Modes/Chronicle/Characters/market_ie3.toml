@@ -1,26 +1,35 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "matsushita_riku"  # Matsushita Riku
-base = "c03033360"
+template = "maasa_sudou"
 name = "Matsushita Riku"
 short = "Pants"
-description.es = "Con jugadas magníficas, deja a sus rivales completamente encantados.\nDicen que ya tuvo la experiencia de ganar cierto torneo."
-description.en = "With magnificent plays, she leaves her opponents completely enchanted.\nThey say she's had the experience of winning a certain tournament."
-description.fr = "Avec des actions magnifiques, elle laisse ses adversaires complètement charmés.\nOn dit qu'elle a déjà eu l'expérience de remporter un certain tournoi."
-description.de = "Mit großartigen Spielzügen verzaubert sie ihre Gegner völlig.\nMan sagt, sie habe bereits ein bestimmtes Turnier gewonnen."
-description.it = "Con giocate magnifiche, lascia i suoi avversari completamente incantati.\nSi dice che abbia già avuto l'esperienza di vincere un certo torneo."
-description.pt = "Com jogadas magníficas, deixa os inimigos completamente encantados.\nDizem que ela já teve a experiência de vencer um determinado torneio."
-description.ja = "華麗なプレーで相手を完全に魅了する。\nある大会で優勝した経験があるらしい。"
-description.zh_hans = "以华丽的球技让对手完全着迷。\n据说曾在某个大赛中夺冠。"
-description.zh_hant = "以華麗的球技讓對手完全著迷。\n據說曾在某個大賽中奪冠。"
+description = { all = """
+With magnificent plays, she leaves her opponents completely enchanted.
+They say she's had the experience of winning a certain tournament.""", es = """
+Con jugadas magníficas, deja a sus rivales completamente encantados.
+Dicen que ya tuvo la experiencia de ganar cierto torneo.""", fr = """
+Avec des actions magnifiques, elle laisse ses adversaires complètement charmés.
+On dit qu'elle a déjà eu l'expérience de remporter un certain tournoi.""", de = """
+Mit großartigen Spielzügen verzaubert sie ihre Gegner völlig.
+Man sagt, sie habe bereits ein bestimmtes Turnier gewonnen.""", it = """
+Con giocate magnifiche, lascia i suoi avversari completamente incantati.
+Si dice che abbia già avuto l'esperienza di vincere un certo torneo.""", pt = """
+Com jogadas magníficas, deixa os inimigos completamente encantados.
+Dizem que ela já teve a experiência de vencer um determinado torneio.""", ja = """
+華麗なプレーで相手を完全に魅了する。
+ある大会で優勝した経験があるらしい。""", zh_hans = """
+以华丽的球技让对手完全着迷。
+据说曾在某个大赛中夺冠。""", zh_hant = """
+以華麗的球技讓對手完全著迷。
+據說曾在某個大賽中奪冠。""" }
+row = "c03030110"
 
 [add.base_row]
-id = 0x485CC09E
-name = "c03030110"
 name_text = 0x7E5DCB69
 short_name_text = 0x0C738A8C
 upper_name_text = 0x0C738A8C
@@ -28,37 +37,58 @@ model = 0xD17BA6DF
 description_text = 0x6590CC76
 
 [[add.cards]]
-id = 0xFFF7C4EF
-from = 0xBFD823AB
+id = "market_ie3_matsushita_riku_card"
+from = "c03033360"
 element = "forest"
 position = "df"
 sub_position = "mf"
 rank = 3
-moves = [
-    { move = 0x7207C577, level = 1 },
-    { move = 0x7577A26A, level = 20 },
-    { move = 0xAEEA9F97, level = 30 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+
+[add.cards.moves]
+who00150 = 1  # Boost Glider
+whs00900 = 20  # God Break
+whd00380 = 30  # Sigma Zone
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030110"
+head = "_face/03_IE3/c03030110/c03030110.g4tx"
+hair = "#594237"
+face = "#F0CFB0"
+iris = "#CCA08A"
+skin = "#EFCFB0"
 
 [[add]]
 id = "kitajima_yuuta"  # Kitajima Yuuta
-base = "c03033360"
+template = "maasa_sudou"
 name = "Kitajima Yuuta"
 short = "Yuuta"
-description.es = "¡Casi nadie puede rivalizar con este delantero!\nUn ganador nato..."
-description.en = "Almost no one can rival this striker!\nA born winner..."
-description.fr = "Presque personne ne peut rivaliser avec cet attaquant !\nUn vainqueur né..."
-description.de = "Kaum jemand kann es mit diesem Stürmer aufnehmen!\nEin geborener Gewinner..."
-description.it = "Quasi nessuno può rivaleggiare con questo attaccante!\nUn vincitore nato..."
-description.pt = "Quase ninguém consegue rivalizar com este atacante!\nUm vencedor nato..."
-description.ja = "このストライカーに敵う者はほとんどいない！\n生まれながらの勝者…"
-description.zh_hans = "几乎没人能与这位前锋匹敌！\n天生的赢家……"
-description.zh_hant = "幾乎沒人能與這位前鋒匹敵！\n天生的贏家……"
+description = { all = """
+Almost no one can rival this striker!
+A born winner...""", es = """
+¡Casi nadie puede rivalizar con este delantero!
+Un ganador nato...""", fr = """
+Presque personne ne peut rivaliser avec cet attaquant !
+Un vainqueur né...""", de = """
+Kaum jemand kann es mit diesem Stürmer aufnehmen!
+Ein geborener Gewinner...""", it = """
+Quasi nessuno può rivaleggiare con questo attaccante!
+Un vincitore nato...""", pt = """
+Quase ninguém consegue rivalizar com este atacante!
+Um vencedor nato...""", ja = """
+このストライカーに敵う者はほとんどいない！
+生まれながらの勝者…""", zh_hans = """
+几乎没人能与这位前锋匹敌！
+天生的赢家……""", zh_hant = """
+幾乎沒人能與這位前鋒匹敵！
+天生的贏家……""" }
+row = "c03030120"
 
 [add.base_row]
-id = 0x6371935D
-name = "c03030120"
 name_text = 0x34292982
 short_name_text = 0x42C6A779
 upper_name_text = 0x42C6A779
@@ -67,37 +97,58 @@ gender = 1
 description_text = 0x4C290FC0
 
 [[add.cards]]
-id = 0xFFF7C4F0
-from = 0x85363312
+id = "market_ie3_kitajima_yuuta_card"
+from = "c01000100_5"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x259F08C6, level = 1 },
-    { move = 0x41F3CDC2, level = 13 },
-    { move = 0x65766A4F, level = 20 },
-    { move = 0xA17F9358, level = 30 },
-    { move = 0xABA58912, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+who00030 = 1  # Whirlwind Twister
+who00070 = 13  # Scorching Tackle
+whs00510 = 20  # Meteor Blade
+whs01440 = 30  # Clone Death Zone
+whd00480 = 38  # Ignited Steal
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030120"
+head = "_face/03_IE3/c03030120/c03030120.g4tx"
+hair = "#50331D"
+face = "#EEA57B"
+iris = "#1C2218"
+skin = "#EEA57B"
 
 [[add]]
 id = "yoshida_kazuki"  # Yoshida Kazuki
-base = "c03033360"
+template = "maasa_sudou"
 name = "Yoshida Kazuki"
 short = "Katchan"
-description.es = "Este exitoso portero puede detener\ncon tranquilidad cualquier tipo de disparo."
-description.en = "This successful goalkeeper can calmly\nsave any kind of shot."
-description.fr = "Ce gardien de but à succès peut arrêter\navec calme n'importe quel type de tir."
-description.de = "Dieser erfolgreiche Torwart kann jede Art von Schuss\nmit Leichtigkeit abwehren."
-description.it = "Questo portiere di successo riesce a parare\ncon tranquillità qualsiasi tipo di tiro."
-description.pt = "Esse goleiro de sucesso consegue defender\ncom tranquilidade qualquer tipo de chute."
-description.ja = "どんなシュートも冷静に止める\n実力派ゴールキーパー。"
-description.zh_hans = "能冷静扑出任何射门的\n实力派守门员。"
-description.zh_hant = "能冷靜撲出任何射門的\n實力派守門員。"
+description = { all = """
+This successful goalkeeper can calmly
+save any kind of shot.""", es = """
+Este exitoso portero puede detener
+con tranquilidad cualquier tipo de disparo.""", fr = """
+Ce gardien de but à succès peut arrêter
+avec calme n'importe quel type de tir.""", de = """
+Dieser erfolgreiche Torwart kann jede Art von Schuss
+mit Leichtigkeit abwehren.""", it = """
+Questo portiere di successo riesce a parare
+con tranquillità qualsiasi tipo di tiro.""", pt = """
+Esse goleiro de sucesso consegue defender
+com tranquilidade qualquer tipo de chute.""", ja = """
+どんなシュートも冷静に止める
+実力派ゴールキーパー。""", zh_hans = """
+能冷静扑出任何射门的
+实力派守门员。""", zh_hant = """
+能冷靜撲出任何射門的
+實力派守門員。""" }
+row = "c03030130"
 
 [add.base_row]
-id = 0x7A6AA21C
-name = "c03030130"
 name_text = 0x07AA13C8
 short_name_text = 0x6B000426
 upper_name_text = 0x6B000426
@@ -106,36 +157,57 @@ gender = 1
 description_text = 0x2968D375
 
 [[add.cards]]
-id = 0xFFF7C4F1
-from = 0x3D9ED3F0
+id = "market_ie3_yoshida_kazuki_card"
+from = "c01000010_5"
 sub_position = "df"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x8E7E960B, level = 1 },
-    { move = 0x9765A74A, level = 13 },
-    { move = 0xB864A219, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whk00310 = 1  # Drill Smasher
+whk00300 = 13  # Beast Fang
+whs01450 = 20  # Clone Penguin
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030130"
+head = "_face/03_IE3/c03030130/c03030130.g4tx"
+hair = "#3F3F49"
+face = "#F1B67C"
+iris = "#B27A4E"
+skin = "#F1B67C"
 
 [[add]]
 id = "ryuu_riku"  # Ryuu Riku
-base = "c03033360"
+template = "maasa_sudou"
 name = "Ryuu Riku"
 short = "Ryuu"
-description.es = "¡Juega con sus rivales gracias a su velocidad!\nParece que es el ganador de cierto torneo."
-description.en = "He toys with his opponents using his speed!\nIt seems he's the winner of a certain tournament."
-description.fr = "Il joue avec ses adversaires grâce à sa vitesse !\nIl semblerait qu'il soit le vainqueur d'un certain tournoi."
-description.de = "Er spielt mit seinen Gegnern dank seiner Geschwindigkeit!\nEs heißt, er sei der Sieger eines bestimmten Turniers."
-description.it = "Gioca con i suoi avversari grazie alla sua velocità!\nSembra che sia il vincitore di un certo torneo."
-description.pt = "Ele brinca com seus oponentes usando sua velocidade!\nParece que ele é o vencedor de um certo torneio."
-description.ja = "スピードで相手を翻弄する！\nある大会の優勝者らしい。"
-description.zh_hans = "用速度戏耍对手！\n据说是某个大赛的冠军。"
-description.zh_hant = "用速度戲耍對手！\n據說是某個大賽的冠軍。"
+description = { all = """
+He toys with his opponents using his speed!
+It seems he's the winner of a certain tournament.""", es = """
+¡Juega con sus rivales gracias a su velocidad!
+Parece que es el ganador de cierto torneo.""", fr = """
+Il joue avec ses adversaires grâce à sa vitesse !
+Il semblerait qu'il soit le vainqueur d'un certain tournoi.""", de = """
+Er spielt mit seinen Gegnern dank seiner Geschwindigkeit!
+Es heißt, er sei der Sieger eines bestimmten Turniers.""", it = """
+Gioca con i suoi avversari grazie alla sua velocità!
+Sembra che sia il vincitore di un certo torneo.""", pt = """
+Ele brinca com seus oponentes usando sua velocidade!
+Parece que ele é o vencedor de um certo torneio.""", ja = """
+スピードで相手を翻弄する！
+ある大会の優勝者らしい。""", zh_hans = """
+用速度戏耍对手！
+据说是某个大赛的冠军。""", zh_hant = """
+用速度戲耍對手！
+據說是某個大賽的冠軍。""" }
+row = "c03030140"
 
 [add.base_row]
-id = 0x352B34DB
-name = "c03030140"
 name_text = 0x0519CA9E
 short_name_text = 0x50AF614D
 upper_name_text = 0x50AF614D
@@ -144,35 +216,56 @@ gender = 1
 description_text = 0x5DA576DF
 
 [[add.cards]]
-id = 0xFFF7C4F2
-from = 0xBFD823AB
+id = "market_ie3_ryuu_riku_card"
+from = "c03033360"
 build_type = 5
 rank = 3
-moves = [
-    { move = 0x15EFD41D, level = 1 },
-    { move = 0xB864A219, level = 13 },
-    { move = 0x30A819A7, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+
+[add.cards.moves]
+who00310 = 1  # Dual Pass
+whs01450 = 13  # Clone Penguin
+whs00770 = 20  # Twin Boost F
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030140"
+head = "_face/03_IE3/c03030140/c03030140.g4tx"
+hair = "#735240"
+face = "#FFD6BA"
+iris = "#0C0F0C"
+skin = "#FFD6BA"
 
 [[add]]
 id = "shimizu_saki"  # Shimizu Saki
-base = "c03033360"
+template = "maasa_sudou"
 name = "Shimizu Saki"
 short = "Cap"
-description.es = "La líder de un popular grupo de idols.\nAtrapa con firmeza tanto corazones como balones de fútbol♪"
-description.en = "The leader of a popular idol group.\nShe firmly catches both hearts and footballs♪"
-description.fr = "La leader d'un groupe d'idoles populaire.\nElle attrape fermement aussi bien les cœurs que les ballons de football♪"
-description.de = "Die Anführerin einer beliebten Idol-Gruppe.\nSie fängt sowohl Herzen als auch Fußbälle mit fester Hand♪"
-description.it = "La leader di un popolare gruppo di idol.\nAfferra con fermezza sia i cuori che i palloni da calcio♪"
-description.pt = "A líder de um grupo de idols popular.\nEla agarra com firmeza tanto corações quanto bolas de futebol♪"
-description.ja = "人気アイドルグループのリーダー。\nハートもボールもがっちりキャッチ♪"
-description.zh_hans = "人气偶像团体的队长。\n心和球都能牢牢接住♪"
-description.zh_hant = "人氣偶像團體的隊長。\n心和球都能牢牢接住♪"
+description = { all = """
+The leader of a popular idol group.
+She firmly catches both hearts and footballs♪""", es = """
+La líder de un popular grupo de idols.
+Atrapa con firmeza tanto corazones como balones de fútbol♪""", fr = """
+La leader d'un groupe d'idoles populaire.
+Elle attrape fermement aussi bien les cœurs que les ballons de football♪""", de = """
+Die Anführerin einer beliebten Idol-Gruppe.
+Sie fängt sowohl Herzen als auch Fußbälle mit fester Hand♪""", it = """
+La leader di un popolare gruppo di idol.
+Afferra con fermezza sia i cuori che i palloni da calcio♪""", pt = """
+A líder de um grupo de idols popular.
+Ela agarra com firmeza tanto corações quanto bolas de futebol♪""", ja = """
+人気アイドルグループのリーダー。
+ハートもボールもがっちりキャッチ♪""", zh_hans = """
+人气偶像团体的队长。
+心和球都能牢牢接住♪""", zh_hant = """
+人氣偶像團體的隊長。
+心和球都能牢牢接住♪""" }
+row = "c03033330"
 
 [add.base_row]
-id = 0x6B5BD99C
-name = "c03033330"
 name_text = 0x0740EF20
 short_name_text = 0x10501904
 upper_name_text = 0x10501904
@@ -180,35 +273,56 @@ model = 0xF27CBFDD
 description_text = 0x5BE19C55
 
 [[add.cards]]
-id = 0xFFF7C4F3
-from = 0x3D9ED3F0
+id = "market_ie3_shimizu_saki_card"
+from = "c01000010_5"
 sub_position = "df"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x8C382852, level = 1 },
-    { move = 0x5DFA931B, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whk00010 = 1  # God Hand
+whk00080 = 20  # Triple Defence
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033330"
+head = "_face/03_IE3/c03033330/c03033330.g4tx"
+hair = "#723229"
+face = "#FFE1B1"
+iris = "#491E18"
+skin = "#FFE1B1"
 
 [[add]]
 id = "tsugunaga_momoko"  # Tsugunaga Momoko
-base = "c03033360"
+template = "maasa_sudou"
 name = "Tsugunaga Momoko"
 short = "Peachitchi"
-description.es = "Integrante de un popular grupo de idols.\nEs bajita, pero tiene reflejos excelentes♪"
-description.en = "Member of a popular idol group.\nShe's short, but has excellent reflexes♪"
-description.fr = "Membre d'un groupe d'idoles populaire.\nElle est petite, mais a d'excellents réflexes♪"
-description.de = "Mitglied einer beliebten Idol-Gruppe.\nSie ist klein, hat aber exzellente Reflexe♪"
-description.it = "Membro di un popolare gruppo di idol.\nÈ bassina, ma ha riflessi eccellenti♪"
-description.pt = "Integrante de um grupo de idols popular.\nEla é baixinha, mas tem reflexos excelentes♪"
-description.ja = "人気アイドルグループのメンバー。\n小柄だけど反射神経はバツグン♪"
-description.zh_hans = "人气偶像团体的成员。\n个子小，但反应超群♪"
-description.zh_hant = "人氣偶像團體的成員。\n個子小，但反應超群♪"
+description = { all = """
+Member of a popular idol group.
+She's short, but has excellent reflexes♪""", es = """
+Integrante de un popular grupo de idols.
+Es bajita, pero tiene reflejos excelentes♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle est petite, mais a d'excellents réflexes♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie ist klein, hat aber exzellente Reflexe♪""", it = """
+Membro di un popolare gruppo di idol.
+È bassina, ma ha riflessi eccellenti♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela é baixinha, mas tem reflexos excelentes♪""", ja = """
+人気アイドルグループのメンバー。
+小柄だけど反射神経はバツグン♪""", zh_hans = """
+人气偶像团体的成员。
+个子小，但反应超群♪""", zh_hant = """
+人氣偶像團體的成員。
+個子小，但反應超群♪""" }
+row = "c03033340"
 
 [add.base_row]
-id = 0x241A4F5B
-name = "c03033340"
 name_text = 0x56D9354E
 short_name_text = 0x7212D69B
 upper_name_text = 0x7212D69B
@@ -216,35 +330,56 @@ model = 0xBD3D291A
 description_text = 0x77442CEF
 
 [[add.cards]]
-id = 0xFFF7C4F4
-from = 0x85363312
+id = "market_ie3_tsugunaga_momoko_card"
+from = "c01000100_5"
 position = "df"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0xB13A6C3D, level = 1 },
-    { move = 0x4CDC2C6B, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00690 = 1  # Zigzag Flame
+whd00230 = 20  # Shooting Star
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033340"
+head = "_face/03_IE3/c03033340/c03033340.g4tx"
+hair = "#354054"
+face = "#FFE1B1"
+iris = "#2C241F"
+skin = "#FFE1B1"
 
 [[add]]
 id = "tokunaga_chinami"  # Tokunaga Chinami
-base = "c03033360"
+template = "maasa_sudou"
 name = "Tokunaga Chinami"
 short = "Chii-chan"
-description.es = "Integrante de un popular grupo de idols.\nPuede ser un poco distraída por naturaleza...♪"
-description.en = "Member of a popular idol group.\nShe can be a bit absent-minded by nature...♪"
-description.fr = "Membre d'un groupe d'idoles populaire.\nElle peut être un peu étourdie de nature...♪"
-description.de = "Mitglied einer beliebten Idol-Gruppe.\nSie ist von Natur aus etwas zerstreut...♪"
-description.it = "Membro di un popolare gruppo di idol.\nPuò essere un po' distratta per natura...♪"
-description.pt = "Integrante de um grupo de idols popular.\nEla pode ser um pouco distraída por natureza...♪"
-description.ja = "人気アイドルグループのメンバー。\n生まれつきちょっぴり天然…♪"
-description.zh_hans = "人气偶像团体的成员。\n天生有点迷糊……♪"
-description.zh_hant = "人氣偶像團體的成員。\n天生有點迷糊……♪"
+description = { all = """
+Member of a popular idol group.
+She can be a bit absent-minded by nature...♪""", es = """
+Integrante de un popular grupo de idols.
+Puede ser un poco distraída por naturaleza...♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle peut être un peu étourdie de nature...♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie ist von Natur aus etwas zerstreut...♪""", it = """
+Membro di un popolare gruppo di idol.
+Può essere un po' distratta per natura...♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela pode ser um pouco distraída por natureza...♪""", ja = """
+人気アイドルグループのメンバー。
+生まれつきちょっぴり天然…♪""", zh_hans = """
+人气偶像团体的成员。
+天生有点迷糊……♪""", zh_hant = """
+人氣偶像團體的成員。
+天生有點迷糊……♪""" }
+row = "c03033350"
 
 [add.base_row]
-id = 0x3D017E1A
-name = "c03033350"
 name_text = 0x422A06F9
 short_name_text = 0x3141B68B
 upper_name_text = 0x3141B68B
@@ -252,33 +387,54 @@ model = 0xA426185B
 description_text = 0x31184B12
 
 [[add.cards]]
-id = 0xFFF7C4F5
-from = 0x04D7D484
+id = "market_ie3_tokunaga_chinami_card"
+from = "c01009560"
 rank = 3
-moves = [
-    { move = 0x2C3D95DD, level = 1 },
-    { move = 0x750E6DAB, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+
+[add.cards.moves]
+whd00470 = 1  # Sleeping Dust
+who00550 = 20  # Matador Feint
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033350"
+head = "_face/03_IE3/c03033350/c03033350.g4tx"
+hair = "#6A552B"
+face = "#FFD6BA"
+iris = "#D9A591"
+skin = "#FFD6BA"
 
 [[add]]
 id = "sugaya_risako"  # Sugaya Risako
-base = "c03033360"
+template = "maasa_sudou"
 name = "Sugaya Risako"
 short = "Rishako"
-description.es = "Integrante de un popular grupo de idols.\nPuede ser un poco despreocupada...♪"
-description.en = "Member of a popular idol group.\nShe can be a bit carefree...♪"
-description.fr = "Membre d'un groupe d'idoles populaire.\nElle peut être un peu insouciante...♪"
-description.de = "Mitglied einer beliebten Idol-Gruppe.\nSie kann manchmal etwas sorglos sein...♪"
-description.it = "Membro di un popolare gruppo di idol.\nPuò essere un po' spensierata...♪"
-description.pt = "Integrante de um grupo de idols popular.\nEla pode ser um pouco despreocupada...♪"
-description.ja = "人気アイドルグループのメンバー。\nちょっぴりマイペース…♪"
-description.zh_hans = "人气偶像团体的成员。\n有点随性……♪"
-description.zh_hant = "人氣偶像團體的成員。\n有點隨性……♪"
+description = { all = """
+Member of a popular idol group.
+She can be a bit carefree...♪""", es = """
+Integrante de un popular grupo de idols.
+Puede ser un poco despreocupada...♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle peut être un peu insouciante...♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie kann manchmal etwas sorglos sein...♪""", it = """
+Membro di un popolare gruppo di idol.
+Può essere un po' spensierata...♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela pode ser um pouco despreocupada...♪""", ja = """
+人気アイドルグループのメンバー。
+ちょっぴりマイペース…♪""", zh_hans = """
+人气偶像团体的成员。
+有点随性……♪""", zh_hant = """
+人氣偶像團體的成員。
+有點隨性……♪""" }
+row = "c03033370"
 
 [add.base_row]
-id = 0x0F371C98
-name = "c03033370"
 name_text = 0x4F89FCF8
 short_name_text = 0x431011E1
 upper_name_text = 0x431011E1
@@ -286,34 +442,55 @@ model = 0x96107AD9
 description_text = 0x67FC5A1D
 
 [[add.cards]]
-id = 0xFFF7C4F6
-from = 0xBFD823AB
+id = "market_ie3_sugaya_risako_card"
+from = "c03033360"
 element = "forest"
 build_type = 5
 rank = 3
-moves = [
-    { move = 0x2C3D95DD, level = 1 },
-    { move = 0x4C1D87D5, level = 13 },
-    { move = 0x21127474, level = 20 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+
+[add.cards.moves]
+whd00470 = 1  # Sleeping Dust
+whs00620 = 13  # Bed of Roses
+who00630 = 20  # Ultra Moon
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033370"
+head = "_face/03_IE3/c03033370/c03033370.g4tx"
+hair = "#5B402F"
+face = "#FFD6BA"
+iris = "#D9A591"
+skin = "#FFD6BA"
 
 [[add]]
 id = "kmc"  # KMC
-base = "c03033360"
-description.es = "Es un rapero talentoso y sorprendentemente\nsensible detrás de toda esa pose de tipo duro."
-description.en = "He's a talented rapper and surprisingly\nsensitive beneath all that tough-guy posturing."
-description.fr = "C'est un rappeur talentueux et étonnamment\nsensible derrière toute cette pose de dur à cuire."
-description.de = "Er ist ein talentierter Rapper und überraschend\nsensibel hinter seiner ganzen harten Fassade."
-description.it = "È un rapper talentuoso e sorprendentemente\nsensibile dietro tutta quella posa da duro."
-description.pt = "Ele é um rapper talentoso e surpreendentemente\nsensível por trás de toda aquela pose de durão."
-description.ja = "才能あるラッパー。\nこわもての裏で意外と繊細。"
-description.zh_hans = "才华横溢的说唱歌手。\n硬汉外表下其实意外地细腻。"
-description.zh_hant = "才華洋溢的饒舌歌手。\n硬漢外表下其實意外地細膩。"
+template = "maasa_sudou"
+description = { all = """
+He's a talented rapper and surprisingly
+sensitive beneath all that tough-guy posturing.""", es = """
+Es un rapero talentoso y sorprendentemente
+sensible detrás de toda esa pose de tipo duro.""", fr = """
+C'est un rappeur talentueux et étonnamment
+sensible derrière toute cette pose de dur à cuire.""", de = """
+Er ist ein talentierter Rapper und überraschend
+sensibel hinter seiner ganzen harten Fassade.""", it = """
+È un rapper talentuoso e sorprendentemente
+sensibile dietro tutta quella posa da duro.""", pt = """
+Ele é um rapper talentoso e surpreendentemente
+sensível por trás de toda aquela pose de durão.""", ja = """
+才能あるラッパー。
+こわもての裏で意外と繊細。""", zh_hans = """
+才华横溢的说唱歌手。
+硬汉外表下其实意外地细腻。""", zh_hant = """
+才華洋溢的饒舌歌手。
+硬漢外表下其實意外地細膩。""" }
+row = "c03039250"
 
 [add.base_row]
-id = 0x537EF449
-name = "c03039250"
 name_text = 0x034C33CF
 short_name_text = 0x034C33CF
 upper_name_text = 0x034C33CF
@@ -322,60 +499,72 @@ gender = 1
 description_text = 0x726F9B8F
 
 [[add.cards]]
-id = 0xFFF7C4F7
-from = 0x85363312
+id = "market_ie3_kmc_card"
+from = "c01000100_5"
 element = "forest"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x259F08C6, level = 1 },
-    { move = 0x8B90AAAC, level = 13 },
-    { move = 0x900C8E0A, level = 20 },
-    { move = 0x2B8C597E, level = 30 },
-    { move = 0x7DAF3139, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+who00030 = 1  # Whirlwind Twister
+whs01570 = 13  # Fortissimo
+whd01270 = 20  # Maestro's Call
+who00830 = 30  # Fugue Wave
+whs00400 = 38  # Emperor Penguin No. 2
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03039250"
+head = "_face/03_IE3/c03039250/c03039250.g4tx"
+hair = "#41382F"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
 
 [[edit]]
 id = "c11903030"  # Giulio Acuto
 
 [[edit.cards]]
-id = 0xFFF7C50B
-from = 0x400F98C8
+id = "market_ie3_c11903030_card"
+from = "c03031100"
 growth_pattern = 1
 rank = 3
-moves = [
-    { move = 0xB27F13ED, level = 1 },
-    { move = 0x6ADE9E01, level = 13 },
-    { move = 0xD9477198, level = 20 },
-    { move = 0x4890FB67, level = 30 },
-    { move = 0xB039ADB4, level = 38 },
-    { move = 0x30A819A7, level = 43 },
-  ]
+
+[edit.cards.moves]
+whs00080 = 1  # Death Zone
+who00040 = 13  # Illusory Ball
+whs01310 = 20  # Emperor Penguin X
+whs00020 = 30  # Twin Boost
+whs00380 = 38  # Inazuma Break
+whs00770 = 43  # Twin Boost F
 
 [[edit]]
 id = "c11902320"  # Suzette Hartland
-base_row = { voice_bank = 0x423BEC50, flag_31 = 0 }
+base_row = { voice_bank = "c02024500", flag_31 = 0 }
 model_row = { force_kit = 1 }
 
 [[edit.cards]]
-id = 0xFFF7C50C
-from = 0xEBCFE222
+id = "market_ie3_c11902320_card"
+from = "c02024500"
 rank = 3
-moves = [
-    { move = 0x55C71D2A, level = 1 },
-    { move = 0x4C1D87D5, level = 13 },
-    { move = 0x4741C0E8, level = 20 },
-    { move = 0x54C4DCA3, level = 30 },
-    { move = 0x27D9B69F, level = 38 },
-    { move = 0x6DD736DD, level = 43 },
-  ]
+
+[edit.cards.moves]
+whd00220 = 1  # About Face
+whs00620 = 13  # Bed of Roses
+whs00920 = 20  # Steeple Shot
+whs00730 = 30  # Butterfly Trance
+who00330 = 38  # Prima Donna
+who00440 = 43  # Ribbon Shower
 
 [[edit]]
 id = "VictoryRoadDeluxe.matsushita_riku"
 
 [[edit.cards]]
-id = 0xFFF7C4EF
+id = "market_ie3_matsushita_riku_card"
 growth = "normal"
 stats = { kick = 151, control = 173, technique = 155, pressure = 267, physical = 216, intelligence = 259, agility = 225, freedom = 313 }
 
@@ -383,7 +572,7 @@ stats = { kick = 151, control = 173, technique = 155, pressure = 267, physical =
 id = "VictoryRoadDeluxe.kitajima_yuuta"
 
 [[edit.cards]]
-id = 0xFFF7C4F0
+id = "market_ie3_kitajima_yuuta_card"
 growth = "normal"
 stats = { kick = 265, control = 285, technique = 288, pressure = 144, physical = 150, intelligence = 208, agility = 144, freedom = 329 }
 
@@ -391,7 +580,7 @@ stats = { kick = 265, control = 285, technique = 288, pressure = 144, physical =
 id = "VictoryRoadDeluxe.yoshida_kazuki"
 
 [[edit.cards]]
-id = 0xFFF7C4F1
+id = "market_ie3_yoshida_kazuki_card"
 growth = "normal"
 stats = { kick = 259, control = 213, technique = 236, pressure = 228, physical = 221, intelligence = 244, agility = 227, freedom = 335 }
 
@@ -399,7 +588,7 @@ stats = { kick = 259, control = 213, technique = 236, pressure = 228, physical =
 id = "VictoryRoadDeluxe.ryuu_riku"
 
 [[edit.cards]]
-id = 0xFFF7C4F2
+id = "market_ie3_ryuu_riku_card"
 growth = "normal"
 stats = { kick = 184, control = 266, technique = 284, pressure = 166, physical = 225, intelligence = 227, agility = 184, freedom = 305 }
 
@@ -407,7 +596,7 @@ stats = { kick = 184, control = 266, technique = 284, pressure = 166, physical =
 id = "VictoryRoadDeluxe.shimizu_saki"
 
 [[edit.cards]]
-id = 0xFFF7C4F3
+id = "market_ie3_shimizu_saki_card"
 growth = "normal"
 stats = { kick = 184, control = 204, technique = 192, pressure = 275, physical = 178, intelligence = 246, agility = 247, freedom = 231 }
 
@@ -415,7 +604,7 @@ stats = { kick = 184, control = 204, technique = 192, pressure = 275, physical =
 id = "VictoryRoadDeluxe.tsugunaga_momoko"
 
 [[edit.cards]]
-id = 0xFFF7C4F4
+id = "market_ie3_tsugunaga_momoko_card"
 growth = "normal"
 stats = { kick = 93, control = 177, technique = 146, pressure = 348, physical = 170, intelligence = 298, agility = 220, freedom = 355 }
 
@@ -423,7 +612,7 @@ stats = { kick = 93, control = 177, technique = 146, pressure = 348, physical = 
 id = "VictoryRoadDeluxe.tokunaga_chinami"
 
 [[edit.cards]]
-id = 0xFFF7C4F5
+id = "market_ie3_tokunaga_chinami_card"
 growth = "normal"
 stats = { kick = 85, control = 170, technique = 147, pressure = 319, physical = 161, intelligence = 288, agility = 207, freedom = 309 }
 
@@ -431,7 +620,7 @@ stats = { kick = 85, control = 170, technique = 147, pressure = 319, physical = 
 id = "VictoryRoadDeluxe.sugaya_risako"
 
 [[edit.cards]]
-id = 0xFFF7C4F6
+id = "market_ie3_sugaya_risako_card"
 growth = "normal"
 stats = { kick = 131, control = 228, technique = 190, pressure = 130, physical = 225, intelligence = 150, agility = 211, freedom = 335 }
 
@@ -439,6 +628,6 @@ stats = { kick = 131, control = 228, technique = 190, pressure = 130, physical =
 id = "VictoryRoadDeluxe.kmc"
 
 [[edit.cards]]
-id = 0xFFF7C4F7
+id = "market_ie3_kmc_card"
 growth = "normal"
 stats = { kick = 263, control = 300, technique = 297, pressure = 123, physical = 143, intelligence = 194, agility = 130, freedom = 329 }

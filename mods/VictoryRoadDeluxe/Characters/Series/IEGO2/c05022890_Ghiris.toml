@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022890"  # Ghiris
 moves = [
-  { move = 0xE0DF8DB5, level = 7 },                         # No Future
-  { move = 0x0E0A3F7A, level = 17 },                        # Spatial Portal
-  { move = 0xDA3FF6C9, level = 41 },                        # Criss-Cross
-  { move = 0xB8A509A7, level = 56 },                        # Asterocks
+  { move = "whs02320", level = 7 },                         # No Future
+  { move = "whd00840", level = 17 },                        # Spatial Portal
+  { move = "who00790", level = 41 },                        # Criss-Cross
+  { move = "whd01040", level = 56 },                        # Asterocks
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8C4632FF, level = 20 },                        # wks00980
+  { move = "wks00980", level = 20 },                        # wks00980
 ]
 
 [[edit.cards]]
-id = 0xD219AB6A  # MF/DF · fire
+id = "c05022890"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Sem futuro para o rival[C]\\nControlo [CPASSIVE01]
 description.ja = "[CPASSIVE01]敵に未来なし[C]\\n相手チーム全員のコントロール[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]对手没有未来[C]\\n对方全队控球[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]對手沒有未來[C]\\n對方全隊控球[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022890"
+head = "_face/05_GO2/c05022890/c05022890.g4tx"
+hair = "#DDD1B9"
+face = "#FFC988"
+iris = "#688AB7"
+skin = "#FFC988"

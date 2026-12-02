@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025060"  # Bertram Manning
-moves = [
-  { move = 0x7B64F3D2, level = 20 },                        # Hawk Shot
-  { move = 0x4D1E465C, level = 41 },                        # Fake Bomber
-  { move = 0xB4757AB8, level = 41 },                        # Divine Stamp
-  { move = 0x2354CA2D, level = 54 },                        # Wind God's Dance
-]
+id = "bertram_manning"  # Bertram Manning
+
+[edit.moves]
+whs00100 = 20  # Hawk Shot
+whd00330 = 41  # Fake Bomber
+whd00190 = 41  # Divine Stamp
+who00530 = 54  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x03E2E02A  # MF/DF · wind
+id = "c02025060"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 244, technique = 248, pressure = 190, physical = 211, intelligence = 225, agility = 188, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Turbilhão de turbilhões[C]\\nQuando um colega da
 description.ja = "[CPASSIVE01]渦巻くつむじ風[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋风中的旋风[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋風中的旋風[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025060"
+head = "_face/02_IE2/c02025060/c02025060.g4tx"
+hair = "#597B88"
+face = "#F1B67B"
+iris = "#395661"
+skin = "#F1B67B"

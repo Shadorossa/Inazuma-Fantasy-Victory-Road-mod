@@ -9,7 +9,7 @@ local M = {}
 local u32 = VRFW.ids.unsigned
 
 --- The refusal codes of a partner move (0 = the base may learn it). The skill board's partner bank maps each nonzero
---- code to its sentence (tools/VRFW/grafts/victoryroaddeluxe_skill_board/parts/spirit.lua, MOVE_REFUSAL_TEXT).
+--- code to its sentence (mods/VictoryRoadDeluxe/Techniques/SkillBoard/Graft/victoryroaddeluxe_skill_board/parts/spirit.lua, MOVE_REFUSAL_TEXT).
 M.ALLOWED = 0
 M.KNOWN = 1          -- the base has it on his board already: learning it would change nothing
 M.REAL_SKILL = 2     -- one of the game's real skills (VRFW.move_kinds.real_skill)

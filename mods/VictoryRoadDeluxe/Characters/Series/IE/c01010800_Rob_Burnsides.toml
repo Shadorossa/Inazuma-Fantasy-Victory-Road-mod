@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010800"  # Rob Burnsides
-moves = [
-  { move = 0x7EEA4EE9, level = 21 },                        # Blade Attack
-  { move = 0xDEB28A7B, level = 25 },                        # Monkey Turn
-  { move = 0xC66BD10D, level = 38 },                        # Zigzag Spark
-  { move = 0x029E7B25, level = 45 },                        # Gaia Break
-]
+id = "rob_burnsides"  # Rob Burnsides
+
+[edit.moves]
+whd00210 = 21  # Blade Attack
+who00190 = 25  # Monkey Turn
+who00080 = 38  # Zigzag Spark
+whs00750 = 45  # Gaia Break
 
 [[edit.cards]]
-id = 0x1A3D866B  # DF/MF · wind
+id = "c01010800"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Cerca tenaz do ar[C]\\nQuando um colega ganha um d
 description.ja = "[CPASSIVE01]空の粘り強い柵[C]\\n味方のデュエル勝利時：\\n「壁」の味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空之顽强栅栏[C]\\n队友赢得对决时：\\n所有「铁壁」的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空之頑強柵欄[C]\\n隊友贏得對決時：\\n所有「鐵壁」的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010800"
+head = "_face/01_IE1/c01010800/c01010800.g4tx"
+hair = "#D1B128"
+face = "#C3995F"
+iris = "#000000"
+skin = "#C3995F"

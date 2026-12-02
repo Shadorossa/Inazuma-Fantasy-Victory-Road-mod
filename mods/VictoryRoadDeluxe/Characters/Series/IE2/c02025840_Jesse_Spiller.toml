@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025840"  # Jesse Spiller
-moves = [
-  { move = 0xDCF43422, level = 25 },                        # Aurora Dribble
-  { move = 0x70417B2E, level = 25 },                        # Deceptor Dribble
-  { move = 0x514A6198, level = 41 },                        # Asteroid Belt
-  { move = 0x750E6DAB, level = 48 },                        # Matador Feint
-]
+id = "jesse_spiller"  # Jesse Spiller
+
+[edit.moves]
+who00290 = 25  # Aurora Dribble
+who00250 = 25  # Deceptor Dribble
+whd00420 = 41  # Asteroid Belt
+who00550 = 48  # Matador Feint
 
 [[edit.cards]]
-id = 0x3FC7D310  # DF/MF · forest
+id = "c02025840"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corte do matagal[C]\\nAo ganhar um bloqueio: tens�
 description.ja = "[CPASSIVE01]茂みの切り込み[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]密林切入[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]密林切入[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025840"
+head = "_face/02_IE2/c02025840/c02025840.g4tx"
+hair = "#B63901"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

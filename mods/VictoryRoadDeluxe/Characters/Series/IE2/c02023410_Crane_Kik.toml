@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023410"  # Crane Kik
-moves = [
-  { move = 0x47657634, level = 1 },                         # Flame Breath
-  { move = 0xBFCC20E7, level = 20 },                        # Wood Chopper
-  { move = 0xA553C5C8, level = 20 },                        # Clone Block
-  { move = 0xF64674CB, level = 55 },                        # Fist of Justice
-]
+id = "crane_kik"  # Crane Kik
+
+[edit.moves]
+whk00290 = 1  # Flame Breath
+whk00130 = 20  # Wood Chopper
+whk00320 = 20  # Clone Block
+whk00440 = 55  # Fist of Justice
 
 [[edit.cards]]
-id = 0x6EC181ED  # GK/MF · forest
+id = "c02023410"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 188, technique = 173, pressure = 213, physical = 267, intelligence = 198, agility = 282, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cegonha do claustro[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]寺のコウノトリ[C]\\nピッチ上の[CPASSIVE01]漫遊寺中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]寺院白鹳[C]\\n场上每有1名[CPASSIVE01]漫游寺[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]寺院白鸛[C]\\n場上每有1名[CPASSIVE01]漫遊寺[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023410"
+head = "_face/02_IE2/c02023410/c02023410.g4tx"
+hair = "#D1772E"
+face = "#C9956B"
+iris = "#040404"
+skin = "#C9956B"

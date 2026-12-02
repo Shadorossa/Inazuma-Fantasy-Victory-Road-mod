@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707010"  # Micco Chantelle
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0xF26A225B, level = 20 },                        # RC Shot
-  { move = 0xEE3E059F, level = 38 },                        # Celestial Smash
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "micco_chantelle"  # Micco Chantelle
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+whs01320 = 20  # RC Shot
+whs01430 = 38  # Celestial Smash
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x7C2DC7BD  # FW/DF · fire
+id = "c11707010"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão Rápida[C]\\nAo rematar à baliza: remate [CP
 description.ja = "[CPASSIVE01]速攻の手[C]\\nシュート時：キック[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]快手[C]\\n射门时：踢力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]快手[C]\\n射門時：踢力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707010"
+head = "_face/11_VICTORY/c11707010/c11707010.g4tx"
+hair = "#303539"
+face = "#FFDCC9"
+iris = "#7F8488"
+skin = "#FFDCC9"

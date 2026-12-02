@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002210_5000"  # Strom Boojum
-moves = [
-  { move = 0xDF2D9951, level = 1 },                         # Close Counter
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0xA7157B91, level = 38 },                        # Power Shield
-  { move = 0xED1BFBD3, level = 58 },                        # Fingers of Gaia
-]
+
+[edit.moves]
+whk00770 = 1  # Close Counter
+whk00170 = 30  # Gigant Wall
+whk00020 = 38  # Power Shield
+whk00750 = 58  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0xB20E442C  # GK/MF · mountain
+id = "c04002210_5000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 176, technique = 198, pressure = 189, physical = 257, intelligence = 151, agility = 267, freedom = 225 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002210_5000"
+head = "_face/04_GO1/c04002211/c04002211.g4tx"
+hair = "#76721B"
+face = "#F1B67B"
+iris = "#91222A"
+skin = "#F1B67A"

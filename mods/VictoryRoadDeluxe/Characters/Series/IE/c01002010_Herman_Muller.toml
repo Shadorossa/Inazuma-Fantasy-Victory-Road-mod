@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002010"  # Herman Muller
-moves = [
-  { move = 0x44E1A25A, level = 5 },                         # Pressure Punch
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 58 },                        # Double Rocket
-  { move = 0x5C38F92C, level = 68 },                        # Mistral
-]
+id = "herman_muller"  # Herman Muller
+
+[edit.moves]
+whk00090 = 5  # Pressure Punch
+whk00150 = 20  # Rocket Kobushi
+whk00350 = 58  # Double Rocket
+whk00180 = 68  # Mistral
 
 [[edit.cards]]
-id = 0x9A5C07A9  # GK/DF · wind
+id = "c01002010"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 104, control = 208, technique = 167, pressure = 267, physical = 204, intelligence = 211, agility = 265, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ilusão de começo[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]開幕の希望[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]开局的憧憬[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]開局的憧憬[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002010"
+head = "_face/01_IE1/c01002010/c01002010.g4tx"
+hair = "#816C5B"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

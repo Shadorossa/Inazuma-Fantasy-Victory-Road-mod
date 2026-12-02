@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050120"  # Zachary Moore
-moves = [
-  { move = 0x7B64F3D2, level = 13 },                        # Hawk Shot
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0x4890FB67, level = 30 },                        # Twin Boost
-  { move = 0x7207C577, level = 38 },                        # Boost Glider
-]
+
+[edit.moves]
+whs00100 = 13  # Hawk Shot
+who00040 = 20  # Illusory Ball
+whs00020 = 30  # Twin Boost
+who00150 = 38  # Boost Glider
 
 [[edit.cards]]
-id = 0xB18A4C9C  # MF/FW · forest
+id = "c07050120"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 265, technique = 278, pressure = 170, physical = 184, intelligence = 225, agility = 181, freedom = 267 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Remate encadeado[C]\\nPoder de [CPASSIVE01]remate 
 description.ja = "[CPASSIVE01]チェインシュート[C]\\nチーム全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]连锁射门[C]\\n全队[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]連鎖射門[C]\\n全隊[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050120"
+head = "_face/01_IE1/c01001680/c01001680.g4tx"
+hair = "#6A2C1D"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

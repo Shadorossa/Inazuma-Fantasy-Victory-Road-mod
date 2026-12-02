@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001160"  # Ollie Webb
-moves = [
-  { move = 0x01DB04F5, level = 25 },                        # Defence Scan
-  { move = 0x0F703132, level = 35 },                        # Black Magic
-  { move = 0x28B0E96F, level = 42 },                        # Heavy Mettle
-  { move = 0x60397CCA, level = 51 },                        # Cross Drive
-]
+id = "ollie_webb"  # Ollie Webb
+
+[edit.moves]
+whd00140 = 25  # Defence Scan
+who00100 = 35  # Black Magic
+whd00270 = 42  # Heavy Mettle
+whs00210 = 51  # Cross Drive
 
 [[edit.cards]]
-id = 0xC66A54B7  # DF/MF · forest
+id = "c01001160"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 204, technique = 200, pressure = 205, physical = 288, intelligence = 251, agility = 213, freedom = 301 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rastreador de rede[C]\\nPor cada colega com [CR]Es
 description.ja = "[CPASSIVE01]ネットトラッカー[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n相手チーム全員のテンション消費[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]网络追踪者[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n对方全队气势消耗[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]網路追蹤者[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n對方全隊氣勢消耗[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001160"
+head = "_face/01_IE1/c01001160/c01001160.g4tx"
+hair = "#904029"
+face = "#EFAD6B"
+iris = "#607A71"
+skin = "#EFAD6B"

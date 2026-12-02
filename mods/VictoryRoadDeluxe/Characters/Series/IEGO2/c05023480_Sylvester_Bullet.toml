@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023480"  # Sylvester Bullet
-moves = [
-  { move = 0x2296A01A, level = 1 },                         # Southern Cross
-  { move = 0xA37D1A41, level = 17 },                        # Hyper-Swiper
-  { move = 0xB0F8060A, level = 36 },                        # Ozone Flayer
-  { move = 0xDE4ED944, level = 61 },                        # Snowstorm Leopard
-]
+id = "sylvester_bullet"  # Sylvester Bullet
+
+[edit.moves]
+who00430 = 1  # Southern Cross
+whd00980 = 17  # Hyper-Swiper
+whd00790 = 36  # Ozone Flayer
+whs01710 = 61  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x7AA4042A  # MF/DF · wind
+id = "c05023480"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Bala de prata[C]\\nPor cada colega «Fera» em cam
 description.ja = "[CPASSIVE01]銀の弾丸[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CR]パンサーブリザード[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]银色子弹[C]\\n场上每有1名「野兽」的队友：[CR]猎豹冰风暴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]銀色子彈[C]\\n場上每有1名「野獸」的隊友：[CR]獵豹冰風暴[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023480"
+head = "_face/05_GO2/c05023480/c05023480.g4tx"
+hair = "#BDD7F8"
+face = "#F7C79A"
+iris = "#797BA4"
+skin = "#F6C79A"

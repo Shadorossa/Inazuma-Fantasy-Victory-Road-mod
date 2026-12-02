@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130050"  # Shane Pierce
-moves = [
-  { move = 0xC66BD10D, level = 13 },                        # Zigzag Spark
-  { move = 0x79224D8B, level = 20 },                        # Freeze Shot
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x4DDFEDE2, level = 38 },                        # Eagle Buster
-]
+
+[edit.moves]
+who00080 = 13  # Zigzag Spark
+whs00200 = 20  # Freeze Shot
+whs01200 = 30  # Pegasus Shot
+whs00720 = 38  # Eagle Buster
 
 [[edit.cards]]
-id = 0x4D5DE680  # MF/FW · mountain
+id = "c08130050"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 298, technique = 335, pressure = 109, physical = 151, intelligence = 212, agility = 154, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passo enganoso[C]\\nPor cada colega «Ilusionista�
 description.ja = "[CPASSIVE01]惑わす一歩[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]迷惑之步[C]\\n场上每有1名「幻术师」的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]迷惑之步[C]\\n場上每有1名「幻術師」的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130050"
+head = "_face/03_IE3/c03031480/c03031480.g4tx"
+hair = "#CABA6E"
+face = "#FECAA5"
+iris = "#518178"
+skin = "#FECAA5"

@@ -4,6 +4,7 @@ schema = 1
 # The «Crítico» archetype passives, carried by the game's build 0 passives (docs/plans/mods/victoryroaddeluxe-hissatsu-rest-port.md).
 # «Lance crítico» (ps10052 / ps10053) is declared in critical_talents.toml. The two per-rank passives (ps10056 / ps10057,
 # ps10113) are terms of the team's charge: options.toml [config.critical] power_per_rank, keeper_per_rank.
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
 
 [[VRFW.PassiveCap]]
 id = "critical_team_rate"
@@ -20,11 +21,42 @@ blocks = ["level_or_trailing", "team_critical_rate_plus_6"]
 carried_by = ["ps10054", "ps10055", "hps10055"]
 caps = ["critical_team_rate"]
 
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# his team is level or behind on goals
+[[add.embed.VRFW.Score]]
+id = "level_or_trailing"
+states = ["level", "trailing"]
+
+# ps10055: the critical chance of his team's special moves × 1.06 per carrier
+[[add.embed.VRFW.CriticalRate]]
+id = "team_critical_rate_plus_6"
+percent = 6
+target = "team"
+
 # ps10058 / ps10059: 3.6 tension points for his team on each of his critical hits
 [[add]]
 id = "critical_tension"
 blocks = ["own_critical_hit", "tension_3_6_carrier"]
 carried_by = ["ps10058", "ps10059"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# a critical hit of his own
+[[add.embed.VRFW.Trigger]]
+id = "own_critical_hit"
+on = "match:crit"
+by = "self"
+
+# ps10059: 3.6 tension points for his team
+[[add.embed.VRFW.Tension]]
+id = "tension_3_6_carrier"
+units = 3.6
+team = "carrier"
 
 # the new team passive: a critical shot of his team keeps 15 % more power after it beats a block (at most 30 %)
 [[add]]
@@ -32,3 +64,18 @@ id = "critical_break_through"
 blocks = ["shot_is_critical", "beaten_block_shot_power_plus_15"]
 carried_by = ["victoryroaddeluxe_critical_break_through"]
 caps = ["critical_break_through"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# the shot of the battle is a critical hit
+[[add.embed.VRFW.Critical]]
+id = "shot_is_critical"
+who = "rival"
+
+# the shots of his team keep 15 % more power after they beat a block
+[[add.embed.VRFW.ShotThroughPower]]
+id = "beaten_block_shot_power_plus_15"
+percent = 15
+target = "opponents"

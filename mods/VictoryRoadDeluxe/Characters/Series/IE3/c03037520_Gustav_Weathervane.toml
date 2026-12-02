@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037520"  # Gustav Weathervane
-moves = [
-  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
-  { move = 0xB7F1AED6, level = 32 },                        # Double Cyclone
-  { move = 0x3F00EDE9, level = 40 },                        # Dash Storm
-  { move = 0x2354CA2D, level = 50 },                        # Wind God's Dance
-]
+id = "gustav_weathervane"  # Gustav Weathervane
 VRFW.MoveGrades = [
   { Move = 0xB7F1AED6, Grade = 1 },                         # Double Cyclone
 ]
 
+[edit.moves]
+whd00500 = 25  # Whirlwind Force
+whd00390 = 32  # Double Cyclone
+who00220 = 40  # Dash Storm
+who00530 = 50  # Wind God's Dance
+
 [[edit.cards]]
-id = 0x505B0D4A  # DF/MF · wind
+id = "c03037520"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Muralha do vento[C]\\nNo seu meio-campo: poder de 
 description.ja = "[CPASSIVE01]風の城壁[C]\\n自陣：[CR]ダブルサイクロン[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]风之城墙[C]\\n在己方半场：[CR]双重气旋[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]風之城牆[C]\\n在己方半場：[CR]雙倍氣旋[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037520"
+head = "_face/03_IE3/c03037520/c03037520.g4tx"
+hair = "#66B1C4"
+face = "#FFE1B2"
+iris = "#C9168C"
+skin = "#FFE1B2"

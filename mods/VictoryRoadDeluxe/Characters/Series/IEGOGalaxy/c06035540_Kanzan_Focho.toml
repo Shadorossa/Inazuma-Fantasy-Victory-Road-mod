@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035540"  # Kanzan Focho
-moves = [
-  { move = 0xC13F00CC, level = 1 },                         # Flower Power
-  { move = 0x2C3D95DD, level = 31 },                        # Sleeping Dust
-  { move = 0xD8851BAF, level = 38 },                        # Unicorn Boost
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-]
+id = "kanzan_focho"  # Kanzan Focho
+
+[edit.moves]
+whk00360 = 1  # Flower Power
+whd00470 = 31  # Sleeping Dust
+whs01210 = 38  # Unicorn Boost
+whk00790 = 43  # Crystal Barrier
 
 [[edit.cards]]
-id = 0xFE304DE0  # GK/DF · fire
+id = "c06035540"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 220, technique = 182, pressure = 231, physical = 192, intelligence = 248, agility = 261, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Último recurso[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]最後の手段[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]最后手段[C]\\n落后时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]最後手段[C]\\n落後時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035540"
+head = "_face/06_GO3/c06035540/c06035540.g4tx"
+hair = "#E1C8F2"
+face = "#E1C8F2"
+iris = "#BA67C3"
+skin = "#9DA2A7"

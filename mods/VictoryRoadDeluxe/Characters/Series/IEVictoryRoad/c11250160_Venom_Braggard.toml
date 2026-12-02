@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250160"  # Venom Braggard
 moves = [
-  { move = 0x4A17EE80, level = 13 },                        # Hunter's Net
-  { move = 0x2296A01A, level = 20 },                        # Southern Cross
-  { move = 0xB9676390, level = 30 },                        # Particle Accelerator
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
+  { move = "whd00730", level = 13 },                        # Hunter's Net
+  { move = "who00430", level = 20 },                        # Southern Cross
+  { move = "whd01140", level = 30 },                        # Particle Accelerator
+  { move = "who00650", level = 38 },                        # Devil Ball
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1E515B2E, level = 43 },                        # wkd00670
+  { move = "wkd00670", level = 43 },                        # wkd00670
 ]
 
 [[edit.cards]]
-id = 0x37541D37  # DF/MF · forest
+id = "c11250160"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 193, technique = 207, pressure = 255, physical = 211, intelligence = 302, agility = 217, freedom = 238 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Veneno da Selva[C]\\nQuando um colega de Floresta 
 description.ja = "[CPASSIVE01]ジャングルの毒[C]\\n林属性の味方のブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]丛林之毒[C]\\n林属性的队友拦截成功时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]叢林之毒[C]\\n林屬性的隊友攔截成功時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250160"
+head = "_face/11_VICTORY/c11250160/c11250160.g4tx"
+hair = "#9DC2BB"
+face = "#B3705D"
+iris = ""
+skin = "#B3705D"

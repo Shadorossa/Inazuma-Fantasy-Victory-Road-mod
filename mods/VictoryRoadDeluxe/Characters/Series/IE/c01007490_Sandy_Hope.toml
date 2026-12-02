@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007490"  # Sandy Hope
-moves = [
-  { move = 0x7CACF0B0, level = 9 },                         # Horn Train
-  { move = 0x6ADE9E01, level = 25 },                        # Illusory Ball
-  { move = 0x68982058, level = 37 },                        # Armadillo Circus
-  { move = 0x322F0C40, level = 45 },                        # Spider Web
-]
+id = "sandy_hope"  # Sandy Hope
+
+[edit.moves]
+whd00110 = 9  # Horn Train
+who00040 = 25  # Illusory Ball
+who00340 = 37  # Armadillo Circus
+whd00060 = 45  # Spider Web
 
 [[edit.cards]]
-id = 0x6252D54F  # DF/MF · mountain
+id = "c01007490"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte tenaz[C]\\nQuando a sua equipa marca:\\np
 description.ja = "[CPASSIVE01]粘り強い砦[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]顽强堡垒[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]頑強堡壘[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007490"
+head = "_face/01_IE1/c01007490/c01007490.g4tx"
+hair = "#958D78"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

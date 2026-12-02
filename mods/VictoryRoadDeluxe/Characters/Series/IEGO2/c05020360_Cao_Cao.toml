@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020360"  # Cao Cao
 moves = [
-  { move = 0x0E0A3F7A, level = 2 },                         # Spatial Portal
-  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
-  { move = 0xC6978232, level = 62 },                        # Dinosaur Roar
-  { move = 0xB8A509A7, level = 86 },                        # Asterocks
+  { move = "whd00840", level = 2 },                         # Spatial Portal
+  { move = "whd00540", level = 30 },                        # Diabolical Cut
+  { move = "whs01600", level = 62 },                        # Dinosaur Roar
+  { move = "whd01040", level = 86 },                        # Asterocks
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x1E515B2E, level = 20 },                        # wkd00670
+  { move = "wkd00670", level = 20 },                        # wkd00670
 ]
 
 [[edit.cards]]
-id = 0xF3DD90CF  # DF/FW · mountain
+id = "c05020360"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ambição do rei de Wei[C]\\nNo meio-campo advers�
 description.ja = "[CPASSIVE01]魏王の野望[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]魏王之野心[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]魏王之野心[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020360"
+head = "_face/05_GO2/c05020360/c05020360.g4tx"
+hair = "#ECEBE7"
+face = "#BA8D6C"
+iris = "#BF5D96"
+skin = "#BA8D6C"

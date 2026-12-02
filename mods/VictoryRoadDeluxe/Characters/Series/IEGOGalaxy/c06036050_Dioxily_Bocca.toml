@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036050"  # Dioxily Bocca
-moves = [
-  { move = 0x457EB170, level = 12 },                        # Pyrokinetic
-  { move = 0xC79443BB, level = 30 },                        # Waterfall
-  { move = 0xD0A1DBC3, level = 31 },                        # Bungee Ball Burst
-  { move = 0x9EA7BBCD, level = 44 },                        # Magmire
-]
+id = "dioxily_bocca"  # Dioxily Bocca
+
+[edit.moves]
+who00670 = 12  # Pyrokinetic
+whd01310 = 30  # Waterfall
+who00990 = 31  # Bungee Ball Burst
+who01230 = 44  # Magmire
 
 [[edit.cards]]
-id = 0xF35511A4  # MF/DF · fire
+id = "c06036050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 243, technique = 311, pressure = 149, physical = 234, intelligence = 198, agility = 155, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036050"
+head = "_face/06_GO3/c06036050/c06036050.g4tx"
+hair = "#ECE7D1"
+face = "#AC8864"
+iris = "#AA3128"
+skin = "#AC8864"

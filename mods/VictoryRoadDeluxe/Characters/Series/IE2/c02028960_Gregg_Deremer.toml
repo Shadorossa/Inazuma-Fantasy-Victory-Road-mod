@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028960"  # Gregg Deremer
-moves = [
-  { move = 0x8DFA4265, level = 16 },                        # Toughness Block
-  { move = 0xEBD03938, level = 16 },                        # Utter Gutsiness Catch
-  { move = 0xA7157B91, level = 37 },                        # Power Shield
-  { move = 0xDA628FD4, level = 48 },                        # Sliding Goal
-]
+id = "gregg_deremer"  # Gregg Deremer
+
+[edit.moves]
+whk00110 = 16  # Toughness Block
+whk00250 = 16  # Utter Gutsiness Catch
+whk00020 = 37  # Power Shield
+whk00070 = 48  # Sliding Goal
 
 [[edit.cards]]
-id = 0xFE590378  # GK/DF · fire
+id = "c02028960"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Porta escaldante[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]灼熱の門[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炽热之门[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熾熱之門[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028960"
+head = "_face/02_IE2/c02028960/c02028960.g4tx"
+hair = "#A5364F"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

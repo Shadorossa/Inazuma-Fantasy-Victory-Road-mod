@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026710"  # Gammon Checker
-moves = [
-  { move = 0x58B5859E, level = 2 },                         # Whip Crack
-  { move = 0xF400CA92, level = 23 },                        # Anchors Aweigh
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+
+[edit.moves]
+whk00780 = 2  # Whip Crack
+whk00740 = 23  # Anchors Aweigh
+whk01020 = 30  # Negative Feedback
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x9EFEF108  # GK/DF · wind
+id = "c05026710"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 200, technique = 181, pressure = 247, physical = 279, intelligence = 219, agility = 255, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Âncora de bom agouro[C]\\nSe não estiver a perde
 description.ja = "[CPASSIVE01]吉兆の錨[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]吉兆之锚[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]吉兆之錨[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026710"
+head = "_face/05_GO2/c05026710/c05026710.g4tx"
+hair = "#3D2B24"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

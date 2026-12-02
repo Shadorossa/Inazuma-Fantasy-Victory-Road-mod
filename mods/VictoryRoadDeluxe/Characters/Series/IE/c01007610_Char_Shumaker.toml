@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007610"  # Char Shumaker
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x2EBA803A, level = 17 },                        # Dirt Ball
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0xA5777314, level = 70 },                        # Assault Shot
-]
+id = "char_shumaker"  # Char Shumaker
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+whs00360 = 17  # Dirt Ball
+who00170 = 30  # Mole Fake
+whs00890 = 70  # Assault Shot
 
 [[edit.cards]]
-id = 0xA90F8B29  # FW/MF · mountain
+id = "c01007610"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 251, technique = 230, pressure = 193, physical = 182, intelligence = 204, agility = 185, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último sprint[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後のスプリント[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007610"
+head = "_face/01_IE1/c01007610/c01007610.g4tx"
+hair = "#898A44"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

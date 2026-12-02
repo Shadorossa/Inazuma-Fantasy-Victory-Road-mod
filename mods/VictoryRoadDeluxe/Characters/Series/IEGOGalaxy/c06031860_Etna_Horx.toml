@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031860"  # Etna Horx
-moves = [
-  { move = 0x9EA7BBCD, level = 8 },                         # Magmire
-  { move = 0xB2085681, level = 24 },                        # Volcanic Rock
-  { move = 0xECB91078, level = 40 },                        # Volcanic Flight
-  { move = 0xB58AE80E, level = 49 },                        # Silk Road
-]
+id = "etna_horx"  # Etna Horx
+
+[edit.moves]
+who01230 = 8  # Magmire
+whs02540 = 24  # Volcanic Rock
+whd01320 = 40  # Volcanic Flight
+who01200 = 49  # Silk Road
 
 [[edit.cards]]
-id = 0x4BBC2B66  # MF/DF · fire
+id = "c06031860"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rota da seda[C]\\nQuando um colega faz um sprint:\
 description.ja = "[CPASSIVE01]シルクロード[C]\\n味方のダッシュ時：コントロール[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]丝绸之路[C]\\n队友冲刺时：控球[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]絲綢之路[C]\\n隊友衝刺時：控球[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031860"
+head = "_face/06_GO3/c06031860/c06031860.g4tx"
+hair = "#EDE7D7"
+face = "#DFD97B"
+iris = "#719476"
+skin = "#9DA2A7"

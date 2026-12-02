@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025780"  # Nancy Polearm
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x70417B2E, level = 27 },                        # Deceptor Dribble
-  { move = 0x7F2824DE, level = 39 },                        # Dual Storm
-  { move = 0xAD6E4BF9, level = 51 },                        # Harvest
-]
+id = "nancy_polearm"  # Nancy Polearm
+
+[edit.moves]
+who00380 = 20  # Aikido
+who00250 = 27  # Deceptor Dribble
+whd00310 = 39  # Dual Storm
+whd00180 = 51  # Harvest
 
 [[edit.cards]]
-id = 0x982EDB21  # DF/MF · wind
+id = "c02025780"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 193, technique = 194, pressure = 230, physical = 263, intelligence = 273, agility = 207, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança ao apito[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]笛の合図の節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]哨响时的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]哨響時的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025780"
+head = "_face/02_IE2/c02025780/c02025780.g4tx"
+hair = "#464C6B"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710130"  # Pina Propp
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x64CDCFB9, level = 20 },                        # Rising Dragon
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "pina_propp"  # Pina Propp
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+who00840 = 20  # Rising Dragon
+who00810 = 30  # Dance on Air
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xEF6EDE01  # MF/FW · mountain
+id = "c11710130"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Foco das Atenções[C]\\nQuando um colega ganha co
 description.ja = "[CPASSIVE01]スポットライト[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]聚光灯[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]聚光燈[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710130"
+head = "_face/11_VICTORY/c11710130/c11710130.g4tx"
+hair = "#654C38"
+face = "#F1B787"
+iris = "#4FC072"
+skin = "#F1B787"

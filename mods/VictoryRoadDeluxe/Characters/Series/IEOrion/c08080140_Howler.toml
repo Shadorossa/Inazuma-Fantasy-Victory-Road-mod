@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080140"  # Howler
-moves = [
-  { move = 0x91AE65A1, level = 13 },                        # Giant Spider
-  { move = 0xBC48F489, level = 20 },                        # Claw Slash
-  { move = 0xDBA0E5E3, level = 30 },                        # Gigant Wall
-  { move = 0x49F3BB72, level = 38 },                        # Psychlone
-]
+id = "howler"  # Howler
+
+[edit.moves]
+whk00600 = 13  # Giant Spider
+whk00330 = 20  # Claw Slash
+whk00170 = 30  # Gigant Wall
+whk01040 = 38  # Psychlone
 
 [[edit.cards]]
-id = 0xE9085F42  # GK/FW · forest
+id = "c08080140"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 196, technique = 177, pressure = 200, physical = 193, intelligence = 188, agility = 244, freedom = 247 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Uivo selvagem[C]\\nPoder dos remates que sofre de 
 description.ja = "[CPASSIVE01]野生の遠吠え[C]\\n「野獣」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]狂野嚎叫[C]\\n所受「野兽」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]狂野嚎叫[C]\\n所受「野獸」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080140"
+head = "_face/08_ORION/c08080140/c08080140.g4tx"
+hair = "#45725E"
+face = "#FAD3C4"
+iris = "#3D2F3E"
+skin = "#FAD3C4"

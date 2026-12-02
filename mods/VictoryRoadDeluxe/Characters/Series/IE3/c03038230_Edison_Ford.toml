@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038230"  # Edison Ford
-moves = [
-  { move = 0x60F8D774, level = 12 },                        # Gravestone
-  { move = 0x3EC287DE, level = 13 },                        # Bubble Gum
-  { move = 0x01DB04F5, level = 32 },                        # Defence Scan
-  { move = 0x6ADE9E01, level = 52 },                        # Illusory Ball
-]
+id = "edison_ford"  # Edison Ford
 VRFW.MoveGrades = [
   { Move = 0x6ADE9E01, Grade = 2 },                         # Illusory Ball
 ]
 
+[edit.moves]
+whd00600 = 12  # Gravestone
+who00320 = 13  # Bubble Gum
+whd00140 = 32  # Defence Scan
+who00040 = 52  # Illusory Ball
+
 [[edit.cards]]
-id = 0x146C3AD8  # MF/DF · fire
+id = "c03038230"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 243, technique = 239, pressure = 189, physical = 190, intelligence = 215, agility = 182, freedom = 305 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Fintas das cinzas[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]残り火のフェイント[C]\\n自チームのMFのテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]灰烬之假动作[C]\\n己方中场的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]灰燼之假動作[C]\\n己方中場的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038230"
+head = "_face/03_IE3/c03038230/c03038230.g4tx"
+hair = "#750303"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

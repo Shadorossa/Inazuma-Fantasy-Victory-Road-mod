@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008330"  # Jebb Ettow
-moves = [
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0x011AAF4B, level = 22 },                        # Gyro Head
-  { move = 0x3663DB4C, level = 33 },                        # Utter Gutsiness Bat
-  { move = 0x5506B694, level = 55 },                        # Utter Gutsiness Club
-]
+id = "jebb_ettow"  # Jebb Ettow
+
+[edit.moves]
+who00140 = 15  # Bewildered
+whs00550 = 22  # Gyro Head
+whs00270 = 33  # Utter Gutsiness Bat
+whs00630 = 55  # Utter Gutsiness Club
 
 [[edit.cards]]
-id = 0xC5913B16  # FW/MF · mountain
+id = "c01008330"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 263, technique = 248, pressure = 184, physical = 178, intelligence = 209, agility = 180, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada voraz[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]貪欲な爪撃[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]贪婪爪击[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]貪婪爪擊[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008330"
+head = "_face/01_IE1/c01008330/c01008330.g4tx"
+hair = "#A74B18"
+face = "#C1975D"
+iris = "#523A28"
+skin = "#C1975D"

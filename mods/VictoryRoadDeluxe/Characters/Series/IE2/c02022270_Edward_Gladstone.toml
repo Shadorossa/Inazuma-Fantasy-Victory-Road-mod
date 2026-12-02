@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022270"  # Edward Gladstone
-moves = [
-  { move = 0xB4B4D106, level = 1 },                         # Dragon Cannon
-  { move = 0x74CC079C, level = 1 },                         # Big Fan
-  { move = 0xC42D6F54, level = 60 },                        # Aikido
-  { move = 0xB4757AB8, level = 70 },                        # Divine Stamp
-]
+
+[edit.moves]
+whs00580 = 1  # Dragon Cannon
+who00450 = 1  # Big Fan
+who00380 = 60  # Aikido
+whd00190 = 70  # Divine Stamp
 
 [[edit.cards]]
-id = 0x84AA3DBC  # MF/FW · fire
+id = "c02022270"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 247, technique = 270, pressure = 204, physical = 171, intelligence = 254, agility = 194, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Canhão em treino[C]\\nQuando um colega de Fogo te
 description.ja = "[CPASSIVE01]修行中の大砲[C]\\n火属性の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]练习中的大炮[C]\\n火属性的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]練習中的大炮[C]\\n火屬性的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022270"
+head = "_face/02_IE2/c02022270/c02022270.g4tx"
+hair = "#2B323C"
+face = "#FABB74"
+iris = "#D5915B"
+skin = "#F9BB70"

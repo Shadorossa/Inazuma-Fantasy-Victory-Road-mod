@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027340"  # Belle Allure
-moves = [
-  { move = 0x322F0C40, level = 23 },                        # Spider Web
-  { move = 0xDCF43422, level = 23 },                        # Aurora Dribble
-  { move = 0x97C48D68, level = 45 },                        # Astro Gate
-  { move = 0x2C3D95DD, level = 46 },                        # Sleeping Dust
-]
+id = "belle_allure"  # Belle Allure
+
+[edit.moves]
+whd00060 = 23  # Spider Web
+who00290 = 23  # Aurora Dribble
+whs01260 = 45  # Astro Gate
+whd00470 = 46  # Sleeping Dust
 
 [[edit.cards]]
-id = 0x999BF47A  # MF/DF · wind
+id = "c02027340"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso do banco[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ベンチの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]替补席的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]替補席的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027340"
+head = "_face/02_IE2/c02027340/c02027340.g4tx"
+hair = "#965A62"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

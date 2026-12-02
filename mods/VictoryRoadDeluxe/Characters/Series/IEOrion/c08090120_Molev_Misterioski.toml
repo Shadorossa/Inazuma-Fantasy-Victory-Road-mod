@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090120"  # Molev Misterioski
-moves = [
-  { move = 0xD0AF516E, level = 13 },                        # Asteride
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0xB2085681, level = 30 },                        # Volcanic Rock
-  { move = 0xBDAE2862, level = 38 },                        # Hellfire
-]
+id = "molev_misterioski"  # Molev Misterioski
+
+[edit.moves]
+whs02000 = 13  # Asteride
+who00290 = 20  # Aurora Dribble
+whs02540 = 30  # Volcanic Rock
+whs00980 = 38  # Hellfire
 
 [[edit.cards]]
-id = 0x8232D174  # FW/DF · fire
+id = "c08090120"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pedra do vulcão[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]火山の石[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]火山之石[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]火山之石[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090120"
+head = "_face/08_ORION/c08090120/c08090120.g4tx"
+hair = "#E0DBD5"
+face = "#AE8066"
+iris = ""
+skin = "#AE8066"

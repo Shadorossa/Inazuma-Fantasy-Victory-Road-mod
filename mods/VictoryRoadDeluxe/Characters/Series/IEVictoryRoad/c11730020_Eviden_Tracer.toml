@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730020"  # Eviden Tracer
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "eviden_tracer"  # Eviden Tracer
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+who01060 = 20  # Easy Breezy Kid
+who00380 = 30  # Aikido
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x8D77D617  # MF/DF · wind
+id = "c11730020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Corrente de ar frio[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]冷たいすきま風[C]\\nピッチ上の[CPASSIVE01]オカルト研究会[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]阴冷气流[C]\\n场上每有1名[CPASSIVE01]超自然研究会[C]的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]陰冷氣流[C]\\n場上每有1名[CPASSIVE01]靈異研究會[C]的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730020"
+head = "_face/11_VICTORY/c11730020/c11730020.g4tx"
+hair = "#232426"
+face = "#FED7AC"
+iris = "#DCCE23"
+skin = "#FED7AC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010540"  # Freddie Stayre
-moves = [
-  { move = 0xD8794890, level = 15 },                        # Kangaroo Kick
-  { move = 0xD9BB22A7, level = 25 },                        # Air Ride
-  { move = 0x6F918884, level = 34 },                        # Easy Breezy
-  { move = 0x7C1494CF, level = 39 },                        # Tornado Tunnel
-]
+id = "freddie_stayre"  # Freddie Stayre
+
+[edit.moves]
+who00490 = 15  # Kangaroo Kick
+who00590 = 25  # Air Ride
+who00740 = 34  # Easy Breezy
+who00950 = 39  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x24B1FF9B  # MF/DF · wind
+id = "c04010540"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso final[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最後のひと押し[C]\\n各ハーフの最後の3分の1：必殺技の威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺[C]\\n每个半场的最后三分之一：必杀技威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺[C]\\n每個半場的最後三分之一：必殺技威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010540"
+head = "_face/04_GO1/c04010540/c04010540.g4tx"
+hair = "#DAD8D8"
+face = "#BA8D6C"
+iris = "#7BA3A0"
+skin = "#BA8D6C"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031810"  # Falcão Da Silva
-moves = [
-  { move = 0xF5C2A0A5, level = 1 },                         # Capoeira Grab
-  { move = 0xC2BBD4A2, level = 1 },                         # Wild Claw
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-]
+id = "falc_o_da_silva"  # Falcão Da Silva
 VRFW.MoveGrades = [
   { Move = 0xF5C2A0A5, Grade = 1 },                         # Capoeira Grab
 ]
 
+[edit.moves]
+whk00640 = 1  # Capoeira Grab
+whk00160 = 1  # Wild Claw
+whk00410 = 20  # Wormhole
+whk00600 = 30  # Giant Spider
+
 [[edit.cards]]
-id = 0x56C59206  # GK/MF · mountain
+id = "c03031810"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 190, technique = 174, pressure = 255, physical = 265, intelligence = 223, agility = 282, freedom = 309 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Goleiro da selva[C]\\nCom um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]ジャングルの守護神[C]\\n[CPASSIVE01]ザ・キングダム[C]の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]丛林守门员[C]\\n场上有[CPASSIVE01]足球帝国[C]的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]叢林守門員[C]\\n場上有[CPASSIVE01]足球帝國[C]的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031810"
+head = "_face/03_IE3/c03031810/c03031810.g4tx"
+hair = "#554D48"
+face = "#B47641"
+iris = "#5D5385"
+skin = "#B47641"

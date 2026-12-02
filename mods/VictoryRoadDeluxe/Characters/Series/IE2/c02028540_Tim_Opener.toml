@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028540"  # Tim Opener
-moves = [
-  { move = 0x520F1E48, level = 19 },                        # Psycho Shot
-  { move = 0x322F0C40, level = 24 },                        # Spider Web
-  { move = 0xB5B7108F, level = 36 },                        # Shadow Stitch
-  { move = 0x514A6198, level = 45 },                        # Asteroid Belt
-]
+id = "tim_opener"  # Tim Opener
+
+[edit.moves]
+whs00230 = 19  # Psycho Shot
+whd00060 = 24  # Spider Web
+whd00090 = 36  # Shadow Stitch
+whd00420 = 45  # Asteroid Belt
 
 [[edit.cards]]
-id = 0xC575989E  # DF/FW · wind
+id = "c02028540"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 165, technique = 131, pressure = 294, physical = 201, intelligence = 250, agility = 201, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Discurso em bloco[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]一丸の檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]全队的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]全隊的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028540"
+head = "_face/02_IE2/c02028540/c02028540.g4tx"
+hair = "#645162"
+face = "#FABC71"
+iris = "#913A3A"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039190"  # Graham Dupree
-moves = [
-  { move = 0x44E1A25A, level = 7 },                         # Pressure Punch
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0xC5B27C7E, level = 41 },                        # Storm Rider
-]
+id = "graham_dupree"  # Graham Dupree
+
+[edit.moves]
+whk00090 = 7  # Pressure Punch
+whk00210 = 20  # Blazing Knuckle
+whk00300 = 38  # Beast Fang
+whk00560 = 41  # Storm Rider
 
 [[edit.cards]]
-id = 0x54790B6E  # GK/MF · fire
+id = "c03039190"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Trincheira do fogo[C]\\nPor cada colega guarda-red
 description.ja = "[CPASSIVE01]炎の塹壕[C]\\nピッチ上のGKの味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰之战壕[C]\\n场上每有1名门将的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰之戰壕[C]\\n場上每有1名門將的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039190"
+head = "_face/03_IE3/c03039190/c03039190.g4tx"
+hair = "#D44F25"
+face = "#000000"
+iris = ""
+skin = "#F1B67A"

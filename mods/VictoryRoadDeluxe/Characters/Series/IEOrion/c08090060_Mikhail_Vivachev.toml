@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090060"  # Mikhail Vivachev
-moves = [
-  { move = 0x7207C577, level = 13 },                        # Boost Glider
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x38094535, level = 30 },                        # Sub-Terfuge
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "mikhail_vivachev"  # Mikhail Vivachev
+
+[edit.moves]
+who00150 = 13  # Boost Glider
+who00290 = 20  # Aurora Dribble
+who00620 = 30  # Sub-Terfuge
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0xE79C7E47  # MF/DF · fire
+id = "c08090060"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Deslize sutil[C]\\nPor cada adversário «Muralha�
 description.ja = "[CPASSIVE01]繊細な滑走[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]微妙滑行[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]微妙滑行[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090060"
+head = "_face/08_ORION/c08090060/c08090060.g4tx"
+hair = "#4E1B18"
+face = "#AE8066"
+iris = "#326B8E"
+skin = "#AE8066"

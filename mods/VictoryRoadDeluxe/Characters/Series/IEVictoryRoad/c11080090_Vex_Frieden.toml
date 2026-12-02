@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080090"  # Vex Frieden
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0x3BF45E9A, level = 30 },                        # Triple Boost
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "vex_frieden"  # Vex Frieden
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00600 = 20  # Foul Offence 3
+whs00870 = 30  # Triple Boost
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x04560E75  # DF/FW · fire
+id = "c11080090"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 190, technique = 197, pressure = 227, physical = 267, intelligence = 267, agility = 184, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Honra ferida[C]\\nCom um adversário de [CPASSIVE0
 description.ja = "[CPASSIVE01]傷ついた誇り[C]\\n[CPASSIVE01]雷門中[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]受伤的荣誉[C]\\n场上有[CPASSIVE01]雷门中学[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]受傷的榮譽[C]\\n場上有[CPASSIVE01]雷門中學[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080090"
+head = "_face/11_VICTORY/c11080090/c11080090.g4tx"
+hair = "#8E4789"
+face = "#FECBB8"
+iris = "#CF4950"
+skin = "#FECBB8"

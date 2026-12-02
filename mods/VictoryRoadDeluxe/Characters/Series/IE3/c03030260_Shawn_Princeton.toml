@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030260"  # Shawn Princeton
-moves = [
-  { move = 0x46FA651E, level = 5 },                         # Water Veil
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0x60F8D774, level = 36 },                        # Gravestone
-  { move = 0x2FB941B3, level = 61 },                        # Stone Prison
-]
+id = "shawn_princeton"  # Shawn Princeton
+
+[edit.moves]
+who00470 = 5  # Water Veil
+who00230 = 20  # Moonsault
+whd00600 = 36  # Gravestone
+whd00670 = 61  # Stone Prison
 
 [[edit.cards]]
-id = 0xACAFE672  # MF/DF · fire
+id = "c03030260"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 263, technique = 284, pressure = 188, physical = 194, intelligence = 243, agility = 204, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma de príncipe[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]王子の落ち着き[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]王子的沉着[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]王子的沉著[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030260"
+head = "_face/03_IE3/c03030260/c03030260.g4tx"
+hair = "#49685D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

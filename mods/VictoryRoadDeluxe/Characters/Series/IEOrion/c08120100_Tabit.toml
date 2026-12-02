@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120100"  # Tabit
-moves = [
-  { move = 0xC79443BB, level = 13 },                        # Waterfall
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0xFACB7EC9, level = 38 },                        # Shiny Feathers
-]
+id = "tabit"  # Tabit
+
+[edit.moves]
+whd01310 = 13  # Waterfall
+who00790 = 20  # Criss-Cross
+whd00970 = 30  # Fractal Repeller
+who01270 = 38  # Shiny Feathers
 
 [[edit.cards]]
-id = 0x0C885142  # DF/MF · mountain
+id = "c08120100"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 170, technique = 138, pressure = 228, physical = 236, intelligence = 228, agility = 209, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cauda do cisne[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]白鳥の尾[C]\\nピッチ上の[CPASSIVE01]シャドウ・オブ・オリオン[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]天鹅之尾[C]\\n场上每有1名[CPASSIVE01]俄里翁之影[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]天鵝之尾[C]\\n場上每有1名[CPASSIVE01]獵戶座之影[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120100"
+head = "_face/08_ORION/c08120100/c08120100.g4tx"
+hair = "#746292"
+face = "#FDC7A1"
+iris = ""
+skin = "#FDC7A1"

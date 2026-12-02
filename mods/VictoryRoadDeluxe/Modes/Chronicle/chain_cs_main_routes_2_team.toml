@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Chrono Stone Chains II: Hidden and Lost: the boards hd_, ls_ of the fused chain cs_main_routes, split off for one page each (owner 2026-11-21); the original node of cs_hidden.
@@ -78,7 +78,6 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 Id = "hd_start"
 Kind = "start"
 Pos = [7, 3]
-Links = ["ls_gate"]
 
   # 1: Melenudos LL (cs_08, original level 40; new team)
 [[VRFW.Chain.Tile]]
@@ -138,6 +137,7 @@ Chance = 5
 Id = "hd_m03"
 Kind = "match"
 Pos = [5, 3]
+Links = ["hd_c00"]
 Team = "VictoryRoadDeluxe.cs_hidden_m03"
 Level = 142
 [[VRFW.Chain.Tile.Drop]]  # «Land of Ice» (original drop)
@@ -218,18 +218,9 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "hd_c00"
 Kind = "chest"
-Pos = [3, 3]
-Links = ["hd_l01"]
+Pos = [4, 2]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x02E93E49  # manual of the VR skill of the same name
-
-[[VRFW.Chain.Tile]]
-Id = "hd_l01"
-Kind = "blocked"
-Pos = [4, 2]
-Links = ["hd_m03"]
-[[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.cs_hidden_m03"
 
 [[VRFW.Chain.Tile]]
 Id = "hd_l14"
@@ -253,7 +244,7 @@ Kind = "blocked"
 Pos = [11, 1]
 Links = ["hd_m02"]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.cs_hidden_m02"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.cs_hidden_m02": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
 [[VRFW.Chain.Tile]]
 Id = "hd_c30"
@@ -268,7 +259,7 @@ Item = "eq_mi9580665"  # same name (classic:Pulsera angelical)
 Id = "ls_m01"
 Kind = "match"
 Pos = [7, 4]
-Links = ["ls_m03", "ls_gate"]
+Links = ["ls_m03", "hd_start"]
 Team = "VictoryRoadDeluxe.cs_lost_m01"
 Level = 112
 [[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (drop of a team not on the board)
@@ -294,7 +285,7 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "ls_m02"
 Kind = "match"
-Pos = [10, 3]
+Pos = [9, 4]
 Links = ["ls_m04"]
 Team = "VictoryRoadDeluxe.cs_lost_m02"
 Level = 115
@@ -348,7 +339,7 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "ls_m04"
 Kind = "match"
-Pos = [11, 4]
+Pos = [10, 3]
 Team = "VictoryRoadDeluxe.cs_lost_m04"
 Level = 138
 [[VRFW.Chain.Tile.Drop]]  # «Snowstorm Leopard» (original drop)
@@ -413,7 +404,7 @@ Kind = "blocked"
 Pos = [4, 4]
 Links = ["ls_m05"]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.cs_lost_m05"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.cs_lost_m05": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
 [[VRFW.Chain.Tile]]
 Id = "ls_c10"
@@ -426,7 +417,7 @@ Item = 0xC513565C  # manual of the VR skill of the same name
 [[VRFW.Chain.Tile]]
 Id = "ls_c15"
 Kind = "chest"
-Pos = [11, 3]
+Pos = [9, 5]
 Links = ["ls_m02"]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x141046AB  # manual of the VR skill of the same name
@@ -437,48 +428,28 @@ Kind = "chest"
 Pos = [8, 4]
 Links = ["ls_m01"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "ls_l19"
 Kind = "blocked"
-Pos = [9, 4]
-Links = ["ls_m02", "ls_gate"]
+Pos = [8, 3]
+Links = ["ls_m02", "hd_start"]
 [[VRFW.Chain.Tile.Requires]]
 Item = "ke000913"  # VictoryRoadDeluxe.cs_pass_lost «Tarjeta Perdida», owned after the win of cs_main_routes hd_m05 (Items/chain_passes.toml)
 
 [[VRFW.Chain.Tile]]
 Id = "ls_c22"
 Kind = "chest"
-Pos = [12, 4]
+Pos = [11, 4]
 Links = ["ls_m04"]
 [[VRFW.Chain.Tile.Reward]]
 Item = "eq_sh110001"  # stand-in for «botas»
-
-[[VRFW.Chain.Tile]]
-Id = "ls_c25"
-Kind = "chest"
-Pos = [11, 5]
-Links = ["ls_m04"]
-[[VRFW.Chain.Tile.Reward]]
+[[VRFW.Chain.Tile.Reward]]  # from chest ls_c25: ls_m04 opened three chests (owner 2026-12-01: one chest per match)
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
-
-[[VRFW.Chain.Tile]]
-Id = "ls_l30"
-Kind = "blocked"
-Pos = [12, 3]
-Links = ["ls_m04"]
-[[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.cs_lost_m04"
-
-[[VRFW.Chain.Tile]]
-Id = "ls_c31"
-Kind = "chest"
-Pos = [13, 3]
-Links = ["ls_l30"]
-[[VRFW.Chain.Tile.Reward]]
+[[VRFW.Chain.Tile.Reward]]  # from chest ls_c31, whose rank S lock ls_l30 counted two matches (owner 2026-12-01)
 Item = "eq_ac9549452"  # same name (classic:Colgante destructor)
 
   # an empty chest closing the road after hd_m01 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
@@ -487,17 +458,6 @@ Id = "hd_c_end1"
 Kind = "chest"
 Pos = [7, 1]
 Links = ["hd_m01"]
-
-  # gate of a branch out of the start: rank S on the matches before tile ls_m01, which hung on the Hidden match hd_m05 (owner 2026-11-25: the start in the middle)
-[[VRFW.Chain.Tile]]
-Id = "ls_gate"
-Kind = "blocked"
-Pos = [8, 3]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-Tiles = ["hd_m04", "hd_m05"]  # the matches it counted before the start went to the middle
-
-# no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
 [[VRFW.GameDrops]]
 Game = "vrfw_chain_match_cs_main_routes_2_01"

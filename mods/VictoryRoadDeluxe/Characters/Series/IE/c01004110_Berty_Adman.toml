@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004110"  # Berty Adman
-moves = [
-  { move = 0xBE0E4AD0, level = 5 },                         # Fireball Knuckle
-  { move = 0xC2BBD4A2, level = 10 },                        # Wild Claw
-  { move = 0xDA628FD4, level = 28 },                        # Sliding Goal
-  { move = 0x5E7E4775, level = 50 },                        # Table-Turner
-]
+id = "berty_adman"  # Berty Adman
+
+[edit.moves]
+whk00030 = 5  # Fireball Knuckle
+whk00160 = 10  # Wild Claw
+whk00070 = 28  # Sliding Goal
+whk00280 = 50  # Table-Turner
 
 [[edit.cards]]
-id = 0xBEF53242  # GK/DF · mountain
+id = "c01004110"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo sereno[C]\\nQuando a sua equipa marca:\\npo
 description.ja = "[CPASSIVE01]静かな盾[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]沉静盾牌[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]沉靜盾牌[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004110"
+head = "_face/01_IE1/c01004110/c01004110.g4tx"
+hair = "#B37E6E"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

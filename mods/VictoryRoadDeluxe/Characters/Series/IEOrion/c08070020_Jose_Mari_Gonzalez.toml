@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070020"
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x1FC99D68, level = 30 },                        # Snow Angel
-  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
-]
+id = "jos_mari_gonz_lez"
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+who00290 = 20  # Aurora Dribble
+whd00550 = 30  # Snow Angel
+whs00930 = 38  # Northern Impact
 
 [[edit.cards]]
-id = 0x3CC00522  # MF/FW · wind
+id = "c08070020"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Luz do norte[C]\\nControlo [CPASSIVE01]+2%[C] para
 description.ja = "[CPASSIVE01]北の光[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]北方之光[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]北方之光[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070020"
+head = "_face/08_ORION/c08070020/c08070020.g4tx"
+hair = "#3E6488"
+face = "#FEDAB8"
+iris = "#70FFD1"
+skin = "#FEDAB8"

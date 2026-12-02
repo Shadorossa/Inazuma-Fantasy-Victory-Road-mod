@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014080"  # Rio Sands
-moves = [
-  { move = 0x13D845C9, level = 20 },                        # Samba Strike
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0x4031A7F5, level = 36 },                        # Mole Fake
-  { move = 0xAB1367C0, level = 44 },                        # Giant Beanstalk
-]
+id = "rio_sands"  # Rio Sands
+
+[edit.moves]
+whs01090 = 20  # Samba Strike
+whs01530 = 34  # Warhead
+who00170 = 36  # Mole Fake
+whs02550 = 44  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0x01ADE52B  # FW/MF · mountain
+id = "c04014080"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 247, technique = 219, pressure = 166, physical = 207, intelligence = 170, agility = 167, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014080"
+head = "_face/04_GO1/c04014080/c04014080.g4tx"
+hair = "#8D679C"
+face = "#C9966B"
+iris = "#6D3E54"
+skin = "#C9956B"

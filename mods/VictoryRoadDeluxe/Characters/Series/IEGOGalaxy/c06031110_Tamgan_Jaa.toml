@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031110"  # Tamgan Jaa
-moves = [
-  { move = 0xD6649385, level = 1 },                         # Tusk Force
-  { move = 0x660EED1E, level = 5 },                         # Low Scythe Slice
-  { move = 0x15138722, level = 26 },                        # Will-o'-the-Wisp Shot
-  { move = 0x232D05EC, level = 44 },                        # Tiger Drive
-]
+id = "tamgan_jaa"  # Tamgan Jaa
+
+[edit.moves]
+whs02500 = 1  # Tusk Force
+who01190 = 5  # Low Scythe Slice
+whs01590 = 26  # Will-o'-the-Wisp Shot
+whs00960 = 44  # Tiger Drive
 
 [[edit.cards]]
-id = 0x0B2C862E  # FW/MF · forest
+id = "c06031110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 262, technique = 224, pressure = 165, physical = 184, intelligence = 198, agility = 243, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Garra do tigre[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]虎の爪[C]\\nピッチ上の[CPASSIVE01]マッハタイガー[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]虎爪[C]\\n场上每有1名[CPASSIVE01]凶猛之虎[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]虎爪[C]\\n場上每有1名[CPASSIVE01]兇猛之虎[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031110"
+head = "_face/06_GO3/c06031110/c06031110.g4tx"
+hair = "#173955"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

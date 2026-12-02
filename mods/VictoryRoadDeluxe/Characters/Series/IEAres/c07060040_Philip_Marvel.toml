@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060040"  # Philip Marvel
 birthday = { month = 10, day = 1 }
-moves = [
-  { move = 0x34256515, level = 20 },                        # Dynamite Shot
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0x58E8FC83, level = 38 },                        # Rolling Hell
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+
+[edit.moves]
+whs00170 = 20  # Dynamite Shot
+whd00140 = 30  # Defence Scan
+who00060 = 38  # Rolling Hell
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xA1B2FBFD  # DF/MF · mountain
+id = "c07060040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cabeça fria[C]\\nPor cada aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]冷静な頭脳[C]\\nピッチ上の[CPASSIVE01]御影専農中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷静头脑[C]\\n场上每有1名[CPASSIVE01]御影专农[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷靜頭腦[C]\\n場上每有1名[CPASSIVE01]御影專農[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060040"
+head = "_face/07_ARES/c07060040/c07060040.g4tx"
+hair = "#5F8880"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

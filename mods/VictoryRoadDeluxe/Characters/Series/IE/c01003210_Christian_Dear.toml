@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003210"  # Christian Dear
-moves = [
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0x79E3E635, level = 36 },                        # Racing Flame
-  { move = 0x04941270, level = 42 },                        # Vac Attack
-  { move = 0x06D2AC29, level = 58 },                        # Diabolical Cut
-]
+id = "christian_dear"  # Christian Dear
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+whd00610 = 36  # Racing Flame
+whd00640 = 42  # Vac Attack
+whd00540 = 58  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x2164B4A2  # DF/MF · forest
+id = "c01003210"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Artilharia pesada[C]\\nPoder das suas técnicas qu
 description.ja = "[CPASSIVE01]重砲[C]\\nテンション消費[CPASSIVE01]80[C]以上の必殺技の威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]重炮[C]\\n消耗[CPASSIVE01]80[C]点以上气势的必杀技威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]重砲[C]\\n消耗[CPASSIVE01]80[C]點以上氣勢的必殺技威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003210"
+head = "_face/01_IE1/c01003210/c01003210.g4tx"
+hair = "#80511B"
+face = "#E7AE6B"
+iris = "#A93310"
+skin = "#E7AE6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000920"  # Wesley Sheridan
-moves = [
-  { move = 0x58B5859E, level = 1 },                         # Whip Crack
-  { move = 0xEBD03938, level = 1 },                         # Utter Gutsiness Catch
-  { move = 0xFD9FAF08, level = 11 },                        # Twist 'n' Clout
-  { move = 0xE546F47E, level = 20 },                        # Dust Devil
-]
+id = "wesley_sheridan"  # Wesley Sheridan
+
+[edit.moves]
+whk00780 = 1  # Whip Crack
+whk00250 = 1  # Utter Gutsiness Catch
+whk01190 = 11  # Twist 'n' Clout
+whk01080 = 20  # Dust Devil
 
 [[edit.cards]]
-id = 0x469188C9  # GK/MF · wind
+id = "c04000920"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Jovem cadete[C]\\nPor cada aliado de [CPASSIVE01]T
 description.ja = "[CPASSIVE01]若き訓練生[C]\\nピッチ上の[CPASSIVE01]天河原中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]年轻学员[C]\\n场上每有1名[CPASSIVE01]天河原[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]年輕學員[C]\\n場上每有1名[CPASSIVE01]天河原[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000920"
+head = "_face/04_GO1/c04000920/c04000920.g4tx"
+hair = "#B99F4B"
+face = "#FFE1B1"
+iris = "#130701"
+skin = "#FFE1B1"

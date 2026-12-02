@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140060"  # Beryl Granger
-moves = [
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x12E67CC1, level = 20 },                        # Future Eye
-  { move = 0x5049A011, level = 30 },                        # Spinning Shot
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-]
+id = "beryl_granger"  # Beryl Granger
+
+[edit.moves]
+whs01560 = 13  # Optimal Trajectory
+who00710 = 20  # Future Eye
+whs00130 = 30  # Spinning Shot
+whs00310 = 38  # Divine Arrows
 
 [[edit.cards]]
-id = 0x8D622C1E  # FW/GK · forest
+id = "c11140060"  # FW/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Flechas do farol[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]灯台の矢[C]\\nピッチ上の[CPASSIVE01]海カモメサッカークラブ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]灯塔之箭[C]\\n场上每有1名[CPASSIVE01]海鸥足球俱乐部[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]燈塔之箭[C]\\n場上每有1名[CPASSIVE01]海鷗足球俱樂部[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140060"
+head = "_face/11_VICTORY/c11140060/c11140060.g4tx"
+hair = "#4E3A39"
+face = "#FDCBB2"
+iris = "#5C6C7C"
+skin = "#FDCBB2"

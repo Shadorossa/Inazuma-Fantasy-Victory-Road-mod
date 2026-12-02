@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748040"  # Lacie Pawford
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xBB12AFE5, level = 48 },                        # Rabbit Run
-]
+id = "lacie_pawford"  # Lacie Pawford
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+whd00900 = 30  # Mystic Mist
+whd00540 = 38  # Diabolical Cut
+whs02940 = 48  # Rabbit Run
 
 [[edit.cards]]
-id = 0xACB9856E  # DF/GK · forest
+id = "c11748040"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 181, technique = 178, pressure = 234, physical = 255, intelligence = 246, agility = 201, freedom = 301 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sombra errante[C]\\nPor cada adversário «Ilusion
 description.ja = "[CPASSIVE01]さまよう影[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]游荡之影[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]遊蕩之影[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748040"
+head = "_face/11_VICTORY/c11748040/c11748040.g4tx"
+hair = "#656160"
+face = "#F4D0C4"
+iris = "#33BCB5"
+skin = "#F4D0C4"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014740"  # Art Izan
-moves = [
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x20D01E43, level = 24 },                        # Hey Presto
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x62BE692D, level = 60 },                        # Whirlwind Force
-]
+id = "art_izan"  # Art Izan
+
+[edit.moves]
+whd00750 = 20  # Whirlpool
+who00730 = 24  # Hey Presto
+whd00880 = 38  # Side Swipe
+whd00500 = 60  # Whirlwind Force
 
 [[edit.cards]]
-id = 0xA857BCA2  # DF/MF · wind
+id = "c04014740"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]風の霧[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之雾[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之霧[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014740"
+head = "_face/04_GO1/c04014740/c04014740.g4tx"
+hair = "#EEEAD8"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

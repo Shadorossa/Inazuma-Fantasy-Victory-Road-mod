@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031680"  # Giorgio Giannini
-moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x47380F29, level = 15 },                        # Echo Ball
-  { move = 0x46FA651E, level = 30 },                        # Water Veil
-  { move = 0x0D368F6B, level = 57 },                        # Heaven's Time
-]
+id = "giorgio_giannini"  # Giorgio Giannini
+
+[edit.moves]
+whd00210 = 1  # Blade Attack
+who00570 = 15  # Echo Ball
+who00470 = 30  # Water Veil
+who00200 = 57  # Heaven's Time
 
 [[edit.cards]]
-id = 0x8D990445  # MF/DF · mountain
+id = "c03031680"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 248, technique = 263, pressure = 200, physical = 196, intelligence = 243, agility = 211, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último empurrão[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]ラストスパート[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031680"
+head = "_face/03_IE3/c03031680/c03031680.g4tx"
+hair = "#656690"
+face = "#F1B57D"
+iris = "#615448"
+skin = "#F1B57D"

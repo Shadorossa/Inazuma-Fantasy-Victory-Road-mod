@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020080"  # Eleanor Estrella
-moves = [
-  { move = 0x7C1494CF, level = 13 },                        # Tornado Tunnel
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "eleanor_estrella"  # Eleanor Estrella
+
+[edit.moves]
+who00950 = 13  # Tornado Tunnel
+who00810 = 20  # Dance on Air
+who00480 = 38  # Field of Force
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x57FD2795  # MF/DF · forest
+id = "c11020080"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ar de primavera[C]\\nPor cada colega da saga IE1 e
 description.ja = "[CPASSIVE01]春の風[C]\\nピッチ上のIE1シリーズの味方1人につき：\\nアジリティ[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]春日气息[C]\\n场上每有1名IE1系列的队友：敏捷[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]春日氣息[C]\\n場上每有1名IE1系列的隊友：敏捷[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020080"
+head = "_face/11_VICTORY/c11020080/c11020080.g4tx"
+hair = "#FFEEC9"
+face = "#FECBB8"
+iris = "#171A21"
+skin = "#FECBB8"

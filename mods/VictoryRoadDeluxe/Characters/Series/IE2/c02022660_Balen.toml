@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022660"  # Balen
-moves = [
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0x4E9A9232, level = 29 },                        # Spinning Cut
-  { move = 0x36A270F2, level = 45 },                        # Rolling Slide
-  { move = 0x7DAF3139, level = 68 },                        # Emperor Penguin No. 2
-]
+id = "balen"  # Balen
+
+[edit.moves]
+who00470 = 1  # Water Veil
+whd00130 = 29  # Spinning Cut
+whd00660 = 45  # Rolling Slide
+whs00400 = 68  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x9AB8A421  # MF/DF · mountain
+id = "c02022660"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 240, technique = 251, pressure = 201, physical = 207, intelligence = 234, agility = 190, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pinguim real[C]\\nPoder das supertécnicas [CPASSI
 description.ja = "[CPASSIVE01]ロイヤルペンギン[C]\\n[CPASSIVE01]ダイヤモンドダスト[C]の味方全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]皇家企鹅[C]\\n所有[CPASSIVE01]钻石冰晶[C]的队友的[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]皇家企鵝[C]\\n所有[CPASSIVE01]鑽石冰晶[C]的隊友的[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022660"
+head = "_face/02_IE2/c02022660/c02022660.g4tx"
+hair = "#4F3329"
+face = "#F1B57D"
+iris = "#937268"
+skin = "#F1B57D"

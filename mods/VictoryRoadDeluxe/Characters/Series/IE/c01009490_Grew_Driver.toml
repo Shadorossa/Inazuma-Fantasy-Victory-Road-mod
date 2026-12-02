@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009490"  # Grew Driver
-moves = [
-  { move = 0x695A4A6F, level = 23 },                        # Magic
-  { move = 0x60397CCA, level = 26 },                        # Cross Drive
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x74B5C85D, level = 40 },                        # Security Shot
-]
+id = "grew_driver"  # Grew Driver
+
+[edit.moves]
+who00240 = 23  # Magic
+whs00210 = 26  # Cross Drive
+who00080 = 30  # Zigzag Spark
+whs00800 = 40  # Security Shot
 
 [[edit.cards]]
-id = 0x828DA27C  # MF/FW · wind
+id = "c01009490"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 248, control = 246, technique = 257, pressure = 200, physical = 186, intelligence = 238, agility = 186, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Serenidade prudente[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]慎重な平常心[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]谨慎沉着[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]謹慎沉著[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009490"
+head = "_face/01_IE1/c01009490/c01009490.g4tx"
+hair = "#D1B76C"
+face = "#E7B06F"
+iris = "#E1903F"
+skin = "#E7B06F"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # D42A6E33 みんぞくシューズ, Chrono Stone/Galaxy
+id = "tonghanian_boots"
+base = "eq_sh111101"
+category = "shoes"
+icon_key = "eq_sh9594512"
+icon_png = "eq_sh9594512_Tonghanian_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas de Tonghana"
+name.en = "Tonghanian boots"
+name.fr = "Crampons tonghanéens"
+name.de = "Tonghana-Schuhe"
+name.it = "Scarpini tongani"
+name.pt = "Chuteiras de Tonghana"
+name.ja = "みんぞくシューズ"
+name.zh_hans = "民族球鞋"
+name.zh_hant = "民族球鞋"
+description.es = "Las botas más adecuadas para jugar en\nel terreno de Tonghana."
+description.en = "These boots are suited just fine to the\nnative Tonghanian landscape."
+description.fr = "Des crampons au côté sauvage, parfaits\npour toute randonnée au Tonghana."
+description.de = "Auf die ganz speziellen Witterungs-\nbedingungen Tonghanas ausgerichtet."
+description.it = "Scarpini che si integrano alla perfezione\nnel paesaggio naturale di Tonga."
+description.pt = "Estas chuteiras assentam perfeitamente\nna paisagem nativa de Tonghana."
+description.ja = "トンハナの大地に\nぴったり合うシューズ。"
+description.zh_hans = "非常适合\n通哈纳风土的球鞋。"
+description.zh_hant = "非常適合\n通哈納風土的球鞋。"
+[add.scale_stats]
+kick = 0.7714
+control = 0
+technique = 0
+pressure = 0.2286
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.tonghanian_boots"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000007", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.tonghanian_boots"
+price = 4
+currency = "tk_bb000001"

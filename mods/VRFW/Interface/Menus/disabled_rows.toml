@@ -13,6 +13,25 @@ row = 0
 reason = "vrfw_online_unavailable_with_mods"
 help_layer = "mainmenu90_06_content_guide_line03"
 
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The help bar of a disabled online matchmaking row (Interface/Menus/disabled_rows.toml: ranked, commander ranked, quick and
+# casual match; docs/framework/online-guard.md).
+[[add.embed.add]]
+id = "vrfw_online_unavailable_with_mods"
+text.en = "Not available with mods."
+text.es = "No disponible con mods."
+text.fr = "Indisponible avec des mods."
+text.de = "Mit Mods nicht verfügbar."
+text.it = "Non disponibile con le mod."
+text.pt = "Indisponível com mods."
+text.ja = "MOD使用中は利用できません。"
+text.zh_hans = "使用模组时无法使用。"
+text.zh_hant = "使用模組時無法使用。"
+
 [[add]]
 id = "online_commander_ranked_match"
 menu = "network_top_menu"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023160"  # Mahrsa
-moves = [
-  { move = 0xF9C4BCF4, level = 4 },                         # Double Helix
-  { move = 0xC2E6ADBF, level = 16 },                        # Log Roll
-  { move = 0xA9E3374B, level = 46 },                        # Cyclone Sprint
-  { move = 0x7E2BE557, level = 50 },                        # Legendary Wolf
-]
+id = "mahrsa"  # Mahrsa
+
+[edit.moves]
+whs02330 = 4  # Double Helix
+who00680 = 16  # Log Roll
+whd00780 = 46  # Cyclone Sprint
+whs00600 = 50  # Legendary Wolf
 
 [[edit.cards]]
-id = 0xE2ECEB4F  # FW/MF · wind
+id = "c05023160"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 248, technique = 224, pressure = 190, physical = 163, intelligence = 198, agility = 216, freedom = 255 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Lobo das dunas[C]\\nQuando um colega «Velocista»
 description.ja = "[CPASSIVE01]砂丘の狼[C]\\n「スピードスター」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]沙丘之狼[C]\\n「速度型」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]沙丘之狼[C]\\n「速度型」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023160"
+head = "_face/05_GO2/c05023160/c05023160.g4tx"
+hair = "#B4E9D3"
+face = "#FFE1B1"
+iris = "#FFF57C"
+skin = "#FFE1B1"

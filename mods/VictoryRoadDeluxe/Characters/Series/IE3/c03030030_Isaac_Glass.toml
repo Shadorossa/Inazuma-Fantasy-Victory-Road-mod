@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030030"  # Isaac Glass
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x29B328E6, level = 30 },                        # Spectacle Crash
-  { move = 0xA2BF7076, level = 50 },                        # Side Swipe
-  { move = 0xAEEA9F97, level = 75 },                        # Sigma Zone
-]
+id = "isaac_glass"  # Isaac Glass
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+whs00760 = 30  # Spectacle Crash
+whd00880 = 50  # Side Swipe
+whd00380 = 75  # Sigma Zone
 
 [[edit.cards]]
-id = 0xD25CC659  # FW/MF · forest
+id = "c03030030"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 320, technique = 328, pressure = 113, physical = 159, intelligence = 194, agility = 159, freedom = 359 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Óculos embaçados de ideias[C]\\nInteligência [C
 description.ja = "[CPASSIVE01]アイデアで曇るメガネ[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]思绪起雾的眼镜[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]思緒起霧的眼鏡[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030030"
+head = "_face/03_IE3/c03030030/c03030030.g4tx"
+hair = "#4A3A2A"
+face = "#E8B274"
+iris = "#000000"
+skin = "#E8B274"

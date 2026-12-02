@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010760"  # Finn Boyle
-moves = [
-  { move = 0xC324C788, level = 24 },                        # Blast Mine
-  { move = 0x39CB2F02, level = 30 },                        # Dragster
-  { move = 0x62BE692D, level = 44 },                        # Whirlwind Force
-  { move = 0x4E9A9232, level = 56 },                        # Spinning Cut
-]
+id = "finn_boyle"  # Finn Boyle
+
+[edit.moves]
+who00780 = 24  # Blast Mine
+who00720 = 30  # Dragster
+whd00500 = 44  # Whirlwind Force
+whd00130 = 56  # Spinning Cut
 
 [[edit.cards]]
-id = 0x15034977  # DF/MF · forest
+id = "c04010760"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010760"
+head = "_face/04_GO1/c04010760/c04010760.g4tx"
+hair = "#C0B269"
+face = "#BB8652"
+iris = "#5A736F"
+skin = "#BB8652"

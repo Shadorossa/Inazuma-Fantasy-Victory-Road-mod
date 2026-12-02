@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008760"  # Carson Haynes
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x7EEA4EE9, level = 16 },                        # Blade Attack
-  { move = 0x4890FB67, level = 23 },                        # Twin Boost
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-]
+id = "carson_haynes"  # Carson Haynes
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00210 = 16  # Blade Attack
+whs00020 = 23  # Twin Boost
+whd00660 = 38  # Rolling Slide
 
 [[edit.cards]]
-id = 0xBFEF678F  # DF/MF · forest
+id = "c01008760"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 192, technique = 185, pressure = 211, physical = 239, intelligence = 244, agility = 192, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha aguerrida[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]歴戦の岩[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战岩石[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰岩石[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008760"
+head = "_face/01_IE1/c01008760/c01008760.g4tx"
+hair = "#345E48"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

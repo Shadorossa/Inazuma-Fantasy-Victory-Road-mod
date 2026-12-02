@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021550"  # Laksha
-moves = [
-  { move = 0xDDCA0D2A, level = 12 },                        # Bouncing Bomb
-  { move = 0xC8760A18, level = 14 },                        # Falling Planet
-  { move = 0x98E76F75, level = 22 },                        # Rapid Fire
-  { move = 0x93885A64, level = 32 },                        # Fire Drill
-]
+id = "laksha"  # Laksha
+
+[edit.moves]
+whs01510 = 12  # Bouncing Bomb
+whs02110 = 14  # Falling Planet
+whs02470 = 22  # Rapid Fire
+whd01070 = 32  # Fire Drill
 
 [[edit.cards]]
-id = 0x64C1D8DB  # FW/DF · mountain
+id = "c05021550"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 257, technique = 194, pressure = 225, physical = 204, intelligence = 232, agility = 174, freedom = 309 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cem mil assaltos[C]\\nQuando um colega «Fera» te
 description.ja = "[CPASSIVE01]十万の猛攻[C]\\n「野獣」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]十万次突袭[C]\\n「野兽」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]十萬次突襲[C]\\n「野獸」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021550"
+head = "_face/05_GO2/c05021550/c05021550.g4tx"
+hair = "#877F8A"
+face = "#DBC6A9"
+iris = "#151515"
+skin = "#DBC6A9"

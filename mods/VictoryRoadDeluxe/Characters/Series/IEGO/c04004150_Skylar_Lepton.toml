@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004150"  # Skylar Lepton
-moves = [
-  { move = 0xDF8CB373, level = 10 },                        # Sonic Shot
-  { move = 0x14D1ED15, level = 19 },                        # Jumping Jack
-  { move = 0xA37D1A41, level = 22 },                        # Hyper-Swiper
-  { move = 0x6A66FA7E, level = 37 },                        # Killer Whale
-]
+id = "skylar_lepton"  # Skylar Lepton
+
+[edit.moves]
+whs01610 = 10  # Sonic Shot
+whs01490 = 19  # Jumping Jack
+whd00980 = 22  # Hyper-Swiper
+whd00800 = 37  # Killer Whale
 
 [[edit.cards]]
-id = 0x88A1D8E1  # DF/FW · wind
+id = "c04004150"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Raio de tempestade[C]\\nQuando um colega «Velocis
 description.ja = "[CPASSIVE01]嵐の雷[C]\\n「スピードスター」の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]风暴之雷[C]\\n「速度型」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]風暴之雷[C]\\n「速度型」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004150"
+head = "_face/04_GO1/c04004150/c04004150.g4tx"
+hair = "#664B6C"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

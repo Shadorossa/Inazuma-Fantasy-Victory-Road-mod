@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038500"  # Noyss Kensler
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x10A0C298, level = 17 },                        # Warp Drive
-  { move = 0x70417B2E, level = 33 },                        # Deceptor Dribble
-  { move = 0x47380F29, level = 43 },                        # Echo Ball
-]
+id = "noyss_kensler"  # Noyss Kensler
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00410 = 17  # Warp Drive
+who00250 = 33  # Deceptor Dribble
+who00570 = 43  # Echo Ball
 
 [[edit.cards]]
-id = 0x3A0E7F9E  # DF/MF · mountain
+id = "c03038500"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 190, technique = 178, pressure = 219, physical = 238, intelligence = 243, agility = 204, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mente da rocha[C]\\nQuando um colega de Montanha t
 description.ja = "[CPASSIVE01]岩の精神[C]\\n山属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]岩之心智[C]\\n山属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]岩之心智[C]\\n山屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038500"
+head = "_face/03_IE3/c03038500/c03038500.g4tx"
+hair = "#D3B926"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

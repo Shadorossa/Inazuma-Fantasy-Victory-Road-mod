@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011110"  # Nate Blackside
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x2A4E3349, level = 25 },                        # Heart Beat
-  { move = 0x2354CA2D, level = 30 },                        # Wind God's Dance
-  { move = 0x65766A4F, level = 54 },                        # Meteor Blade
-]
+id = "nate_blackside"  # Nate Blackside
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+who00930 = 25  # Heart Beat
+who00530 = 30  # Wind God's Dance
+whs00510 = 54  # Meteor Blade
 
 [[edit.cards]]
-id = 0xE673C467  # FW/MF · fire
+id = "c04011110"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 255, technique = 223, pressure = 176, physical = 184, intelligence = 178, agility = 171, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011110"
+head = "_face/04_GO1/c04011110/c04011110.g4tx"
+hair = "#3E3B3E"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

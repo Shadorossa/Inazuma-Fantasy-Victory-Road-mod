@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110070"  # Jack Sawyer
+id = "jack_sawyer"  # Jack Sawyer
 birthday = { month = 10, day = 12 }
-moves = [
-  { move = 0x0EBCD1A8, level = 13 },                        # Heavenly Tianlong
-  { move = 0x3C843987, level = 20 },                        # Flurry Dash
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0xDB01CFC1, level = 30 },                        # Thunder Beast
-]
+
+[edit.moves]
+whs02990 = 13  # Heavenly Tianlong
+who00020 = 20  # Flurry Dash
+who00050 = 30  # Dash Accelerator
+whs01010 = 30  # Thunder Beast
 
 [[edit.cards]]
-id = 0xF3E3A78B  # MF/FW · wind
+id = "c07110070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fera do trovão[C]\\nPor cada colega «Velocista»
 description.ja = "[CPASSIVE01]雷の獣[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雷兽[C]\\n场上每有1名「速度型」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雷獸[C]\\n場上每有1名「速度型」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110070"
+head = "_face/07_ARES/c07110070/c07110070.g4tx"
+hair = "#83D5BE"
+face = "#FDC7A1"
+iris = "#224762"
+skin = "#FDC7A1"

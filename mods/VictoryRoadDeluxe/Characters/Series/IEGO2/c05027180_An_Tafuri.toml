@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027180"  # An Tafuri
-moves = [
-  { move = 0x7D6E9A87, level = 3 },                         # The Wall
-  { move = 0x24E5068E, level = 25 },                        # Fractal Repeller
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "an_tafuri"  # An Tafuri
+
+[edit.moves]
+whd00010 = 3  # The Wall
+whd00970 = 25  # Fractal Repeller
+whd01110 = 30  # Acrobotics
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xF30D5196  # DF/MF · mountain
+id = "c05027180"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 177, technique = 134, pressure = 242, physical = 236, intelligence = 216, agility = 180, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Confiança no placar II[C]\\nSe não estiver a per
 description.ja = "[CPASSIVE01]スコアへの信頼 II[C]\\n負けていない間：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]信赖比分 II[C]\\n未落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]信賴比分 II[C]\\n未落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027180"
+head = "_face/05_GO2/c05027180/c05027180.g4tx"
+hair = "#826158"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

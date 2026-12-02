@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035120"  # Cord Ratozol
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x457EB170, level = 17 },                        # Pyrokinetic
-  { move = 0xDDCA0D2A, level = 28 },                        # Bouncing Bomb
-  { move = 0x8917BF4B, level = 37 },                        # Willy-Willy
-]
+id = "cord_ratozol"  # Cord Ratozol
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+who00670 = 17  # Pyrokinetic
+whs01510 = 28  # Bouncing Bomb
+whd01260 = 37  # Willy-Willy
 
 [[edit.cards]]
-id = 0xAF6342BA  # DF/MF · fire
+id = "c06035120"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 186, technique = 203, pressure = 215, physical = 225, intelligence = 239, agility = 219, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035120"
+head = "_face/06_GO3/c06035120/c06035120.g4tx"
+hair = "#DAC96D"
+face = "#C77454"
+iris = ""
+skin = "#C77354"

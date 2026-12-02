@@ -4,22 +4,21 @@ local Tiles = {}
 
 local _, warn = VRFW.logger("VictoryRoadDeluxe.BattleBayTiles")
 
--- Declaration id -> { team = id or 0, record = declaration or nil, why = text when not found }, read once.
+-- Declaration id -> { team = id or 0, record = the built team (VRFW.teams.members) or nil, why = text when not found }, read once.
 local resolved = {}
 
--- The declaration of tile `id` of this mod and its team id (the crc of its key); team 0 and the reason when not found.
+-- The built team of tile `id` of this mod (VRFW.teams.members: its id, key, formation, level and members); team 0 and
+-- the reason when the build made none.
 function Tiles.resolve(id)
   local known = resolved[id]
   if known then
     return known
   end
-  local record, why = VRFW.teams.ids.declaration(VRFW.mod .. "." .. tostring(id))
-  if type(record) ~= "table" then
-    known = { team = 0, why = tostring(why or "no declaration") }
-  elseif type(record.key) ~= "string" then
-    known = { team = 0, why = "the declaration has no key" }
+  local team, why = VRFW.teams.members(VRFW.mod .. "." .. tostring(id))
+  if type(team) ~= "table" then
+    known = { team = 0, why = tostring(why or "no team") }
   else
-    known = { team = VRFW.crc32(record.key), record = record, key = record.key }
+    known = { team = team.id, record = team, key = team.internal }
   end
   if known.team == 0 then
     warn(string.format("tile %s: %s", tostring(id), known.why))

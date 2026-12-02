@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11600110"  # Victorio Cryptix
-moves = [
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-  { move = 0xB7474004, level = 30 },                        # Dough Ray Me
-  { move = 0x00AF8010, level = 38 },                        # Splitting Hares
-]
+
+[edit.moves]
+whs01940 = 13  # Bouncing Bunny
+who00950 = 30  # Tornado Tunnel
+whs02240 = 30  # Dough Ray Me
+whs02190 = 38  # Splitting Hares
 
 [[edit.cards]]
-id = 0x2B644696  # FW/MF · wind
+id = "c11600110"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 338, control = 252, technique = 257, pressure = 204, physical = 184, intelligence = 227, agility = 163, freedom = 225 }
 cells = { rogue_rarity = 4 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Dança entre coelhos[C]\\nQuando um colega «Míst
 description.ja = "[CPASSIVE01]ウサギたちとの舞[C]\\n「神秘」の味方がボール保持中：アジリティ[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]与兔共舞[C]\\n「神秘」的队友持球时：敏捷[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]與兔共舞[C]\\n「神秘」的隊友持球時：敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600110"
+head = "_face/11_VICTORY/c11600110/c11600110.g4tx"
+hair = "#FFFBAE"
+face = "#FECBB8"
+iris = "#51C169"
+skin = "#FECBB8"

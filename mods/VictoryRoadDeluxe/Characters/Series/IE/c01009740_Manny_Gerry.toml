@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009740"  # Manny Gerry
-moves = [
-  { move = 0x5049A011, level = 14 },                        # Spinning Shot
-  { move = 0x1ECA5CE1, level = 23 },                        # Wrath Shot
-  { move = 0xC66BD10D, level = 28 },                        # Zigzag Spark
-  { move = 0x1B854A64, level = 47 },                        # Cosmic Blast
-]
+id = "manny_gerry"  # Manny Gerry
+
+[edit.moves]
+whs00130 = 14  # Spinning Shot
+whs00040 = 23  # Wrath Shot
+who00080 = 28  # Zigzag Spark
+whs00740 = 47  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x35656268  # FW/MF · fire
+id = "c01009740"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 300, technique = 294, pressure = 154, physical = 188, intelligence = 213, agility = 163, freedom = 350 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Assistência limpa[C]\\nControlo [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]澄んだアシスト[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]干净助攻[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]乾淨助攻[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009740"
+head = "_face/01_IE1/c01009740/c01009740.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#DF7C29"
+skin = "#E7B06F"

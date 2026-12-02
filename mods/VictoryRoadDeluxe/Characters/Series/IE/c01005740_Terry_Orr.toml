@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005740"  # Terry Orr
-moves = [
-  { move = 0x7CACF0B0, level = 17 },                        # Horn Train
-  { move = 0x18019E0A, level = 39 },                        # Double Grenade
-  { move = 0x132416F6, level = 42 },                        # Dog Run
-  { move = 0x7A67325B, level = 66 },                        # Flame Dance
-]
+id = "terry_orr"  # Terry Orr
+
+[edit.moves]
+whd00110 = 17  # Horn Train
+whs00540 = 39  # Double Grenade
+who00610 = 42  # Dog Run
+whd00410 = 66  # Flame Dance
 
 [[edit.cards]]
-id = 0x7FB3DDD0  # DF/MF · fire
+id = "c01005740"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rugido robusto[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]屈強な雄叫び[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]强韧怒吼[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]強韌怒吼[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005740"
+head = "_face/01_IE1/c01005740/c01005740.g4tx"
+hair = "#7F501A"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

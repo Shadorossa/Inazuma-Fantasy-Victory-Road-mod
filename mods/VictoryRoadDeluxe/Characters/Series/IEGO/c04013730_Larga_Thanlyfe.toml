@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013730"  # Larga Thanlyfe
-moves = [
-  { move = 0x7DAF3139, level = 21 },                        # Emperor Penguin No. 2
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x3C843987, level = 38 },                        # Flurry Dash
-  { move = 0x7D6E9A87, level = 62 },                        # The Wall
-]
+id = "larga_thanlyfe"  # Larga Thanlyfe
+
+[edit.moves]
+whs00400 = 21  # Emperor Penguin No. 2
+whd00900 = 30  # Mystic Mist
+who00020 = 38  # Flurry Dash
+whd00010 = 62  # The Wall
 
 [[edit.cards]]
-id = 0x7AC112DC  # DF/MF · forest
+id = "c04013730"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 186, technique = 296, pressure = 220, physical = 165, intelligence = 225, agility = 161, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013730"
+head = "_face/04_GO1/c04013730/c04013730.g4tx"
+hair = "#D5D5C9"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000520"  # Matt Chetty
-moves = [
-  { move = 0xC636A810, level = 11 },                        # Combustion Catch
-  { move = 0xEBD03938, level = 11 },                        # Utter Gutsiness Catch
-  { move = 0xFD9FAF08, level = 19 },                        # Twist 'n' Clout
-  { move = 0xF5C2A0A5, level = 48 },                        # Capoeira Grab
-]
+id = "matt_chetty"  # Matt Chetty
+
+[edit.moves]
+whk00760 = 11  # Combustion Catch
+whk00250 = 11  # Utter Gutsiness Catch
+whk01190 = 19  # Twist 'n' Clout
+whk00640 = 48  # Capoeira Grab
 
 [[edit.cards]]
-id = 0x4F8B71AD  # GK/MF · wind
+id = "c04000520"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mandril de guarda[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]番人のマンドリル[C]\\nピッチ上の[CPASSIVE01]黒の騎士団[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]守卫山魈[C]\\n场上每有1名[CPASSIVE01]漆黑骑士团[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]守衛山魈[C]\\n場上每有1名[CPASSIVE01]漆黑騎士團[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000520"
+head = "_face/04_GO1/c04000520/c04000520.g4tx"
+hair = "#AE6E48"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

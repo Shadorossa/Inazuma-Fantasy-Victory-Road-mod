@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024090"  # Tom Contented
-moves = [
-  { move = 0x4DDFEDE2, level = 1 },                         # Eagle Buster
-  { move = 0x7B64F3D2, level = 1 },                         # Hawk Shot
-  { move = 0x332CCDC9, level = 36 },                        # Heel Kick
-  { move = 0xDEB28A7B, level = 47 },                        # Monkey Turn
-]
+id = "tom_contented"  # Tom Contented
+
+[edit.moves]
+whs00720 = 1  # Eagle Buster
+whs00100 = 1  # Hawk Shot
+whs00570 = 36  # Heel Kick
+who00190 = 47  # Monkey Turn
 
 [[edit.cards]]
-id = 0x3CC69B80  # MF/FW · mountain
+id = "c02024090"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Gaivota satisfeita[C]\\nNo meio-campo adversário:
 description.ja = "[CPASSIVE01]満ち足りたカモメ[C]\\n敵陣：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]满足的海鸥[C]\\n在对方半场：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]滿足的海鷗[C]\\n在對方半場：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024090"
+head = "_face/02_IE2/c02024090/c02024090.g4tx"
+hair = "#712E13"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003940"  # Harry Redcastle
-moves = [
-  { move = 0x3C843987, level = 10 },                        # Flurry Dash
-  { move = 0x592A96B4, level = 18 },                        # Afterimage
-  { move = 0x74CC079C, level = 30 },                        # Big Fan
-  { move = 0x62BE692D, level = 40 },                        # Whirlwind Force
-]
+id = "harry_redcastle"  # Harry Redcastle
+
+[edit.moves]
+who00020 = 10  # Flurry Dash
+who00160 = 18  # Afterimage
+who00450 = 30  # Big Fan
+whd00500 = 40  # Whirlwind Force
 
 [[edit.cards]]
-id = 0x5046AF06  # MF/DF · wind
+id = "c01003940"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 224, technique = 213, pressure = 228, physical = 171, intelligence = 231, agility = 198, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa desperta[C]\\nAo ganhar um duelo: poder de [
 description.ja = "[CPASSIVE01]冴えた牙[C]\\nデュエル勝利時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]机敏獠牙[C]\\n赢得对决时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]機敏獠牙[C]\\n贏得對決時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003940"
+head = "_face/01_IE1/c01003940/c01003940.g4tx"
+hair = "#52412F"
+face = "#E6AD6A"
+iris = "#000000"
+skin = "#E6AD6A"

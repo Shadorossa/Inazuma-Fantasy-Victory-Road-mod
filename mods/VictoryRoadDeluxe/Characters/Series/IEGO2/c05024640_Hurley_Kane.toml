@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024640"  # Hurley Kane
 birthday = { month = 7, day = 3 }
-moves = [
-  { move = 0x2BF596BF, level = 1 },                         # Tsunami Boost
-  { move = 0xA4B51923, level = 1 },                         # The Typhoon
-  { move = 0x1C4D4906, level = 26 },                        # Whirlpool
-  { move = 0xB2BEB853, level = 28 },                        # Whale Guard
-]
 VRFW.MoveGrades = [
   { Move = 0x2BF596BF, Grade = 1 },                         # Tsunami Boost
 ]
 
+[edit.moves]
+whs00460 = 1  # Tsunami Boost
+whs00990 = 1  # The Typhoon
+whd00750 = 26  # Whirlpool
+whd00490 = 28  # Whale Guard
+
 [[edit.cards]]
-id = 0x4842A7F1  # DF/FW · wind
+id = "c05024640"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Onda de maré[C]\\nPor cada adversário da saga GO
 description.ja = "[CPASSIVE01]高潮[C]\\nピッチ上のGOシリーズの相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]潮汐巨浪[C]\\n场上每有1名GO系列的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]潮汐巨浪[C]\\n場上每有1名GO系列的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024640"
+head = "_face/05_GO2/c05024640/c05024640.g4tx"
+hair = "#DC9C90"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

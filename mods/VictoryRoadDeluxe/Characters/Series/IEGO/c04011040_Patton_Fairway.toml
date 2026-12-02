@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011040"  # Patton Fairway
-moves = [
-  { move = 0xC2E6ADBF, level = 15 },                        # Log Roll
-  { move = 0xF88DC090, level = 15 },                        # Z Slash
-  { move = 0x179492C5, level = 24 },                        # Center Scythe Slice
-  { move = 0x660EED1E, level = 39 },                        # Low Scythe Slice
-]
+id = "patton_fairway"  # Patton Fairway
+
+[edit.moves]
+who00680 = 15  # Log Roll
+who01170 = 15  # Z Slash
+whd01280 = 24  # Center Scythe Slice
+who01190 = 39  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x9AC65A15  # DF/MF · forest
+id = "c04011040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011040"
+head = "_face/04_GO1/c04011040/c04011040.g4tx"
+hair = "#3D3C3A"
+face = "#F1B67B"
+iris = "#010207"
+skin = "#F1B67B"

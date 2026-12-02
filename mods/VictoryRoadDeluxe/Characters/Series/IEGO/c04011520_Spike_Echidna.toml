@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011520"  # Spike Echidna
-moves = [
-  { move = 0x660EED1E, level = 15 },                        # Low Scythe Slice
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0x15138722, level = 48 },                        # Will-o'-the-Wisp Shot
-  { move = 0xD4222DDC, level = 58 },                        # Kabuki Break
-]
+id = "spike_echidna"  # Spike Echidna
+
+[edit.moves]
+who01190 = 15  # Low Scythe Slice
+who00730 = 19  # Hey Presto
+whs01590 = 48  # Will-o'-the-Wisp Shot
+whs02600 = 58  # Kabuki Break
 
 [[edit.cards]]
-id = 0xCA573F78  # FW/MF · fire
+id = "c04011520"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011520"
+head = "_face/04_GO1/c04011520/c04011520.g4tx"
+hair = "#E8E3E1"
+face = "#F1B67B"
+iris = "#61716E"
+skin = "#F1B67B"

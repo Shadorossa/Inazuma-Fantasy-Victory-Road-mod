@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012670"  # Nai Swanson
-moves = [
-  { move = 0x12E67CC1, level = 5 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 9 },                         # Thief's Eye
-  { move = 0x0BFD4D80, level = 29 },                        # Grand Slam
-  { move = 0x7F15DC5F, level = 32 },                        # Desert Drift
-]
+id = "nai_swanson"  # Nai Swanson
+
+[edit.moves]
+who00710 = 5  # Future Eye
+whd00770 = 9  # Thief's Eye
+who00700 = 29  # Grand Slam
+who01180 = 32  # Desert Drift
 
 [[edit.cards]]
-id = 0xA7D3DA8A  # DF/MF · mountain
+id = "c04012670"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrategista de Montanha[C]\\nTécnica [CPASSIVE01
 description.ja = "[CPASSIVE01]山の策士[C]\\n山属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之策士[C]\\n所有山属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之策士[C]\\n所有山屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012670"
+head = "_face/04_GO1/c04012670/c04012670.g4tx"
+hair = "#45669D"
+face = "#F0CFB0"
+iris = "#B0EBFF"
+skin = "#F0CFB0"

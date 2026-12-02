@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230100"  # Vivian Calder
-moves = [
-  { move = 0x93885A64, level = 1 },                         # Fire Drill
-  { move = 0xB8A509A7, level = 13 },                        # Asterocks
-  { move = 0x427719AC, level = 20 },                        # Gale Dash
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-]
+id = "vivian_calder"  # Vivian Calder
+
+[edit.moves]
+whd01070 = 1  # Fire Drill
+whd01040 = 13  # Asterocks
+who00270 = 20  # Gale Dash
+whs01970 = 30  # Plasma Ball
 
 [[edit.cards]]
-id = 0xEE4E4F11  # DF/FW · fire
+id = "c11230100"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fúria Diante da Injustiça[C]\\nPor cada aliado d
 description.ja = "[CPASSIVE01]不正への憤怒[C]\\nピッチ上の[CPASSIVE01]ゲートキーパーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]对不公的怒火[C]\\n场上每有1名[CPASSIVE01]守门人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]對不公的怒火[C]\\n場上每有1名[CPASSIVE01]守關者[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230100"
+head = "_face/11_VICTORY/c11230100/c11230100.g4tx"
+hair = "#221816"
+face = "#97654A"
+iris = "#000000"
+skin = "#97654A"

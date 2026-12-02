@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500430"  # Aila Pavey
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0x4683AADF, level = 20 },                        # Space Penguin
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x95823331, level = 30 },                        # The Tube
-]
+id = "aila_pavey"  # Aila Pavey
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whs00820 = 20  # Space Penguin
+who00200 = 30  # Heaven's Time
+whs01160 = 30  # The Tube
 
 [[edit.cards]]
-id = 0x990D9451  # FW/MF · wind
+id = "c11500430"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço da tarde[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]午後の呪文[C]\\nピッチ上の[CPASSIVE01]オカルト研究会[C]の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]午后咒语[C]\\n场上每有1名[CPASSIVE01]超自然研究会[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]午後咒語[C]\\n場上每有1名[CPASSIVE01]靈異研究會[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500430"
+head = "_face/11_VICTORY/c11500430/c11500430.g4tx"
+hair = "#322F41"
+face = "#F2D7C6"
+iris = "#656178"
+skin = "#F2D7C6"

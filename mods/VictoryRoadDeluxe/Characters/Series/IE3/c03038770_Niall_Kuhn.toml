@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038770"  # Niall Kuhn
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x62BE692D, level = 46 },                        # Whirlwind Force
-  { move = 0x0CF4E55C, level = 52 },                        # Double Touch
-]
+id = "niall_kuhn"  # Niall Kuhn
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+who00480 = 38  # Field of Force
+whd00500 = 46  # Whirlwind Force
+who00300 = 52  # Double Touch
 
 [[edit.cards]]
-id = 0x76CB3D37  # DF/MF · forest
+id = "c03038770"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Bastião da floresta[C]\\nPor cada colega defesa e
 description.ja = "[CPASSIVE01]森の砦[C]\\nピッチ上のDFの味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之堡垒[C]\\n场上每有1名后卫的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之堡壘[C]\\n場上每有1名後衛的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038770"
+head = "_face/03_IE3/c03038770/c03038770.g4tx"
+hair = "#BFAF6A"
+face = "#F1B67B"
+iris = "#5B6954"
+skin = "#F1B67B"

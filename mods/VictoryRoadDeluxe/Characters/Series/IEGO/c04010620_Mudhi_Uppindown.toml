@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010620"  # Mudhi Uppindown
-moves = [
-  { move = 0x7F15DC5F, level = 17 },                        # Desert Drift
-  { move = 0x62BE692D, level = 24 },                        # Whirlwind Force
-  { move = 0x9B916289, level = 57 },                        # Jurassic Jaws
-  { move = 0xC6978232, level = 60 },                        # Dinosaur Roar
-]
+id = "mudhi_uppindown"  # Mudhi Uppindown
+
+[edit.moves]
+who01180 = 17  # Desert Drift
+whd00500 = 24  # Whirlwind Force
+whs01960 = 57  # Jurassic Jaws
+whs01600 = 60  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0x70ADE644  # FW/MF · mountain
+id = "c04010620"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 234, technique = 244, pressure = 180, physical = 205, intelligence = 181, agility = 153, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido[C]\\nAo ganhar um duelo: tensão da equipa 
 description.ja = "[CPASSIVE01]咆哮[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]咆哮[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]咆哮[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010620"
+head = "_face/04_GO1/c04010620/c04010620.g4tx"
+hair = "#624959"
+face = "#BB8652"
+iris = "#AFAE5D"
+skin = "#BB8652"

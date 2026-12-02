@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001930"  # Gus Heeley
-moves = [
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0x60F8D774, level = 35 },                        # Gravestone
-  { move = 0xB4757AB8, level = 50 },                        # Divine Stamp
-  { move = 0x61FB16FD, level = 68 },                        # Divine Arrows
-]
+id = "gus_heeley"  # Gus Heeley
+
+[edit.moves]
+who00100 = 1  # Black Magic
+whd00600 = 35  # Gravestone
+whd00190 = 50  # Divine Stamp
+whs00310 = 68  # Divine Arrows
 
 [[edit.cards]]
-id = 0xB50EF14A  # FW/DF · mountain
+id = "c01001930"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fogo de Prometeu[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]プロメテウスの火[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]普罗米修斯之火[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]普羅米修斯之火[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001930"
+head = "_face/01_IE1/c01001930/c01001930.g4tx"
+hair = "#917C77"
+face = "#FFB65C"
+iris = "#D98D48"
+skin = "#FFB65C"

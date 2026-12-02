@@ -11,6 +11,7 @@ local function stamina()
     miximax_armour_multiplier = config("stamina.miximax_armour_stamina_multiplier", 1.30),
     awakening_multiplier = config("stamina.awakening_stamina_multiplier", 1.05),
     miximax_untimed = config("stamina.miximax_untimed", true),
+    free_start_aura_types = config("stamina.free_start_aura_types", { 2, 6 }),
     free_while_out = config("stamina.stamina_free_while_out", true),
     end_stamina_factor = config("stamina.end_stamina_factor", 0.3),
     end_stat_factor = config("stamina.end_stat_factor", 0.00133),

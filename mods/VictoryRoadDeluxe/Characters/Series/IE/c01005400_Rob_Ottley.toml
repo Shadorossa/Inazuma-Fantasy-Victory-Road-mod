@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005400"  # Rob Ottley
-moves = [
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0x01DB04F5, level = 16 },                        # Defence Scan
-  { move = 0xADAFE047, level = 44 },                        # Dual Strike
-  { move = 0x15EFD41D, level = 49 },                        # Dual Pass
-]
+id = "rob_ottley"  # Rob Ottley
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whd00140 = 16  # Defence Scan
+whs00590 = 44  # Dual Strike
+who00310 = 49  # Dual Pass
 
 [[edit.cards]]
-id = 0x1999A68D  # MF/DF · forest
+id = "c01005400"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 266, technique = 262, pressure = 182, physical = 182, intelligence = 217, agility = 167, freedom = 366 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Farsa certeira[C]\\nPor cada colega «Ilusionista�
 description.ja = "[CPASSIVE01]的確な偽装[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精准佯装[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]精準佯裝[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005400"
+head = "_face/01_IE1/c01005400/c01005400.g4tx"
+hair = "#6B949A"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210080"  # Hector Thareos
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
-  { move = 0xEEFFAE21, level = 30 },                        # Jungle Jam
-  { move = 0x19B4B151, level = 30 },                        # Great Blaster
-]
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whd00310 = 20  # Dual Storm
+whd01020 = 30  # Jungle Jam
+whs02180 = 30  # Great Blaster
 
 [[edit.cards]]
-id = 0x5D95FC4E  # DF/FW · fire
+id = "c11210080"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 192, technique = 185, pressure = 231, physical = 262, intelligence = 274, agility = 201, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Força do herói troiano[C]\\nSe estiver a perder:
 description.ja = "[CPASSIVE01]トロイアの英雄の力[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]特洛伊英雄之力[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]特洛伊英雄之力[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210080"
+head = "_face/11_VICTORY/c11210080/c11210080.g4tx"
+hair = "#62537E"
+face = "#F9BC9D"
+iris = "#A27967"
+skin = "#F9BC9D"

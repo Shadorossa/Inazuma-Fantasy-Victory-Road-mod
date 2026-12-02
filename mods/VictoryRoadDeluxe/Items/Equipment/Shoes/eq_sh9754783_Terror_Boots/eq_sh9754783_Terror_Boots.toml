@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # DB71D0A0 ごくあくシューズ, GO/Chrono Stone/Galaxy
+id = "terror_boots"
+base = "eq_sh081301"
+category = "shoes"
+icon_key = "eq_sh9754783"
+icon_png = "eq_sh9754783_Terror_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas vileza"
+name.en = "Terror boots"
+name.fr = "Crampons mal absolu"
+name.de = "Furchtschuhe"
+name.it = "Scarpini terrore"
+name.pt = "Chuteiras Malvadas"
+name.ja = "ごくあくシューズ"
+name.zh_hans = "极恶球鞋"
+name.zh_hant = "極惡球鞋"
+description.es = "Aunque tienen un aire algo perverso, son\nmuy populares en ciertos ambientes."
+description.en = "These gloves look rather fiendish, but this\ndrives their popularity in certain circles."
+description.fr = "Ces gants jouissent d'une popularité\npresque malsaine auprès de certains."
+description.de = "Erklärte Favoriten gewisser Teams, die\ngerne Angst und Schrecken verbreiten."
+description.it = "Guanti dall'aspetto minaccioso, ma per\nquesto molto famosi in alcuni ambienti."
+description.pt = "Estas chuteiras parecem diabólicas, mas é\nisso que as torna populares em certos círculos."
+description.ja = "悪魔のような見た目だが、\n一部で根強い人気がある。"
+description.zh_hans = "外表看似恶魔，\n却在某些圈子里大受欢迎。"
+description.zh_hant = "外表看似惡魔，\n卻在某些圈子裡大受歡迎。"
+[add.scale_stats]
+kick = 0.1857
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = -0.1429
+agility = 0.6714
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.terror_boots"
+costs = [{ currency = "tk_hr000004", count = 5 }, { currency = "tk_hr000006", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.terror_boots"
+price = 6
+currency = "tk_bb000001"

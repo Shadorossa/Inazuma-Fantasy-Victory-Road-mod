@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028040"  # Riccardo Di Rigo
 moves = [
-  { move = 0x900C8E0A, level = 1 },                         # Maestro's Call
-  { move = 0x8B90AAAC, level = 1 },                         # Fortissimo
-  { move = 0x20D01E43, level = 1 },                         # Hey Presto
-  { move = 0x7DD6FEF8, level = 52 },                        # Athena's Anthem
+  { move = "whd01270", level = 1 },                         # Maestro's Call
+  { move = "whs01570", level = 1 },                         # Fortissimo
+  { move = "who00730", level = 1 },                         # Hey Presto
+  { move = "who00850", level = 52 },                        # Athena's Anthem
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x6063D0BB, level = 20 },                        # wks00030
+  { move = "wks00030", level = 20 },                        # wks00030
 ]
 celebrations = ["VictoryRoadDeluxe.cross_shindo"]
 celebration_auto = "VictoryRoadDeluxe.cross_shindo"
 
 [[edit.cards]]
-id = 0x061964FB  # MF/DF · forest
+id = "c05028040"  # MF/DF · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 246, control = 271, technique = 242, pressure = 219, physical = 186, intelligence = 281, agility = 194, freedom = 221 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fortíssimo do maestro[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]指揮者のフォルティッシモ[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]指挥家的强音[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]指揮家的強音[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028040"
+head = "_face/05_GO2/c05028040/c05028040.g4tx"
+hair = "#986564"
+face = "#F8C89A"
+iris = "#AC2120"
+skin = "#F8C89A"

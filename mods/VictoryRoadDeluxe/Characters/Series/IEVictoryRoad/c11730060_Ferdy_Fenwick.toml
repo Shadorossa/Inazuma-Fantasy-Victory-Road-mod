@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730060"  # Ferdy Fenwick
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "ferdy_fenwick"  # Ferdy Fenwick
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00220 = 20  # Dash Storm
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xE91B1313  # MF/DF · wind
+id = "c11730060"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Poupança coletiva[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]みんなで節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]集体节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]集體節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730060"
+head = "_face/11_VICTORY/c11730060/c11730060.g4tx"
+hair = "#DBE0E3"
+face = "#FEE0D6"
+iris = "#1F2944"
+skin = "#FEE0D6"

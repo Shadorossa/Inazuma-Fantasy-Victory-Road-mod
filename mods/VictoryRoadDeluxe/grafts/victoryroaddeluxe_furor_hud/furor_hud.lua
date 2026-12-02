@@ -4,9 +4,6 @@ VictoryRoadDeluxe.Furor = VictoryRoadDeluxe.Furor or {}
 VictoryRoadDeluxe.Furor.hud = VictoryRoadDeluxe.Furor.hud or {}
 VictoryRoadDeluxe.Furor.hud.KEY = "VictoryRoadDeluxe.furor_gauge"
 VictoryRoadDeluxe.Furor.hud.CMD = @crc:CMND_VRFW_TEAM_MOMENTUM@
-VictoryRoadDeluxe.Furor.hud.START = @crc:CMND_VRFW_TEAM_MOMENTUM_START@
-VictoryRoadDeluxe.Furor.hud.BUTTON = @crc:CMD_FUROR_PHASE@
-VictoryRoadDeluxe.Furor.hud.CTRLS = {@crc:PLAYER_SOCCER_CTRL@, @crc:PLAYER_SOCCER_ZONE_CTRL@}
 VictoryRoadDeluxe.Furor.hud.BAR_INNER = 160
 VictoryRoadDeluxe.Furor.hud.BAR_MIDDLE = 85.5
 VictoryRoadDeluxe.Furor.hud.LOCATOR_SPAN = 670                  -- x distance from _pos_hp01 to _pos_hp02, layout units
@@ -104,7 +101,6 @@ local furor_hud = {
   GLOBAL_POS = @crc:CMND_GET_MESH_GLOBAL_POSITION@,
   SET_POS = @crc:CMND_SET_LAYER_LOCAL_POS@,
   SET_SCALE = @crc:CMND_SET_LAYER_LOCAL_SCALE@,
-  CHECK_INPUT = @crc:CMND_CHECK_INPUT_CMD@,
   PRIM_ALPHA = @crc:CMND_SET_PRIM_ALPHA@ --[[CMND_SET_PRIM_ALPHA: (layer, instance, mesh, alpha)]],
   MESH_VISIBLE = @crc:CMND_SET_MESH_VISIBLE@,
   LAYER_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@,
@@ -130,7 +126,6 @@ local furor_hud = {
   clock = 0,
   dt = 1 / 60,
   locators = nil, locators_tick = -1,
-  button_was = false,
   PAINT = "VictoryRoadDeluxe.furor_hud",       -- the id of the atlases' waits (VRFW.paint.texture)
   texture_asked = false,                      -- True once the furor atlases were requested.
   logged = {},
@@ -183,25 +178,6 @@ function Hud.Value(side)
     return nil
   end
   return math.max(0, math.min(1, ratio)), phase == 1, full == 1
-end
-
--- Reads the furor button.
-function Hud.Button()
-  if type(funcLuaCommand) ~= "function" then
-    return
-  end
-  local down = false
-  for _, ctrl in ipairs(VictoryRoadDeluxe.Furor.hud.CTRLS) do
-    local on = VRFW.host.command(furor_hud.CHECK_INPUT, ctrl, VictoryRoadDeluxe.Furor.hud.BUTTON)
-    if on == true then
-      down = true
-    end
-  end
-  if down and not furor_hud.button_was then
-    local started = VRFW.host.command(VictoryRoadDeluxe.Furor.hud.START, VictoryRoadDeluxe.Furor.hud.KEY, -1)
-    Hud.Log("button", started == true and "phase started" or "not full")
-  end
-  furor_hud.button_was = down
 end
 
 function Hud.Global(layer, index, node)
@@ -660,9 +636,6 @@ function Hud.Step()
       any = true
       for slot, look in pairs(Hud.Looks(side, Hud.Drawn(side, ratio), phase, full)) do
         looks[slot] = look
-      end
-      if side == 0 then
-        Hud.Button()
       end
     end
   end

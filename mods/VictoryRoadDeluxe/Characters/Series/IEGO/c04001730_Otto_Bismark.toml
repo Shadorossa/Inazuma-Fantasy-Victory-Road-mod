@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001730"  # Otto Bismark
-moves = [
-  { move = 0x8B90AAAC, level = 19 },                        # Fortissimo
-  { move = 0x15138722, level = 20 },                        # Will-o'-the-Wisp Shot
-  { move = 0x20D01E43, level = 36 },                        # Hey Presto
-  { move = 0xF88DC090, level = 36 },                        # Z Slash
-]
+id = "otto_bismark"  # Otto Bismark
+
+[edit.moves]
+whs01570 = 19  # Fortissimo
+whs01590 = 20  # Will-o'-the-Wisp Shot
+who00730 = 36  # Hey Presto
+who01170 = 36  # Z Slash
 
 [[edit.cards]]
-id = 0xEDA8F3E7  # DF/MF · forest
+id = "c04001730"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aparição do ninja[C]\\nAo ganhar um duelo: agili
 description.ja = "[CPASSIVE01]忍者の出現[C]\\nデュエル勝利時：アジリティ[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]忍者现身[C]\\n赢得对决时：敏捷[CPASSIVE01]+4%[C]（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]忍者現身[C]\\n贏得對決時：敏捷[CPASSIVE01]+4%[C]（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001730"
+head = "_face/04_GO1/c04001730/c04001730.g4tx"
+hair = "#B59B6A"
+face = "#F7E6CC"
+iris = "#9A9CCD"
+skin = "#F6E6CC"

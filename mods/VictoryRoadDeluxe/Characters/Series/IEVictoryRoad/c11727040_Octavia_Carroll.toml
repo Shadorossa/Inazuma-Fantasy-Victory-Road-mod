@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727040"  # Octavia Carroll
-moves = [
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xBEAF60F2, level = 48 },                        # Banana Shot
-]
+id = "octavia_carroll"  # Octavia Carroll
+
+[edit.moves]
+whd00090 = 20  # Shadow Stitch
+whd00840 = 30  # Spatial Portal
+whd00540 = 38  # Diabolical Cut
+whs01150 = 48  # Banana Shot
 
 [[edit.cards]]
-id = 0x7B9A6098  # DF/GK · forest
+id = "c11727040"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sombra do Camarim[C]\\nPor cada colega «Místico�
 description.ja = "[CPASSIVE01]楽屋の影[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]化妆间之影[C]\\n场上每有1名「神秘」的队友：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]化妝間之影[C]\\n場上每有1名「神秘」的隊友：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727040"
+head = "_face/11_VICTORY/c11727040/c11727040.g4tx"
+hair = "#625755"
+face = "#FEE0D6"
+iris = "#B9E3E2"
+skin = "#FDE0D6"

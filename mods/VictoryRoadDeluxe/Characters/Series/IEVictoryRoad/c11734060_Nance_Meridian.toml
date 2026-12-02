@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734060"  # Nance Meridian
-moves = [
-  { move = 0x029E7B25, level = 13 },                        # Gaia Break
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x60F8D774, level = 30 },                        # Gravestone
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "nance_meridian"  # Nance Meridian
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+whd00670 = 20  # Stone Prison
+whd00600 = 30  # Gravestone
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x66798444  # DF/FW · mountain
+id = "c11734060"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Notícia de peso[C]\\nSe estiver a ganhar: físico
 description.ja = "[CPASSIVE01]重大ニュース[C]\\nリード中：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]重磅新闻[C]\\n领先时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]重磅新聞[C]\\n領先時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734060"
+head = "_face/11_VICTORY/c11734060/c11734060.g4tx"
+hair = "#94837C"
+face = "#F4C1AC"
+iris = "#2F2A27"
+skin = "#F4C1AC"

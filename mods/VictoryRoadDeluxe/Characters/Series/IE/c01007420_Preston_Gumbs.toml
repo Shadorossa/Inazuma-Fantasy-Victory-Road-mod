@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007420"  # Preston Gumbs
-moves = [
-  { move = 0x4B142F09, level = 12 },                        # Teleport Shot
-  { move = 0x3C843987, level = 17 },                        # Flurry Dash
-  { move = 0x568262FA, level = 27 },                        # Dark Tornado
-  { move = 0x7FE98F60, level = 40 },                        # Ganymede Ray
-]
+id = "preston_gumbs"  # Preston Gumbs
+
+[edit.moves]
+whs00220 = 12  # Teleport Shot
+who00020 = 17  # Flurry Dash
+whs00430 = 27  # Dark Tornado
+whs00700 = 40  # Ganymede Ray
 
 [[edit.cards]]
-id = 0x81A60C84  # FW/MF · wind
+id = "c01007420"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trecho forte[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]強い局面[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]强力阶段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]強力階段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007420"
+head = "_face/01_IE1/c01007420/c01007420.g4tx"
+hair = "#43586D"
+face = "#EFCE9B"
+iris = "#8F8373"
+skin = "#EFCE9B"

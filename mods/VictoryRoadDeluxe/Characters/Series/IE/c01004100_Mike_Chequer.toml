@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004100"  # Mike Chequer
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xBE0E4AD0, level = 14 },                        # Fireball Knuckle
-  { move = 0xC0FD6AFB, level = 25 },                        # Fireball Head
-  { move = 0x47657634, level = 50 },                        # Flame Breath
-]
+id = "mike_chequer"  # Mike Chequer
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00030 = 14  # Fireball Knuckle
+whk00260 = 25  # Fireball Head
+whk00290 = 50  # Flame Breath
 
 [[edit.cards]]
-id = 0xA7EE0303  # GK/MF · fire
+id = "c01004100"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião vigilante[C]\\nAo ganhar um duelo: tensã
 description.ja = "[CPASSIVE01]見張りの要塞[C]\\nデュエル勝利時：獲得テンション[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]戒备堡垒[C]\\n赢得对决时：获得的气势[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]戒備堡壘[C]\\n贏得對決時：獲得的氣勢[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004100"
+head = "_face/01_IE1/c01004100/c01004100.g4tx"
+hair = "#D2B221"
+face = "#E7B06F"
+iris = "#566781"
+skin = "#E7B06F"

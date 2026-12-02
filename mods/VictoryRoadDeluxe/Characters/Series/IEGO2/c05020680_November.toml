@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020680"  # November
-moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0x585098FC, level = 23 },                        # Slice and Dice
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x86F5F6E8, level = 57 },                        # Cupid's Arrow
-]
+
+[edit.moves]
+who00940 = 1  # Spin Out
+whd00820 = 23  # Slice and Dice
+whd00700 = 38  # Dawnrise
+whs02060 = 57  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0x6B957FAA  # MF/DF · fire
+id = "c05020680"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Contragolpe medido[C]\\nPor cada colega «Goleador
 description.ja = "[CPASSIVE01]計算された反撃[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]精算反击[C]\\n场上每有1名「射手」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]精算反擊[C]\\n場上每有1名「射手」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020680"
+head = "_face/05_GO2/c05020680/c05020680.g4tx"
+hair = "#FBD1B9"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#B68B70"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11500120"  # Verity Billows
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x47380F29, level = 30 },                        # Echo Ball
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-]
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd00280 = 20  # The Tower
+who00570 = 30  # Echo Ball
+whd00900 = 38  # Mystic Mist
 
 [[edit.cards]]
-id = 0x86DD67FB  # MF/DF · forest
+id = "c11500120"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 246, technique = 267, pressure = 201, physical = 194, intelligence = 238, agility = 177, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ordem com a bola[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]ボールを持てば秩序[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]持球有序[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]持球有序[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500120"
+head = "_face/11_VICTORY/c11500120/c11500120.g4tx"
+hair = "#526266"
+face = "#FECBB8"
+iris = "#1C4968"
+skin = "#FECBB8"

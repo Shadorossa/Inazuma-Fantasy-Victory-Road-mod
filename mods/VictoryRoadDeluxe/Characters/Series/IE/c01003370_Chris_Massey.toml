@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003370"  # Chris Massey
-moves = [
-  { move = 0x01DB04F5, level = 9 },                         # Defence Scan
-  { move = 0x039DBAAC, level = 22 },                        # Land of Ice
-  { move = 0x79224D8B, level = 34 },                        # Freeze Shot
-  { move = 0x43B5739B, level = 41 },                        # Lightning Bolt
-]
+id = "chris_massey"  # Chris Massey
+
+[edit.moves]
+whd00140 = 9  # Defence Scan
+whd00240 = 22  # Land of Ice
+whs00200 = 34  # Freeze Shot
+who00370 = 41  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x76FC7913  # DF/MF · forest
+id = "c01003370"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Guarda constante[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]不断の守り[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不懈守卫[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不懈守衛[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003370"
+head = "_face/01_IE1/c01003370/c01003370.g4tx"
+hair = "#B79794"
+face = "#EFAD6A"
+iris = "#84ADB2"
+skin = "#EFAD6A"

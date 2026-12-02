@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028560"  # Ji Tenn
 moves = [
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0xDF8CB373, level = 9 },                         # Sonic Shot
-  { move = 0xA37D1A41, level = 24 },                        # Hyper-Swiper
-  { move = 0xE35B59DB, level = 52 },                        # Twin Sun Smash
+  { move = "whs00440", level = 1 },                         # Eternal Blizzard
+  { move = "whs01610", level = 9 },                         # Sonic Shot
+  { move = "whd00980", level = 24 },                        # Hyper-Swiper
+  { move = "whs02120", level = 52 },                        # Twin Sun Smash
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 1 },                         # wks00720
+  { move = "wks00720", level = 1 },                         # wks00720
 ]
 
 [[edit.cards]]
-id = 0x32E4C492  # FW/MF · wind
+id = "c05028560"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 259, technique = 238, pressure = 198, physical = 185, intelligence = 205, agility = 181, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Geleira acelerada[C]\\nPor cada adversário «Velo
 description.ja = "[CPASSIVE01]加速する氷河[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]加速冰川[C]\\n场上每有1名「速度型」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]加速冰川[C]\\n場上每有1名「速度型」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028560"
+head = "_face/05_GO2/c05028560/c05028560.g4tx"
+hair = "#5EA0AE"
+face = "#F7E6CC"
+iris = ""
+skin = "#F7E6CC"

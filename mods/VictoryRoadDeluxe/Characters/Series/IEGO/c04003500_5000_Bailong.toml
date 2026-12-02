@@ -1,16 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003500_5000"  # Bailong
-moves = [
-  { move = 0x89D614F5, level = 12 },                        # White Hurricane
-  { move = 0x3297683F, level = 26 },                        # Warp Step
-  { move = 0x1C097E46, level = 45 },                        # Dragon Drive
-  { move = 0x0E4E083A, level = 67 },                        # Zero Magnum
-]
+
+[edit.moves]
+whs01670 = 12  # White Hurricane
+who00820 = 26  # Warp Step
+whs01990 = 45  # Dragon Drive
+whs01680 = 67  # Zero Magnum
 
 [[edit.cards]]
-id = 0x09C752C2  # FW/MF · wind
+id = "c04003500_5000"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 209 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003500_5000"
+head = "_face/04_GO1/c04003500/c04003500.g4tx"
+hair = "#F1EFE3"
+face = "#F8C79C"
+iris = "#954743"
+skin = "#F8C79C"

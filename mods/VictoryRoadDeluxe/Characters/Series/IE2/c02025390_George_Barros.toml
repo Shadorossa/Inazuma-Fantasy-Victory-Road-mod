@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025390"  # George Barros
-moves = [
-  { move = 0x0455B9CE, level = 21 },                        # Run Ball Run
-  { move = 0x78E027BC, level = 32 },                        # Shine Drive
-  { move = 0xB1FBC783, level = 46 },                        # Reflect Buster
-  { move = 0x316A7390, level = 58 },                        # Land Dragon
-]
+id = "george_barros"  # George Barros
+
+[edit.moves]
+whs00250 = 21  # Run Ball Run
+whs00300 = 32  # Shine Drive
+whs00280 = 46  # Reflect Buster
+whs00670 = 58  # Land Dragon
 
 [[edit.cards]]
-id = 0x863C42BC  # FW/MF · wind
+id = "c02025390"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate da corrente[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]流れのシュート[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]激流射门[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]激流射門[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025390"
+head = "_face/02_IE2/c02025390/c02025390.g4tx"
+hair = "#798440"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

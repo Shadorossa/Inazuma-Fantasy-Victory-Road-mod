@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027450"  # Saul Première
-moves = [
-  { move = 0x0CF4E55C, level = 7 },                         # Double Touch
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0xDBFD9CFE, level = 40 },                        # Big Ball Trick
-]
+id = "saul_premi_re"  # Saul Première
+
+[edit.moves]
+who00300 = 7  # Double Touch
+whs01530 = 20  # Warhead
+who00790 = 30  # Criss-Cross
+who00690 = 40  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x4068ED30  # MF/FW · fire
+id = "c05027450"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pé de apoio ardente[C]\\nQuando um colega «Cére
 description.ja = "[CPASSIVE01]燃える軸足[C]\\n「頭脳派」の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]炽热的支撑脚[C]\\n「智将」的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱的支撐腳[C]\\n「智將」的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027450"
+head = "_face/05_GO2/c05027450/c05027450.g4tx"
+hair = "#7D6A59"
+face = "#F8C89A"
+iris = "#8F82BA"
+skin = "#F5C798"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060120"  # Olson Carchis
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x6E53E2B3, level = 30 },                        # Angel Ball
-  { move = 0x00A10ABD, level = 30 },                        # Ball Lightning
-  { move = 0xA7B451B3, level = 38 },                        # Paladin Strike
-]
+id = "olson_carchis"  # Olson Carchis
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+who00640 = 30  # Angel Ball
+who00800 = 30  # Ball Lightning
+whs01140 = 38  # Paladin Strike
 
 [[edit.cards]]
-id = 0x595003E8  # FW/MF · forest
+id = "c11060120"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Magia ao Pôr do Sol[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]日没の魔法[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]日落时的魔法[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]日落時的魔法[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060120"
+head = "_face/11_VICTORY/c11060120/c11060120.g4tx"
+hair = "#A7A086"
+face = "#FEC6AD"
+iris = "#577782"
+skin = "#FDC6AD"

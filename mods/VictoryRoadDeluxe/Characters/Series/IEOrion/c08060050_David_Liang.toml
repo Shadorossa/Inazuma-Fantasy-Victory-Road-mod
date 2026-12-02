@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060050"  # David Liang
-moves = [
-  { move = 0x31ABD82E, level = 13 },                        # Circus Block
-  { move = 0x592A96B4, level = 20 },                        # Afterimage
-  { move = 0x17227C17, level = 30 },                        # Crack Shot
-  { move = 0xDF70E04C, level = 30 },                        # Rodeo Clown
-]
+id = "david_liang"  # David Liang
+
+[edit.moves]
+whd00260 = 13  # Circus Block
+who00160 = 20  # Afterimage
+whs03350 = 30  # Crack Shot
+who00090 = 30  # Rodeo Clown
 
 [[edit.cards]]
-id = 0x4EE1BA55  # MF/FW · forest
+id = "c08060050"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 232, technique = 248, pressure = 194, physical = 158, intelligence = 220, agility = 176, freedom = 242 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Passe de circo[C]\\nControlo [CPASSIVE01]+3%[C] pa
 description.ja = "[CPASSIVE01]サーカスのパス[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]马戏传球[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]馬戲傳球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060050"
+head = "_face/08_ORION/c08060050/c08060050.g4tx"
+hair = "#323232"
+face = "#FFDBC1"
+iris = "#000000"
+skin = "#FFDBC1"

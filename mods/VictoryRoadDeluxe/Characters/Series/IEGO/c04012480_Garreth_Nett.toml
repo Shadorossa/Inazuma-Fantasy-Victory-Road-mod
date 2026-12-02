@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012480"  # Garreth Nett
-moves = [
-  { move = 0x05567847, level = 15 },                        # Runaway Train
-  { move = 0x79E3E635, level = 16 },                        # Racing Flame
-  { move = 0x737DCB3F, level = 19 },                        # Pancake Defence
-  { move = 0x9EA7BBCD, level = 38 },                        # Magmire
-]
+id = "garreth_nett"  # Garreth Nett
+
+[edit.moves]
+whd00740 = 15  # Runaway Train
+whd00610 = 16  # Racing Flame
+whd00810 = 19  # Pancake Defence
+who01230 = 38  # Magmire
 
 [[edit.cards]]
-id = 0x23CF122B  # DF/MF · fire
+id = "c04012480"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 197, technique = 193, pressure = 205, physical = 242, intelligence = 239, agility = 182, freedom = 238 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012480"
+head = "_face/04_GO1/c04012480/c04012480.g4tx"
+hair = "#8C161D"
+face = "#F8C89A"
+iris = "#F47D5C"
+skin = "#F8C89A"

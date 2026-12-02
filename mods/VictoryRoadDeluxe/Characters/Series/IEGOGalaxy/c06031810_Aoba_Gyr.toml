@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031810"  # Aoba Gyr
+id = "aoba_gyr"  # Aoba Gyr
 moves = [
-  { move = 0x536C5E5D, level = 1 },                         # Volcano Head
-  { move = 0xECB91078, level = 25 },                        # Volcanic Flight
-  { move = 0xE9968761, level = 38 },                        # Rocket Kobushi
-  { move = 0x50E88A33, level = 51 },                        # Fist Beam
+  { move = "whk01250", level = 1 },                         # Volcano Head
+  { move = "whd01320", level = 25 },                        # Volcanic Flight
+  { move = "whk00150", level = 38 },                        # Rocket Kobushi
+  { move = "whk01050", level = 51 },                        # Fist Beam
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x52A544F5, level = 20 },                        # wsk000200
+  { move = "wsk000200", level = 20 },                        # wsk000200
 ]
 
 [[edit.cards]]
-id = 0x04FDBDA1  # GK/DF · fire
+id = "c06031810"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 236, technique = 205, pressure = 201, physical = 196, intelligence = 242, agility = 240, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cabeçada vulcânica[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]火山ヘディング[C]\\nピッチ上の[CPASSIVE01]ガードンイレブン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火山头槌[C]\\n场上每有1名[CPASSIVE01]卡顿十一人[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火山頭槌[C]\\n場上每有1名[CPASSIVE01]卡頓十一人[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031810"
+head = "_face/06_GO3/c06031810/c06031810.g4tx"
+hair = "#7F745E"
+face = "#7F745E"
+iris = "#6F3814"
+skin = "#9DA2A7"

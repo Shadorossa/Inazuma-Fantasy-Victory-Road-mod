@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024110"  # Terracotta Warrior 11
-moves = [
-  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
-  { move = 0x4E22F64D, level = 7 },                         # Transporter Device
-  { move = 0xA8215D7C, level = 30 },                        # The Mountain
-  { move = 0xE11DE782, level = 51 },                        # Chrysanthemum Katana
-]
+id = "terracotta_warrior_11"  # Terracotta Warrior 11
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+who00970 = 7  # Transporter Device
+whd00680 = 30  # The Mountain
+whs02220 = 51  # Chrysanthemum Katana
 
 [[edit.cards]]
-id = 0x307A4531  # FW/MF · mountain
+id = "c05024110"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 278, technique = 203, pressure = 190, physical = 212, intelligence = 225, agility = 207, freedom = 409 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Lança do general[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]将軍の槍[C]\\n[CPASSIVE01]からくり兵馬俑[C]の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]将军之枪[C]\\n[CPASSIVE01]傀儡机关兵马俑[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]將軍之槍[C]\\n[CPASSIVE01]傀儡機關兵馬俑[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024110"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

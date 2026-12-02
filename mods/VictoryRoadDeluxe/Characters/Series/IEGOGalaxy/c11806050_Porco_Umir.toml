@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11806050"  # Porco Umir
-moves = [
-  { move = 0x1D8F2331, level = 1 },                         # Yo-Yo Ball
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xDBFD9CFE, level = 30 },                        # Big Ball Trick
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "porco_umir"  # Porco Umir
+
+[edit.moves]
+whd00650 = 1  # Yo-Yo Ball
+who00250 = 13  # Deceptor Dribble
+who00690 = 30  # Big Ball Trick
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x51ABD709  # MF/GK · forest
+id = "c11806050"  # MF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 238, technique = 242, pressure = 194, physical = 186, intelligence = 223, agility = 212, freedom = 221 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Mão abissal[C]\\nPoder de [CR]Mão Demoníaca[C] 
 description.ja = "[CPASSIVE01]深淵の手[C]\\n[CPASSIVE01]サザナーライレブン[C]の味方全員の[CR]マジン・ザ・ハンド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]深渊之手[C]\\n所有[CPASSIVE01]萨扎纳拉十一人[C]的队友的[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]深淵之手[C]\\n所有[CPASSIVE01]薩扎納拉十一人[C]的隊友的[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806050"
+head = "_face/11_VICTORY/c11806050/c11806050.g4tx"
+hair = "#DFE7EA"
+face = "#B7DCE5"
+iris = "#015852"
+skin = "#B7DCE5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036380"  # Eas Tarmo
-moves = [
-  { move = 0xC324C788, level = 10 },                        # Blast Mine
-  { move = 0x81FC5E34, level = 23 },                        # Driving Header
-  { move = 0xCABBA212, level = 34 },                        # Menacing Glare
-  { move = 0xAE5C7145, level = 51 },                        # Fangtasmagoria
-]
+id = "eas_tarmo"  # Eas Tarmo
+
+[edit.moves]
+who00780 = 10  # Blast Mine
+whs02460 = 23  # Driving Header
+who01150 = 34  # Menacing Glare
+whs02250 = 51  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x44BDD1B0  # DF/MF · mountain
+id = "c06036380"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]山の城壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之城墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之城牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036380"
+head = "_face/06_GO3/c06036380/c06036380.g4tx"
+hair = ""
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022610"  # Feduhm
 moves = [
-  { move = 0x07704782, level = 12 },                        # Rejection
-  { move = 0xB01D1B68, level = 25 },                        # Power Spike
-  { move = 0xA7157B91, level = 42 },                        # Power Shield
-  { move = 0x4AF2F3E2, level = 63 },                        # Bridge to Nowhere
+  { move = "whk01130", level = 12 },                        # Rejection
+  { move = "whk00830", level = 25 },                        # Power Spike
+  { move = "whk00020", level = 42 },                        # Power Shield
+  { move = "whk00890", level = 63 },                        # Bridge to Nowhere
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEEC583CC, level = 20 },                        # wkk00770
+  { move = "wkk00770", level = 20 },                        # wkk00770
 ]
 
 [[edit.cards]]
-id = 0x105E0C68  # GK/MF · wind
+id = "c05022610"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 167, technique = 209, pressure = 228, physical = 271, intelligence = 193, agility = 269, freedom = 247 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Fôlego da cidadela[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]城塞の息吹[C]\\nピッチ上の[CPASSIVE01]ザン[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]城塞气息[C]\\n场上每有1名[CPASSIVE01]扎队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]城塞氣息[C]\\n場上每有1名[CPASSIVE01]扎隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022610"
+head = "_face/05_GO2/c05022610/c05022610.g4tx"
+hair = "#A2C3EC"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

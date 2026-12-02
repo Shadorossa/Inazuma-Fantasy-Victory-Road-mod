@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006330"  # Moses Pumper
-moves = [
-  { move = 0x332CCDC9, level = 15 },                        # Heel Kick
-  { move = 0xB3BD79DA, level = 23 },                        # Patriot Shot
-  { move = 0x0CF4E55C, level = 25 },                        # Double Touch
-  { move = 0x46FA651E, level = 55 },                        # Water Veil
-]
+id = "moses_pumper"  # Moses Pumper
+
+[edit.moves]
+whs00570 = 15  # Heel Kick
+whs00180 = 23  # Patriot Shot
+who00300 = 25  # Double Touch
+who00470 = 55  # Water Veil
 
 [[edit.cards]]
-id = 0x254E4C25  # FW/MF · fire
+id = "c01006330"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 213, technique = 177, pressure = 239, physical = 211, intelligence = 204, agility = 219, freedom = 250 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar ardente[C]\\nCom a bola, no meio-campo adver
 description.ja = "[CPASSIVE01]燃える眼差し[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]炽热目光[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱目光[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006330"
+head = "_face/01_IE1/c01006330/c01006330.g4tx"
+hair = "#779349"
+face = "#E7B06F"
+iris = "#405269"
+skin = "#E7B06F"

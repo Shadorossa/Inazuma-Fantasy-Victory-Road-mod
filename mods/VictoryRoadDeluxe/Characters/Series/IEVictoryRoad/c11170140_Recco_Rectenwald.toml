@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170140"  # Recco Rectenwald
-moves = [
-  { move = 0x78E027BC, level = 13 },                        # Shine Drive
-  { move = 0x4890FB67, level = 20 },                        # Twin Boost
-  { move = 0x60F8D774, level = 30 },                        # Gravestone
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "recco_rectenwald"  # Recco Rectenwald
+
+[edit.moves]
+whs00300 = 13  # Shine Drive
+whs00020 = 20  # Twin Boost
+whd00600 = 30  # Gravestone
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0xF9365E7B  # FW/MF · fire
+id = "c11170140"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Alegato Inflamado[C]\\nAo rematar à baliza: tens�
 description.ja = "[CPASSIVE01]燃える弁論[C]\\nシュート時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]激昂陈词[C]\\n射门时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]激昂陳詞[C]\\n射門時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170140"
+head = "_face/11_VICTORY/c11170140/c11170140.g4tx"
+hair = "#20385A"
+face = "#EFA679"
+iris = "#CB815F"
+skin = "#EFA679"

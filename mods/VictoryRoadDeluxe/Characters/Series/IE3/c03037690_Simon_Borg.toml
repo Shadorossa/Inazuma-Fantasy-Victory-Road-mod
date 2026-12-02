@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037690"  # Simon Borg
-moves = [
-  { move = 0x01DB04F5, level = 11 },                        # Defence Scan
-  { move = 0xB633C4E1, level = 15 },                        # Photon Crash
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-]
+id = "simon_borg"  # Simon Borg
+
+[edit.moves]
+whd00140 = 11  # Defence Scan
+whd00290 = 15  # Photon Crash
+who00380 = 20  # Aikido
+whd00640 = 30  # Vac Attack
 
 [[edit.cards]]
-id = 0xB1E96AD8  # DF/MF · wind
+id = "c03037690"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 194, technique = 185, pressure = 221, physical = 212, intelligence = 251, agility = 203, freedom = 309 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Estratégia do vento[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]風の戦略[C]\\n風属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之战略[C]\\n所有风属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之戰略[C]\\n所有風屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037690"
+head = "_face/03_IE3/c03037690/c03037690.g4tx"
+hair = "#899B70"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

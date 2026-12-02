@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010490"  # Spike Clutcher
-moves = [
-  { move = 0x6C6C932B, level = 18 },                        # Megaton Head
-  { move = 0x0455B9CE, level = 24 },                        # Run Ball Run
-  { move = 0x41F3CDC2, level = 35 },                        # Scorching Tackle
-  { move = 0x7FE98F60, level = 39 },                        # Ganymede Ray
-]
+id = "spike_clutcher"  # Spike Clutcher
+
+[edit.moves]
+whs00910 = 18  # Megaton Head
+whs00250 = 24  # Run Ball Run
+who00070 = 35  # Scorching Tackle
+whs00700 = 39  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xC2E5C446  # FW/MF · wind
+id = "c01010490"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede voraz do ar[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]空の貪欲な渇望[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]空之贪婪渴望[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]空之貪婪渴望[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010490"
+head = "_face/01_IE1/c01010490/c01010490.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = "#9F7C74"
+skin = "#E7B06F"

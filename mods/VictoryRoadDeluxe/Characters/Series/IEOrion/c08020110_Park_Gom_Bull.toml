@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020110"  # Park Gom-bull
-moves = [
-  { move = 0xFA9607D4, level = 13 },                        # Burning Bulwark
-  { move = 0xFF5C8DAF, level = 20 },                        # Shot Stopper
-  { move = 0xC7F4C227, level = 30 },                        # Shot Trap
-  { move = 0x5B3151F0, level = 38 },                        # Nitro Slap
-]
+id = "park_gom_bull"  # Park Gom-bull
+
+[edit.moves]
+whk01590 = 13  # Burning Bulwark
+whk00840 = 20  # Shot Stopper
+whk00660 = 30  # Shot Trap
+whk00580 = 38  # Nitro Slap
 
 [[edit.cards]]
-id = 0xDECFB3A6  # GK/FW · fire
+id = "c08020110"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 192, technique = 166, pressure = 224, physical = 201, intelligence = 207, agility = 248, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]O goleiro que comanda[C]\\nPoder de [CPASSIVE01]bl
 description.ja = "[CPASSIVE01]指揮するキーパー[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]发号施令的门将[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]發號施令的門將[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020110"
+head = "_face/08_ORION/c08020110/c08020110.g4tx"
+hair = "#E7FBFA"
+face = "#DDA159"
+iris = "#8D6E5C"
+skin = "#DDA159"

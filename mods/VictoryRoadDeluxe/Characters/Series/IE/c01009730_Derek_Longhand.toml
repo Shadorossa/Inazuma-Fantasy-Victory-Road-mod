@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009730"  # Derek Longhand
-moves = [
-  { move = 0x332CCDC9, level = 19 },                        # Heel Kick
-  { move = 0x1D4E888F, level = 34 },                        # Condor Dive
-  { move = 0x3069B219, level = 46 },                        # Super Sumo Stomp
-  { move = 0x574008CD, level = 53 },                        # Kung Fu Fighting
-]
+id = "derek_longhand"  # Derek Longhand
+
+[edit.moves]
+whs00570 = 19  # Heel Kick
+whs00240 = 34  # Condor Dive
+whd00360 = 46  # Super Sumo Stomp
+whs00530 = 53  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0x7A24F4AF  # FW/DF · forest
+id = "c01009730"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 227, technique = 197, pressure = 224, physical = 188, intelligence = 207, agility = 211, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo fechado[C]\\nPoder de [CPASSIVE01]bloqueio 
 description.ja = "[CPASSIVE01]閉ざされた盾[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]封闭盾牌[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]封閉盾牌[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009730"
+head = "_face/01_IE1/c01009730/c01009730.g4tx"
+hair = "#B48571"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7AF6F"

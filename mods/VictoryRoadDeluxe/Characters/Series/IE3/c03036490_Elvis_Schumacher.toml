@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036490"  # Elvis Schumacher
-moves = [
-  { move = 0x5643C944, level = 7 },                         # Killer Slide
-  { move = 0x1F0836D6, level = 26 },                        # Comet Shot
-  { move = 0x7C6D5B0E, level = 36 },                        # Astro Break
-  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
-]
+id = "elvis_schumacher"  # Elvis Schumacher
+
+[edit.moves]
+whd00020 = 7  # Killer Slide
+whs00140 = 26  # Comet Shot
+whs00500 = 36  # Astro Break
+whd00190 = 40  # Divine Stamp
 
 [[edit.cards]]
-id = 0x0AD1D9D3  # MF/DF · wind
+id = "c03036490"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 243, technique = 235, pressure = 194, physical = 167, intelligence = 216, agility = 189, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo da brisa[C]\\nPor cada colega «Capitão�
 description.ja = "[CPASSIVE01]微風の計算[C]\\nピッチ上の「キャプテン」の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]微风之计算[C]\\n场上每有1名「队长」的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]微風之計算[C]\\n場上每有1名「隊長」的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036490"
+head = "_face/03_IE3/c03036490/c03036490.g4tx"
+hair = "#0171AA"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

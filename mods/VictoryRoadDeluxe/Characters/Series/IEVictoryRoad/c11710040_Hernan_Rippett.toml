@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710040"  # Hernan Rippett
-moves = [
-  { move = 0x1C8CE2B8, level = 13 },                        # God Knows
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "hernan_rippett"  # Hernan Rippett
+
+[edit.moves]
+whs00340 = 13  # God Knows
+who00750 = 20  # Frosticle
+who00220 = 30  # Dash Storm
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xA1ED22F1  # MF/FW · wind
+id = "c11710040"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Controle Compartilhado II[C]\\nControlo [CPASSIVE0
 description.ja = "[CPASSIVE01]分かち合うコントロールII[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享控球II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享控球II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710040"
+head = "_face/11_VICTORY/c11710040/c11710040.g4tx"
+hair = "#D6C7B4"
+face = "#FBB89D"
+iris = "#8C8CC2"
+skin = "#FBB69C"

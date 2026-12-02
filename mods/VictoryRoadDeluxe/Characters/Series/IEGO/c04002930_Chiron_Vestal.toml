@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002930"  # Chiron Vestal
-moves = [
-  { move = 0x9B916289, level = 13 },                        # Jurassic Jaws
-  { move = 0xBBE07677, level = 15 },                        # Sidewinder
-  { move = 0x5DA7EA06, level = 30 },                        # Boomerang Bluff
-  { move = 0x8D5B6847, level = 44 },                        # Odin Sword
-]
+id = "chiron_vestal"  # Chiron Vestal
+
+[edit.moves]
+whs01960 = 13  # Jurassic Jaws
+whs01650 = 15  # Sidewinder
+who00760 = 30  # Boomerang Bluff
+whs01070 = 44  # Odin Sword
 
 [[edit.cards]]
-id = 0xF5837103  # FW/MF · mountain
+id = "c04002930"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Centauro selvagem[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]荒ぶるケンタウロス[C]\\nピッチ上の[CPASSIVE01]新雲学園[C]の味方1人につき：キック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]狂野半人马[C]\\n场上每有1名[CPASSIVE01]新云[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]狂野半人馬[C]\\n場上每有1名[CPASSIVE01]新雲[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002930"
+head = "_face/04_GO1/c04002930/c04002930.g4tx"
+hair = "#436874"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9956B"

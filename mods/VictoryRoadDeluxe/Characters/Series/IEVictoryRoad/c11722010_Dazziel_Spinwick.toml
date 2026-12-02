@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722010"  # Dazziel Spinwick
-moves = [
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "dazziel_spinwick"  # Dazziel Spinwick
+
+[edit.moves]
+who00800 = 20  # Ball Lightning
+who01000 = 30  # Plasma Cut
+whs02320 = 38  # No Future
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x313364EF  # MF/FW · fire
+id = "c11722010"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Serviço com efeito[C]\\nAo fazer um sprint:\\npod
 description.ja = "[CPASSIVE01]回転サーブ[C]\\nダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]旋转发球[C]\\n冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]旋轉發球[C]\\n衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722010"
+head = "_face/11_VICTORY/c11722010/c11722010.g4tx"
+hair = "#AA8098"
+face = "#FECBB8"
+iris = "#6E685A"
+skin = "#FECBB8"

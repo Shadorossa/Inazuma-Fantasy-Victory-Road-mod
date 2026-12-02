@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008730"  # Kurt O'Graphy
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x1F0836D6, level = 19 },                        # Comet Shot
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-  { move = 0xB7300568, level = 34 },                        # Double Tornado
-]
+id = "kurt_o_graphy"  # Kurt O'Graphy
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whs00140 = 19  # Comet Shot
+who00320 = 28  # Bubble Gum
+whs00780 = 34  # Double Tornado
 
 [[edit.cards]]
-id = 0xC29893CA  # DF/MF · forest
+id = "c01008730"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chifrada sólida[C]\\nSe estiver a perder: físico
 description.ja = "[CPASSIVE01]堅固な角突き[C]\\nビハインド中：フィジカル[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]坚实顶角[C]\\n落后时：体格[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]堅實頂角[C]\\n落後時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008730"
+head = "_face/01_IE1/c01008730/c01008730.g4tx"
+hair = "#D1B223"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

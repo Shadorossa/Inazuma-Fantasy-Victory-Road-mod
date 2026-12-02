@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110010"  # Celina Lavelle
-moves = [
-  { move = 0xAC6D8A70, level = 13 },                        # Rainbow Arc
-  { move = 0x27D9B69F, level = 20 },                        # Prima Donna
-  { move = 0x54C4DCA3, level = 30 },                        # Butterfly Trance
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-]
+id = "celina_lavelle"  # Celina Lavelle
+
+[edit.moves]
+whs00490 = 13  # Rainbow Arc
+who00330 = 20  # Prima Donna
+whs00730 = 30  # Butterfly Trance
+whd00680 = 38  # The Mountain
 
 [[edit.cards]]
-id = 0x0AC335A9  # FW/DF · mountain
+id = "c11110010"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 238, technique = 209, pressure = 182, physical = 232, intelligence = 185, agility = 190, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cortina de seda[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]絹の幕[C]\\nピッチ上の[CPASSIVE01]銘蘭学院[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]丝绸帷幕[C]\\n场上每有1名[CPASSIVE01]铭兰学院[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]絲綢帷幕[C]\\n場上每有1名[CPASSIVE01]銘蘭學院[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110010"
+head = "_face/11_VICTORY/c11110010/c11110010.g4tx"
+hair = "#E69665"
+face = "#FEE0D6"
+iris = "#936F57"
+skin = "#FEE0D6"

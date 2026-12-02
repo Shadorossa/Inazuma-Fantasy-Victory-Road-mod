@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010780"  # Mark Brent
-moves = [
-  { move = 0x3C843987, level = 12 },                        # Flurry Dash
-  { move = 0x695A4A6F, level = 15 },                        # Magic
-  { move = 0x01DB04F5, level = 26 },                        # Defence Scan
-  { move = 0x07D16DA0, level = 50 },                        # Inazuma-1
-]
+id = "mark_brent"  # Mark Brent
+
+[edit.moves]
+who00020 = 12  # Flurry Dash
+who00240 = 15  # Magic
+whd00140 = 26  # Defence Scan
+whs00050 = 50  # Inazuma-1
 
 [[edit.cards]]
-id = 0xD9B84B5E  # MF/DF · wind
+id = "c01010780"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Intuição sutil[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]巧妙な直感[C]\\nピッチ上の同じシリーズの味方1人につき：\\n獲得テンション[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]微妙直觉[C]\\n场上每有1名同系列的队友：获得的气势[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]微妙直覺[C]\\n場上每有1名同系列的隊友：獲得的氣勢[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010780"
+head = "_face/01_IE1/c01010780/c01010780.g4tx"
+hair = "#CA6F28"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

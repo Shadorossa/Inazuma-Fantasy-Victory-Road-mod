@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009520"  # Aaron Peacy
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xF14FDC17, level = 24 },                        # Shot Pocket
-  { move = 0xA6D711A6, level = 35 },                        # Full Power Shield
-  { move = 0xC379BE95, level = 37 },                        # Counter Strike
-]
+id = "aaron_peacy"  # Aaron Peacy
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00040 = 24  # Shot Pocket
+whk00120 = 35  # Full Power Shield
+whk00060 = 37  # Counter Strike
 
 [[edit.cards]]
-id = 0x60BB1180  # GK/MF · mountain
+id = "c01009520"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca desperta da montanha[C]\\nPor cada colega de
 description.ja = "[CPASSIVE01]山の目覚めた柵[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]山之清醒栅栏[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]山之清醒柵欄[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009520"
+head = "_face/01_IE1/c01009520/c01009520.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

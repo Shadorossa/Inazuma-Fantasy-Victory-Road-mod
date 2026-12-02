@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002700"  # Ian Suffolk
-moves = [
-  { move = 0x37A1B17B, level = 1 },                         # Fire Rooster
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0xC66BD10D, level = 35 },                        # Zigzag Spark
-  { move = 0x64B40078, level = 67 },                        # The Phoenix
-]
+
+[edit.moves]
+whs00370 = 1  # Fire Rooster
+who00070 = 1  # Scorching Tackle
+who00080 = 35  # Zigzag Spark
+whs00410 = 67  # The Phoenix
 
 [[edit.cards]]
-id = 0x8608206D  # MF/FW · fire
+id = "c01002700"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 219, technique = 221, pressure = 216, physical = 208, intelligence = 232, agility = 211, freedom = 209 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Último quarto[C]\\nPor cada colega da sua saga em
 description.ja = "[CPASSIVE01]最終クォーター[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]最后一节[C]\\n场上每有1名同系列的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]最後一節[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002700"
+head = "_face/01_IE1/c01002700/c01002700.g4tx"
+hair = "#A69573"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

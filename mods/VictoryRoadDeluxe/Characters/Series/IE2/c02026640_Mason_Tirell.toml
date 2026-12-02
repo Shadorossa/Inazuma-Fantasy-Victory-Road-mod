@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026640"  # Mason Tirell
-moves = [
-  { move = 0xACAC21CE, level = 15 },                        # Fake Ball
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0xB5B7108F, level = 35 },                        # Shadow Stitch
-  { move = 0x105C91A7, level = 50 },                        # Slingshot
-]
+id = "mason_tirell"  # Mason Tirell
 VRFW.MoveGrades = [
   { Move = 0xACAC21CE, Grade = 1 },                         # Fake Ball
 ]
 
+[edit.moves]
+whd00080 = 15  # Fake Ball
+who00140 = 25  # Bewildered
+whd00090 = 35  # Shadow Stitch
+whs01290 = 50  # Slingshot
+
 [[edit.cards]]
-id = 0x27EC51F4  # DF/MF · fire
+id = "c02026640"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Inspiração a uma voz[C]\\nTécnica [CPASSIVE01]+
 description.ja = "[CPASSIVE01]声を揃えた閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]齐声的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]齊聲的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026640"
+head = "_face/02_IE2/c02026640/c02026640.g4tx"
+hair = "#E6CE00"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

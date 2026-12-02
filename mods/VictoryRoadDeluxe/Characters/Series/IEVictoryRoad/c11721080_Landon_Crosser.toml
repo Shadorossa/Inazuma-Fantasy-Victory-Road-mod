@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11721080"  # Landon Crosser
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0xB13A6C3D, level = 20 },                        # Zigzag Flame
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "landon_crosser"  # Landon Crosser
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whd00690 = 20  # Zigzag Flame
+whd00660 = 30  # Rolling Slide
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xF2447048  # DF/GK · fire
+id = "c11721080"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bloco a duas mãos[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]両手ブロック[C]\\n[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]双手拦网[C]\\n[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]雙手攔網[C]\\n[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11721080"
+head = "_face/11_VICTORY/c11721080/c11721080.g4tx"
+hair = "#9A363E"
+face = "#F1B787"
+iris = "#4F3538"
+skin = "#F1B787"

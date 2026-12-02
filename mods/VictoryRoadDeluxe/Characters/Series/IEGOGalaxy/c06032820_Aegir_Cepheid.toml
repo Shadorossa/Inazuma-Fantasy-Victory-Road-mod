@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032820"  # Aegir Cepheid
+id = "aegir_cepheid"  # Aegir Cepheid
 moves = [
-  { move = 0x88D5D57C, level = 2 },                         # Judgment Ray
-  { move = 0x900C8E0A, level = 23 },                        # Maestro's Call
-  { move = 0x0F4DC9B3, level = 39 },                        # Logicstical Sync
-  { move = 0x0E0A3F7A, level = 50 },                        # Spatial Portal
+  { move = "whd01360", level = 2 },                         # Judgment Ray
+  { move = "whd01270", level = 23 },                        # Maestro's Call
+  { move = "whd01390", level = 39 },                        # Logicstical Sync
+  { move = "whd00840", level = 50 },                        # Spatial Portal
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x752F8F55, level = 20 },                        # wsd000290
+  { move = "wsd000290", level = 20 },                        # wsd000290
 ]
 
 [[edit.cards]]
-id = 0x3D65418C  # DF/MF · wind
+id = "c06032820"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 192, technique = 192, pressure = 235, physical = 217, intelligence = 278, agility = 220, freedom = 225 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Portal espacial[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]スペースポータル[C]\\n[CPASSIVE01]イクサルフリート[C]の味方のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空间传送门[C]\\n[CPASSIVE01]伊库萨尔方舟[C]的队友拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空間傳送門[C]\\n[CPASSIVE01]伊庫薩爾方舟[C]的隊友攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032820"
+head = "_face/06_GO3/c06032820/c06032820.g4tx"
+hair = "#7DA2CC"
+face = "#E8E6E7"
+iris = "#B4AC4A"
+skin = "#E8E6E7"

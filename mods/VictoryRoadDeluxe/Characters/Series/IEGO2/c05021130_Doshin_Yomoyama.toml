@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021130"  # Doshin Yomoyama
-moves = [
-  { move = 0xAF150D21, level = 6 },                         # Swallow Counter
-  { move = 0x141046AB, level = 22 },                        # Overnight Fortress
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0xDD0BA694, level = 53 },                        # Okehazama Ravine
-]
+id = "doshin_yomoyama"  # Doshin Yomoyama
+
+[edit.moves]
+who01010 = 6  # Swallow Counter
+whd01080 = 22  # Overnight Fortress
+who00600 = 30  # Foul Offence 3
+whd01100 = 53  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x3592D781  # DF/MF · fire
+id = "c05021130"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo firme de vigia[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]見張りの確かな足取り[C]\\nピッチ上の[CPASSIVE01]白鹿組[C]の味方1人につき：プレッシャー[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳健巡守步[C]\\n场上每有1名[CPASSIVE01]白鹿组[C]的队友：压迫[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩健巡守步[C]\\n場上每有1名[CPASSIVE01]白鹿組[C]的隊友：壓迫[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021130"
+head = "_face/05_GO2/c05021130/c05021130.g4tx"
+hair = "#443A38"
+face = "#C9966B"
+iris = "#710111"
+skin = "#C9966B"

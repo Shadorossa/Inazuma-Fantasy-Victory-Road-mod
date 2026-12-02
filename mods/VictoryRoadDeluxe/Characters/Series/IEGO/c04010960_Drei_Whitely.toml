@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010960"  # Drei Whitely
-moves = [
-  { move = 0x39CB2F02, level = 10 },                        # Dragster
-  { move = 0x3C843987, level = 20 },                        # Flurry Dash
-  { move = 0x9349F1DA, level = 31 },                        # Zephyr Shot
-  { move = 0x2CFC3E63, level = 34 },                        # Dragon Crash
-]
+id = "drei_whitely"  # Drei Whitely
+
+[edit.moves]
+who00720 = 10  # Dragster
+who00020 = 20  # Flurry Dash
+whs01460 = 31  # Zephyr Shot
+whs00060 = 34  # Dragon Crash
 
 [[edit.cards]]
-id = 0x1F9D647D  # MF/FW · wind
+id = "c04010960"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010960"
+head = "_face/04_GO1/c04010960/c04010960.g4tx"
+hair = "#EAEAE9"
+face = "#F7E5CB"
+iris = "#85C6C6"
+skin = "#F7E5CB"

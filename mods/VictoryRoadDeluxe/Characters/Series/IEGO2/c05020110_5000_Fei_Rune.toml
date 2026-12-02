@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020110_5000"  # Fei Rune
-moves = [
-  { move = 0xA9A7000B, level = 7 },                         # Bouncing Bunny
-  { move = 0x19BA3BFC, level = 13 },                        # Dance on Air
-  { move = 0xB0F8060A, level = 40 },                        # Ozone Flayer
-  { move = 0x00AF8010, level = 52 },                        # Splitting Hares
-]
 celebrations = ["VictoryRoadDeluxe.cross_fei"]
 celebration_auto = "VictoryRoadDeluxe.cross_fei"
 
+[edit.moves]
+whs01940 = 7  # Bouncing Bunny
+who00810 = 13  # Dance on Air
+whd00790 = 40  # Ozone Flayer
+whs02190 = 52  # Splitting Hares
+
 [[edit.cards]]
-id = 0x8D27F71B  # FW/MF · forest
+id = "c05020110_5000"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 270, control = 243, technique = 219, pressure = 162, physical = 185, intelligence = 178, agility = 215, freedom = 317 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020110_5000"
+head = "_face/05_GO2/c05020110/c05020110.g4tx"
+hair = "#A5F3B9"
+face = "#FFE0B1"
+iris = "#0AC0A9"
+skin = "#FFE1B3"

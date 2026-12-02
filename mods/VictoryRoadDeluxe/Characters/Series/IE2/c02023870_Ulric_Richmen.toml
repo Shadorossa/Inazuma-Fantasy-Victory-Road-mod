@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023870"  # Ulric Richmen
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0x31ABD82E, level = 1 },                         # Circus Block
-  { move = 0x29B328E6, level = 29 },                        # Spectacle Crash
-  { move = 0x4E5B398C, level = 43 },                        # Acrobat Bomber
-]
+id = "ulric_richmen"  # Ulric Richmen
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd00260 = 1  # Circus Block
+whs00760 = 29  # Spectacle Crash
+whs00520 = 43  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x3181DF0F  # MF/FW · forest
+id = "c02023870"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 248, technique = 259, pressure = 178, physical = 201, intelligence = 224, agility = 182, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Carta marcada[C]\\nAo ganhar com uma supertécnica
 description.ja = "[CPASSIVE01]イカサマカード[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]做记号的牌[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]做記號的牌[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023870"
+head = "_face/02_IE2/c02023870/c02023870.g4tx"
+hair = "#302E2F"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

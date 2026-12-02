@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025920"  # Hank Cranker
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x568262FA, level = 38 },                        # Dark Tornado
-  { move = 0xB37CD264, level = 58 },                        # Am-Bush
-]
+id = "hank_cranker"  # Hank Cranker
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+who00070 = 25  # Scorching Tackle
+whs00430 = 38  # Dark Tornado
+whd00590 = 58  # Am-Bush
 
 [[edit.cards]]
-id = 0x685F1EA1  # FW/MF · mountain
+id = "c02025920"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 216, technique = 176, pressure = 239, physical = 201, intelligence = 203, agility = 220, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate de sílex[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]火打ち石のフィニッシュ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]燧石终结[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]燧石終結[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025920"
+head = "_face/02_IE2/c02025920/c02025920.g4tx"
+hair = "#834A91"
+face = "#ECB990"
+iris = "#FCCA01"
+skin = "#ECB990"

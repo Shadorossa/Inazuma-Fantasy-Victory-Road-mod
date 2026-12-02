@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004120"  # Matt Durer
-moves = [
-  { move = 0x822B79EA, level = 6 },                         # Somersault Stamp
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "matt_durer"  # Matt Durer
+
+[edit.moves]
+whk00810 = 6  # Somersault Stamp
+whk00790 = 30  # Crystal Barrier
+whk00740 = 35  # Anchors Aweigh
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xC7E04E26  # GK/DF · wind
+id = "c04004120"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 216, technique = 221, pressure = 292, physical = 182, intelligence = 290, agility = 190, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004120"
+head = "_face/04_GO1/c04004120/c04004120.g4tx"
+hair = "#264351"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

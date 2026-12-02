@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008460"  # Hale Quinn
-moves = [
-  { move = 0x4F58F805, level = 10 },                        # Coil Turn
-  { move = 0xAC6D8A70, level = 22 },                        # Rainbow Arc
-  { move = 0x427719AC, level = 36 },                        # Gale Dash
-  { move = 0xB4757AB8, level = 55 },                        # Divine Stamp
-]
+id = "hale_quinn"  # Hale Quinn
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+whs00490 = 22  # Rainbow Arc
+who00270 = 36  # Gale Dash
+whd00190 = 55  # Divine Stamp
 
 [[edit.cards]]
-id = 0xBDA9D9D6  # DF/MF · fire
+id = "c01008460"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira férrea[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]鉄の防壁[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]钢铁屏障[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鋼鐵屏障[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008460"
+head = "_face/01_IE1/c01008460/c01008460.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

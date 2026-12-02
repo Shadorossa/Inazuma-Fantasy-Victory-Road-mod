@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014050"  # Millie Cheer
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0x14D1ED15, level = 20 },                        # Jumping Jack
-  { move = 0x56FBAD3B, level = 33 },                        # Seal Matrix
-]
+id = "millie_cheer"  # Millie Cheer
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+who00760 = 15  # Boomerang Bluff
+whs01490 = 20  # Jumping Jack
+who00860 = 33  # Seal Matrix
 
 [[edit.cards]]
-id = 0xB4039B66  # MF/FW · mountain
+id = "c04014050"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rebote ágil[C]\\nQuando um adversário bloqueia u
 description.ja = "[CPASSIVE01]身軽なリバウンド[C]\\n相手のシュートブロック時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷反弹[C]\\n对手封堵射门时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷反彈[C]\\n對手封堵射門時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014050"
+head = "_face/04_GO1/c04014050/c04014050.g4tx"
+hair = "#67C684"
+face = "#F0CFB0"
+iris = "#96C859"
+skin = "#F0CFB0"

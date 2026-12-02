@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11806020"  # Murshid Amir
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0xAA67E325, level = 20 },                        # Desert Blast
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x414BA9BD, level = 38 },                        # Pincer Pinch
-]
+id = "murshid_amir"  # Murshid Amir
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+whd00580 = 20  # Desert Blast
+whd00340 = 30  # Volcano Cut
+whd00830 = 38  # Pincer Pinch
 
 [[edit.cards]]
-id = 0x1EEA41CE  # DF/MF · fire
+id = "c11806020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Adaga do vizir[C]\\nPoder das supertécnicas [CPAS
 description.ja = "[CPASSIVE01]大臣の短剣[C]\\n[CPASSIVE01]シャムシール[C]の味方全員の必殺技の威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]维齐尔之匕[C]\\n所有[CPASSIVE01]波斯弯刀[C]的队友的必杀技威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]維齊爾之匕[C]\\n所有[CPASSIVE01]波斯彎刀[C]的隊友的必殺技威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806020"
+head = "_face/11_VICTORY/c11806020/c11806020.g4tx"
+hair = "#4F392B"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

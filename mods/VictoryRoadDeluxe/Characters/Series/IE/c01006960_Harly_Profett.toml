@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006960"  # Harly Profett
-moves = [
-  { move = 0xDF70E04C, level = 7 },                         # Rodeo Clown
-  { move = 0x4F9953BB, level = 19 },                        # Baby Corodragon
-  { move = 0x261BDCA8, level = 30 },                        # Moonsault
-  { move = 0x2AF65736, level = 44 },                        # Bamboo Pattern
-]
+id = "harly_profett"  # Harly Profett
+
+[edit.moves]
+who00090 = 7  # Rodeo Clown
+whs00420 = 19  # Baby Corodragon
+who00230 = 30  # Moonsault
+whd00170 = 44  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x55AE3DB6  # MF/DF · forest
+id = "c01006960"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 246, technique = 250, pressure = 208, physical = 182, intelligence = 238, agility = 188, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Leitura ágil[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]敏捷な読み[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\nリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]敏捷读场[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：冷却时间[CPASSIVE01]-2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]敏捷讀場[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：冷卻時間[CPASSIVE01]-2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006960"
+head = "_face/01_IE1/c01006960/c01006960.g4tx"
+hair = "#AA9581"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807050"  # Lanny Tern
-moves = [
-  { move = 0x21127474, level = 13 },                        # Ultra Moon
-  { move = 0x53E9C2A3, level = 20 },                        # Capable Hands
-  { move = 0xE854ED56, level = 30 },                        # Warp Space
-  { move = 0xA01CD34D, level = 38 },                        # Temporal Wall
-]
+id = "lanny_tern"  # Lanny Tern
+
+[edit.moves]
+who00630 = 13  # Ultra Moon
+whk00880 = 20  # Capable Hands
+whk00050 = 30  # Warp Space
+whk00420 = 38  # Temporal Wall
 
 [[edit.cards]]
-id = 0xE917B06C  # GK/MF · wind
+id = "c11807050"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Lua da virada[C]\\nSe estiver a perder:\\ntécnica
 description.ja = "[CPASSIVE01]逆転の月[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转之月[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉之月[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807050"
+head = "_face/11_VICTORY/c11807050/c11807050.g4tx"
+hair = "#C13F38"
+face = "#EFDDD1"
+iris = "#3E3641"
+skin = "#EFDDD0"

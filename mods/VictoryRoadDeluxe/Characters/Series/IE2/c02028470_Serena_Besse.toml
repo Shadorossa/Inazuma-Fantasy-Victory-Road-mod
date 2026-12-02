@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028470"  # Serena Besse
-moves = [
-  { move = 0x695A4A6F, level = 10 },                        # Magic
-  { move = 0x6DD736DD, level = 27 },                        # Ribbon Shower
-  { move = 0x27D9B69F, level = 35 },                        # Prima Donna
-  { move = 0x2C3D95DD, level = 47 },                        # Sleeping Dust
-]
+id = "serena_besse"  # Serena Besse
+
+[edit.moves]
+who00240 = 10  # Magic
+who00440 = 27  # Ribbon Shower
+who00330 = 35  # Prima Donna
+whd00470 = 47  # Sleeping Dust
 
 [[edit.cards]]
-id = 0xEF9AA16A  # MF/DF · forest
+id = "c02028470"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bússola da clareira[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]空き地の羅針盤[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]林间空地罗盘[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]林間空地羅盤[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028470"
+head = "_face/02_IE2/c02028470/c02028470.g4tx"
+hair = "#778180"
+face = "#F1B67C"
+iris = "#92344C"
+skin = "#F1B67C"

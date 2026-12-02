@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11708010"  # Sophia Goston
-moves = [
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "sophia_goston"  # Sophia Goston
+
+[edit.moves]
+whs00090 = 13  # Phantom Shot
+who00690 = 20  # Big Ball Trick
+whs01200 = 30  # Pegasus Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x244ED7EB  # MF/FW · forest
+id = "c11708010"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sacrifício da Dama[C]\\nAo sofrer falta: poder de
 description.ja = "[CPASSIVE01]クイーンサクリファイス[C]\\nファウルを受けた時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]弃后[C]\\n被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]棄后[C]\\n被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708010"
+head = "_face/11_VICTORY/c11708010/c11708010.g4tx"
+hair = "#1A202F"
+face = "#FEE0D6"
+iris = "#000000"
+skin = "#FEE0D6"

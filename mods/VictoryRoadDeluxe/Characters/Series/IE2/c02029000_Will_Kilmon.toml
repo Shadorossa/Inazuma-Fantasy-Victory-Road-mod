@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029000"  # Will Kilmon
-moves = [
-  { move = 0x0F703132, level = 20 },                        # Black Magic
-  { move = 0x55C71D2A, level = 26 },                        # About Face
-  { move = 0x142DBE2A, level = 37 },                        # Foul Offence
-  { move = 0x4D1E465C, level = 45 },                        # Fake Bomber
-]
+id = "will_kilmon"  # Will Kilmon
+
+[edit.moves]
+who00100 = 20  # Black Magic
+whd00220 = 26  # About Face
+who00210 = 37  # Foul Offence
+whd00330 = 45  # Fake Bomber
 
 [[edit.cards]]
-id = 0x1F6EF814  # MF/DF · forest
+id = "c02029000"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 262, technique = 250, pressure = 169, physical = 162, intelligence = 197, agility = 157, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança incansável[C]\\nCusto de tensão [CPASS
 description.ja = "[CPASSIVE01]休まぬ節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029000"
+head = "_face/02_IE2/c02029000/c02029000.g4tx"
+hair = "#AFB3BD"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

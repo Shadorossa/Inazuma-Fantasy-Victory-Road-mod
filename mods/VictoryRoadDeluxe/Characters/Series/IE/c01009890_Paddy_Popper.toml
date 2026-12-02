@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009890"  # Paddy Popper
-moves = [
-  { move = 0xDEB28A7B, level = 16 },                        # Monkey Turn
-  { move = 0x53CD747F, level = 28 },                        # Tarzan Kick
-  { move = 0x13D845C9, level = 47 },                        # Samba Strike
-  { move = 0x68982058, level = 53 },                        # Armadillo Circus
-]
+id = "paddy_popper"  # Paddy Popper
+
+[edit.moves]
+who00190 = 16  # Monkey Turn
+whs00330 = 28  # Tarzan Kick
+whs01090 = 47  # Samba Strike
+who00340 = 53  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x8B975B18  # MF/FW · wind
+id = "c01009890"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 255, technique = 263, pressure = 161, physical = 170, intelligence = 211, agility = 166, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada equilibrada[C]\\nAo ganhar um duelo: cus
 description.ja = "[CPASSIVE01]均衡の暴走[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]均衡狂奔[C]\\n赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]均衡狂奔[C]\\n贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009890"
+head = "_face/01_IE1/c01009890/c01009890.g4tx"
+hair = "#386F48"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

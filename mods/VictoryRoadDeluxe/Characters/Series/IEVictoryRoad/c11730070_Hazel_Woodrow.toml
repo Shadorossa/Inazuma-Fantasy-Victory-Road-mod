@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730070"  # Hazel Woodrow
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0xBFCC20E7, level = 30 },                        # Wood Chopper
-  { move = 0xE647BCEE, level = 38 },                        # God Hand V
-]
+id = "hazel_woodrow"  # Hazel Woodrow
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+whk00110 = 20  # Toughness Block
+whk00130 = 30  # Wood Chopper
+whk00850 = 38  # God Hand V
 
 [[edit.cards]]
-id = 0xF0002252  # GK/DF · mountain
+id = "c11730070"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cadeado fechado[C]\\nSe estiver a ganhar:\\npoder 
 description.ja = "[CPASSIVE01]錠前をかけて[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]上锁[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]上鎖[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730070"
+head = "_face/11_VICTORY/c11730070/c11730070.g4tx"
+hair = "#505747"
+face = "#FEE0D6"
+iris = "#8C8CC2"
+skin = "#FEE0D6"

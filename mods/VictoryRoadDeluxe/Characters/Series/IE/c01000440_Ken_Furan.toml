@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000440"  # Ken Furan
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x67F17FA8, level = 30 },                        # Mega Quake
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "ken_furan"  # Ken Furan
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whd00150 = 20  # Ghost Pull
+whd00200 = 30  # Mega Quake
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x4A2B93BB  # DF/GK · mountain
+id = "c01000440"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 163, technique = 144, pressure = 285, physical = 288, intelligence = 263, agility = 248, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Monstro costurado[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]縫い合わせの怪物[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]缝合怪物[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]縫合怪物[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000440"
+head = "_face/01_IE1/c01000440/c01000440.g4tx"
+hair = "#3A3635"
+face = "#BB7338"
+iris = "#000000"
+skin = "#BD7338"

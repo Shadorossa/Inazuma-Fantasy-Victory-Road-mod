@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031070"  # Naowarat Rahman
-moves = [
-  { move = 0x660EED1E, level = 1 },                         # Low Scythe Slice
-  { move = 0x179492C5, level = 7 },                         # Center Scythe Slice
-  { move = 0xD6649385, level = 23 },                        # Tusk Force
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "naowarat_rahman"  # Naowarat Rahman
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+whd01280 = 7  # Center Scythe Slice
+whs02500 = 23  # Tusk Force
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x5CB44B9F  # MF/DF · mountain
+id = "c06031070"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 190, technique = 247, pressure = 217, physical = 203, intelligence = 184, agility = 238, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Presa de aço[C]\\nPoder de [CPASSIVE01]remate[C] 
 description.ja = "[CPASSIVE01]鋼の牙[C]\\n[CPASSIVE01]マッハタイガー[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]钢牙[C]\\n所有[CPASSIVE01]凶猛之虎[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]鋼牙[C]\\n所有[CPASSIVE01]兇猛之虎[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031070"
+head = "_face/06_GO3/c06031070/c06031070.g4tx"
+hair = "#46320D"
+face = "#E4A363"
+iris = "#434182"
+skin = "#E4A363"

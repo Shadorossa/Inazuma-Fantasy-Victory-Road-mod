@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036150"  # Golgi Tai
-moves = [
-  { move = 0xF626F557, level = 29 },                        # Electric Impedance
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0x1F7F73BA, level = 45 },                        # Bicycle Slash
-  { move = 0xCB79C825, level = 60 },                        # In-Line Stampede
-]
+id = "golgi_tai"  # Golgi Tai
+
+[edit.moves]
+whd01130 = 29  # Electric Impedance
+whd00680 = 38  # The Mountain
+whs02480 = 45  # Bicycle Slash
+who01050 = 60  # In-Line Stampede
 
 [[edit.cards]]
-id = 0xF2977B93  # DF/MF · mountain
+id = "c06036150"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036150"
+head = "_face/06_GO3/c06036150/c06036150.g4tx"
+hair = "#FBFFCD"
+face = "#F1B67C"
+iris = "#69DBC1"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022720"  # Steiyah
-moves = [
-  { move = 0x07704782, level = 11 },                        # Rejection
-  { move = 0x8C382852, level = 23 },                        # God Hand
-  { move = 0xED1BFBD3, level = 30 },                        # Fingers of Gaia
-  { move = 0xD471DE6C, level = 51 },                        # Snakebite
-]
+id = "steiyah"  # Steiyah
+
+[edit.moves]
+whk01130 = 11  # Rejection
+whk00010 = 23  # God Hand
+whk00750 = 30  # Fingers of Gaia
+whk00870 = 51  # Snakebite
 
 [[edit.cards]]
-id = 0x3AB1359C  # GK/MF · mountain
+id = "c05022720"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 223, technique = 158, pressure = 227, physical = 150, intelligence = 225, agility = 263, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último muro do goleiro[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]守護神の最後の壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]门将最后之墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]門將最後之牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022720"
+head = "_face/05_GO2/c05022720/c05022720.g4tx"
+hair = "#CFC39D"
+face = "#C9966B"
+iris = "#73C56E"
+skin = "#C9966B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036680"  # Steven Nevets
-moves = [
-  { move = 0x5643C944, level = 25 },                        # Killer Slide
-  { move = 0xDD365E15, level = 30 },                        # Mole Shuffle
-  { move = 0x4031A7F5, level = 45 },                        # Mole Fake
-  { move = 0x38094535, level = 53 },                        # Sub-Terfuge
-]
+id = "steven_nevets"  # Steven Nevets
+
+[edit.moves]
+whd00020 = 25  # Killer Slide
+who00390 = 30  # Mole Shuffle
+who00170 = 45  # Mole Fake
+who00620 = 53  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x104E3CFC  # DF/MF · fire
+id = "c03036680"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Liberdade de jogo do fogo[C]\\nAgilidade [CPASSIVE
 description.ja = "[CPASSIVE01]炎の自由なプレー[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之自由发挥[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之自由發揮[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036680"
+head = "_face/03_IE3/c03036680/c03036680.g4tx"
+hair = "#AF9D8F"
+face = "#FFE1B2"
+iris = "#767A83"
+skin = "#FFE1B2"

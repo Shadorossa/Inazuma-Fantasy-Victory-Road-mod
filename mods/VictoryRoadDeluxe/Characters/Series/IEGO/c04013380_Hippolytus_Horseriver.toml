@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013380"  # Hippolytus Horseriver
-moves = [
-  { move = 0xE4849E49, level = 12 },                        # Wild Dunk
-  { move = 0x822B79EA, level = 13 },                        # Somersault Stamp
-  { move = 0xDBA0E5E3, level = 24 },                        # Gigant Wall
-  { move = 0x35462500, level = 59 },                        # Crescent Cross
-]
+id = "hippolytus_horseriver"  # Hippolytus Horseriver
+
+[edit.moves]
+whk01180 = 12  # Wild Dunk
+whk00810 = 13  # Somersault Stamp
+whk00170 = 24  # Gigant Wall
+whk01110 = 59  # Crescent Cross
 
 [[edit.cards]]
-id = 0x9E3C63CB  # GK/MF · fire
+id = "c04013380"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 212, technique = 185, pressure = 198, physical = 228, intelligence = 188, agility = 225, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013380"
+head = "_face/04_GO1/c04013380/c04013380.g4tx"
+hair = "#5D7594"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

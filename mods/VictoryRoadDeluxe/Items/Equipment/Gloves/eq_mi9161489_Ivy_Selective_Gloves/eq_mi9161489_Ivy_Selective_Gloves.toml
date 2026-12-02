@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 00A86C17 あおばグローブ, GO/Chrono Stone/Galaxy
+id = "ivy_selective_gloves"
+base = "eq_mi0107001"
+category = "gloves"
+icon_key = "eq_mi9161489"
+icon_png = "eq_mi9161489_Ivy_Selective_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "G. Ultramegahiedra"
+name.en = "Ivy Selective gloves"
+name.fr = "Gants Ultraméga."
+name.de = "Ivy-Handschuhe"
+name.it = "Guanti Edera"
+name.pt = "Luvas do Instituto Aoba"
+name.ja = "あおばグローブ"
+name.zh_hans = "青叶手套"
+name.zh_hant = "青葉手套"
+description.es = "Los guantes del Ultramegahiedra hacen\nque parar tiros parezca fácil."
+description.en = "Ivy Selective's gloves make the art of\ngoalkeeping look easy."
+description.fr = "Le design des gants d'Ultramégatétra a\nété étudié sous toutes les coutures."
+description.de = "Mit echten Ivy-Handschuhen wächst jeder\nTorwart über sich hinaus!"
+description.it = "Guanti della squadra del Collegio Ultra-\nmegaedera, parare sarà una passeggiata."
+description.pt = "As luvas do Ivy Selective fazem com que\ndefender pareça fácil."
+description.ja = "青葉学院のグローブは\nゴールキーピングを簡単に見せる。"
+description.zh_hans = "青叶学院的手套，\n让守门看起来轻而易举。"
+description.zh_hant = "青葉學院的手套，\n讓守門看起來輕而易舉。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.2571
+physical = 0.2143
+intelligence = 0
+agility = 0.5286
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x61245112"
+[[add.embed.edit.entry]]  # as eq_mi0107001
+item = "VictoryRoadDeluxe.ivy_selective_gloves"
+costs = [{ currency = "tk_hr000001", count = 1 }, { currency = "tk_hr000003", count = 30 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0107001
+item = "VictoryRoadDeluxe.ivy_selective_gloves"
+price = 10
+currency = "tk_bb000001"

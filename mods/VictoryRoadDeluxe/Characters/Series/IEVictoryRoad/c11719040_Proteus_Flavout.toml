@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11719040"  # Proteus Flavout
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0x41AEB4DF, level = 20 },                        # Crystal Barrier
-  { move = 0xBB415C55, level = 30 },                        # Needle Hammer
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "proteus_flavout"  # Proteus Flavout
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whk00790 = 20  # Crystal Barrier
+whk00730 = 30  # Needle Hammer
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0xDCE56D7B  # GK/MF · wind
+id = "c11719040"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cristal de Proteína[C]\\nPoder dos remates que so
 description.ja = "[CPASSIVE01]プロテインクリスタル[C]\\n「野獣」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]蛋白晶体[C]\\n所受「野兽」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]蛋白晶體[C]\\n所受「野獸」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11719040"
+head = "_face/11_VICTORY/c11719040/c11719040.g4tx"
+hair = "#D4E7EB"
+face = "#FDC0A1"
+iris = "#B0A35F"
+skin = "#FDC0A1"

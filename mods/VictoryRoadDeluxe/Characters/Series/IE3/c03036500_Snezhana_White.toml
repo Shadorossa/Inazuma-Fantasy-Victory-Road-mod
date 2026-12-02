@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036500"  # Snezhana White
-moves = [
-  { move = 0x14D1ED15, level = 2 },                         # Jumping Jack
-  { move = 0x8B90AAAC, level = 26 },                        # Fortissimo
-  { move = 0xE0DF8DB5, level = 40 },                        # No Future
-  { move = 0xB04EE8D8, level = 41 },                        # Scream of Eden
-]
+id = "snezhana_white"  # Snezhana White
+
+[edit.moves]
+whs01490 = 2  # Jumping Jack
+whs01570 = 26  # Fortissimo
+whs02320 = 40  # No Future
+whs02640 = 41  # Scream of Eden
 
 [[edit.cards]]
-id = 0xDAD108AD  # FW/MF · fire
+id = "c03036500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 243, technique = 208, pressure = 186, physical = 174, intelligence = 186, agility = 192, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso final do fogo[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]炎の最後の推進[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之最后冲击[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之最後衝擊[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036500"
+head = "_face/03_IE3/c03036500/c03036500.g4tx"
+hair = "#523F6D"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

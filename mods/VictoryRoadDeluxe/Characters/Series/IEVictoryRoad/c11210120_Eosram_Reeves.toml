@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210120"  # Eosram Reeves
-moves = [
-  { move = 0xC9BAEA82, level = 13 },                        # Eye of the Storm
-  { move = 0x00AF8010, level = 20 },                        # Splitting Hares
-  { move = 0xF806D6C3, level = 30 },                        # Shell Burst
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-]
+
+[edit.moves]
+who00980 = 13  # Eye of the Storm
+whs02190 = 20  # Splitting Hares
+whs02230 = 30  # Shell Burst
+whd00900 = 30  # Mystic Mist
 
 [[edit.cards]]
-id = 0xA6B87EF3  # MF/DF · forest
+id = "c11210120"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 248, technique = 271, pressure = 197, physical = 203, intelligence = 244, agility = 181, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]重振旗鼓[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]重振旗鼓[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210120"
+head = "_face/11_VICTORY/c11210120/c11210120.g4tx"
+hair = "#6F7F7E"
+face = "#D9A78C"
+iris = "#78B3B7"
+skin = "#D9A78C"

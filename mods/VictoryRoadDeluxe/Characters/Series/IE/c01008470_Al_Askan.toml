@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008470"  # Al Askan
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0x65B7C1F1, level = 15 },                        # Sumo Stomp
-  { move = 0x68982058, level = 32 },                        # Armadillo Circus
-  { move = 0x132416F6, level = 51 },                        # Dog Run
-]
+id = "al_askan"  # Al Askan
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+whd00100 = 15  # Sumo Stomp
+who00340 = 32  # Armadillo Circus
+who00610 = 51  # Dog Run
 
 [[edit.cards]]
-id = 0xA4B2E897  # FW/MF · mountain
+id = "c01008470"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano audaz[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]果敢な欺き[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]果敢欺骗[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]果敢欺騙[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008470"
+head = "_face/01_IE1/c01008470/c01008470.g4tx"
+hair = "#6C9398"
+face = "#E7B070"
+iris = ""
+skin = "#E7B070"

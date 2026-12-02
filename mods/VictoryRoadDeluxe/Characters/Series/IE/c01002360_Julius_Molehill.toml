@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002360"  # Julius Molehill
-moves = [
-  { move = 0x06130797, level = 1 },                         # Rolling Kick
-  { move = 0x3C843987, level = 17 },                        # Flurry Dash
-  { move = 0xD8794890, level = 41 },                        # Kangaroo Kick
-  { move = 0x4890FB67, level = 53 },                        # Twin Boost
-]
+id = "julius_molehill"  # Julius Molehill
+
+[edit.moves]
+whs00150 = 1  # Rolling Kick
+who00020 = 17  # Flurry Dash
+who00490 = 41  # Kangaroo Kick
+whs00020 = 53  # Twin Boost
 
 [[edit.cards]]
-id = 0xD75B2F37  # DF/MF · wind
+id = "c01002360"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 234, technique = 254, pressure = 167, physical = 176, intelligence = 275, agility = 147, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Toupeira da margem[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]河畔のモグラ[C]\\nピッチ上の[CPASSIVE01]傘美野中[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]河畔鼹鼠[C]\\n场上每有1名[CPASSIVE01]伞美野中学[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]河畔鼴鼠[C]\\n場上每有1名[CPASSIVE01]傘美野中學[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002360"
+head = "_face/01_IE1/c01002360/c01002360.g4tx"
+hair = "#504030"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

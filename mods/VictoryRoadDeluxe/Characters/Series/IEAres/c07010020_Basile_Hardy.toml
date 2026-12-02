@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07010020"  # Basile Hardy
 birthday = { month = 7, day = 14 }
-moves = [
-  { move = 0xA897B3AE, level = 13 },                        # Fire Tornado A
-  { move = 0xBAD0C5D2, level = 20 },                        # Daruma Boomer
-  { move = 0xF5915315, level = 38 },                        # Flying Colours
-  { move = 0x427719AC, level = 38 },                        # Gale Dash
-]
+
+[edit.moves]
+whs02750 = 13  # Fire Tornado A
+whs02840 = 20  # Daruma Boomer
+whs02830 = 38  # Flying Colours
+who00270 = 38  # Gale Dash
 
 [[edit.cards]]
-id = 0x45C8806B  # FW/MF · fire
+id = "c07010020"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Boomer de fogo[C]\\nPor cada colega «Velocista» 
 description.ja = "[CPASSIVE01]ファイアブーマー[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰回旋[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰迴旋[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010020"
+head = "_face/07_ARES/c07010020/c07010020.g4tx"
+hair = "#45313A"
+face = "#E4A77B"
+iris = "#C28160"
+skin = "#E4A77B"

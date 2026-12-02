@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022730"  # Mhadoor
-moves = [
-  { move = 0x6C6C932B, level = 1 },                         # Megaton Head
-  { move = 0x7D6E9A87, level = 4 },                         # The Wall
-  { move = 0x5643C944, level = 11 },                        # Killer Slide
-  { move = 0x585098FC, level = 40 },                        # Slice and Dice
-]
+id = "mhadoor"  # Mhadoor
+
+[edit.moves]
+whs00910 = 1  # Megaton Head
+whd00010 = 4  # The Wall
+whd00020 = 11  # Killer Slide
+whd00820 = 40  # Slice and Dice
 
 [[edit.cards]]
-id = 0x23AA04DD  # DF/GK · mountain
+id = "c05022730"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 215, technique = 157, pressure = 240, physical = 201, intelligence = 302, agility = 217, freedom = 363 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Penhasco sereno[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]静かな巌[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]宁静巨岩[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]寧靜巨岩[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022730"
+head = "_face/05_GO2/c05022730/c05022730.g4tx"
+hair = "#EDDEA5"
+face = "#F5E4CA"
+iris = "#000000"
+skin = "#F5E4CA"

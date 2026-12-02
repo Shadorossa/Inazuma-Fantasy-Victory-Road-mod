@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029420"  # Gabriel Garcia
 moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x6BA49049, level = 21 },                        # Mystic Mist
-  { move = 0x2296A01A, level = 31 },                        # Southern Cross
-  { move = 0x2B8C597E, level = 41 },                        # Fugue Wave
+  { move = "whd00720", level = 1 },                         # Mystifying Mist
+  { move = "whd00900", level = 21 },                        # Mystic Mist
+  { move = "who00430", level = 31 },                        # Southern Cross
+  { move = "who00830", level = 41 },                        # Fugue Wave
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2C6739AC, level = 20 },                        # wkd00650
+  { move = "wkd00650", level = 20 },                        # wkd00650
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kirino"]
 celebration_auto = "VictoryRoadDeluxe.cross_kirino"
 
 [[edit.cards]]
-id = 0xEFF60CC4  # DF/MF · forest
+id = "c05029420"  # DF/MF · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 355 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Véu da selva[C]\\nPor cada colega «Místico» em
 description.ja = "[CPASSIVE01]密林のヴェール[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]丛林面纱[C]\\n场上每有1名「神秘」的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]叢林面紗[C]\\n場上每有1名「神秘」的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029420"
+head = "_face/05_GO2/c05029420/c05029420.g4tx"
+hair = "#8F5C5B"
+face = "#F8C89A"
+iris = "#61BFA4"
+skin = "#F8C89A"

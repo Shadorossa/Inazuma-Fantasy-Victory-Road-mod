@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030430"  # Jun-Ho Bae
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0x5643C944, level = 15 },                        # Killer Slide
-  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
-  { move = 0x457EB170, level = 41 },                        # Pyrokinetic
-]
+id = "jun_ho_bae"  # Jun-Ho Bae
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whd00020 = 15  # Killer Slide
+whd00720 = 30  # Mystifying Mist
+who00670 = 41  # Pyrokinetic
 
 [[edit.cards]]
-id = 0x876D4122  # DF/MF · mountain
+id = "c06030430"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Perna dura[C]\\nRemate [CPASSIVE01]+2%[C] para tod
 description.ja = "[CPASSIVE01]鋼の脚[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]铁腿[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鐵腿[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030430"
+head = "_face/06_GO3/c06030430/c06030430.g4tx"
+hair = "#D0CFB0"
+face = "#F6E5CB"
+iris = "#A40000"
+skin = "#F6E5CB"

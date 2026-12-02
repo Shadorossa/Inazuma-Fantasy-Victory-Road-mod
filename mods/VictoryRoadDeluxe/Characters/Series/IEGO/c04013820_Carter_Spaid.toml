@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013820"  # Carter Spaid
-moves = [
-  { move = 0x332CCDC9, level = 6 },                         # Heel Kick
-  { move = 0x65766A4F, level = 16 },                        # Meteor Blade
-  { move = 0x518BCA26, level = 43 },                        # Fire Tornado
-  { move = 0x3C843987, level = 55 },                        # Flurry Dash
-]
+id = "carter_spaid"  # Carter Spaid
+
+[edit.moves]
+whs00570 = 6  # Heel Kick
+whs00510 = 16  # Meteor Blade
+whs00030 = 43  # Fire Tornado
+who00020 = 55  # Flurry Dash
 
 [[edit.cards]]
-id = 0x688664A0  # FW/MF · fire
+id = "c04013820"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 251, technique = 219, pressure = 189, physical = 149, intelligence = 198, agility = 185, freedom = 213 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Especialista em Tornado de Fogo[C]\\nPoder das sup
 description.ja = "[CPASSIVE01]ファイアトルネードのスペシャリスト[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰龙卷风之专家[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰龍捲風之專家[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013820"
+head = "_face/04_GO1/c04013820/c04013820.g4tx"
+hair = "#F6EBD8"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

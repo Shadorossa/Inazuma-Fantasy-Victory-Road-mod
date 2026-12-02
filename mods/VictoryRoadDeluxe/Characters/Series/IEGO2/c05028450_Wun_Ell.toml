@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028450"  # Wun Ell
 moves = [
-  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
-  { move = 0xE35B59DB, level = 23 },                        # Twin Sun Smash
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xC41097D5, level = 56 },                        # Acrobotics
+  { move = "who01050", level = 12 },                        # In-Line Stampede
+  { move = "whs02120", level = 23 },                        # Twin Sun Smash
+  { move = "whd00430", level = 38 },                        # Body Shield
+  { move = "whd01110", level = 56 },                        # Acrobotics
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 43 },                        # wks00720
+  { move = "wks00720", level = 43 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x180BFD66  # MF/DF · forest
+id = "c05028450"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Reflexo que defende[C]\\nNo seu meio-campo: press�
 description.ja = "[CPASSIVE01]守りの反射[C]\\n自陣：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守反射[C]\\n在己方半场：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守反射[C]\\n在己方半場：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028450"
+head = "_face/05_GO2/c05028450/c05028450.g4tx"
+hair = "#9BB463"
+face = "#F6E5CB"
+iris = ""
+skin = "#F6E5CB"

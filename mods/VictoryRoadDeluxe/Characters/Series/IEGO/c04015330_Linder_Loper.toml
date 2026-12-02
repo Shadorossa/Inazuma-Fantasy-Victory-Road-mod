@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015330"  # Linder Loper
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x4E22F64D, level = 34 },                        # Transporter Device
-  { move = 0x04941270, level = 54 },                        # Vac Attack
-  { move = 0xA2BF7076, level = 60 },                        # Side Swipe
-]
+id = "linder_loper"  # Linder Loper
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00970 = 34  # Transporter Device
+whd00640 = 54  # Vac Attack
+whd00880 = 60  # Side Swipe
 
 [[edit.cards]]
-id = 0x58A3E5DC  # DF/MF · forest
+id = "c04015330"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa do beco[C]\\nQuando um colega «Ilusionista
 description.ja = "[CPASSIVE01]路地裏の霧[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]小巷之雾[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]小巷之霧[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015330"
+head = "_face/04_GO1/c04015330/c04015330.g4tx"
+hair = "#59848B"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

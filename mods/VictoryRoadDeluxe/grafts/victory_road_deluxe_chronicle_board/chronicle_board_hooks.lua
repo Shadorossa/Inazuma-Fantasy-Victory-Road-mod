@@ -52,7 +52,9 @@ function B.open_won_routes()
       break
     end
     local okE, kind = GetTownMapResourceEvent(i, 1, false, false)
-    if okE and kind == B.NORMAL and funcLuaCommand(B.CMD.GET_CLEAR, slot, B.CHRONICLE) then
+    -- a route node whose After is not won keeps every row locked (VRFW route_nodes: it opens with its After)
+    local held = VRFW.route_nodes ~= nil and VRFW.route_nodes.held(slot)
+    if okE and kind == B.NORMAL and not held and funcLuaCommand(B.CMD.GET_CLEAR, slot, B.CHRONICLE) then
       if funcLuaCommand(B.CMD.GET_CLEAR, slot, B.ROUTE_OPEN) then
         B.open_battle_rows(slot)
       else

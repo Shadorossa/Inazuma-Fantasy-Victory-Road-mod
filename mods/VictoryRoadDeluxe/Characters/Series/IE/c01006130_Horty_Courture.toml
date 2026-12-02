@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006130"  # Horty Courture
-moves = [
-  { move = 0x5643C944, level = 7 },                         # Killer Slide
-  { move = 0x74B5C85D, level = 34 },                        # Security Shot
-  { move = 0x0710C61E, level = 40 },                        # Perimeter Zone
-  { move = 0x132416F6, level = 54 },                        # Dog Run
-]
+id = "horty_courture"  # Horty Courture
+
+[edit.moves]
+whd00020 = 7  # Killer Slide
+whs00800 = 34  # Security Shot
+whd00440 = 40  # Perimeter Zone
+who00610 = 54  # Dog Run
 
 [[edit.cards]]
-id = 0x26CA984B  # FW/MF · forest
+id = "c01006130"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 277, technique = 223, pressure = 200, physical = 176, intelligence = 188, agility = 182, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Galope letal[C]\\nCom um colega da sua própria eq
 description.ja = "[CPASSIVE01]致命的な疾駆[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命飞驰[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命飛馳[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006130"
+head = "_face/01_IE1/c01006130/c01006130.g4tx"
+hair = "#CBE7D9"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

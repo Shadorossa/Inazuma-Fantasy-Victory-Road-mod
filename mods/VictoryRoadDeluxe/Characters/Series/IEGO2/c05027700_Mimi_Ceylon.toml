@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027700"  # Mimi Ceylon
-moves = [
-  { move = 0x8C382852, level = 12 },                        # God Hand
-  { move = 0xC13F00CC, level = 36 },                        # Flower Power
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-  { move = 0xF2CB0879, level = 54 },                        # Mugen the Hand
-]
+id = "mimi_ceylon"  # Mimi Ceylon
+
+[edit.moves]
+whk00010 = 12  # God Hand
+whk00360 = 36  # Flower Power
+whk01090 = 38  # Double God Hand
+whk00240 = 54  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x3F59A72C  # GK/MF · mountain
+id = "c05027700"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 131, control = 220, technique = 112, pressure = 258, physical = 225, intelligence = 254, agility = 265, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pacto de equipe[C]\\nQuando um colega da sua próp
 description.ja = "[CPASSIVE01]チームの盟約[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]团队盟约[C]\\n同队的队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]團隊盟約[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027700"
+head = "_face/05_GO2/c05027700/c05027700.g4tx"
+hair = "#726F5E"
+face = "#F0CFB0"
+iris = "#8A8424"
+skin = "#F0CFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027440"  # Horace Shlock
-moves = [
-  { move = 0xAB6422AC, level = 20 },                        # Phantom Shot
-  { move = 0x568262FA, level = 32 },                        # Dark Tornado
-  { move = 0xC7A9BB3A, level = 45 },                        # Whirlwind Cut
-  { move = 0x1162A8AF, level = 45 },                        # Bewilder Blast
-]
+id = "horace_shlock"  # Horace Shlock
+
+[edit.moves]
+whs00090 = 20  # Phantom Shot
+whs00430 = 32  # Dark Tornado
+who00180 = 45  # Whirlwind Cut
+who00510 = 45  # Bewilder Blast
 
 [[edit.cards]]
-id = 0x9CD4E2FF  # FW/MF · fire
+id = "c02027440"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 267, technique = 248, pressure = 178, physical = 181, intelligence = 203, agility = 186, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração da bancada[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]スタンドの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027440"
+head = "_face/02_IE2/c02027440/c02027440.g4tx"
+hair = "#797458"
+face = "#FABC71"
+iris = "#6B2E28"
+skin = "#FABC71"

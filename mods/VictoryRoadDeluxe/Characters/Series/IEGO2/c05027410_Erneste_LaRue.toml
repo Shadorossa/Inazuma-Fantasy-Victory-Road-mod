@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027410"  # Erneste LaRue
-moves = [
-  { move = 0xF14FDC17, level = 8 },                         # Shot Pocket
-  { move = 0xE6C22010, level = 26 },                        # Claw de Force
-  { move = 0x1FA91CF4, level = 53 },                        # Negative Feedback
-  { move = 0x9AF2229C, level = 63 },                        # Gravity Point
-]
+id = "erneste_larue"  # Erneste LaRue
+
+[edit.moves]
+whk00040 = 8  # Shot Pocket
+whk01280 = 26  # Claw de Force
+whk01020 = 53  # Negative Feedback
+whk00900 = 63  # Gravity Point
 
 [[edit.cards]]
-id = 0x24042834  # GK/MF · wind
+id = "c05027410"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 225, technique = 211, pressure = 212, physical = 223, intelligence = 236, agility = 284, freedom = 234 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Posição-chave do vento[C]\\nNo seu meio-campo: p
 description.ja = "[CPASSIVE01]風の要所[C]\\n自陣：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]风之关键位置[C]\\n在己方半场：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]風之關鍵位置[C]\\n在己方半場：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027410"
+head = "_face/05_GO2/c05027410/c05027410.g4tx"
+hair = "#EEE7DF"
+face = "#F0CFB0"
+iris = "#4389CA"
+skin = "#EFCFB0"

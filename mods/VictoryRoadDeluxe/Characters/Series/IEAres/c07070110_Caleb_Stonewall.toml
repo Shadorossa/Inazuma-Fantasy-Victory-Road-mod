@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070110"  # Caleb Stonewall
 birthday = { month = 2, day = 8 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x3BF45E9A, level = 20 },                        # Triple Boost
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0x7DAF3139, level = 38 },                        # Emperor Penguin No. 2
-]
 VRFW.MoveGrades = [
   { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
 ]
 celebrations = ["VictoryRoadDeluxe.cross_fudou"]
 celebration_auto = "VictoryRoadDeluxe.cross_fudou"
 
+[edit.moves]
+whd00020 = 13  # Killer Slide
+whs00870 = 20  # Triple Boost
+who00210 = 30  # Foul Offence
+whs00400 = 38  # Emperor Penguin No. 2
+
 [[edit.cards]]
-id = 0xE0674C3F  # MF/FW · fire
+id = "c07070110"  # MF/FW · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, freedom = 293 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Parede de fogo[C]\\nAo sofrer falta: poder de [CPA
 description.ja = "[CPASSIVE01]炎の壁[C]\\nファウルを受けた時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]（20秒間）"
 description.zh_hans = "[CPASSIVE01]火墙[C]\\n被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]（持续20秒）"
 description.zh_hant = "[CPASSIVE01]火牆[C]\\n被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]（持續20秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070110"
+head = "_face/03_IE3/c03030050/c03030050.g4tx"
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060090"  # Jonathan Seller
-moves = [
-  { move = 0x520F1E48, level = 13 },                        # Psycho Shot
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0x518BCA26, level = 38 },                        # Fire Tornado
-  { move = 0xB60E3C60, level = 38 },                        # Plasma Cut
-]
+
+[edit.moves]
+whs00230 = 13  # Psycho Shot
+who00130 = 30  # Attack Scan
+whs00030 = 38  # Fire Tornado
+who01000 = 38  # Plasma Cut
 
 [[edit.cards]]
-id = 0x141C85B0  # FW/MF · wind
+id = "c07060090"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 250, technique = 213, pressure = 174, physical = 208, intelligence = 176, agility = 178, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mandíbula dupla[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]ダブルジョー[C]\\nピッチ上の[CPASSIVE01]御影専農中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双颚[C]\\n场上每有1名[CPASSIVE01]御影专农[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙顎[C]\\n場上每有1名[CPASSIVE01]御影專農[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060090"
+head = "_face/07_ARES/c07060090/c07060090.g4tx"
+hair = "#DCCCBD"
+face = "#FDC7A1"
+iris = "#2C3638"
+skin = "#FDC7A1"

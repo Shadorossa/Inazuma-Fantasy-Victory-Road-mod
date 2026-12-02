@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004920"  # Kevin Doors
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xBE0E4AD0, level = 15 },                        # Fireball Knuckle
-  { move = 0x8FBCFC3C, level = 23 },                        # Blazing Knuckle
-  { move = 0xBA833662, level = 74 },                        # Million Hands
-]
+id = "kevin_doors"  # Kevin Doors
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00030 = 15  # Fireball Knuckle
+whk00210 = 23  # Blazing Knuckle
+whk00630 = 74  # Million Hands
 
 [[edit.cards]]
-id = 0x9BCB3039  # GK/DF · wind
+id = "c01004920"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Virada rebelde[C]\\nSe estiver a perder:\\ntécnic
 description.ja = "[CPASSIVE01]反逆の逆転[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]叛逆逆转[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]叛逆逆轉[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004920"
+head = "_face/01_IE1/c01004920/c01004920.g4tx"
+hair = "#779345"
+face = "#C1975D"
+iris = ""
+skin = "#C29660"

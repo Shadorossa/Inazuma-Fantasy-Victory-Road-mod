@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026720"  # Harry Keenan
-moves = [
-  { move = 0xAB6422AC, level = 16 },                        # Phantom Shot
-  { move = 0xACAC21CE, level = 24 },                        # Fake Ball
-  { move = 0x568262FA, level = 30 },                        # Dark Tornado
-  { move = 0xB1FBC783, level = 42 },                        # Reflect Buster
-]
+id = "harry_keenan"  # Harry Keenan
+
+[edit.moves]
+whs00090 = 16  # Phantom Shot
+whd00080 = 24  # Fake Ball
+whs00430 = 30  # Dark Tornado
+whs00280 = 42  # Reflect Buster
 
 [[edit.cards]]
-id = 0x70749C45  # FW/MF · fire
+id = "c02026720"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chicotada de faúlha[C]\\nQuando um colega «Ilusi
 description.ja = "[CPASSIVE01]火の粉の鞭打ち[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]余烬鞭击[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]餘燼鞭擊[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026720"
+head = "_face/02_IE2/c02026720/c02026720.g4tx"
+hair = "#A23E38"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

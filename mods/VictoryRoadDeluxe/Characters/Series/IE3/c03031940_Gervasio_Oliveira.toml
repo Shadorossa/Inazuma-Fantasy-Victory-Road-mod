@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031940"  # Gervasio Oliveira
-moves = [
-  { move = 0x1A868BED, level = 1 },                         # Clone Defence
-  { move = 0xB633C4E1, level = 1 },                         # Photon Crash
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-  { move = 0xB4757AB8, level = 53 },                        # Divine Stamp
-]
+id = "gervasio_oliveira"  # Gervasio Oliveira
+
+[edit.moves]
+whd00250 = 1  # Clone Defence
+whd00290 = 1  # Photon Crash
+whd00660 = 38  # Rolling Slide
+whd00190 = 53  # Divine Stamp
 
 [[edit.cards]]
-id = 0x2A700C74  # DF/MF · fire
+id = "c03031940"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 203, technique = 221, pressure = 230, physical = 180, intelligence = 300, agility = 196, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sol do Rio[C]\\nPoder de [CPASSIVE01]bloqueio[C] [
 description.ja = "[CPASSIVE01]リオの太陽[C]\\n火属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]里约之阳[C]\\n所有火属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]里約之陽[C]\\n所有火屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031940"
+head = "_face/03_IE3/c03031940/c03031940.g4tx"
+hair = "#7D3838"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

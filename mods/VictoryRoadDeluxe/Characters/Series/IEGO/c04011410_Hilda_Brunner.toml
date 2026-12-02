@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011410"  # Hilda Brunner
-moves = [
-  { move = 0xB3CA3CB6, level = 23 },                        # Parkour Power
-  { move = 0x9349F1DA, level = 26 },                        # Zephyr Shot
-  { move = 0x8D5B6847, level = 55 },                        # Odin Sword
-  { move = 0x05124F07, level = 64 },                        # Fission and Fusion
-]
+id = "hilda_brunner"  # Hilda Brunner
+
+[edit.moves]
+whs02440 = 23  # Parkour Power
+whs01460 = 26  # Zephyr Shot
+whs01070 = 55  # Odin Sword
+whs01980 = 64  # Fission and Fusion
 
 [[edit.cards]]
-id = 0xE0B8068C  # FW/MF · forest
+id = "c04011410"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 216, technique = 204, pressure = 224, physical = 215, intelligence = 201, agility = 155, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega avançado da 
 description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011410"
+head = "_face/04_GO1/c04011410/c04011410.g4tx"
+hair = "#5A5C73"
+face = "#F6E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

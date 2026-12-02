@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000480"  # Bayonet Gunne
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0xB0BC314A, level = 4 },                         # Spin Meister
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x5643C944, level = 31 },                        # Killer Slide
-]
+id = "bayonet_gunne"  # Bayonet Gunne
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01950 = 4  # Spin Meister
+who00670 = 22  # Pyrokinetic
+whd00020 = 31  # Killer Slide
 
 [[edit.cards]]
-id = 0xB4A6F310  # MF/DF · wind
+id = "c04000480"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baioneta calada[C]\\nNo seu meio-campo: poder de [
 description.ja = "[CPASSIVE01]着剣[C]\\n自陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]上刺刀[C]\\n在己方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]上刺刀[C]\\n在己方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000480"
+head = "_face/04_GO1/c04000480/c04000480.g4tx"
+hair = "#F8DFC3"
+face = "#F1B67B"
+iris = "#325455"
+skin = "#F1B67A"

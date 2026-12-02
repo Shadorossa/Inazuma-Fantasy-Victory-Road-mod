@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015070"  # Eins Whitely
-moves = [
-  { move = 0x822B79EA, level = 13 },                        # Somersault Stamp
-  { move = 0xB01D1B68, level = 35 },                        # Power Spike
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x41AEB4DF, level = 44 },                        # Crystal Barrier
-]
+id = "eins_whitely"  # Eins Whitely
+
+[edit.moves]
+whk00810 = 13  # Somersault Stamp
+whk00830 = 35  # Power Spike
+whk00890 = 38  # Bridge to Nowhere
+whk00790 = 44  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x3E899E81  # GK/DF · wind
+id = "c04015070"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 212, technique = 192, pressure = 211, physical = 225, intelligence = 200, agility = 224, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015070"
+head = "_face/04_GO1/c04015070/c04015070.g4tx"
+hair = "#EAEAE9"
+face = "#F7E5CB"
+iris = "#85C6C6"
+skin = "#F7E5CB"

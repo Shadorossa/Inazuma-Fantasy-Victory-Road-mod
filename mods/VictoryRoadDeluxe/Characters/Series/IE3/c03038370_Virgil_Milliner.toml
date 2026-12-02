@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038370"  # Virgil Milliner
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0xD8794890, level = 26 },                        # Kangaroo Kick
-  { move = 0x121A2FFE, level = 30 },                        # Mirage Shot
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-]
+id = "virgil_milliner"  # Virgil Milliner
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+who00490 = 26  # Kangaroo Kick
+whs01190 = 30  # Mirage Shot
+whd00330 = 30  # Fake Bomber
 
 [[edit.cards]]
-id = 0x71C295EB  # MF/DF · fire
+id = "c03038370"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 317, control = 238, technique = 190, pressure = 140, physical = 192, intelligence = 163, agility = 186, freedom = 417 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Cálculo do fogo[C]\\nQuando um colega de Fogo gan
 description.ja = "[CPASSIVE01]炎の計算[C]\\n火属性の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之计算[C]\\n火属性的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火焰之計算[C]\\n火屬性的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038370"
+head = "_face/03_IE3/c03038370/c03038370.g4tx"
+hair = "#63486E"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

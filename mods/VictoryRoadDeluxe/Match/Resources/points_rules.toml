@@ -1,5 +1,7 @@
 type = "VRFW.Character.ExtraSlot"
-# The Spirit plate's questions to the keshin and totem pools (Scripts/spirit_pools.lua writes the tables; docs/framework/extra-slot.md §7.4).
+# The Spirit / Mix plate's questions to the keshin and totem pools (Scripts/spirit_pools.lua writes their tables) and to
+# the PE (Energy/Scripts/stamina_points.lua); docs/framework/extra-slot.md §7.4. A start these rules cover passes the
+# plate, the engine's cost check and its pay without the hyper gauge (§9).
 schema = 1
 
 [[edit]]
@@ -11,6 +13,9 @@ start_gate_applies = [[
     { table = "VictoryRoadDeluxe.PointsTeam", key = ["team"], field = "cost", is = "set" },
     { table = "VictoryRoadDeluxe.PointsAura", key = ["skill"], field = "pool", is = "set" },
 ]]
+# with the PE row on, a miximax and a change mode start at any hyper gauge on either team (Energy/Scripts/lib/stamina/
+# free_start.lua writes the table from [config.stamina] free_start_aura_types; PE off: no rows, the hyper gauge pays)
+start_free = [[{ table = "VictoryRoadDeluxe.StaminaAura", key = ["skill"], field = "free_start", is = "set" }]]
 # an empty pool refuses its aura for the rest of the match
 start_refused = [[{ table = "VictoryRoadDeluxe.PointsPair", key = ["hdl", "skill"], field = "empty", is = "set" }]]
 # a spirit's own move whose pool cannot pay it, and a group keshin's move a member cannot pay

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700590"  # Kohara Staley
-moves = [
-  { move = 0x39CB2F02, level = 13 },                        # Dragster
-  { move = 0xE8F5C774, level = 20 },                        # Megalodon
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "kohara_staley"  # Kohara Staley
+
+[edit.moves]
+who00720 = 13  # Dragster
+whs01130 = 20  # Megalodon
+who01060 = 30  # Easy Breezy Kid
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x2FE8B7E7  # FW/MF · wind
+id = "c11700590"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Megalodon das Ondas[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]波のメガロドン[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]浪涛巨齿鲨[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]浪濤巨齒鯊[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700590"
+head = "_face/11_VICTORY/c11700590/c11700590.g4tx"
+hair = "#786753"
+face = "#FECBB8"
+iris = "#5E2655"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037720"  # Yasser Rightaway
-moves = [
-  { move = 0xA553C5C8, level = 19 },                        # Clone Block
-  { move = 0x5B3151F0, level = 33 },                        # Nitro Slap
-  { move = 0xBFCC20E7, level = 37 },                        # Wood Chopper
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "yasser_rightaway"  # Yasser Rightaway
+
+[edit.moves]
+whk00320 = 19  # Clone Block
+whk00580 = 33  # Nitro Slap
+whk00130 = 37  # Wood Chopper
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0x53DFD924  # GK/DF · wind
+id = "c03037720"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado do ar[C]\\nQuando um colega «Fera» tem a
 description.ja = "[CPASSIVE01]大気の封鎖[C]\\n「野獣」の味方がボール保持中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]大气之封锁[C]\\n「野兽」的队友持球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]大氣之封鎖[C]\\n「野獸」的隊友持球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037720"
+head = "_face/03_IE3/c03037720/c03037720.g4tx"
+hair = "#2C7B7E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150080"  # Iskandar Tarusian
-moves = [
-  { move = 0xDBA0E5E3, level = 13 },                        # Gigant Wall
-  { move = 0x96A7CD7D, level = 20 },                        # Tsunami Wall
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0xD471DE6C, level = 30 },                        # Snakebite
-]
+id = "iskandar_tarusian"  # Iskandar Tarusian
+
+[edit.moves]
+whk00170 = 13  # Gigant Wall
+whk00200 = 20  # Tsunami Wall
+whk00740 = 30  # Anchors Aweigh
+whk00870 = 30  # Snakebite
 
 [[edit.cards]]
-id = 0x2E812820  # GK/DF · mountain
+id = "c11150080"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ritmo de oficina[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]工房のリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]工坊节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]工坊節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150080"
+head = "_face/11_VICTORY/c11150080/c11150080.g4tx"
+hair = "#D0BAAD"
+face = "#B3705D"
+iris = "#D69537"
+skin = "#B3705D"

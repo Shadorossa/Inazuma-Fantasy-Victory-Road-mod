@@ -1,0 +1,40 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_16"  # sheet number 16, head c07180020
+template = "stan_proud"
+row = "c07180020"
+voice = "none"
+
+[add.base_row]
+name_text = "VictoryRoadDeluxe.chara_face_16"
+short_name_text = "VictoryRoadDeluxe.chara_face_16_short"
+upper_name_text = "VictoryRoadDeluxe.chara_face_16_upper"
+model = 0xB357598C
+description_text = 0
+
+[[add.cards]]
+id = "unused_faces_face_16_card"
+from = "c05023690"
+rank = 3
+element = "mountain"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c07180020"  # face_16
+head = "_face/07_ARES/c07180020/c07180020.g4tx"
+hair = "#392A25"
+face = "#A3765F"
+iris = "#8B0015"
+skin = "#A3765F"
+zones = { face = "c07180020_face.png" }

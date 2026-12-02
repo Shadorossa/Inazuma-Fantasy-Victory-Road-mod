@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027430"  # Clay Turnor
-moves = [
-  { move = 0xE854ED56, level = 14 },                        # Warp Space
-  { move = 0x8FBCFC3C, level = 41 },                        # Blazing Knuckle
-  { move = 0x47657634, level = 53 },                        # Flame Breath
-  { move = 0x31CB59B2, level = 66 },                        # God Hand
-]
+id = "clay_turnor"  # Clay Turnor
+
+[edit.moves]
+whk00050 = 14  # Warp Space
+whk00210 = 41  # Blazing Knuckle
+whk00290 = 53  # Flame Breath
+whk01710 = 66  # God Hand
 
 [[edit.cards]]
-id = 0xD3957438  # GK/MF · fire
+id = "c02027430"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Último recurso do lume[C]\\nPor cada colega de Fo
 description.ja = "[CPASSIVE01]炉火の最後の手段[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]炉火的最后手段[C]\\n场上每有1名火属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]爐火的最後手段[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027430"
+head = "_face/02_IE2/c02027430/c02027430.g4tx"
+hair = "#CDA812"
+face = "#F1B67B"
+iris = "#5B8A7F"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110110"  # Clorinda Luzzago
-moves = [
-  { move = 0x4D7EC7C0, level = 13 },                        # Maw-Ment of Truth
-  { move = 0xF08DB620, level = 20 },                        # Whirlwind
-  { move = 0xC5B27C7E, level = 30 },                        # Storm Rider
-  { move = 0xA3980723, level = 38 },                        # Colosseum Guard
-]
+id = "clorinda_luzzago"  # Clorinda Luzzago
+
+[edit.moves]
+whk01640 = 13  # Maw-Ment of Truth
+whk00140 = 20  # Whirlwind
+whk00560 = 30  # Storm Rider
+whk00620 = 38  # Colosseum Guard
 
 [[edit.cards]]
-id = 0x52331AD3  # GK/MF · mountain
+id = "c08110110"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 189, technique = 169, pressure = 242, physical = 215, intelligence = 221, agility = 250, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Boca da verdade[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]真実の口[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]真理之口[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]真理之口[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110110"
+head = "_face/08_ORION/c08110110/c08110110.g4tx"
+hair = "#B0AE97"
+face = "#FDC7A1"
+iris = "#4F4B64"
+skin = "#FDC7A1"

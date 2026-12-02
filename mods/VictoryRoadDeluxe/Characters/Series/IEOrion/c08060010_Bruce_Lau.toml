@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060010"  # Bruce Lau
-moves = [
-  { move = 0xF8D0B98D, level = 13 },                        # Fantastic Save
-  { move = 0x47657634, level = 20 },                        # Flame Breath
-  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+id = "bruce_lau"  # Bruce Lau
+
+[edit.moves]
+whk01690 = 13  # Fantastic Save
+whk00290 = 20  # Flame Breath
+whk00840 = 30  # Shot Stopper
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0x2A8D7F51  # GK/MF · fire
+id = "c08060010"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Punhos de mestre[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]師範の拳[C]\\nピッチ上の[CPASSIVE01]足球雑技団[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]宗师之拳[C]\\n场上每有1名[CPASSIVE01]足球杂技团[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]宗師之拳[C]\\n場上每有1名[CPASSIVE01]足球雜技團[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060010"
+head = "_face/08_ORION/c08060010/c08060010.g4tx"
+hair = "#49464F"
+face = "#FDC7A1"
+iris = "#21B279"
+skin = "#FDC7A1"

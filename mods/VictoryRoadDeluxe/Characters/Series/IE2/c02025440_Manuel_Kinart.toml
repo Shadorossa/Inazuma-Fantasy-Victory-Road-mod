@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025440"  # Manuel Kinart
-moves = [
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x592A96B4, level = 24 },                        # Afterimage
-  { move = 0xB5B7108F, level = 27 },                        # Shadow Stitch
-  { move = 0x17A96A44, level = 35 },                        # Clone Faker
-]
+id = "manuel_kinart"  # Manuel Kinart
+
+[edit.moves]
+who00220 = 20  # Dash Storm
+who00160 = 24  # Afterimage
+whd00090 = 27  # Shadow Stitch
+who00010 = 35  # Clone Faker
 
 [[edit.cards]]
-id = 0x36DD2A74  # MF/DF · wind
+id = "c02025440"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Batuta do poente[C]\\nQuando um colega «Velocista
 description.ja = "[CPASSIVE01]西風のタクト[C]\\n「スピードスター」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]西风指挥棒[C]\\n「速度型」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]西風指揮棒[C]\\n「速度型」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025440"
+head = "_face/02_IE2/c02025440/c02025440.g4tx"
+hair = "#516F7A"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

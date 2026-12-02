@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010250"  # Alan Carte
-moves = [
-  { move = 0x7CACF0B0, level = 21 },                        # Horn Train
-  { move = 0x5405771D, level = 34 },                        # Supreme Spin
-  { move = 0x00196EC2, level = 39 },                        # Earthquake
-  { move = 0x67F17FA8, level = 54 },                        # Mega Quake
-]
+id = "alan_carte"  # Alan Carte
+
+[edit.moves]
+whd00110 = 21  # Horn Train
+whd00320 = 34  # Supreme Spin
+whd00040 = 39  # Earthquake
+whd00200 = 54  # Mega Quake
 
 [[edit.cards]]
-id = 0x6ADDF7F8  # MF/DF · mountain
+id = "c01010250"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 340, control = 235, technique = 209, pressure = 135, physical = 171, intelligence = 153, agility = 144, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sequência versátil[C]\\nCom um colega da sua pr�
 description.ja = "[CPASSIVE01]万能の連続[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]万能连发[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]萬能連發[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010250"
+head = "_face/01_IE1/c01010250/c01010250.g4tx"
+hair = "#77924B"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

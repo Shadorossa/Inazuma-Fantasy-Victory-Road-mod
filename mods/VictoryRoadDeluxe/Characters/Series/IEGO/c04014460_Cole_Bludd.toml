@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014460"  # Cole Bludd
-moves = [
-  { move = 0x2E7B2B84, level = 14 },                        # Thief's Eye
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0xF6E75EE9, level = 23 },                        # Headbanger
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "cole_bludd"  # Cole Bludd
+
+[edit.moves]
+whd00770 = 14  # Thief's Eye
+whd00830 = 20  # Pincer Pinch
+whs01520 = 23  # Headbanger
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x98276079  # DF/FW · fire
+id = "c04014460"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014460"
+head = "_face/04_GO1/c04014460/c04014460.g4tx"
+hair = "#FAC6B4"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

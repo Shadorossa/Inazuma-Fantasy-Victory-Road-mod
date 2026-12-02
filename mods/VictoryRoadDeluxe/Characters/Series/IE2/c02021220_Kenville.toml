@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021220"  # Kenville
-moves = [
-  { move = 0x10A0C298, level = 1 },                         # Warp Drive
-  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-  { move = 0x514A6198, level = 52 },                        # Asteroid Belt
-]
+
+[edit.moves]
+who00410 = 1  # Warp Drive
+whd00270 = 1  # Heavy Mettle
+whs00300 = 38  # Shine Drive
+whd00420 = 52  # Asteroid Belt
 
 [[edit.cards]]
-id = 0xEB686617  # DF/MF · fire
+id = "c02021220"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 192, technique = 194, pressure = 238, physical = 244, intelligence = 279, agility = 197, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cálculo de gravidade[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]重力計算[C]\\nピッチ上の[CPASSIVE01]イプシロン[C]の味方1人につき：\\nインテリジェンス[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]重力计算[C]\\n场上每有1名[CPASSIVE01]极限零度[C]的队友：智力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]重力計算[C]\\n場上每有1名[CPASSIVE01]極限零度[C]的隊友：智力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021220"
+head = "_face/02_IE2/c02021220/c02021220.g4tx"
+hair = "#6A0F32"
+face = "#DAC7A9"
+iris = "#804D3A"
+skin = "#DAC7A9"

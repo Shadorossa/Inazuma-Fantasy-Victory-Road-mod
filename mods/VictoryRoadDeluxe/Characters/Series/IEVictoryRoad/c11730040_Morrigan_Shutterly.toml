@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730040"  # Morrigan Shutterly
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "morrigan_shutterly"  # Morrigan Shutterly
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+whd00620 = 20  # Iron Wall
+whd00810 = 30  # Pancake Defence
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xDB2D7191  # DF/MF · mountain
+id = "c11730040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito guardião[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]守護霊[C]\\nピッチ上の[CPASSIVE01]オカルト研究会[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]守护灵[C]\\n场上每有1名[CPASSIVE01]超自然研究会[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]守護靈[C]\\n場上每有1名[CPASSIVE01]靈異研究會[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730040"
+head = "_face/11_VICTORY/c11730040/c11730040.g4tx"
+hair = "#4F2F46"
+face = "#FED7AC"
+iris = "#928B71"
+skin = "#FDD7AC"

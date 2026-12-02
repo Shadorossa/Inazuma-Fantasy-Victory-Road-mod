@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037070"  # Roman Fawkes
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0xC5B27C7E, level = 30 },                        # Storm Rider
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-]
+id = "roman_fawkes"  # Roman Fawkes
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00610 = 20  # Galatyn
+whk00560 = 30  # Storm Rider
+whk00200 = 38  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x2BE73BE4  # GK/DF · wind
+id = "c03037070"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Corrida do vento[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]風の疾走[C]\\n各ハーフの最後の3分の1：\\n「ストライカー」の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]风之疾驰[C]\\n每个半场的最后三分之一：\\n所有「射手」的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]風之疾馳[C]\\n每個半場的最後三分之一：\\n所有「射手」的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037070"
+head = "_face/03_IE3/c03037070/c03037070.g4tx"
+hair = "#663B24"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

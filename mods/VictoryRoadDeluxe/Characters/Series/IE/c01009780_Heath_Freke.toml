@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009780"  # Heath Freke
-moves = [
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0xA6D711A6, level = 29 },                        # Full Power Shield
-  { move = 0x8FBCFC3C, level = 36 },                        # Blazing Knuckle
-  { move = 0x5E7E4775, level = 44 },                        # Table-Turner
-]
+id = "heath_freke"  # Heath Freke
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00120 = 29  # Full Power Shield
+whk00210 = 36  # Blazing Knuckle
+whk00280 = 44  # Table-Turner
 
 [[edit.cards]]
-id = 0x99D02D64  # GK/MF · mountain
+id = "c01009780"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho seguro da montanha[C]\\nAo ganhar um duel
 description.ja = "[CPASSIVE01]山の確かな閂[C]\\nデュエル勝利時：獲得テンション[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之稳固门闩[C]\\n赢得对决时：获得的气势[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之穩固門閂[C]\\n贏得對決時：獲得的氣勢[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009780"
+head = "_face/01_IE1/c01009780/c01009780.g4tx"
+hair = "#9AC1BE"
+face = "#E7B06F"
+iris = "#799991"
+skin = "#E7B06F"

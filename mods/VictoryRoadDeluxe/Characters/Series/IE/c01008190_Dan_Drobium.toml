@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008190"  # Dan Drobium
-moves = [
-  { move = 0x06130797, level = 15 },                        # Rolling Kick
-  { move = 0x1ECA5CE1, level = 28 },                        # Wrath Shot
-  { move = 0x61FB16FD, level = 47 },                        # Divine Arrows
-  { move = 0xAD6E4BF9, level = 59 },                        # Harvest
-]
+id = "dan_drobium"  # Dan Drobium
+
+[edit.moves]
+whs00150 = 15  # Rolling Kick
+whs00040 = 28  # Wrath Shot
+whs00310 = 47  # Divine Arrows
+whd00180 = 59  # Harvest
 
 [[edit.cards]]
-id = 0x3CFA07F2  # FW/DF · forest
+id = "c01008190"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 269, technique = 254, pressure = 173, physical = 194, intelligence = 204, agility = 176, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orgulho valente[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]勇敢な誇り[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]勇敢骄傲[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]勇敢驕傲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008190"
+head = "_face/01_IE1/c01008190/c01008190.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#C26F69"
+skin = "#E7B06F"

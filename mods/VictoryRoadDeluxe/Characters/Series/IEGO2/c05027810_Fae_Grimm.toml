@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027810"  # Fae Grimm
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0x4E22F64D, level = 22 },                        # Transporter Device
-  { move = 0xF7E49F60, level = 36 },                        # Magnetism
-  { move = 0x650FA58E, level = 48 },                        # Spin Out
-]
+id = "fae_grimm"  # Fae Grimm
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+who00970 = 22  # Transporter Device
+whd01030 = 36  # Magnetism
+who00940 = 48  # Spin Out
 
 [[edit.cards]]
-id = 0x2D1ED150  # DF/MF · mountain
+id = "c05027810"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 189, technique = 177, pressure = 258, physical = 248, intelligence = 297, agility = 235, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração de rocha[C]\\nPressão [CPASSIVE01]+3
 description.ja = "[CPASSIVE01]岩のひらめき[C]\\n「頭脳派」の味方全員のプレッシャー[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]岩石灵感[C]\\n所有「智将」的队友的压迫[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]岩石靈感[C]\\n所有「智將」的隊友的壓迫[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027810"
+head = "_face/05_GO2/c05027810/c05027810.g4tx"
+hair = "#EF9CB0"
+face = "#F6E5CB"
+iris = "#9E3436"
+skin = "#F6E5CB"

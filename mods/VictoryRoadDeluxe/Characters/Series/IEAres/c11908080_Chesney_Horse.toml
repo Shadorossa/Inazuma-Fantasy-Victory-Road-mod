@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11908080"  # Chesney Horse
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x5506B694, level = 20 },                        # Utter Gutsiness Club
-  { move = 0x29B328E6, level = 30 },                        # Spectacle Crash
-  { move = 0xCF7FA2C4, level = 38 },                        # Gold Rush
-]
+id = "chesney_horse"  # Chesney Horse
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whs00630 = 20  # Utter Gutsiness Club
+whs00760 = 30  # Spectacle Crash
+whs02510 = 38  # Gold Rush
 
 [[edit.cards]]
-id = 0xCF860DD2  # FW/MF · forest
+id = "c11908080"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cavalo desenfreado[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]暴れ馬[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]脱缰野马[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]脫韁野馬[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908080"
+head = "_face/11_VICTORY/c11908080/c11908080.g4tx"
+hair = "#887354"
+face = "#E7B06F"
+iris = "#C58958"
+skin = "#E7B06F"

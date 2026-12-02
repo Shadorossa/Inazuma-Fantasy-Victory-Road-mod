@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000350"  # Barry Potts
-moves = [
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x259F08C6, level = 19 },                        # Whirlwind Twister
-  { move = 0x68982058, level = 40 },                        # Armadillo Circus
-  { move = 0xA8E0F6C2, level = 45 },                        # Kung Fu Header
-]
+
+[edit.moves]
+who00230 = 1  # Moonsault
+who00030 = 19  # Whirlwind Twister
+who00340 = 40  # Armadillo Circus
+whs00290 = 45  # Kung Fu Header
 
 [[edit.cards]]
-id = 0x567FB47F  # MF/FW · wind
+id = "c01000350"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 255, technique = 254, pressure = 207, physical = 190, intelligence = 235, agility = 180, freedom = 343 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Redemoinho imperial[C]\\nQuando um colega «Acroba
 description.ja = "[CPASSIVE01]帝国の渦[C]\\n「アクロバット」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]帝国旋涡[C]\\n「杂技型」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]帝國漩渦[C]\\n「雜技型」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000350"
+head = "_face/01_IE1/c01000350/c01000350.g4tx"
+hair = "#3C4D5F"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

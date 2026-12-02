@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002140"  # Blake Wintry
-moves = [
-  { move = 0x768AB9C5, level = 1 },                         # Frosticle
-  { move = 0xCF7FA2C4, level = 16 },                        # Gold Rush
-  { move = 0x14D1ED15, level = 26 },                        # Jumping Jack
-  { move = 0xEF3DC416, level = 41 },                        # Skytree Hop
-]
+id = "blake_wintry"  # Blake Wintry
+
+[edit.moves]
+who00750 = 1  # Frosticle
+whs02510 = 16  # Gold Rush
+whs01490 = 26  # Jumping Jack
+whd01120 = 41  # Skytree Hop
 
 [[edit.cards]]
-id = 0xB4D1B67C  # MF/DF · mountain
+id = "c04002140"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Paciência invernal[C]\\nCusto de tensão [CPASSIV
 description.ja = "[CPASSIVE01]冬の忍耐[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]冬日耐心[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]冬日耐心[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002140"
+head = "_face/04_GO1/c04002140/c04002140.g4tx"
+hair = "#AE453F"
+face = "#F1B67C"
+iris = "#29728C"
+skin = "#F1B67A"

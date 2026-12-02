@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027870"  # Rei Nurtur
-moves = [
-  { move = 0x7BC5D9F0, level = 7 },                         # Rotary Sander
-  { move = 0xC636A810, level = 13 },                        # Combustion Catch
-  { move = 0xAC1ACF1C, level = 23 },                        # Flower Plower
-  { move = 0x53E9C2A3, level = 48 },                        # Capable Hands
-]
+id = "rei_nurtur"  # Rei Nurtur
+
+[edit.moves]
+whk01060 = 7  # Rotary Sander
+whk00760 = 13  # Combustion Catch
+whs02150 = 23  # Flower Plower
+whk00880 = 48  # Capable Hands
 
 [[edit.cards]]
-id = 0x7B4476D6  # GK/FW · fire
+id = "c05027870"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 213, technique = 127, pressure = 248, physical = 213, intelligence = 252, agility = 281, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto de caça ardente[C]\\nPor cada adversári
 description.ja = "[CPASSIVE01]燃える狩猟本能[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热狩猎本能[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱狩獵本能[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027870"
+head = "_face/05_GO2/c05027870/c05027870.g4tx"
+hair = "#938471"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

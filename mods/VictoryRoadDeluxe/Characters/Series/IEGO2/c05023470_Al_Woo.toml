@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023470"  # Al Woo
-moves = [
-  { move = 0x2296A01A, level = 8 },                         # Southern Cross
-  { move = 0xA37D1A41, level = 17 },                        # Hyper-Swiper
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x7DD6FEF8, level = 59 },                        # Athena's Anthem
-]
+id = "al_woo"  # Al Woo
+
+[edit.moves]
+who00430 = 8  # Southern Cross
+whd00980 = 17  # Hyper-Swiper
+who00480 = 38  # Field of Force
+who00850 = 59  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xFD3C18E5  # MF/DF · forest
+id = "c05023470"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sussurro da mata[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]茂みの囁き[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]密林低语[C]\\n对方全队气势消耗[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]密林低語[C]\\n對方全隊氣勢消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023470"
+head = "_face/05_GO2/c05023470/c05023470.g4tx"
+hair = "#8891C8"
+face = "#BA8D6C"
+iris = "#E2515F"
+skin = "#BA8D6C"

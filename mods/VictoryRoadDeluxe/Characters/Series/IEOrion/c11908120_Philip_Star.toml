@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908120"  # Philip Star
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x2B343D01, level = 20 },                        # Cyclone
-  { move = 0xD0AF516E, level = 38 },                        # Asteride
-  { move = 0x66F2BE21, level = 38 },                        # Leaping Thunder
-]
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whd00070 = 20  # Cyclone
+whs02000 = 38  # Asteride
+whs00710 = 38  # Leaping Thunder
 
 [[edit.cards]]
-id = 0x34AB8F6F  # MF/FW · wind
+id = "c11908120"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Olhar de criança estrelada[C]\\nCom um colega «A
 description.ja = "[CPASSIVE01]星の子のまなざし[C]\\n「星」の同じチームの味方がピッチにいる間：\\nテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]星之孩童的目光[C]\\n场上有「星辰」的同队的队友时：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]星之孩童的目光[C]\\n場上有「星辰」的同隊的隊友時：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908120"
+head = "_face/11_VICTORY/c11908120/c11908120.g4tx"
+hair = "#213979"
+face = "#F7BB9F"
+iris = "#78BCCF"
+skin = "#F7BB9F"

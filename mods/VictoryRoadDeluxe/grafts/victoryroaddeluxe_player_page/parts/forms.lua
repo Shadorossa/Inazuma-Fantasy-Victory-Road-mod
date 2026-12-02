@@ -117,14 +117,10 @@
     return g[lit and 1 or 2]
   end
 
-  -- The key's glyph: BasicQOL's «Cambiar forma» binding where it covers this menu, else R3.
+  -- The key's glyph: the key host key that runs the model's form press on this menu (VRFW.key_hosts), else R3.
   function G.form_glyph()
-    local V = type(BasicQOL) == "table" and BasicQOL.view_forms or nil
-    if type(V) == "table" and type(V.declared) == "function" and V.declared("personal_plate_menu") == true
-        and type(V.GLYPH) == "string" then
-      return V.GLYPH
-    end
-    return G.FORMS.fallback_glyph
+    local M = Model()
+    return M ~= nil and M.form_key_glyph() or G.FORMS.fallback_glyph
   end
 
   -- Hides the badge once: G.fbHidden stays set until the badge is shown or one of its layers opens (G.fb_opened), so

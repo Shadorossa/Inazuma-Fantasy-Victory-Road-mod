@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716070"  # Graye Earlnest
-moves = [
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "graye_earlnest"  # Graye Earlnest
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+who00750 = 20  # Frosticle
+who00200 = 30  # Heaven's Time
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xAFAB2EEE  # MF/FW · wind
+id = "c11716070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coração do jogo[C]\\nCom a bola: técnica [CPASS
 description.ja = "[CPASSIVE01]試合の心臓[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]比赛核心[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]比賽核心[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716070"
+head = "_face/11_VICTORY/c11716070/c11716070.g4tx"
+hair = "#C8D1DA"
+face = "#FFDCC9"
+iris = "#E6B340"
+skin = "#FFDCC9"

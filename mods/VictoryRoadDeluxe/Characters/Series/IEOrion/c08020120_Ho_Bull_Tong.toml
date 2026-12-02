@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020120"  # Ho Bull-tong
-moves = [
-  { move = 0x6B97E265, level = 13 },                        # Bull Rush
-  { move = 0x7CACF0B0, level = 20 },                        # Horn Train
-  { move = 0x5FE1545F, level = 30 },                        # Flame Veil
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "ho_bull_tong"  # Ho Bull-tong
+
+[edit.moves]
+whs03200 = 13  # Bull Rush
+whd00110 = 20  # Horn Train
+who00460 = 30  # Flame Veil
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0xF5E2E065  # FW/MF · mountain
+id = "c08020120"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 224, technique = 189, pressure = 178, physical = 180, intelligence = 170, agility = 188, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rajada de besta[C]\\nQuando a sua equipa marca: re
 description.ja = "[CPASSIVE01]連弩の斉射[C]\\n自チームのゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]连弩齐射[C]\\n己方进球时：踢力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]連弩齊射[C]\\n己方進球時：踢力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020120"
+head = "_face/08_ORION/c08020120/c08020120.g4tx"
+hair = "#B3936D"
+face = "#BE8E68"
+iris = "#514D66"
+skin = "#BE8E68"

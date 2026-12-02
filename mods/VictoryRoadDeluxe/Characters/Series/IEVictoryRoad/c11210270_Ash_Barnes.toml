@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210270"  # Ash Barnes
-moves = [
-  { move = 0x1FA91CF4, level = 13 },                        # Negative Feedback
-  { move = 0x2D9F7E76, level = 20 },                        # Breath Taker
-  { move = 0x615A3CDF, level = 30 },                        # Bounce Handler
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-]
+
+[edit.moves]
+whk01020 = 13  # Negative Feedback
+whk01000 = 20  # Breath Taker
+whk01270 = 30  # Bounce Handler
+who00950 = 30  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0xD98934EF  # GK/MF · wind
+id = "c11210270"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 205, technique = 211, pressure = 230, physical = 252, intelligence = 234, agility = 238, freedom = 242 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Voz da gruta[C]\\nSe estiver a perder: poder de [C
 description.ja = "[CPASSIVE01]洞窟の声[C]\\nビハインド中：[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]岩洞之声[C]\\n落后时：[CPASSIVE01]击球[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]岩洞之聲[C]\\n落後時：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210270"
+head = "_face/11_VICTORY/c11210270/c11210270.g4tx"
+hair = "#33888F"
+face = "#FDC0A1"
+iris = "#FF70F6"
+skin = "#FDC0A1"

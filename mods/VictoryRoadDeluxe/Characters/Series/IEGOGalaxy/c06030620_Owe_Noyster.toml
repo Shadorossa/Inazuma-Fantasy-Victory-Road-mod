@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030620"  # Owe Noyster
-moves = [
-  { move = 0x8917BF4B, level = 1 },                         # Willy-Willy
-  { move = 0x530CDFC1, level = 15 },                        # Mystifying Mist
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-  { move = 0x6B97E265, level = 48 },                        # Bull Rush
-]
+id = "owe_noyster"  # Owe Noyster
+
+[edit.moves]
+whd01260 = 1  # Willy-Willy
+whd00720 = 15  # Mystifying Mist
+whd00340 = 38  # Volcano Cut
+whs03200 = 48  # Bull Rush
 
 [[edit.cards]]
-id = 0x9DF2A40D  # DF/GK · fire
+id = "c06030620"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Bruma protetora[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]守りの霧[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方がボール保持中：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]守护薄雾[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友持球时：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]守護薄霧[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友持球時：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030620"
+head = "_face/06_GO3/c06030620/c06030620.g4tx"
+hair = "#B8B69F"
+face = "#F0CFB0"
+iris = "#D7C10F"
+skin = "#F0CFB0"

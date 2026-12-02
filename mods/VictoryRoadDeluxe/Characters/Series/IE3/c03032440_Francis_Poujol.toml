@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032440"  # Francis Poujol
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x67F17FA8, level = 12 },                        # Mega Quake
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x52CEB5F6, level = 53 },                        # Iron Wall
-]
+id = "francis_poujol"  # Francis Poujol
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whd00200 = 12  # Mega Quake
+whd00530 = 38  # Perfect Tower
+whd00620 = 53  # Iron Wall
 
 [[edit.cards]]
-id = 0x301D30C9  # DF/GK · wind
+id = "c03032440"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 213, technique = 225, pressure = 235, physical = 212, intelligence = 302, agility = 208, freedom = 317 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Muralha de Versalhes[C]\\nPor cada colega «Nobre�
 description.ja = "[CPASSIVE01]ヴェルサイユの城壁[C]\\nピッチ上の「貴族」の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]凡尔赛城墙[C]\\n场上每有1名「贵族」的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]凡爾賽城牆[C]\\n場上每有1名「貴族」的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032440"
+head = "_face/03_IE3/c03032440/c03032440.g4tx"
+hair = "#4C3F33"
+face = "#D6A05A"
+iris = "#A0825E"
+skin = "#D6A05A"

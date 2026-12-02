@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015280"  # Sandy Dryhill
-moves = [
-  { move = 0x585098FC, level = 18 },                        # Slice and Dice
-  { move = 0x56FBAD3B, level = 26 },                        # Seal Matrix
-  { move = 0x2B8C597E, level = 53 },                        # Fugue Wave
-  { move = 0xC6978232, level = 54 },                        # Dinosaur Roar
-]
+id = "sandy_dryhill"  # Sandy Dryhill
+
+[edit.moves]
+whd00820 = 18  # Slice and Dice
+who00860 = 26  # Seal Matrix
+who00830 = 53  # Fugue Wave
+whs01600 = 54  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0xBA955620  # MF/DF · mountain
+id = "c04015280"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Colheita da colina[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]丘の刈り取り[C]\\nDFの[CPASSIVE01]デモンズホーン[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山丘收割[C]\\n所有后卫的[CPASSIVE01]恶魔之角[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山丘收割[C]\\n所有後衛的[CPASSIVE01]惡魔之角[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015280"
+head = "_face/04_GO1/c04015280/c04015280.g4tx"
+hair = "#F6EBB3"
+face = "#BB8652"
+iris = "#5F5F5F"
+skin = "#BB8652"

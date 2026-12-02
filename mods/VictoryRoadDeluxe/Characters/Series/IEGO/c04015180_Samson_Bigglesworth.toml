@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015180"  # Samson Bigglesworth
-moves = [
-  { move = 0xC636A810, level = 3 },                         # Combustion Catch
-  { move = 0x822B79EA, level = 12 },                        # Somersault Stamp
-  { move = 0x2D9F7E76, level = 13 },                        # Breath Taker
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-]
+id = "samson_bigglesworth"  # Samson Bigglesworth
+
+[edit.moves]
+whk00760 = 3  # Combustion Catch
+whk00810 = 12  # Somersault Stamp
+whk01000 = 13  # Breath Taker
+whk01090 = 38  # Double God Hand
 
 [[edit.cards]]
-id = 0xB8D3E879  # GK/MF · mountain
+id = "c04015180"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 166, technique = 240, pressure = 208, physical = 282, intelligence = 153, agility = 231, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015180"
+head = "_face/04_GO1/c04015180/c04015180.g4tx"
+hair = "#822C35"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

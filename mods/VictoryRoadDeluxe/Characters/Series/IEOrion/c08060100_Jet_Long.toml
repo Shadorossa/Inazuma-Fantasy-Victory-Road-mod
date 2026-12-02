@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060100"  # Jet Long
-moves = [
-  { move = 0x332CCDC9, level = 13 },                        # Heel Kick
-  { move = 0x58E8FC83, level = 20 },                        # Rolling Hell
-  { move = 0x427719AC, level = 30 },                        # Gale Dash
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-]
+id = "jet_long"  # Jet Long
+
+[edit.moves]
+whs00570 = 13  # Heel Kick
+who00060 = 20  # Rolling Hell
+who00270 = 30  # Gale Dash
+whd00340 = 30  # Volcano Cut
 
 [[edit.cards]]
-id = 0x32542427  # FW/DF · fire
+id = "c08060100"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 228, technique = 185, pressure = 159, physical = 169, intelligence = 158, agility = 186, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calcanhar de fogo[C]\\nPor cada colega de Fogo em 
 description.ja = "[CPASSIVE01]炎のかかと[C]\\nピッチ上の火属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰脚跟[C]\\n场上每有1名火属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰腳跟[C]\\n場上每有1名火屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060100"
+head = "_face/08_ORION/c08060100/c08060100.g4tx"
+hair = "#7A2329"
+face = "#FFCDA8"
+iris = "#000000"
+skin = "#FFCDA8"

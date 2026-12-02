@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035960"  # Ares Zumish
-moves = [
-  { move = 0xA23AEC88, level = 1 },                         # Copy Cut
-  { move = 0xD1E62D0A, level = 30 },                        # Mushroom Hop
-  { move = 0xAF28F5A0, level = 36 },                        # The Tower
-  { move = 0x0D0B77EA, level = 47 },                        # Floral Fiesta
-]
+id = "ares_zumish"  # Ares Zumish
+
+[edit.moves]
+whd01250 = 1  # Copy Cut
+who01240 = 30  # Mushroom Hop
+whd00280 = 36  # The Tower
+whd01090 = 47  # Floral Fiesta
 
 [[edit.cards]]
-id = 0xC51CD606  # DF/MF · mountain
+id = "c06035960"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Leitura de jogo[C]\\nQuando um adversário «Cére
 description.ja = "[CPASSIVE01]試合を読む力[C]\\n「頭脳派」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]比赛解读[C]\\n「智将」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]比賽解讀[C]\\n「智將」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035960"
+head = "_face/06_GO3/c06035960/c06035960.g4tx"
+hair = "#485D7C"
+face = "#F7E2F5"
+iris = "#000000"
+skin = "#F7E2F5"

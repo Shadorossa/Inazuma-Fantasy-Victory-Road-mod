@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012240"  # Sita Square
-moves = [
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0xA23AEC88, level = 27 },                        # Copy Cut
-  { move = 0xD3A09353, level = 39 },                        # Hoopsie-Daisy
-  { move = 0xD0AF516E, level = 55 },                        # Asteride
-]
+id = "sita_square"  # Sita Square
+
+[edit.moves]
+who00730 = 20  # Hey Presto
+whd01250 = 27  # Copy Cut
+who01140 = 39  # Hoopsie-Daisy
+whs02000 = 55  # Asteride
 
 [[edit.cards]]
-id = 0x8BF72195  # MF/DF · wind
+id = "c04012240"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012240"
+head = "_face/04_GO1/c04012240/c04012240.g4tx"
+hair = "#686B8A"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

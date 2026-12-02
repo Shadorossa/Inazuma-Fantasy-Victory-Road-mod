@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006050"  # Gil Rivers
-moves = [
-  { move = 0x06130797, level = 10 },                        # Rolling Kick
-  { move = 0x4F58F805, level = 20 },                        # Coil Turn
-  { move = 0x261BDCA8, level = 26 },                        # Moonsault
-  { move = 0x627FC293, level = 32 },                        # Meteor Attack
-]
+id = "gil_rivers"  # Gil Rivers
+
+[edit.moves]
+whs00150 = 10  # Rolling Kick
+whd00030 = 20  # Coil Turn
+who00230 = 26  # Moonsault
+whs00110 = 32  # Meteor Attack
 
 [[edit.cards]]
-id = 0x715255FA  # FW/MF · wind
+id = "c01006050"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faro faminto[C]\\nPor cada colega «Goleador» em 
 description.ja = "[CPASSIVE01]飢えた嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]饥渴嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]飢渴嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006050"
+head = "_face/01_IE1/c01006050/c01006050.g4tx"
+hair = "#6B949A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022900_5000"  # Chell
-moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x5E5AF1A9, level = 2 },                         # Northern Impact
-  { move = 0x3C843987, level = 32 },                        # Flurry Dash
-  { move = 0x768AB9C5, level = 60 },                        # Frosticle
-]
+
+[edit.moves]
+whs02330 = 1  # Double Helix
+whs00930 = 2  # Northern Impact
+who00020 = 32  # Flurry Dash
+who00750 = 60  # Frosticle
 
 [[edit.cards]]
-id = 0xD643CF9C  # FW/MF · wind
+id = "c05022900_5000"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 298, control = 244, technique = 212, pressure = 181, physical = 178, intelligence = 197, agility = 200, freedom = 339 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022900_5000"
+head = "_face/05_GO2/c05022900/c05022900.g4tx"
+hair = "#9DC8D9"
+face = "#F1B67C"
+iris = "#EEA9AE"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500350"  # Colm Dawdlin
-moves = [
-  { move = 0x1ECA5CE1, level = 13 },                        # Wrath Shot
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "colm_dawdlin"  # Colm Dawdlin
+
+[edit.moves]
+whs00040 = 13  # Wrath Shot
+who00630 = 30  # Ultra Moon
+whs00800 = 30  # Security Shot
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xCA182552  # MF/FW · forest
+id = "c11500350"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chute de Segurança[C]\\nPor cada colega «Cérebr
 description.ja = "[CPASSIVE01]安全のシュート[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]保险射门[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]保險射門[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500350"
+head = "_face/11_VICTORY/c11500350/c11500350.g4tx"
+hair = "#E7EBEC"
+face = "#EAB7A2"
+iris = "#655A6B"
+skin = "#EAB7A2"

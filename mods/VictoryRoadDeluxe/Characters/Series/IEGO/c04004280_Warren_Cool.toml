@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004280"  # Warren Cool
-moves = [
-  { move = 0xF6E75EE9, level = 13 },                        # Headbanger
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-  { move = 0x8A52C09B, level = 58 },                        # Doomsword Slash
-  { move = 0x90CD25B4, level = 61 },                        # Supernatural Strike
-]
+id = "warren_cool"  # Warren Cool
+
+[edit.moves]
+whs01520 = 13  # Headbanger
+whs00510 = 58  # Meteor Blade
+whs01470 = 58  # Doomsword Slash
+whs01660 = 61  # Supernatural Strike
 
 [[edit.cards]]
-id = 0x3F4918F5  # FW/MF · fire
+id = "c04004280"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canhão de novato[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]新人キャノン[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]新人加农炮[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]新人加農炮[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004280"
+head = "_face/04_GO1/c04004280/c04004280.g4tx"
+hair = "#685169"
+face = "#FECA88"
+iris = "#A70512"
+skin = "#FFCA88"

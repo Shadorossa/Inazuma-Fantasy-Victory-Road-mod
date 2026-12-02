@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006840"  # Walter Poseur
-moves = [
-  { move = 0x4F58F805, level = 8 },                         # Coil Turn
-  { move = 0x427719AC, level = 14 },                        # Gale Dash
-  { move = 0x1D4E888F, level = 24 },                        # Condor Dive
-  { move = 0x4DDFEDE2, level = 58 },                        # Eagle Buster
-]
+id = "walter_poseur"  # Walter Poseur
+
+[edit.moves]
+whd00030 = 8  # Coil Turn
+who00270 = 14  # Gale Dash
+whs00240 = 24  # Condor Dive
+whs00720 = 58  # Eagle Buster
 
 [[edit.cards]]
-id = 0x665A3503  # DF/MF · wind
+id = "c01006840"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião constante[C]\\nAo ganhar um duelo:\\npode
 description.ja = "[CPASSIVE01]不変の牙城[C]\\nデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不变据点[C]\\n赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不變據點[C]\\n贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006840"
+head = "_face/01_IE1/c01006840/c01006840.g4tx"
+hair = "#779349"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

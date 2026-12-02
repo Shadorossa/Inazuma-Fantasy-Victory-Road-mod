@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000250"  # Sirius Starsky
-moves = [
-  { move = 0xA9E3374B, level = 3 },                         # Cyclone Sprint
-  { move = 0xCF7FA2C4, level = 25 },                        # Gold Rush
-  { move = 0x65766A4F, level = 53 },                        # Meteor Blade
-  { move = 0x9349F1DA, level = 53 },                        # Zephyr Shot
-]
+id = "sirius_starsky"  # Sirius Starsky
+
+[edit.moves]
+whd00780 = 3  # Cyclone Sprint
+whs02510 = 25  # Gold Rush
+whs00510 = 53  # Meteor Blade
+whs01460 = 53  # Zephyr Shot
 
 [[edit.cards]]
-id = 0x0585F1EF  # DF/FW · wind
+id = "c04000250"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 216, technique = 247, pressure = 163, physical = 254, intelligence = 201, agility = 158, freedom = 217 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Chuva de estrelas[C]\\nCom um colega com keshin em
 description.ja = "[CPASSIVE01]星の雨[C]\\n化身を持つの味方がピッチにいる間：\\n[CR]パンサーブリザード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]星辰之雨[C]\\n场上有拥有化身的队友时：[CR]猎豹冰风暴[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]星辰之雨[C]\\n場上有擁有化身的隊友時：[CR]獵豹冰風暴[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000250"
+head = "_face/04_GO1/c04000250/c04000250.g4tx"
+hair = "#42748B"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

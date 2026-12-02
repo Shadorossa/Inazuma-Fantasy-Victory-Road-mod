@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728020"  # Rockin Sunshaide
-moves = [
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "rockin_sunshaide"  # Rockin Sunshaide
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+who01000 = 20  # Plasma Cut
+who00790 = 30  # Criss-Cross
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x75A3D748  # MF/DF · fire
+id = "c11728020"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Raio de sol debaixo de água[C]\\nQuando um colega
 description.ja = "[CPASSIVE01]水中の陽光[C]\\n味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]水下阳光[C]\\n队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]水下陽光[C]\\n隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728020"
+head = "_face/11_VICTORY/c11728020/c11728020.g4tx"
+hair = "#BFAB76"
+face = "#D7A88A"
+iris = "#AE6365"
+skin = "#D7A88A"

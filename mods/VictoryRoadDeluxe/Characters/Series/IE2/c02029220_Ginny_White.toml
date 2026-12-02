@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029220"  # Ginny White
-moves = [
-  { move = 0x60397CCA, level = 14 },                        # Cross Drive
-  { move = 0x259F08C6, level = 17 },                        # Whirlwind Twister
-  { move = 0x4AD6453E, level = 26 },                        # Back Tornado
-  { move = 0x6ADE9E01, level = 32 },                        # Illusory Ball
-]
+id = "ginny_white"  # Ginny White
+
+[edit.moves]
+whs00210 = 14  # Cross Drive
+who00030 = 17  # Whirlwind Twister
+whs00320 = 26  # Back Tornado
+who00040 = 32  # Illusory Ball
 
 [[edit.cards]]
-id = 0x2EDC4EF8  # FW/MF · wind
+id = "c02029220"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clarão do cata-vento[C]\\nQuando um colega «Acro
 description.ja = "[CPASSIVE01]風見鶏の閃光[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]风向标闪光[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]風向標閃光[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029220"
+head = "_face/02_IE2/c02029220/c02029220.g4tx"
+hair = "#FFF4F9"
+face = "#FFE1B1"
+iris = "#D49731"
+skin = "#FFE1B1"

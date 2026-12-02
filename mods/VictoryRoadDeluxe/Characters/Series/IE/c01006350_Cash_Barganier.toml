@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006350"  # Cash Barganier
-moves = [
-  { move = 0x627FC293, level = 17 },                        # Meteor Attack
-  { move = 0x74CC079C, level = 32 },                        # Big Fan
-  { move = 0x3BF45E9A, level = 42 },                        # Triple Boost
-  { move = 0x13D845C9, level = 51 },                        # Samba Strike
-]
+id = "cash_barganier"  # Cash Barganier
+
+[edit.moves]
+whs00110 = 17  # Meteor Attack
+who00450 = 32  # Big Fan
+whs00870 = 42  # Triple Boost
+whs01090 = 51  # Samba Strike
 
 [[edit.cards]]
-id = 0x7314EBA3  # FW/MF · fire
+id = "c01006350"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 244, technique = 185, pressure = 211, physical = 144, intelligence = 177, agility = 169, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo leve[C]\\nVelocidade de movimento [CPASSIVE0
 description.ja = "[CPASSIVE01]軽い一歩[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈步伐[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈步伐[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006350"
+head = "_face/01_IE1/c01006350/c01006350.g4tx"
+hair = "#C1706C"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

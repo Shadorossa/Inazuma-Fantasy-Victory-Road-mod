@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015230"  # Linden Haregrove
-moves = [
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x660EED1E, level = 26 },                        # Low Scythe Slice
-  { move = 0x5643C944, level = 30 },                        # Killer Slide
-  { move = 0xDCC9CCA3, level = 47 },                        # Tesla Coil
-]
+id = "linden_haregrove"  # Linden Haregrove
+
+[edit.moves]
+who00730 = 26  # Hey Presto
+who01190 = 26  # Low Scythe Slice
+whd00020 = 30  # Killer Slide
+whd01000 = 47  # Tesla Coil
 
 [[edit.cards]]
-id = 0x59618FEB  # DF/MF · forest
+id = "c04015230"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 198, technique = 217, pressure = 250, physical = 207, intelligence = 286, agility = 197, freedom = 347 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mais cinco minutos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]あと5分[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]再来五分钟[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]再來五分鐘[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015230"
+head = "_face/04_GO1/c04015230/c04015230.g4tx"
+hair = "#6E543D"
+face = "#F9C99A"
+iris = "#000000"
+skin = "#F9C99A"

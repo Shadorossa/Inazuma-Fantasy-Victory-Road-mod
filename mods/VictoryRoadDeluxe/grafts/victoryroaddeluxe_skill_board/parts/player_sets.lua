@@ -59,7 +59,7 @@ local function player_sets_part()
   }
   -- Extension points of the set rows and of the export / import row (Interface/Menus/SkillBoard/player_sets_hosts.toml), key CMD_FUNC2.
   local HOST = {ROW = "VictoryRoadDeluxe.player_sets.row_action", FILE = "VictoryRoadDeluxe.player_sets.file_action"}
-  -- The card builds module (Characters/PlayerSets/all_scripts/victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
+  -- The card builds module (Characters/PlayerSets/all_scripts/100_victoryroaddeluxe_card_builds.lua): the codec, the store and the writers.
   -- The patch files build it after this chunk has run, so it is read at each use, never while the chunk loads (a
   -- nil index here stops the whole screen script).
   local Builds = setmetatable({}, {__index = function(_, key) return VictoryRoadDeluxe.card_builds[key] end})

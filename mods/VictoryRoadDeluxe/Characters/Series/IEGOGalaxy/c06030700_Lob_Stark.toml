@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030700"  # Lob Stark
-moves = [
-  { move = 0xE8F5C774, level = 1 },                         # Megalodon
-  { move = 0x332CCDC9, level = 16 },                        # Heel Kick
-  { move = 0xE3D04F88, level = 30 },                        # Jackknife
-  { move = 0x0C08B663, level = 42 },                        # Doom Dive Drive
-]
+id = "lob_stark"  # Lob Stark
+
+[edit.moves]
+whs01130 = 1  # Megalodon
+whs00570 = 16  # Heel Kick
+who01260 = 30  # Jackknife
+whs01580 = 42  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0xAE06ACB8  # FW/MF · mountain
+id = "c06030700"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 230, technique = 239, pressure = 149, physical = 227, intelligence = 153, agility = 170, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Giro do abismo[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]深淵の旋回[C]\\nピッチ上の[CPASSIVE01]ビッグウェイブス[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]深渊回旋[C]\\n场上每有1名[CPASSIVE01]蔚蓝巨浪[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]深淵迴旋[C]\\n場上每有1名[CPASSIVE01]蔚藍巨浪[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030700"
+head = "_face/06_GO3/c06030700/c06030700.g4tx"
+hair = "#8C0000"
+face = "#C9956C"
+iris = "#64D2B5"
+skin = "#CA956B"

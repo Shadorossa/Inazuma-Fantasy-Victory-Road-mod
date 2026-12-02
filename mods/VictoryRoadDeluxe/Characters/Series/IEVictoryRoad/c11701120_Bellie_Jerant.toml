@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701120"  # Bellie Jerant
-moves = [
-  { move = 0xB0BC314A, level = 13 },                        # Spin Meister
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "bellie_jerant"  # Bellie Jerant
+
+[edit.moves]
+whs01950 = 13  # Spin Meister
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0x73A9A195  # MF/FW · wind
+id = "c11701120"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Tempo e Ar[C]\\nQuando um colega «Acrobata» tem 
 description.ja = "[CPASSIVE01]時と空[C]\\n「アクロバット」の味方がボール保持中：\\nテクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]时间与空气[C]\\n「杂技型」的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]時間與空氣[C]\\n「雜技型」的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701120"
+head = "_face/11_VICTORY/c11701120/c11701120.g4tx"
+hair = "#1C4A40"
+face = "#F4D0C4"
+iris = "#358E8C"
+skin = "#F4D0C4"

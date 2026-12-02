@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020530"  # Tango
-moves = [
-  { move = 0xDCC9CCA3, level = 3 },                         # Tesla Coil
-  { move = 0x650FA58E, level = 30 },                        # Spin Out
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-]
+id = "tango"  # Tango
+
+[edit.moves]
+whd01000 = 3  # Tesla Coil
+who00940 = 30  # Spin Out
+whd01110 = 38  # Acrobotics
+who00630 = 38  # Ultra Moon
 
 [[edit.cards]]
-id = 0x8A271838  # DF/MF · fire
+id = "c05020530"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Tesla de retaguarda[C]\\nNo seu meio-campo: poder 
 description.ja = "[CPASSIVE01]後衛テスラ[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]后卫特斯拉[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]後衛特斯拉[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020530"
+head = "_face/05_GO2/c05020530/c05020530.g4tx"
+hair = "#363435"
+face = "#DAC7A9"
+iris = "#D99A65"
+skin = "#DAC7A9"

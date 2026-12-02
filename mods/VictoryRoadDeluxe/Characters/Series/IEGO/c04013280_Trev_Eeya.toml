@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013280"  # Trev Eeya
-moves = [
-  { move = 0x928B9BED, level = 9 },                         # Optimal Trajectory
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-  { move = 0x4031A7F5, level = 47 },                        # Mole Fake
-]
+id = "trev_eeya"  # Trev Eeya
+
+[edit.moves]
+whs01560 = 9  # Optimal Trajectory
+whs01640 = 30  # Flying Fish
+who00040 = 47  # Illusory Ball
+who00170 = 47  # Mole Fake
 
 [[edit.cards]]
-id = 0x9FFE09FC  # FW/MF · fire
+id = "c04013280"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 224, technique = 262, pressure = 209, physical = 185, intelligence = 177, agility = 181, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013280"
+head = "_face/04_GO1/c04013280/c04013280.g4tx"
+hair = "#C75F49"
+face = "#EFB57A"
+iris = "#000000"
+skin = "#EFB57A"

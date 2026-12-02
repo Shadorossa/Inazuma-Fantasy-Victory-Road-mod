@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009380"  # Ivor Parrot
-moves = [
-  { move = 0x5643C944, level = 15 },                        # Killer Slide
-  { move = 0x41F3CDC2, level = 23 },                        # Scorching Tackle
-  { move = 0xA8E0F6C2, level = 29 },                        # Kung Fu Header
-  { move = 0x4E5B398C, level = 35 },                        # Acrobat Bomber
-]
+id = "ivor_parrot"  # Ivor Parrot
+
+[edit.moves]
+whd00020 = 15  # Killer Slide
+who00070 = 23  # Scorching Tackle
+whs00290 = 29  # Kung Fu Header
+whs00520 = 35  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x9ED985B8  # MF/FW · wind
+id = "c01009380"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 238, technique = 216, pressure = 171, physical = 186, intelligence = 184, agility = 162, freedom = 383 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro preciso[C]\\nCom a bola, no meio-campo advers
 description.ja = "[CPASSIVE01]正確な嗅覚[C]\\nボール保持中、敵陣：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精准嗅觉[C]\\n持球时、在对方半场：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精準嗅覺[C]\\n持球時、在對方半場：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009380"
+head = "_face/01_IE1/c01009380/c01009380.g4tx"
+hair = "#5E7668"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E4B170"

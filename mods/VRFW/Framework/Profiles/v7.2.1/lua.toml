@@ -299,7 +299,7 @@ function = "OnInit"
 anchor = '''
   local temp_bit_flag = funcLuaCommand(2283097588 --[[CMND_GET_TEMP_BIT_FLAG]], 2136027977)
 '''
-source = ["insert_before:route_maps", "insert_before:route_nodes"]
+source = ["insert_before:route_maps", "insert_before:route_nodes", "insert_before:route_chains"]
 
 [[point]]
 name = "vs_route_town_menu.OnSetupLayer.RouteNodes"
@@ -3753,7 +3753,7 @@ source = ["point:route_board", "redefines:route_maps", "redefines:route_nodes", 
 name = "vs_route_town_menu.OnInit"
 stem = "vs_route_town_menu"
 fingerprint = "fnv1a64:9c0210d0705e7ca6"
-source = ["point:route_maps", "point:route_nodes", "redefines:route_maps", "redefines:route_nodes", "redefines:route_chains", "redefines:route_board"]
+source = ["point:route_maps", "point:route_nodes", "point:route_chains", "redefines:route_maps", "redefines:route_nodes", "redefines:route_chains", "redefines:route_board"]
 
 [[lua_function]]
 name = "vs_route_town_menu.OnOpenEndLayer"
@@ -5164,7 +5164,7 @@ source = ["crc:0xca556a8b", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_CREATE_LAYER_NUM"
-source = ["crc:0x4612788b", "grafts:8"]
+source = ["crc:0x4612788b", "grafts:9"]
 
 [[command]]
 name = "CMND_GET_DRAW_PRIORITY"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023560"  # Don Ation
-moves = [
-  { move = 0x4B142F09, level = 1 },                         # Teleport Shot
-  { move = 0xA8E0F6C2, level = 30 },                        # Kung Fu Header
-  { move = 0x62BE692D, level = 34 },                        # Whirlwind Force
-  { move = 0xB4B4D106, level = 55 },                        # Dragon Cannon
-]
+id = "don_ation"  # Don Ation
+
+[edit.moves]
+whs00220 = 1  # Teleport Shot
+whs00290 = 30  # Kung Fu Header
+whd00500 = 34  # Whirlwind Force
+whs00580 = 55  # Dragon Cannon
 
 [[edit.cards]]
-id = 0x20427D1D  # FW/DF · wind
+id = "c02023560"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Êxtase da prece[C]\\nQuando um colega «Divino» 
 description.ja = "[CPASSIVE01]祈りの恍惚[C]\\n「神」の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]祈祷的狂喜[C]\\n「神圣」的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]祈禱的狂喜[C]\\n「神聖」的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023560"
+head = "_face/02_IE2/c02023560/c02023560.g4tx"
+hair = "#5C5049"
+face = "#FFB75E"
+iris = "#000000"
+skin = "#FFB75E"

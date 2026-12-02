@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000710"  # Frank Lyn
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0x12E67CC1, level = 20 },                        # Future Eye
-  { move = 0xA0BDF96F, level = 35 },                        # Ballista Barrage
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "frank_lyn"  # Frank Lyn
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+who00710 = 20  # Future Eye
+whs01540 = 35  # Ballista Barrage
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x6722F600  # FW/MF · forest
+id = "c04000710"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 292, technique = 159, pressure = 239, physical = 140, intelligence = 246, agility = 197, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ponto de fuga[C]\\nCusto de tensão [CPASSIVE01]-6
 description.ja = "[CPASSIVE01]消失点[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]消失点[C]\\n所有「射手」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]消失點[C]\\n所有「射手」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000710"
+head = "_face/04_GO1/c04000710/c04000710.g4tx"
+hair = "#897133"
+face = "#F1B67C"
+iris = "#C38B6A"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035230"  # Hika Rabeer
-moves = [
-  { move = 0x79E3E635, level = 1 },                         # Racing Flame
-  { move = 0xEFFC6FA8, level = 16 },                        # Warhead
-  { move = 0xD0A1DBC3, level = 27 },                        # Bungee Ball Burst
-  { move = 0x9EA7BBCD, level = 52 },                        # Magmire
-]
+id = "hika_rabeer"  # Hika Rabeer
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+whs01530 = 16  # Warhead
+who00990 = 27  # Bungee Ball Burst
+who01230 = 52  # Magmire
 
 [[edit.cards]]
-id = 0xB43ECDA2  # DF/MF · fire
+id = "c06035230"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 162, technique = 215, pressure = 219, physical = 209, intelligence = 216, agility = 252, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035230"
+head = "_face/06_GO3/c06035230/c06035230.g4tx"
+hair = "#A3A2A0"
+face = "#AC8864"
+iris = ""
+skin = "#AC8864"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026320"  # Alexis Watchorn
-moves = [
-  { move = 0x2BF596BF, level = 19 },                        # Tsunami Boost
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-  { move = 0xAC6D8A70, level = 34 },                        # Rainbow Arc
-  { move = 0xB2BEB853, level = 58 },                        # Whale Guard
-]
+id = "alexis_watchorn"  # Alexis Watchorn
 VRFW.MoveGrades = [
   { Move = 0x3EC287DE, Grade = 1 },                         # Bubble Gum
 ]
 
+[edit.moves]
+whs00460 = 19  # Tsunami Boost
+who00320 = 28  # Bubble Gum
+whs00490 = 34  # Rainbow Arc
+whd00490 = 58  # Whale Guard
+
 [[edit.cards]]
-id = 0x777D3499  # FW/DF · forest
+id = "c02026320"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 254, technique = 216, pressure = 170, physical = 169, intelligence = 190, agility = 203, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Vento a favor[C]\\nPoder das suas técnicas de [CP
 description.ja = "[CPASSIVE01]追い風[C]\\n[CPASSIVE01]風[C]属性の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]顺风[C]\\n[CPASSIVE01]风[C]属性必杀技的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]順風[C]\\n[CPASSIVE01]風[C]屬性必殺技的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026320"
+head = "_face/02_IE2/c02026320/c02026320.g4tx"
+hair = "#E6C43E"
+face = "#F8C89A"
+iris = "#2A8073"
+skin = "#F8C89A"

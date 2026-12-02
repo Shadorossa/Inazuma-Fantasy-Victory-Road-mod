@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033240"  # Soma Lobi
+id = "soma_lobi"  # Soma Lobi
 moves = [
-  { move = 0x1656F8F2, level = 8 },                         # Psychic Lift
-  { move = 0x900C8E0A, level = 34 },                        # Maestro's Call
-  { move = 0xC66BD10D, level = 44 },                        # Zigzag Spark
-  { move = 0xC79443BB, level = 54 },                        # Waterfall
+  { move = "whd01380", level = 8 },                         # Psychic Lift
+  { move = "whd01270", level = 34 },                        # Maestro's Call
+  { move = "who00080", level = 44 },                        # Zigzag Spark
+  { move = "whd01310", level = 54 },                        # Waterfall
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEA6EC8EC, level = 20 },                        # wsd000370
+  { move = "wsd000370", level = 20 },                        # wsd000370
 ]
 
 [[edit.cards]]
-id = 0xDE1404B9  # DF/MF · fire
+id = "c06033240"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 181, technique = 221, pressure = 248, physical = 186, intelligence = 278, agility = 216, freedom = 225 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Chamado do mestre[C]\\nAo ganhar um bloqueio, com 
 description.ja = "[CPASSIVE01]師の呼び声[C]\\nブロック成功時、[CPASSIVE01]スーパーノヴァ[C]の味方がピッチにいる間：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]师父的召唤[C]\\n拦截成功时、场上有[CPASSIVE01]超新星[C]的队友时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]師父的召喚[C]\\n攔截成功時、場上有[CPASSIVE01]超新星[C]的隊友時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033240"
+head = "_face/06_GO3/c06033240/c06033240.g4tx"
+hair = "#626F7F"
+face = "#F6E5CB"
+iris = "#DDBC53"
+skin = "#F6E5CB"

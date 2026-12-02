@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003280_5100"  # Jacques Cinquini
-moves = [
-  { move = 0x3297683F, level = 14 },                        # Warp Step
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0xB3CA3CB6, level = 53 },                        # Parkour Power
-  { move = 0xAC1ACF1C, level = 65 },                        # Flower Plower
-]
+
+[edit.moves]
+who00820 = 14  # Warp Step
+whs01540 = 50  # Ballista Barrage
+whs02440 = 53  # Parkour Power
+whs02150 = 65  # Flower Plower
 
 [[edit.cards]]
-id = 0x312F7F8B  # FW/MF · mountain
+id = "c04003280_5100"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 247, technique = 207, pressure = 166, physical = 190, intelligence = 176, agility = 154, freedom = 279 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003280_5100"
+head = "_face/04_GO1/c04003280/c04003280.g4tx"
+hair = "#C8D2D4"
+face = "#F1B67B"
+iris = "#953634"
+skin = "#F1B67B"

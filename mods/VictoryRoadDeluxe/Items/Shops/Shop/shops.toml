@@ -11,7 +11,7 @@ schema = 1
 id = "shops"
 story_shops = ["0x61245112", "0x1CF22DA7"]
 hide_spirits = true
-# no shop keeps its spirit rows: no spirit is ever given (Items/NoSpirits), so the Fabled exchange 0x66B2F9E6 (its
+# no shop keeps its spirit rows: no spirit is ever given (Items/Removed), so the Fabled exchange 0x66B2F9E6 (its
 # Market bar opens shop_menu_basara_top; every row is a Fabled spirit) is hidden, its bar leaves the Market and its
 # other openers open the General Store
 # the rows of an item item_config does not have (the game cannot list them) are hidden too
@@ -22,8 +22,6 @@ extra_items = [
     "em060317", "em110020", "em110024",
     # the Fabled Seed, which no game shop sells; stock 0 = no purchase limit (the game caps the stack at 4)
     { item = "ex0010", price = 200, stock = 0 },
-    # the story's last step (c09_trigger RunCmd_Phase23 AddItem) gives this tactic: the row unlocks with the story cleared flag
-    { item = "ht20160", unlock = [{ flag = "VRFW.story_cleared" }] },
 ]
 mod_outfits = true
 # every mod's crest with a shop price (`VRFW.Emblem` `shop`) gets a row: the General Store's crest tab
@@ -125,6 +123,9 @@ id = "technique_books"
 kinds = ["CONSUME"]
 key_prefixes = ["abl_000001", "VictoryRoadDeluxe.ultimate_evolution_manual"]
 sort = "catalog"
+# the upgrade book is a game shop row (Kizuna Shop, Vs Shop, 0xAF9EA088), so its price is this category's: three times
+# the 3 Passion Points its game cost converted to (owner 2026-11-30)
+prices = { abl_000001 = 9 }
 
 [[add.shop]]
 name = "general_store"
@@ -310,3 +311,99 @@ tk_tnm000001 = 1
 tk_tnm000002 = 1
 tk_ki000004 = 1
 tk_ki000005 = 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "shop_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.general_store_name"
+kind = "noun"
+text.en = "General Store"
+text.es = "Tienda general"
+text.fr = "Boutique générale"
+text.de = "Gemischtwarenladen"
+text.it = "Negozio generale"
+text.pt = "Loja geral"
+text.ja = "よろず屋"
+text.zh_hans = "综合商店"
+text.zh_hant = "綜合商店"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.training_shop_name"
+kind = "noun"
+text.en = "Training Shop"
+text.es = "Tienda de entrenamiento"
+text.fr = "Boutique d'entraînement"
+text.de = "Trainingsladen"
+text.it = "Negozio di allenamento"
+text.pt = "Loja de treino"
+text.ja = "トレーニングショップ"
+text.zh_hans = "训练商店"
+text.zh_hant = "訓練商店"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_name"
+kind = "noun"
+text.en = "Special Moves"
+text.es = "Supertécnicas"
+text.fr = "Supertechniques"
+text.de = "Spezialtechniken"
+text.it = "Supertecniche"
+text.pt = "Supertécnicas"
+text.ja = "必殺技"
+text.zh_hans = "必杀技"
+text.zh_hant = "必殺技"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_shot"
+kind = "noun"
+text.en = "Shot"
+text.es = "Tiro"
+text.fr = "Tir"
+text.de = "Schuss"
+text.it = "Tiro"
+text.pt = "Remate"
+text.ja = "シュート"
+text.zh_hans = "射门"
+text.zh_hant = "射門"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_dribble"
+kind = "noun"
+text.en = "Dribble"
+text.es = "Regate"
+text.fr = "Dribble"
+text.de = "Dribbling"
+text.it = "Dribbling"
+text.pt = "Drible"
+text.ja = "ドリブル"
+text.zh_hans = "盘带"
+text.zh_hant = "盤帶"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_block"
+kind = "noun"
+text.en = "Block"
+text.es = "Bloqueo"
+text.fr = "Défense"
+text.de = "Abwehr"
+text.it = "Difesa"
+text.pt = "Defesa"
+text.ja = "ブロック"
+text.zh_hans = "防守"
+text.zh_hant = "防守"
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.technique_shop_tab_catch"
+kind = "noun"
+text.en = "Catch"
+text.es = "Parada"
+text.fr = "Arrêt"
+text.de = "Parade"
+text.it = "Parata"
+text.pt = "Defesa do GR"
+text.ja = "キャッチ"
+text.zh_hans = "扑救"
+text.zh_hant = "撲救"

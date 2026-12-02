@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023280"  # Robert Skipolson
 birthday = { month = 12, day = 3 }
-moves = [
-  { move = 0x1F0836D6, level = 12 },                        # Comet Shot
-  { move = 0x70417B2E, level = 20 },                        # Deceptor Dribble
-  { move = 0x7B64F3D2, level = 29 },                        # Hawk Shot
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+
+[edit.moves]
+whs00140 = 12  # Comet Shot
+who00250 = 20  # Deceptor Dribble
+whs00100 = 29  # Hawk Shot
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xBB8E4616  # MF/FW · forest
+id = "c02023280"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 270, technique = 289, pressure = 177, physical = 161, intelligence = 236, agility = 161, freedom = 242 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Salto de esqui[C]\\nPor cada colega «Acrobata» e
 description.ja = "[CPASSIVE01]スキージャンプ[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]跳台滑雪[C]\\n场上每有1名「杂技型」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]跳台滑雪[C]\\n場上每有1名「雜技型」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023280"
+head = "_face/02_IE2/c02023280/c02023280.g4tx"
+hair = "#77707C"
+face = "#EFA77E"
+iris = ""
+skin = "#EFA77E"

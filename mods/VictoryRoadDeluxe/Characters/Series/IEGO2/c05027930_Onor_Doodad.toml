@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027930"  # Onor Doodad
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0xF88DC090, level = 1 },                         # Z Slash
-  { move = 0x05124F07, level = 25 },                        # Fission and Fusion
-  { move = 0xD0AF516E, level = 32 },                        # Asteride
-]
+id = "onor_doodad"  # Onor Doodad
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+who01170 = 1  # Z Slash
+whs01980 = 25  # Fission and Fusion
+whs02000 = 32  # Asteride
 
 [[edit.cards]]
-id = 0x1EEAD9E5  # FW/MF · forest
+id = "c05027930"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 261, technique = 188, pressure = 138, physical = 131, intelligence = 159, agility = 198, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão coletivo II[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]全員の後押し II[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体推进 II[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體推進 II[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027930"
+head = "_face/05_GO2/c05027930/c05027930.g4tx"
+hair = "#383757"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010310"  # Newt Tangels
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xEBD03938, level = 6 },                         # Utter Gutsiness Catch
-  { move = 0x2E1BAA18, level = 18 },                        # Crocodile Crush
-  { move = 0x78410D9E, level = 28 },                        # Venus Balltrap
-]
+id = "newt_tangels"  # Newt Tangels
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00250 = 6  # Utter Gutsiness Catch
+whk01200 = 18  # Crocodile Crush
+whk01260 = 28  # Venus Balltrap
 
 [[edit.cards]]
-id = 0x5D4B776C  # GK/MF · fire
+id = "c04010310"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 219, technique = 266, pressure = 207, physical = 190, intelligence = 197, agility = 231, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pequeno empurrão[C]\\nNo início de cada parte: t
 description.ja = "[CPASSIVE01]ひと押し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]小小助推[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]小小助推[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010310"
+head = "_face/04_GO1/c04010310/c04010310.g4tx"
+hair = "#BD9B5F"
+face = "#FEE0B4"
+iris = "#000000"
+skin = "#FFE0B4"

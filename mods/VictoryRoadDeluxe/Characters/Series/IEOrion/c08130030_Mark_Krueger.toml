@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130030"  # Mark Krueger
 birthday = { month = 11, day = 13 }
-moves = [
-  { move = 0x3A4FFB6C, level = 13 },                        # The Ikaros
-  { move = 0xB6F26F5F, level = 20 },                        # Tri-Pegasus
-  { move = 0xD8851BAF, level = 30 },                        # Unicorn Boost
-  { move = 0x94405906, level = 38 },                        # Grand Fenrir
-]
 VRFW.MoveGrades = [
   { Move = 0x94405906, Grade = 1 },                         # Grand Fenrir
 ]
 
+[edit.moves]
+who00520 = 13  # The Ikaros
+whs00680 = 20  # Tri-Pegasus
+whs01210 = 30  # Unicorn Boost
+whs01060 = 38  # Grand Fenrir
+
 [[edit.cards]]
-id = 0x1B074106  # MF/FW · forest
+id = "c08130030"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ao assalto do céu[C]\\nQuando um colega «Acrobat
 description.ja = "[CPASSIVE01]天への突撃[C]\\n「アクロバット」の味方のデュエル勝利時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冲向天空[C]\\n「杂技型」的队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]衝向天空[C]\\n「雜技型」的隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130030"
+head = "_face/03_IE3/c03031490/c03031490.g4tx"
+hair = "#B08546"
+face = "#FDCAAD"
+iris = "#529388"
+skin = "#FDCAAD"

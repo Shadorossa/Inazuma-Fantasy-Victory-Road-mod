@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037760"  # Justice Gavel
-moves = [
-  { move = 0x4F58F805, level = 14 },                        # Coil Turn
-  { move = 0x3B8D915B, level = 41 },                        # Meteor Shower
-  { move = 0xB4757AB8, level = 43 },                        # Divine Stamp
-  { move = 0x74B5C85D, level = 48 },                        # Security Shot
-]
+id = "justice_gavel"  # Justice Gavel
+
+[edit.moves]
+whd00030 = 14  # Coil Turn
+who00420 = 41  # Meteor Shower
+whd00190 = 43  # Divine Stamp
+whs00800 = 48  # Security Shot
 
 [[edit.cards]]
-id = 0x37B31C20  # DF/MF · forest
+id = "c03037760"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 211, technique = 197, pressure = 216, physical = 196, intelligence = 250, agility = 188, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Míssil da floresta[C]\\nPor cada colega «Velocis
 description.ja = "[CPASSIVE01]森のミサイル[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林之导弹[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林之導彈[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037760"
+head = "_face/03_IE3/c03037760/c03037760.g4tx"
+hair = "#A37783"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

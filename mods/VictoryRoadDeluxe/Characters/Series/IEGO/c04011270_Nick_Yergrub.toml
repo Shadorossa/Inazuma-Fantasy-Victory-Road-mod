@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04011270"  # Nick Yergrub
-moves = [
-  { move = 0xA7157B91, level = 7 },                         # Power Shield
-  { move = 0xE546F47E, level = 10 },                        # Dust Devil
-  { move = 0x4B3099D5, level = 33 },                        # Stomper Stopper
-  { move = 0x536C5E5D, level = 42 },                        # Volcano Head
-]
+
+[edit.moves]
+whk00020 = 7  # Power Shield
+whk01080 = 10  # Dust Devil
+whk00990 = 33  # Stomper Stopper
+whk01250 = 42  # Volcano Head
 
 [[edit.cards]]
-id = 0xB26FDDB8  # GK/MF · fire
+id = "c04011270"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011270"
+head = "_face/04_GO1/c04011270/c04011270.g4tx"
+hair = "#673942"
+face = "#DAC6A8"
+iris = "#4B5362"
+skin = "#DAC6A8"

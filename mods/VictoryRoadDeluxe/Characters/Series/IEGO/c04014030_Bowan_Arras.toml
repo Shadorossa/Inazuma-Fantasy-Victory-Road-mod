@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014030"  # Bowan Arras
-moves = [
-  { move = 0x928B9BED, level = 14 },                        # Optimal Trajectory
-  { move = 0xF88DC090, level = 26 },                        # Z Slash
-  { move = 0x5DA7EA06, level = 27 },                        # Boomerang Bluff
-  { move = 0x1876DB66, level = 45 },                        # Disaster Strike
-]
+id = "bowan_arras"  # Bowan Arras
+
+[edit.moves]
+whs01560 = 14  # Optimal Trajectory
+who01170 = 26  # Z Slash
+who00760 = 27  # Boomerang Bluff
+whs02080 = 45  # Disaster Strike
 
 [[edit.cards]]
-id = 0xE2593CE0  # FW/MF · forest
+id = "c04014030"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 339, control = 234, technique = 284, pressure = 192, physical = 144, intelligence = 203, agility = 205, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014030"
+head = "_face/04_GO1/c04014030/c04014030.g4tx"
+hair = "#405A71"
+face = "#F6E5CB"
+iris = "#1C3637"
+skin = "#F5E5CB"

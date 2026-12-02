@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036230"  # Chuckie Roper
-moves = [
-  { move = 0x49529150, level = 29 },                        # Snake Shot
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-  { move = 0x1D8F2331, level = 45 },                        # Yo-Yo Ball
-  { move = 0x316A7390, level = 51 },                        # Land Dragon
-]
+id = "chuckie_roper"  # Chuckie Roper
+
+[edit.moves]
+whs00120 = 29  # Snake Shot
+whd00330 = 30  # Fake Bomber
+whd00650 = 45  # Yo-Yo Ball
+whs00670 = 51  # Land Dragon
 
 [[edit.cards]]
-id = 0xF4B34DEB  # MF/DF · mountain
+id = "c03036230"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cálculo da montanha[C]\\nPor cada colega «Céreb
 description.ja = "[CPASSIVE01]山の計算[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]山之计算[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山之計算[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036230"
+head = "_face/03_IE3/c03036230/c03036230.g4tx"
+hair = "#D5D59F"
+face = "#FFE1B2"
+iris = "#864237"
+skin = "#FFE1B2"

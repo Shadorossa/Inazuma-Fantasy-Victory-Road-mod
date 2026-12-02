@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013270"  # Roland Dent
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0x7D6E9A87, level = 7 },                         # The Wall
-  { move = 0x24E5068E, level = 25 },                        # Fractal Repeller
-  { move = 0xBA662B00, level = 57 },                        # Pterrordactyl Swoop
-]
+id = "roland_dent"  # Roland Dent
+
+[edit.moves]
+who00710 = 6  # Future Eye
+whd00010 = 7  # The Wall
+whd00970 = 25  # Fractal Repeller
+whd00990 = 57  # Pterrordactyl Swoop
 
 [[edit.cards]]
-id = 0x18661533  # DF/MF · mountain
+id = "c04013270"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrategista de Montanha[C]\\nTécnica [CPASSIVE01
 description.ja = "[CPASSIVE01]山の策士[C]\\n山属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之策士[C]\\n所有山属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之策士[C]\\n所有山屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013270"
+head = "_face/04_GO1/c04013270/c04013270.g4tx"
+hair = "#624640"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

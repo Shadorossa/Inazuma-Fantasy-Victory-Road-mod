@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029200"  # Audry Orange
-moves = [
-  { move = 0x41F3CDC2, level = 17 },                        # Scorching Tackle
-  { move = 0x2EBA803A, level = 26 },                        # Dirt Ball
-  { move = 0xACAC21CE, level = 33 },                        # Fake Ball
-  { move = 0x4F9953BB, level = 39 },                        # Baby Corodragon
-]
+id = "audry_orange"  # Audry Orange
+
+[edit.moves]
+who00070 = 17  # Scorching Tackle
+whs00360 = 26  # Dirt Ball
+whd00080 = 33  # Fake Ball
+whs00420 = 39  # Baby Corodragon
 
 [[edit.cards]]
-id = 0x1CEA2C7A  # MF/FW · fire
+id = "c02029200"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Ligação de forja[C]\\nPoder de [CR]Dragão CoroC
 description.ja = "[CPASSIVE01]鍛冶場の連携[C]\\nチーム全員の[CR]コロドラシュート[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]熔炉联动[C]\\n全队[CR]龙漫飞射[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]熔爐聯動[C]\\n全隊[CR]快樂龍射門[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029200"
+head = "_face/02_IE2/c02029200/c02029200.g4tx"
+hair = "#EF941C"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

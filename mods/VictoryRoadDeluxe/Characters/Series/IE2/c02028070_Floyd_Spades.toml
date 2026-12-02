@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028070"  # Floyd Spades
-moves = [
-  { move = 0x1ECA5CE1, level = 23 },                        # Wrath Shot
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-  { move = 0xC5EF0563, level = 30 },                        # Three-Legged Rush
-  { move = 0x592A96B4, level = 38 },                        # Afterimage
-]
+id = "floyd_spades"  # Floyd Spades
+
+[edit.moves]
+whs00040 = 23  # Wrath Shot
+whs00540 = 30  # Double Grenade
+who00280 = 30  # Three-Legged Rush
+who00160 = 38  # Afterimage
 
 [[edit.cards]]
-id = 0xE89309B6  # MF/FW · mountain
+id = "c02028070"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 254, technique = 263, pressure = 184, physical = 169, intelligence = 227, agility = 158, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ritmo do cume[C]\\nPor cada colega de Montanha em 
 description.ja = "[CPASSIVE01]山頂のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山巅节奏[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山巔節奏[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028070"
+head = "_face/02_IE2/c02028070/c02028070.g4tx"
+hair = "#836A4F"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808140"  # Vladimir
-moves = [
-  { move = 0xB0F8060A, level = 13 },                        # Ozone Flayer
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x433E65C8, level = 30 },                        # Off-Balance Pisa Kick
-  { move = 0x91CEE43D, level = 38 },                        # Phalanx
-]
+id = "vladimir"  # Vladimir
+
+[edit.moves]
+whd00790 = 13  # Ozone Flayer
+who00750 = 20  # Frosticle
+whs03030 = 30  # Off-Balance Pisa Kick
+whd01370 = 38  # Phalanx
 
 [[edit.cards]]
-id = 0xA9ADFB4C  # DF/GK · forest
+id = "c11808140"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 170, technique = 155, pressure = 239, physical = 203, intelligence = 234, agility = 205, freedom = 290 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sentinela do reino[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]王国の番人[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]王国哨兵[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]王國哨兵[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808140"
+head = "_face/11_VICTORY/c11808140/c11808140.g4tx"
+hair = "#484349"
+face = "#FDC7A1"
+iris = "#5B6A6F"
+skin = "#FDC7A1"

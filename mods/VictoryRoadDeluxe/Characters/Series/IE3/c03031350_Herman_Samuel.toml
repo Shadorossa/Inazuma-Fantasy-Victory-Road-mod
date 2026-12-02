@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031350"  # Herman Samuel
-moves = [
-  { move = 0x68982058, level = 1 },                         # Armadillo Circus
-  { move = 0x2EBA803A, level = 32 },                        # Dirt Ball
-  { move = 0xB1FBC783, level = 58 },                        # Reflect Buster
-  { move = 0x132416F6, level = 66 },                        # Dog Run
-]
+id = "herman_samuel"  # Herman Samuel
+
+[edit.moves]
+who00340 = 1  # Armadillo Circus
+whs00360 = 32  # Dirt Ball
+whs00280 = 58  # Reflect Buster
+who00610 = 66  # Dog Run
 
 [[edit.cards]]
-id = 0x3EFCB8E3  # MF/FW · forest
+id = "c03031350"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 204, technique = 163, pressure = 244, physical = 211, intelligence = 205, agility = 258, freedom = 383 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulmão de acrobata[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]アクロバットの肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]杂技演员的肺活量[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]雜技演員的肺活量[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031350"
+head = "_face/03_IE3/c03031350/c03031350.g4tx"
+hair = "#506633"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

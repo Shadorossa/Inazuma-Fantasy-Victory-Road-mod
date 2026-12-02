@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030010"  # Serge Atanas
-moves = [
-  { move = 0xC6978232, level = 13 },                        # Dinosaur Roar
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0x7748D3F2, level = 30 },                        # Devil Ball
-  { move = 0x6B97E265, level = 38 },                        # Bull Rush
-]
+id = "serge_atanas"  # Serge Atanas
+
+[edit.moves]
+whs01600 = 13  # Dinosaur Roar
+who00500 = 20  # Heel Drop
+who00650 = 30  # Devil Ball
+whs03200 = 38  # Bull Rush
 
 [[edit.cards]]
-id = 0xE26DF021  # FW/MF · wind
+id = "c08030010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Bola do Diabo[C]\\nCom a bola, no meio-campo adver
 description.ja = "[CPASSIVE01]悪魔のボール[C]\\nボール保持中、敵陣：[CR]デビルボール[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]恶魔之球[C]\\n持球时、在对方半场：[CR]恶魔球[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]惡魔之球[C]\\n持球時、在對方半場：[CR]惡魔之球[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030010"
+head = "_face/08_ORION/c08030010/c08030010.g4tx"
+hair = "#4B5765"
+face = "#FEDAB8"
+iris = "#E3F72F"
+skin = "#FEDAB8"

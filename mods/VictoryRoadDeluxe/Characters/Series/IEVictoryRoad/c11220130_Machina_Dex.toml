@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220130"  # Machina Dex
-moves = [
-  { move = 0xD262F964, level = 13 },                        # Format Disk
-  { move = 0xF7E49F60, level = 20 },                        # Magnetism
-  { move = 0x93885A64, level = 30 },                        # Fire Drill
-  { move = 0x650FA58E, level = 38 },                        # Spin Out
-]
+
+[edit.moves]
+who01040 = 13  # Format Disk
+whd01030 = 20  # Magnetism
+whd01070 = 30  # Fire Drill
+who00940 = 38  # Spin Out
 
 [[edit.cards]]
-id = 0xF8033562  # DF/MF · mountain
+id = "c11220130"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 182, technique = 165, pressure = 232, physical = 286, intelligence = 258, agility = 211, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mente de Máquina[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]機械の頭脳[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\nインテリジェンス[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]机器之心[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：智力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]機器之心[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：智力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220130"
+head = "_face/11_VICTORY/c11220130/c11220130.g4tx"
+hair = "#B09B62"
+face = "#FDC7A1"
+iris = "#738052"
+skin = "#FCC7A1"

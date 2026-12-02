@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090010"  # Shawn Froste
 birthday = { month = 12, day = 22 }
-moves = [
-  { move = 0xF4533922, level = 13 },                        # Cold Front
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-]
 celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
 celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
 
+[edit.moves]
+whs02930 = 13  # Cold Front
+whd00240 = 20  # Land of Ice
+who00290 = 30  # Aurora Dribble
+who00750 = 30  # Frosticle
+
 [[edit.cards]]
-id = 0x5E959869  # FW/MF · wind
+id = "c07090010"  # FW/MF · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 247 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Rei da nevasca[C]\\nPoder de [CPASSIVE01]remate[C]
 description.ja = "[CPASSIVE01]吹雪の王[C]\\n[CPASSIVE01]白恋中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]暴雪之王[C]\\n所有[CPASSIVE01]白恋[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]暴雪之王[C]\\n所有[CPASSIVE01]白戀[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090010"
+head = "_face/07_ARES/c07090010/c07090010.g4tx"
+hair = "#9F97C7"
+face = "#FAD3C4"
+iris = "#5C7472"
+skin = "#FAD3C4"

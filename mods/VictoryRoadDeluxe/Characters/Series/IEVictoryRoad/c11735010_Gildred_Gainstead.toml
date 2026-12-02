@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735010"  # Gildred Gainstead
-moves = [
-  { move = 0xE937AD43, level = 1 },                         # Dragon Slayer
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "gildred_gainstead"  # Gildred Gainstead
+
+[edit.moves]
+whs01030 = 1  # Dragon Slayer
+whd00090 = 20  # Shadow Stitch
+whd00840 = 30  # Spatial Portal
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x918475E6  # DF/GK · forest
+id = "c11735010"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mão de Forja[C]\\nPoder das supertécnicas [CPASS
 description.ja = "[CPASSIVE01]鍛冶の手[C]\\nチーム全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]锻造之手[C]\\n全队[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鍛造之手[C]\\n全隊[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735010"
+head = "_face/11_VICTORY/c11735010/c11735010.g4tx"
+hair = "#DCC4A0"
+face = "#C38C77"
+iris = "#407C62"
+skin = "#C38C77"

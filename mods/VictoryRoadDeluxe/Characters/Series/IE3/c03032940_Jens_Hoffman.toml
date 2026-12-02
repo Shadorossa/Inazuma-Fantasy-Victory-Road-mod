@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032940"  # Jens Hoffman
-moves = [
-  { move = 0x7FE98F60, level = 1 },                         # Ganymede Ray
-  { move = 0x18C035B4, level = 13 },                        # Ghost Pull
-  { move = 0xB37CD264, level = 30 },                        # Am-Bush
-  { move = 0x6730D416, level = 46 },                        # Emperor Penguin No. 1
-]
+id = "jens_hoffman"  # Jens Hoffman
+
+[edit.moves]
+whs00700 = 1  # Ganymede Ray
+whd00150 = 13  # Ghost Pull
+whd00590 = 30  # Am-Bush
+whs00610 = 46  # Emperor Penguin No. 1
 
 [[edit.cards]]
-id = 0x38C5A39A  # FW/DF · forest
+id = "c03032940"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vanguarda que pressiona[C]\\nSe estiver a ganhar:\
 description.ja = "[CPASSIVE01]圧をかける先陣[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]施压的先锋[C]\\n领先时：全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]施壓的先鋒[C]\\n領先時：全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032940"
+head = "_face/03_IE3/c03032940/c03032940.g4tx"
+hair = "#596394"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#EFB779"

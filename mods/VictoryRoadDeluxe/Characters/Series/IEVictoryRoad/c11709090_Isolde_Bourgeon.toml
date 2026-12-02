@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709090"  # Isolde Bourgeon
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x47657634, level = 20 },                        # Flame Breath
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+id = "isolde_bourgeon"  # Isolde Bourgeon
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+whk00290 = 20  # Flame Breath
+whk00210 = 30  # Blazing Knuckle
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0x542B3A86  # GK/DF · fire
+id = "c11709090"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso tranquilo[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]落ち着いた鼓動[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]平稳脉搏[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]平穩脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709090"
+head = "_face/11_VICTORY/c11709090/c11709090.g4tx"
+hair = "#85312F"
+face = "#F1B787"
+iris = "#BD3455"
+skin = "#F1B787"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003920"  # Creed Craving
-moves = [
-  { move = 0xBE0E4AD0, level = 5 },                         # Fireball Knuckle
-  { move = 0x44E1A25A, level = 9 },                         # Pressure Punch
-  { move = 0xE9968761, level = 19 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 40 },                        # Blazing Knuckle
-]
+id = "creed_craving"  # Creed Craving
+
+[edit.moves]
+whk00030 = 5  # Fireball Knuckle
+whk00090 = 9  # Pressure Punch
+whk00150 = 19  # Rocket Kobushi
+whk00210 = 40  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x061C0880  # GK/DF · fire
+id = "c01003920"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reação obstinada[C]\\nSe estiver a perder:\\nté
 description.ja = "[CPASSIVE01]執念の反応[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]执拗反应[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]執拗反應[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003920"
+head = "_face/01_IE1/c01003920/c01003920.g4tx"
+hair = "#947D47"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

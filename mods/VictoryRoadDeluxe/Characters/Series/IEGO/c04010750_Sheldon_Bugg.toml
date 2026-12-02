@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010750"  # Sheldon Bugg
-moves = [
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0x7F15DC5F, level = 23 },                        # Desert Drift
-  { move = 0xE8F5C774, level = 33 },                        # Megalodon
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-]
+id = "sheldon_bugg"  # Sheldon Bugg
+
+[edit.moves]
+who00760 = 22  # Boomerang Bluff
+who01180 = 23  # Desert Drift
+whs01130 = 33  # Megalodon
+whd00780 = 35  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x3E2E1AB4  # DF/MF · mountain
+id = "c04010750"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 162, technique = 248, pressure = 243, physical = 257, intelligence = 230, agility = 171, freedom = 297 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010750"
+head = "_face/04_GO1/c04010750/c04010750.g4tx"
+hair = "#4F4A47"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

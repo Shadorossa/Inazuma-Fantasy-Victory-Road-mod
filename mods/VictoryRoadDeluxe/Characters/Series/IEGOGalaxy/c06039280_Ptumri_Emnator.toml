@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039280"  # Ptumri Emnator
-moves = [
-  { move = 0x568262FA, level = 1 },                         # Dark Tornado
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xEDBAD1F1, level = 38 },                        # Brimstone Rain
-  { move = 0xBD2BB49C, level = 53 },                        # Dark Matter
-]
+
+[edit.moves]
+whs00430 = 1  # Dark Tornado
+who00630 = 30  # Ultra Moon
+whs01630 = 38  # Brimstone Rain
+whs01350 = 53  # Dark Matter
 
 [[edit.cards]]
-id = 0x1D1CABD1  # FW/MF · forest
+id = "c06039280"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 255, technique = 252, pressure = 204, physical = 167, intelligence = 230, agility = 188, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Tornado de outro mundo[C]\\nSe estiver a perder: p
 description.ja = "[CPASSIVE01]異界の竜巻[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]异界龙卷[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]異界龍捲[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039280"
+head = "_face/06_GO3/c06039280/c06039280.g4tx"
+hair = "#3E403B"
+face = "#F7E6CC"
+iris = "#9DAFD5"
+skin = "#F6E6CC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028440"  # Elinor Maven
-moves = [
-  { move = 0x520F1E48, level = 12 },                        # Psycho Shot
-  { move = 0x568262FA, level = 20 },                        # Dark Tornado
-  { move = 0x2C3D95DD, level = 35 },                        # Sleeping Dust
-  { move = 0x1B854A64, level = 45 },                        # Cosmic Blast
-]
+id = "elinor_maven"  # Elinor Maven
+
+[edit.moves]
+whs00230 = 12  # Psycho Shot
+whs00430 = 20  # Dark Tornado
+whd00470 = 35  # Sleeping Dust
+whs00740 = 45  # Cosmic Blast
 
 [[edit.cards]]
-id = 0xC4B7F2A9  # FW/DF · forest
+id = "c02028440"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pulso em bloco[C]\\nControlo [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]一丸の鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028440"
+head = "_face/02_IE2/c02028440/c02028440.g4tx"
+hair = "#7A6F1F"
+face = "#F1B67C"
+iris = "#557685"
+skin = "#F1B67C"

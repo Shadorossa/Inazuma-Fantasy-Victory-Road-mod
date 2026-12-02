@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028200"  # Camilla Textor
-moves = [
-  { move = 0x1ECA5CE1, level = 17 },                        # Wrath Shot
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0xA8E0F6C2, level = 35 },                        # Kung Fu Header
-  { move = 0x1A472053, level = 47 },                        # Double Wrath Shot
-]
+id = "camilla_textor"  # Camilla Textor
+
+[edit.moves]
+whs00040 = 17  # Wrath Shot
+who00140 = 26  # Bewildered
+whs00290 = 35  # Kung Fu Header
+whs00640 = 47  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0xA4564B1F  # FW/MF · wind
+id = "c02028200"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate de ar fresco[C]\\nQuando um colega «Canhon
 description.ja = "[CPASSIVE01]新鮮な風のシュート[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]清风射门[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]清風射門[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028200"
+head = "_face/02_IE2/c02028200/c02028200.g4tx"
+hair = "#908EC2"
+face = "#FFE1B1"
+iris = "#935D6B"
+skin = "#FFE1B1"

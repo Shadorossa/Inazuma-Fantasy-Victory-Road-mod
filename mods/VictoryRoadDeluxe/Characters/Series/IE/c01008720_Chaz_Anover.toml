@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008720"  # Chaz Anover
-moves = [
-  { move = 0x0455B9CE, level = 18 },                        # Run Ball Run
-  { move = 0x427719AC, level = 29 },                        # Gale Dash
-  { move = 0x322F0C40, level = 35 },                        # Spider Web
-  { move = 0x4AD6453E, level = 42 },                        # Back Tornado
-]
+id = "chaz_anover"  # Chaz Anover
+
+[edit.moves]
+whs00250 = 18  # Run Ball Run
+who00270 = 29  # Gale Dash
+whd00060 = 35  # Spider Web
+whs00320 = 42  # Back Tornado
 
 [[edit.cards]]
-id = 0xDB83A28B  # MF/FW · forest
+id = "c01008720"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 240, technique = 228, pressure = 209, physical = 188, intelligence = 221, agility = 200, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estratégia equilibrada[C]\\nQuando um colega ganh
 description.ja = "[CPASSIVE01]均衡の戦略[C]\\n味方のデュエル勝利時：リキャスト時間[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]均衡战略[C]\\n队友赢得对决时：冷却时间[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]均衡戰略[C]\\n隊友贏得對決時：冷卻時間[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008720"
+head = "_face/01_IE1/c01008720/c01008720.g4tx"
+hair = "#645633"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014130"  # Dexter Poine
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0xD6649385, level = 19 },                        # Tusk Force
-  { move = 0xB58AE80E, level = 28 },                        # Silk Road
-]
+id = "dexter_poine"  # Dexter Poine
+
+[edit.moves]
+who00710 = 6  # Future Eye
+whd00770 = 13  # Thief's Eye
+whs02500 = 19  # Tusk Force
+who01200 = 28  # Silk Road
 
 [[edit.cards]]
-id = 0xE39B56D7  # FW/MF · forest
+id = "c04014130"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 273, technique = 204, pressure = 192, physical = 189, intelligence = 200, agility = 154, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014130"
+head = "_face/04_GO1/c04014130/c04014130.g4tx"
+hair = "#5B4F3C"
+face = "#FECA88"
+iris = ""
+skin = "#FFCA88"

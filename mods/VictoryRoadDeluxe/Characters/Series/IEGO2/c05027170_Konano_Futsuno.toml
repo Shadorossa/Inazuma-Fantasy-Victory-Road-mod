@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027170"  # Konano Futsuno
-moves = [
-  { move = 0x17110E3B, level = 10 },                        # Jumbo Sandwich
-  { move = 0x4031A7F5, level = 17 },                        # Mole Fake
-  { move = 0xC41097D5, level = 20 },                        # Acrobotics
-  { move = 0xDD0BA694, level = 35 },                        # Okehazama Ravine
-]
+id = "konano_futsuno"  # Konano Futsuno
+
+[edit.moves]
+whd00850 = 10  # Jumbo Sandwich
+who00170 = 17  # Mole Fake
+whd01110 = 20  # Acrobotics
+whd01100 = 35  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x74954D59  # DF/MF · mountain
+id = "c05027170"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pé de apoio de ilusionista[C]\\nQuando um colega 
 description.ja = "[CPASSIVE01]幻術師の軸足[C]\\n「トリックスター」の味方がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]幻术师的支撑脚[C]\\n「幻术师」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]幻術師的支撐腳[C]\\n「幻術師」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027170"
+head = "_face/05_GO2/c05027170/c05027170.g4tx"
+hair = "#574537"
+face = "#F0CFB0"
+iris = "#0C391D"
+skin = "#F0CFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060010"  # Jenny Okutba
-moves = [
-  { move = 0x3D794772, level = 13 },                        # Deep Diver
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0xDCF43422, level = 30 },                        # Aurora Dribble
-  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
-]
+id = "jenny_okutba"  # Jenny Okutba
+
+[edit.moves]
+whd10040 = 13  # Deep Diver
+whd00750 = 20  # Whirlpool
+who00290 = 30  # Aurora Dribble
+whs00930 = 38  # Northern Impact
 
 [[edit.cards]]
-id = 0x73BF3A1C  # DF/MF · wind
+id = "c11060010"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré Cheia no Flanco[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]サイドの満ち潮[C]\\nピッチ上の[CPASSIVE01]東風異国館[C]の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]边路涨潮[C]\\n场上每有1名[CPASSIVE01]东风异国馆[C]的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]邊路漲潮[C]\\n場上每有1名[CPASSIVE01]東風異國館[C]的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060010"
+head = "_face/11_VICTORY/c11060010/c11060010.g4tx"
+hair = "#6969A5"
+face = "#FEE0D6"
+iris = "#8B8CC3"
+skin = "#FEE0D6"

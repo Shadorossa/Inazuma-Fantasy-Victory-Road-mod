@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732120"  # Hexine Cantation
-moves = [
-  { move = 0xA4B51923, level = 1 },                         # The Typhoon
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "hexine_cantation"  # Hexine Cantation
+
+[edit.moves]
+whs00990 = 1  # The Typhoon
+whd00280 = 20  # The Tower
+whd00790 = 30  # Ozone Flayer
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x26BC74AB  # DF/GK · wind
+id = "c11732120"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Bloco de Gelo Coral[C]\\nNo seu meio-campo:\\npode
 description.ja = "[CPASSIVE01]合唱の氷塊[C]\\n自陣：チーム全員の[CR]パーフェクト・タワー[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]合唱冰块[C]\\n在己方半场：全队[CR]完美巨塔[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]合唱冰塊[C]\\n在己方半場：全隊[CR]完美高塔[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732120"
+head = "_face/11_VICTORY/c11732120/c11732120.g4tx"
+hair = "#B498D2"
+face = "#FEDACA"
+iris = "#453653"
+skin = "#FFDACA"

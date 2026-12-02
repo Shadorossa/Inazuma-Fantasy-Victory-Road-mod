@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130040"  # Ronaldo Ramallets
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x5E233E68, level = 20 },                        # Super Elastico
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0xAA67E325, level = 38 },                        # Desert Blast
-]
+id = "ronaldo_ramallets"  # Ronaldo Ramallets
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+who00560 = 20  # Super Elastico
+whd00660 = 30  # Rolling Slide
+whd00580 = 38  # Desert Blast
 
 [[edit.cards]]
-id = 0xA20EA728  # MF/DF · fire
+id = "c07130040"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 254, technique = 271, pressure = 190, physical = 182, intelligence = 236, agility = 189, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Superelástico II[C]\\nAo ganhar com uma supertéc
 description.ja = "[CPASSIVE01]スーパーエラスティックII[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]超级弹性II[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]超級彈性II[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130040"
+head = "_face/07_ARES/c07130040/c07130040.g4tx"
+hair = "#FFF7C9"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

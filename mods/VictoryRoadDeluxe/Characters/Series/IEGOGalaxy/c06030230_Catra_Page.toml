@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030230"  # Catra Page
-moves = [
-  { move = 0x2C3D95DD, level = 18 },                        # Sleeping Dust
-  { move = 0x0D0B77EA, level = 38 },                        # Floral Fiesta
-  { move = 0x0AC37488, level = 39 },                        # Heavenly Drive
-  { move = 0x7DD6FEF8, level = 54 },                        # Athena's Anthem
-]
+
+[edit.moves]
+whd00470 = 18  # Sleeping Dust
+whd01090 = 38  # Floral Fiesta
+whs01080 = 39  # Heavenly Drive
+who00850 = 54  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x83E03D90  # FW/MF · wind
+id = "c06030230"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 235, technique = 261, pressure = 220, physical = 135, intelligence = 212, agility = 203, freedom = 375 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Canto de Atena[C]\\nCom um colega «Divino» em ca
 description.ja = "[CPASSIVE01]アテナの歌[C]\\n「神」の味方がピッチにいる間：\\n[CR]オリンポスハーモニー[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]雅典娜之歌[C]\\n场上有「神圣」的队友时：[CR]奥林匹斯协奏曲[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]雅典娜之歌[C]\\n場上有「神聖」的隊友時：[CR]奧林帕斯合奏[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030230"
+head = "_face/06_GO3/c06030230/c06030230.g4tx"
+hair = "#DEC8EF"
+face = "#F6E5CB"
+iris = "#EDB0B8"
+skin = "#F6E5CB"

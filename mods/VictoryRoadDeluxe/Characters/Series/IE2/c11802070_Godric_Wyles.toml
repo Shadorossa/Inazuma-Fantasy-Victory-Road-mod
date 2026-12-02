@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11802070"  # Godric Wyles
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x74B5C85D, level = 20 },                        # Security Shot
-  { move = 0x750E6DAB, level = 30 },                        # Matador Feint
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "godric_wyles"  # Godric Wyles
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00800 = 20  # Security Shot
+who00550 = 30  # Matador Feint
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xECFF22DC  # MF/FW · forest
+id = "c11802070"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 250, technique = 252, pressure = 190, physical = 181, intelligence = 230, agility = 186, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Olhar de general[C]\\nPor cada colega «Cérebro»
 description.ja = "[CPASSIVE01]将軍の眼差し[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nコントロール[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]将军的目光[C]\\n场上每有1名「智将」的队友：控球[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]將軍的目光[C]\\n場上每有1名「智將」的隊友：控球[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11802070"
+head = "_face/11_VICTORY/c11802070/c11802070.g4tx"
+hair = "#25545A"
+face = "#DACBA4"
+iris = "#000000"
+skin = "#DACBA4"

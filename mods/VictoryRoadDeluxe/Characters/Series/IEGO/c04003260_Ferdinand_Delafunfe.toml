@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003260"  # Ferdinand Delafünfe
 moves = [
-  { move = 0x64CDCFB9, level = 28 },                        # Rising Dragon
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0x3663DB4C, level = 50 },                        # Utter Gutsiness Bat
-  { move = 0x44BCDB47, level = 64 },                        # Pyroclastic
+  { move = "who00840", level = 28 },                        # Rising Dragon
+  { move = "whs01540", level = 50 },                        # Ballista Barrage
+  { move = "whs00270", level = 50 },                        # Utter Gutsiness Bat
+  { move = "who00770", level = 64 },                        # Pyroclastic
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9B4E5206, level = 20 },                        # wks00190
+  { move = "wks00190", level = 20 },                        # wks00190
 ]
 
 [[edit.cards]]
-id = 0x3C1D0DC2  # MF/FW · fire
+id = "c04003260"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Sangue de dragão[C]\\nPoder de [CR]Ascensão do D
 description.ja = "[CPASSIVE01]竜の血[C]\\n[CPASSIVE01]ドラゴンリンク[C]の味方全員の[CR]昇り龍[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]龙之血[C]\\n所有[CPASSIVE01]巨龙联队[C]的队友的[CR]升龙[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]龍之血[C]\\n所有[CPASSIVE01]巨龍聯隊[C]的隊友的[CR]昇龍[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003260"
+head = "_face/04_GO1/c04003260/c04003260.g4tx"
+hair = "#C8D2D4"
+face = "#C77454"
+iris = "#658560"
+skin = "#C77354"

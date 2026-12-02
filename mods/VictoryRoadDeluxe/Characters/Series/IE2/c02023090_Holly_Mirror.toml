@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023090"  # Holly Mirror
-moves = [
-  { move = 0x74B5C85D, level = 1 },                         # Security Shot
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x0710C61E, level = 24 },                        # Perimeter Zone
-  { move = 0xAF28F5A0, level = 52 },                        # The Tower
-]
+id = "holly_mirror"  # Holly Mirror
+
+[edit.moves]
+whs00800 = 1  # Security Shot
+whs00190 = 13  # Spiral Shot
+whd00440 = 24  # Perimeter Zone
+whd00280 = 52  # The Tower
 
 [[edit.cards]]
-id = 0xA111A339  # FW/DF · fire
+id = "c02023090"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Espelho de remate[C]\\nCom um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]シュートミラー[C]\\n[CPASSIVE01]ＳＰフィクサーズ[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]射门之镜[C]\\n场上有[CPASSIVE01]SP护卫队[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]射門之鏡[C]\\n場上有[CPASSIVE01]SP護衛隊[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023090"
+head = "_face/02_IE2/c02023090/c02023090.g4tx"
+hair = "#4A5135"
+face = "#AC8C75"
+iris = "#5AB6B5"
+skin = "#AC8C75"

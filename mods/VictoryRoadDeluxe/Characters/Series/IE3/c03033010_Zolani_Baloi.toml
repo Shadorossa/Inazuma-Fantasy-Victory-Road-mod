@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033010"  # Zolani Baloi
-moves = [
-  { move = 0xF5C2A0A5, level = 1 },                         # Capoeira Grab
-  { move = 0x8FBCFC3C, level = 8 },                         # Blazing Knuckle
-  { move = 0x8DFA4265, level = 20 },                        # Toughness Block
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-]
+id = "zolani_baloi"  # Zolani Baloi
+
+[edit.moves]
+whk00640 = 1  # Capoeira Grab
+whk00210 = 8  # Blazing Knuckle
+whk00110 = 20  # Toughness Block
+whk00170 = 38  # Gigant Wall
 
 [[edit.cards]]
-id = 0xF2DF0B35  # GK/DF · mountain
+id = "c03033010"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Capitão da savana[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]サバンナのキャプテン[C]\\nピッチ上の[CPASSIVE01]ザ・グレイトホーン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]草原队长[C]\\n场上每有1名[CPASSIVE01]蛮角巨兽[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]草原隊長[C]\\n場上每有1名[CPASSIVE01]雄偉巨角[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033010"
+head = "_face/03_IE3/c03033010/c03033010.g4tx"
+hair = "#A8B22A"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

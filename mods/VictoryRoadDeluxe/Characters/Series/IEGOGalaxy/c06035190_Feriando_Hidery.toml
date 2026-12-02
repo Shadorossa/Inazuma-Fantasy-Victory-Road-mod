@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035190"  # Feriando Hidery
-moves = [
-  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
-  { move = 0x066442FB, level = 33 },                        # Gusher Crusher
-  { move = 0x00A10ABD, level = 38 },                        # Ball Lightning
-  { move = 0x44BCDB47, level = 46 },                        # Pyroclastic
-]
+id = "feriando_hidery"  # Feriando Hidery
+
+[edit.moves]
+who00700 = 1  # Grand Slam
+whs02490 = 33  # Gusher Crusher
+who00800 = 38  # Ball Lightning
+who00770 = 46  # Pyroclastic
 
 [[edit.cards]]
-id = 0x4C979B71  # MF/FW · fire
+id = "c06035190"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035190"
+head = "_face/06_GO3/c06035190/c06035190.g4tx"
+hair = "#7F6A79"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77354"

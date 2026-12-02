@@ -6,3 +6,34 @@ menu = "vs_route_town_menu"
 add_commands = [
     { layer = "vsroute00_00_background", input = "CMD_FUNC4", command = "CMD_FUNCTION", arg = 0x4886BD6A },   # basicqol_board_hide
 ]
+
+[[VRFW.MenuPatch.embed]]
+type = "VRFW.Game.Text"
+schema = 2
+table = "menu_text"
+
+# X while the hideable nodes are shown
+[[VRFW.MenuPatch.embed.add]]
+id = "BasicQOL.BoardHideGuide"
+text.en = "Hide"
+text.es = "Ocultar"
+text.fr = "Masquer"
+text.de = "Ausblenden"
+text.it = "Nascondi"
+text.pt = "Ocultar"
+text.ja = "非表示"
+text.zh_hans = "隐藏"
+text.zh_hant = "隱藏"
+
+# X while they are hidden
+[[VRFW.MenuPatch.embed.add]]
+id = "BasicQOL.BoardShowGuide"
+text.en = "Show"
+text.es = "Mostrar"
+text.fr = "Afficher"
+text.de = "Einblenden"
+text.it = "Mostra"
+text.pt = "Mostrar"
+text.ja = "表示"
+text.zh_hans = "显示"
+text.zh_hant = "顯示"

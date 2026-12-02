@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031510"  # A'tac
-moves = [
-  { move = 0xE452F107, level = 5 },                         # Dust Javelin
-  { move = 0xAC91D94F, level = 15 },                        # Major Miner
-  { move = 0xC6978232, level = 28 },                        # Dinosaur Roar
-  { move = 0xE35B59DB, level = 50 },                        # Twin Sun Smash
-]
+id = "a_tac"  # A'tac
+
+[edit.moves]
+whs02520 = 5  # Dust Javelin
+who01210 = 15  # Major Miner
+whs01600 = 28  # Dinosaur Roar
+whs02120 = 50  # Twin Sun Smash
 
 [[edit.cards]]
-id = 0x0C252EF2  # FW/MF · mountain
+id = "c06031510"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 250, technique = 205, pressure = 243, physical = 230, intelligence = 246, agility = 230, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rugido do dinossauro[C]\\nQuando um colega marca: 
 description.ja = "[CPASSIVE01]恐竜の咆哮[C]\\n味方のゴール時：キック[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]恐龙咆哮[C]\\n队友进球时：踢力[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]恐龍咆哮[C]\\n隊友進球時：踢力[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031510"
+head = "_face/06_GO3/c06031510/c06031510.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021090"  # Senji Kudo
-moves = [
-  { move = 0xAF150D21, level = 3 },                         # Swallow Counter
-  { move = 0xADD8A52B, level = 24 },                        # Matchlock Bullet
-  { move = 0x457EB170, level = 29 },                        # Pyrokinetic
-  { move = 0x6B1CF436, level = 36 },                        # Bewildered
-]
+id = "senji_kudo"  # Senji Kudo
+
+[edit.moves]
+who01010 = 3  # Swallow Counter
+whs02050 = 24  # Matchlock Bullet
+who00670 = 29  # Pyrokinetic
+who00140 = 36  # Bewildered
 
 [[edit.cards]]
-id = 0xCEBF553C  # MF/FW · fire
+id = "c05021090"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Arcabuz de fogo[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]火縄銃[C]\\n[CPASSIVE01]白鹿組[C]の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火绳枪[C]\\n[CPASSIVE01]白鹿组[C]的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火繩槍[C]\\n[CPASSIVE01]白鹿組[C]的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021090"
+head = "_face/05_GO2/c05021090/c05021090.g4tx"
+hair = "#3E3433"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

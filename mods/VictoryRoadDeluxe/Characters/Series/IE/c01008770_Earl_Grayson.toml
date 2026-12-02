@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008770"  # Earl Grayson
-moves = [
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x17A96A44, level = 39 },                        # Clone Faker
-  { move = 0x1A868BED, level = 46 },                        # Clone Defence
-]
+id = "earl_grayson"  # Earl Grayson
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+whd00070 = 33  # Cyclone
+who00010 = 39  # Clone Faker
+whd00250 = 46  # Clone Defence
 
 [[edit.cards]]
-id = 0xA6F456CE  # DF/MF · forest
+id = "c01008770"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho constante[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]不変の閂[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]不变门闩[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]不變門閂[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008770"
+head = "_face/01_IE1/c01008770/c01008770.g4tx"
+hair = "#9C7E73"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030890"  # Rashid Hakim
-moves = [
-  { move = 0x7F15DC5F, level = 1 },                         # Desert Drift
-  { move = 0x066442FB, level = 5 },                         # Gusher Crusher
-  { move = 0x17110E3B, level = 27 },                        # Jumbo Sandwich
-  { move = 0xA0BDF96F, level = 46 },                        # Ballista Barrage
-]
+id = "rashid_hakim"  # Rashid Hakim
+
+[edit.moves]
+who01180 = 1  # Desert Drift
+whs02490 = 5  # Gusher Crusher
+whd00850 = 27  # Jumbo Sandwich
+whs01540 = 46  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x749850CC  # MF/FW · fire
+id = "c06030890"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Remate de catapulta[C]\\nQuando um colega «Céreb
 description.ja = "[CPASSIVE01]カタパルトシュート[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]投石机射门[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]投石機射門[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030890"
+head = "_face/06_GO3/c06030890/c06030890.g4tx"
+hair = "#C6B999"
+face = "#C9966B"
+iris = "#030303"
+skin = "#C9966B"

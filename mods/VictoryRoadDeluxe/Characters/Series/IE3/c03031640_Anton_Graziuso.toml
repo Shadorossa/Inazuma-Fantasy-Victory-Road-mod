@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031640"  # Anton Graziuso
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x34E4CEAB, level = 20 },                        # Barbarian Shield
-  { move = 0x1A868BED, level = 40 },                        # Clone Defence
-  { move = 0x0710C61E, level = 57 },                        # Perimeter Zone
-]
+id = "anton_graziuso"  # Anton Graziuso
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whd00560 = 20  # Barbarian Shield
+whd00250 = 40  # Clone Defence
+whd00440 = 57  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x212C4B49  # DF/MF · fire
+id = "c03031640"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho sereno[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]静かなる鉄壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之锁[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之鎖[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031640"
+head = "_face/03_IE3/c03031640/c03031640.g4tx"
+hair = "#726151"
+face = "#FFD6BA"
+iris = "#0088C5"
+skin = "#FFD6BA"

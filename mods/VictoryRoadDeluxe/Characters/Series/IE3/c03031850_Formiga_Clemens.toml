@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031850"  # Formiga Clemens
-moves = [
-  { move = 0xC5EF0563, level = 1 },                         # Three-Legged Rush
-  { move = 0x025FD09B, level = 1 },                         # Volcano Cut
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "formiga_clemens"  # Formiga Clemens
+
+[edit.moves]
+who00280 = 1  # Three-Legged Rush
+whd00340 = 1  # Volcano Cut
+whs00320 = 1  # Back Tornado
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0x32A95702  # DF/MF · mountain
+id = "c03031850"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 154, control = 201, technique = 211, pressure = 267, physical = 219, intelligence = 316, agility = 209, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Formiga operária[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]働きアリ[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]工蚁[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]工蟻[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031850"
+head = "_face/03_IE3/c03031850/c03031850.g4tx"
+hair = "#678200"
+face = "#B47641"
+iris = "#372D27"
+skin = "#B47641"

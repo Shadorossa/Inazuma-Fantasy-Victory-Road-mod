@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060140"  # Kaos Dao
-moves = [
-  { move = 0x7BC5D9F0, level = 13 },                        # Rotary Sander
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0x65B7C1F1, level = 30 },                        # Sumo Stomp
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-]
+id = "kaos_dao"  # Kaos Dao
+
+[edit.moves]
+whk01060 = 13  # Rotary Sander
+whk00150 = 20  # Rocket Kobushi
+whd00100 = 30  # Sumo Stomp
+whk00170 = 38  # Gigant Wall
 
 [[edit.cards]]
-id = 0x0F0AA46E  # GK/MF · mountain
+id = "c11060140"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Colosso do Porto[C]\\nPor cada colega «Fera» em 
 description.ja = "[CPASSIVE01]港の巨像[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]港口巨像[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]击球[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]港口巨像[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060140"
+head = "_face/11_VICTORY/c11060140/c11060140.g4tx"
+hair = "#D7DDDD"
+face = "#BE8768"
+iris = "#3A3065"
+skin = "#BE8768"

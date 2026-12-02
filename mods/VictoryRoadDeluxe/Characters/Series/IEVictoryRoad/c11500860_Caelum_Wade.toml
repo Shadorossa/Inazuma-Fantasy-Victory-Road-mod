@@ -1,16 +1,28 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500860"  # Caelum Wade
-moves = [
-  { move = 0x7238D1B5, level = 13 },                        # Foil Formula
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0xEEFFAE21, level = 38 },                        # Jungle Jam
-]
+id = "caelum_wade"  # Caelum Wade
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 192, technique = 186, pressure = 240, physical = 242, intelligence = 273, agility = 196, freedom = 209 }
 cells = { rogue_rarity = 3 }
+
+[edit.moves]
+whd10030 = 13  # Foil Formula
+whd00260 = 20  # Circus Block
+who00040 = 30  # Illusory Ball
+whd01020 = 38  # Jungle Jam
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500860"
+head = "_face/11_VICTORY/c11500860/c11500860.g4tx"
+hair = "#27365F"
+face = "#F6C6A2"
+iris = "#833339"
+skin = "#F6C6A2"

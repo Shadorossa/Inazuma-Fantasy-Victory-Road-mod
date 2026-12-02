@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010060"  # Ringo Spinning
-moves = [
-  { move = 0xE9968761, level = 24 },                        # Rocket Kobushi
-  { move = 0x5C38F92C, level = 27 },                        # Mistral
-  { move = 0xC379BE95, level = 50 },                        # Counter Strike
-  { move = 0x47657634, level = 60 },                        # Flame Breath
-]
+id = "ringo_spinning"  # Ringo Spinning
+
+[edit.moves]
+whk00150 = 24  # Rocket Kobushi
+whk00180 = 27  # Mistral
+whk00060 = 50  # Counter Strike
+whk00290 = 60  # Flame Breath
 
 [[edit.cards]]
-id = 0x42747055  # GK/MF · fire
+id = "c01010060"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 181, technique = 151, pressure = 224, physical = 250, intelligence = 185, agility = 259, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha firme de fogo[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]炎の揺るぎない岩[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之坚定岩石[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之堅定岩石[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010060"
+head = "_face/01_IE1/c01010060/c01010060.g4tx"
+hair = "#744F56"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

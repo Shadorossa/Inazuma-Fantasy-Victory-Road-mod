@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003390"  # Biff Beeston
-moves = [
-  { move = 0x4523C86D, level = 11 },                        # Killer Blade
-  { move = 0xC0FD6AFB, level = 20 },                        # Fireball Head
-  { move = 0xEBD03938, level = 31 },                        # Utter Gutsiness Catch
-  { move = 0xECD991E4, level = 52 },                        # The Stinger
-]
+id = "biff_beeston"  # Biff Beeston
+
+[edit.moves]
+whk00190 = 11  # Killer Blade
+whk00260 = 20  # Fireball Head
+whk00250 = 31  # Utter Gutsiness Catch
+whk00650 = 52  # The Stinger
 
 [[edit.cards]]
-id = 0xE87F549D  # GK/MF · forest
+id = "c01003390"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha sólida[C]\\nCom um colega guarda-redes de F
 description.ja = "[CPASSIVE01]堅牢な岩[C]\\n林属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]坚实岩石[C]\\n场上有林属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]堅實岩石[C]\\n場上有林屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003390"
+head = "_face/01_IE1/c01003390/c01003390.g4tx"
+hair = "#D78637"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036190"  # Hannah Jarrow
+id = "hannah_jarrow"  # Hannah Jarrow
 moves = [
-  { move = 0xD3A09353, level = 1 },                         # Hoopsie-Daisy
-  { move = 0x2C3D95DD, level = 21 },                        # Sleeping Dust
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0xB4488239, level = 48 },                        # Look! UFO
+  { move = "who01140", level = 1 },                         # Hoopsie-Daisy
+  { move = "whd00470", level = 21 },                        # Sleeping Dust
+  { move = "who00850", level = 38 },                        # Athena's Anthem
+  { move = "who01300", level = 48 },                        # Look! UFO
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x71A2F3E7, level = 43 },                        # wsd000490
+  { move = "wsd000490", level = 43 },                        # wsd000490
 ]
 
 [[edit.cards]]
-id = 0x5E22349F  # MF/DF · forest
+id = "c06036190"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 284, control = 270, technique = 239, pressure = 149, physical = 193, intelligence = 224, agility = 170, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mudança de ritmo[C]\\nQuando um colega faz um spr
 description.ja = "[CPASSIVE01]緩急の切り替え[C]\\n味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]变速[C]\\n队友冲刺时：敏捷[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]變速[C]\\n隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036190"
+head = "_face/06_GO3/c06036190/c06036190.g4tx"
+hair = "#FBF7EC"
+face = "#F7E2F5"
+iris = "#39607F"
+skin = "#F7E2F5"

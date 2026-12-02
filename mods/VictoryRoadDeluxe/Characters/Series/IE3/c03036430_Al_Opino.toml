@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036430"  # Al Opino
-moves = [
-  { move = 0xA6D711A6, level = 5 },                         # Full Power Shield
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0x5B3151F0, level = 35 },                        # Nitro Slap
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "al_opino"  # Al Opino
 VRFW.MoveGrades = [
   { Move = 0xA6D711A6, Grade = 2 },                         # Full Power Shield
 ]
 
+[edit.moves]
+whk00120 = 5  # Full Power Shield
+whk00610 = 20  # Galatyn
+whk00580 = 35  # Nitro Slap
+whk00440 = 38  # Fist of Justice
+
 [[edit.cards]]
-id = 0xF03E3159  # GK/MF · wind
+id = "c03036430"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Ferrolho do vento[C]\\nQuando um colega «Muralha�
 description.ja = "[CPASSIVE01]風の閂[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]风之门闩[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]風之門閂[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036430"
+head = "_face/03_IE3/c03036430/c03036430.g4tx"
+hair = "#554C46"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

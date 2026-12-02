@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006060"  # Des Tiny
-moves = [
-  { move = 0x19025F83, level = 10 },                        # Quick Draw
-  { move = 0xB5B7108F, level = 28 },                        # Shadow Stitch
-  { move = 0x427719AC, level = 39 },                        # Gale Dash
-  { move = 0x4CDC2C6B, level = 70 },                        # Shooting Star
-]
+id = "des_tiny"  # Des Tiny
+
+[edit.moves]
+whd00050 = 10  # Quick Draw
+whd00090 = 28  # Shadow Stitch
+who00270 = 39  # Gale Dash
+whd00230 = 70  # Shooting Star
 
 [[edit.cards]]
-id = 0x5A7F0639  # DF/MF · forest
+id = "c01006060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerca unida[C]\\nPoder de [CPASSIVE01]bloqueio de 
 description.ja = "[CPASSIVE01]結束した柵[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团结栅栏[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團結柵欄[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006060"
+head = "_face/01_IE1/c01006060/c01006060.g4tx"
+hair = "#938C70"
+face = "#EFAD6B"
+iris = ""
+skin = "#EFAD6B"

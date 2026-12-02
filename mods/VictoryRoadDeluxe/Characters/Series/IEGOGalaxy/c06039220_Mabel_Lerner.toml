@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039220"  # Mabel Lerner
-moves = [
-  { move = 0xED7B7A4F, level = 12 },                        # Defence Equation
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0x56FBAD3B, level = 28 },                        # Seal Matrix
-  { move = 0x0F4DC9B3, level = 41 },                        # Logicstical Sync
-]
+id = "mabel_lerner"  # Mabel Lerner
+
+[edit.moves]
+whd01220 = 12  # Defence Equation
+whs01560 = 13  # Optimal Trajectory
+who00860 = 28  # Seal Matrix
+whd01390 = 41  # Logicstical Sync
 
 [[edit.cards]]
-id = 0xE7F3435B  # MF/DF · mountain
+id = "c06039220"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fio de seda[C]\\nControlo [CPASSIVE01]+3%[C] para 
 description.ja = "[CPASSIVE01]絹の糸[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]丝线[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]絲線[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039220"
+head = "_face/06_GO3/c06039220/c06039220.g4tx"
+hair = "#A38A76"
+face = "#FFE1B2"
+iris = "#030303"
+skin = "#FFE1B2"

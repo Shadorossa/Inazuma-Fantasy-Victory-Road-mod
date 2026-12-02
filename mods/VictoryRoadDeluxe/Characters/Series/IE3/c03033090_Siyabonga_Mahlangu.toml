@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033090"  # Siyabonga Mahlangu
-moves = [
-  { move = 0x41F3CDC2, level = 2 },                         # Scorching Tackle
-  { move = 0x2BF596BF, level = 27 },                        # Tsunami Boost
-  { move = 0x36A270F2, level = 39 },                        # Rolling Slide
-  { move = 0x38094535, level = 60 },                        # Sub-Terfuge
-]
+id = "siyabonga_mahlangu"  # Siyabonga Mahlangu
+
+[edit.moves]
+who00070 = 2  # Scorching Tackle
+whs00460 = 27  # Tsunami Boost
+whd00660 = 39  # Rolling Slide
+who00620 = 60  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x3A06813D  # MF/DF · fire
+id = "c03033090"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 236, technique = 236, pressure = 174, physical = 192, intelligence = 205, agility = 185, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Liberdade do Índico[C]\\nVelocidade de movimento 
 description.ja = "[CPASSIVE01]インド洋の自由[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]印度洋的自由[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]印度洋的自由[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033090"
+head = "_face/03_IE3/c03033090/c03033090.g4tx"
+hair = "#57241C"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

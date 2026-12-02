@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021450"  # Hauser
-moves = [
-  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
-  { move = 0x3069B219, level = 38 },                        # Super Sumo Stomp
-  { move = 0x29728358, level = 51 },                        # Planet Shield
-  { move = 0x1B854A64, level = 60 },                        # Cosmic Blast
-]
+id = "hauser"  # Hauser
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 190, technique = 208, pressure = 248, physical = 255, intelligence = 293, agility = 193, freedom = 242 }
 
+[edit.moves]
+whd00270 = 1  # Heavy Mettle
+whd00360 = 38  # Super Sumo Stomp
+whd00370 = 51  # Planet Shield
+whs00740 = 60  # Cosmic Blast
+
 [[edit.cards]]
-id = 0xA0A48C62  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c02021450"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 2 }
 
 [[edit.embed]]
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Gravidade pesada[C]\\nQuando um adversário «Velo
 description.ja = "[CPASSIVE01]重い重力[C]\\n「スピードスター」の相手がボール保持中：\\n[CR]スーパー四股踏み[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]沉重引力[C]\\n「速度型」的对手持球时：[CR]超级四股踏[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]沉重引力[C]\\n「速度型」的對手持球時：[CR]超級力士踏地[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021450"
+head = "_face/02_IE2/c02021450/c02021450.g4tx"
+hair = "#673E36"
+face = "#E29084"
+iris = "#C17068"
+skin = "#E29084"

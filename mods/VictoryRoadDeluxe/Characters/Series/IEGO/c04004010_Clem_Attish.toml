@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004010"  # Clem Attish
-moves = [
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xF400CA92, level = 13 },                        # Anchors Aweigh
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x4A776F1C, level = 56 },                        # Hydro Breath
-]
+id = "clem_attish"  # Clem Attish
+
+[edit.moves]
+whk00780 = 12  # Whip Crack
+whk00740 = 13  # Anchors Aweigh
+whk00790 = 43  # Crystal Barrier
+whk01240 = 56  # Hydro Breath
 
 [[edit.cards]]
-id = 0xED0F77D2  # GK/MF · wind
+id = "c04004010"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 246, technique = 231, pressure = 212, physical = 244, intelligence = 242, agility = 184, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Porto seguro[C]\\nPor cada aliado de [CPASSIVE01]I
 description.ja = "[CPASSIVE01]安全な港[C]\\nピッチ上の[CPASSIVE01]青葉学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]安全港湾[C]\\n场上每有1名[CPASSIVE01]青叶学园[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]安全港灣[C]\\n場上每有1名[CPASSIVE01]青葉學園[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004010"
+head = "_face/04_GO1/c04004010/c04004010.g4tx"
+hair = "#D86471"
+face = "#C9966B"
+iris = ""
+skin = "#C9966B"

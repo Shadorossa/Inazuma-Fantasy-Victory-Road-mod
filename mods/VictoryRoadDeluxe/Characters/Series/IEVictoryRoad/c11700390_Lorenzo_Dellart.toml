@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700390"  # Lorenzo Dellart
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x8A52C09B, level = 20 },                        # Doomsword Slash
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-  { move = 0x0C08B663, level = 38 },                        # Doom Dive Drive
-]
+id = "lorenzo_dellart"  # Lorenzo Dellart
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whs01470 = 20  # Doomsword Slash
+whs00540 = 30  # Double Grenade
+whs01580 = 38  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0x2B65CB55  # FW/MF · fire
+id = "c11700390"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Batida Artística[C]\\nAo rematar à baliza: técn
 description.ja = "[CPASSIVE01]芸術の鼓動[C]\\nシュート時：テクニック[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]艺术心跳[C]\\n射门时：技术[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]藝術心跳[C]\\n射門時：技術[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700390"
+head = "_face/11_VICTORY/c11700390/c11700390.g4tx"
+hair = "#383641"
+face = "#FFE4D3"
+iris = "#7F6CF2"
+skin = "#FFE4D3"

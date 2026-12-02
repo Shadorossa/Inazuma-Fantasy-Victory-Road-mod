@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037890"  # Levi Atherton
-moves = [
-  { move = 0x4E5B398C, level = 21 },                        # Acrobat Bomber
-  { move = 0x4CDC2C6B, level = 47 },                        # Shooting Star
-  { move = 0x4BD584B7, level = 49 },                        # Power Charge
-  { move = 0xE8F5C774, level = 50 },                        # Megalodon
-]
+id = "levi_atherton"  # Levi Atherton
+
+[edit.moves]
+whs00520 = 21  # Acrobat Bomber
+whd00230 = 47  # Shooting Star
+whd00630 = 49  # Power Charge
+whs01130 = 50  # Megalodon
 
 [[edit.cards]]
-id = 0xBB7747D2  # DF/FW · wind
+id = "c03037890"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pirueta da brisa[C]\\nNas bolas paradas da sua equ
 description.ja = "[CPASSIVE01]微風のピルエット[C]\\n自チームのセットプレー：\\nチーム全員の[CR]トカチェフボンバー[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]微风之回旋[C]\\n己方定位球时：全队[CR]特卡切夫大腾旋[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]微風之回旋[C]\\n己方定位球時：全隊[CR]杜卡契夫大迴旋[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037890"
+head = "_face/03_IE3/c03037890/c03037890.g4tx"
+hair = "#44415B"
+face = "#FABC71"
+iris = "#6192A9"
+skin = "#FABC71"

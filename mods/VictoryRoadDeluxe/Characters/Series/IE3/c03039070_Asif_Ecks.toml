@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039070"  # Asif Ecks
-moves = [
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x33ED6677, level = 31 },                        # Doppelganger
-  { move = 0x3D4653B0, level = 48 },                        # Poison Fog
-  { move = 0xAEEA9F97, level = 55 },                        # Sigma Zone
-]
+id = "asif_ecks"  # Asif Ecks
 VRFW.MoveGrades = [
   { Move = 0x3D4653B0, Grade = 2 },                         # Poison Fog
 ]
 
+[edit.moves]
+who00630 = 30  # Ultra Moon
+whd00160 = 31  # Doppelganger
+who00120 = 48  # Poison Fog
+whd00380 = 55  # Sigma Zone
+
 [[edit.cards]]
-id = 0xCB384CD7  # MF/DF · forest
+id = "c03039070"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 240, technique = 224, pressure = 158, physical = 203, intelligence = 180, agility = 198, freedom = 293 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Força do duelo da floresta[C]\\nQuando um colega 
 description.ja = "[CPASSIVE01]森のデュエルの力[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林之对决之力[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林之對決之力[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039070"
+head = "_face/03_IE3/c03039070/c03039070.g4tx"
+hair = "#D3CF95"
+face = "#B47641"
+iris = "#1F8B6D"
+skin = "#B47641"

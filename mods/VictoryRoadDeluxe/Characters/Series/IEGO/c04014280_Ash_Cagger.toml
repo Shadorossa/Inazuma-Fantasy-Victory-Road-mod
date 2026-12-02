@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014280"  # Ash Cagger
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x62BE692D, level = 31 },                        # Whirlwind Force
-  { move = 0xDD0BA694, level = 50 },                        # Okehazama Ravine
-]
+id = "ash_cagger"  # Ash Cagger
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whd00810 = 30  # Pancake Defence
+whd00500 = 31  # Whirlwind Force
+whd01100 = 50  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x02293145  # DF/MF · mountain
+id = "c04014280"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014280"
+head = "_face/04_GO1/c04014280/c04014280.g4tx"
+hair = "#E6EDEE"
+face = "#C77454"
+iris = ""
+skin = "#C77354"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031850"  # Nevado Condorum
-moves = [
-  { move = 0x9EA7BBCD, level = 6 },                         # Magmire
-  { move = 0xECB91078, level = 12 },                        # Volcanic Flight
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0x0E8FA384, level = 52 },                        # Warsaw
-]
+id = "nevado_condorum"  # Nevado Condorum
+
+[edit.moves]
+who01230 = 6  # Magmire
+whd01320 = 12  # Volcanic Flight
+whd00710 = 38  # Duskfall
+whd01290 = 52  # Warsaw
 
 [[edit.cards]]
-id = 0x609178A5  # MF/DF · fire
+id = "c06031850"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Condor de fogo[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]炎のコンドル[C]\\nピッチ上の[CPASSIVE01]ガードンイレブン[C]の味方1人につき：\\n移動速度[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火焰神鹰[C]\\n场上每有1名[CPASSIVE01]卡顿十一人[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火焰神鷹[C]\\n場上每有1名[CPASSIVE01]卡頓十一人[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031850"
+head = "_face/06_GO3/c06031850/c06031850.g4tx"
+hair = "#E07181"
+face = "#E07181"
+iris = "#000000"
+skin = "#9DA2A7"

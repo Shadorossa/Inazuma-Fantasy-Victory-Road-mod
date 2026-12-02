@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035870"  # Kierry Reese
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x035C1112, level = 20 },                        # Gungnir
-  { move = 0x750E6DAB, level = 30 },                        # Matador Feint
-  { move = 0xAB1367C0, level = 44 },                        # Giant Beanstalk
-]
+id = "kierry_reese"  # Kierry Reese
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whs00650 = 20  # Gungnir
+who00550 = 30  # Matador Feint
+whs02550 = 44  # Giant Beanstalk
 
 [[edit.cards]]
-id = 0xDDC58D70  # FW/MF · forest
+id = "c06035870"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 231, technique = 203, pressure = 240, physical = 153, intelligence = 243, agility = 207, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da floresta[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]森のシュート[C]\\n林属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]森之射门[C]\\n所有林属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]森之射門[C]\\n所有林屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035870"
+head = "_face/06_GO3/c06035870/c06035870.g4tx"
+hair = "#3F695D"
+face = "#9EA1A8"
+iris = "#CA5FBB"
+skin = "#9EA1A8"

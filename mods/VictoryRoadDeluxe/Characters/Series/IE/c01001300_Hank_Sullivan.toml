@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001300"  # Hank Sullivan
-moves = [
-  { move = 0x2D3E5454, level = 1 },                         # Clone Shot
-  { move = 0x592A96B4, level = 1 },                         # Afterimage
-  { move = 0x1A472053, level = 1 },                         # Double Wrath Shot
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-]
+id = "hank_sullivan"  # Hank Sullivan
+
+[edit.moves]
+whs00160 = 1  # Clone Shot
+who00160 = 1  # Afterimage
+whs00640 = 1  # Double Wrath Shot
+who00020 = 1  # Flurry Dash
 
 [[edit.cards]]
-id = 0x93B4275F  # MF/DF · forest
+id = "c01001300"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Passo ninja[C]\\nVelocidade de movimento [CPASSIVE
 description.ja = "[CPASSIVE01]忍び足[C]\\n[CPASSIVE01]戦国伊賀島中[C]の味方全員の移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]忍者步[C]\\n所有[CPASSIVE01]战国伊贺岛[C]的队友的移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]忍者步[C]\\n所有[CPASSIVE01]戰國伊賀島[C]的隊友的移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001300"
+head = "_face/01_IE1/c01001300/c01001300.g4tx"
+hair = "#708C41"
+face = "#F1CE98"
+iris = "#685C74"
+skin = "#F1CE98"

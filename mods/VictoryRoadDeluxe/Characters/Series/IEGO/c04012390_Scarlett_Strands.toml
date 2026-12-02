@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012390"  # Scarlett Strands
-moves = [
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0xAAD10DF7, level = 13 },                        # Mermaid Smash
-  { move = 0x6DD736DD, level = 23 },                        # Ribbon Shower
-  { move = 0xB58AE80E, level = 43 },                        # Silk Road
-]
+id = "scarlett_strands"  # Scarlett Strands
+
+[edit.moves]
+who00710 = 6  # Future Eye
+whs02450 = 13  # Mermaid Smash
+who00440 = 23  # Ribbon Shower
+who01200 = 43  # Silk Road
 
 [[edit.cards]]
-id = 0x3F9B35EF  # FW/MF · fire
+id = "c04012390"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 290, control = 231, technique = 225, pressure = 216, physical = 153, intelligence = 205, agility = 144, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012390"
+head = "_face/04_GO1/c04012390/c04012390.g4tx"
+hair = "#245884"
+face = "#F8C89A"
+iris = "#7E8685"
+skin = "#F8C89A"

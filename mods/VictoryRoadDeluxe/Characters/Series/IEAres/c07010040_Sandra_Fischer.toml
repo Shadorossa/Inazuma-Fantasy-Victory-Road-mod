@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07010040"  # Sandra Fischer
 birthday = { month = 6, day = 1 }
-moves = [
-  { move = 0x2A96D6AA, level = 13 },                        # Maelstrom the Hand
-  { move = 0x338DE7EB, level = 20 },                        # Mermaid's Veil
-  { move = 0xC13F00CC, level = 30 },                        # Flower Power
-  { move = 0x422A60B1, level = 38 },                        # Barrier Reef
-]
+
+[edit.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk00360 = 30  # Flower Power
+whk00590 = 38  # Barrier Reef
 
 [[edit.cards]]
-id = 0x139227ED  # GK/DF · wind
+id = "c07010040"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Véu de sereia[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]セイレーンのヴェール[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]海妖面纱[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]海妖面紗[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010040"
+head = "_face/07_ARES/c07010040/c07010040.g4tx"
+hair = "#4A6367"
+face = "#FFDECD"
+iris = "#2C3862"
+skin = "#FFDECD"

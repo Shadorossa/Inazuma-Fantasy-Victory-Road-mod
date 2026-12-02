@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001540"  # Bart Black
-moves = [
-  { move = 0x1C4D4906, level = 5 },                         # Whirlpool
-  { move = 0xE196F1D1, level = 14 },                        # Burning Bomb
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
-]
+id = "bart_black"  # Bart Black
+
+[edit.moves]
+whd00750 = 5  # Whirlpool
+who01160 = 14  # Burning Bomb
+who00700 = 19  # Grand Slam
+whd00800 = 35  # Killer Whale
 
 [[edit.cards]]
-id = 0xA16DB14E  # DF/MF · wind
+id = "c04001540"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Joelhadas de abordagem[C]\\nPoder de [CPASSIVE01]b
 description.ja = "[CPASSIVE01]斬り込みの膝蹴り[C]\\nDFの[CPASSIVE01]海王学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]登船膝击[C]\\n所有后卫的[CPASSIVE01]海王[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]登船膝擊[C]\\n所有後衛的[CPASSIVE01]海王[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001540"
+head = "_face/04_GO1/c04001540/c04001540.g4tx"
+hair = "#BB4F0E"
+face = "#E4A363"
+iris = "#3A2C25"
+skin = "#E4A363"

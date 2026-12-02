@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11806040"  # Zundar Zand
-moves = [
-  { move = 0xB0F8060A, level = 1 },                         # Ozone Flayer
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-  { move = 0x828A53C8, level = 38 },                        # Plasma Ball
-]
+id = "zundar_zand"  # Zundar Zand
+
+[edit.moves]
+whd00790 = 1  # Ozone Flayer
+whs00130 = 13  # Spinning Shot
+whs01610 = 30  # Sonic Shot
+whs01970 = 38  # Plasma Ball
 
 [[edit.cards]]
-id = 0x48B0E648  # FW/GK · wind
+id = "c11806040"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 240, technique = 216, pressure = 197, physical = 185, intelligence = 205, agility = 207, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo a passo[C]\\nQuando um colega ganha um duelo
 description.ja = "[CPASSIVE01]一歩ずつ[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]步步为营[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]步步為營[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806040"
+head = "_face/11_VICTORY/c11806040/c11806040.g4tx"
+hair = "#AAAEB5"
+face = "#D2C3A5"
+iris = "#645B56"
+skin = "#D2C3A5"

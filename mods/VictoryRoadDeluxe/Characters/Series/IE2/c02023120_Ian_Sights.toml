@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023120"  # Ian Sights
-moves = [
-  { move = 0x4523C86D, level = 1 },                         # Killer Blade
-  { move = 0xE9968761, level = 19 },                        # Rocket Kobushi
-  { move = 0xEA12530F, level = 19 },                        # Double Rocket
-  { move = 0x922AB1CF, level = 40 },                        # Safety First
-]
+id = "ian_sights"  # Ian Sights
+
+[edit.moves]
+whk00190 = 1  # Killer Blade
+whk00150 = 19  # Rocket Kobushi
+whk00350 = 19  # Double Rocket
+whk00400 = 40  # Safety First
 
 [[edit.cards]]
-id = 0x432710C5  # GK/MF · mountain
+id = "c02023120"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 244, technique = 259, pressure = 223, physical = 166, intelligence = 275, agility = 220, freedom = 231 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Olhar de franco-atirador[C]\\nPoder dos remates qu
 description.ja = "[CPASSIVE01]スナイパーの眼差し[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]狙击手的目光[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]狙擊手的目光[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023120"
+head = "_face/02_IE2/c02023120/c02023120.g4tx"
+hair = "#4E5A5A"
+face = "#EEAC6A"
+iris = ""
+skin = "#EEAC6A"

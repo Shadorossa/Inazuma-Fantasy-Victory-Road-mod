@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808100"
-moves = [
-  { move = 0xA0CABC03, level = 13 },                        # Cannonball
-  { move = 0x38094535, level = 20 },                        # Sub-Terfuge
-  { move = 0x332CCDC9, level = 30 },                        # Heel Kick
-  { move = 0x119EFB90, level = 38 },                        # Doom Rain
-]
+id = "ren_gad"
+
+[edit.moves]
+whs03080 = 13  # Cannonball
+who00620 = 20  # Sub-Terfuge
+whs00570 = 30  # Heel Kick
+whs01390 = 38  # Doom Rain
 
 [[edit.cards]]
-id = 0xCDC13E48  # FW/GK · wind
+id = "c11808100"  # FW/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Subterfúgio[C]\\nPor cada adversário «Muralha»
 description.ja = "[CPASSIVE01]サブテルフュージュ[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]障眼法[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]障眼法[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808100"
+head = "_face/11_VICTORY/c11808100/c11808100.g4tx"
+hair = "#F8F3F0"
+face = "#FDC7A1"
+iris = "#DD3E20"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007340"  # Cam Broadsheet
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x6B1CF436, level = 19 },                        # Bewildered
-  { move = 0x3F00EDE9, level = 39 },                        # Dash Storm
-  { move = 0x3069B219, level = 51 },                        # Super Sumo Stomp
-]
+id = "cam_broadsheet"  # Cam Broadsheet
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+who00140 = 19  # Bewildered
+who00220 = 39  # Dash Storm
+whd00360 = 51  # Super Sumo Stomp
 
 [[edit.cards]]
-id = 0xD2B3BD87  # MF/DF · forest
+id = "c01007340"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 140, control = 265, technique = 269, pressure = 188, physical = 212, intelligence = 230, agility = 184, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Finta equilibrada[C]\\nCom um colega da sua própr
 description.ja = "[CPASSIVE01]均衡のフェイント[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]均衡假动作[C]\\n场上有同队的同属性的队友时：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]均衡假動作[C]\\n場上有同隊的同屬性的隊友時：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007340"
+head = "_face/01_IE1/c01007340/c01007340.g4tx"
+hair = "#42586F"
+face = "#E7B070"
+iris = ""
+skin = "#E7B070"

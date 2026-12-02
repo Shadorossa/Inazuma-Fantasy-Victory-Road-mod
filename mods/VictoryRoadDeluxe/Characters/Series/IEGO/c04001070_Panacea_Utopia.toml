@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001070"  # Panacea Utopia
-moves = [
-  { move = 0x5DA7EA06, level = 1 },                         # Boomerang Bluff
-  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
-  { move = 0x5643C944, level = 31 },                        # Killer Slide
-  { move = 0xD0A1DBC3, level = 42 },                        # Bungee Ball Burst
-]
+id = "panacea_utopia"  # Panacea Utopia
+
+[edit.moves]
+who00760 = 1  # Boomerang Bluff
+whd00720 = 31  # Mystifying Mist
+whd00020 = 31  # Killer Slide
+who00990 = 42  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x8C8B2066  # MF/DF · wind
+id = "c04001070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Utopia prática[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]実践的ユートピア[C]\\n[CPASSIVE01]万能坂中[C]の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]务实乌托邦[C]\\n所有[CPASSIVE01]万能坂[C]的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]務實烏托邦[C]\\n所有[CPASSIVE01]萬能坂[C]的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001070"
+head = "_face/04_GO1/c04001070/c04001070.g4tx"
+hair = "#F2F6E8"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027460"  # Genko Ka
-moves = [
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0x457EB170, level = 28 },                        # Pyrokinetic
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x0B011EBF, level = 52 },                        # Fireball Screw
-]
+id = "genko_ka"  # Genko Ka
+
+[edit.moves]
+whs01610 = 13  # Sonic Shot
+who00670 = 28  # Pyrokinetic
+who01060 = 30  # Easy Breezy Kid
+whs01180 = 52  # Fireball Screw
 
 [[edit.cards]]
-id = 0x6B45BEF3  # FW/MF · wind
+id = "c05027460"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 331, control = 248, technique = 252, pressure = 185, physical = 151, intelligence = 207, agility = 174, freedom = 329 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Acompanhamento do vento[C]\\nQuando um colega «Go
 description.ja = "[CPASSIVE01]風の追走[C]\\n「ストライカー」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]风之跟进[C]\\n「射手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]風之跟進[C]\\n「射手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027460"
+head = "_face/05_GO2/c05027460/c05027460.g4tx"
+hair = "#37496F"
+face = "#F1B67C"
+iris = "#65638A"
+skin = "#F1B67C"

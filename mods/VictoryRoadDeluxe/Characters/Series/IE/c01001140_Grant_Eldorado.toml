@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001140"  # Grant Eldorado
-moves = [
-  { move = 0xD824318D, level = 1 },                         # Swan Dive
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x44E1A25A, level = 27 },                        # Pressure Punch
-  { move = 0xDCA94D3F, level = 52 },                        # Flash Upper
-]
+id = "grant_eldorado"  # Grant Eldorado
+
+[edit.moves]
+whk00370 = 1  # Swan Dive
+whk00020 = 13  # Power Shield
+whk00090 = 27  # Pressure Punch
+whk00570 = 52  # Flash Upper
 
 [[edit.cards]]
-id = 0xF45C3635  # GK/FW · fire
+id = "c01001140"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ouro sob as traves[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]ゴールの金[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]门下黄金[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]門下黃金[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001140"
+head = "_face/01_IE1/c01001140/c01001140.g4tx"
+hair = "#637362"
+face = "#EFAD6B"
+iris = "#AC838B"
+skin = "#EFAD6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012550"  # Sapp Hirell
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x768AB9C5, level = 39 },                        # Frosticle
-  { move = 0xAF28F5A0, level = 43 },                        # The Tower
-  { move = 0x0E0A3F7A, level = 56 },                        # Spatial Portal
-]
+id = "sapp_hirell"  # Sapp Hirell
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+who00750 = 39  # Frosticle
+whd00280 = 43  # The Tower
+whd00840 = 56  # Spatial Portal
 
 [[edit.cards]]
-id = 0x97A30651  # DF/MF · wind
+id = "c04012550"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 203, technique = 197, pressure = 219, physical = 220, intelligence = 247, agility = 178, freedom = 290 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]風の霧[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之雾[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之霧[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012550"
+head = "_face/04_GO1/c04012550/c04012550.g4tx"
+hair = "#3A84CE"
+face = "#FFE1B1"
+iris = "#27C9D8"
+skin = "#FFE1B1"

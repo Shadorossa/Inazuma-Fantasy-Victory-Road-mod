@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030220"  # Glacia Vessal
-moves = [
-  { move = 0x86F5F6E8, level = 1 },                         # Cupid's Arrow
-  { move = 0xAF28F5A0, level = 19 },                        # The Tower
-  { move = 0x54C4DCA3, level = 38 },                        # Butterfly Trance
-  { move = 0xCABBA212, level = 52 },                        # Menacing Glare
-]
+id = "glacia_vessal"  # Glacia Vessal
+
+[edit.moves]
+whs02060 = 1  # Cupid's Arrow
+whd00280 = 19  # The Tower
+whs00730 = 38  # Butterfly Trance
+who01150 = 52  # Menacing Glare
 
 [[edit.cards]]
-id = 0x9AFB0CD1  # FW/MF · mountain
+id = "c06030220"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 289, control = 243, technique = 239, pressure = 193, physical = 147, intelligence = 205, agility = 212, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Frio da meia-noite[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]真夜中の冷気[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]午夜寒意[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]午夜寒意[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030220"
+head = "_face/06_GO3/c06030220/c06030220.g4tx"
+hair = "#285960"
+face = "#F7E6CC"
+iris = "#57C2BA"
+skin = "#F6E5CB"

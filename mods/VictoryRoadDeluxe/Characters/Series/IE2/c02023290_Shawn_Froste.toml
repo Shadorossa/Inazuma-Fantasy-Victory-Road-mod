@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023290"  # Shawn Froste
 birthday = { month = 12, day = 22 }
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0x7E2BE557, level = 1 },                         # Legendary Wolf
-  { move = 0x1FC99D68, level = 38 },                        # Snow Angel
-]
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 224, control = 189, technique = 217, pressure = 294, physical = 205, intelligence = 329, agility = 165, freedom = 247 }
 celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
 celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
 cells = { rogue_rarity = 5 }
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fogo sob a neve[C]\\nQuando a sua equipa marca: te
 description.ja = "[CPASSIVE01]雪の下の炎[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]雪下之火[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雪下之火[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023290"
+head = "_face/02_IE2/c02023290/c02023290.g4tx"
+hair = "#B9B6C7"
+face = "#EED0AA"
+iris = "#5C7572"
+skin = "#EED0AA"

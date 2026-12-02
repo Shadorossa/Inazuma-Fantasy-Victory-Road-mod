@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03031560"  # Norbert Poindexter
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0x5049A011, level = 18 },                        # Spinning Shot
-  { move = 0x58E8FC83, level = 29 },                        # Rolling Hell
-  { move = 0x4CDC2C6B, level = 38 },                        # Shooting Star
-]
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+whs00130 = 18  # Spinning Shot
+who00060 = 29  # Rolling Hell
+whd00230 = 38  # Shooting Star
 
 [[edit.cards]]
-id = 0x115C9792  # FW/DF · fire
+id = "c03031560"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 269, technique = 265, pressure = 190, physical = 188, intelligence = 225, agility = 184, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Entusiasmo de nerd[C]\\nQuando um colega ganha um 
 description.ja = "[CPASSIVE01]ガリ勉の情熱[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]书呆子的热情[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]書呆子的熱情[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031560"
+head = "_face/03_IE3/c03031560/c03031560.g4tx"
+hair = "#C8A85D"
+face = "#FECAA5"
+iris = "#242424"
+skin = "#FDC9A5"

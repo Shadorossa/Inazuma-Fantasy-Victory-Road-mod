@@ -1,102 +1,93 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "xavier_foster"  # Xavier Foster
-base = "c03030040"  # template: Xavier Foster
+template = "c03030040"  # template: Xavier Foster
 order = 44
 celebrations = ["VictoryRoadDeluxe.cross_kiyama"]
 celebration_auto = "VictoryRoadDeluxe.cross_kiyama"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c03030040"
 
 [add.base_row]
-id = 0x1776374A
-name = "c90000040"
-voice_bank = 0x34E95EEC
-series = 0x9299810F
-team_1 = 0x654AA7B3  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
-team_2 = 0x8677AA25  # Pirates Cove (his synergy team)
-team_3 = 0x00000000
+id = "xavier_foster"
+series = "xavier_foster_series"
+team_2 = "pirates_cove"  # Pirates Cove (his synergy team)
+team_3 = 0
 in_ie2 = 1
 in_ie3 = 0
 
 [add.new_model]
-id = 0x490BEFA2
-from = 0xADCE38AD  # model of Xavier Foster (c03030040)
+id = "c90000040_model"
+from = "c03030040"  # model of Xavier Foster (c03030040)
 order = 4
 [add.new_model.cells]
-clothes = 0xD8E34E0E
-shoes = 0x37DEEBEE
+clothes = "u90000040_10"
+shoes = "s90000040_10"
 head_mesh_path = "_face/12_CROSS/c90000040/c90000040.g4md"
 
 [[add.cards]]
-id = 0xFFF7C51D  # FW/MF · fire
-from = 0x9D1D509E  # template: Xavier Foster (c03030040)
+id = "xavier_foster_card"  # FW/MF · fire
+from = "c03030040"  # template: Xavier Foster (c03030040)
 order = 55
-moves = [
-    { move = 0x59733AE7, level = 1 },                     # Ocean Birth
-    { move = 0x65766A4F, level = 13 },                    # Meteor Blade
-    { move = 0xEE3E059F, level = 20 },                    # Celestial Smash
-    { move = 0xC3D894B7, level = 30 },                    # The Dawn
-    { move = 0xDAC3A5F6, level = 38 },                    # Big Bang
-    { move = 0x2296A01A, level = 43 },                    # Southern Cross
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-    { move = 0, level = 0 },                              # (empty)
-  ]
+
+[add.cards.moves]
+whs95010 = 1  # Ocean Birth
+whs00510 = 13  # Meteor Blade
+whs01430 = 20  # Celestial Smash
+whs01100 = 30  # The Dawn
+whs01110 = 38  # Big Bang
+who00430 = 43  # Southern Cross
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000040"  # xavier_foster
+id = "0x1776374A"
+head = "_face/12_CROSS/c90000040/c90000040.g4tx"
+hair = "#DB2C19"
+face = "#DBC6A9"
+iris = "#47A98F"
+skin = "#DBC6A9"
+zones = { face = "c90000040_face.png" }
 
 # Xavier Foster (Pirates' Cove): The Dawn — in the first third of each half: the whole team's tension earned +3 %
 [[edit]]
 id = "VictoryRoadDeluxe.xavier_foster"
 
 [[edit.cards]]
-id = 0xFFF7C51D
+id = "xavier_foster_card"
 growth = "normal"
 stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, freedom = 317 }  # own stats: copy of c03030040 (GX)
 
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "the_dawn"
+name.en = "The Dawn"
+name.es = "Amanecer"
+name.fr = "L'Aube"
+name.de = "Morgendämmerung"
+name.it = "L'alba"
+name.pt = "Amanhecer"
+name.ja = "夜明け"
+name.zh_hans = "黎明"
+name.zh_hant = "黎明"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "first_third"
+tension_gain = "+3%"
+target = "team"
+
+# his archetype tags
 [[edit.embed]]
 type = "VRFW.Passive"
 schema = 1
 if_option = "own_passives"
 
-[[edit.embed.add]]
-id = "c90000040_the_dawn"
-blocks = ["cross_clock_first_third", "cross_tensiongain_team_3", "cross_card_c90000040"]
-icon = "VictoryRoadDeluxe.passive_tension_gain_team"
-caps = ["own_total"]
-
-[[edit.embed.VRFW.Character]]
+[[edit.embed.VRFW.CharacterTags]]
 character = "VictoryRoadDeluxe.xavier_foster"
-passive = "c90000040_the_dawn"
-
-[[edit.embed]]
-type = "VRFW.Passive.Block"
-schema = 1
-if_option = "own_passives"
-
-[[edit.embed.VRFW.GamePassive]]
-id = "cross_card_c90000040"
-passive = "own_c90000040"
-unlock = "always"
-
-[[edit.embed]]
-type = "VRFW.Hissatsu"
-schema = 3
-language = "none"
-if_option = "own_passives"
-
-[[edit.embed.VRFW.HissatsuPassive]]
-id = "own_c90000040"
-from = "ps10020"
-effects = []
-buff_icons = []
-description.en = "[CPASSIVE01]The Dawn[C]\\nIn the first third of each half:\\ntension earned [CPASSIVE01]+3%[C] for the whole team"
-description.es = "[CPASSIVE01]Amanecer[C]\\nEn el primer tercio de cada parte:\\ntensión ganada [CPASSIVE01]+3 %[C] para todo el equipo"
-description.fr = "[CPASSIVE01]L'Aube[C]\\nDans le premier tiers de chaque mi-temps :\\ntension gagnée [CPASSIVE01]+3 %[C] pour toute l'équipe"
-description.de = "[CPASSIVE01]Morgendämmerung[C]\\nIm ersten Drittel jeder Halbzeit:\\ngewonnene Spannung [CPASSIVE01]+3 %[C] für das ganze Team"
-description.it = "[CPASSIVE01]L'alba[C]\\nNel primo terzo di ogni tempo:\\ntensione ottenuta [CPASSIVE01]+3%[C] per tutta la squadra"
-description.pt = "[CPASSIVE01]Amanhecer[C]\\nNo primeiro terço de cada parte:\\ntensão ganha [CPASSIVE01]+3%[C] para toda a equipa"
-description.ja = "[CPASSIVE01]夜明け[C]\\n各ハーフの最初の3分の1：\\nチーム全員の獲得テンション[CPASSIVE01]+3％[C]"
-description.zh_hans = "[CPASSIVE01]黎明[C]\\n每个半场的最初三分之一：全队获得的气势[CPASSIVE01]+3%[C]"
-description.zh_hant = "[CPASSIVE01]黎明[C]\\n每個半場的最初三分之一：全隊獲得的氣勢[CPASSIVE01]+3%[C]"
+tags = ["captain", "brain"]

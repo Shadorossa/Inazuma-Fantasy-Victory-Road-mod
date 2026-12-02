@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702100"  # Wily Wimpinberg
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "wily_wimpinberg"  # Wily Wimpinberg
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+who00220 = 20  # Dash Storm
+who00380 = 30  # Aikido
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0x532A6CF9  # MF/FW · wind
+id = "c11702100"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Primeiro Fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]第一口气[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]第一口氣[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702100"
+head = "_face/11_VICTORY/c11702100/c11702100.g4tx"
+hair = "#4C4C4C"
+face = "#FED7AC"
+iris = "#D1817F"
+skin = "#FED7AC"

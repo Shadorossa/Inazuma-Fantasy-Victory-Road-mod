@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07010080"  # Trevor Cook
 birthday = { month = 11, day = 1 }
-moves = [
-  { move = 0xA81CA5FD, level = 13 },                        # Sparky Spin
-  { move = 0x4E9A9232, level = 20 },                        # Spinning Cut
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-]
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 198, technique = 215, pressure = 248, physical = 223, intelligence = 302, agility = 198, freedom = 267 }
 
+[edit.moves]
+who01410 = 13  # Sparky Spin
+whd00130 = 20  # Spinning Cut
+whd00070 = 30  # Cyclone
+who00220 = 38  # Dash Storm
+
 [[edit.cards]]
-id = 0xBF2768E1  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c07010080"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 3 }
 
 [[edit.embed]]
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca em cadeia[C]\\nPor cada colega «Acrobata�
 description.ja = "[CPASSIVE01]連鎖の火花[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]连锁火花[C]\\n场上每有1名「杂技型」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]連鎖火花[C]\\n場上每有1名「雜技型」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010080"
+head = "_face/07_ARES/c07010080/c07010080.g4tx"
+hair = "#7E6E4A"
+face = "#FDC7A1"
+iris = "#477895"
+skin = "#FDC7A1"

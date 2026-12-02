@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # C50725F8 リフレクトシューズ, GO/Chrono Stone/Galaxy
+id = "harlequin_boots"
+base = "eq_sh081301"
+category = "shoes"
+icon_key = "eq_sh9433125"
+icon_png = "eq_sh9433125_Harlequin_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas arlequín"
+name.en = "Harlequin boots"
+name.fr = "Crampons miroir"
+name.de = "Harlekinschuhe"
+name.it = "Scarpini miracolosi"
+name.pt = "Chuteiras Arlequim"
+name.ja = "リフレクトシューズ"
+name.zh_hans = "反射球鞋"
+name.zh_hant = "反射球鞋"
+description.es = "Es casi imposible ensuciar estas botas\ntan vistosas."
+description.en = "It's almost impossible to get these\nsnazzy boots muddy."
+description.fr = "Des crampons insalissables qui gardent\nleur éclat en toutes circonstances."
+description.de = "So bunt, da macht selbst ein bisschen\nSchlamm nichts aus!"
+description.it = "Scarpini da calcio eccezionali, sporcarli è\nquasi impossibile."
+description.pt = "É quase impossível sujar de lama\nestas chuteiras tão elegantes."
+description.ja = "泥がほとんど付かない\nおしゃれなシューズ。"
+description.zh_hans = "几乎不会沾上泥巴的\n时髦球鞋。"
+description.zh_hant = "幾乎不會沾上泥巴的\n時髦球鞋。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.2571
+physical = 0.2143
+intelligence = 0
+agility = 0.5286
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.harlequin_boots"
+costs = [{ currency = "tk_hr000004", count = 5 }, { currency = "tk_hr000006", count = 8 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh081301
+item = "VictoryRoadDeluxe.harlequin_boots"
+price = 6
+currency = "tk_bb000001"

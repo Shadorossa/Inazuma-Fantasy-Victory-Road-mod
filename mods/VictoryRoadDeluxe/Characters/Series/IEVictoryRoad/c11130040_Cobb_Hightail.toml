@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130040"  # Cobb Hightail
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xE9968761, level = 20 },                        # Rocket Kobushi
-  { move = 0x5B3151F0, level = 30 },                        # Nitro Slap
-  { move = 0xED1BFBD3, level = 38 },                        # Fingers of Gaia
-]
+id = "cobb_hightail"  # Cobb Hightail
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00150 = 20  # Rocket Kobushi
+whk00580 = 30  # Nitro Slap
+whk00750 = 38  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x0D74928C  # GK/DF · mountain
+id = "c11130040"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 196, technique = 162, pressure = 231, physical = 275, intelligence = 212, agility = 263, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Punho que Ergue a Defesa[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]守備を奮い立たせる拳[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]振奋防线之拳[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]振奮防線之拳[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130040"
+head = "_face/11_VICTORY/c11130040/c11130040.g4tx"
+hair = "#404040"
+face = "#C38C77"
+iris = "#BF6463"
+skin = "#C38C77"

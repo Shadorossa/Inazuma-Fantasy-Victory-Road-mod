@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220120"  # Rourik Bhatt
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0x7C1494CF, level = 20 },                        # Tornado Tunnel
-  { move = 0xC9BAEA82, level = 30 },                        # Eye of the Storm
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00950 = 20  # Tornado Tunnel
+who00980 = 30  # Eye of the Storm
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0xE1180423  # MF/DF · fire
+id = "c11220120"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 246, technique = 242, pressure = 178, physical = 209, intelligence = 216, agility = 186, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Calma no Meio do Furacão[C]\\nPor cada aliado de 
 description.ja = "[CPASSIVE01]ハリケーンの只中の静寂[C]\\nピッチ上の[CPASSIVE01]デストロイヤーズ[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]飓风中的平静[C]\\n场上每有1名[CPASSIVE01]毁灭者[C]的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]颶風中的平靜[C]\\n場上每有1名[CPASSIVE01]毀滅者[C]的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220120"
+head = "_face/11_VICTORY/c11220120/c11220120.g4tx"
+hair = "#58325B"
+face = "#F2C5A6"
+iris = "#6E6981"
+skin = "#F2C5A6"

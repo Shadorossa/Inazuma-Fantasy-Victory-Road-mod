@@ -1,7 +1,8 @@
 type = "VRFW.Menu.Input"
-# The card skin windows of the shown player on the player plate (docs/framework/card-skins.md; personal_plate_menu
-# 124_card_skin.lua): pad SELECT or the keyboard's K. Only while a mod declares a card skin. Rebindable in the game's
-# «Configuración de controles».
+# The card skin panel of the card a screen over the player plate shows (VRFW.card_skin_menu.show_card: VictoryRoadDeluxe's
+# skill board; docs/framework/card-skins.md), polled by personal_plate_menu 124_card_skin.lua: pad SELECT or the
+# keyboard's K. The plate alone (the team dock) opens nothing. Only while a mod declares a card skin. Rebindable in the
+# game's «Configuración de controles».
 schema = 1
 
 [[VRFW.Menu.InputAction]]
@@ -13,3 +14,21 @@ label = "vrfw_card_skin_action"
 pad = "SELECT"
 keyboard = "K"
 screens = ["personal_plate_menu"]
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the input action of the player plate (Interface/Menus/Inputs/card_skin.toml)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "vrfw_card_skin_action"
+text.en = "Card look (player view)"
+text.es = "Aspecto de carta (ver jugador)"
+text.fr = "Apparence de carte (vue du joueur)"
+text.de = "Kartendesign (Spieleransicht)"
+text.it = "Aspetto della carta (vista giocatore)"
+text.pt = "Visual da carta (ver jogador)"
+text.ja = "カードスキン（選手表示）"
+text.zh_hans = "卡牌外观（查看球员）"
+text.zh_hant = "卡牌外觀（查看球員）"

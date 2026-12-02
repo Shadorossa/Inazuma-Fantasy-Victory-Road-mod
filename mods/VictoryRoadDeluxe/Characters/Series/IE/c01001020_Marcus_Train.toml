@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001020"  # Marcus Train
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0x520F1E48, level = 26 },                        # Psycho Shot
-  { move = 0xC66BD10D, level = 33 },                        # Zigzag Spark
-  { move = 0x7BA5586C, level = 48 },                        # Mad Express
-]
+id = "marcus_train"  # Marcus Train
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+whs00230 = 26  # Psycho Shot
+who00080 = 33  # Zigzag Spark
+whd00510 = 48  # Mad Express
 
 [[edit.cards]]
-id = 0xA3C4FB84  # DF/MF · fire
+id = "c01001020"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 190, technique = 184, pressure = 221, physical = 203, intelligence = 252, agility = 208, freedom = 297 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Trem expresso[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]急行列車[C]\\n[CPASSIVE01]秋葉名戸学園[C]の味方全員の移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]特快列车[C]\\n所有[CPASSIVE01]秋叶名户[C]的队友的移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]特快列車[C]\\n所有[CPASSIVE01]秋葉名戶[C]的隊友的移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001020"
+head = "_face/01_IE1/c01001020/c01001020.g4tx"
+hair = "#4A3A2A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

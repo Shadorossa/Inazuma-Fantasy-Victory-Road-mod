@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714070"  # Wander Treeday
-moves = [
-  { move = 0xC324C788, level = 13 },                        # Blast Mine
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "wander_treeday"  # Wander Treeday
+
+[edit.moves]
+who00780 = 13  # Blast Mine
+whd00170 = 30  # Bamboo Pattern
+who01020 = 30  # Black Tide Ride
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x05A2E665  # DF/MF · mountain
+id = "c11714070"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Maré Negra do Dojô[C]\\nSe estiver a perder:\\nt
 description.ja = "[CPASSIVE01]道場の黒い潮[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]道场黑潮[C]\\n落后时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]道場黑潮[C]\\n落後時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714070"
+head = "_face/11_VICTORY/c11714070/c11714070.g4tx"
+hair = "#AE566E"
+face = "#FDC0A1"
+iris = "#A49446"
+skin = "#FDC0A1"

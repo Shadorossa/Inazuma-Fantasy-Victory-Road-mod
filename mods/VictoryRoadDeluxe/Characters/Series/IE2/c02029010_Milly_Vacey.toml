@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029010"  # Milly Vacey
-moves = [
-  { move = 0x568262FA, level = 27 },                        # Dark Tornado
-  { move = 0x70417B2E, level = 33 },                        # Deceptor Dribble
-  { move = 0xAC6D8A70, level = 33 },                        # Rainbow Arc
-  { move = 0x7F2824DE, level = 42 },                        # Dual Storm
-]
+id = "milly_vacey"  # Milly Vacey
 VRFW.MoveGrades = [
   { Move = 0x568262FA, Grade = 1 },                         # Dark Tornado
 ]
 
+[edit.moves]
+whs00430 = 27  # Dark Tornado
+who00250 = 33  # Deceptor Dribble
+whs00490 = 33  # Rainbow Arc
+whd00310 = 42  # Dual Storm
+
 [[edit.cards]]
-id = 0x0675C955  # FW/DF · forest
+id = "c02029010"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Faísca do tronco[C]\\nQuando um colega «Ilusioni
 description.ja = "[CPASSIVE01]幹の火花[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]树干火花[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]樹幹火花[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029010"
+head = "_face/02_IE2/c02029010/c02029010.g4tx"
+hair = "#7E6B5A"
+face = "#C9966B"
+iris = "#1D817F"
+skin = "#C9966B"

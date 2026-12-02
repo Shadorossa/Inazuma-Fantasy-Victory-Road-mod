@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029210"  # May Apple
-moves = [
-  { move = 0x27D9B69F, level = 9 },                         # Prima Donna
-  { move = 0x55C71D2A, level = 16 },                        # About Face
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-  { move = 0xA7B451B3, level = 33 },                        # Paladin Strike
-]
+id = "may_apple"  # May Apple
+
+[edit.moves]
+who00330 = 9  # Prima Donna
+whd00220 = 16  # About Face
+who00320 = 28  # Bubble Gum
+whs01140 = 33  # Paladin Strike
 
 [[edit.cards]]
-id = 0x05F11D3B  # MF/DF · mountain
+id = "c02029210"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 140, control = 284, technique = 269, pressure = 181, physical = 150, intelligence = 212, agility = 159, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso incansável[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]休まぬ勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029210"
+head = "_face/02_IE2/c02029210/c02029210.g4tx"
+hair = "#A1B745"
+face = "#ECB990"
+iris = "#8F6934"
+skin = "#ECB990"

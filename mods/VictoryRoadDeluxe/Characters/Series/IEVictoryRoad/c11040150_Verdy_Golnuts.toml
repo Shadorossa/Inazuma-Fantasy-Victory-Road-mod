@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11040150"  # Verdy Golnuts
-moves = [
-  { move = 0xDD0BA694, level = 1 },                         # Okehazama Ravine
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x5E233E68, level = 38 },                        # Super Elastico
-]
+id = "verdy_golnuts"  # Verdy Golnuts
+
+[edit.moves]
+whd01100 = 1  # Okehazama Ravine
+who00280 = 20  # Three-Legged Rush
+who00170 = 30  # Mole Fake
+who00560 = 38  # Super Elastico
 
 [[edit.cards]]
-id = 0x6CD1C64F  # MF/GK · mountain
+id = "c11040150"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pega-Divino[C]\\nQuando alguém da sua equipa faz 
 description.ja = "[CPASSIVE01]神のキャッチ[C]\\n自チームの選手のセーブ時：コントロール[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]神之捕手[C]\\n己方球员扑救成功时：控球[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]神之捕手[C]\\n己方球員撲救成功時：控球[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040150"
+head = "_face/11_VICTORY/c11040150/c11040150.g4tx"
+hair = "#779EA3"
+face = "#FEDACA"
+iris = "#D9A99E"
+skin = "#FFDACA"

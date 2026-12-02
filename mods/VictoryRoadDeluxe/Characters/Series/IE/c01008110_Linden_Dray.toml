@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008110"  # Linden Dray
-moves = [
-  { move = 0x5643C944, level = 9 },                         # Killer Slide
-  { move = 0x025FD09B, level = 25 },                        # Volcano Cut
-  { move = 0x09BBF3D9, level = 40 },                        # Dark Whirlwind
-  { move = 0xDCF43422, level = 48 },                        # Aurora Dribble
-]
+id = "linden_dray"  # Linden Dray
+
+[edit.moves]
+whd00020 = 9  # Killer Slide
+whd00340 = 25  # Volcano Cut
+who00400 = 40  # Dark Whirlwind
+who00290 = 48  # Aurora Dribble
 
 [[edit.cards]]
-id = 0xF4238DFA  # DF/MF · forest
+id = "c01008110"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 116, control = 224, technique = 230, pressure = 176, physical = 234, intelligence = 254, agility = 176, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda ampla[C]\\nPoder de [CPASSIVE01]bloqueio de
 description.ja = "[CPASSIVE01]広い守り[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]广阔守卫[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]廣闊守衛[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008110"
+head = "_face/01_IE1/c01008110/c01008110.g4tx"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

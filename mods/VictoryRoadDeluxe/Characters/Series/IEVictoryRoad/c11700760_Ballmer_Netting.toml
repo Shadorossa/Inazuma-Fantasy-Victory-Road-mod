@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700760"  # Ballmer Netting
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0xBBE07677, level = 20 },                        # Sidewinder
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0xC8760A18, level = 38 },                        # Falling Planet
-]
+id = "ballmer_netting"  # Ballmer Netting
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+whs01650 = 20  # Sidewinder
+who00810 = 30  # Dance on Air
+whs02110 = 38  # Falling Planet
 
 [[edit.cards]]
-id = 0xABF47F46  # FW/MF · mountain
+id = "c11700760"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Rede de cabelo[C]\\nPor cada colega «Fera» em ca
 description.ja = "[CPASSIVE01]ヘアネット[C]\\nピッチ上の「野獣」の味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]发网[C]\\n场上每有1名「野兽」的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]髮網[C]\\n場上每有1名「野獸」的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700760"
+head = "_face/11_VICTORY/c11700760/c11700760.g4tx"
+hair = "#608192"
+face = "#FFDCC9"
+iris = "#806E4A"
+skin = "#FFDCC9"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # EEA60D3B セカンドグローブ, GO/Chrono Stone/Galaxy
+id = "reserve_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9309280"
+icon_png = "eq_mi9309280_Reserve_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes equipo B"
+name.en = "Reserve gloves"
+name.fr = "Gants réserve"
+name.de = "Reserve-Handschuhe"
+name.it = "Guanti Riserve"
+name.pt = "Luvas do Segundo Time do Raimon"
+name.ja = "セカンドグローブ"
+name.zh_hans = "雷门二队手套"
+name.zh_hant = "雷門二隊手套"
+description.es = "Los guantes del equipo B del Raimon son\nbastante decentes."
+description.en = "Raimon's reserve team's gloves aren't\nbad, all things considered."
+description.fr = "Les gants de l'équipe réserve de Raimon.\nPlus efficaces qu'il n'y paraît."
+description.de = "Der Name ist nicht Programm: Auch die\nReserve kann sich sehen lassen!"
+description.it = "Guanti della squadra delle riserve della\nRaimon, di qualità più che decente."
+description.pt = "As luvas da equipa suplente do Raimon\nnão são más, vendo bem as coisas."
+description.ja = "雷門二軍のグローブは、\nなんだかんだで悪くない。"
+description.zh_hans = "雷门二军的手套，\n总体来说还不赖。"
+description.zh_hant = "雷門二軍的手套，\n總體來說還不賴。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 1.0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.reserve_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.reserve_gloves"
+price = 1
+currency = "tk_bb000001"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010240"  # Dec Orum
-moves = [
-  { move = 0x4B142F09, level = 16 },                        # Teleport Shot
-  { move = 0x259F08C6, level = 22 },                        # Whirlwind Twister
-  { move = 0x1162A8AF, level = 38 },                        # Bewilder Blast
-  { move = 0x4E5B398C, level = 45 },                        # Acrobat Bomber
-]
+id = "dec_orum"  # Dec Orum
+
+[edit.moves]
+whs00220 = 16  # Teleport Shot
+who00030 = 22  # Whirlwind Twister
+who00510 = 38  # Bewilder Blast
+whs00520 = 45  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0x73C6C6B9  # FW/MF · forest
+id = "c01010240"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada ardente da floresta[C]\\nCom a bola, no mei
 description.ja = "[CPASSIVE01]森の燃える爪撃[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]森之炽热爪击[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]森之熾熱爪擊[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010240"
+head = "_face/01_IE1/c01010240/c01010240.g4tx"
+hair = "#605168"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020080"  # Suna Bey-bull
-moves = [
-  { move = 0x025FD09B, level = 13 },                        # Volcano Cut
-  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
-  { move = 0x5FE1545F, level = 30 },                        # Flame Veil
-  { move = 0x79E3E635, level = 38 },                        # Racing Flame
-]
+id = "suna_bey_bull"  # Suna Bey-bull
+
+[edit.moves]
+whd00340 = 13  # Volcano Cut
+whd00310 = 20  # Dual Storm
+who00460 = 30  # Flame Veil
+whd00610 = 38  # Racing Flame
 
 [[edit.cards]]
-id = 0x0ECF62D8  # DF/FW · forest
+id = "c08020080"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 177, technique = 155, pressure = 224, physical = 207, intelligence = 235, agility = 211, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Carga pela lateral[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]サイドの突撃[C]\\n[CPASSIVE01]レッドバイソン[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]边路冲锋[C]\\n[CPASSIVE01]赤红野牛[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]邊路衝鋒[C]\\n[CPASSIVE01]赤紅野牛[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020080"
+head = "_face/08_ORION/c08020080/c08020080.g4tx"
+hair = "#4D4D39"
+face = "#FCD6BF"
+iris = "#0E5F59"
+skin = "#FCD6BF"

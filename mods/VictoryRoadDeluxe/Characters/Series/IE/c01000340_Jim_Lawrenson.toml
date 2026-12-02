@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000340"  # Jim Lawrenson
-moves = [
-  { move = 0x142DBE2A, level = 1 },                         # Foul Offence
-  { move = 0xAAA6489B, level = 29 },                        # Spiral Shot
-  { move = 0x1A472053, level = 36 },                        # Double Wrath Shot
-  { move = 0x4F9953BB, level = 56 },                        # Baby Corodragon
-]
+id = "jim_lawrenson"  # Jim Lawrenson
+
+[edit.moves]
+who00210 = 1  # Foul Offence
+whs00190 = 29  # Spiral Shot
+whs00640 = 36  # Double Wrath Shot
+whs00420 = 56  # Baby Corodragon
 
 [[edit.cards]]
-id = 0x4F64853E  # FW/MF · wind
+id = "c01000340"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 277, technique = 282, pressure = 221, physical = 170, intelligence = 259, agility = 194, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Falcão do vento[C]\\nPoder de [CPASSIVE01]remate 
 description.ja = "[CPASSIVE01]風の鷹[C]\\n[CPASSIVE01]帝国学園[C]の味方全員の[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]风之鹰[C]\\n所有[CPASSIVE01]帝国[C]的队友的[CPASSIVE01]远射[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]風之鷹[C]\\n所有[CPASSIVE01]帝國[C]的隊友的[CPASSIVE01]遠射[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000340"
+head = "_face/01_IE1/c01000340/c01000340.g4tx"
+hair = "#959944"
+face = "#E5A671"
+iris = "#383838"
+skin = "#E5A671"

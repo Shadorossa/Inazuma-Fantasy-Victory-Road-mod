@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003880"  # Ray Deo
-moves = [
-  { move = 0xBE0E4AD0, level = 5 },                         # Fireball Knuckle
-  { move = 0x5C38F92C, level = 12 },                        # Mistral
-  { move = 0x46A71C03, level = 20 },                        # Black Hole
-  { move = 0xF08DB620, level = 33 },                        # Whirlwind
-]
+id = "ray_deo"  # Ray Deo
+
+[edit.moves]
+whk00030 = 5  # Fireball Knuckle
+whk00180 = 12  # Mistral
+whk00390 = 20  # Black Hole
+whk00140 = 33  # Whirlwind
 
 [[edit.cards]]
-id = 0xFD318A3D  # GK/MF · wind
+id = "c01003880"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 209, technique = 188, pressure = 193, physical = 223, intelligence = 188, agility = 217, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Baluarte firme[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]堅固な砦[C]\\nピッチ上の「壁」の味方1人につき：\\nその全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]稳固堡垒[C]\\n场上每有1名「铁壁」的队友：其中每人的[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]穩固堡壘[C]\\n場上每有1名「鐵壁」的隊友：其中每人的[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003880"
+head = "_face/01_IE1/c01003880/c01003880.g4tx"
+hair = "#403850"
+face = "#E9AF6F"
+iris = ""
+skin = "#E9AF6F"

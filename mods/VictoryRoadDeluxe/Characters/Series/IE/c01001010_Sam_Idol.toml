@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001010"  # Sam Idol
-moves = [
-  { move = 0xDA628FD4, level = 1 },                         # Sliding Goal
-  { move = 0x44E1A25A, level = 29 },                        # Pressure Punch
-  { move = 0xEBD03938, level = 34 },                        # Utter Gutsiness Catch
-  { move = 0x93E8DBF8, level = 70 },                        # Dimensional Hand
-]
+id = "sam_idol"  # Sam Idol
+
+[edit.moves]
+whk00070 = 1  # Sliding Goal
+whk00090 = 29  # Pressure Punch
+whk00250 = 34  # Utter Gutsiness Catch
+whk00500 = 70  # Dimensional Hand
 
 [[edit.cards]]
-id = 0x88E9A847  # GK/MF · mountain
+id = "c01001010"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 208, technique = 196, pressure = 196, physical = 275, intelligence = 198, agility = 243, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fãs que animam[C]\\nSe estiver a perder:\\ntécni
 description.ja = "[CPASSIVE01]応援するファン[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]加油的粉丝[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]加油的粉絲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001010"
+head = "_face/01_IE1/c01001010/c01001010.g4tx"
+hair = "#506070"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036870"  # Olaf Nobeard
-moves = [
-  { move = 0x7CACF0B0, level = 14 },                        # Horn Train
-  { move = 0x60F8D774, level = 25 },                        # Gravestone
-  { move = 0x33ED6677, level = 29 },                        # Doppelganger
-  { move = 0xD9BB22A7, level = 52 },                        # Air Ride
-]
+id = "olaf_nobeard"  # Olaf Nobeard
+
+[edit.moves]
+whd00110 = 14  # Horn Train
+whd00600 = 25  # Gravestone
+whd00160 = 29  # Doppelganger
+who00590 = 52  # Air Ride
 
 [[edit.cards]]
-id = 0x9D480D39  # DF/MF · fire
+id = "c03036870"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulmões de reserva do fogo[C]\\nRecuperação de 
 description.ja = "[CPASSIVE01]炎の予備の肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之肺活量储备[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之肺活量儲備[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036870"
+head = "_face/03_IE3/c03036870/c03036870.g4tx"
+hair = "#816750"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021820"  # Dee Vee
 moves = [
-  { move = 0xC41097D5, level = 6 },                         # Acrobotics
-  { move = 0xCB79C825, level = 19 },                        # In-Line Stampede
-  { move = 0x585098FC, level = 42 },                        # Slice and Dice
-  { move = 0xEFFC6FA8, level = 51 },                        # Warhead
+  { move = "whd01110", level = 6 },                         # Acrobotics
+  { move = "who01050", level = 19 },                        # In-Line Stampede
+  { move = "whd00820", level = 42 },                        # Slice and Dice
+  { move = "whs01530", level = 51 },                        # Warhead
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8CEAA470, level = 20 },                        # wkd00722
+  { move = "wkd00722", level = 20 },                        # wkd00722
 ]
 
 [[edit.cards]]
-id = 0x2358DD4F  # DF/MF · fire
+id = "c05021820"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pisada da fábrica[C]\\nQuando um colega «Muralha
 description.ja = "[CPASSIVE01]工場の踏みしめ[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]工厂重踏[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]工廠重踏[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021820"
+head = "_face/05_GO2/c05021820/c05021820.g4tx"
+hair = "#B2A4A4"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E6CC"

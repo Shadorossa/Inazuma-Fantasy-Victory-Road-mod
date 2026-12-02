@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090050"  # Konstantin Furyozov
-moves = [
-  { move = 0x67F17FA8, level = 13 },                        # Mega Quake
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x38094535, level = 30 },                        # Sub-Terfuge
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-]
+id = "konstantin_furyozov"  # Konstantin Furyozov
+
+[edit.moves]
+whd00200 = 13  # Mega Quake
+whd00400 = 20  # No Escape
+who00620 = 30  # Sub-Terfuge
+who00630 = 30  # Ultra Moon
 
 [[edit.cards]]
-id = 0xCCB12D84  # MF/FW · mountain
+id = "c08090050"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 224, technique = 219, pressure = 186, physical = 174, intelligence = 198, agility = 181, freedom = 225 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sombra da lua nova[C]\\nPoder de [CR]Super Lua[C],
 description.ja = "[CPASSIVE01]新月の影[C]\\nチーム全員の[CR]ウルトラムーン[C], [CR]月光丸・燕返し[C], [CR]満月ラッシュ[C]と[CR]王家の盾[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]新月之影[C]\\n全队[CR]至高之月[C], [CR]月光丸·燕返[C], [CR]满月冲击[C]和[CR]王家之盾[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]新月之影[C]\\n全隊[CR]至高之月[C], [CR]月光丸·燕返[C], [CR]滿月衝擊[C]和[CR]王家之盾[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090050"
+head = "_face/08_ORION/c08090050/c08090050.g4tx"
+hair = "#DA995F"
+face = "#FEDCB7"
+iris = "#BBFF90"
+skin = "#FEDCB7"

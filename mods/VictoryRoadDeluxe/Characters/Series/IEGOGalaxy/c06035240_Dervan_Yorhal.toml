@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035240"  # Dervan Yorhal
-moves = [
-  { move = 0x9B916289, level = 1 },                         # Jurassic Jaws
-  { move = 0x13D845C9, level = 22 },                        # Samba Strike
-  { move = 0xCF7FA2C4, level = 34 },                        # Gold Rush
-  { move = 0x8D5B6847, level = 45 },                        # Odin Sword
-]
+id = "dervan_yorhal"  # Dervan Yorhal
+
+[edit.moves]
+whs01960 = 1  # Jurassic Jaws
+whs01090 = 22  # Samba Strike
+whs02510 = 34  # Gold Rush
+whs01070 = 45  # Odin Sword
 
 [[edit.cards]]
-id = 0xFB7F5B65  # FW/MF · mountain
+id = "c06035240"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 252, technique = 208, pressure = 204, physical = 240, intelligence = 212, agility = 197, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dupla ameaça[C]\\nPor cada colega «Goleador» em
 description.ja = "[CPASSIVE01]二重の脅威[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重威胁[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重威脅[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035240"
+head = "_face/06_GO3/c06035240/c06035240.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = "#4D8A85"
+skin = "#C77354"

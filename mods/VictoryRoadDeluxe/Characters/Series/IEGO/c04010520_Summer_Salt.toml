@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010520"  # Summer Salt
-moves = [
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0xD3A09353, level = 26 },                        # Hoopsie-Daisy
-  { move = 0xC324C788, level = 34 },                        # Blast Mine
-  { move = 0xAAD10DF7, level = 46 },                        # Mermaid Smash
-]
+id = "summer_salt"  # Summer Salt
+
+[edit.moves]
+who00140 = 15  # Bewildered
+who01140 = 26  # Hoopsie-Daisy
+who00780 = 34  # Blast Mine
+whs02450 = 46  # Mermaid Smash
 
 [[edit.cards]]
-id = 0x72EB581D  # FW/MF · forest
+id = "c04010520"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 224, technique = 293, pressure = 247, physical = 157, intelligence = 205, agility = 143, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010520"
+head = "_face/04_GO1/c04010520/c04010520.g4tx"
+hair = "#6BAA8B"
+face = "#F1B67B"
+iris = "#C6A825"
+skin = "#F1B67A"

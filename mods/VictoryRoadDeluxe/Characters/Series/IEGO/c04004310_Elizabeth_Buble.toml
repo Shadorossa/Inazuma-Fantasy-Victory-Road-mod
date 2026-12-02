@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004310"  # Elizabeth Buble
-moves = [
-  { move = 0x86F5F6E8, level = 2 },                         # Cupid's Arrow
-  { move = 0x928B9BED, level = 6 },                         # Optimal Trajectory
-  { move = 0x8A936B25, level = 43 },                        # Goopy Gloopy Goo
-  { move = 0x00AF8010, level = 46 },                        # Splitting Hares
-]
+id = "elizabeth_buble"  # Elizabeth Buble
+
+[edit.moves]
+whs02060 = 2  # Cupid's Arrow
+whs01560 = 6  # Optimal Trajectory
+whd01060 = 43  # Goopy Gloopy Goo
+whs02190 = 46  # Splitting Hares
 
 [[edit.cards]]
-id = 0xEF49C98B  # FW/DF · fire
+id = "c04004310"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 248, technique = 234, pressure = 194, physical = 185, intelligence = 205, agility = 157, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Coração flechado[C]\\nQuando um colega «Cérebr
 description.ja = "[CPASSIVE01]射抜かれた心[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]丘比特之心[C]\\n「智将」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]丘比特之心[C]\\n「智將」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004310"
+head = "_face/04_GO1/c04004310/c04004310.g4tx"
+hair = "#B9707B"
+face = "#FFE1B3"
+iris = "#54595F"
+skin = "#FFE1B1"

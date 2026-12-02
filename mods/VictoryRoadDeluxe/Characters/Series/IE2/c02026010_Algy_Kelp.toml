@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026010"  # Algy Kelp
-moves = [
-  { move = 0x2BF596BF, level = 21 },                        # Tsunami Boost
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-  { move = 0x5B6C28ED, level = 39 },                        # Invisible Fake
-  { move = 0x46FA651E, level = 72 },                        # Water Veil
-]
+id = "algy_kelp"  # Algy Kelp
+
+[edit.moves]
+whs00460 = 21  # Tsunami Boost
+whd00090 = 34  # Shadow Stitch
+who00260 = 39  # Invisible Fake
+who00470 = 72  # Water Veil
 
 [[edit.cards]]
-id = 0x5E16D903  # MF/DF · forest
+id = "c02026010"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Revezamento de casca[C]\\nPoder das supertécnicas
 description.ja = "[CPASSIVE01]樹皮のリレー[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树皮接力[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹皮接力[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026010"
+head = "_face/02_IE2/c02026010/c02026010.g4tx"
+hair = "#025632"
+face = "#DAC6A8"
+iris = "#FED046"
+skin = "#DAC6A8"

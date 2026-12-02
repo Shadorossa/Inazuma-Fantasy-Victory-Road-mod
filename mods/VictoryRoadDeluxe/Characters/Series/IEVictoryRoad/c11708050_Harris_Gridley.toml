@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11708050"  # Harris Gridley
-moves = [
-  { move = 0xB633C4E1, level = 13 },                        # Photon Crash
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "harris_gridley"  # Harris Gridley
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+who00070 = 30  # Scorching Tackle
+who00520 = 38  # The Ikaros
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x402212EF  # MF/DF · fire
+id = "c11708050"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Combinação Luminosa[C]\\nQuando um colega de Fog
 description.ja = "[CPASSIVE01]輝くコンビネーション[C]\\n火属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]光辉连携[C]\\n火属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]光輝連攜[C]\\n火屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11708050"
+head = "_face/11_VICTORY/c11708050/c11708050.g4tx"
+hair = "#404040"
+face = "#D3A898"
+iris = "#505D5D"
+skin = "#D3A898"

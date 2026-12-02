@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035380"  # Anky Mo
-moves = [
-  { move = 0xCABBA212, level = 11 },                        # Menacing Glare
-  { move = 0xC79443BB, level = 30 },                        # Waterfall
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0xAC91D94F, level = 37 },                        # Major Miner
-]
+id = "anky_mo"  # Anky Mo
+
+[edit.moves]
+who01150 = 11  # Menacing Glare
+whd01310 = 30  # Waterfall
+who00170 = 30  # Mole Fake
+who01210 = 37  # Major Miner
 
 [[edit.cards]]
-id = 0x56087E5E  # MF/DF · mountain
+id = "c06035380"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da montanha[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]山のリズム[C]\\nピッチ上の山属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之节拍[C]\\n场上每有1名山属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之節拍[C]\\n場上每有1名山屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035380"
+head = "_face/06_GO3/c06035380/c06035380.g4tx"
+hair = "#DB9394"
+face = "#88B4A5"
+iris = "#FFFA97"
+skin = "#88B4A5"

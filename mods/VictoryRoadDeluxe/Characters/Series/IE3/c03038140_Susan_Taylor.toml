@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038140"  # Susan Taylor
-moves = [
-  { move = 0x4523C86D, level = 11 },                        # Killer Blade
-  { move = 0xD9E65BBA, level = 25 },                        # Aurora Curtain
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-  { move = 0x88B554E0, level = 55 },                        # Galatyn
-]
+id = "susan_taylor"  # Susan Taylor
+
+[edit.moves]
+whk00190 = 11  # Killer Blade
+whk00270 = 25  # Aurora Curtain
+whk00240 = 38  # Mugen the Hand
+whk00610 = 55  # Galatyn
 
 [[edit.cards]]
-id = 0x596B1246  # GK/DF · forest
+id = "c03038140"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 122, control = 240, technique = 231, pressure = 236, physical = 177, intelligence = 242, agility = 227, freedom = 343 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Acrobacia da floresta[C]\\nPoder de [CPASSIVE01]re
 description.ja = "[CPASSIVE01]森のアクロバット[C]\\n「スピードスター」の味方全員の[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]森林之杂技[C]\\n所有「速度型」的队友的[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]森林之雜技[C]\\n所有「速度型」的隊友的[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038140"
+head = "_face/03_IE3/c03038140/c03038140.g4tx"
+hair = "#6D6438"
+face = "#F1B67B"
+iris = "#39614E"
+skin = "#F1B67B"

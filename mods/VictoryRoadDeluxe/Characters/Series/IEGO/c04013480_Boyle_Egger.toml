@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013480"  # Boyle Egger
-moves = [
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0x82788A5A, level = 39 },                        # Straight Counter
-  { move = 0x65766A4F, level = 58 },                        # Meteor Blade
-  { move = 0xBA221C40, level = 60 },                        # Dragon's Tail
-]
+id = "boyle_egger"  # Boyle Egger
+
+[edit.moves]
+whs01530 = 39  # Warhead
+whs02660 = 39  # Straight Counter
+whs00510 = 58  # Meteor Blade
+whs01750 = 60  # Dragon's Tail
 
 [[edit.cards]]
-id = 0x9B73754E  # FW/GK · wind
+id = "c04013480"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 227, technique = 150, pressure = 196, physical = 209, intelligence = 174, agility = 227, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013480"
+head = "_face/04_GO1/c04013480/c04013480.g4tx"
+hair = "#53744B"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

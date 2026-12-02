@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715090"  # Alyra Verselle
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "alyra_verselle"  # Alyra Verselle
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00750 = 20  # Frosticle
+who00220 = 30  # Dash Storm
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x239DAC8E  # MF/DF · wind
+id = "c11715090"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contradança do Gelo[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]氷のコントルダンス[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]冰之对舞[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]冰之對舞[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715090"
+head = "_face/11_VICTORY/c11715090/c11715090.g4tx"
+hair = "#53749F"
+face = "#FDC0A1"
+iris = "#5F8169"
+skin = "#FDC0A1"

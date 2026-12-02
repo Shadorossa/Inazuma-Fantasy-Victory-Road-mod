@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030530"  # Hasan Ahmed
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0x33ED6677, level = 20 },                        # Doppelganger
-  { move = 0x132416F6, level = 32 },                        # Dog Run
-  { move = 0x00D8C57C, level = 62 },                        # Fireball Storm
-]
+id = "hasan_ahmed"  # Hasan Ahmed
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00160 = 20  # Doppelganger
+who00610 = 32  # Dog Run
+whs00450 = 62  # Fireball Storm
 
 [[edit.cards]]
-id = 0xD49704B2  # DF/MF · fire
+id = "c03030530"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Astúcia do chacal[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]ジャッカルの悪知恵[C]\\n「トリックスター」の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]豺狼的狡计[C]\\n「幻术师」的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]豺狼的狡計[C]\\n「幻術師」的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030530"
+head = "_face/03_IE3/c03030530/c03030530.g4tx"
+hair = "#7F5448"
+face = "#B47643"
+iris = "#58362D"
+skin = "#B47643"

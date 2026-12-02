@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002750"  # Slot MacHines
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x142DBE2A, level = 34 },                        # Foul Offence
-  { move = 0x55C71D2A, level = 54 },                        # About Face
-  { move = 0xAA67E325, level = 58 },                        # Desert Blast
-]
+id = "slot_machines"  # Slot MacHines
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00210 = 34  # Foul Offence
+whd00220 = 54  # About Face
+whd00580 = 58  # Desert Blast
 
 [[edit.cards]]
-id = 0xFB7FD428  # DF/MF · fire
+id = "c01002750"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 208, technique = 219, pressure = 223, physical = 221, intelligence = 289, agility = 190, freedom = 238 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Caça-níquel[C]\\nAo ganhar um bloqueio:\\ntensã
 description.ja = "[CPASSIVE01]スロットマシン[C]\\nブロック成功時：相手チームのテンション[CPASSIVE01]-4[C]\\n（確率20％）"
 description.zh_hans = "[CPASSIVE01]老虎机[C]\\n拦截成功时：对方的气势[CPASSIVE01]-4[C]（20%概率）"
 description.zh_hant = "[CPASSIVE01]老虎機[C]\\n攔截成功時：對方的氣勢[CPASSIVE01]-4[C]（20%機率）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002750"
+head = "_face/01_IE1/c01002750/c01002750.g4tx"
+hair = "#B18D75"
+face = "#CE9754"
+iris = ""
+skin = "#CE9754"

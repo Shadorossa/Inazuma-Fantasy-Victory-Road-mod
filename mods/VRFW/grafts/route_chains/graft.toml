@@ -116,6 +116,16 @@ stem = "vs_route_town_menu"
 '''
   crc = "none"
 
+  # once per save, at the board's open: chain nodes lose the route ranks and the clears a chain match gave them before
+  # 2026-12-02 (VRFW.route_chains.repair_nodes, chain-board.md §5c)
+  [[files.ops]]
+  type = "insert_before"
+  point = "vs_route_town_menu.OnInit.RouteNodes"
+  text = '''
+  VRFW.route_chains.repair_nodes() -- VRFW route_chains
+'''
+  crc = "none"
+
   # back on the board after a match (state 8), before the retail result handling: a chain match's result
   [[files.ops]]
   type = "insert_after"

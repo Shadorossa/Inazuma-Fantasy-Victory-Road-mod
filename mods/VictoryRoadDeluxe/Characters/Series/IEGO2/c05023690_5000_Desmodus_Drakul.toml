@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023690_5000"  # Desmodus Drakul
-moves = [
-  { move = 0xD2E9EF37, level = 11 },                        # Bloodsucker Bite
-  { move = 0x0D368F6B, level = 25 },                        # Heaven's Time
-  { move = 0xB501FE5D, level = 58 },                        # Holy Roller
-  { move = 0xCBF2DE76, level = 81 },                        # Nocturne
-]
+
+[edit.moves]
+whs02300 = 11  # Bloodsucker Bite
+who00200 = 25  # Heaven's Time
+whs02140 = 58  # Holy Roller
+whs02310 = 81  # Nocturne
 
 [[edit.cards]]
-id = 0x8D808CA0  # MF/FW · mountain
+id = "c05023690_5000"  # MF/FW · mountain
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 308, control = 254, technique = 321, pressure = 220, physical = 147, intelligence = 265, agility = 153, freedom = 209 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023690_5000"
+head = "_face/05_GO2/c05023691/c05023691.g4tx"
+hair = "#BFCFC5"
+face = "#F5E4CA"
+iris = "#ACF7FD"
+skin = "#F5E4CA"

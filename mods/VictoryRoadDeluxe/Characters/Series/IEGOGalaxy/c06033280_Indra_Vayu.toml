@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033280"  # Indra Vayu
+id = "indra_vayu"  # Indra Vayu
 moves = [
-  { move = 0x64485347, level = 11 },                        # Psi Arrow
-  { move = 0x20D01E43, level = 33 },                        # Hey Presto
-  { move = 0xB8A509A7, level = 44 },                        # Asterocks
-  { move = 0x1876DB66, level = 56 },                        # Disaster Strike
+  { move = "who01290", level = 11 },                        # Psi Arrow
+  { move = "who00730", level = 33 },                        # Hey Presto
+  { move = "whd01040", level = 44 },                        # Asterocks
+  { move = "whs02080", level = 56 },                        # Disaster Strike
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x302F886C, level = 20 },                        # wss000420
+  { move = "wss000420", level = 20 },                        # wss000420
 ]
 
 [[edit.cards]]
-id = 0x72A14BB5  # MF/DF · mountain
+id = "c06033280"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Discurso de balneário[C]\\nNo início de cada par
 description.ja = "[CPASSIVE01]ロッカールームの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]更衣室鼓舞[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]更衣室鼓舞[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033280"
+head = "_face/06_GO3/c06033280/c06033280.g4tx"
+hair = "#DCC251"
+face = "#DCC251"
+iris = "#A53231"
+skin = "#DCC251"

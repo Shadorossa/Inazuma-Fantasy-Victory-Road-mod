@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031740"  # Alessandro Rossa
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0xAC6D8A70, level = 1 },                         # Rainbow Arc
-  { move = 0x34E4CEAB, level = 30 },                        # Barbarian Shield
-  { move = 0x31ABD82E, level = 45 },                        # Circus Block
-]
+id = "alessandro_rossa"  # Alessandro Rossa
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whs00490 = 1  # Rainbow Arc
+whd00560 = 30  # Barbarian Shield
+whd00260 = 45  # Circus Block
 
 [[edit.cards]]
-id = 0x20EE217E  # MF/DF · forest
+id = "c03031740"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Arco-íris da virada[C]\\nSe estiver a perder: rem
 description.ja = "[CPASSIVE01]逆転の虹[C]\\nビハインド中：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转彩虹[C]\\n落后时：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉彩虹[C]\\n落後時：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031740"
+head = "_face/03_IE3/c03031740/c03031740.g4tx"
+hair = "#DBA45C"
+face = "#DAC6A8"
+iris = "#174F46"
+skin = "#DAC6A8"

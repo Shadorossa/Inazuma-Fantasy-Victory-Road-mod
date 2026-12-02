@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014190"  # Harold Oldings
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0x58B5859E, level = 26 },                        # Whip Crack
-  { move = 0x06B22DB5, level = 30 },                        # Gyro-Blocker
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "harold_oldings"  # Harold Oldings
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00780 = 26  # Whip Crack
+whk01030 = 30  # Gyro-Blocker
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x1974BE5D  # GK/FW · forest
+id = "c04014190"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 180, technique = 262, pressure = 169, physical = 281, intelligence = 136, agility = 251, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014190"
+head = "_face/04_GO1/c04014190/c04014190.g4tx"
+hair = "#565F64"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

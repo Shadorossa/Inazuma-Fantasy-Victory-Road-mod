@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015410"  # Stan Roller
-moves = [
-  { move = 0xDE4ED944, level = 33 },                        # Snowstorm Leopard
-  { move = 0xC6978232, level = 47 },                        # Dinosaur Roar
-  { move = 0x65766A4F, level = 53 },                        # Meteor Blade
-  { move = 0x1755397B, level = 53 },                        # Dark Energy Star
-]
+id = "stan_roller"  # Stan Roller
+
+[edit.moves]
+whs01710 = 33  # Snowstorm Leopard
+whs01600 = 47  # Dinosaur Roar
+whs00510 = 53  # Meteor Blade
+whs01690 = 53  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x6FDA91DB  # FW/MF · wind
+id = "c04015410"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 323, control = 279, technique = 286, pressure = 112, physical = 254, intelligence = 173, agility = 147, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015410"
+head = "_face/04_GO1/c04015410/c04015410.g4tx"
+hair = "#474576"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

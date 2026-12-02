@@ -1,19 +1,31 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020140_5000"  # Goldie Lemmon
-moves = [
-  { move = 0x8A936B25, level = 1 },                         # Goopy Gloopy Goo
-  { move = 0xB7474004, level = 1 },                         # Dough Ray Me
-  { move = 0x19BA3BFC, level = 27 },                        # Dance on Air
-  { move = 0x87379CDF, level = 67 },                        # Fire Tornado TC
-]
 celebrations = ["VictoryRoadDeluxe.cross_nanobana"]
 celebration_auto = "VictoryRoadDeluxe.cross_nanobana"
 
+[edit.moves]
+whd01060 = 1  # Goopy Gloopy Goo
+whs02240 = 1  # Dough Ray Me
+who00810 = 27  # Dance on Air
+whs02160 = 67  # Fire Tornado TC
+
 [[edit.cards]]
-id = 0xDF1FD8BC  # DF/FW · fire
+id = "c05020140_5000"  # DF/FW · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 247, control = 203, technique = 227, pressure = 230, physical = 224, intelligence = 302, agility = 196, freedom = 238 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020140_5000"
+head = "_face/05_GO2/c05020140/c05020140.g4tx"
+hair = "#8D7038"
+face = "#F8C89A"
+iris = "#501E03"
+skin = "#F8C89A"

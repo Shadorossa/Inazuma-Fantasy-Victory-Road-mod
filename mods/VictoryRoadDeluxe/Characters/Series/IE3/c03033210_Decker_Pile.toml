@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033210"  # Decker Pile
-moves = [
-  { move = 0xDEEFF366, level = 1 },                         # Card Protector
-  { move = 0xBB415C55, level = 20 },                        # Needle Hammer
-  { move = 0x422A60B1, level = 30 },                        # Barrier Reef
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "decker_pile"  # Decker Pile
 VRFW.MoveGrades = [
   { Move = 0xDEEFF366, Grade = 1 },                         # Card Protector
 ]
 
+[edit.moves]
+whk00670 = 1  # Card Protector
+whk00730 = 20  # Needle Hammer
+whk00590 = 30  # Barrier Reef
+whk00440 = 38  # Fist of Justice
+
 [[edit.cards]]
-id = 0xF15BDF5B  # GK/MF · wind
+id = "c03033210"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Baluarte do vento[C]\\nPor cada colega «Fera» em
 description.ja = "[CPASSIVE01]風の砦[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之堡垒[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之堡壘[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033210"
+head = "_face/03_IE3/c03033210/c03033210.g4tx"
+hair = "#4E4F3C"
+face = "#FABC71"
+iris = "#D59158"
+skin = "#FABC71"

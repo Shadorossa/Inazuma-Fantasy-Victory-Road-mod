@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032330"  # Jarell Mangrove
-moves = [
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-  { move = 0x5049A011, level = 20 },                        # Spinning Shot
-  { move = 0x73C5AF40, level = 30 },                        # Dash Accelerator
-  { move = 0x0455B9CE, level = 38 },                        # Run Ball Run
-]
+id = "jarell_mangrove"  # Jarell Mangrove
+
+[edit.moves]
+whd00500 = 1  # Whirlwind Force
+whs00130 = 20  # Spinning Shot
+who00050 = 30  # Dash Accelerator
+whs00250 = 38  # Run Ball Run
 
 [[edit.cards]]
-id = 0x7A13B08B  # DF/FW · fire
+id = "c03032330"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 235, technique = 257, pressure = 209, physical = 213, intelligence = 309, agility = 174, freedom = 313 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Manguezal indomável[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]荒ぶるマングローブ[C]\\n[CPASSIVE01]リトルギガント[C]の味方のデュエル勝利時：\\nフィジカル[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不屈红树林[C]\\n[CPASSIVE01]小巨人[C]的队友赢得对决时：体格[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不屈紅樹林[C]\\n[CPASSIVE01]小巨人[C]的隊友贏得對決時：體格[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032330"
+head = "_face/03_IE3/c03032330/c03032330.g4tx"
+hair = "#413601"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

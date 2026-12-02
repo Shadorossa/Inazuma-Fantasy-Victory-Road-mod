@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037090"  # Fabrice Pesci
-moves = [
-  { move = 0xDEB28A7B, level = 8 },                         # Monkey Turn
-  { move = 0x3C843987, level = 9 },                         # Flurry Dash
-  { move = 0x4E9A9232, level = 14 },                        # Spinning Cut
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-]
+id = "fabrice_pesci"  # Fabrice Pesci
+
+[edit.moves]
+who00190 = 8  # Monkey Turn
+who00020 = 9  # Flurry Dash
+whd00130 = 14  # Spinning Cut
+whs01130 = 30  # Megalodon
 
 [[edit.cards]]
-id = 0xB564166A  # DF/MF · mountain
+id = "c03037090"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rastro da montanha[C]\\nPor cada colega «Velocist
 description.ja = "[CPASSIVE01]山の軌跡[C]\\nピッチ上の「スピードスター」の味方1人につき：\\nアジリティ[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]山之轨迹[C]\\n场上每有1名「速度型」的队友：敏捷[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山之軌跡[C]\\n場上每有1名「速度型」的隊友：敏捷[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037090"
+head = "_face/03_IE3/c03037090/c03037090.g4tx"
+hair = "#A6251B"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

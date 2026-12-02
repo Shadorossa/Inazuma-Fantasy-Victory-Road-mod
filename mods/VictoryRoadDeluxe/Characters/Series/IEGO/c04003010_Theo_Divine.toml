@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003010"  # Theo Divine
-moves = [
-  { move = 0xFF5C8DAF, level = 1 },                         # Shot Stopper
-  { move = 0xE4849E49, level = 1 },                         # Wild Dunk
-  { move = 0x1C2DC89A, level = 49 },                        # Menace Elbow
-  { move = 0xE6C22010, level = 66 },                        # Claw de Force
-]
+id = "theo_divine"  # Theo Divine
+
+[edit.moves]
+whk00840 = 1  # Shot Stopper
+whk01180 = 1  # Wild Dunk
+whk01220 = 49  # Menace Elbow
+whk01280 = 66  # Claw de Force
 
 [[edit.cards]]
-id = 0x70D84F6B  # GK/MF · mountain
+id = "c04003010"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 215, technique = 189, pressure = 194, physical = 267, intelligence = 203, agility = 207, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003010"
+head = "_face/04_GO1/c04003010/c04003010.g4tx"
+hair = "#515561"
+face = "#FFC792"
+iris = "#5395A3"
+skin = "#FFC792"

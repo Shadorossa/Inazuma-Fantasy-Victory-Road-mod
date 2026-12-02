@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725070"  # Ralya Chersey
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "ralya_chersey"  # Ralya Chersey
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+whd00900 = 30  # Mystic Mist
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xFABEFBD0  # DF/MF · forest
+id = "c11725070"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pista assombrada[C]\\nPor cada colega «Místico»
 description.ja = "[CPASSIVE01]呪われたトラック[C]\\nピッチ上の「神秘」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]闹鬼跑道[C]\\n场上每有1名「神秘」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鬧鬼跑道[C]\\n場上每有1名「神秘」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725070"
+head = "_face/11_VICTORY/c11725070/c11725070.g4tx"
+hair = "#DAA360"
+face = "#FED7AC"
+iris = "#804C4E"
+skin = "#FDD7AC"

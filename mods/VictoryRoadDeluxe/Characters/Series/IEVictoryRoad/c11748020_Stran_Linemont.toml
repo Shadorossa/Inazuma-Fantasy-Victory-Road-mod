@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748020"  # Stran Linemont
-moves = [
-  { move = 0x1C8CE2B8, level = 13 },                        # God Knows
-  { move = 0x1FC99D68, level = 20 },                        # Snow Angel
-  { move = 0x63BDA8A4, level = 30 },                        # Inazuma Drop
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "stran_linemont"  # Stran Linemont
+
+[edit.moves]
+whs00340 = 13  # God Knows
+whd00550 = 20  # Snow Angel
+whs00010 = 30  # Inazuma Drop
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xFAE322E8  # FW/DF · wind
+id = "c11748020"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 242, technique = 211, pressure = 185, physical = 205, intelligence = 188, agility = 186, freedom = 279 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Inspiração súbita[C]\\nQuando um colega da saga
 description.ja = "[CPASSIVE01]ひらめき[C]\\nIE3シリーズの味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]灵光一闪[C]\\nIE3系列的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]靈光一閃[C]\\nIE3系列的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748020"
+head = "_face/11_VICTORY/c11748020/c11748020.g4tx"
+hair = "#76CEDC"
+face = "#FEDACA"
+iris = "#E4B5AF"
+skin = "#FFDACA"

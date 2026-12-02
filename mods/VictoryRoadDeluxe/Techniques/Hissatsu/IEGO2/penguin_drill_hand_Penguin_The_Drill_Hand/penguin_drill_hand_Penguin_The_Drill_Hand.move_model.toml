@@ -1,17 +1,16 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "move_model_penguin_drill_hand"  # Penguin the Drill Hand's drill penguins
-base = "ev63_01120"  # template: Penguin the Hand's penguins
+template = "ev63_01120"  # template: Penguin the Hand's penguins
 order = 75
 battle = false
+row = "ev63_81120"
 
 [add.base_row]
-id = 0x47CAC5F3  # crc32("ev63_81120")
-name = "ev63_81120"
-name_text = 0xDF641571  # crc32("name_ev63_81120")
+name_text = "name_ev63_81120"  # crc32("name_ev63_81120")
 
 [add.new_model]
 id = "mdl_ev63_81120"  # the game's model id form

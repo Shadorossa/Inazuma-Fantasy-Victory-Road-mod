@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023310"  # Quentin Rackner
 birthday = { month = 12, day = 9 }
-moves = [
-  { move = 0x79224D8B, level = 1 },                         # Freeze Shot
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x19C3F43D, level = 11 },                        # Eternal Blizzard
-  { move = 0xC7A9BB3A, level = 25 },                        # Whirlwind Cut
-]
+
+[edit.moves]
+whs00200 = 1  # Freeze Shot
+whs00400 = 1  # Emperor Penguin No. 2
+whs00440 = 11  # Eternal Blizzard
+who00180 = 25  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x6B8E9768  # FW/MF · forest
+id = "c02023310"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 240, technique = 223, pressure = 207, physical = 207, intelligence = 212, agility = 190, freedom = 225 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rei pinguim[C]\\nPoder das supertécnicas [CPASSIV
 description.ja = "[CPASSIVE01]ペンギンキング[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]企鹅之王[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]企鵝之王[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023310"
+head = "_face/02_IE2/c02023310/c02023310.g4tx"
+hair = "#636C73"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

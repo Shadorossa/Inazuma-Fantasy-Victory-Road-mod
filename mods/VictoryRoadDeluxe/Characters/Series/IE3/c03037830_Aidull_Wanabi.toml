@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037830"  # Aidull Wanabi
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x66F2BE21, level = 18 },                        # Leaping Thunder
-  { move = 0x6ADE9E01, level = 24 },                        # Illusory Ball
-  { move = 0x65766A4F, level = 54 },                        # Meteor Blade
-]
+id = "aidull_wanabi"  # Aidull Wanabi
+
+[edit.moves]
+who00160 = 13  # Afterimage
+whs00710 = 18  # Leaping Thunder
+who00040 = 24  # Illusory Ball
+whs00510 = 54  # Meteor Blade
 
 [[edit.cards]]
-id = 0x4198AF58  # FW/MF · forest
+id = "c03037830"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Drible coletivo da folhagem[C]\\nPoder de [CPASSIV
 description.ja = "[CPASSIVE01]木の葉のチームドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶之团队盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉之團隊盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037830"
+head = "_face/03_IE3/c03037830/c03037830.g4tx"
+hair = "#CDDADB"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

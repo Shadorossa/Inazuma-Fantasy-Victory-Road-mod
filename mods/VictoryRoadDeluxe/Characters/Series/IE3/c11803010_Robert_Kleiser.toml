@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803010"  # Robert Kleiser
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-  { move = 0x65766A4F, level = 38 },                        # Meteor Blade
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "robert_kleiser"  # Robert Kleiser
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whs00180 = 30  # Patriot Shot
+whs00510 = 38  # Meteor Blade
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x0219E23F  # FW/MF · fire
+id = "c11803010"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 246, technique = 215, pressure = 185, physical = 177, intelligence = 194, agility = 193, freedom = 234 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Honra da bandeira[C]\\nCom um adversário de [CPAS
 description.ja = "[CPASSIVE01]旗の名誉[C]\\n[CPASSIVE01]ファイアードラゴン[C]の相手がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]旗帜荣耀[C]\\n场上有[CPASSIVE01]火焰神龙[C]的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]旗幟榮耀[C]\\n場上有[CPASSIVE01]火焰神龍[C]的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803010"
+head = "_face/11_VICTORY/c11803010/c11803010.g4tx"
+hair = "#E2D47B"
+face = "#FFE0B1"
+iris = "#579A85"
+skin = "#FFE0B1"

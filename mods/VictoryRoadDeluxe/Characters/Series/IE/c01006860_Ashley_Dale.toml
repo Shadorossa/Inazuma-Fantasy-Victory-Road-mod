@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006860"  # Ashley Dale
-moves = [
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0xA8E0F6C2, level = 15 },                        # Kung Fu Header
-  { move = 0x6ADE9E01, level = 25 },                        # Illusory Ball
-  { move = 0xD8851BAF, level = 45 },                        # Unicorn Boost
-]
+id = "ashley_dale"  # Ashley Dale
+
+[edit.moves]
+whs00620 = 1  # Bed of Roses
+whs00290 = 15  # Kung Fu Header
+who00040 = 25  # Illusory Ball
+whs01210 = 45  # Unicorn Boost
 
 [[edit.cards]]
-id = 0x546C5781  # FW/MF · forest
+id = "c01006860"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 277, technique = 275, pressure = 190, physical = 174, intelligence = 232, agility = 178, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha ardente[C]\\nCom a bola, no meio-campo a
 description.ja = "[CPASSIVE01]燃える小細工[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]炽热诡计[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱詭計[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006860"
+head = "_face/01_IE1/c01006860/c01006860.g4tx"
+hair = "#C1706C"
+face = "#E7B06F"
+iris = "#FFE7AB"
+skin = "#E7B06F"

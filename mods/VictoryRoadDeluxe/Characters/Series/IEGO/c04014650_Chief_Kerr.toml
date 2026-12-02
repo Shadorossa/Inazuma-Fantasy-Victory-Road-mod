@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014650"  # Chief Kerr
-moves = [
-  { move = 0x98E76F75, level = 14 },                        # Rapid Fire
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x05567847, level = 22 },                        # Runaway Train
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-]
+id = "chief_kerr"  # Chief Kerr
+
+[edit.moves]
+whs02470 = 14  # Rapid Fire
+whs01510 = 15  # Bouncing Bomb
+whd00740 = 22  # Runaway Train
+who01060 = 30  # Easy Breezy Kid
 
 [[edit.cards]]
-id = 0xB08EE7D4  # MF/DF · wind
+id = "c04014650"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Contra-ataque[C]\\nQuando alguém da sua equipa re
 description.ja = "[CPASSIVE01]カウンター[C]\\n自チームの選手のボール奪取時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]反击[C]\\n己方球员抢断成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]反擊[C]\\n己方球員搶斷成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014650"
+head = "_face/04_GO1/c04014650/c04014650.g4tx"
+hair = "#506168"
+face = "#FFE7B9"
+iris = "#000000"
+skin = "#FFE7B9"

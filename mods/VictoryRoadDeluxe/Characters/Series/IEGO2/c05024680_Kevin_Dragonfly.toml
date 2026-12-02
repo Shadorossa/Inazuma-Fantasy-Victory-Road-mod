@@ -1,15 +1,9 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024680"  # Kevin Dragonfly
 birthday = { month = 5, day = 24 }
-moves = [
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0xE937AD43, level = 1 },                         # Dragon Slayer
-  { move = 0x5F989B9E, level = 18 },                        # Wyvern Crash
-  { move = 0x10D90D59, level = 32 },                        # Wyvern Blizzard
-]
 VRFW.MoveGrades = [
   { Move = 0x2CFC3E63, Grade = 1 },                         # Dragon Crash
   { Move = 0x5F989B9E, Grade = 1 },                         # Wyvern Crash
@@ -17,8 +11,14 @@ VRFW.MoveGrades = [
 celebrations = ["VictoryRoadDeluxe.cross_someoka"]
 celebration_auto = "VictoryRoadDeluxe.cross_someoka"
 
+[edit.moves]
+whs00060 = 1  # Dragon Crash
+whs01030 = 1  # Dragon Slayer
+whs00830 = 18  # Wyvern Crash
+whs00840 = 32  # Wyvern Blizzard
+
 [[edit.cards]]
-id = 0xE4F7E8FD  # FW/MF · forest
+id = "c05024680"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 315, control = 277, technique = 290, pressure = 136, physical = 224, intelligence = 192, agility = 165, freedom = 209 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Asas do dragão maduro[C]\\nPor cada colega da sag
 description.ja = "[CPASSIVE01]成熟した龍の翼[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]成龙之翼[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]成龍之翼[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024680"
+head = "_face/05_GO2/c05024680/c05024680.g4tx"
+hair = "#E28F89"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

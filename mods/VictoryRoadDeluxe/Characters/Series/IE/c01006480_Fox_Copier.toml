@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006480"  # Fox Copier
-moves = [
-  { move = 0x01DB04F5, level = 13 },                        # Defence Scan
-  { move = 0x79224D8B, level = 21 },                        # Freeze Shot
-  { move = 0x29B328E6, level = 32 },                        # Spectacle Crash
-  { move = 0x574008CD, level = 36 },                        # Kung Fu Fighting
-]
+id = "fox_copier"  # Fox Copier
+
+[edit.moves]
+whd00140 = 13  # Defence Scan
+whs00200 = 21  # Freeze Shot
+whs00760 = 32  # Spectacle Crash
+whs00530 = 36  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0xC3F5836B  # FW/DF · forest
+id = "c01006480"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 251, technique = 224, pressure = 184, physical = 162, intelligence = 193, agility = 165, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pontaria ousada[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]大胆な狙い[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]大胆准星[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]大膽準星[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006480"
+head = "_face/01_IE1/c01006480/c01006480.g4tx"
+hair = "#AA4A18"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

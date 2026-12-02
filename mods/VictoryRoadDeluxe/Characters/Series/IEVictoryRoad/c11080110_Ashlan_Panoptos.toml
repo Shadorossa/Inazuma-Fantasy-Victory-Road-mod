@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080110"  # Ashlan Panoptos
-moves = [
-  { move = 0xFE199725, level = 13 },                        # Royal Shield
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0xA6D711A6, level = 30 },                        # Full Power Shield
-  { move = 0xB01D1B68, level = 38 },                        # Power Spike
-]
+id = "ashlan_panoptos"  # Ashlan Panoptos
+
+[edit.moves]
+whk10060 = 13  # Royal Shield
+whk00020 = 20  # Power Shield
+whk00120 = 30  # Full Power Shield
+whk00830 = 38  # Power Spike
 
 [[edit.cards]]
-id = 0xCD4DEE4A  # GK/DF · mountain
+id = "c11080110"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 198, technique = 186, pressure = 240, physical = 271, intelligence = 230, agility = 252, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo real[C]\\nPor cada aliado de [CPASSIVE01]In
 description.ja = "[CPASSIVE01]王家の盾[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]王家之盾[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]王家之盾[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080110"
+head = "_face/11_VICTORY/c11080110/c11080110.g4tx"
+hair = "#624243"
+face = "#FEE0D6"
+iris = "#31231A"
+skin = "#FDE0D6"

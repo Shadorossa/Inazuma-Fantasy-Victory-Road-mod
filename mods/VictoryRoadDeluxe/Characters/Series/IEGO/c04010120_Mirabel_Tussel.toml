@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010120"  # Mirabel Tussel
-moves = [
-  { move = 0x928B9BED, level = 2 },                         # Optimal Trajectory
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0xDDCA0D2A, level = 27 },                        # Bouncing Bomb
-  { move = 0x00A10ABD, level = 37 },                        # Ball Lightning
-]
+id = "mirabel_tussel"  # Mirabel Tussel
+
+[edit.moves]
+whs01560 = 2  # Optimal Trajectory
+who00680 = 27  # Log Roll
+whs01510 = 27  # Bouncing Bomb
+who00800 = 37  # Ball Lightning
 
 [[edit.cards]]
-id = 0x75E2F0C1  # FW/MF · fire
+id = "c04010120"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 251, technique = 234, pressure = 178, physical = 188, intelligence = 189, agility = 173, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estrategista de Fogo[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]火の策士[C]\\n火属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之策士[C]\\n所有火属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之策士[C]\\n所有火屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010120"
+head = "_face/04_GO1/c04010120/c04010120.g4tx"
+hair = "#B63F4B"
+face = "#F0CFB0"
+iris = "#42BBB9"
+skin = "#F0CFB0"

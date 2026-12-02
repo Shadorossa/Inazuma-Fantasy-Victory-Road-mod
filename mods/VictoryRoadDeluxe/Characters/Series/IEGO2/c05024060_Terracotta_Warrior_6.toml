@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024060"  # Terracotta Warrior 6
-moves = [
-  { move = 0x4E22F64D, level = 2 },                         # Transporter Device
-  { move = 0xF626F557, level = 12 },                        # Electric Impedance
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x737DCB3F, level = 40 },                        # Pancake Defence
-]
+id = "terracotta_warrior_6"  # Terracotta Warrior 6
+
+[edit.moves]
+who00970 = 2  # Transporter Device
+whd01130 = 12  # Electric Impedance
+whd00910 = 38  # Wall of Atlantis
+whd00810 = 40  # Pancake Defence
 
 [[edit.cards]]
-id = 0x7EF9B9C1  # MF/DF · mountain
+id = "c05024060"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 250, technique = 212, pressure = 190, physical = 234, intelligence = 216, agility = 242, freedom = 417 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Formação em falange[C]\\nPor cada colega do grup
 description.ja = "[CPASSIVE01]密集方陣[C]\\nピッチ上の[CPASSIVE01]からくり兵馬俑[C]系の味方1人につき：\\nプレッシャー[CPASSIVE01]+2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]方阵阵形[C]\\n场上每有1名[CPASSIVE01]傀儡机关兵马俑[C]系的队友：压迫[CPASSIVE01]+2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]方陣陣形[C]\\n場上每有1名[CPASSIVE01]傀儡機關兵馬俑[C]系的隊友：壓迫[CPASSIVE01]+2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024060"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

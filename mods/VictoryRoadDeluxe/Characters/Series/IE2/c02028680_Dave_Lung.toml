@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028680"  # Dave Lung
-moves = [
-  { move = 0xB907E20C, level = 13 },                        # Procyon Net
-  { move = 0xDA628FD4, level = 17 },                        # Sliding Goal
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-  { move = 0xF309624E, level = 49 },                        # Dual Smash
-]
+id = "dave_lung"  # Dave Lung
+
+[edit.moves]
+whk00430 = 13  # Procyon Net
+whk00070 = 17  # Sliding Goal
+whk00440 = 38  # Fist of Justice
+whk00340 = 49  # Dual Smash
 
 [[edit.cards]]
-id = 0x6B8669CB  # GK/MF · wind
+id = "c02028680"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 217, technique = 224, pressure = 212, physical = 244, intelligence = 235, agility = 258, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Porta da corrente[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]流れの門[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]激流之门[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]激流之門[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028680"
+head = "_face/02_IE2/c02028680/c02028680.g4tx"
+hair = "#4576A9"
+face = ""
+iris = ""
+skin = "#FFDDAA"

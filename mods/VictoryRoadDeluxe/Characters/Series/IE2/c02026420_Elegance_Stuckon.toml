@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026420"  # Elegance Stuckon
-moves = [
-  { move = 0xB3BD79DA, level = 27 },                        # Patriot Shot
-  { move = 0x60397CCA, level = 36 },                        # Cross Drive
-  { move = 0x74B5C85D, level = 48 },                        # Security Shot
-  { move = 0x27D9B69F, level = 51 },                        # Prima Donna
-]
+id = "elegance_stuckon"  # Elegance Stuckon
+
+[edit.moves]
+whs00180 = 27  # Patriot Shot
+whs00210 = 36  # Cross Drive
+whs00800 = 48  # Security Shot
+who00330 = 51  # Prima Donna
 
 [[edit.cards]]
-id = 0x7232221C  # FW/MF · mountain
+id = "c02026420"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Farol da encosta[C]\\nPor cada colega de Montanha 
 description.ja = "[CPASSIVE01]山腹の灯台[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]山坡灯塔[C]\\n场上每有1名山属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山坡燈塔[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026420"
+head = "_face/02_IE2/c02026420/c02026420.g4tx"
+hair = "#B39074"
+face = "#F1B67B"
+iris = "#965A6E"
+skin = "#F1B67A"

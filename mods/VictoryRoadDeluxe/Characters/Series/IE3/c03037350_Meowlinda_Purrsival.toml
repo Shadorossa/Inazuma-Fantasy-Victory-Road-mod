@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037350"  # Meowlinda Purrsival
-moves = [
-  { move = 0x0F703132, level = 13 },                        # Black Magic
-  { move = 0x087999EE, level = 25 },                        # Heel Drop
-  { move = 0x3B8D915B, level = 29 },                        # Meteor Shower
-  { move = 0x06D2AC29, level = 58 },                        # Diabolical Cut
-]
+id = "meowlinda_purrsival"  # Meowlinda Purrsival
+
+[edit.moves]
+who00100 = 13  # Black Magic
+who00500 = 25  # Heel Drop
+who00420 = 29  # Meteor Shower
+whd00540 = 58  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x1B97E73F  # DF/MF · mountain
+id = "c03037350"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 190, technique = 182, pressure = 225, physical = 232, intelligence = 251, agility = 207, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião da rocha[C]\\nQuando um colega «Capitão
 description.ja = "[CPASSIVE01]岩の砦[C]\\n「キャプテン」の味方のブロック成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩之堡垒[C]\\n「队长」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩之堡壘[C]\\n「隊長」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037350"
+head = "_face/03_IE3/c03037350/c03037350.g4tx"
+hair = "#A2300D"
+face = "#ECB990"
+iris = "#0075A9"
+skin = "#ECB990"

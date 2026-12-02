@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006640"  # Del Iverryboy
-moves = [
-  { move = 0x94E17324, level = 16 },                        # Tornado Catch
-  { move = 0xF14FDC17, level = 25 },                        # Shot Pocket
-  { move = 0x5C38F92C, level = 29 },                        # Mistral
-  { move = 0x922AB1CF, level = 59 },                        # Safety First
-]
+id = "del_iverryboy"  # Del Iverryboy
+
+[edit.moves]
+whk00100 = 16  # Tornado Catch
+whk00040 = 25  # Shot Pocket
+whk00180 = 29  # Mistral
+whk00400 = 59  # Safety First
 
 [[edit.cards]]
-id = 0x6CC41809  # GK/DF · wind
+id = "c01006640"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fecho vibrante[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]脈打つ封鎖[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]热烈封锁[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]熱烈封鎖[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006640"
+head = "_face/01_IE1/c01006640/c01006640.g4tx"
+hair = "#C97129"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

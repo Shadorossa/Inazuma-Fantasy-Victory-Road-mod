@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # EF64670C エナジーグローブ, GO/Chrono Stone/Galaxy
+id = "vitality_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9240420"
+icon_png = "eq_mi9240420_Vitality_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes de vitalidad"
+name.en = "Vitality gloves"
+name.fr = "Gants énergétiques"
+name.de = "Energiehandschuhe"
+name.it = "Guanti vitalità"
+name.pt = "Luvas de Vitalidade"
+name.ja = "エナジーグローブ"
+name.zh_hans = "活力手套"
+name.zh_hant = "活力手套"
+description.es = "Estos guantes te calentarán las manos\ny te proporcionarán mucha energía."
+description.en = "These gloves will warm your hands with\nenergy and excitement."
+description.fr = "Une fois enfilés, ces gants abreuvent\nd'énergie le corps de leur porteur."
+description.de = "Erfüllen jede Hand mit unbändiger\nEnergie und Begeisterung."
+description.it = "Guanti in grado di accendere l'entu-\nsiasmo di chiunque li indossi."
+description.pt = "Estas luvas aquecem-te as mãos com energia\ne entusiasmo."
+description.ja = "エネルギーと興奮で\n手を温めてくれるグローブ。"
+description.zh_hans = "用能量与热情\n温暖你的双手。"
+description.zh_hant = "用能量與熱情\n溫暖你的雙手。"
+[add.scale_stats]
+kick = 0.3286
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0.6714
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.vitality_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.vitality_gloves"
+price = 1
+currency = "tk_bb000001"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011680"  # Gwen Slinga
-moves = [
-  { move = 0x2E7B2B84, level = 9 },                         # Thief's Eye
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0xD8794890, level = 19 },                        # Kangaroo Kick
-  { move = 0x8917BF4B, level = 29 },                        # Willy-Willy
-]
+id = "gwen_slinga"  # Gwen Slinga
+
+[edit.moves]
+whd00770 = 9  # Thief's Eye
+who00700 = 19  # Grand Slam
+who00490 = 19  # Kangaroo Kick
+whd01260 = 29  # Willy-Willy
 
 [[edit.cards]]
-id = 0x32FE69AB  # DF/MF · mountain
+id = "c04011680"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento do reserva[C]\\nRecuperação de fôle
 description.ja = "[CPASSIVE01]控えの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]替补接力[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]替補接力[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011680"
+head = "_face/04_GO1/c04011680/c04011680.g4tx"
+hair = "#903B4D"
+face = "#E4A363"
+iris = "#F3DD77"
+skin = "#E4A363"

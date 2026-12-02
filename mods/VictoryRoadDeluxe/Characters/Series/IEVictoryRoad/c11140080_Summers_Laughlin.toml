@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140080"  # Summers Laughlin
-moves = [
-  { move = 0x41F3CDC2, level = 13 },                        # Scorching Tackle
-  { move = 0x25276CB9, level = 20 },                        # Solar Surprise
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-]
+id = "summers_laughlin"  # Summers Laughlin
+
+[edit.moves]
+who00070 = 13  # Scorching Tackle
+whd00870 = 20  # Solar Surprise
+whd00540 = 38  # Diabolical Cut
+whd00340 = 38  # Volcano Cut
 
 [[edit.cards]]
-id = 0x13E10190  # MF/DF · fire
+id = "c11140080"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 242, technique = 225, pressure = 189, physical = 212, intelligence = 216, agility = 185, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sol sobre o cais[C]\\nNa primeira parte: poder de 
 description.ja = "[CPASSIVE01]桟橋の太陽[C]\\n前半：[CR]クレイジーサンライト[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]码头上的太阳[C]\\n上半场：[CR]烈日狂暴[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]碼頭上的太陽[C]\\n上半場：[CR]烈日狂暴[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140080"
+head = "_face/11_VICTORY/c11140080/c11140080.g4tx"
+hair = "#68668B"
+face = "#C38C77"
+iris = "#561F18"
+skin = "#C38C77"

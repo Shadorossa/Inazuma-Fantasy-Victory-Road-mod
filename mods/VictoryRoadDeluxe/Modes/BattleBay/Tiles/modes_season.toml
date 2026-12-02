@@ -1,9 +1,26 @@
 type = "VRFW.Team"
 # The grid season of the Active team, Personal Teams and Draft tiles («Modes»): listed under every season and under this
 # one, never under a game's season.
-schema = 2
+schema = 3
 [[VRFW.Season]]
 Id = "battle_bay_modes"
 Text = "VictoryRoadDeluxe.battle_bay_season_modes"
 Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_battle01"
 Order = 5
+
+[[VRFW.Season.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Season.embed.add]]
+id = "VictoryRoadDeluxe.battle_bay_season_modes"
+text.en = "Modes"
+text.es = "Modos"
+text.fr = "Modes"
+text.de = "Modi"
+text.it = "Modalità"
+text.pt = "Modos"
+text.ja = "モード"
+text.zh_hans = "模式"
+text.zh_hant = "模式"

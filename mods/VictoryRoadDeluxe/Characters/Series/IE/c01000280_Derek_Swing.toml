@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000280"  # Derek Swing
 birthday = { month = 8, day = 12 }
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x5643C944, level = 30 },                        # Killer Slide
-  { move = 0x17A96A44, level = 32 },                        # Clone Faker
-  { move = 0xB27F13ED, level = 90 },                        # Death Zone
-]
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00020 = 30  # Killer Slide
+who00010 = 32  # Clone Faker
+whs00080 = 90  # Death Zone
 
 [[edit.cards]]
-id = 0xE213A005  # MF/FW · wind
+id = "c01000280"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 115, control = 286, technique = 325, pressure = 200, physical = 180, intelligence = 279, agility = 180, freedom = 217 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Vértice do triângulo[C]\\nCom um colega com [CR]
 description.ja = "[CPASSIVE01]三角の頂点[C]\\n[CR]デスゾーン[C]を持つの味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-20％[C]"
 description.zh_hans = "[CPASSIVE01]三角顶点[C]\\n场上有持有[CR]死亡领域[C]的队友时：冷却时间[CPASSIVE01]-20%[C]"
 description.zh_hant = "[CPASSIVE01]三角頂點[C]\\n場上有持有[CR]死亡領域[C]的隊友時：冷卻時間[CPASSIVE01]-20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000280"
+head = "_face/01_IE1/c01000280/c01000280.g4tx"
+hair = "#6F6242"
+face = "#F4CFA2"
+iris = "#D98B3E"
+skin = "#F4CFA2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734020"  # Adal Miramond
-moves = [
-  { move = 0x5E5AF1A9, level = 13 },                        # Northern Impact
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "adal_miramond"  # Adal Miramond
+
+[edit.moves]
+whs00930 = 13  # Northern Impact
+who00200 = 20  # Heaven's Time
+who00220 = 30  # Dash Storm
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x02154140  # MF/FW · wind
+id = "c11734020"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]A notícia corre[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]噂は広がる[C]\\n[CPASSIVE01]新聞部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]消息传开[C]\\n所有[CPASSIVE01]新闻社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]消息傳開[C]\\n所有[CPASSIVE01]新聞社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734020"
+head = "_face/11_VICTORY/c11734020/c11734020.g4tx"
+hair = "#2D4351"
+face = "#D3A898"
+iris = "#000000"
+skin = "#D3A898"

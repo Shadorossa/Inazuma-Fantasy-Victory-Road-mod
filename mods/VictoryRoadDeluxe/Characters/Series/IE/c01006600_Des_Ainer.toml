@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006600"  # Des Ainer
-moves = [
-  { move = 0x7D6E9A87, level = 10 },                        # The Wall
-  { move = 0x025FD09B, level = 21 },                        # Volcano Cut
-  { move = 0x427719AC, level = 32 },                        # Gale Dash
-  { move = 0x78E027BC, level = 35 },                        # Shine Drive
-]
+id = "des_ainer"  # Des Ainer
+
+[edit.moves]
+whd00010 = 10  # The Wall
+whd00340 = 21  # Volcano Cut
+who00270 = 32  # Gale Dash
+whs00300 = 35  # Shine Drive
 
 [[edit.cards]]
-id = 0x08A8DD0D  # MF/DF · fire
+id = "c01006600"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 243, technique = 247, pressure = 200, physical = 176, intelligence = 231, agility = 182, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Finalização ágil[C]\\nCom um colega da sua pró
 description.ja = "[CPASSIVE01]敏捷なフィニッシュ[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷终结[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷終結[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006600"
+head = "_face/01_IE1/c01006600/c01006600.g4tx"
+hair = "#DAD7A0"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

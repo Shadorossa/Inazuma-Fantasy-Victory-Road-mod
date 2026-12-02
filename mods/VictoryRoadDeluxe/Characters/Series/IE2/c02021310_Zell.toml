@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02021310"  # Zell
-moves = [
-  { move = 0x029E7B25, level = 1 },                         # Gaia Break
-  { move = 0x7FE98F60, level = 1 },                         # Ganymede Ray
-  { move = 0xB1FBC783, level = 1 },                         # Reflect Buster
-  { move = 0x2F78EA0D, level = 10 },                        # Triangle Z
-]
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 240, technique = 234, pressure = 221, physical = 185, intelligence = 228, agility = 188, freedom = 230 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+whs00700 = 1  # Ganymede Ray
+whs00280 = 1  # Reflect Buster
+whs00260 = 10  # Triangle Z
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Zeta da zona[C]\\nQuando um aliado médio de [CPAS
 description.ja = "[CPASSIVE01]ゾーンのゼータ[C]\\nMFの[CPASSIVE01]イプシロン[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]区域之泽塔[C]\\n中场的[CPASSIVE01]极限零度[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]區域之澤塔[C]\\n中場的[CPASSIVE01]極限零度[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021310"
+head = "_face/02_IE2/c02021310/c02021310.g4tx"
+hair = "#E3DAD3"
+face = "#B17F5E"
+iris = "#DD5B21"
+skin = "#B17F5D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010370"  # Cato Pillar
-moves = [
-  { move = 0x56FBAD3B, level = 5 },                         # Seal Matrix
-  { move = 0xA23AEC88, level = 23 },                        # Copy Cut
-  { move = 0x4031A7F5, level = 37 },                        # Mole Fake
-  { move = 0xD1E62D0A, level = 47 },                        # Mushroom Hop
-]
+id = "cato_pillar"  # Cato Pillar
+
+[edit.moves]
+who00860 = 5  # Seal Matrix
+whd01250 = 23  # Copy Cut
+who00170 = 37  # Mole Fake
+who01240 = 47  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x0B11D0EA  # MF/DF · mountain
+id = "c04010370"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 242, technique = 236, pressure = 190, physical = 203, intelligence = 203, agility = 170, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010370"
+head = "_face/04_GO1/c04010370/c04010370.g4tx"
+hair = "#5F944A"
+face = "#FFC988"
+iris = ""
+skin = "#FFC988"

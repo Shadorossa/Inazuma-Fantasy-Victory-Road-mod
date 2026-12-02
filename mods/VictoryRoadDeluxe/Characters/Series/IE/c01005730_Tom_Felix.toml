@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005730"  # Tom Felix
-moves = [
-  { move = 0x7CACF0B0, level = 10 },                        # Horn Train
-  { move = 0x142DBE2A, level = 26 },                        # Foul Offence
-  { move = 0x34256515, level = 37 },                        # Dynamite Shot
-  { move = 0x71831119, level = 59 },                        # Foul Offence 2
-]
+id = "tom_felix"  # Tom Felix
+
+[edit.moves]
+whd00110 = 10  # Horn Train
+who00210 = 26  # Foul Offence
+whs00170 = 37  # Dynamite Shot
+who00350 = 59  # Foul Offence 2
 
 [[edit.cards]]
-id = 0x30F24B17  # MF/DF · wind
+id = "c01005730"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano sutil[C]\\nNo último terço de cada parte:
 description.ja = "[CPASSIVE01]巧妙な欺き[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]微妙欺骗[C]\\n每个半场的最后三分之一：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]微妙欺騙[C]\\n每個半場的最後三分之一：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005730"
+head = "_face/01_IE1/c01005730/c01005730.g4tx"
+hair = "#F9D8AD"
+face = "#E4B170"
+iris = "#000000"
+skin = "#E4B170"

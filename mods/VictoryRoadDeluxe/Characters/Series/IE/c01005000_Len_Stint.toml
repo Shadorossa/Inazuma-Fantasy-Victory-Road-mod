@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005000"  # Len Stint
-moves = [
-  { move = 0xD824318D, level = 12 },                        # Swan Dive
-  { move = 0xC2BBD4A2, level = 16 },                        # Wild Claw
-  { move = 0x94E17324, level = 30 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 36 },                        # Whirlwind
-]
+id = "len_stint"  # Len Stint
+
+[edit.moves]
+whk00370 = 12  # Swan Dive
+whk00160 = 16  # Wild Claw
+whk00100 = 30  # Tornado Catch
+whk00140 = 36  # Whirlwind
 
 [[edit.cards]]
-id = 0x1E900E51  # GK/DF · wind
+id = "c01005000"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rocha atenta[C]\\nQuando um colega ganha um duelo:
 description.ja = "[CPASSIVE01]油断なき岩[C]\\n味方のデュエル勝利時：\\n「壁」の味方全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]警觉岩石[C]\\n队友赢得对决时：所有「铁壁」的队友的[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]警覺岩石[C]\\n隊友贏得對決時：所有「鐵壁」的隊友的[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005000"
+head = "_face/01_IE1/c01005000/c01005000.g4tx"
+hair = "#CAC5A5"
+face = "#E7B06F"
+iris = "#73A5FA"
+skin = "#E7B06F"

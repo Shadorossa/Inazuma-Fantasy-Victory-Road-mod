@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026180"  # Pam Vision
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
-  { move = 0x0710C61E, level = 39 },                        # Perimeter Zone
-  { move = 0x31ABD82E, level = 50 },                        # Circus Block
-]
+id = "pam_vision"  # Pam Vision
+
+[edit.moves]
+who00380 = 20  # Aikido
+whd00140 = 21  # Defence Scan
+whd00440 = 39  # Perimeter Zone
+whd00260 = 50  # Circus Block
 
 [[edit.cards]]
-id = 0x8E16087D  # DF/MF · wind
+id = "c02026180"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 186, technique = 186, pressure = 238, physical = 266, intelligence = 271, agility = 213, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Poupança do capitão[C]\\nCusto de tensão [CPASS
 description.ja = "[CPASSIVE01]キャプテンの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]队长的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026180"
+head = "_face/02_IE2/c02026180/c02026180.g4tx"
+hair = "#E48B69"
+face = "#FABC71"
+iris = "#9C6D12"
+skin = "#FABC71"

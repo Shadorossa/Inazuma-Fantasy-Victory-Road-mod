@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728030"  # Medwin Silvers
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0x8AF3EAB9, level = 30 },                        # Hammer of Fury
-  { move = 0xE647BCEE, level = 38 },                        # God Hand V
-]
+id = "medwin_silvers"  # Medwin Silvers
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+whk00070 = 20  # Sliding Goal
+whk00510 = 30  # Hammer of Fury
+whk00850 = 38  # God Hand V
 
 [[edit.cards]]
-id = 0x6CB8E609  # GK/DF · mountain
+id = "c11728030"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]O grito do guarda-redes[C]\\nAo fazer uma defesa: 
 description.ja = "[CPASSIVE01]キーパーの叫び[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]门将的呐喊[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]門將的吶喊[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728030"
+head = "_face/11_VICTORY/c11728030/c11728030.g4tx"
+hair = "#7F8995"
+face = "#E7B39D"
+iris = "#2A2A32"
+skin = "#E7B39D"

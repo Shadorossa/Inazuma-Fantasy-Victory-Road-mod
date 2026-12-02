@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026050"  # Lara Creamer
-moves = [
-  { move = 0x7CACF0B0, level = 14 },                        # Horn Train
-  { move = 0x41F3CDC2, level = 29 },                        # Scorching Tackle
-  { move = 0x2B343D01, level = 42 },                        # Cyclone
-  { move = 0x637C031A, level = 48 },                        # No Escape
-]
+id = "lara_creamer"  # Lara Creamer
+
+[edit.moves]
+whd00110 = 14  # Horn Train
+who00070 = 29  # Scorching Tackle
+whd00070 = 42  # Cyclone
+whd00400 = 48  # No Escape
 
 [[edit.cards]]
-id = 0x3A7A1C07  # MF/DF · wind
+id = "c02026050"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 278, technique = 284, pressure = 134, physical = 186, intelligence = 194, agility = 158, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Turbilhão da corrente[C]\\nPoder de [CR]Avanço E
 description.ja = "[CPASSIVE01]流れのつむじ風[C]\\nチーム全員の[CR]ヒートタックル[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]激流旋风[C]\\n全队[CR]烈火冲撞[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]激流旋風[C]\\n全隊[CR]烈火衝撞[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026050"
+head = "_face/02_IE2/c02026050/c02026050.g4tx"
+hair = "#415271"
+face = "#ECB990"
+iris = "#864C09"
+skin = "#ECB990"

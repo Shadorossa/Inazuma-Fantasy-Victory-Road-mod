@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016140"  # Fletch Blitzen
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x2354CA2D, level = 19 },                        # Wind God's Dance
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x3C843987, level = 65 },                        # Flurry Dash
-]
+id = "fletch_blitzen"  # Fletch Blitzen
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+who00530 = 19  # Wind God's Dance
+who01060 = 30  # Easy Breezy Kid
+who00020 = 65  # Flurry Dash
 
 [[edit.cards]]
-id = 0x06D3089B  # FW/MF · wind
+id = "c04016140"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 301, control = 247, technique = 266, pressure = 150, physical = 221, intelligence = 166, agility = 127, freedom = 335 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Relâmpago e raio[C]\\nNo primeiro terço de cada 
 description.ja = "[CPASSIVE01]稲光と雷[C]\\n各ハーフの最初の3分の1：アジリティ[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]闪电与雷霆[C]\\n每个半场的最初三分之一：敏捷[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]閃電與雷霆[C]\\n每個半場的最初三分之一：敏捷[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016140"
+head = "_face/04_GO1/c04016140/c04016140.g4tx"
+hair = "#E58B35"
+face = "#FFE1B1"
+iris = "#24429A"
+skin = "#FFE1B1"

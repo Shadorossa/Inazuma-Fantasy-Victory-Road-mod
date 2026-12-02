@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032610"
-moves = [
-  { move = 0xDBA0E5E3, level = 13 },                        # Gigant Wall
-  { move = 0xECD991E4, level = 20 },                        # The Stinger
-  { move = 0xC0FD6AFB, level = 45 },                        # Fireball Head
-  { move = 0x8E7E960B, level = 60 },                        # Drill Smasher
-]
+id = "ferm_n_s_nchez"
+
+[edit.moves]
+whk00170 = 13  # Gigant Wall
+whk00650 = 20  # The Stinger
+whk00260 = 45  # Fireball Head
+whk00310 = 60  # Drill Smasher
 
 [[edit.cards]]
-id = 0x4EEE10E2  # GK/DF · fire
+id = "c03032610"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 126, control = 177, technique = 150, pressure = 293, physical = 220, intelligence = 239, agility = 254, freedom = 255 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Chifrada defensiva[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]守りの角突き[C]\\nピッチ上の[CPASSIVE01]レッドマタドール[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]防守顶角[C]\\n场上每有1名[CPASSIVE01]红色斗牛士[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]防守頂角[C]\\n場上每有1名[CPASSIVE01]紅色鬥牛士[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032610"
+head = "_face/03_IE3/c03032610/c03032610.g4tx"
+hair = "#8D1F01"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

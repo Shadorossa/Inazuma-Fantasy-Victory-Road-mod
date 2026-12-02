@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036030"  # Skyler Styler
-moves = [
-  { move = 0x2D3E5454, level = 23 },                        # Clone Shot
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x627FC293, level = 32 },                        # Meteor Attack
-]
+id = "skyler_styler"  # Skyler Styler
+
+[edit.moves]
+whs00160 = 23  # Clone Shot
+who00070 = 25  # Scorching Tackle
+who00630 = 30  # Ultra Moon
+whs00110 = 32  # Meteor Attack
 
 [[edit.cards]]
-id = 0xF7379985  # MF/FW · forest
+id = "c03036030"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sprint final da floresta[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]森の終盤の疾走[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之最后冲刺[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之最後衝刺[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036030"
+head = "_face/03_IE3/c03036030/c03036030.g4tx"
+hair = "#C35E4C"
+face = "#FABC71"
+iris = "#000000"
+skin = "#F6BE72"

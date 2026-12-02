@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722040"  # Cyrus Veil
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "cyrus_veil"  # Cyrus Veil
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+whd00790 = 20  # Ozone Flayer
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x4C4490AA  # DF/MF · wind
+id = "c11722040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resposta instantânea[C]\\nQuando um adversário �
 description.ja = "[CPASSIVE01]即座の返球[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]瞬间回击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]瞬間回擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722040"
+head = "_face/11_VICTORY/c11722040/c11722040.g4tx"
+hair = "#B4BF3F"
+face = "#D3A898"
+iris = "#343339"
+skin = "#D3A898"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005980"  # Alan Mode
-moves = [
-  { move = 0x33ED6677, level = 9 },                         # Doppelganger
-  { move = 0x322F0C40, level = 22 },                        # Spider Web
-  { move = 0x011AAF4B, level = 34 },                        # Gyro Head
-  { move = 0x15EFD41D, level = 61 },                        # Dual Pass
-]
+id = "alan_mode"  # Alan Mode
+
+[edit.moves]
+whd00160 = 9  # Doppelganger
+whd00060 = 22  # Spider Web
+whs00550 = 34  # Gyro Head
+who00310 = 61  # Dual Pass
 
 [[edit.cards]]
-id = 0xD998BFD6  # DF/MF · wind
+id = "c01005980"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa férrea[C]\\nPor cada colega de [CPASSIVE01]
 description.ja = "[CPASSIVE01]鉄の牙[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]钢铁獠牙[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵獠牙[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005980"
+head = "_face/01_IE1/c01005980/c01005980.g4tx"
+hair = "#BC6361"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

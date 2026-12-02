@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024650"  # Nathan Swift
 birthday = { month = 2, day = 1 }
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x2354CA2D, level = 15 },                        # Wind God's Dance
-  { move = 0xC21AFE80, level = 40 },                        # Whirlwind Drop
-  { move = 0xF1EEF635, level = 45 },                        # The Hurricane
-]
 VRFW.MoveGrades = [
   { Move = 0x3C843987, Grade = 1 },                         # Flurry Dash
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kazemaru"]
 celebration_auto = "VictoryRoadDeluxe.cross_kazemaru"
 
+[edit.moves]
+who00020 = 1  # Flurry Dash
+who00530 = 15  # Wind God's Dance
+whs01000 = 40  # Whirlwind Drop
+whs01120 = 45  # The Hurricane
+
 [[edit.cards]]
-id = 0x515996B0  # DF/MF · wind
+id = "c05024650"  # DF/MF · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 238, control = 213, technique = 225, pressure = 255, physical = 176, intelligence = 323, agility = 193, freedom = 234 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Vento de lenda[C]\\nQuando um colega da sua saga f
 description.ja = "[CPASSIVE01]伝説の風[C]\\n同じシリーズの味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]传奇之风[C]\\n同系列的队友冲刺时：敏捷[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]傳奇之風[C]\\n同系列的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024650"
+head = "_face/05_GO2/c05024650/c05024650.g4tx"
+hair = "#6C9398"
+face = "#F1B67C"
+iris = "#A75B37"
+skin = "#F1B67C"

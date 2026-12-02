@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023130"  # Greene Beray
-moves = [
-  { move = 0x025FD09B, level = 8 },                         # Volcano Cut
-  { move = 0xACAC21CE, level = 16 },                        # Fake Ball
-  { move = 0x6B1CF436, level = 30 },                        # Bewildered
-  { move = 0x0710C61E, level = 45 },                        # Perimeter Zone
-]
+id = "greene_beray"  # Greene Beray
+
+[edit.moves]
+whd00340 = 8  # Volcano Cut
+whd00080 = 16  # Fake Ball
+who00140 = 30  # Bewildered
+whd00440 = 45  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x5A3C2184  # DF/MF · wind
+id = "c02023130"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 185, technique = 181, pressure = 178, physical = 301, intelligence = 221, agility = 200, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão de ferro[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]鉄の手[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]铁腕[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鐵腕[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023130"
+head = "_face/02_IE2/c02023130/c02023130.g4tx"
+hair = "#3E4357"
+face = "#FFB45A"
+iris = "#000000"
+skin = "#FFB45A"

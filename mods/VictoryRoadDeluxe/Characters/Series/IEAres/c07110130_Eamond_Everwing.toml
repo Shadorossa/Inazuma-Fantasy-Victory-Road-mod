@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110130"  # Eamond Everwing
-moves = [
-  { move = 0x2D3E5454, level = 13 },                        # Clone Shot
-  { move = 0xBB21DDC9, level = 20 },                        # Trina Tumble
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0xB37CD264, level = 38 },                        # Am-Bush
-]
+id = "eamond_everwing"  # Eamond Everwing
+
+[edit.moves]
+whs00160 = 13  # Clone Shot
+whd01240 = 20  # Trina Tumble
+whd00810 = 30  # Pancake Defence
+whd00590 = 38  # Am-Bush
 
 [[edit.cards]]
-id = 0x964D08B8  # FW/DF · mountain
+id = "c07110130"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cauda de pássaro[C]\\nNo meio-campo adversário, 
 description.ja = "[CPASSIVE01]鳥の尾[C]\\n敵陣、味方がボール保持中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]鸟尾[C]\\n在对方半场、队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]鳥尾[C]\\n在對方半場、隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110130"
+head = "_face/07_ARES/c07110130/c07110130.g4tx"
+hair = "#5C5A33"
+face = "#FDC7A1"
+iris = "#965762"
+skin = "#FDC7A1"

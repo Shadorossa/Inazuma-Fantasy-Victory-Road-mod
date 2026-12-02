@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190010"  # Arlo Galbrash
-moves = [
-  { move = 0xEFFC6FA8, level = 13 },                        # Warhead
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0x18019E0A, level = 38 },                        # Double Grenade
-]
+id = "arlo_galbrash"  # Arlo Galbrash
+
+[edit.moves]
+whs01530 = 13  # Warhead
+who00290 = 20  # Aurora Dribble
+whs00820 = 30  # Space Penguin
+whs00540 = 38  # Double Grenade
 
 [[edit.cards]]
-id = 0x3AB37E68  # FW/MF · fire
+id = "c11190010"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro Sangue do Polo[C]\\nPor cada aliado de [C
 description.ja = "[CPASSIVE01]極地の初陣[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]极地的第一滴血[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]極地的第一滴血[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190010"
+head = "_face/11_VICTORY/c11190010/c11190010.g4tx"
+hair = "#EBE9D2"
+face = "#FECBB8"
+iris = "#305B6C"
+skin = "#FDCBB8"

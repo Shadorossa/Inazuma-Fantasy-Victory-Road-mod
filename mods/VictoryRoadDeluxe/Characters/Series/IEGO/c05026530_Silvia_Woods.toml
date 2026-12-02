@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026530"  # Silvia Woods
-moves = [
-  { move = 0xBE0E4AD0, level = 1 },                         # Fireball Knuckle
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0xF64674CB, level = 70 },                        # Fist of Justice
-  { move = 0xF2CB0879, level = 70 },                        # Mugen the Hand
-]
 celebrations = ["VictoryRoadDeluxe.cross_kino"]
 celebration_auto = "VictoryRoadDeluxe.cross_kino"
 
+[edit.moves]
+whk00030 = 1  # Fireball Knuckle
+whk00010 = 1  # God Hand
+whk00440 = 70  # Fist of Justice
+whk00240 = 70  # Mugen the Hand
+
 [[edit.cards]]
-id = 0xAF4C47E4  # GK/DF · mountain
+id = "c05026530"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 219, technique = 128, pressure = 224, physical = 236, intelligence = 230, agility = 271, freedom = 271 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nInteligência [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026530"
+head = "_face/05_GO2/c05026530/c05026530.g4tx"
+hair = "#49462E"
+face = "#F8C89A"
+iris = "#D39B78"
+skin = "#F8C89A"

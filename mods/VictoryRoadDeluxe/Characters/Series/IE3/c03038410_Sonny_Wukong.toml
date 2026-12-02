@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038410"  # Sonny Wukong
-moves = [
-  { move = 0xDEB28A7B, level = 5 },                         # Monkey Turn
-  { move = 0x574008CD, level = 22 },                        # Kung Fu Fighting
-  { move = 0x011AAF4B, level = 30 },                        # Gyro Head
-  { move = 0x2F78EA0D, level = 50 },                        # Triangle Z
-]
+id = "sonny_wukong"  # Sonny Wukong
+
+[edit.moves]
+who00190 = 5  # Monkey Turn
+whs00530 = 22  # Kung Fu Fighting
+whs00550 = 30  # Gyro Head
+whs00260 = 50  # Triangle Z
 
 [[edit.cards]]
-id = 0x22D724E8  # FW/MF · fire
+id = "c03038410"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego do ardor[C]\\nRecuperação de fô
 description.ja = "[CPASSIVE01]灼熱のセカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]炽热之第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱之第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038410"
+head = "_face/03_IE3/c03038410/c03038410.g4tx"
+hair = "#853C00"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

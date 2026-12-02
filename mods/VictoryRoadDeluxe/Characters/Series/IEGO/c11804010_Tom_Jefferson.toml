@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11804010"  # Tom Jefferson
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-  { move = 0x7C1494CF, level = 38 },                        # Tornado Tunnel
-]
+id = "tom_jefferson"  # Tom Jefferson
+
+[edit.moves]
+who00940 = 13  # Spin Out
+who01060 = 30  # Easy Breezy Kid
+whs01610 = 30  # Sonic Shot
+who00950 = 38  # Tornado Tunnel
 
 [[edit.cards]]
-id = 0x9FCEDA86  # FW/MF · wind
+id = "c11804010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pai fundador[C]\\nPor cada colega da saga IE1 em c
 description.ja = "[CPASSIVE01]創設の父[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]创始之父[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]創始之父[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804010"
+head = "_face/11_VICTORY/c11804010/c11804010.g4tx"
+hair = "#A7A2A9"
+face = "#F2C29A"
+iris = ""
+skin = "#F2C29A"

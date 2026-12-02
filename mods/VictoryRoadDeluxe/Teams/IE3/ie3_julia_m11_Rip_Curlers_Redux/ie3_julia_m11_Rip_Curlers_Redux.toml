@@ -1,0 +1,105 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Los Surfieras Redux (ie3_05, wiki taisen IE3 Gouenji Yuuka's route «Shin Pirates»; template tm_cro_legend_IE3_01)
+[[add]]
+based_on = "tm_cro_legend_IE3_01"
+level = 161
+series = "IE3"
+kit = { home = "IE3_brockenborg", flip = true }  # Brocken Brigade Kit worn with its away model: the closest Victory Road kit to the original Skull Wear (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Rip Curlers Redux", es = "Los Surfieras Redux", it = "Nuova Riccioli d'oro", ja = "真･パイレーツ" }
+short = { all = "Rip Curlers Redux", es = "Los Surfieras Redux", it = "Nuova Riccioli d'oro", ja = "真･パイレーツ" }
+emblem = "VictoryRoadDeluxe.ie3_julia_m11"
+
+[[add.member]]
+player = "c02027410"  # Marilyn Henshaw
+number = 1
+moves = { whs01130 = 1, whk00280 = 1, whk00200 = 1 }
+
+[[add.member]]
+player = "c08080120"  # Switch
+number = 2
+moves = { who00050 = 1, whs00540 = 1, whs00820 = 1 }
+
+[[add.member]]
+player = "c03036870"  # Olaf Nobeard
+number = 3
+moves = { whd00110 = 1, whd00600 = 1, whd00160 = 1, who00590 = 1 }
+
+[[add.member]]
+player = "c02028600"  # Blake Nailor
+number = 4
+moves = { whk00110 = 1, whk00100 = 1, whk00590 = 1, whk00200 = 1 }
+
+[[add.member]]
+player = "c02025840"  # Jesse Spiller
+number = 5
+moves = { who00250 = 1, whd00420 = 1, who00550 = 1 }
+
+[[add.member]]
+player = "c03038640"  # Gunnar Boatwright
+number = 6
+moves = { whs00140 = 1, whs00630 = 1, whs00490 = 1, whs00870 = 1 }
+
+[[add.member]]
+player = "c03038650"  # Sigmund Wayfinder
+number = 7
+moves = { whs00190 = 1, who00020 = 1, whs00460 = 1, who00620 = 1 }
+
+[[add.member]]
+player = "c03036850"  # Helmut Hoarder
+number = 8
+moves = { whd00110 = 1, whs00910 = 1, whk00260 = 1, who00550 = 1 }
+
+[[add.member]]
+player = "c03036880"  # Gudrun Lodestone
+number = 9
+moves = { whs00040 = 1, who00470 = 1, whs00190 = 1, whd00070 = 1 }
+
+[[add.member]]
+player = "c02026870"  # Steve Squander
+number = 10
+moves = { whs00330 = 1, whs00540 = 1, whs01120 = 1, who00450 = 1 }
+
+[[add.member]]
+player = "c02029290"  # Tom Skipper
+number = 11
+captain = true
+moves = { whs01310 = 1, whk00200 = 1, whs00480 = 1 }
+
+[[add.member]]
+player = "c01010370"  # Jacob Grimley
+number = 12
+moves = { whs00130 = 1, whs00040 = 1, who00040 = 1, whs00430 = 1 }
+
+[[add.member]]
+player = "c02028190"  # Lee Screener
+number = 13
+moves = { whd00100 = 1, whs00330 = 1, whd00320 = 1, whs00870 = 1 }
+
+[[add.member]]
+player = "c02025440"  # Manuel Kinart
+number = 14
+moves = { who00160 = 1, whd00090 = 1, who00010 = 1 }
+
+[[add.member]]
+player = "c03038630"  # Erik Strongarm
+number = 15
+moves = { whk00100 = 1, whd00150 = 1, whk00560 = 1, whk00600 = 1 }
+
+[[add.member]]
+player = "c03036060"  # Paul Kerface
+number = 16
+moves = { whk00250 = 1, whk00110 = 1, whd00240 = 1, whk00500 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "ie3_julia_m11"
+card_moves = 4

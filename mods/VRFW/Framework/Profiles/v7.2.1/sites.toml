@@ -1020,6 +1020,34 @@ target_rva = 0x1592790
 arguments = ["u32", "ptr"]
 doc = "v7.2.1: the same call, its callee moved to 0x1592790 (same arguments)"
 
+# Match.MemberChangeApply's per-player write of the match member record (0xEC0960, its only other caller 0x16C6B90
+# passes taken off = 0). The record's +0x71 field index, +0x70 position and, while the record's bit is clear and the
+# 5th argument (stack, u8 keep) is 0, its «taken off» bit (+0x7A bit 0: the «OUT» lock of the substitution menu,
+# CMND_IS_SOCCER_CHARA_CHANGED_TO_BENCH, and of the CPU's bench pick 0x148F440). Taken off = the player goes from the
+# pitch to the bench in this change. Nothing else sets the bit in a match (0xDC06D0's caller 0xDC2310 is unreferenced).
+[[site]]
+name = "Match.SubstitutionMemberState"
+kind = "call"
+pattern = "0F B6 84 C5 8A 00 00 00 88 44 24 20 89 5C 24 44 44 88 64 24 34 44 88 74 24 35 E8 ?? ?? ?? ??"
+offset = 0x1A
+rva = 0x16E3FEC
+target_rva = 0xEC0960
+arguments = ["u8", "ptr", "u8", "u8"]
+doc = "void(u8 team, u32* handle, u8 field index, u8 taken off, u8 keep): a substituted player's member record after the change"
+
+# The CPU's bench pick 0x148F440 (called by its substitution choice 0x148FCB0): per bench slot, after the candidate's
+# actor (rdi, handle at +0x94) and team (r8b) are known, `test byte [member record + 0x7A], 1; jne <next slot>` skips a
+# player taken off. Steal = that test and its jne (rel32 relocated); continue_at = the jne's target (the next slot).
+[[site]]
+name = "Ai.BenchPickTakenOffTest"
+kind = "mid"
+pattern = "8B C2 48 FF C0 48 C1 E0 07 48 03 C8 74 0A F6 41 7A 01 0F 85 ?? ?? ?? ?? 48 8B 1D"
+offset = 0xE
+rva = 0x148F546
+steal = 0xA
+relocs = [{ at = 0x6, next = 0xA }]
+continue_at = 0x1AA
+
 [[site]]
 name = "Kizuna.SpendOnShot"
 kind = "code"
@@ -1906,6 +1934,30 @@ rva = 0x145AE3D
 target_rva = 0x160EE20
 arguments = ["u8", "ptr"]
 returns = "bool"
+
+# The two places the game restarts a match from the retry snapshot (Match.RetryBuffer): each builds the request from the
+# snapshot's [struct.MatchRetrySnapshot] Request and calls Match.StartRequest with it.
+[[site]]
+name = "Match.RetryStartFromExit"
+kind = "call"
+pattern = "0F B6 83 C1 00 00 00 88 8C 24 E0 00 00 00 49 8B C8 88 84 24 E1 00 00 00 E8 ?? ?? ?? ?? 84 C0 74"
+offset = 0x18
+rva = 0x126D25C
+target_rva = 0x17C9400
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "the match scene's exit 0x126D150: a retry asked (scene +0xEAC = 2) restarts the match from the snapshot; otherwise, with scene +0xEAD set, it clears the snapshot (Crt.MemSet + Match.RetryBufferInit)"
+
+[[site]]
+name = "Match.RetryStartFromResult"
+kind = "call"
+pattern = "88 94 24 E0 00 00 00 48 8D 54 24 20 88 84 24 E1 00 00 00 E8 ?? ?? ?? ?? 48 8B 8C"
+offset = 0x13
+rva = 0x1633780
+target_rva = 0x17C9400
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "0x16336A0: the other restart of a match from the snapshot (same request build as Match.RetryStartFromExit)"
 
 [[site]]
 name = "Board.ArmedSlotDecideItem"

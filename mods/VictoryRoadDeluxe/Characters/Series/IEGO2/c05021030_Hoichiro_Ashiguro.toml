@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021030"  # Hoichiro Ashiguro
-moves = [
-  { move = 0xDD0BA694, level = 1 },                         # Okehazama Ravine
-  { move = 0x4031A7F5, level = 14 },                        # Mole Fake
-  { move = 0xC5EF0563, level = 30 },                        # Three-Legged Rush
-  { move = 0x016DEA27, level = 53 },                        # Accelerator Gears
-]
+id = "hoichiro_ashiguro"  # Hoichiro Ashiguro
+
+[edit.moves]
+whd01100 = 1  # Okehazama Ravine
+who00170 = 14  # Mole Fake
+who00280 = 30  # Three-Legged Rush
+whs02090 = 53  # Accelerator Gears
 
 [[edit.cards]]
-id = 0x3450BDB6  # DF/MF · mountain
+id = "c05021030"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pé de pedra, olho de toupeira[C]\\nQuando um cole
 description.ja = "[CPASSIVE01]石の足、モグラの目[C]\\n同じチームの味方のデュエル勝利時：プレッシャー[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]石足鼹眼[C]\\n同队的队友赢得对决时：压迫[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]石足鼴眼[C]\\n同隊的隊友贏得對決時：壓迫[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021030"
+head = "_face/05_GO2/c05021030/c05021030.g4tx"
+hair = "#2A2E31"
+face = "#BB8652"
+iris = "#873259"
+skin = "#BB8652"

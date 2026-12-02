@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035620"  # Karka Poe
-moves = [
-  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
-  { move = 0x7C6D5B0E, level = 17 },                        # Astro Break
-  { move = 0xB3CA3CB6, level = 27 },                        # Parkour Power
-  { move = 0x7FE98F60, level = 36 },                        # Ganymede Ray
-]
+id = "karka_poe"  # Karka Poe
+
+[edit.moves]
+whs01940 = 1  # Bouncing Bunny
+whs00500 = 17  # Astro Break
+whs02440 = 27  # Parkour Power
+whs00700 = 36  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xAA2C543F  # FW/MF · forest
+id = "c06035620"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 257, technique = 189, pressure = 200, physical = 173, intelligence = 216, agility = 161, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da floresta[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]森のシュート[C]\\n林属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]森之射门[C]\\n所有林属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]森之射門[C]\\n所有林屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035620"
+head = "_face/06_GO3/c06035620/c06035620.g4tx"
+hair = "#8AA96E"
+face = "#8AA96E"
+iris = "#000000"
+skin = "#9DA2A7"

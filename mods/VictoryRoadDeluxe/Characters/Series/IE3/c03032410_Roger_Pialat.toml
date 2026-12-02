@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032410"  # Roger Pialat
-moves = [
-  { move = 0xECD991E4, level = 1 },                         # The Stinger
-  { move = 0x5AF33BC7, level = 13 },                        # God Hand
-  { move = 0x88B554E0, level = 55 },                        # Galatyn
-  { move = 0xEE9F2FBD, level = 60 },                        # God Catch
-]
+id = "roger_pialat"  # Roger Pialat
+
+[edit.moves]
+whk00650 = 1  # The Stinger
+whk00480 = 13  # God Hand
+whk00610 = 55  # Galatyn
+whk00550 = 60  # God Catch
 
 [[edit.cards]]
-id = 0x4D6AC48C  # GK/MF · forest
+id = "c03032410"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 138, control = 227, technique = 236, pressure = 240, physical = 240, intelligence = 259, agility = 281, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Elegância sob as traves[C]\\nPor cada aliado de [
 description.ja = "[CPASSIVE01]ゴール前の優雅[C]\\nピッチ上の[CPASSIVE01]ローズグリフォン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]门前的优雅[C]\\n场上每有1名[CPASSIVE01]玫瑰狮鹫[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]門前的優雅[C]\\n場上每有1名[CPASSIVE01]玫瑰葛利芬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032410"
+head = "_face/03_IE3/c03032410/c03032410.g4tx"
+hair = "#7E7961"
+face = "#ECB990"
+iris = "#B64B39"
+skin = "#ECB990"

@@ -1,0 +1,11 @@
+type = "VRFW.Rule.Behaviour"
+read_order = "Talents"
+schema = 1
+
+# «Fuerza de tiro»: every shot technique of a team where a player on the pitch carries it. One copy counts: team_carries
+# holds once however many players carry it.
+[[add]]
+id = "talent_shot_force_power"
+on = "match:move_power"
+when = { team_carries = ["VictoryRoadDeluxe.shot_force"], move_kind = ["shoot"] }
+do = { power_mult = "${config.talents.shot_force.power_mult}" }

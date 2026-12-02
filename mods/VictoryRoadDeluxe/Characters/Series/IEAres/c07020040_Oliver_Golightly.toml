@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020040"  # Oliver Golightly
+id = "oliver_golightly"  # Oliver Golightly
 birthday = { month = 9, day = 5 }
-moves = [
-  { move = 0x8331F63E, level = 13 },                        # Divine Dummy
-  { move = 0x88E6A750, level = 20 },                        # Centrifugal Blast
-  { move = 0x7DD6FEF8, level = 30 },                        # Athena's Anthem
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-]
+
+[edit.moves]
+who01420 = 13  # Divine Dummy
+whs02860 = 20  # Centrifugal Blast
+who00850 = 30  # Athena's Anthem
+whs01610 = 30  # Sonic Shot
 
 [[edit.cards]]
-id = 0x54325D3D  # MF/FW · wind
+id = "c07020040"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Domínio partilhado[C]\\nControlo [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]共有の支配[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享主宰[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享主宰[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020040"
+head = "_face/07_ARES/c07020040/c07020040.g4tx"
+hair = "#9CB3B9"
+face = "#FFDECD"
+iris = "#3576AE"
+skin = "#FFDECD"

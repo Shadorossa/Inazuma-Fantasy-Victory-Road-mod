@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011600"  # Tex Tuber
-moves = [
-  { move = 0xC2E6ADBF, level = 6 },                         # Log Roll
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0xE8F5C774, level = 23 },                        # Megalodon
-  { move = 0x9EA7BBCD, level = 61 },                        # Magmire
-]
+id = "tex_tuber"  # Tex Tuber
+
+[edit.moves]
+who00680 = 6  # Log Roll
+who00670 = 15  # Pyrokinetic
+whs01130 = 23  # Megalodon
+who01230 = 61  # Magmire
 
 [[edit.cards]]
-id = 0xFA27E3A3  # MF/FW · fire
+id = "c04011600"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011600"
+head = "_face/04_GO1/c04011600/c04011600.g4tx"
+hair = "#86C09B"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

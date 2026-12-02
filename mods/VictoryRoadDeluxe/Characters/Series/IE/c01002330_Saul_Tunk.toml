@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002330"  # Saul Tunk
-moves = [
-  { move = 0xAAA6489B, level = 9 },                         # Spiral Shot
-  { move = 0x142DBE2A, level = 24 },                        # Foul Offence
-  { move = 0x637C031A, level = 43 },                        # No Escape
-  { move = 0x53CD747F, level = 58 },                        # Tarzan Kick
-]
+id = "saul_tunk"  # Saul Tunk
+
+[edit.moves]
+whs00190 = 9  # Spiral Shot
+who00210 = 24  # Foul Offence
+whd00400 = 43  # No Escape
+whs00330 = 58  # Tarzan Kick
 
 [[edit.cards]]
-id = 0xAA2CDB72  # MF/FW · fire
+id = "c01002330"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 211, technique = 180, pressure = 250, physical = 154, intelligence = 223, agility = 205, freedom = 305 }
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Espiral encadeada[C]\\nCom um colega com [CR]Chute
 description.ja = "[CPASSIVE01]連鎖の螺旋[C]\\n[CR]スネークショット[C]を持つの味方がピッチにいる間：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]连锁螺旋[C]\\n场上有持有[CR]蛇行弧射[C]的队友时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]連鎖螺旋[C]\\n場上有持有[CR]蛇行射門[C]的隊友時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002330"
+head = "_face/01_IE1/c01002330/c01002330.g4tx"
+hair = "#5F5C31"
+face = "#B97D49"
+iris = "#000000"
+skin = "#B97D49"

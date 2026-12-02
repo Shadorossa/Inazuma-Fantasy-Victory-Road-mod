@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003250"  # Roger Rocket
-moves = [
-  { move = 0x259F08C6, level = 10 },                        # Whirlwind Twister
-  { move = 0x427719AC, level = 25 },                        # Gale Dash
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0x3F00EDE9, level = 49 },                        # Dash Storm
-]
+id = "roger_rocket"  # Roger Rocket
+
+[edit.moves]
+who00030 = 10  # Whirlwind Twister
+who00270 = 25  # Gale Dash
+whd00640 = 30  # Vac Attack
+who00220 = 49  # Dash Storm
 
 [[edit.cards]]
-id = 0x450871A6  # DF/MF · wind
+id = "c01003250"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha aguerrida[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]歴戦の城壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]百战城墙[C]\\n每个半场的最后三分之一：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]百戰城牆[C]\\n每個半場的最後三分之一：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003250"
+head = "_face/01_IE1/c01003250/c01003250.g4tx"
+hair = "#80511B"
+face = "#F1CE98"
+iris = "#947D47"
+skin = "#F1CE98"

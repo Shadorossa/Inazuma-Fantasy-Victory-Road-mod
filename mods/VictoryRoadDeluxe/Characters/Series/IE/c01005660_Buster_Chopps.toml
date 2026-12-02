@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005660"  # Buster Chopps
-moves = [
-  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
-  { move = 0xC0FD6AFB, level = 30 },                        # Fireball Head
-  { move = 0xF08DB620, level = 39 },                        # Whirlwind
-  { move = 0x5E7E4775, level = 44 },                        # Table-Turner
-]
+id = "buster_chopps"  # Buster Chopps
+
+[edit.moves]
+whk00110 = 14  # Toughness Block
+whk00260 = 30  # Fireball Head
+whk00140 = 39  # Whirlwind
+whk00280 = 44  # Table-Turner
 
 [[edit.cards]]
-id = 0x4C47D565  # GK/MF · fire
+id = "c01005660"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 208, technique = 194, pressure = 194, physical = 217, intelligence = 197, agility = 221, freedom = 275 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reação firme[C]\\nSe estiver a perder:\\ntécnic
 description.ja = "[CPASSIVE01]堅固な反応[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固反应[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固反應[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005660"
+head = "_face/01_IE1/c01005660/c01005660.g4tx"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#EAB071"

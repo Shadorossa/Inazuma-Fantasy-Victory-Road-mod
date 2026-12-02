@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025110"  # Tim Pression
-moves = [
-  { move = 0x44E1A25A, level = 15 },                        # Pressure Punch
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0xEBD03938, level = 35 },                        # Utter Gutsiness Catch
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "tim_pression"  # Tim Pression
+
+[edit.moves]
+whk00090 = 15  # Pressure Punch
+whk00350 = 20  # Double Rocket
+whk00250 = 35  # Utter Gutsiness Catch
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0x4D611CDA  # GK/MF · fire
+id = "c02025110"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira de forja[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]鍛冶場の障壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]熔炉屏障[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]熔爐屏障[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025110"
+head = "_face/02_IE2/c02025110/c02025110.g4tx"
+hair = "#474149"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

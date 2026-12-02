@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015200"  # Damien Blackloch
-moves = [
-  { move = 0x19C3F43D, level = 31 },                        # Eternal Blizzard
-  { move = 0x0E0A3F7A, level = 51 },                        # Spatial Portal
-  { move = 0x1C8CE2B8, level = 54 },                        # God Knows
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
-]
+id = "damien_blackloch"  # Damien Blackloch
+
+[edit.moves]
+whs00440 = 31  # Eternal Blizzard
+whd00840 = 51  # Spatial Portal
+whs00340 = 54  # God Knows
+whs01690 = 82  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x724CDC28  # FW/DF · wind
+id = "c04015200"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 240, technique = 259, pressure = 173, physical = 213, intelligence = 184, agility = 171, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Calma tensa[C]\\nSe estiver a ganhar:\\ncusto de t
 description.ja = "[CPASSIVE01]張り詰めた静寂[C]\\nリード中：チーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]紧绷的平静[C]\\n领先时：全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]緊繃的平靜[C]\\n領先時：全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015200"
+head = "_face/04_GO1/c04015200/c04015200.g4tx"
+hair = "#C4F0EB"
+face = "#FEE0B1"
+iris = "#697324"
+skin = "#FFE1B1"

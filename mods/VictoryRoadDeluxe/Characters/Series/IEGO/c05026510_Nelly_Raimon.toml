@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026510"  # Nelly Evans
-moves = [
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x2A4E3349, level = 39 },                        # Heart Beat
-  { move = 0x900C8E0A, level = 43 },                        # Maestro's Call
-  { move = 0x87379CDF, level = 65 },                        # Fire Tornado TC
-]
 celebrations = ["VictoryRoadDeluxe.cross_raimon"]
 celebration_auto = "VictoryRoadDeluxe.cross_raimon"
 
+[edit.moves]
+whs00030 = 1  # Fire Tornado
+who00930 = 39  # Heart Beat
+whd01270 = 43  # Maestro's Call
+whs02160 = 65  # Fire Tornado TC
+
 [[edit.cards]]
-id = 0x9D7A2566  # FW/MF · fire
+id = "c05026510"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 251, technique = 232, pressure = 186, physical = 190, intelligence = 197, agility = 165, freedom = 251 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Revezamento sereno[C]\\nTempo de recarga [CPASSIVE
 description.ja = "[CPASSIVE01]落ち着いた中継[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沉着接力[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沉著接力[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026510"
+head = "_face/05_GO2/c05026510/c05026510.g4tx"
+hair = "#B56746"
+face = "#F8C89A"
+iris = "#621F1F"
+skin = "#F8C89A"

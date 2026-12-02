@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007170"  # Lou Paster
-moves = [
-  { move = 0x5049A011, level = 11 },                        # Spinning Shot
-  { move = 0x332CCDC9, level = 21 },                        # Heel Kick
-  { move = 0x259F08C6, level = 30 },                        # Whirlwind Twister
-  { move = 0xC5EF0563, level = 44 },                        # Three-Legged Rush
-]
+id = "lou_paster"  # Lou Paster
+
+[edit.moves]
+whs00130 = 11  # Spinning Shot
+whs00570 = 21  # Heel Kick
+who00030 = 30  # Whirlwind Twister
+who00280 = 44  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0xFA1A3A2A  # FW/MF · wind
+id = "c01007170"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 261, technique = 246, pressure = 182, physical = 208, intelligence = 207, agility = 182, freedom = 282 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute veloz[C]\\nNo último terço de cada parte:\
 description.ja = "[CPASSIVE01]素早い強打[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷击球[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷擊球[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007170"
+head = "_face/01_IE1/c01007170/c01007170.g4tx"
+hair = "#C1706C"
+face = "#E6B072"
+iris = "#000000"
+skin = "#E6B072"

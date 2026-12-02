@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11907070"  # Faith Winter
-moves = [
-  { move = 0x0A02DF36, level = 13 },                        # Containment Field
-  { move = 0x867EE0BB, level = 20 },                        # Verdure Vortex
-  { move = 0x8D9AC3F9, level = 30 },                        # Twister Trap
-  { move = 0x9543988F, level = 38 },                        # Tornado Barrier
-]
+id = "faith_winter"  # Faith Winter
+
+[edit.moves]
+whd01490 = 13  # Containment Field
+who01320 = 20  # Verdure Vortex
+whd01460 = 30  # Twister Trap
+whd01570 = 38  # Tornado Barrier
 
 [[edit.cards]]
-id = 0x107D014B  # DF/FW · wind
+id = "c11907070"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira do tornado[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]竜巻のバリア[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]龙卷屏障[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]龍捲屏障[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907070"
+head = "_face/11_VICTORY/c11907070/c11907070.g4tx"
+hair = "#4C4652"
+face = "#FFDECD"
+iris = "#5C9369"
+skin = "#FFDECD"

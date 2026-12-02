@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027110"  # Junior Cage
-moves = [
-  { move = 0x18C035B4, level = 14 },                        # Ghost Pull
-  { move = 0x3D4653B0, level = 23 },                        # Poison Fog
-  { move = 0x6B1CF436, level = 34 },                        # Bewildered
-  { move = 0x0D368F6B, level = 45 },                        # Heaven's Time
-]
+id = "junior_cage"  # Junior Cage
+
+[edit.moves]
+whd00150 = 14  # Ghost Pull
+who00120 = 23  # Poison Fog
+who00140 = 34  # Bewildered
+who00200 = 45  # Heaven's Time
 
 [[edit.cards]]
-id = 0xE768D451  # DF/MF · forest
+id = "c02027110"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 124, control = 200, technique = 196, pressure = 228, physical = 227, intelligence = 266, agility = 198, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guarda do matagal[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]茂みの守り[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]密林守卫[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]密林守衛[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027110"
+head = "_face/02_IE2/c02027110/c02027110.g4tx"
+hair = "#4C4646"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

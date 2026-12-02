@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005260"  # Ness Lockley
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0xAD6E4BF9, level = 40 },                        # Harvest
-  { move = 0x15EFD41D, level = 59 },                        # Dual Pass
-]
+id = "ness_lockley"  # Ness Lockley
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00160 = 18  # Doppelganger
+whd00180 = 40  # Harvest
+who00310 = 59  # Dual Pass
 
 [[edit.cards]]
-id = 0x4B4E7DB9  # DF/MF · forest
+id = "c01005260"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 132, control = 205, technique = 204, pressure = 235, physical = 205, intelligence = 279, agility = 192, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo medido[C]\\nCusto de tensão [CPASSIVE01]-3%
 description.ja = "[CPASSIVE01]計算されたリズム[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]有度节奏[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]有度節奏[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005260"
+head = "_face/01_IE1/c01005260/c01005260.g4tx"
+hair = "#985038"
+face = "#F1CE98"
+iris = "#000000"
+skin = "#F1CE98"

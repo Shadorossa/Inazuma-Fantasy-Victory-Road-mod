@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090030"  # Roland Climbstein
 birthday = { month = 6, day = 7 }
-moves = [
-  { move = 0x79224D8B, level = 13 },                        # Freeze Shot
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0x19C3F43D, level = 30 },                        # Eternal Blizzard
-  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
-]
+
+[edit.moves]
+whs00200 = 13  # Freeze Shot
+whd00240 = 20  # Land of Ice
+whs00440 = 30  # Eternal Blizzard
+whs00930 = 38  # Northern Impact
 
 [[edit.cards]]
-id = 0x6CA3FAEB  # FW/DF · wind
+id = "c07090030"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Impacto do Norte[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]ノーザンインパクト[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（最大2人）"
 description.zh_hans = "[CPASSIVE01]北方冲击[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]北方衝擊[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090030"
+head = "_face/02_IE2/c02023300/c02023300.g4tx"
+hair = "#659690"
+face = "#FDC7A1"
+iris = "#7D7864"
+skin = "#FDC7A1"

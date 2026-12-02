@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006410"  # Adam Nesiac
-moves = [
-  { move = 0x7CACF0B0, level = 10 },                        # Horn Train
-  { move = 0x0710C61E, level = 27 },                        # Perimeter Zone
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-  { move = 0xB4B4D106, level = 57 },                        # Dragon Cannon
-]
+id = "adam_nesiac"  # Adam Nesiac
+
+[edit.moves]
+whd00110 = 10  # Horn Train
+whd00440 = 27  # Perimeter Zone
+who00220 = 38  # Dash Storm
+whs00580 = 57  # Dragon Cannon
 
 [[edit.cards]]
-id = 0x12373822  # DF/MF · mountain
+id = "c01006410"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha incansável[C]\\nPor cada colega «Fera» 
 description.ja = "[CPASSIVE01]疲れ知らずの城壁[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不倦城墙[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不倦城牆[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006410"
+head = "_face/01_IE1/c01006410/c01006410.g4tx"
+hair = "#76A497"
+face = "#E9AE73"
+iris = "#000000"
+skin = "#E9AE73"

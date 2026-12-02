@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021020"  # Sokichi Kitagami
-moves = [
-  { move = 0xDD0BA694, level = 1 },                         # Okehazama Ravine
-  { move = 0x62BE692D, level = 6 },                         # Whirlwind Force
-  { move = 0xAF150D21, level = 21 },                        # Swallow Counter
-  { move = 0x04941270, level = 40 },                        # Vac Attack
-]
+id = "sokichi_kitagami"  # Sokichi Kitagami
+
+[edit.moves]
+whd01100 = 1  # Okehazama Ravine
+whd00500 = 6  # Whirlwind Force
+who01010 = 21  # Swallow Counter
+whd00640 = 40  # Vac Attack
 
 [[edit.cards]]
-id = 0x2D4B8CF7  # DF/MF · fire
+id = "c05021020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda do senhor[C]\\nNo seu meio-campo: poder de 
 description.ja = "[CPASSIVE01]殿の護衛[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]主君护卫[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]主君護衛[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021020"
+head = "_face/05_GO2/c05021020/c05021020.g4tx"
+hair = "#FFFFFF"
+face = "#F0C194"
+iris = ""
+skin = "#F0C194"

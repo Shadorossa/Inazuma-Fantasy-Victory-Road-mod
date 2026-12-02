@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734050"  # Fiona Leroux
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "fiona_leroux"  # Fiona Leroux
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00630 = 20  # Ultra Moon
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x4D54D787  # MF/DF · forest
+id = "c11734050"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Técnica afinada[C]\\nTempo de recarga [CPASSIVE01
 description.ja = "[CPASSIVE01]研ぎ澄まされた技[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]精炼的技巧[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]精煉的技巧[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734050"
+head = "_face/11_VICTORY/c11734050/c11734050.g4tx"
+hair = "#824B51"
+face = "#FECBB8"
+iris = "#D3636F"
+skin = "#FECBB8"

@@ -16,6 +16,7 @@ local name_text = Shared.name_text
 local save = Shared.save
 local load = Shared.load
 local exclusion_set = Shared.exclusion_set
+local league_sets = Shared.league_sets
 local card_stats = Shared.card_stats
 local final_stadium = Shared.final_stadium
 
@@ -280,7 +281,9 @@ function VictoryRoadDeluxe.BattleBayLeagueSquadSet(formation, placed)
   return { ok = true, changed = n }
 end
 
--- The team table's derived sets at script load (the boot thread), not in the first draw's frame.
+-- The team table's derived sets at script load (the boot thread), not in the first draw's frame: the draw runs inside
+-- the grid's Decide hook, whose one call cannot also build them (owner log 2026-12-01: the club families built there
+-- used up the call's CPU budget, the hook failed and the game started a plain Campaign).
 do
   local t0 = VRFW.now_ms()
   local ok, rows = team_rows()
@@ -290,6 +293,11 @@ do
     pcall(exclusion_set)
     pcall(story_set)
     pcall(emblems)
-    info(string.format("team sets (levels, names, exclusions, story teams, emblems) read at load in %d ms", VRFW.now_ms() - t0))
+    local clubs_ok, clubs_why = pcall(league_sets)
+    if not clubs_ok then
+      warn("club families and national sides not read at load: " .. tostring(clubs_why))
+    end
+    info(string.format("team sets (levels, names, exclusions, story teams, emblems, club families) read at load in %d ms",
+      VRFW.now_ms() - t0))
   end
 end

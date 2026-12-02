@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032670"  # Igor Ferreira
-moves = [
-  { move = 0x1D8F2331, level = 10 },                        # Yo-Yo Ball
-  { move = 0x15EFD41D, level = 27 },                        # Dual Pass
-  { move = 0x3EC287DE, level = 35 },                        # Bubble Gum
-  { move = 0x78E027BC, level = 49 },                        # Shine Drive
-]
+id = "igor_ferreira"  # Igor Ferreira
+
+[edit.moves]
+whd00650 = 10  # Yo-Yo Ball
+who00310 = 27  # Dual Pass
+who00320 = 35  # Bubble Gum
+whs00300 = 49  # Shine Drive
 
 [[edit.cards]]
-id = 0x18B4B764  # MF/DF · fire
+id = "c03032670"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 289, technique = 328, pressure = 177, physical = 225, intelligence = 266, agility = 194, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passe sem esforço[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]疲れ知らずのパス[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]省力传球[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]省力傳球[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032670"
+head = "_face/03_IE3/c03032670/c03032670.g4tx"
+hair = "#674926"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

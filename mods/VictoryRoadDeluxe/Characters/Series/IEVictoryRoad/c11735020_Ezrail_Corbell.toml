@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11735020"  # Ezrail Corbell
-moves = [
-  { move = 0x5E5AF1A9, level = 13 },                        # Northern Impact
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "ezrail_corbell"  # Ezrail Corbell
+
+[edit.moves]
+whs00930 = 13  # Northern Impact
+who00220 = 20  # Dash Storm
+who00200 = 30  # Heaven's Time
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xBAA92625  # MF/FW · wind
+id = "c11735020"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impacto do Norte[C]\\nQuando um colega de Vento fa
 description.ja = "[CPASSIVE01]北の衝撃[C]\\n風属性の味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]北方冲击[C]\\n风属性的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]北方衝擊[C]\\n風屬性的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11735020"
+head = "_face/11_VICTORY/c11735020/c11735020.g4tx"
+hair = "#0F202A"
+face = "#FFDCC9"
+iris = "#8C8CC2"
+skin = "#FFDCC9"

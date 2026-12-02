@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120020"  # Gibson Forte
-moves = [
-  { move = 0x1ECA5CE1, level = 13 },                        # Wrath Shot
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x60397CCA, level = 30 },                        # Cross Drive
-  { move = 0x2A37FC88, level = 38 },                        # Revolution V
-]
+id = "gibson_forte"  # Gibson Forte
+
+[edit.moves]
+whs00040 = 13  # Wrath Shot
+who00080 = 20  # Zigzag Spark
+whs00210 = 30  # Cross Drive
+whs00560 = 38  # Revolution V
 
 [[edit.cards]]
-id = 0x664E1CBA  # FW/GK · wind
+id = "c11120020"  # FW/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Crescendo[C]\\nQuando um colega marca: remate [CPA
 description.ja = "[CPASSIVE01]クレッシェンド[C]\\n味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]渐强[C]\\n队友进球时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]漸強[C]\\n隊友進球時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120020"
+head = "_face/11_VICTORY/c11120020/c11120020.g4tx"
+hair = "#543B34"
+face = "#FDC0A1"
+iris = "#BB915E"
+skin = "#FDC0A1"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033670"  # Radd Ischer
-moves = [
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0x05567847, level = 15 },                        # Runaway Train
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0x025FD09B, level = 56 },                        # Volcano Cut
-]
+id = "radd_ischer"  # Radd Ischer
 VRFW.MoveGrades = [
   { Move = 0x4BD584B7, Grade = 1 },                         # Power Charge
 ]
 
+[edit.moves]
+whd00630 = 1  # Power Charge
+whd00740 = 15  # Runaway Train
+whd00850 = 22  # Jumbo Sandwich
+whd00340 = 56  # Volcano Cut
+
 [[edit.cards]]
-id = 0xA008D001  # DF/MF · forest
+id = "c03033670"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Descarga rente ao chão[C]\\nPor cada adversário 
 description.ja = "[CPASSIVE01]地を這う放電[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]贴地放电[C]\\n场上每有1名「速度型」的对手：对方全队压迫[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]貼地放電[C]\\n場上每有1名「速度型」的對手：對方全隊壓迫[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033670"
+head = "_face/03_IE3/c03033670/c03033670.g4tx"
+hair = "#567319"
+face = "#FAEDD9"
+iris = "#000000"
+skin = "#FAEDD9"

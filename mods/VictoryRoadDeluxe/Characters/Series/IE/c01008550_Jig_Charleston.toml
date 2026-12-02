@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008550"  # Jig Charleston
-moves = [
-  { move = 0x7A67325B, level = 17 },                        # Flame Dance
-  { move = 0x6ADE9E01, level = 19 },                        # Illusory Ball
-  { move = 0x011AAF4B, level = 30 },                        # Gyro Head
-  { move = 0x427719AC, level = 45 },                        # Gale Dash
-]
+id = "jig_charleston"  # Jig Charleston
+
+[edit.moves]
+whd00410 = 17  # Flame Dance
+who00040 = 19  # Illusory Ball
+whs00550 = 30  # Gyro Head
+who00270 = 45  # Gale Dash
 
 [[edit.cards]]
-id = 0x9746E022  # MF/DF · mountain
+id = "c01008550"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 246, technique = 251, pressure = 176, physical = 219, intelligence = 215, agility = 194, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquiva paciente[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]忍耐の切り返し[C]\\nピッチ上の同じシリーズの味方1人につき：\\n移動速度[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]耐心变向[C]\\n场上每有1名同系列的队友：移动速度[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]耐心變向[C]\\n場上每有1名同系列的隊友：移動速度[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008550"
+head = "_face/01_IE1/c01008550/c01008550.g4tx"
+hair = "#CACB92"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

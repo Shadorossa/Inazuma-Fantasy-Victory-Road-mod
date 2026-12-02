@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07070130"  # Grotley Bogwash
+id = "grotley_bogwash"  # Grotley Bogwash
 birthday = { month = 4, day = 8 }
-moves = [
-  { move = 0x5C38F92C, level = 13 },                        # Mistral
-  { move = 0xEBD03938, level = 20 },                        # Utter Gutsiness Catch
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0xA7157B91, level = 38 },                        # Power Shield
-]
+
+[edit.moves]
+whk00180 = 13  # Mistral
+whk00250 = 20  # Utter Gutsiness Catch
+whk00110 = 30  # Toughness Block
+whk00020 = 38  # Power Shield
 
 [[edit.cards]]
-id = 0xD2512EBD  # GK/FW · wind
+id = "c07070130"  # GK/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 209, technique = 200, pressure = 246, physical = 215, intelligence = 246, agility = 261, freedom = 242 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pés leves[C]\\nVelocidade de movimento [CPASSIVE0
 description.ja = "[CPASSIVE01]軽やかな足[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈步伐[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈步伐[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070130"
+head = "_face/07_ARES/c07070130/c07070130.g4tx"
+hair = "#C8905F"
+face = "#FED4B4"
+iris = "#050505"
+skin = "#FFD4B4"

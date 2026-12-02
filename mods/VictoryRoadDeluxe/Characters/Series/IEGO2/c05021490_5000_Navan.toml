@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021490_5000"  # Navan
-moves = [
-  { move = 0xC8760A18, level = 13 },                        # Falling Planet
-  { move = 0x04941270, level = 20 },                        # Vac Attack
-  { move = 0x2CFC3E63, level = 48 },                        # Dragon Crash
-  { move = 0x89D614F5, level = 62 },                        # White Hurricane
-]
+
+[edit.moves]
+whs02110 = 13  # Falling Planet
+whd00640 = 20  # Vac Attack
+whs00060 = 48  # Dragon Crash
+whs01670 = 62  # White Hurricane
 
 [[edit.cards]]
-id = 0xE153A35B  # FW/DF · wind
+id = "c05021490_5000"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 270, technique = 239, pressure = 176, physical = 196, intelligence = 212, agility = 192, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021490_5000"
+head = "_face/05_GO2/c05021490/c05021490.g4tx"
+hair = "#E7E1E1"
+face = "#F1B67C"
+iris = "#C19D4C"
+skin = "#F1B67C"

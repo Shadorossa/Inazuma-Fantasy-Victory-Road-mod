@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021110"  # Diam
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x568262FA, level = 1 },                         # Dark Tornado
-  { move = 0x10A0C298, level = 15 },                        # Warp Drive
-  { move = 0x1B854A64, level = 27 },                        # Cosmic Blast
-]
+id = "diam"  # Diam
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whs00430 = 1  # Dark Tornado
+who00410 = 15  # Warp Drive
+whs00740 = 27  # Cosmic Blast
 
 [[edit.cards]]
-id = 0xC2038B8D  # FW/MF · forest
+id = "c02021110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 251, technique = 250, pressure = 209, physical = 185, intelligence = 228, agility = 178, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Visita do céu[C]\\nPor cada adversário da saga I
 description.ja = "[CPASSIVE01]空からの来訪[C]\\nピッチ上のIE1シリーズの相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]来自天空的访客[C]\\n场上每有1名IE1系列的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]來自天空的訪客[C]\\n場上每有1名IE1系列的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021110"
+head = "_face/02_IE2/c02021110/c02021110.g4tx"
+hair = "#6F533A"
+face = "#FFDEAA"
+iris = "#32728A"
+skin = "#FFDEAD"

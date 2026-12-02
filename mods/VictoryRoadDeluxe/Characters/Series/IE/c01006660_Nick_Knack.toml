@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006660"  # Nick Knack
-moves = [
-  { move = 0x0CF4E55C, level = 14 },                        # Double Touch
-  { move = 0x7A67325B, level = 26 },                        # Flame Dance
-  { move = 0x518BCA26, level = 37 },                        # Fire Tornado
-  { move = 0x4CDC2C6B, level = 50 },                        # Shooting Star
-]
+id = "nick_knack"  # Nick Knack
+
+[edit.moves]
+who00300 = 14  # Double Touch
+whd00410 = 26  # Flame Dance
+whs00030 = 37  # Fire Tornado
+whd00230 = 50  # Shooting Star
 
 [[edit.cards]]
-id = 0x5EF27A8B  # MF/DF · fire
+id = "c01006660"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 278, technique = 293, pressure = 151, physical = 169, intelligence = 217, agility = 151, freedom = 366 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sombra equilibrada[C]\\nCom um colega da sua próp
 description.ja = "[CPASSIVE01]均衡の影[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]均衡暗影[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]均衡暗影[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006660"
+head = "_face/01_IE1/c01006660/c01006660.g4tx"
+hair = "#43586D"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

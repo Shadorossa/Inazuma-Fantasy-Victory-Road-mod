@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028920"  # Tailor Wilden
-moves = [
-  { move = 0x79224D8B, level = 14 },                        # Freeze Shot
-  { move = 0xD8794890, level = 19 },                        # Kangaroo Kick
-  { move = 0x1D4E888F, level = 29 },                        # Condor Dive
-  { move = 0x78E027BC, level = 38 },                        # Shine Drive
-]
+id = "tailor_wilden"  # Tailor Wilden
+
+[edit.moves]
+whs00200 = 14  # Freeze Shot
+who00490 = 19  # Kangaroo Kick
+whs00240 = 29  # Condor Dive
+whs00300 = 38  # Shine Drive
 
 [[edit.cards]]
-id = 0x9A35C67C  # FW/MF · fire
+id = "c02028920"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 236, technique = 194, pressure = 185, physical = 190, intelligence = 174, agility = 178, freedom = 350 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa abrasadora[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]灼熱の牙[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]灼热之牙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]灼熱之牙[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028920"
+head = "_face/02_IE2/c02028920/c02028920.g4tx"
+hair = "#AE9160"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

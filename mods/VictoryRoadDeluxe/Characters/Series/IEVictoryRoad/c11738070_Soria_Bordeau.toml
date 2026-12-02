@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738070"  # Soria Bordeau
-moves = [
-  { move = 0x530CDFC1, level = 13 },                        # Mystifying Mist
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "soria_bordeau"  # Soria Bordeau
+
+[edit.moves]
+whd00720 = 13  # Mystifying Mist
+who00010 = 20  # Clone Faker
+who00480 = 38  # Field of Force
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x35B40ABD  # MF/DF · forest
+id = "c11738070"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Nanquim[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]墨入れの霧[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]描墨迷雾[C]\\n场上每有1名林属性的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]描墨迷霧[C]\\n場上每有1名林屬性的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738070"
+head = "_face/11_VICTORY/c11738070/c11738070.g4tx"
+hair = "#915966"
+face = "#FEE0D6"
+iris = "#9FBA51"
+skin = "#FEE0D6"

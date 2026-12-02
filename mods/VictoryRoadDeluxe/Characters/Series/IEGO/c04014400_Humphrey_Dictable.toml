@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014400"  # Humphrey Dictable
-moves = [
-  { move = 0x2E7B2B84, level = 5 },                         # Thief's Eye
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0x05567847, level = 30 },                        # Runaway Train
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-]
+id = "humphrey_dictable"  # Humphrey Dictable
+
+[edit.moves]
+whd00770 = 5  # Thief's Eye
+whd00810 = 20  # Pancake Defence
+whd00740 = 30  # Runaway Train
+whd01110 = 30  # Acrobotics
 
 [[edit.cards]]
-id = 0xCE7DC7FF  # DF/GK · mountain
+id = "c04014400"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Montanha[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]山の霧[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之雾[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之霧[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014400"
+head = "_face/04_GO1/c04014400/c04014400.g4tx"
+hair = "#E0EFF2"
+face = "#AC8864"
+iris = "#53377C"
+skin = "#AC8864"

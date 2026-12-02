@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028230"  # Stu Borneman
-moves = [
-  { move = 0x18C035B4, level = 12 },                        # Ghost Pull
-  { move = 0xACAC21CE, level = 21 },                        # Fake Ball
-  { move = 0x142DBE2A, level = 39 },                        # Foul Offence
-  { move = 0xB37CD264, level = 55 },                        # Am-Bush
-]
+id = "stu_borneman"  # Stu Borneman
+
+[edit.moves]
+whd00150 = 12  # Ghost Pull
+whd00080 = 21  # Fake Ball
+who00210 = 39  # Foul Offence
+whd00590 = 55  # Am-Bush
 
 [[edit.cards]]
-id = 0x8F7B18DC  # DF/MF · forest
+id = "c02028230"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 189, technique = 182, pressure = 208, physical = 236, intelligence = 242, agility = 194, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Corte da folhagem[C]\\nPor cada colega de Floresta
 description.ja = "[CPASSIVE01]茂みの切り込み[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]枝叶切入[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]枝葉切入[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028230"
+head = "_face/02_IE2/c02028230/c02028230.g4tx"
+hair = "#525E6E"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

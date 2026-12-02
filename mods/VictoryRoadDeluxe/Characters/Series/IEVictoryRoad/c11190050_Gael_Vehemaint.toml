@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190050"  # Gael Vehemaint
-moves = [
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0xF08DB620, level = 20 },                        # Whirlwind
-  { move = 0x822B79EA, level = 30 },                        # Somersault Stamp
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "gael_vehemaint"  # Gael Vehemaint
+
+[edit.moves]
+whk00460 = 13  # Ice Block
+whk00140 = 20  # Whirlwind
+whk00810 = 30  # Somersault Stamp
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x5EDFBB6C  # GK/MF · wind
+id = "c11190050"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 197, technique = 163, pressure = 231, physical = 258, intelligence = 213, agility = 258, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Anjo dos Cumes[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]山嶺の天使[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]山巅天使[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]山巔天使[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190050"
+head = "_face/11_VICTORY/c11190050/c11190050.g4tx"
+hair = "#1B3D6A"
+face = "#FDC7A1"
+iris = "#0C1E46"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11801130"  # Clint Loggan
-moves = [
-  { move = 0x530CDFC1, level = 5 },                         # Mystifying Mist
-  { move = 0x1ECA5CE1, level = 13 },                        # Wrath Shot
-  { move = 0x2D3E5454, level = 30 },                        # Clone Shot
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "clint_loggan"  # Clint Loggan
+
+[edit.moves]
+whd00720 = 5  # Mystifying Mist
+whs00040 = 13  # Wrath Shot
+whs00160 = 30  # Clone Shot
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0x9BE42201  # FW/GK · forest
+id = "c11801130"  # FW/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 242, technique = 224, pressure = 209, physical = 170, intelligence = 203, agility = 182, freedom = 321 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cem toques[C]\\nPor cada colega «Goleador» em ca
 description.ja = "[CPASSIVE01]百タッチ[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]百次触球[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]百次觸球[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801130"
+head = "_face/11_VICTORY/c11801130/c11801130.g4tx"
+hair = "#814E17"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

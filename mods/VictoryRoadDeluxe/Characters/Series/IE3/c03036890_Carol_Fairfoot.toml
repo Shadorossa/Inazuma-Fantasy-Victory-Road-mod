@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036890"  # Carol Fairfoot
-moves = [
-  { move = 0x27D9B69F, level = 1 },                         # Prima Donna
-  { move = 0xBBE07677, level = 11 },                        # Sidewinder
-  { move = 0x627FC293, level = 15 },                        # Meteor Attack
-  { move = 0x7A67325B, level = 28 },                        # Flame Dance
-]
+id = "carol_fairfoot"  # Carol Fairfoot
+
+[edit.moves]
+who00330 = 1  # Prima Donna
+whs01650 = 11  # Sidewinder
+whs00110 = 15  # Meteor Attack
+whd00410 = 28  # Flame Dance
 
 [[edit.cards]]
-id = 0x03CB20B7  # FW/MF · mountain
+id = "c03036890"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 235, technique = 262, pressure = 208, physical = 188, intelligence = 212, agility = 180, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Último sprint da rocha[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]岩のラストスパート[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之最后冲刺[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之最後衝刺[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036890"
+head = "_face/03_IE3/c03036890/c03036890.g4tx"
+hair = "#B7B159"
+face = "#FFE1B2"
+iris = "#5692A6"
+skin = "#FFE1B2"

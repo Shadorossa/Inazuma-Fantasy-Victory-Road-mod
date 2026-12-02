@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250090"  # Sapta
-moves = [
-  { move = 0x322F0C40, level = 13 },                        # Spider Web
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x0C08B663, level = 38 },                        # Doom Dive Drive
-]
+
+[edit.moves]
+whd00060 = 13  # Spider Web
+who00990 = 20  # Bungee Ball Burst
+who00500 = 30  # Heel Drop
+whs01580 = 38  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0xB10E6BCF  # MF/FW · fire
+id = "c11250090"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 251, technique = 251, pressure = 203, physical = 177, intelligence = 238, agility = 207, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mandíbula Voraz[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]貪欲なる顎[C]\\nピッチ上の[CPASSIVE01]ザナーク・ストレンジャーズ[C]の味方1人につき：\\nキック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]贪婪之颚[C]\\n场上每有1名[CPASSIVE01]扎纳克异域[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]貪婪之顎[C]\\n場上每有1名[CPASSIVE01]扎納克異域[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250090"
+head = "_face/11_VICTORY/c11250090/c11250090.g4tx"
+hair = "#145F72"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

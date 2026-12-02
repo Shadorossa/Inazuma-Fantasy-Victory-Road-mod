@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080100"  # Theon Stillcliffe
-moves = [
-  { move = 0x41F3CDC2, level = 13 },                        # Scorching Tackle
-  { move = 0xFB0BF8BD, level = 20 },                        # Marshal's Light
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0xDDCA0D2A, level = 30 },                        # Bouncing Bomb
-]
+id = "theon_stillcliffe"  # Theon Stillcliffe
+
+[edit.moves]
+who00070 = 13  # Scorching Tackle
+who10080 = 20  # Marshal's Light
+whd00340 = 30  # Volcano Cut
+whs01510 = 30  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xD456DF0B  # MF/DF · mountain
+id = "c11080100"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 238, technique = 250, pressure = 186, physical = 228, intelligence = 220, agility = 180, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cetro de lava[C]\\nPoder de [CR]Avanço Escaldante
 description.ja = "[CPASSIVE01]溶岩の王笏[C]\\n[CR]ヒートタックル[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]熔岩权杖[C]\\n[CR]烈火冲撞[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]熔岩權杖[C]\\n[CR]烈火衝撞[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080100"
+head = "_face/11_VICTORY/c11080100/c11080100.g4tx"
+hair = "#3C3032"
+face = "#70575B"
+iris = "#AFEA70"
+skin = "#70575B"

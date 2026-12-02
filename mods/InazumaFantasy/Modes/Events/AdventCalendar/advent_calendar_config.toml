@@ -2,6 +2,9 @@ type = "VRFW.Game.Table"
 schema = 1
 game_path = "gamedata/post/advent_calendar_config"
 # The advent calendar's Fantasy cards: a big card on 2026-11-05 and another on 2026-11-25, each with its own date row; the row keys are the crc32 of their names, as in 0.3.1.
+# The whole event is this file: the cards and their dates, then (embedded in the last date row) the reward tables
+# (VRFW.Shop) and the advent menu's atlases (VRFW.Menu); the move manuals it gives are item_config.toml, shared with
+# the Special Moves shop (Items/Shop/technique_shop.toml).
 
 # The card: a copy of a game update card with the mod's pictures (Modes/Events/AdventCalendar/advent_card) and no title or detail text.
 [[VRFW.Game.TableKeyed]]
@@ -38,3 +41,1097 @@ list = "m_AdventCalendarInfoList"
 key = "InazumaFantasy_advent_song_of_remembrance_date"
 from = 0xCD417C2D
 cells = { flag_no = 9, time_start = [2026, 11, 25, 0, 0, 0], time_end = [2026, 11, 25, 0, 0, 0], data_id_crc = "InazumaFantasy_advent_song_of_remembrance" }
+
+[[VRFW.Game.TableKeyed.embed]]
+type = "VRFW.Shop"
+schema = 2
+# The advent calendar's three reward tables (docs/mods/inazumafantasy.md, «Advent calendar»): the game rolls a claimed day
+# from one of them by the day's cell kind. The rows are frozen in the order of 0.3.1 because a save keeps the row index of
+# every claimed day: add new rows at the end of a table, never in between. A technique row that is not installed yet keeps
+# its slot with `missing_as` (never drawn).
+
+# The table of the days that are neither a Sunday nor the week's special weekday.
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward]]
+table = "0x5A252E11"
+target = "item_table"
+mode = "replace"
+
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_bb000001"
+count = 2
+weight = 40
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_bb000001"
+count = 3
+weight = 15
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_hr000008"
+count = 20
+weight = 30
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "ex0001"
+count = 1
+weight = 15
+
+# The table of the week's special weekday (one random weekday per week).
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward]]
+table = "0x2C7BFCF9"
+target = "item_table"
+mode = "replace"
+
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_bb000001"
+count = 6
+weight = 30
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_hr000008"
+count = 60
+weight = 15
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "ex0002"
+count = 1
+weight = 45
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "abl_000001"
+count = 2
+weight = 45
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh110001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh051501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh011001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh061701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh011101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh011201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh031201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh031501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh041901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh042001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh050201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh050401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh050601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh050701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh050901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh051701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh045501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh032301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh032101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh071601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh071201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh071701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh080801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh081301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh081501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0100201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0100401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0100601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0100701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0100801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0101201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0101501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0101601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0101701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0101801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0102001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0102101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0102401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0102901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0103201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0108001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0100201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0100401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0100501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0100701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0100801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0101101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0101201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0101401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0101601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0101801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0102201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0102301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0102501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0103301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0103901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0104301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0107101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0107601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0107901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0100101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0100501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0100701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0101701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0103001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0103301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0103701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0104201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0104701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "fist_of_fury_blue"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "triple_god_hand_blue"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "triple_god_hand_red"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "super_god_hand_blue"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "super_god_hand_red"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "dark_tornado_a"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "celestial_saw_cuts"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "whs10190"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "whs10195"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "bed_of_roses_f"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "pirate_ropes"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "big_snowball"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "white_rose"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "green_leaf"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "matrix_tunnel"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "snow_crystals"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "binary_zone"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "judgement_gavel"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "trick_fall"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "magma_rocks"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "dark_zone"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "nightfall"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "void_fire"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+
+# The table of every Sunday.
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward]]
+table = "0x7053D291"
+target = "item_table"
+mode = "replace"
+
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_bb000001"
+count = 15
+weight = 50
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+currency = "tk_hr000008"
+count = 150
+weight = 25
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "ex0003"
+count = 1
+weight = 40
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "abl_000001"
+count = 3
+weight = 40
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh042101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh010701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh011301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh020701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh030901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh040901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh041201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh042201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh042401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh051401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh021601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh031901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh112101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh112201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh112301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh112501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh060801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh061101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh061301"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh061401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh032201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh070901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh081401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh112901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh113001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh113101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sh113201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0102801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0103101"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0103501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0103701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104201"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0104801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0105001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_mi0107701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0102401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0102601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0103401"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0103501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0103701"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0104601"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0106001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0106501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_ac0108001"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102501"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0102801"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "eq_sp0103901"
+count = 1
+weight = 1
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "last_eclipse"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "god_strike"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "VictoryRoadDeluxe.god_hand_ev_fire"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "VictoryRoadDeluxe.god_hand_ev_forest"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "infinite_hands_blue"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "double_god_hand_blue"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "double_god_hand_red"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "tiger_fang"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "guardia_celestial"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "whs03330"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "whs03360"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "whk01500"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "aurora_borealis"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "hasty_lightning"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "dark_storm"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "plasma_kick"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "ethereal_claws"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "the_apocalypse"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "celestial_emperor_penguin"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "demon_penguin"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "abyss_strike"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "cyber_shot"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "angel_flight"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "divine_spiral"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "the_geyser"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "nuclear_field"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "icicle_punch"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+technique = "dispersion"
+count = 1
+weight = 3
+missing_as = "tk_bb000001"
+[[VRFW.Game.TableKeyed.embed.VRFW.ShopReward.entry]]
+item = "VictoryRoadDeluxe.ultimate_evolution_manual"  # The Ultimate Evolution Notebook is the last row, as in 0.3.1.
+count = 1
+weight = 25
+
+[[VRFW.Game.TableKeyed.embed]]
+type = "VRFW.Menu"
+schema = 2
+# The advent menu loads the atlases of the Fantasy cards (Modes/Events/AdventCalendar/advent_card) like the game's own: the game draws nothing from an atlas the menu did not load.
+
+[[VRFW.Game.TableKeyed.embed.VRFW.MenuPatch]]
+menu = "advent_calendar_menu"
+resources = [
+    "#/menu/220_img/calendar_img/inazuma_fantasy_advent_card.g4tx",
+    "#/menu/220_img/calendar_img/inazuma_fantasy_advent_detail.g4tx",
+    "#/menu/220_img/calendar_img/inazuma_fantasy_advent_song_of_remembrance_card.g4tx",
+    "#/menu/220_img/calendar_img/inazuma_fantasy_advent_song_of_remembrance_detail.g4tx",
+]

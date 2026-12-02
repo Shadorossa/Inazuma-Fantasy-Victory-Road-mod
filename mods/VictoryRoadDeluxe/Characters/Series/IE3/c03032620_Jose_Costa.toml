@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032620"
-moves = [
-  { move = 0x17A96A44, level = 1 },                         # Clone Faker
-  { move = 0x105C91A7, level = 1 },                         # Slingshot
-  { move = 0x60F8D774, level = 28 },                        # Gravestone
-  { move = 0x4E9A9232, level = 48 },                        # Spinning Cut
-]
+id = "jos_costa"
+
+[edit.moves]
+who00010 = 1  # Clone Faker
+whs01290 = 1  # Slingshot
+whd00600 = 28  # Gravestone
+whd00130 = 48  # Spinning Cut
 
 [[edit.cards]]
-id = 0x65C34321  # DF/MF · wind
+id = "c03032620"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 92, control = 209, technique = 217, pressure = 293, physical = 193, intelligence = 336, agility = 194, freedom = 325 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Capote veloz[C]\\nCusto de tensão [CPASSIVE01]-8%
 description.ja = "[CPASSIVE01]疾風のカポーテ[C]\\n「スピードスター」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷披风[C]\\n所有「速度型」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷披風[C]\\n所有「速度型」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032620"
+head = "_face/03_IE3/c03032620/c03032620.g4tx"
+hair = "#4F483C"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

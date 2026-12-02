@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004440"  # Ashley Silverwood
-moves = [
-  { move = 0xAF28F5A0, level = 25 },                        # The Tower
-  { move = 0x4A17EE80, level = 34 },                        # Hunter's Net
-  { move = 0x6BA49049, level = 40 },                        # Mystic Mist
-  { move = 0xD1E62D0A, level = 58 },                        # Mushroom Hop
-]
+id = "ashley_silverwood"  # Ashley Silverwood
+
+[edit.moves]
+whd00280 = 25  # The Tower
+whd00730 = 34  # Hunter's Net
+whd00900 = 40  # Mystic Mist
+who01240 = 58  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x97712B4B  # DF/MF · forest
+id = "c04004440"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Torre da memória[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]記憶の塔[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]记忆之塔[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]記憶之塔[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004440"
+head = "_face/04_GO1/c04004440/c04004440.g4tx"
+hair = "#834E00"
+face = "#F8C89A"
+iris = "#594840"
+skin = "#F8C89A"

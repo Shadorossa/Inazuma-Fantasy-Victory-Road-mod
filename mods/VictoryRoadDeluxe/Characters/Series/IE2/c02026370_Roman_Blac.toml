@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026370"  # Roman Blac
-moves = [
-  { move = 0xACAC21CE, level = 18 },                        # Fake Ball
-  { move = 0x025FD09B, level = 35 },                        # Volcano Cut
-  { move = 0xB7F1AED6, level = 47 },                        # Double Cyclone
-  { move = 0x68982058, level = 53 },                        # Armadillo Circus
-]
+id = "roman_blac"  # Roman Blac
+
+[edit.moves]
+whd00080 = 18  # Fake Ball
+whd00340 = 35  # Volcano Cut
+whd00390 = 47  # Double Cyclone
+who00340 = 53  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x0A0AC0DC  # DF/MF · fire
+id = "c02026370"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 189, technique = 189, pressure = 231, physical = 265, intelligence = 267, agility = 217, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Marcação de fumo[C]\\nAo ganhar um bloqueio: ten
 description.ja = "[CPASSIVE01]煙のマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]烟之盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]煙之盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026370"
+head = "_face/02_IE2/c02026370/c02026370.g4tx"
+hair = "#7C8C92"
+face = "#F1B67B"
+iris = "#8B7A3A"
+skin = "#F1B67B"

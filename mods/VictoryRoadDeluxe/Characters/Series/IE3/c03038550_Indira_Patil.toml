@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038550"  # Indira Patil
-moves = [
-  { move = 0xC5B27C7E, level = 13 },                        # Storm Rider
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0xDBA0E5E3, level = 38 },                        # Gigant Wall
-  { move = 0xD9E65BBA, level = 40 },                        # Aurora Curtain
-]
+id = "indira_patil"  # Indira Patil
+
+[edit.moves]
+whk00560 = 13  # Storm Rider
+whk00110 = 30  # Toughness Block
+whk00170 = 38  # Gigant Wall
+whk00270 = 40  # Aurora Curtain
 
 [[edit.cards]]
-id = 0x47798BDB  # GK/DF · mountain
+id = "c03038550"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 227, technique = 211, pressure = 182, physical = 250, intelligence = 194, agility = 203, freedom = 309 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Miragem do cume[C]\\nCom um colega guarda-redes em
 description.ja = "[CPASSIVE01]頂の蜃気楼[C]\\nGKの味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]巅之海市蜃楼[C]\\n场上有门将的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]巔之海市蜃樓[C]\\n場上有門將的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038550"
+head = "_face/03_IE3/c03038550/c03038550.g4tx"
+hair = "#E1D3B8"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030130"  # Zagan Barbatos
-moves = [
-  { move = 0x06D2AC29, level = 13 },                        # Diabolical Cut
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
-]
+id = "zagan_barbatos"  # Zagan Barbatos
+
+[edit.moves]
+whd00540 = 13  # Diabolical Cut
+who00800 = 20  # Ball Lightning
+whd00120 = 30  # Hurricane Arrows
+whs01590 = 38  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0xD199F894  # MF/FW · mountain
+id = "c08030130"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 221, technique = 216, pressure = 184, physical = 174, intelligence = 194, agility = 182, freedom = 225 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Fogo-fátuo[C]\\nQuando um colega «Místico» tem
 description.ja = "[CPASSIVE01]鬼火[C]\\n「神秘」の味方がボール保持中：\\n[CR]マボロシショット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]鬼火[C]\\n「神秘」的队友持球时：[CR]幻影飞射[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]鬼火[C]\\n「神秘」的隊友持球時：[CR]魅幻射門[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030130"
+head = "_face/08_ORION/c08030130/c08030130.g4tx"
+hair = "#35384B"
+face = "#E0C3A1"
+iris = "#A1945E"
+skin = "#E0C3A1"

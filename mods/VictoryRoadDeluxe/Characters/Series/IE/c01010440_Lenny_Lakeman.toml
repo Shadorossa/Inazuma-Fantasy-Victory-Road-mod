@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010440"  # Lenny Lakeman
-moves = [
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0xD824318D, level = 11 },                        # Swan Dive
-  { move = 0xA7157B91, level = 36 },                        # Power Shield
-  { move = 0x8FBCFC3C, level = 54 },                        # Blazing Knuckle
-]
+id = "lenny_lakeman"  # Lenny Lakeman
+
+[edit.moves]
+whk00090 = 10  # Pressure Punch
+whk00370 = 11  # Swan Dive
+whk00020 = 36  # Power Shield
+whk00210 = 54  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x774BBA0B  # GK/FW · fire
+id = "c01010440"  # GK/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 211, technique = 189, pressure = 170, physical = 224, intelligence = 173, agility = 230, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrolho inamovível de fogo[C]\\nCom um colega da
 description.ja = "[CPASSIVE01]炎の不動の閂[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]火之不动门闩[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]火之不動門閂[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010440"
+head = "_face/01_IE1/c01010440/c01010440.g4tx"
+hair = "#898A44"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

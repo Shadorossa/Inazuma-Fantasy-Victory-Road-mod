@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020740"  # Papa
-moves = [
-  { move = 0xF7E49F60, level = 6 },                         # Magnetism
-  { move = 0x457EB170, level = 11 },                        # Pyrokinetic
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x93885A64, level = 46 },                        # Fire Drill
-]
+
+[edit.moves]
+whd01030 = 6  # Magnetism
+who00670 = 11  # Pyrokinetic
+whd00820 = 20  # Slice and Dice
+whd01070 = 46  # Fire Drill
 
 [[edit.cards]]
-id = 0xC6E25A91  # DF/MF · fire
+id = "c05020740"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Campo de fogo[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]射界[C]\\nピッチ上の[CPASSIVE01]プロトコル・オメガ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火力场[C]\\n场上每有1名[CPASSIVE01]欧米伽协议[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火力場[C]\\n場上每有1名[CPASSIVE01]歐米伽協議[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020740"
+head = "_face/05_GO2/c05020740/c05020740.g4tx"
+hair = "#B11D24"
+face = "#E4A363"
+iris = "#407DCE"
+skin = "#E4A363"

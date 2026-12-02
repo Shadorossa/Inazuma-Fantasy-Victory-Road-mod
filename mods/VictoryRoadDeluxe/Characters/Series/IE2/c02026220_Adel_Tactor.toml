@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026220"  # Adel Tactor
-moves = [
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0xACAC21CE, level = 26 },                        # Fake Ball
-  { move = 0x6DD736DD, level = 37 },                        # Ribbon Shower
-  { move = 0x54C4DCA3, level = 55 },                        # Butterfly Trance
-]
+id = "adel_tactor"  # Adel Tactor
+
+[edit.moves]
+whd00220 = 1  # About Face
+whd00080 = 26  # Fake Ball
+who00440 = 37  # Ribbon Shower
+whs00730 = 55  # Butterfly Trance
 
 [[edit.cards]]
-id = 0x76BF5EAE  # DF/MF · wind
+id = "c02026220"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Marcação do poente[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]西風のマーク[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]西风盯防[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]西風盯防[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026220"
+head = "_face/02_IE2/c02026220/c02026220.g4tx"
+hair = "#895047"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

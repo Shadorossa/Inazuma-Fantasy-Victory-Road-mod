@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130060"  # Josep Anglesola
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x5E233E68, level = 20 },                        # Super Elastico
-  { move = 0x36A270F2, level = 30 },                        # Rolling Slide
-  { move = 0xB7300568, level = 38 },                        # Double Tornado
-]
+id = "josep_anglesola"  # Josep Anglesola
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+who00560 = 20  # Super Elastico
+whd00660 = 30  # Rolling Slide
+whs00780 = 38  # Double Tornado
 
 [[edit.cards]]
-id = 0x9038C5AA  # MF/DF · mountain
+id = "c07130060"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 200, control = 244, technique = 242, pressure = 192, physical = 203, intelligence = 221, agility = 198, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Manter-se firme[C]\\nFísico [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]踏ん張り[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚守阵地[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅守陣地[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130060"
+head = "_face/07_ARES/c07130060/c07130060.g4tx"
+hair = "#535063"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011630"  # Hunter Wanabi
-moves = [
-  { move = 0xC7F4C227, level = 5 },                         # Shot Trap
-  { move = 0x9B3048AB, level = 25 },                        # Shadow Catch
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x1C2DC89A, level = 48 },                        # Menace Elbow
-]
+id = "hunter_wanabi"  # Hunter Wanabi
+
+[edit.moves]
+whk00660 = 5  # Shot Trap
+whk00800 = 25  # Shadow Catch
+whk00890 = 38  # Bridge to Nowhere
+whk01220 = 48  # Menace Elbow
 
 [[edit.cards]]
-id = 0xD10AB060  # GK/MF · wind
+id = "c04011630"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 201, technique = 201, pressure = 197, physical = 171, intelligence = 181, agility = 243, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011630"
+head = "_face/04_GO1/c04011630/c04011630.g4tx"
+hair = "#504032"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

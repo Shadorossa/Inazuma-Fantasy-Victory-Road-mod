@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04002410"  # Abram Cadabra
 moves = [
-  { move = 0x9B3048AB, level = 5 },                         # Shadow Catch
-  { move = 0xA3980723, level = 38 },                        # Colosseum Guard
-  { move = 0xD471DE6C, level = 64 },                        # Snakebite
-  { move = 0x84385EE2, level = 74 },                        # Black Tide Ride
+  { move = "whk00800", level = 5 },                         # Shadow Catch
+  { move = "whk00620", level = 38 },                        # Colosseum Guard
+  { move = "whk00870", level = 64 },                        # Snakebite
+  { move = "who01020", level = 74 },                        # Black Tide Ride
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEA48FF7E, level = 20 },                        # wkk00170
+  { move = "wkk00170", level = 20 },                        # wkk00170
 ]
 
 [[edit.cards]]
-id = 0xCF6D80D2  # GK/MF · mountain
+id = "c04002410"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 182, technique = 204, pressure = 250, physical = 292, intelligence = 205, agility = 167, freedom = 267 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Cortina do ilusionista[C]\\nPoder dos remates que 
 description.ja = "[CPASSIVE01]奇術師の幕[C]\\n[CPASSIVE01]雷門中[C]の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]魔术师之幕[C]\\n所受[CPASSIVE01]雷门中学[C]的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]魔術師之幕[C]\\n所受[CPASSIVE01]雷門中學[C]的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002410"
+head = "_face/04_GO1/c04002410/c04002410.g4tx"
+hair = "#37363B"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

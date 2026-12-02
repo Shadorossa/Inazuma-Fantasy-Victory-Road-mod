@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029130"  # Edward Baron
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xA5777314, level = 48 },                        # Assault Shot
-  { move = 0xD9477198, level = 48 },                        # Emperor Penguin X
-  { move = 0xDCF43422, level = 67 },                        # Aurora Dribble
-]
+id = "edward_baron"  # Edward Baron
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00890 = 48  # Assault Shot
+whs01310 = 48  # Emperor Penguin X
+who00290 = 67  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x3581C1E0  # FW/MF · forest
+id = "c02029130"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca de casca[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]樹皮の火花[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]树皮火花[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]樹皮火花[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029130"
+head = "_face/02_IE2/c02029130/c02029130.g4tx"
+hair = "#B7871F"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

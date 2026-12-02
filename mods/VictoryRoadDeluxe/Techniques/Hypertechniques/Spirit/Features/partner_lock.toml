@@ -14,7 +14,7 @@ handler = "VictoryRoadDeluxe.PartnerGone.Pending"
 name = "CMND_VICTORYROADDELUXE_MIX_NOTICE_TAKE"
 handler = "VictoryRoadDeluxe.PartnerGone.Take"
 
-# () -> { { card, base, sprite, textId, text }, ... }
+# () -> { { card, base, sprite, textId, text, set }, ... } (set: the partner's set the pair locks, 0 = his own card)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PARTNER_LOCKS"
 handler = "VictoryRoadDeluxe.PartnerLock.List"
@@ -29,12 +29,18 @@ handler = "VictoryRoadDeluxe.PartnerLock.Uses"
 name = "CMND_VICTORYROADDELUXE_MIX_BADGE"
 handler = "VictoryRoadDeluxe.PartnerLock.MixBadge"
 
+# (system) -> statusSprite, statusSpriteInTeam of that pairing system (a miximax / change build's kind; 0, 0 = none)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_SYSTEM_BADGE"
+handler = "VictoryRoadDeluxe.PartnerLock.SystemBadge"
+
 # (card) -> base (0 = free), sprite, textId, text
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK"
 handler = "VictoryRoadDeluxe.PartnerLock.Get"
 
-# (card) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a press)
+# (card) -> base (0 = free), text id of its system's lock notice (the sentence the team dock's bank shows on a press),
+# text id of the notice's «undo the pair» button and the command that undoes it (0, 0 = one button), pair panel shown
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_PARTNER_LOCK_NOTICE"
 handler = "VictoryRoadDeluxe.PartnerLock.Notice"

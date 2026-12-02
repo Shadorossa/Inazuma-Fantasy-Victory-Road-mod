@@ -810,6 +810,21 @@ needs = "actor"
 summary = "the actor carries one of these moves in his move slots (a move that acts as a passive while it is equipped)"
 
 [[VRFW.RuleCondition]]
+id = "team_carries"
+needs = "actor"
+summary = "a player of the actor's team on the pitch, the actor included, carries one of these moves in his move slots (a team-wide passive: it holds once however many carry it)"
+
+[[VRFW.RuleCondition]]
+id = "goals"
+needs = "actor"
+summary = "how many goals the actor scored in this match (own goals do not count)"
+
+[[VRFW.RuleCondition]]
+id = "shot_zone"
+needs = "actor"
+summary = "the actor stands in a shot zone as the game's zone test answers (Shot.IsInZoneArea, a mod's zone rule included): \"attacking\" = the zone his team shoots from (before the goal it attacks), \"defending\" = the zone the other team shoots from (before his own goal)"
+
+[[VRFW.RuleCondition]]
 id = "uses"
 needs = "move"
 summary = "how many times the actor already finished this move (its technique results) in the match or the half; scope, result (any / won / lost), count"

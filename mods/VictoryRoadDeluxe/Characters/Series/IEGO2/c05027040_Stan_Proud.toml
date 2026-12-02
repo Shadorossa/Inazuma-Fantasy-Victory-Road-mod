@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027040"  # Stan Proud
-moves = [
-  { move = 0x9B916289, level = 3 },                         # Jurassic Jaws
-  { move = 0x232D05EC, level = 25 },                        # Tiger Drive
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-  { move = 0xBA221C40, level = 37 },                        # Dragon's Tail
-]
+id = "stan_proud"  # Stan Proud
+
+[edit.moves]
+whs01960 = 3  # Jurassic Jaws
+whs00960 = 25  # Tiger Drive
+who01020 = 30  # Black Tide Ride
+whs01750 = 37  # Dragon's Tail
 
 [[edit.cards]]
-id = 0x5E7A74AD  # FW/MF · mountain
+id = "c05027040"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 212, technique = 238, pressure = 194, physical = 236, intelligence = 171, agility = 150, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pisada forte de fera[C]\\nNo meio-campo adversári
 description.ja = "[CPASSIVE01]野獣の踏みしめ[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]野兽重踏[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]野獸重踏[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027040"
+head = "_face/05_GO2/c05027040/c05027040.g4tx"
+hair = "#B12D23"
+face = "#BA8551"
+iris = "#7FBABA"
+skin = "#BA8551"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028870"  # Isabell Mish
-moves = [
-  { move = 0x142DBE2A, level = 17 },                        # Foul Offence
-  { move = 0x1F0836D6, level = 32 },                        # Comet Shot
-  { move = 0x2C3D95DD, level = 43 },                        # Sleeping Dust
-  { move = 0x71831119, level = 56 },                        # Foul Offence 2
-]
+id = "isabell_mish"  # Isabell Mish
+
+[edit.moves]
+who00210 = 17  # Foul Offence
+whs00140 = 32  # Comet Shot
+whd00470 = 43  # Sleeping Dust
+who00350 = 56  # Foul Offence 2
 
 [[edit.cards]]
-id = 0xE680580E  # MF/DF · forest
+id = "c02028870"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 239, technique = 252, pressure = 231, physical = 190, intelligence = 261, agility = 207, freedom = 203 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Turbilhão do matagal[C]\\nPor cada colega de Flor
 description.ja = "[CPASSIVE01]茂みの渦[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]密林旋风[C]\\n场上每有1名林属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]密林旋風[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028870"
+head = "_face/02_IE2/c02028870/c02028870.g4tx"
+hair = "#CDA812"
+face = "#ECB990"
+iris = "#595C8F"
+skin = "#ECB990"

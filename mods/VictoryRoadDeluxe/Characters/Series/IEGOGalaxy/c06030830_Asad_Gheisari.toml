@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030830"  # Asad Gheisari
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0xF4604B0E, level = 50 },                        # Fancy-Footwork
-  { move = 0xA897B3AE, level = 60 },                        # Fire Tornado A
-]
+id = "asad_gheisari"  # Asad Gheisari
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+whd00880 = 38  # Side Swipe
+whd01230 = 50  # Fancy-Footwork
+whs02750 = 60  # Fire Tornado A
 
 [[edit.cards]]
-id = 0x8E77B846  # DF/GK · fire
+id = "c06030830"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 171, technique = 159, pressure = 246, physical = 275, intelligence = 250, agility = 188, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Tempestade de dunas[C]\\nAo ganhar um bloqueio:\\n
 description.ja = "[CPASSIVE01]砂丘の嵐[C]\\nブロック成功時：\\n[CPASSIVE01]シャムシール[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（20秒間）"
 description.zh_hans = "[CPASSIVE01]沙丘风暴[C]\\n拦截成功时：所有[CPASSIVE01]波斯弯刀[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续20秒）"
 description.zh_hant = "[CPASSIVE01]沙丘風暴[C]\\n攔截成功時：所有[CPASSIVE01]波斯彎刀[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續20秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030830"
+head = "_face/06_GO3/c06030830/c06030830.g4tx"
+hair = "#9C330C"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

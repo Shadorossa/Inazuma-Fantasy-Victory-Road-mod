@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714090"  # Justine Gardenet
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "justine_gardenet"  # Justine Gardenet
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+whd00250 = 20  # Clone Defence
+whd00730 = 30  # Hunter's Net
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x9B21CBEB  # DF/MF · forest
+id = "c11714090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Reserva de Fôlego[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]息の蓄え[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]气息储备[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]氣息儲備[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714090"
+head = "_face/11_VICTORY/c11714090/c11714090.g4tx"
+hair = "#B0B4BF"
+face = "#FEE0D6"
+iris = "#393C73"
+skin = "#FEE0D6"

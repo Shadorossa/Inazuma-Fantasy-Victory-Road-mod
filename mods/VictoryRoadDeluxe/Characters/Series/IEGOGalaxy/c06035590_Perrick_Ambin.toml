@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035590"  # Perrick Ambin
-moves = [
-  { move = 0xC636A810, level = 1 },                         # Combustion Catch
-  { move = 0xC7F4C227, level = 22 },                        # Shot Trap
-  { move = 0x37009B59, level = 34 },                        # Burnout Burst
-  { move = 0x7BC5D9F0, level = 47 },                        # Rotary Sander
-]
+id = "perrick_ambin"  # Perrick Ambin
+
+[edit.moves]
+whk00760 = 1  # Combustion Catch
+whk00660 = 22  # Shot Trap
+whk01210 = 34  # Burnout Burst
+whk01060 = 47  # Rotary Sander
 
 [[edit.cards]]
-id = 0x4B9E33AD  # GK/MF · fire
+id = "c06035590"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 193, technique = 213, pressure = 215, physical = 239, intelligence = 200, agility = 225, freedom = 225 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Defesa contagiante[C]\\nAo fazer uma defesa: tens�
 description.ja = "[CPASSIVE01]伝染するセーブ[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]鼓舞人心的扑救[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鼓舞人心的撲救[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035590"
+head = "_face/06_GO3/c06035590/c06035590.g4tx"
+hair = "#F8F8EC"
+face = "#9D787F"
+iris = "#000000"
+skin = "#9DA2A7"

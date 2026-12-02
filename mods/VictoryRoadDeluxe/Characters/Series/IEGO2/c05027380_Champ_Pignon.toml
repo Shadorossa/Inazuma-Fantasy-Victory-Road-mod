@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027380"  # Champ Pignon
-moves = [
-  { move = 0x17110E3B, level = 7 },                         # Jumbo Sandwich
-  { move = 0x2A4E3349, level = 16 },                        # Heart Beat
-  { move = 0xCABBA212, level = 21 },                        # Menacing Glare
-  { move = 0x9B916289, level = 38 },                        # Jurassic Jaws
-]
+id = "champ_pignon"  # Champ Pignon
+
+[edit.moves]
+whd00850 = 7  # Jumbo Sandwich
+who00930 = 16  # Heart Beat
+who01150 = 21  # Menacing Glare
+whs01960 = 38  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0xF08985F8  # MF/DF · mountain
+id = "c05027380"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego II[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]セカンドウィンド II[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]重获气力 II[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]重獲氣力 II[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027380"
+head = "_face/05_GO2/c05027380/c05027380.g4tx"
+hair = "#A1D7A6"
+face = "#DBC6A9"
+iris = "#80C02E"
+skin = "#DBC6A9"

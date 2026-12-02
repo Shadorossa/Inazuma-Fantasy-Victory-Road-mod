@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738020"  # Edton Prentt
-moves = [
-  { move = 0x93885A64, level = 13 },                        # Fire Drill
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "edton_prentt"  # Edton Prentt
+
+[edit.moves]
+whd01070 = 13  # Fire Drill
+who00790 = 20  # Criss-Cross
+who00520 = 38  # The Ikaros
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x48C3FEF8  # MF/DF · fire
+id = "c11738020"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cruzamento de Quadrinhos[C]\\nPor cada colega de F
 description.ja = "[CPASSIVE01]コマ割りクロス[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]分格交错[C]\\n场上每有1名火属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]分格交錯[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738020"
+head = "_face/11_VICTORY/c11738020/c11738020.g4tx"
+hair = "#59542A"
+face = "#FDC0A1"
+iris = "#22376E"
+skin = "#FDC0A1"

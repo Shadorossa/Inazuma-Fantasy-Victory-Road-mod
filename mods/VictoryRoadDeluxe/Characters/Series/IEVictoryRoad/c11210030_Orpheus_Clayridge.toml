@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210030"  # Orpheus Clayridge
-moves = [
-  { move = 0x19B4B151, level = 13 },                        # Great Blaster
-  { move = 0xDE4ED944, level = 20 },                        # Snowstorm Leopard
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-]
+
+[edit.moves]
+whs02180 = 13  # Great Blaster
+whs01710 = 20  # Snowstorm Leopard
+who00950 = 30  # Tornado Tunnel
+who00750 = 30  # Frosticle
 
 [[edit.cards]]
-id = 0xBE612585  # FW/MF · wind
+id = "c11210030"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 352, control = 250, technique = 243, pressure = 180, physical = 201, intelligence = 208, agility = 167, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Lira de Orfeu[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]オルフェウスの竪琴[C]\\n[CPASSIVE01]プラトス[C]の味方のゴール時：コントロール[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]俄耳甫斯之琴[C]\\n[CPASSIVE01]普拉托斯[C]的队友进球时：控球[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]俄耳甫斯之琴[C]\\n[CPASSIVE01]普拉托斯[C]的隊友進球時：控球[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210030"
+head = "_face/11_VICTORY/c11210030/c11210030.g4tx"
+hair = "#E5E2EB"
+face = "#FEC6AD"
+iris = "#408FD2"
+skin = "#FDC6AD"

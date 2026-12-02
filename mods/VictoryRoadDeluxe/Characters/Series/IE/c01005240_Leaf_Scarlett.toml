@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005240"  # Leaf Scarlett
-moves = [
-  { move = 0x011AAF4B, level = 10 },                        # Gyro Head
-  { move = 0x259F08C6, level = 21 },                        # Whirlwind Twister
-  { move = 0x4F58F805, level = 30 },                        # Coil Turn
-  { move = 0x574008CD, level = 49 },                        # Kung Fu Fighting
-]
+id = "leaf_scarlett"  # Leaf Scarlett
+
+[edit.moves]
+whs00550 = 10  # Gyro Head
+who00030 = 21  # Whirlwind Twister
+whd00030 = 30  # Coil Turn
+whs00530 = 49  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0x79781F3B  # FW/MF · wind
+id = "c01005240"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 259, technique = 240, pressure = 188, physical = 163, intelligence = 205, agility = 177, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Disparada veloz[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]迅速な爆走[C]\\nビハインド中：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷狂奔[C]\\n落后时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷狂奔[C]\\n落後時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005240"
+head = "_face/01_IE1/c01005240/c01005240.g4tx"
+hair = "#CC8277"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

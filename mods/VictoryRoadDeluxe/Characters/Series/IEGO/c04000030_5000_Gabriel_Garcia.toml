@@ -1,19 +1,31 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000030_5000"  # Gabriel Garcia
-moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x6BA49049, level = 21 },                        # Mystic Mist
-  { move = 0x2296A01A, level = 31 },                        # Southern Cross
-  { move = 0x2B8C597E, level = 41 },                        # Fugue Wave
-]
 celebrations = ["VictoryRoadDeluxe.cross_kirino"]
 celebration_auto = "VictoryRoadDeluxe.cross_kirino"
 
+[edit.moves]
+whd00720 = 1  # Mystifying Mist
+whd00900 = 21  # Mystic Mist
+who00430 = 31  # Southern Cross
+who00830 = 41  # Fugue Wave
+
 [[edit.cards]]
-id = 0x49427AFE  # DF/MF · forest
+id = "c04000030_5000"  # DF/MF · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000030_5000"
+head = "_face/04_GO1/c04000030/c04000030.g4tx"
+hair = "#DF6E70"
+face = "#F8C79C"
+iris = "#0D848E"
+skin = "#F8C79C"

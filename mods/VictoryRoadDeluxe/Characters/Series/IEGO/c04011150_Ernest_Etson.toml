@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011150"  # Ernest Etson
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xA9062A29, level = 22 },                        # Ultrasonic
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "ernest_etson"  # Ernest Etson
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00820 = 22  # Ultrasonic
+whk00800 = 30  # Shadow Catch
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x821F0163  # GK/DF · forest
+id = "c04011150"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 230, technique = 155, pressure = 178, physical = 269, intelligence = 185, agility = 277, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011150"
+head = "_face/04_GO1/c04011150/c04011150.g4tx"
+hair = "#C9CBCC"
+face = "#E4A363"
+iris = "#86A6A6"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005510"  # Ed Halley
-moves = [
-  { move = 0x3C843987, level = 10 },                        # Flurry Dash
-  { move = 0x427719AC, level = 37 },                        # Gale Dash
-  { move = 0x43B5739B, level = 40 },                        # Lightning Bolt
-  { move = 0x7B64F3D2, level = 55 },                        # Hawk Shot
-]
+id = "ed_halley"  # Ed Halley
+
+[edit.moves]
+who00020 = 10  # Flurry Dash
+who00270 = 37  # Gale Dash
+who00370 = 40  # Lightning Bolt
+whs00100 = 55  # Hawk Shot
 
 [[edit.cards]]
-id = 0x0140FDFB  # MF/FW · wind
+id = "c01005510"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Faísca sutil[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]巧妙な火花[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]细腻火花[C]\\n场上每有1名同系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]細膩火花[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005510"
+head = "_face/01_IE1/c01005510/c01005510.g4tx"
+hair = "#6E939B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

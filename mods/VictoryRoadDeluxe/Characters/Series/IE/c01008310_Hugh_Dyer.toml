@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008310"  # Hugh Dyer
-moves = [
-  { move = 0x4523C86D, level = 15 },                        # Killer Blade
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0x5C38F92C, level = 24 },                        # Mistral
-  { move = 0xF08DB620, level = 29 },                        # Whirlwind
-]
+id = "hugh_dyer"  # Hugh Dyer
+
+[edit.moves]
+whk00190 = 15  # Killer Blade
+whk00020 = 20  # Power Shield
+whk00180 = 24  # Mistral
+whk00140 = 29  # Whirlwind
 
 [[edit.cards]]
-id = 0xF7A75994  # GK/DF · mountain
+id = "c01008310"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho atento[C]\\nQuando a sua equipa marca:\\n
 description.ja = "[CPASSIVE01]油断なき閂[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]警觉门闩[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]警覺門閂[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008310"
+head = "_face/01_IE1/c01008310/c01008310.g4tx"
+hair = "#928B6E"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

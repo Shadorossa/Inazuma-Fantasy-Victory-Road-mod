@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021830"  # Todd Stuhl
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x3663DB4C, level = 25 },                        # Utter Gutsiness Bat
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0x1B44E1DA, level = 60 },                        # Stone Wall
-]
+id = "todd_stuhl"  # Todd Stuhl
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whs00270 = 25  # Utter Gutsiness Bat
+whd00590 = 50  # Am-Bush
+whd00350 = 60  # Stone Wall
 
 [[edit.cards]]
-id = 0xFFE4D280  # DF/FW · wind
+id = "c02021830"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 182, technique = 174, pressure = 227, physical = 273, intelligence = 248, agility = 208, freedom = 234 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Tronco de pedra[C]\\nPoder de [CR]Muro de Pedras[C
 description.ja = "[CPASSIVE01]石の幹[C]\\nチーム全員の[CR]ロックウォールダム[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]石之树干[C]\\n全队[CR]坚岩双掌[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]石之樹幹[C]\\n全隊[CR]岩壁雙掌[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021830"
+head = "_face/02_IE2/c02021830/c02021830.g4tx"
+hair = "#5F7E75"
+face = "#E1D3B8"
+iris = ""
+skin = "#F1B67A"

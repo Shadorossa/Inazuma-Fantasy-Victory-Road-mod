@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020090"  # Talon Lewis
-moves = [
-  { move = 0x7432B8E0, level = 13 },                        # Bahamut Crash
-  { move = 0x37A1B17B, level = 20 },                        # Fire Rooster
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x4741C0E8, level = 30 },                        # Steeple Shot
-]
+id = "talon_lewis"  # Talon Lewis
+
+[edit.moves]
+whs10120 = 13  # Bahamut Crash
+whs00370 = 20  # Fire Rooster
+who00600 = 30  # Foul Offence 3
+whs00920 = 30  # Steeple Shot
 
 [[edit.cards]]
-id = 0x4EE616D4  # FW/MF · fire
+id = "c11020090"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dragão desencadeado[C]\\nPor cada colega da saga 
 description.ja = "[CPASSIVE01]解き放たれた竜[C]\\nピッチ上のGOシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]脱缰之龙[C]\\n场上每有1名GO系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]脫韁之龍[C]\\n場上每有1名GO系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020090"
+head = "_face/11_VICTORY/c11020090/c11020090.g4tx"
+hair = "#62496E"
+face = "#FEE0D6"
+iris = "#815E98"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026640"  # Maia
-moves = [
-  { move = 0x6BA49049, level = 1 },                         # Mystic Mist
-  { move = 0x20D01E43, level = 10 },                        # Hey Presto
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0xEC78BBC6, level = 62 },                        # Black Ash
-]
+id = "maia"  # Maia
+
+[edit.moves]
+whd00900 = 1  # Mystic Mist
+who00730 = 10  # Hey Presto
+whd00880 = 38  # Side Swipe
+whs01730 = 62  # Black Ash
 
 [[edit.cards]]
-id = 0xE24B6F7A  # DF/MF · forest
+id = "c05026640"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Maia[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]マイアの霧[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]玛雅之雾[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]瑪雅之霧[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026640"
+head = "_face/05_GO2/c05026640/c05026640.g4tx"
+hair = "#56586D"
+face = "#F1B67C"
+iris = "#413D54"
+skin = "#F1B67C"

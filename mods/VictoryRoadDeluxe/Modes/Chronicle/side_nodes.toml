@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 [[VRFW.RouteNode]]
@@ -10,6 +10,7 @@ After = "fbtl_cro01_020_010"  # Inazuma Kids FC
 Dir = "LU"  # (-9, -5): the far end of the steel bridge
 Team = "VictoryRoadDeluxe.cro_ie1_umbrella"  # content/teams/10_ie1/0300_umbrella_ie1.toml
 Difficulties = [1, 4]
+ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 DropsFrom = "fbtl_cro02_legend_IE2_01"  # Umbrella's own game: its players' spirits, its match setup
 Scripts = false  # no per-game match scripts
 Field = "fbtl_cro01_020_010"  # «Ir al campo»: the same riverbank as Inazuma Kids FC
@@ -37,6 +38,7 @@ Pos = [-8.1, -13.9]
 RoadFrom = [-9.0, -13.0]  # the middle of the Brain - Otaku road
 Team = "VictoryRoadDeluxe.cro_ie1_sallys"  # content/teams/10_ie1/0301_sallys_ie1.toml
 Difficulties = [1, 4]
+ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 DropsFrom = "fbtl_cro01_legend_IE1_06"
 Scripts = false  # no per-game match scripts
 Title.es = "¡Partido contra las Street Sally's!"
@@ -63,6 +65,7 @@ Via = [[17.5, -7.5]]  # map-up (LU) first, then map-left (LD)
 Team = "VictoryRoadDeluxe.cro_ie2_forest"
                                        # (content/teams/11_ie2/2100_forest_ie2.toml)
 Difficulties = [1, 4]
+ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 DropsFrom = "fbtl_cro02_legend_IE2_06"
 Scripts = false  # no per-game match scripts
 Map = "s67g001"
@@ -91,6 +94,7 @@ Dir = "LD"
 Pos = [-4.0, -16.0]
 Team = "VictoryRoadDeluxe.cro_galaxy_raimon"  # content/teams/15_galaxy/0500_story_node_raimon.toml
 Difficulties = [1, 4]
+ClosedDifficulties = [1]  # owner 2026-12-01: the Chronicle battle is closed, the Heroic battle plays
 TemplateGame = "fbtl_cro06_030_010"  # Big Waves
 DropsFrom = "fbtl_cro06_030_010"
 Scripts = false  # no per-game match scripts
@@ -139,13 +143,21 @@ Road = "none"
 Difficulties = [1, 4]
 # Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.es = "Requisito: termina la ruta de IE3"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.en = "Requirement: finish the IE3 route"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.fr = "Condition : terminez la route d'IE3"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.de = "Voraussetzung: Schließe die IE3-Route ab"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.it = "Requisito: completa il percorso di IE3"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.pt = "Requisito: conclua a rota do IE3"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.ja = "条件：イナズマイレブン3のルートをクリア"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.zh_hans = "条件：通关闪电十一人3的路线"
+# Drawn locked (lock ring) until the IE3 final is won; Accept then says what opens it
 LockedTitle.zh_hant = "條件：通關閃電十一人3的路線"
 [VRFW.RouteNode.Cronica]
 Level = 32  # the IE1 match's VRD level

@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02020830"  # Clear
-moves = [
-  { move = 0xB633C4E1, level = 1 },                         # Photon Crash
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0x5E5AF1A9, level = 30 },                        # Northern Impact
-  { move = 0x50880BAF, level = 38 },                        # Frozen Steal
-]
+id = "clear"  # Clear
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 197, technique = 211, pressure = 247, physical = 231, intelligence = 301, agility = 196, freedom = 225 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+whd00290 = 1  # Photon Crash
+who00470 = 1  # Water Veil
+whs00930 = 30  # Northern Impact
+whd00520 = 38  # Frozen Steal
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cortina de água[C]\\nPor cada colega «Cósmico»
 description.ja = "[CPASSIVE01]水のカーテン[C]\\nピッチ上の「宇宙」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]水之幕[C]\\n场上每有1名「宇宙」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]水之幕[C]\\n場上每有1名「宇宙」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020830"
+head = "_face/02_IE2/c02020830/c02020830.g4tx"
+hair = "#375989"
+face = "#FDC7A1"
+iris = "#5A6D71"
+skin = "#FCC7A1"

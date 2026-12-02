@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000650"  # Leonard O'Shea
-moves = [
-  { move = 0x166B0073, level = 1 },                         # Super Armadillo
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0xDD365E15, level = 40 },                        # Mole Shuffle
-  { move = 0x0455B9CE, level = 66 },                        # Run Ball Run
-]
+id = "leonard_o_shea"  # Leonard O'Shea
+
+[edit.moves]
+who00110 = 1  # Super Armadillo
+whd00110 = 1  # Horn Train
+who00390 = 40  # Mole Shuffle
+whs00250 = 66  # Run Ball Run
 
 [[edit.cards]]
-id = 0x50B47694  # DF/MF · mountain
+id = "c01000650"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Rugido do leão[C]\\nFísico [CPASSIVE01]+5%[C] pa
 description.ja = "[CPASSIVE01]ライオンの咆哮[C]\\n[CPASSIVE01]野生中[C]の味方全員のフィジカル[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]狮吼[C]\\n所有[CPASSIVE01]野生[C]的队友的体格[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]獅吼[C]\\n所有[CPASSIVE01]野生[C]的隊友的體格[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000650"
+head = "_face/01_IE1/c01000650/c01000650.g4tx"
+hair = "#9C622F"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

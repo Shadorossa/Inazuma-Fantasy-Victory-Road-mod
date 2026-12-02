@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070040"
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0xD8794890, level = 30 },                        # Kangaroo Kick
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "lvaro_mel_ndez"
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whs01290 = 20  # Slingshot
+who00490 = 30  # Kangaroo Kick
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x6A9AA2A4  # MF/DF · forest
+id = "c08070040"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 235, technique = 231, pressure = 189, physical = 158, intelligence = 213, agility = 181, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça fria na área[C]\\nNo início de cada part
 description.ja = "[CPASSIVE01]エリアの冷静[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]禁区里的冷静[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]禁區裡的冷靜[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070040"
+head = "_face/08_ORION/c08070040/c08070040.g4tx"
+hair = "#6B8A4F"
+face = "#FDC7A1"
+iris = "#09929C"
+skin = "#FDC7A1"

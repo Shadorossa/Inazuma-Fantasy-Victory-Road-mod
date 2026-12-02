@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002950"  # Namak Haumea
-moves = [
-  { move = 0x5643C944, level = 17 },                        # Killer Slide
-  { move = 0x1C4D4906, level = 19 },                        # Whirlpool
-  { move = 0x62BE692D, level = 39 },                        # Whirlwind Force
-  { move = 0xAA67E325, level = 41 },                        # Desert Blast
-]
+id = "namak_haumea"  # Namak Haumea
+
+[edit.moves]
+whd00020 = 17  # Killer Slide
+whd00750 = 19  # Whirlpool
+whd00500 = 39  # Whirlwind Force
+whd00580 = 41  # Desert Blast
 
 [[edit.cards]]
-id = 0xA3D9D685  # DF/MF · wind
+id = "c04002950"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cinturão de Haumea[C]\\nPoder de [CPASSIVE01]bloq
 description.ja = "[CPASSIVE01]ハウメアの帯[C]\\nDFの[CPASSIVE01]新雲学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]妊神星之带[C]\\n所有后卫的[CPASSIVE01]新云[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]妊神星之帶[C]\\n所有後衛的[CPASSIVE01]新雲[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002950"
+head = "_face/04_GO1/c04002950/c04002950.g4tx"
+hair = "#B7B6C4"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

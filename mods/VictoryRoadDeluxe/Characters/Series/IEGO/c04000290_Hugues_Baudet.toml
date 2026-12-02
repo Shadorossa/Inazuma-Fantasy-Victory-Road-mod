@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000290"  # Hugues Baudet
-moves = [
-  { move = 0x2354CA2D, level = 22 },                        # Wind God's Dance
-  { move = 0x768AB9C5, level = 43 },                        # Frosticle
-  { move = 0x04941270, level = 50 },                        # Vac Attack
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
-]
+id = "hugues_baudet"  # Hugues Baudet
+
+[edit.moves]
+who00530 = 22  # Wind God's Dance
+who00750 = 43  # Frosticle
+whd00640 = 50  # Vac Attack
+whd00790 = 60  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xA930BEE3  # MF/DF · wind
+id = "c04000290"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olhar de lince[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]山猫の眼[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]猞猁之眼[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]猞猁之眼[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000290"
+head = "_face/04_GO1/c04000290/c04000290.g4tx"
+hair = "#B6B19B"
+face = "#F8C89A"
+iris = "#42748B"
+skin = "#F8C89A"

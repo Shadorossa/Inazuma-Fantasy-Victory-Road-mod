@@ -2,7 +2,7 @@
 # The data of the mods it merges (listed in conflicts) moves here through Framework/Migrations.
 id = "BasicQOL"
 name = "BasicQOL"
-version = "0.4.0"
+version = "0.4.1"
 vrfw = "0.4.0"
 description.en = "Everyday conveniences and a cleaner interface for any save: visual styles and outlines, a side match camera, a slower or faster match clock, and more as each part is ported. Rules, data and saves stay the game's own."
 description.es = "Comodidades para cualquier partida y una interfaz más limpia: estilos visuales y contornos, una cámara lateral en los partidos, un reloj de partido más lento o más rápido, y más a medida que se porta cada parte. Las reglas, los datos y las partidas guardadas siguen siendo los del juego."
@@ -137,7 +137,7 @@ filter_row_no_series.pt = "Sem série"
 filter_row_no_series.ja = "シリーズなし"
 filter_row_no_series.zh_hans = "无作品系列"
 filter_row_no_series.zh_hant = "無作品系列"
-# The «Estado» tab of the move filter window (Techniques/SkillsMenu/HissatsuFilterTabs/status.toml) and its rows.
+# The «Estado» tab of the move filter window (Techniques/SkillsMenu/skills_menu.toml) and its rows.
 filter_tab_status.en = "Status"
 filter_tab_status.es = "Estado"
 filter_tab_status.fr = "Statut"
@@ -660,7 +660,7 @@ shootout_rival.zh_hant = "對手"
 
 # The functions BasicQOL's scripts call across script VMs (the team planner reads which template a dock holds);
 # ComboPartners: the [[VRFW.Share.MemberInfo]] provider of a team file member's combo partners
-# (Techniques/ComboPartners/share_member_info.toml), called by VRFW.share at each team export; TemplateCards: the [[VRFW.CardHolder]]
+# (Techniques/ComboPartners/combo_partners.toml), called by VRFW.share at each team export; TemplateCards: the [[VRFW.CardHolder]]
 # provider of the players the team templates hold (Teams/Templates/card_holders.toml).
 [exports]
 functions = ["TemplateOfDock", "ComboPartners", "TemplateCards"]

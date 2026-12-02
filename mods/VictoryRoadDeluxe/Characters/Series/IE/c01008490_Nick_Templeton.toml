@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008490"  # Nick Templeton
-moves = [
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0xB4B4D106, level = 35 },                        # Dragon Cannon
-  { move = 0x025FD09B, level = 47 },                        # Volcano Cut
-]
+id = "nick_templeton"  # Nick Templeton
+
+[edit.moves]
+whs00070 = 12  # Grenade Shot
+whs00270 = 20  # Utter Gutsiness Bat
+whs00580 = 35  # Dragon Cannon
+whd00340 = 47  # Volcano Cut
 
 [[edit.cards]]
-id = 0x3A31C519  # FW/DF · fire
+id = "c01008490"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu feroz[C]\\nPor cada colega «Ilusionista» em
 description.ja = "[CPASSIVE01]獰猛なベール[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]凶猛面纱[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]兇猛面紗[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008490"
+head = "_face/01_IE1/c01008490/c01008490.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080080"  # Smokestack
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0x36A270F2, level = 20 },                        # Rolling Slide
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-  { move = 0x4D1E465C, level = 30 },                        # Fake Bomber
-]
+id = "smokestack"  # Smokestack
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whd00660 = 20  # Rolling Slide
+whs03080 = 30  # Cannonball
+whd00330 = 30  # Fake Bomber
 
 [[edit.cards]]
-id = 0x447F7A79  # DF/FW · wind
+id = "c08080080"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trem a vapor[C]\\nQuando um colega de Vento faz um
 description.ja = "[CPASSIVE01]蒸気機関車[C]\\n風属性の味方のダッシュ時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]蒸汽列车[C]\\n风属性的队友冲刺时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]蒸汽列車[C]\\n風屬性的隊友衝刺時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080080"
+head = "_face/08_ORION/c08080080/c08080080.g4tx"
+hair = "#605C41"
+face = "#AE8066"
+iris = "#896022"
+skin = "#AE8066"

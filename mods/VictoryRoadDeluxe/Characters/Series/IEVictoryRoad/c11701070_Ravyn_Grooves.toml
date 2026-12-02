@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701070"  # Ravyn Grooves
-moves = [
-  { move = 0x50880BAF, level = 13 },                        # Frozen Steal
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "ravyn_grooves"  # Ravyn Grooves
+
+[edit.moves]
+whd00520 = 13  # Frozen Steal
+who00750 = 20  # Frosticle
+who00380 = 30  # Aikido
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x0F1C3FE7  # MF/DF · wind
+id = "c11701070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Geada Rítmica[C]\\nPor cada colega «Bailarino» 
 description.ja = "[CPASSIVE01]リズミカル・フロスト[C]\\nピッチ上の「ダンサー」の味方1人につき：\\n[CR]ホワイトブレード[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]节奏冰霜[C]\\n场上每有1名「舞者」的队友：[CR]雪花冰刃[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]節奏冰霜[C]\\n場上每有1名「舞者」的隊友：[CR]雪花冰刃[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701070"
+head = "_face/11_VICTORY/c11701070/c11701070.g4tx"
+hair = "#80DA83"
+face = "#B3775D"
+iris = "#1D4B62"
+skin = "#B3775D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022940"  # Mabhi
-moves = [
-  { move = 0xF94FAAA7, level = 13 },                        # Decoy Deploy
-  { move = 0x05567847, level = 25 },                        # Runaway Train
-  { move = 0x518BCA26, level = 36 },                        # Fire Tornado
-  { move = 0x0D368F6B, level = 49 },                        # Heaven's Time
-]
+id = "mabhi"  # Mabhi
+
+[edit.moves]
+who01070 = 13  # Decoy Deploy
+whd00740 = 25  # Runaway Train
+whs00030 = 36  # Fire Tornado
+who00200 = 49  # Heaven's Time
 
 [[edit.cards]]
-id = 0x6675BF10  # MF/DF · fire
+id = "c05022940"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Tempo do céu[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]天空の時[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]ギル[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]苍穹之时[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]基尔队[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]蒼穹之時[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]基爾隊[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022940"
+head = "_face/05_GO2/c05022940/c05022940.g4tx"
+hair = "#C0CDBE"
+face = "#F0CFB0"
+iris = "#38999A"
+skin = "#F0CFB0"

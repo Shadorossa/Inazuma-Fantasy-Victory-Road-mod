@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006890"  # Manny Carbs
-moves = [
-  { move = 0x65B7C1F1, level = 1 },                         # Sumo Stomp
-  { move = 0x67F17FA8, level = 34 },                        # Mega Quake
-  { move = 0xB2BEB853, level = 48 },                        # Whale Guard
-  { move = 0x1E0BF75F, level = 50 },                        # Mega Wall
-]
+id = "manny_carbs"  # Manny Carbs
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+whd00200 = 34  # Mega Quake
+whd00490 = 48  # Whale Guard
+whd00450 = 50  # Mega Wall
 
 [[edit.cards]]
-id = 0xD3F44B4E  # DF/MF · mountain
+id = "c01006890"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Investida aguerrida[C]\\nQuando um colega ganha um
 description.ja = "[CPASSIVE01]歴戦の突進[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战冲撞[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰衝撞[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006890"
+head = "_face/01_IE1/c01006890/c01006890.g4tx"
+hair = "#596A79"
+face = "#E7B06F"
+iris = "#060000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029840"  # Venom Braggard
-moves = [
-  { move = 0xB8A509A7, level = 1 },                         # Asterocks
-  { move = 0x2296A01A, level = 22 },                        # Southern Cross
-  { move = 0x4A17EE80, level = 41 },                        # Hunter's Net
-  { move = 0xEEFFAE21, level = 52 },                        # Jungle Jam
-]
+
+[edit.moves]
+whd01040 = 1  # Asterocks
+who00430 = 22  # Southern Cross
+whd00730 = 41  # Hunter's Net
+whd01020 = 52  # Jungle Jam
 
 [[edit.cards]]
-id = 0xB0B65226  # DF/MF · forest
+id = "c05029840"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mordida de víbora[C]\\nPor cada colega «Rebelde�
 description.ja = "[CPASSIVE01]毒蛇の噛みつき[C]\\nピッチ上の「反逆者」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]毒蛇噬咬[C]\\n场上每有1名「叛逆」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]毒蛇噬咬[C]\\n場上每有1名「叛逆」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029840"
+head = "_face/05_GO2/c05029840/c05029840.g4tx"
+hair = "#242227"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027820"  # Conrad Jacket
-moves = [
-  { move = 0x41F3CDC2, level = 17 },                        # Scorching Tackle
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0x7A67325B, level = 39 },                        # Flame Dance
-  { move = 0x47380F29, level = 44 },                        # Echo Ball
-]
+id = "conrad_jacket"  # Conrad Jacket
+
+[edit.moves]
+who00070 = 17  # Scorching Tackle
+whs00210 = 25  # Cross Drive
+whd00410 = 39  # Flame Dance
+who00570 = 44  # Echo Ball
 
 [[edit.cards]]
-id = 0xC394BC1D  # MF/DF · mountain
+id = "c02027820"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 255, technique = 270, pressure = 223, physical = 186, intelligence = 263, agility = 215, freedom = 263 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cadência de cantaria[C]\\nPoder de [CR]Dança das
 description.ja = "[CPASSIVE01]切り石のカデンツ[C]\\nチーム全員の[CR]フレイムダンス[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]方石韵律[C]\\n全队[CR]火焰之舞[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]方石韻律[C]\\n全隊[CR]火焰之舞[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027820"
+head = "_face/02_IE2/c02027820/c02027820.g4tx"
+hair = "#513D35"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

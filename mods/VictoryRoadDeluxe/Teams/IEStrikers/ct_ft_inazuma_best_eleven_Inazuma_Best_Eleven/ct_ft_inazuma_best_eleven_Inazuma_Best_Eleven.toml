@@ -1,38 +1,70 @@
 type = "VRFW.Team"
-schema = 2
+schema = 3
 # Inazuma Best Eleven: the fans' vote team of the anime's 5th anniversary (key evt_ct_ft_inazuma_best_eleven); F-Dot Prison, slot 11 bench, 16 manager, 19 coach.
 # Kit: Raimon's kit with the team's own shirts (Kits/best_eleven.toml); crest: the red and gold «5th» crest.
 
 [[add]]
-id = "ct_ft_inazuma_best_eleven"
-key = "evt_ct_ft_inazuma_best_eleven"
 level = 1
-formation = 0x93E074B8  # F-Dot Prison
+formation = "f_dot_prison"  # F-Dot Prison
 kit = "strikers_uni_best_eleven"  # Raimon's kit with its own shirts (Kits/best_eleven.toml)
 roster = "exact"
-member = [
-  { card = 0x3055CF22, slot = 0, number = 1, captain = true, rarity_step = 1 },   # Mark Evans (c01000010) · GK
-  { card = 0x1B789CE1, slot = 1, number = 2, rarity_step = 1 },                   # Nathan Swift (c01000020) · DF
-  { card = 0x505B8207, slot = 2, number = 3, rarity_step = 1 },                   # Gabriel Garcia (c04000030) · DF
-  { card = 0xC26F2623, slot = 3, number = 78, rarity_step = 1 },                  # Goldie Lemmon (c05020140) · DF
-  { card = 0x2B08403A, slot = 4, number = 14, rarity_step = 1 },                  # Jude Sharp (c01000300) · MF
-  { card = 0x9E23A289, slot = 5, number = 7, rarity_step = 1 },                   # Byron Love (c01001900) · MF
-  { card = 0xB3AF5BCC, slot = 6, number = 8, rarity_step = 1 },                   # Arion Sherwind (c04000080) · MF
-  { card = 0x6C8C68AF, slot = 7, number = 12, rarity_step = 1 },                  # Tezcat (c04003700) · FW
-  { card = 0xAAB46A8D, slot = 8, number = 9, rarity_step = 1 },                   # Riccardo Di Rigo (c04000090) · MF
-  { card = 0x288C9454, slot = 9, number = 10, rarity_step = 1 },                  # Axel Blaze (c01000100) · FW
-  { card = 0x7AB4BBF3, slot = 10, number = 11, rarity_step = 1 },                 # Victor Blade (c04000100) · FW
-  { card = 0xE84B364C, slot = 11, number = 20, rarity_step = 1 },                 # Canon Evans (c02024700) · FW
-  { card = 0x9ED17B1B, slot = 19, number = 0 },                                   # Seymour Hillman (c01002610) · coach
-  { card = 0x953CC209, slot = 16, number = 0 },                                   # Silvia Woods (c02024750) · manager
-]
-name.en = "Inazuma Best Eleven"
-name.es = "Inazuma Best Eleven"
-name.fr = "Inazuma Best Eleven"
-name.de = "Inazuma Best Eleven"
-name.it = "Inazuma Best Eleven"
-name.pt = "Inazuma Best Eleven"
-name.ja = "イナズマ・ベストイレブン"
-name.zh_hans = "闪电最佳十一人"
-name.zh_hant = "閃電最佳十一人"
-emblem = "VictoryRoadDeluxe.ct_ft_inazuma_best_eleven"
+name = { all = "Inazuma Best Eleven", ja = "イナズマ・ベストイレブン", zh_hans = "闪电最佳十一人", zh_hant = "閃電最佳十一人" }
+
+[[add.member]]  # Mark Evans (c01000010) · GK
+card = "c01000010"
+number = 1
+captain = true
+
+[[add.member]]  # Nathan Swift (c01000020) · DF
+card = "c01000020"
+number = 2
+
+[[add.member]]  # Gabriel Garcia (c04000030) · DF
+card = "c04000030"
+number = 3
+
+[[add.member]]  # Goldie Lemmon (c05020140) · DF
+card = "c05020140"
+number = 78
+
+[[add.member]]  # Jude Sharp (c01000300) · MF
+card = "c01000300"
+number = 14
+
+[[add.member]]  # Byron Love (c01001900) · MF
+card = "c01001900"
+number = 7
+
+[[add.member]]  # Arion Sherwind (c04000080) · MF
+card = "c04000080"
+number = 8
+
+[[add.member]]  # Tezcat (c04003700) · FW
+card = "c04003700"
+number = 12
+
+[[add.member]]  # Riccardo Di Rigo (c04000090) · MF
+card = "c04000090"
+number = 9
+
+[[add.member]]  # Axel Blaze (c01000100) · FW
+card = "c01000100"
+number = 10
+
+[[add.member]]  # Victor Blade (c04000100) · FW
+card = "c04000100"
+number = 11
+
+[[add.member]]  # Canon Evans (c02024700) · FW
+card = "c02024700"
+number = 20
+
+[[add.member]]  # Seymour Hillman (c01002610) · coach
+card = "c01002610"
+slot = 19
+number = 0
+
+[[add.member]]  # Silvia Woods (c02024750) · manager
+card = "c02024750"
+slot = 16
+number = 0

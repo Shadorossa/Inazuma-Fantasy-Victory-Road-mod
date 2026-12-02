@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031010"  # Udom Kaochuea
-moves = [
-  { move = 0x1C2DC89A, level = 1 },                         # Menace Elbow
-  { move = 0x58B5859E, level = 18 },                        # Whip Crack
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0xDBA0E5E3, level = 44 },                        # Gigant Wall
-]
+id = "udom_kaochuea"  # Udom Kaochuea
+
+[edit.moves]
+whk01220 = 1  # Menace Elbow
+whk00780 = 18  # Whip Crack
+whk00890 = 38  # Bridge to Nowhere
+whk00170 = 44  # Gigant Wall
 
 [[edit.cards]]
-id = 0x0AEEEC19  # GK/MF · wind
+id = "c06031010"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 193, technique = 182, pressure = 223, physical = 228, intelligence = 204, agility = 236, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cotovelo de aço[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]鋼の肘[C]\\nピッチ上の[CPASSIVE01]マッハタイガー[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁之肘[C]\\n场上每有1名[CPASSIVE01]凶猛之虎[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵之肘[C]\\n場上每有1名[CPASSIVE01]兇猛之虎[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031010"
+head = "_face/06_GO3/c06031010/c06031010.g4tx"
+hair = "#514C0C"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

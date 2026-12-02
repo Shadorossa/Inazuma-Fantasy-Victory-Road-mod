@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014250"  # Strata Pudden
-moves = [
-  { move = 0xA9E3374B, level = 16 },                        # Cyclone Sprint
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x6A66FA7E, level = 35 },                        # Killer Whale
-  { move = 0x3C843987, level = 59 },                        # Flurry Dash
-]
+id = "strata_pudden"  # Strata Pudden
+
+[edit.moves]
+whd00780 = 16  # Cyclone Sprint
+whd00900 = 20  # Mystic Mist
+whd00800 = 35  # Killer Whale
+who00020 = 59  # Flurry Dash
 
 [[edit.cards]]
-id = 0xB7874F08  # DF/MF · forest
+id = "c04014250"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Matilha de Floresta[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]林の群れ[C]\\n林属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]林之群[C]\\n所有林属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]林之群[C]\\n所有林屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014250"
+head = "_face/04_GO1/c04014250/c04014250.g4tx"
+hair = "#7EC69E"
+face = "#F1B67C"
+iris = "#358A4F"
+skin = "#F1B67C"

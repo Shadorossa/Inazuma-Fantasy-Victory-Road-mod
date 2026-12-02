@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004830"  # Gill O'Mend
-moves = [
-  { move = 0x4B142F09, level = 14 },                        # Teleport Shot
-  { move = 0x142DBE2A, level = 25 },                        # Foul Offence
-  { move = 0x5B6C28ED, level = 35 },                        # Invisible Fake
-  { move = 0x4BD584B7, level = 42 },                        # Power Charge
-]
+id = "gill_o_mend"  # Gill O'Mend
+
+[edit.moves]
+whs00220 = 14  # Teleport Shot
+who00210 = 25  # Foul Offence
+who00260 = 35  # Invisible Fake
+whd00630 = 42  # Power Charge
 
 [[edit.cards]]
-id = 0x83126B4F  # MF/DF · fire
+id = "c01004830"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 248, technique = 244, pressure = 188, physical = 173, intelligence = 215, agility = 184, freedom = 346 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha sutil[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]巧妙な小細工[C]\\nボール保持中、敵陣：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]细腻诡计[C]\\n持球时、在对方半场：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]細膩詭計[C]\\n持球時、在對方半場：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004830"
+head = "_face/01_IE1/c01004830/c01004830.g4tx"
+hair = "#605168"
+face = "#E6B16F"
+iris = "#000000"
+skin = "#E6B16F"

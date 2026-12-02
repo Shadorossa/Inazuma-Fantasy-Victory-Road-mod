@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025430"  # Ollie Tuckney
-moves = [
-  { move = 0x011AAF4B, level = 15 },                        # Gyro Head
-  { move = 0x2BF596BF, level = 26 },                        # Tsunami Boost
-  { move = 0xDCF43422, level = 33 },                        # Aurora Dribble
-  { move = 0xD9BB22A7, level = 58 },                        # Air Ride
-]
+id = "ollie_tuckney"  # Ollie Tuckney
+
+[edit.moves]
+whs00550 = 15  # Gyro Head
+whs00460 = 26  # Tsunami Boost
+who00290 = 33  # Aurora Dribble
+who00590 = 58  # Air Ride
 
 [[edit.cards]]
-id = 0x799CBCB3  # MF/FW · mountain
+id = "c02025430"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 274, technique = 297, pressure = 174, physical = 177, intelligence = 240, agility = 170, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração do intervalo[C]\\nTécnica [CPASSIVE0
 description.ja = "[CPASSIVE01]ハーフタイムの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中场的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中場的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025430"
+head = "_face/02_IE2/c02025430/c02025430.g4tx"
+hair = "#A6928C"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

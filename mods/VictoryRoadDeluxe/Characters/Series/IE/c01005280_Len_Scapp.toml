@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005280"  # Len Scapp
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xBFCC20E7, level = 8 },                         # Wood Chopper
-  { move = 0xA7157B91, level = 19 },                        # Power Shield
-  { move = 0xEBD03938, level = 33 },                        # Utter Gutsiness Catch
-]
+id = "len_scapp"  # Len Scapp
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00130 = 8  # Wood Chopper
+whk00020 = 19  # Power Shield
+whk00250 = 33  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0xD5CD5037  # GK/MF · mountain
+id = "c01005280"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça desperta[C]\\nCom um colega da sua própr
 description.ja = "[CPASSIVE01]冴えた鎧[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]机敏铠甲[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]機敏鎧甲[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005280"
+head = "_face/01_IE1/c01005280/c01005280.g4tx"
+hair = "#947D4B"
+face = "#E9AE6F"
+iris = "#000000"
+skin = "#E9AE6F"

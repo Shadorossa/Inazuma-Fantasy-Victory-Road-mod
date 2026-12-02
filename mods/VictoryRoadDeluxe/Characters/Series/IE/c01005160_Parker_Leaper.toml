@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005160"  # Parker Leaper
-moves = [
-  { move = 0x94E17324, level = 9 },                         # Tornado Catch
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0x5C38F92C, level = 33 },                        # Mistral
-  { move = 0xF08DB620, level = 33 },                        # Whirlwind
-]
+id = "parker_leaper"  # Parker Leaper
+
+[edit.moves]
+whk00100 = 9  # Tornado Catch
+whk00090 = 10  # Pressure Punch
+whk00180 = 33  # Mistral
+whk00140 = 33  # Whirlwind
 
 [[edit.cards]]
-id = 0x4908C3E0  # GK/DF · wind
+id = "c01005160"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Couraça firme[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]堅固な鎧[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]稳固铠甲[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]穩固鎧甲[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005160"
+head = "_face/01_IE1/c01005160/c01005160.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000002"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009190"  # Finn Carper
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xC2BBD4A2, level = 16 },                        # Wild Claw
-  { move = 0xC379BE95, level = 34 },                        # Counter Strike
-  { move = 0x96A7CD7D, level = 42 },                        # Tsunami Wall
-]
+id = "finn_carper"  # Finn Carper
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00160 = 16  # Wild Claw
+whk00060 = 34  # Counter Strike
+whk00200 = 42  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x84466097  # GK/DF · mountain
+id = "c01009190"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 196, technique = 171, pressure = 213, physical = 225, intelligence = 189, agility = 225, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rocha vigilante da montanha[C]\\nQuando um colega 
 description.ja = "[CPASSIVE01]山の警戒の岩[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之警戒岩石[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之警戒岩石[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009190"
+head = "_face/01_IE1/c01009190/c01009190.g4tx"
+hair = "#645633"
+face = "#E7B06F"
+iris = "#938599"
+skin = "#E7B06F"

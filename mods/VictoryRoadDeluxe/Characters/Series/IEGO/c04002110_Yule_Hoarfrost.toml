@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002110"  # Yule Hoarfrost
-moves = [
-  { move = 0x19C3F43D, level = 1 },                         # Eternal Blizzard
-  { move = 0x039DBAAC, level = 22 },                        # Land of Ice
-  { move = 0x3297683F, level = 60 },                        # Warp Step
-  { move = 0x7E2BE557, level = 62 },                        # Legendary Wolf
-]
+id = "yule_hoarfrost"  # Yule Hoarfrost
+
+[edit.moves]
+whs00440 = 1  # Eternal Blizzard
+whd00240 = 22  # Land of Ice
+who00820 = 60  # Warp Step
+whs00600 = 62  # Legendary Wolf
 
 [[edit.cards]]
-id = 0xC9A64239  # FW/DF · forest
+id = "c04002110"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Primeira geada[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]初霜[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]初霜[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]初霜[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002110"
+head = "_face/04_GO1/c04002110/c04002110.g4tx"
+hair = "#A5C3C3"
+face = "#FFE1B2"
+iris = "#4E423E"
+skin = "#FFE1B2"

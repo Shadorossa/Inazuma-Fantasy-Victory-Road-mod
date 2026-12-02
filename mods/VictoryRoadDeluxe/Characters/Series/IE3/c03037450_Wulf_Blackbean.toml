@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037450"  # Wulf Blackbean
-moves = [
-  { move = 0xB13A6C3D, level = 12 },                        # Zigzag Flame
-  { move = 0x2EBA803A, level = 12 },                        # Dirt Ball
-  { move = 0x3C843987, level = 17 },                        # Flurry Dash
-  { move = 0x5E233E68, level = 50 },                        # Super Elastico
-]
+id = "wulf_blackbean"  # Wulf Blackbean
+
+[edit.moves]
+whd00690 = 12  # Zigzag Flame
+whs00360 = 12  # Dirt Ball
+who00020 = 17  # Flurry Dash
+who00560 = 50  # Super Elastico
 
 [[edit.cards]]
-id = 0x1ED8F1BA  # DF/MF · wind
+id = "c03037450"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 204, technique = 208, pressure = 248, physical = 194, intelligence = 296, agility = 212, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pés leves do vento[C]\\nAgilidade [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]風の軽やかな足[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之轻盈步伐[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之輕盈步伐[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037450"
+head = "_face/03_IE3/c03037450/c03037450.g4tx"
+hair = "#475657"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

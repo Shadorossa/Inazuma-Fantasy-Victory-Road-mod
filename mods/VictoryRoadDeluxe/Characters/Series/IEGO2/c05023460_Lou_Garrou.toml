@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023460"  # Lou Garrou
-moves = [
-  { move = 0x44BCDB47, level = 7 },                         # Pyroclastic
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0x7DD6FEF8, level = 30 },                        # Athena's Anthem
-  { move = 0xC324C788, level = 50 },                        # Blast Mine
-]
+id = "lou_garrou"  # Lou Garrou
+
+[edit.moves]
+who00770 = 7  # Pyroclastic
+whd00830 = 20  # Pincer Pinch
+who00850 = 30  # Athena's Anthem
+who00780 = 50  # Blast Mine
 
 [[edit.cards]]
-id = 0xE42729A4  # MF/DF · mountain
+id = "c05023460"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 198, technique = 323, pressure = 243, physical = 230, intelligence = 224, agility = 169, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mina de presas[C]\\nPor cada adversário «Fera» 
 description.ja = "[CPASSIVE01]牙の地雷[C]\\nピッチ上の「野獣」の相手1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]獠牙地雷[C]\\n场上每有1名「野兽」的对手：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獠牙地雷[C]\\n場上每有1名「野獸」的對手：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023460"
+head = "_face/05_GO2/c05023460/c05023460.g4tx"
+hair = "#B7BBBE"
+face = "#F7C799"
+iris = "#84A7C5"
+skin = "#F7C799"

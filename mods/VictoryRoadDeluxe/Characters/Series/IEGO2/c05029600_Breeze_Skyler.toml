@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029600"  # Breeze Skyler
-moves = [
-  { move = 0xC7F4C227, level = 31 },                        # Shot Trap
-  { move = 0x8B31808E, level = 33 },                        # Wormhole
-  { move = 0x1DEFA2AD, level = 50 },                        # «We Have Liftoff!»
-  { move = 0xFF5C8DAF, level = 53 },                        # Shot Stopper
-]
+id = "breeze_skyler"  # Breeze Skyler
+
+[edit.moves]
+whk00660 = 31  # Shot Trap
+whk00410 = 33  # Wormhole
+whk01320 = 50  # «We Have Liftoff!»
+whk00840 = 53  # Shot Stopper
 
 [[edit.cards]]
-id = 0xDE44BA28  # GK/DF · forest
+id = "c05029600"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 215, technique = 147, pressure = 207, physical = 258, intelligence = 216, agility = 261, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ambiente hostil da mata[C]\\nPor cada colega «Mur
 description.ja = "[CPASSIVE01]茂みの敵地の空気[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]密林敌意氛围[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]密林敵意氛圍[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029600"
+head = "_face/05_GO2/c05029600/c05029600.g4tx"
+hair = "#E6E0D0"
+face = "#FECA88"
+iris = "#A7C5DD"
+skin = "#FFCA88"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003380"  # Carl Sacks
-moves = [
-  { move = 0x3EC287DE, level = 2 },                         # Bubble Gum
-  { move = 0x3069B219, level = 16 },                        # Super Sumo Stomp
-  { move = 0x5506B694, level = 33 },                        # Utter Gutsiness Club
-  { move = 0x2F78EA0D, level = 45 },                        # Triangle Z
-]
+id = "carl_sacks"  # Carl Sacks
+
+[edit.moves]
+who00320 = 2  # Bubble Gum
+whd00360 = 16  # Super Sumo Stomp
+whs00630 = 33  # Utter Gutsiness Club
+whs00260 = 45  # Triangle Z
 
 [[edit.cards]]
-id = 0xF16465DC  # FW/MF · mountain
+id = "c01003380"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 244, technique = 219, pressure = 204, physical = 174, intelligence = 204, agility = 196, freedom = 282 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chute fulminante[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]電光のシュート[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]迅雷射门[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]迅雷射門[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003380"
+head = "_face/01_IE1/c01003380/c01003380.g4tx"
+hair = "#B69C9B"
+face = "#E7AD6E"
+iris = "#000000"
+skin = "#E7AD6E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500390"  # Annie Glenvale
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "annie_glenvale"  # Annie Glenvale
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who00790 = 20  # Criss-Cross
+who00520 = 38  # The Ikaros
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0x66AD6A5E  # MF/DF · fire
+id = "c11500390"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Controle Compartilhado[C]\\nControlo [CPASSIVE01]+
 description.ja = "[CPASSIVE01]分かち合う制御[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500390"
+head = "_face/11_VICTORY/c11500390/c11500390.g4tx"
+hair = "#213145"
+face = "#BD8A6B"
+iris = "#467C87"
+skin = "#BD8A6B"

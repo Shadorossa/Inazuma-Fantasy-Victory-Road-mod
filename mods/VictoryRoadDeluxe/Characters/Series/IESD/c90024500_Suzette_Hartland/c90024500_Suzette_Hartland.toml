@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Sue Hartland (Suzette Hartland, 浦部 リカ, c02024500) in the pastry-chef look of her SD figure 490188400, as a card
@@ -15,46 +15,42 @@ language = "en"
 # * face icon: Face/c90024500_l.g4tx, her retail icon with the chef hat drawn on it.
 [[add]]
 id = "sue_hartland_chef"  # Sue Hartland (chef)
-base = "c02024500"  # template: Sue Hartland
+template = "c02024500"  # template: Sue Hartland
 order = 122
+team = 0
 
 [add.base_row]
-id = 0xCAEBE652  # crc32("c90024500")
-name = "c90024500"
-team_1 = 0
 team_2 = 0
-team_3 = 0xDA6593C5  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
+team_3 = "sd_belong_team"  # crc32("sd_belong_team"): the bank and album «Inazuma Eleven SD» tab
 
 [add.new_model]
-id = 0x2639D069  # crc32("c90024500_model")
-from = 0xDB1C8A11  # Sue's model (body c000101)
+from = "c02024500"  # Sue's model (body c000101)
 order = 122
 [add.new_model.cells]
 head_mesh_path = "_face/91_VRD/c90024500/c90024500.g4md"  # her head with the beret / hat (Characters/Series/IESD/c90024500_Suzette_Hartland/Model)
-clothes = 0xDFFDC3B7  # crc32("victoryroaddeluxe_ucafe_chef_sue"): the chef outfit
-shoes = 0x273F8801  # crc32("victoryroaddeluxe_scafe_chef_sue"): its brown shoes
+clothes = "victoryroaddeluxe_ucafe_chef_sue"  # crc32("victoryroaddeluxe_ucafe_chef_sue"): the chef outfit
+shoes = "victoryroaddeluxe_scafe_chef_sue"  # crc32("victoryroaddeluxe_scafe_chef_sue"): its brown shoes
 
 [[add.cards]]
-id = 0x6E546A02  # crc32("c90024500_card")
-from = 0x5A098D99  # Sue's first card
+from = "c02024500_2"  # Sue's first card
 order = 122
 title = 0  # no title: an «Inazuma Eleven SD» player wears none (the template card's title is not copied)
 element = "forest"
 position = "fw"
 sub_position = "mf"
-moves = [
-    { move = 0x4C1D87D5, level = 1 },                     # Bed of Roses
-    { move = 0x54C4DCA3, level = 1 },                     # Butterfly Trance
-    { move = 0x27D9B69F, level = 31 },                    # Prima Donna
-    { move = 0xC5EF0563, level = 45 },                    # Three-Legged Rush
-  ]
+
+[add.cards.moves]
+whs00620 = 1  # Bed of Roses
+whs00730 = 1  # Butterfly Trance
+who00330 = 31  # Prima Donna
+who00280 = 45  # Three-Legged Rush
 
 # Sue Hartland (chef): Sue's own VRD stats and passive Flower Gala (the same person, as the Chronicle copies)
 [[edit]]
 id = "VictoryRoadDeluxe.sue_hartland_chef"
 
 [[edit.cards]]
-id = 0x6E546A02
+id = "c90024500_card"
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 250, technique = 220, pressure = 185, physical = 169, intelligence = 205, agility = 178, freedom = 301 }  # copy of Sue's (c02024500, Characters/Roster/inazuma_eleven_2.toml)

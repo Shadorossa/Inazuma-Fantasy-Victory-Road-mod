@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030690"  # Amanda Ray
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0x2C3D95DD, level = 34 },                        # Sleeping Dust
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-  { move = 0x19BA3BFC, level = 51 },                        # Dance on Air
-]
+id = "amanda_ray"  # Amanda Ray
+
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+whd00470 = 34  # Sleeping Dust
+who00850 = 38  # Athena's Anthem
+who00810 = 51  # Dance on Air
 
 [[edit.cards]]
-id = 0x7E067DC6  # MF/DF · forest
+id = "c06030690"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Voz de comando[C]\\nInteligência [CPASSIVE01]+3%[
 description.ja = "[CPASSIVE01]号令の声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]号令之声[C]\\n全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]號令之聲[C]\\n全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030690"
+head = "_face/06_GO3/c06030690/c06030690.g4tx"
+hair = "#B5C982"
+face = "#F0CFB0"
+iris = "#945477"
+skin = "#EFCFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11600030"  # Zanark Avalonic
-moves = [
-  { move = 0x21127474, level = 13 },                        # Ultra Moon
-  { move = 0xB7474004, level = 20 },                        # Dough Ray Me
-  { move = 0x1876DB66, level = 30 },                        # Disaster Strike
-  { move = 0xD0A1DBC3, level = 30 },                        # Bungee Ball Burst
-]
+
+[edit.moves]
+who00630 = 13  # Ultra Moon
+whs02240 = 20  # Dough Ray Me
+whs02080 = 30  # Disaster Strike
+who00990 = 30  # Bungee Ball Burst
 
 [[edit.cards]]
-id = 0x18904E23  # FW/MF · mountain
+id = "c11600030"  # FW/MF · mountain
 growth = "normal"
 stats = { kick = 338, control = 273, technique = 244, pressure = 135, physical = 230, intelligence = 197, agility = 174, freedom = 297 }
 cells = { rogue_rarity = 5 }
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Rei dos Marginalizados[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]はぐれ者たちの王[C]\\nピッチ上の[CPASSIVE01]ザナーク・ストレンジャーズ[C]の味方1人につき：\\nキック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]被遗弃者之王[C]\\n场上每有1名[CPASSIVE01]扎纳克异域[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]被遺棄者之王[C]\\n場上每有1名[CPASSIVE01]扎納克異域[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600030"
+head = "_face/11_VICTORY/c11600030/c11600030.g4tx"
+hair = "#0A414E"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77454"

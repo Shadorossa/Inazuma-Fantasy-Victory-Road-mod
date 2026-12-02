@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024050"  # Terracotta Warrior 5
-moves = [
-  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x737DCB3F, level = 48 },                        # Pancake Defence
-]
+id = "terracotta_warrior_5"  # Terracotta Warrior 5
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+whd00850 = 30  # Jumbo Sandwich
+whd00670 = 30  # Stone Prison
+whd00810 = 48  # Pancake Defence
 
 [[edit.cards]]
-id = 0x55D4EA02  # MF/GK · mountain
+id = "c05024050"  # MF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 242, technique = 219, pressure = 209, physical = 231, intelligence = 224, agility = 228, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passo da legião[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]軍団の行進[C]\\nピッチ上の[CPASSIVE01]からくり兵馬俑[C]の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]军团步伐[C]\\n场上每有1名[CPASSIVE01]傀儡机关兵马俑[C]的队友：技术[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]軍團步伐[C]\\n場上每有1名[CPASSIVE01]傀儡機關兵馬俑[C]的隊友：技術[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024050"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

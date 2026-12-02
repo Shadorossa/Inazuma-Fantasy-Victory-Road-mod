@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038800"  # Sunil Rahman
-moves = [
-  { move = 0xB01D1B68, level = 9 },                         # Power Spike
-  { move = 0x7BC5D9F0, level = 29 },                        # Rotary Sander
-  { move = 0xA7157B91, level = 47 },                        # Power Shield
-  { move = 0xF2CB0879, level = 72 },                        # Mugen the Hand
-]
+id = "sunil_rahman"  # Sunil Rahman
+
+[edit.moves]
+whk00830 = 9  # Power Spike
+whk01060 = 29  # Rotary Sander
+whk00020 = 47  # Power Shield
+whk00240 = 72  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x32D6ECCD  # GK/MF · fire
+id = "c03038800"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 204, technique = 181, pressure = 204, physical = 213, intelligence = 196, agility = 258, freedom = 339 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Couraça do ardor[C]\\nCom um colega «Capitão» 
 description.ja = "[CPASSIVE01]灼熱の鎧[C]\\n「キャプテン」の味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]灼热之铠甲[C]\\n场上有「队长」的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]灼熱之鎧甲[C]\\n場上有「隊長」的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038800"
+head = "_face/03_IE3/c03038800/c03038800.g4tx"
+hair = "#465455"
+face = "#C9966B"
+iris = "#C85A03"
+skin = "#C9966B"

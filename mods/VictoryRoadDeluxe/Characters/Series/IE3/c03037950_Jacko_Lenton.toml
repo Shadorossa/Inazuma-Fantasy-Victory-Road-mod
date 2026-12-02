@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037950"  # Jacko Lenton
-moves = [
-  { move = 0x4031A7F5, level = 9 },                         # Mole Fake
-  { move = 0x520F1E48, level = 14 },                        # Psycho Shot
-  { move = 0x2EBA803A, level = 40 },                        # Dirt Ball
-  { move = 0x06D2AC29, level = 55 },                        # Diabolical Cut
-]
+id = "jacko_lenton"  # Jacko Lenton
+
+[edit.moves]
+who00170 = 9  # Mole Fake
+whs00230 = 14  # Psycho Shot
+whs00360 = 40  # Dirt Ball
+whd00540 = 55  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x160062E9  # FW/MF · fire
+id = "c03037950"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Rajada da brasa[C]\\nAo rematar à baliza: técnic
 description.ja = "[CPASSIVE01]熾火のラッシュ[C]\\nシュート時：テクニック[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]余烬之爆发[C]\\n射门时：技术[CPASSIVE01]+3%[C]（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]餘燼之爆發[C]\\n射門時：技術[CPASSIVE01]+3%[C]（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037950"
+head = "_face/03_IE3/c03037950/c03037950.g4tx"
+hair = "#D18700"
+face = "#3C311F"
+iris = ""
+skin = "#AC8C75"

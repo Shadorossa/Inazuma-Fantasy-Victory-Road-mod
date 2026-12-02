@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014910"  # Francie Holly
-moves = [
-  { move = 0x5DA7EA06, level = 5 },                         # Boomerang Bluff
-  { move = 0xAAD10DF7, level = 18 },                        # Mermaid Smash
-  { move = 0x14D1ED15, level = 31 },                        # Jumping Jack
-  { move = 0x6DD736DD, level = 44 },                        # Ribbon Shower
-]
+id = "francie_holly"  # Francie Holly
+
+[edit.moves]
+who00760 = 5  # Boomerang Bluff
+whs02450 = 18  # Mermaid Smash
+whs01490 = 31  # Jumping Jack
+who00440 = 44  # Ribbon Shower
 
 [[edit.cards]]
-id = 0xDFBE65ED  # MF/FW · wind
+id = "c04014910"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014910"
+head = "_face/04_GO1/c04014910/c04014910.g4tx"
+hair = "#744F82"
+face = "#F8C89A"
+iris = "#586E48"
+skin = "#F8C89A"

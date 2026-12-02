@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020010"  # Biggsy
-moves = [
-  { move = 0x2D9F7E76, level = 2 },                         # Breath Taker
-  { move = 0xB01D1B68, level = 12 },                        # Power Spike
-  { move = 0xE4849E49, level = 15 },                        # Wild Dunk
-  { move = 0x62DEE8B1, level = 42 },                        # Jumping Whack
-]
+id = "biggsy"  # Biggsy
+
+[edit.moves]
+whk01000 = 2  # Breath Taker
+whk00830 = 12  # Power Spike
+whk01180 = 15  # Wild Dunk
+whk01070 = 42  # Jumping Whack
 
 [[edit.cards]]
-id = 0xBEDAB851  # GK/MF · forest
+id = "c05020010"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 265, control = 184, technique = 173, pressure = 244, physical = 271, intelligence = 207, agility = 251, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Gigante bonzinho[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]気のいい巨人[C]\\nピッチ上の[CPASSIVE01]テンマーズ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]温柔巨人[C]\\n场上每有1名[CPASSIVE01]天马队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]溫柔巨人[C]\\n場上每有1名[CPASSIVE01]天馬隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020010"
+head = "_face/05_GO2/c05020010/c05020010.g4tx"
+hair = "#7DC784"
+face = "#FFE1B1"
+iris = "#08C0A8"
+skin = "#FFE1B1"

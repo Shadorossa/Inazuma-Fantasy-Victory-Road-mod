@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006070"  # Saul Dowd
-moves = [
-  { move = 0x55C71D2A, level = 14 },                        # About Face
-  { move = 0x6B1CF436, level = 24 },                        # Bewildered
-  { move = 0xC5EF0563, level = 41 },                        # Three-Legged Rush
-  { move = 0x65B7C1F1, level = 50 },                        # Sumo Stomp
-]
+id = "saul_dowd"  # Saul Dowd
+
+[edit.moves]
+whd00220 = 14  # About Face
+who00140 = 24  # Bewildered
+who00280 = 41  # Three-Legged Rush
+whd00100 = 50  # Sumo Stomp
 
 [[edit.cards]]
-id = 0x43643778  # DF/MF · mountain
+id = "c01006070"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 204, technique = 200, pressure = 205, physical = 212, intelligence = 251, agility = 181, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho seguro[C]\\nSe estiver a ganhar:\\npoder de 
 description.ja = "[CPASSIVE01]確かな封鎖[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固封锁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固封鎖[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006070"
+head = "_face/01_IE1/c01006070/c01006070.g4tx"
+hair = "#779349"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004910"  # Haden Seek
-moves = [
-  { move = 0x1ECA5CE1, level = 20 },                        # Wrath Shot
-  { move = 0x259F08C6, level = 25 },                        # Whirlwind Twister
-  { move = 0xB4757AB8, level = 42 },                        # Divine Stamp
-  { move = 0x1A472053, level = 56 },                        # Double Wrath Shot
-]
+id = "haden_seek"  # Haden Seek
+
+[edit.moves]
+whs00040 = 20  # Wrath Shot
+who00030 = 25  # Whirlwind Twister
+whd00190 = 42  # Divine Stamp
+whs00640 = 56  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0xB0E663FA  # FW/MF · fire
+id = "c01004910"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 147, control = 252, technique = 223, pressure = 189, physical = 208, intelligence = 194, agility = 193, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Véu voraz[C]\\nPor cada colega de [CPASSIVE01]Sem
 description.ja = "[CPASSIVE01]貪欲なベール[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]贪婪面纱[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]貪婪面紗[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004910"
+head = "_face/01_IE1/c01004910/c01004910.g4tx"
+hair = "#5F8A81"
+face = "#A68866"
+iris = "#000000"
+skin = "#A68866"

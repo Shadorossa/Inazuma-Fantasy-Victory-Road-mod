@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029820"  # Goldus Janque
 moves = [
-  { move = 0xE647BCEE, level = 1 },                         # God Hand V
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xD471DE6C, level = 42 },                        # Snakebite
-  { move = 0x07704782, level = 52 },                        # Rejection
+  { move = "whk00850", level = 1 },                         # God Hand V
+  { move = "whk01100", level = 30 },                        # Song of the Three Kingdoms
+  { move = "whk00870", level = 42 },                        # Snakebite
+  { move = "whk01130", level = 52 },                        # Rejection
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xBB1BF024, level = 43 },                        # wkk00510
+  { move = "wkk00510", level = 43 },                        # wkk00510
 ]
 
 [[edit.cards]]
-id = 0xE6ECF5A0  # GK/DF · mountain
+id = "c05029820"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Urso de passo lento[C]\\nTempo de recarga [CPASSIV
 description.ja = "[CPASSIVE01]のっそり熊[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]慢步之熊[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]慢步之熊[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029820"
+head = "_face/05_GO2/c05029820/c05029820.g4tx"
+hair = "#AE7710"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

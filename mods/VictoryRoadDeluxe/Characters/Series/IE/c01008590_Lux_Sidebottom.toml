@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008590"  # Lux Sidebottom
-moves = [
-  { move = 0xBE0E4AD0, level = 10 },                        # Fireball Knuckle
-  { move = 0x94E17324, level = 13 },                        # Tornado Catch
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0x5E7E4775, level = 46 },                        # Table-Turner
-]
+id = "lux_sidebottom"  # Lux Sidebottom
+
+[edit.moves]
+whk00030 = 10  # Fireball Knuckle
+whk00100 = 13  # Tornado Catch
+whk00210 = 30  # Blazing Knuckle
+whk00280 = 46  # Table-Turner
 
 [[edit.cards]]
-id = 0x3BF3AF2E  # GK/DF · fire
+id = "c01008590"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira atenta de fogo[C]\\nQuando um colega ga
 description.ja = "[CPASSIVE01]炎の油断なき塹壕[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火之警觉战壕[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火之警覺戰壕[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008590"
+head = "_face/01_IE1/c01008590/c01008590.g4tx"
+hair = "#607767"
+face = "#E7B06F"
+iris = "#000002"
+skin = "#E7B06F"

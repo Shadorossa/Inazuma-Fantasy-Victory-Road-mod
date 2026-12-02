@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032540"  # Jean Gutain
-moves = [
-  { move = 0x4D1E465C, level = 1 },                         # Fake Bomber
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x06D2AC29, level = 48 },                        # Diabolical Cut
-]
+id = "jean_gutain"  # Jean Gutain
+
+[edit.moves]
+whd00330 = 1  # Fake Bomber
+who00040 = 1  # Illusory Ball
+who00480 = 38  # Field of Force
+whd00540 = 48  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x31DF5AFE  # DF/MF · forest
+id = "c03032540"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 220, technique = 234, pressure = 240, physical = 163, intelligence = 311, agility = 184, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bomba de fumaça[C]\\nCom um colega «Ilusionista�
 description.ja = "[CPASSIVE01]煙幕弾[C]\\n「トリックスター」の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]烟雾弹[C]\\n场上有「幻术师」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]煙霧彈[C]\\n場上有「幻術師」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032540"
+head = "_face/03_IE3/c03032540/c03032540.g4tx"
+hair = "#986CA1"
+face = "#F7E5CB"
+iris = "#59493F"
+skin = "#F6E5CB"

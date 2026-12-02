@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033640"  # Oni Triumvir
-moves = [
-  { move = 0x0A3F27B7, level = 1 },                         # Foul Offence 3
-  { move = 0x6633159F, level = 4 },                         # Gravitation
-  { move = 0xC513565C, level = 54 },                        # Doom Spear
-  { move = 0x4BD584B7, level = 60 },                        # Power Charge
-]
+id = "oni_triumvir"  # Oni Triumvir
 VRFW.MoveGrades = [
   { Move = 0x6633159F, Grade = 1 },                         # Gravitation
 ]
 
+[edit.moves]
+who00600 = 1  # Foul Offence 3
+whd00300 = 4  # Gravitation
+whs01400 = 54  # Doom Spear
+whd00630 = 60  # Power Charge
+
 [[edit.cards]]
-id = 0x8B2583C2  # MF/DF · forest
+id = "c03033640"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Máscara de oni[C]\\nRemate [CPASSIVE01]+8%[C] par
 description.ja = "[CPASSIVE01]鬼の仮面[C]\\n[CPASSIVE01]王牙学園[C]の味方全員のキック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]鬼面具[C]\\n所有[CPASSIVE01]王牙[C]的队友的踢力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鬼面具[C]\\n所有[CPASSIVE01]王牙[C]的隊友的踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033640"
+head = "_face/03_IE3/c03033640/c03033640.g4tx"
+hair = "#7C7691"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

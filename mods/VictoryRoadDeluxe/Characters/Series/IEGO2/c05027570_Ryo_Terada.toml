@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027570"  # Ryo Terada
-moves = [
-  { move = 0xC13F00CC, level = 10 },                        # Flower Power
-  { move = 0x822B79EA, level = 13 },                        # Somersault Stamp
-  { move = 0x9B3048AB, level = 38 },                        # Shadow Catch
-  { move = 0x4AF2F3E2, level = 64 },                        # Bridge to Nowhere
-]
+id = "ryo_terada"  # Ryo Terada
+
+[edit.moves]
+whk00360 = 10  # Flower Power
+whk00810 = 13  # Somersault Stamp
+whk00800 = 38  # Shadow Catch
+whk00890 = 64  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x739CE585  # GK/MF · wind
+id = "c05027570"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 209, technique = 185, pressure = 242, physical = 207, intelligence = 242, agility = 273, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Terreno conhecido do vento[C]\\nNo seu meio-campo:
 description.ja = "[CPASSIVE01]風の勝手知ったる地[C]\\n自陣：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]风之熟悉地盘[C]\\n在己方半场：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]風之熟悉地盤[C]\\n在己方半場：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027570"
+head = "_face/05_GO2/c05027570/c05027570.g4tx"
+hair = "#D3EDEE"
+face = "#F6E5CB"
+iris = "#5B8392"
+skin = "#F6E5CB"

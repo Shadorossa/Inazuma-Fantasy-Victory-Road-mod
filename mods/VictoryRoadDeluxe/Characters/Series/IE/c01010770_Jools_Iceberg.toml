@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010770"  # Jools Iceberg
-moves = [
-  { move = 0x53CD747F, level = 9 },                         # Tarzan Kick
-  { move = 0x79224D8B, level = 28 },                        # Freeze Shot
-  { move = 0xC66BD10D, level = 36 },                        # Zigzag Spark
-  { move = 0x5E5AF1A9, level = 67 },                        # Northern Impact
-]
+id = "jools_iceberg"  # Jools Iceberg
+
+[edit.moves]
+whs00330 = 9  # Tarzan Kick
+whs00200 = 28  # Freeze Shot
+who00080 = 36  # Zigzag Spark
+whs00930 = 67  # Northern Impact
 
 [[edit.cards]]
-id = 0x5E205791  # FW/MF · fire
+id = "c01010770"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 289, technique = 277, pressure = 162, physical = 170, intelligence = 207, agility = 157, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fôlego firme[C]\\nSe estiver a perder:\\ntécnica
 description.ja = "[CPASSIVE01]揺るぎない息吹[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]坚定气息[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]堅定氣息[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010770"
+head = "_face/01_IE1/c01010770/c01010770.g4tx"
+hair = "#AB946A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006200"  # Bamber Shoot
-moves = [
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x627FC293, level = 13 },                        # Meteor Attack
-  { move = 0x3EC287DE, level = 26 },                        # Bubble Gum
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-]
+id = "bamber_shoot"  # Bamber Shoot
+
+[edit.moves]
+whs00070 = 12  # Grenade Shot
+whs00110 = 13  # Meteor Attack
+who00320 = 26  # Bubble Gum
+whs00270 = 30  # Utter Gutsiness Bat
 
 [[edit.cards]]
-id = 0x0FA175D1  # FW/MF · mountain
+id = "c01006200"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 288, technique = 275, pressure = 149, physical = 194, intelligence = 198, agility = 173, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Engano feroz[C]\\nPor cada colega «Ilusionista» 
 description.ja = "[CPASSIVE01]獰猛な欺き[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]凶猛欺骗[C]\\n场上每有1名「幻术师」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]兇猛欺騙[C]\\n場上每有1名「幻術師」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006200"
+head = "_face/01_IE1/c01006200/c01006200.g4tx"
+hair = "#A74B18"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

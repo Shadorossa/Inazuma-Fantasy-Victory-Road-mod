@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036480"  # Mikala Datasby
-moves = [
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0xB8A509A7, level = 34 },                        # Asterocks
-  { move = 0x025FD09B, level = 38 },                        # Volcano Cut
-  { move = 0x0E8FA384, level = 51 },                        # Warsaw
-]
+id = "mikala_datasby"  # Mikala Datasby
+
+[edit.moves]
+whd00610 = 20  # Racing Flame
+whd01040 = 34  # Asterocks
+whd00340 = 38  # Volcano Cut
+whd01290 = 51  # Warsaw
 
 [[edit.cards]]
-id = 0x41F2C735  # DF/MF · fire
+id = "c06036480"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の城壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之城墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之城牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036480"
+head = "_face/06_GO3/c06036480/c06036480.g4tx"
+hair = "#822F37"
+face = "#B7DCE5"
+iris = "#0BA1B9"
+skin = "#B7DCE5"

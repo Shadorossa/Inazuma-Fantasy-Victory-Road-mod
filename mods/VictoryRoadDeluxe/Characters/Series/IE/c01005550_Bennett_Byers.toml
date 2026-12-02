@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005550"  # Bennett Byers
-moves = [
-  { move = 0xD824318D, level = 5 },                         # Swan Dive
-  { move = 0x5C38F92C, level = 15 },                        # Mistral
-  { move = 0xF08DB620, level = 25 },                        # Whirlwind
-  { move = 0x922AB1CF, level = 55 },                        # Safety First
-]
+id = "bennett_byers"  # Bennett Byers
+
+[edit.moves]
+whk00370 = 5  # Swan Dive
+whk00180 = 15  # Mistral
+whk00140 = 25  # Whirlwind
+whk00400 = 55  # Safety First
 
 [[edit.cards]]
-id = 0x652C38FF  # GK/MF · wind
+id = "c01005550"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cortina unida[C]\\nPoder de [CPASSIVE01]bloqueio d
 description.ja = "[CPASSIVE01]結束の幕[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团结帷幕[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團結帷幕[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005550"
+head = "_face/01_IE1/c01005550/c01005550.g4tx"
+hair = "#628B69"
+face = "#ECB574"
+iris = "#B28B46"
+skin = "#E7AF6F"

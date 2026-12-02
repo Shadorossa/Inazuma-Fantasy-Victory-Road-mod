@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004390"  # Handel Turnon
-moves = [
-  { move = 0x8DFA4265, level = 15 },                        # Toughness Block
-  { move = 0xE9968761, level = 16 },                        # Rocket Kobushi
-  { move = 0xDA628FD4, level = 27 },                        # Sliding Goal
-  { move = 0xEA12530F, level = 70 },                        # Double Rocket
-]
+id = "handel_turnon"  # Handel Turnon
+
+[edit.moves]
+whk00110 = 15  # Toughness Block
+whk00150 = 16  # Rocket Kobushi
+whk00070 = 27  # Sliding Goal
+whk00350 = 70  # Double Rocket
 
 [[edit.cards]]
-id = 0x75A86C24  # GK/MF · fire
+id = "c01004390"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fortaleza desperta[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]冴えた要害[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n獲得テンション[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]机敏要塞[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：获得的气势[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]機敏要塞[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：獲得的氣勢[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004390"
+head = "_face/01_IE1/c01004390/c01004390.g4tx"
+hair = "#6A5D71"
+face = "#FFDFAE"
+iris = "#000000"
+skin = "#FFDFAE"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024640"  # Ken Mayfield
-moves = [
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-  { move = 0x4031A7F5, level = 29 },                        # Mole Fake
-  { move = 0x4CDC2C6B, level = 47 },                        # Shooting Star
-  { move = 0x427719AC, level = 58 },                        # Gale Dash
-]
+id = "ken_mayfield"  # Ken Mayfield
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+who00170 = 29  # Mole Fake
+whd00230 = 47  # Shooting Star
+who00270 = 58  # Gale Dash
 
 [[edit.cards]]
-id = 0x8DE5997F  # DF/FW · forest
+id = "c02024640"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bloqueio verde[C]\\nPor cada colega de Floresta em
 description.ja = "[CPASSIVE01]緑のブロック[C]\\nピッチ上の林属性の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]绿色拦截[C]\\n场上每有1名林属性的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]綠色攔截[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024640"
+head = "_face/02_IE2/c02024640/c02024640.g4tx"
+hair = "#32445A"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"

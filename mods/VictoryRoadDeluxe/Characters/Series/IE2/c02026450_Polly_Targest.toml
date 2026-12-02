@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026450"  # Polly Targest
-moves = [
-  { move = 0x2B343D01, level = 14 },                        # Cyclone
-  { move = 0x78E027BC, level = 25 },                        # Shine Drive
-  { move = 0x55C71D2A, level = 34 },                        # About Face
-  { move = 0x592A96B4, level = 48 },                        # Afterimage
-]
+id = "polly_targest"  # Polly Targest
 VRFW.MoveGrades = [
   { Move = 0x2B343D01, Grade = 1 },                         # Cyclone
 ]
 
+[edit.moves]
+whd00070 = 14  # Cyclone
+whs00300 = 25  # Shine Drive
+whd00220 = 34  # About Face
+who00160 = 48  # Afterimage
+
 [[edit.cards]]
-id = 0x3D73B4DB  # MF/DF · fire
+id = "c02026450"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Engrenagem em brasa[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]真っ赤な歯車[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]炽红齿轮[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]熾紅齒輪[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026450"
+head = "_face/02_IE2/c02026450/c02026450.g4tx"
+hair = "#C1706C"
+face = "#F1B67B"
+iris = "#4B7291"
+skin = "#F1B67B"

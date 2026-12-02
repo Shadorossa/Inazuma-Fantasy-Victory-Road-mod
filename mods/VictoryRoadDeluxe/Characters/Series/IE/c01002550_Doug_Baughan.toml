@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002550"  # Doug Baughan
-moves = [
-  { move = 0x35E70F22, level = 1 },                         # Grenade Shot
-  { move = 0xA8E0F6C2, level = 25 },                        # Kung Fu Header
-  { move = 0xB3BD79DA, level = 45 },                        # Patriot Shot
-  { move = 0x0455B9CE, level = 54 },                        # Run Ball Run
-]
+id = "doug_baughan"  # Doug Baughan
+
+[edit.moves]
+whs00070 = 1  # Grenade Shot
+whs00290 = 25  # Kung Fu Header
+whs00180 = 45  # Patriot Shot
+whs00250 = 54  # Run Ball Run
 
 [[edit.cards]]
-id = 0xF8FB0046  # FW/MF · wind
+id = "c01002550"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 409, control = 235, technique = 192, pressure = 167, physical = 189, intelligence = 159, agility = 140, freedom = 215 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vento da rua[C]\\nPor cada aliado de [CPASSIVE01]I
 description.ja = "[CPASSIVE01]路地の風[C]\\nピッチ上の[CPASSIVE01]一番街サリーズ[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]街头之风[C]\\n场上每有1名[CPASSIVE01]一号街沙理队[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]街頭之風[C]\\n場上每有1名[CPASSIVE01]一號街沙理隊[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002550"
+head = "_face/01_IE1/c01002550/c01002550.g4tx"
+hair = "#C0A795"
+face = "#E7A766"
+iris = "#000000"
+skin = "#E7A766"

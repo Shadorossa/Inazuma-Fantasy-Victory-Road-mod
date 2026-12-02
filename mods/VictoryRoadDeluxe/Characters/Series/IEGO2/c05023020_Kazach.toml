@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023020"  # Kazach
-moves = [
-  { move = 0x04941270, level = 1 },                         # Vac Attack
-  { move = 0x5DA7EA06, level = 16 },                        # Boomerang Bluff
-  { move = 0xF94FAAA7, level = 38 },                        # Decoy Deploy
-  { move = 0xDD0BA694, level = 56 },                        # Okehazama Ravine
-]
+id = "kazach"  # Kazach
+
+[edit.moves]
+whd00640 = 1  # Vac Attack
+who00760 = 16  # Boomerang Bluff
+who01070 = 38  # Decoy Deploy
+whd01100 = 56  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0x8742447C  # DF/MF · mountain
+id = "c05023020"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ravina do tigre[C]\\nPor cada adversário «Fera»
 description.ja = "[CPASSIVE01]虎の峡谷[C]\\nピッチ上の「野獣」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]猛虎峡谷[C]\\n场上每有1名「野兽」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]猛虎峽谷[C]\\n場上每有1名「野獸」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023020"
+head = "_face/05_GO2/c05023020/c05023020.g4tx"
+hair = "#B6B5BB"
+face = "#F0CFB0"
+iris = "#D1925C"
+skin = "#EFCFB0"

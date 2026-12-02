@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007250"  # Ike Banner
-moves = [
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0x8B31808E, level = 13 },                        # Wormhole
-  { move = 0xF14FDC17, level = 23 },                        # Shot Pocket
-  { move = 0x8FBCFC3C, level = 32 },                        # Blazing Knuckle
-]
+id = "ike_banner"  # Ike Banner
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00410 = 13  # Wormhole
+whk00040 = 23  # Shot Pocket
+whk00210 = 32  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0xCA6AE6F1  # GK/DF · forest
+id = "c01007250"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 200, technique = 176, pressure = 171, physical = 271, intelligence = 167, agility = 255, freedom = 367 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Economia serena[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]穏やかな節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]平静节省[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]平靜節省[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007250"
+head = "_face/01_IE1/c01007250/c01007250.g4tx"
+hair = "#A7310B"
+face = "#E7AF72"
+iris = "#987F3F"
+skin = "#E6AF71"

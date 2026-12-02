@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003310"  # Cameron Mann
-moves = [
-  { move = 0xDEB28A7B, level = 10 },                        # Monkey Turn
-  { move = 0x3D4653B0, level = 16 },                        # Poison Fog
-  { move = 0x09BBF3D9, level = 35 },                        # Dark Whirlwind
-  { move = 0x2AF65736, level = 67 },                        # Bamboo Pattern
-]
+id = "cameron_mann"  # Cameron Mann
+
+[edit.moves]
+who00190 = 10  # Monkey Turn
+who00120 = 16  # Poison Fog
+who00400 = 35  # Dark Whirlwind
+whd00170 = 67  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x20A6DE95  # MF/DF · mountain
+id = "c01003310"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 248, technique = 247, pressure = 201, physical = 165, intelligence = 228, agility = 184, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estratégia precisa[C]\\nCom um colega da sua pró
 description.ja = "[CPASSIVE01]精密な戦略[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\nテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精确战略[C]\\n场上有同队的同属性的队友时：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精確戰略[C]\\n場上有同隊的同屬性的隊友時：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003310"
+head = "_face/01_IE1/c01003310/c01003310.g4tx"
+hair = "#817384"
+face = "#F1CD9A"
+iris = "#000000"
+skin = "#F1CD9A"

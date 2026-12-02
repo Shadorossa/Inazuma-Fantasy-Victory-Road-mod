@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037740"  # Roland Allardyce
-moves = [
-  { move = 0x4031A7F5, level = 22 },                        # Mole Fake
-  { move = 0x1162A8AF, level = 38 },                        # Bewilder Blast
-  { move = 0xB4B4D106, level = 39 },                        # Dragon Cannon
-  { move = 0x518BCA26, level = 55 },                        # Fire Tornado
-]
+id = "roland_allardyce"  # Roland Allardyce
+
+[edit.moves]
+who00170 = 22  # Mole Fake
+who00510 = 38  # Bewilder Blast
+whs00580 = 39  # Dragon Cannon
+whs00030 = 55  # Fire Tornado
 
 [[edit.cards]]
-id = 0x05857EA2  # FW/MF · forest
+id = "c03037740"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 321, control = 248, technique = 208, pressure = 177, physical = 153, intelligence = 174, agility = 163, freedom = 412 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eco do gol da folhagem[C]\\nQuando a sua equipa ma
 description.ja = "[CPASSIVE01]木の葉のゴールの余韻[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]枝叶之进球回响[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]枝葉之進球迴響[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037740"
+head = "_face/03_IE3/c03037740/c03037740.g4tx"
+hair = "#373940"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

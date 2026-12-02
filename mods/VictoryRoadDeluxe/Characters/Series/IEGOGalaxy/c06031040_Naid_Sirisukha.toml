@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031040"  # Naid Sirisukha
-moves = [
-  { move = 0x179492C5, level = 1 },                         # Center Scythe Slice
-  { move = 0x660EED1E, level = 18 },                        # Low Scythe Slice
-  { move = 0x17110E3B, level = 28 },                        # Jumbo Sandwich
-  { move = 0xC324C788, level = 41 },                        # Blast Mine
-]
+id = "naid_sirisukha"  # Naid Sirisukha
+
+[edit.moves]
+whd01280 = 1  # Center Scythe Slice
+who01190 = 18  # Low Scythe Slice
+whd00850 = 28  # Jumbo Sandwich
+who00780 = 41  # Blast Mine
 
 [[edit.cards]]
-id = 0x7799185C  # DF/MF · mountain
+id = "c06031040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pedra do templo[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]寺院の石[C]\\nピッチ上の「壁」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]神庙之石[C]\\n场上每有1名「铁壁」的队友：体格[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]神廟之石[C]\\n場上每有1名「鐵壁」的隊友：體格[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031040"
+head = "_face/06_GO3/c06031040/c06031040.g4tx"
+hair = "#4D3D2E"
+face = "#E4A363"
+iris = "#131313"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003230"  # Conan Fox
-moves = [
-  { move = 0x8DFA4265, level = 10 },                        # Toughness Block
-  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
-  { move = 0x8FBCFC3C, level = 32 },                        # Blazing Knuckle
-  { move = 0x5E7E4775, level = 40 },                        # Table-Turner
-]
+id = "conan_fox"  # Conan Fox
+
+[edit.moves]
+whk00110 = 10  # Toughness Block
+whk00040 = 21  # Shot Pocket
+whk00210 = 32  # Blazing Knuckle
+whk00280 = 40  # Table-Turner
 
 [[edit.cards]]
-id = 0x1352D620  # GK/DF · mountain
+id = "c01003230"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro fechado[C]\\nSe estiver a ganhar:\\npoder de 
 description.ja = "[CPASSIVE01]閉ざされた壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]封闭墙壁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]封閉牆壁[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003230"
+head = "_face/01_IE1/c01003230/c01003230.g4tx"
+hair = "#355F49"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

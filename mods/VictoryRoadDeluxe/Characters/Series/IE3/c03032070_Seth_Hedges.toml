@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032070"  # Seth Hedges
-moves = [
-  { move = 0x09BBF3D9, level = 1 },                         # Dark Whirlwind
-  { move = 0x485150D9, level = 1 },                         # Body Shield
-  { move = 0x28B0E96F, level = 20 },                        # Heavy Mettle
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-]
+id = "seth_hedges"  # Seth Hedges
+
+[edit.moves]
+who00400 = 1  # Dark Whirlwind
+whd00430 = 1  # Body Shield
+whd00270 = 20  # Heavy Mettle
+who00630 = 20  # Ultra Moon
 
 [[edit.cards]]
-id = 0x1C39CBD6  # MF/DF · mountain
+id = "c03032070"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 163, control = 234, technique = 227, pressure = 208, physical = 216, intelligence = 223, agility = 194, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca viva de agilidade[C]\\nAgilidade [CPASSIVE01
 description.ja = "[CPASSIVE01]敏捷の生け垣[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷树篱[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷樹籬[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032070"
+head = "_face/03_IE3/c03032070/c03032070.g4tx"
+hair = "#C5CF70"
+face = "#DAC6A8"
+iris = "#AD2373"
+skin = "#DAC6A8"

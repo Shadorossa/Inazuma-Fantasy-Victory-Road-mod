@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031410"  # B'adaen
-moves = [
-  { move = 0x0536F9DB, level = 1 },                         # Sand Blaster
-  { move = 0xDE8F72FA, level = 29 },                        # Under Miner
-  { move = 0x2D9F7E76, level = 38 },                        # Breath Taker
-  { move = 0xED1BFBD3, level = 52 },                        # Fingers of Gaia
-]
+id = "b_adaen"  # B'adaen
+
+[edit.moves]
+whk01230 = 1  # Sand Blaster
+whd01300 = 29  # Under Miner
+whk01000 = 38  # Breath Taker
+whk00750 = 52  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x0DE744C5  # GK/DF · mountain
+id = "c06031410"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 228, technique = 170, pressure = 232, physical = 269, intelligence = 248, agility = 239, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força partilhada[C]\\nFísico [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]分かち合う力[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享之力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享之力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031410"
+head = "_face/06_GO3/c06031410/c06031410.g4tx"
+hair = "#AC8864"
+face = "#AC8864"
+iris = "#404040"
+skin = "#AC8864"

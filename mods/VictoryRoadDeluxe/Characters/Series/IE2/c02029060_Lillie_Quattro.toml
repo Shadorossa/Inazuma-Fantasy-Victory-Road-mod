@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029060"  # Lillie Quattro
-moves = [
-  { move = 0x520F1E48, level = 11 },                        # Psycho Shot
-  { move = 0x261BDCA8, level = 19 },                        # Moonsault
-  { move = 0xB5B7108F, level = 31 },                        # Shadow Stitch
-  { move = 0x1C8CE2B8, level = 42 },                        # God Knows
-]
+id = "lillie_quattro"  # Lillie Quattro
+
+[edit.moves]
+whs00230 = 11  # Psycho Shot
+who00230 = 19  # Moonsault
+whd00090 = 31  # Shadow Stitch
+whs00340 = 42  # God Knows
 
 [[edit.cards]]
-id = 0x49345F92  # MF/FW · wind
+id = "c02029060"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 247, technique = 252, pressure = 196, physical = 173, intelligence = 228, agility = 180, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração incansável[C]\\nTécnica [CPASSIVE01
 description.ja = "[CPASSIVE01]休まぬ閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]不懈的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]不懈的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029060"
+head = "_face/02_IE2/c02029060/c02029060.g4tx"
+hair = "#FFF8B3"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

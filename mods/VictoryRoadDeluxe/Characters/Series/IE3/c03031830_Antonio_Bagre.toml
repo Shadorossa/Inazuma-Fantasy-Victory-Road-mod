@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031830"  # Antonio Bagre
-moves = [
-  { move = 0x7F2824DE, level = 1 },                         # Dual Storm
-  { move = 0x4E5B398C, level = 1 },                         # Acrobat Bomber
-  { move = 0xB7F1AED6, level = 13 },                        # Double Cyclone
-  { move = 0xAD6E4BF9, level = 44 },                        # Harvest
-]
+id = "antonio_bagre"  # Antonio Bagre
+
+[edit.moves]
+whd00310 = 1  # Dual Storm
+whs00520 = 1  # Acrobat Bomber
+whd00390 = 13  # Double Cyclone
+whd00180 = 44  # Harvest
 
 [[edit.cards]]
-id = 0x64F3F084  # DF/FW · wind
+id = "c03031830"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 131, control = 194, technique = 198, pressure = 257, physical = 250, intelligence = 296, agility = 215, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Rabanada de bagre[C]\\nPor cada adversário da sag
 description.ja = "[CPASSIVE01]ナマズの尾打ち[C]\\nピッチ上のAresシリーズの相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]鲶鱼摆尾[C]\\n场上每有1名Ares系列的对手：\\n对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鯰魚擺尾[C]\\n場上每有1名Ares系列的對手：\\n對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031830"
+head = "_face/03_IE3/c03031830/c03031830.g4tx"
+hair = "#465238"
+face = "#B47641"
+iris = "#0E0E0E"
+skin = "#AE723E"

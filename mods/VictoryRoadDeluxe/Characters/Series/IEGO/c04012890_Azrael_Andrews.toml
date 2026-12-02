@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012890"  # Azrael Andrews
-moves = [
-  { move = 0x2354CA2D, level = 15 },                        # Wind God's Dance
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0x414BA9BD, level = 43 },                        # Pincer Pinch
-  { move = 0xD4222DDC, level = 55 },                        # Kabuki Break
-]
+id = "azrael_andrews"  # Azrael Andrews
+
+[edit.moves]
+who00530 = 15  # Wind God's Dance
+who00840 = 30  # Rising Dragon
+whd00830 = 43  # Pincer Pinch
+whs02600 = 55  # Kabuki Break
 
 [[edit.cards]]
-id = 0x33CEDA0E  # MF/DF · forest
+id = "c04012890"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ritmo de Floresta[C]\\nVelocidade de movimento [CP
 description.ja = "[CPASSIVE01]林のリズム[C]\\n林属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之节奏[C]\\n所有林属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之節奏[C]\\n所有林屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012890"
+head = "_face/04_GO1/c04012890/c04012890.g4tx"
+hair = "#7B7177"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

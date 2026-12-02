@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001730"  # Brody Gloom
-moves = [
-  { move = 0x142DBE2A, level = 1 },                         # Foul Offence
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0x7207C577, level = 49 },                        # Boost Glider
-]
+id = "brody_gloom"  # Brody Gloom
+
+[edit.moves]
+who00210 = 1  # Foul Offence
+who00050 = 1  # Dash Accelerator
+whs00300 = 1  # Shine Drive
+who00150 = 49  # Boost Glider
 
 [[edit.cards]]
-id = 0xBF90DC40  # MF/FW · mountain
+id = "c01001730"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 239, technique = 217, pressure = 200, physical = 151, intelligence = 204, agility = 161, freedom = 335 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Gravidade do segundo tempo[C]\\nNa segunda parte:\
 description.ja = "[CPASSIVE01]後半の重力[C]\\n後半：相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]下半场重力[C]\\n下半场：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]下半場重力[C]\\n下半場：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001730"
+head = "_face/01_IE1/c01001730/c01001730.g4tx"
+hair = "#7C8B90"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

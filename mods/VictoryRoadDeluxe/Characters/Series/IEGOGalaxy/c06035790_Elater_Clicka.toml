@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035790"  # Elater Clicka
-moves = [
-  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
-  { move = 0x2CFC3E63, level = 18 },                        # Dragon Crash
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xF5A22139, level = 38 },                        # Bindweed
-]
+id = "elater_clicka"  # Elater Clicka
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+whs00060 = 18  # Dragon Crash
+who00630 = 30  # Ultra Moon
+whd01330 = 38  # Bindweed
 
 [[edit.cards]]
-id = 0x481AE7C3  # FW/MF · forest
+id = "c06035790"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 188, technique = 234, pressure = 186, physical = 185, intelligence = 149, agility = 246, freedom = 231 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Pulso elétrico[C]\\nQuando um colega faz um sprin
 description.ja = "[CPASSIVE01]電気パルス[C]\\n味方のダッシュ時：キック[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]电脉冲[C]\\n队友冲刺时：踢力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]電脈衝[C]\\n隊友衝刺時：踢力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035790"
+head = "_face/06_GO3/c06035790/c06035790.g4tx"
+hair = "#8AAA57"
+face = "#88B4A5"
+iris = "#000000"
+skin = "#88B4A5"

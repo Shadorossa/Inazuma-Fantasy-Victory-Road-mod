@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010140"  # Amelia Rainwalker
-moves = [
-  { move = 0x567CDD86, level = 13 },                        # Hoopsie-Loop
-  { move = 0x6633159F, level = 20 },                        # Gravitation
-  { move = 0xAF28F5A0, level = 30 },                        # The Tower
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-]
+
+[edit.moves]
+who10140 = 13  # Hoopsie-Loop
+whd00300 = 20  # Gravitation
+whd00280 = 30  # The Tower
+who00290 = 38  # Aurora Dribble
 
 [[edit.cards]]
-id = 0xBD2A787E  # DF/FW · wind
+id = "c11010140"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pirueta no Alto[C]\\nPor cada colega defesa de Ven
 description.ja = "[CPASSIVE01]高みの旋回[C]\\nピッチ上の風属性のDFの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]高空旋转[C]\\n场上每有1名风属性的后卫的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]高空旋轉[C]\\n場上每有1名風屬性的後衛的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010140"
+head = "_face/11_VICTORY/c11010140/c11010140.g4tx"
+hair = "#476582"
+face = "#FEDACA"
+iris = "#79A081"
+skin = "#FFD9C9"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11600100"  # Misty
-moves = [
-  { move = 0xB7474004, level = 13 },                        # Dough Ray Me
-  { move = 0x8A936B25, level = 30 },                        # Goopy Gloopy Goo
-  { move = 0x0D0B77EA, level = 38 },                        # Floral Fiesta
-  { move = 0x86F5F6E8, level = 38 },                        # Cupid's Arrow
-]
+
+[edit.moves]
+whs02240 = 13  # Dough Ray Me
+whd01060 = 30  # Goopy Gloopy Goo
+whd01090 = 38  # Floral Fiesta
+whs02060 = 38  # Cupid's Arrow
 
 [[edit.cards]]
-id = 0x327F77D7  # FW/MF · fire
+id = "c11600100"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 315, control = 242, technique = 224, pressure = 189, physical = 200, intelligence = 198, agility = 170, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Doce de carnaval[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]カーニバルのお菓子[C]\\nピッチ上の火属性の味方1人につき：キック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]嘉年华甜点[C]\\n场上每有1名火属性的队友：踢力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]嘉年華甜點[C]\\n場上每有1名火屬性的隊友：踢力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600100"
+head = "_face/11_VICTORY/c11600100/c11600100.g4tx"
+hair = "#FED324"
+face = "#FED324"
+iris = ""
+skin = "#FED324"

@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Special Tournaments: the chains go_julia_faythe, go_gus, go_vladimir, go_sonny, go_archer_secret fused (docs/plans/mods/chronicle-chain-merge.md), one board per source in story order; this node is the first one's (its place, slot and road).
@@ -77,14 +77,14 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 Id = "start"
 Kind = "start"
 Pos = [11, 4]
-Links = ["gs_gate", "vl_start"]
+Links = ["gs_m01", "vl_m01", "vl_m02"]
 
   # 1: Raimon-Alius (go_03, original level 72; new team)
 [[VRFW.Chain.Tile]]
 Id = "m01"
 Kind = "match"
 Pos = [10, 3]
-Links = ["s2p10", "start"]
+Links = ["start", "m02", "m03"]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m01"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Dashing gloves» (original drop)
@@ -110,8 +110,8 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "m02"
 Kind = "match"
-Pos = [8, 2]
-Links = ["m04", "s2p10"]
+Pos = [9, 3]
+Links = ["m04"]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m02"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Inazuma pendant» (original drop)
@@ -135,7 +135,7 @@ Chance = 10
 Id = "m03"
 Kind = "match"
 Pos = [10, 2]
-Links = ["m06", "s2p10"]
+Links = ["m06"]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m03"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Diamond pendant» (original drop)
@@ -158,7 +158,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "m04"
 Kind = "match"
-Pos = [7, 2]
+Pos = [8, 2]
 Links = ["m05"]
 Team = "tm_cro_legend_GO2_01"
 Level = 63
@@ -185,7 +185,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "m05"
 Kind = "match"
-Pos = [6, 2]
+Pos = [7, 2]
 Links = ["m07"]
 Team = "tm_cro_legend_GO2_11"
 Level = 88
@@ -239,7 +239,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "m07"
 Kind = "match"
-Pos = [5, 3]
+Pos = [6, 2]
 Links = ["m08", "s2c03"]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m07"
 Level = 96
@@ -266,8 +266,7 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "m08"
 Kind = "match"
-Pos = [4, 3]
-Links = ["s2c00"]
+Pos = [5, 3]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m08"
 Level = 106
 [[VRFW.Chain.Tile.Drop]]  # «Bike Craft Model» (original drop)
@@ -348,7 +347,6 @@ Chance = 15
 Id = "m11"
 Kind = "match"
 Pos = [6, 1]
-Links = ["s2c22"]
 Team = "VictoryRoadDeluxe.go_julia_faythe_m11"
 Level = 106
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -376,26 +374,18 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "s2c00"
 Kind = "chest"
-Pos = [3, 4]
+Pos = [3, 3]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 [[VRFW.Chain.Tile]]
 Id = "s2c03"
 Kind = "chest"
-Pos = [4, 2]
+Pos = [6, 3]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «entrenador» (owner 2026-11-30: the coach medal is no longer a reward)
-
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "s2p10"
-Kind = "blocked"
-Pos = [9, 3]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
 
 [[VRFW.Chain.Tile]]
 Id = "s2c14"
@@ -407,7 +397,7 @@ Item = "eq_mi9808982"  # same name (classic:Guantes de primera)
 [[VRFW.Chain.Tile]]
 Id = "s2c22"
 Kind = "chest"
-Pos = [5, 1]
+Pos = [4, 1]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
@@ -417,8 +407,8 @@ Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 [[VRFW.Chain.Tile]]
 Id = "gs_m01"
 Kind = "match"
-Pos = [13, 4]
-Links = ["gs_m02", "gs_gate"]
+Pos = [12, 3]
+Links = ["gs_m02", "gs_m03"]
 Team = "VictoryRoadDeluxe.go_gus_m01"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Amusing Scroll» (original drop)
@@ -444,7 +434,7 @@ Chance = 1
 [[VRFW.Chain.Tile]]
 Id = "gs_m02"
 Kind = "match"
-Pos = [14, 3]
+Pos = [13, 4]
 Links = ["gs_m04"]
 Team = "VictoryRoadDeluxe.go_gus_m02"
 Level = 61
@@ -472,7 +462,7 @@ Chance = 20
 Id = "gs_m03"
 Kind = "match"
 Pos = [12, 2]
-Links = ["gs_m05", "gs_gate"]
+Links = ["gs_m05"]
 Team = "VictoryRoadDeluxe.go_gus_m03"
 Level = 69
 [[VRFW.Chain.Tile.Drop]]  # «Fortissimo» (original drop)
@@ -498,7 +488,7 @@ Chance = 10
 [[VRFW.Chain.Tile]]
 Id = "gs_m04"
 Kind = "match"
-Pos = [15, 4]
+Pos = [14, 3]
 Links = ["gs_m06"]
 Team = "tm_cro_legend_GO1_07"
 Level = 63
@@ -552,7 +542,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "gs_m06"
 Kind = "match"
-Pos = [16, 3]
+Pos = [15, 4]
 Links = ["gs_m08"]
 Team = "VictoryRoadDeluxe.go_gus_m06"
 Level = 63
@@ -606,7 +596,7 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "gs_m08"
 Kind = "match"
-Pos = [17, 4]
+Pos = [16, 3]
 Links = ["gs_m10"]
 Team = "tm_cro_legend_GO1_03"
 Level = 65
@@ -634,7 +624,7 @@ Chance = 20
 Id = "gs_m09"
 Kind = "match"
 Pos = [15, 2]
-Links = ["gs_p13"]
+Links = ["gs_m13"]
 Team = "VictoryRoadDeluxe.go_gus_m09"
 Level = 81
 [[VRFW.Chain.Tile.Drop]]  # «<MNT:TENMAS> Boots» (original drop)
@@ -660,7 +650,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "gs_m10"
 Kind = "match"
-Pos = [18, 3]
+Pos = [17, 4]
 Links = ["gs_m11"]
 Team = "VictoryRoadDeluxe.go_gus_m10"
 Level = 67
@@ -687,7 +677,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "gs_m11"
 Kind = "match"
-Pos = [19, 4]
+Pos = [18, 3]
 Links = ["gs_m12"]
 Team = "VictoryRoadDeluxe.go_gus_m11"
 Level = 67
@@ -714,7 +704,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "gs_m12"
 Kind = "match"
-Pos = [19, 5]
+Pos = [19, 4]
 Team = "VictoryRoadDeluxe.go_gus_m12"
 Level = 69
 [[VRFW.Chain.Tile.Drop]]  # «Shamshir Boots» (original drop)
@@ -740,8 +730,7 @@ Chance = 20
 [[VRFW.Chain.Tile]]
 Id = "gs_m13"
 Kind = "match"
-Pos = [17, 2]
-Links = ["gs_p13"]
+Pos = [16, 2]
 Team = "tm_cro_legend_GO2_04"
 Level = 93
 [[VRFW.Chain.Tile.Drop]]  # «Stinger Wing Model» (original drop)
@@ -771,19 +760,10 @@ Links = ["gs_m07"]
 [[VRFW.Chain.Tile.Reward]]
 Item = "eq_ac0100101"  # stand-in for «accesorio»
 
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "gs_p13"
-Kind = "blocked"
-Pos = [16, 2]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-Tiles = ["m01", "m03", "m06", "m09", "m10", "m11", "gs_m03", "gs_m05", "gs_m07", "gs_m09"]  # the matches it counted before the start went to the middle
-
 [[VRFW.Chain.Tile]]
 Id = "gs_c15"
 Kind = "chest"
-Pos = [20, 3]
+Pos = [17, 3]
 Links = ["gs_m11"]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x25276CB9  # manual of the VR skill of the same name
@@ -792,9 +772,8 @@ Item = 0x25276CB9  # manual of the VR skill of the same name
 Id = "gs_c19"
 Kind = "chest"
 Pos = [20, 5]
-Links = ["gs_m12"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -802,17 +781,16 @@ Item = "tk_bb000001"
 Id = "gs_c21"
 Kind = "chest"
 Pos = [18, 2]
-Links = ["gs_m13"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «entrenador» (owner 2026-11-30: the coach medal is no longer a reward)
 
 [[VRFW.Chain.Tile]]
 Id = "gs_c22"
 Kind = "chest"
-Pos = [8, 5]
-Links = ["vl_m01"]  # no two chests linked in a row (owner 2026-11-24)
+Pos = [9, 4]
+Links = ["vl_m01"]
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -822,28 +800,18 @@ Kind = "chest"
 Pos = [13, 6]
 Links = ["vl_m03"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 
-  # the start of the board of go_vladimir: it opens by itself once the last rival of the board before it is won
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
-[[VRFW.Chain.Tile]]
-Id = "vl_start"
-Kind = "blocked"
-Pos = [10, 4]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-Tiles = ["m01", "m03", "m06", "m09", "m10", "m11", "gs_m03", "gs_m05", "gs_m07", "gs_m09", "gs_m13"]  # the matches it counted before the start went to the middle
-
   # 1: Trinidad Raimon (go_06, original level 40; new team)
 [[VRFW.Chain.Tile]]
 Id = "vl_m01"
 Kind = "match"
-Pos = [9, 5]
-Links = ["vl_p02", "vl_start"]
+Pos = [10, 4]
+Links = ["vl_m04"]
 Team = "VictoryRoadDeluxe.go_vladimir_m01"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Black boots» (original drop)
@@ -870,7 +838,7 @@ Chance = 1
 Id = "vl_m02"
 Kind = "match"
 Pos = [11, 5]
-Links = ["vl_m03", "vl_start"]
+Links = ["vl_m03"]
 Team = "VictoryRoadDeluxe.go_vladimir_m02"
 Level = 61
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -923,8 +891,7 @@ Chance = 1
 [[VRFW.Chain.Tile]]
 Id = "vl_m04"
 Kind = "match"
-Pos = [7, 5]
-Links = ["vl_p02"]
+Pos = [9, 5]
 Team = "VictoryRoadDeluxe.go_vladimir_m04"
 Level = 81
 [[VRFW.Chain.Tile.Drop]]  # «Energy Drink» (original drop)
@@ -1189,39 +1156,24 @@ Chance = 20
 # The original board's chests and locks (research/scripts/vrd_chain_original_shapes.py; appended: the
 # progress is one character per tile in declaration order).
 
-  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
 [[VRFW.Chain.Tile]]
-Id = "vl_p02"
-Kind = "blocked"
-Pos = [8, 4]
-[[VRFW.Chain.Tile.Requires]]
-PreviousRank = "S"
-Tiles = ["m01", "m03", "m06", "m09", "m10", "m11", "gs_m03", "gs_m05", "gs_m07", "gs_m09", "gs_m13", "vl_m01"]  # the matches it counted before the start went to the middle
-
-[[VRFW.Chain.Tile]]
-Id = "vl_c03"
+Id = "vl_c07"
 Kind = "chest"
-Pos = [7, 4]
-Links = ["vl_p02"]
+Pos = [8, 4]
+Links = ["vl_m04"]
 [[VRFW.Chain.Tile.Reward]]
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
+[[VRFW.Chain.Tile.Reward]]
+Item = "tk_bb000001"
+[[VRFW.Chain.Tile.Reward]]  # was chest vl_c03 beside the fork of vl_m01: one chest per match (owner 2026-12-01)
 Item = "tk_hr000008"  # stand-in for «coleccionable»
 Count = 3
 
 [[VRFW.Chain.Tile]]
-Id = "vl_c07"
-Kind = "chest"
-Pos = [6, 5]
-Links = ["vl_m04"]  # no two chests linked in a row (owner 2026-11-24)
-[[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
-[[VRFW.Chain.Tile.Reward]]
-Item = "tk_bb000001"
-
-[[VRFW.Chain.Tile]]
 Id = "vl_c08"
 Kind = "chest"
-Pos = [6, 4]
-Links = ["vl_m04"]  # no two chests linked in a row (owner 2026-11-24)
+Pos = [7, 6]
+Links = ["vl_m08"]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x910F4F83  # manual of the VR skill of the same name
 
@@ -1237,8 +1189,8 @@ Count = 3
 [[VRFW.Chain.Tile]]
 Id = "vl_c13"
 Kind = "chest"
-Pos = [5, 5]
-Links = ["vl_m10"]
+Pos = [2, 6]
+Links = ["vl_m12"]
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_hr000008"  # stand-in for «llave»
 Count = 3
@@ -1246,8 +1198,7 @@ Count = 3
 [[VRFW.Chain.Tile]]
 Id = "vl_c16"
 Kind = "chest"
-Pos = [1, 4]
-Links = ["vl_m13"]
+Pos = [1, 3]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
@@ -1259,14 +1210,51 @@ Links = ["vl_m09", "vl_m10"]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
+  # a rank S lock before the road's last chest `vl_c16` (owner 2026-12-01: rank S guards a road's last chest only)
+[[VRFW.Chain.Tile]]
+Id = "vl_l16"
+Kind = "blocked"
+Pos = [1, 4]
+Links = ["vl_m13", "vl_c16"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
+
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "gs_p13"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01: rank S only before a road's last chest; was a road lock)
+Pos = [17, 2]
+Links = ["gs_m13", "gs_c21"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+  # the start of the board of go_vladimir: it opens by itself once the last rival of the board before it is won
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "vl_start"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01: rank S only before a road's last chest; was a road lock)
+Pos = [4, 3]
+Links = ["m08", "s2c00"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
+  # a lock (was a path cell): opens once every earlier team is won with rank S (owner 2026-11-23) (owner 2026-11-20: every chain has locks)
+[[VRFW.Chain.Tile]]
+Id = "vl_p02"
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01: rank S only before a road's last chest; was a road lock)
+Pos = [5, 1]
+Links = ["m11", "s2c22"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"
+
   # gate of a branch out of the start: rank S on the matches before tile gs_m01, which hung on the Julia and Faythe match m11 (owner 2026-11-25: the start in the middle)
 [[VRFW.Chain.Tile]]
 Id = "gs_gate"
-Kind = "blocked"
-Pos = [12, 3]
+Kind = "blocked"  # a rank S lock before its road's last chest (owner 2026-12-01: rank S only before a road's last chest; was a road lock)
+Pos = [19, 5]
+Links = ["gs_m12", "gs_c19"]
 [[VRFW.Chain.Tile.Requires]]
 PreviousRank = "S"
-Tiles = ["m01", "m03", "m06", "m09", "m10", "m11"]  # the matches it counted before the start went to the middle
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)
 

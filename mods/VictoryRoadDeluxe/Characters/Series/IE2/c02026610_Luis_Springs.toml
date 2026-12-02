@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026610"  # Luis Springs
-moves = [
-  { move = 0x44E1A25A, level = 14 },                        # Pressure Punch
-  { move = 0xA7157B91, level = 23 },                        # Power Shield
-  { move = 0xF14FDC17, level = 38 },                        # Shot Pocket
-  { move = 0xDCA94D3F, level = 47 },                        # Flash Upper
-]
+id = "luis_springs"  # Luis Springs
+
+[edit.moves]
+whk00090 = 14  # Pressure Punch
+whk00020 = 23  # Power Shield
+whk00040 = 38  # Shot Pocket
+whk00570 = 47  # Flash Upper
 
 [[edit.cards]]
-id = 0x5A9BA5B1  # GK/MF · mountain
+id = "c02026610"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vedação da cordilheira[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]山脈の柵[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山脉围栏[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山脈圍欄[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026610"
+head = "_face/02_IE2/c02026610/c02026610.g4tx"
+hair = "#943201"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#EFB579"

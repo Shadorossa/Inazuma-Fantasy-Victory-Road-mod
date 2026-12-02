@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027470"  # Kakui Ten
-moves = [
-  { move = 0x2D9F7E76, level = 8 },                         # Breath Taker
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-  { move = 0xFF5C8DAF, level = 52 },                        # Shot Stopper
-]
+id = "kakui_ten"  # Kakui Ten
+
+[edit.moves]
+whk01000 = 8  # Breath Taker
+whk01100 = 30  # Song of the Three Kingdoms
+whk00870 = 38  # Snakebite
+whk00840 = 52  # Shot Stopper
 
 [[edit.cards]]
-id = 0x725E8FB2  # GK/DF · mountain
+id = "c05027470"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Efeito dominó de rocha[C]\\nQuando um colega «Mu
 description.ja = "[CPASSIVE01]岩のドミノ効果[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石多米诺效应[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石骨牌效應[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027470"
+head = "_face/05_GO2/c05027470/c05027470.g4tx"
+hair = "#4D3C2C"
+face = "#BB8652"
+iris = "#8E4534"
+skin = "#BB8652"

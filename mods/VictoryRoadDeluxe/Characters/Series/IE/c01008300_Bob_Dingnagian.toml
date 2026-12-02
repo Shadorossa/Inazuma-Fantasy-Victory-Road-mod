@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008300"  # Bob Dingnagian
-moves = [
-  { move = 0x65B7C1F1, level = 5 },                         # Sumo Stomp
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x3EC287DE, level = 40 },                        # Bubble Gum
-]
+id = "bob_dingnagian"  # Bob Dingnagian
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+who00110 = 20  # Super Armadillo
+whd00040 = 30  # Earthquake
+who00320 = 40  # Bubble Gum
 
 [[edit.cards]]
-id = 0xEEBC68D5  # MF/DF · mountain
+id = "c01008300"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Engano preciso[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]正確な欺き[C]\\n味方のデュエル勝利時：\\n「トリックスター」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精准欺骗[C]\\n队友赢得对决时：所有「幻术师」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精準欺騙[C]\\n隊友贏得對決時：所有「幻術師」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008300"
+head = "_face/01_IE1/c01008300/c01008300.g4tx"
+hair = "#938C70"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

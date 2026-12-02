@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020410"  # Hotel
 moves = [
-  { move = 0x4B3099D5, level = 1 },                         # Stomper Stopper
-  { move = 0x06B22DB5, level = 25 },                        # Gyro-Blocker
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0xA7157B91, level = 56 },                        # Power Shield
+  { move = "whk00990", level = 1 },                         # Stomper Stopper
+  { move = "whk01030", level = 25 },                        # Gyro-Blocker
+  { move = "whk00120", level = 38 },                        # Full Power Shield
+  { move = "whk00020", level = 56 },                        # Power Shield
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x88EFF891, level = 43 },                        # wkk00430
+  { move = "wkk00430", level = 43 },                        # wkk00430
 ]
 
 [[edit.cards]]
-id = 0xB9D3108D  # GK/FW · mountain
+id = "c05020410"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 205, technique = 242, pressure = 243, physical = 251, intelligence = 234, agility = 211, freedom = 375 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Escudo de potência[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]パワーシールド[C]\\nピッチ上の[CPASSIVE01]プロトコル・オメガ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]力量护盾[C]\\n场上每有1名[CPASSIVE01]欧米伽协议[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]力量護盾[C]\\n場上每有1名[CPASSIVE01]歐米伽協議[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020410"
+head = "_face/05_GO2/c05020410/c05020410.g4tx"
+hair = "#005F75"
+face = "#F1B67C"
+iris = "#C05B53"
+skin = "#F1B67A"

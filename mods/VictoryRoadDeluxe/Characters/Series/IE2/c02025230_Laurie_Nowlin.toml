@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025230"  # Laurie Nowlin
-moves = [
-  { move = 0x0CF4E55C, level = 16 },                        # Double Touch
-  { move = 0x039DBAAC, level = 28 },                        # Land of Ice
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "laurie_nowlin"  # Laurie Nowlin
 VRFW.MoveGrades = [
   { Move = 0x0CF4E55C, Grade = 1 },                         # Double Touch
 ]
 
+[edit.moves]
+who00300 = 16  # Double Touch
+whd00240 = 28  # Land of Ice
+whd00500 = 30  # Whirlwind Force
+whd00530 = 38  # Perfect Tower
+
 [[edit.cards]]
-id = 0x7D11C001  # DF/GK · wind
+id = "c02025230"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 215, technique = 201, pressure = 185, physical = 238, intelligence = 230, agility = 176, freedom = 375 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Marcação de vendaval[C]\\nAo ganhar um bloqueio:
 description.ja = "[CPASSIVE01]疾風のマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]狂风盯防[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]狂風盯防[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025230"
+head = "_face/02_IE2/c02025230/c02025230.g4tx"
+hair = "#A22D0E"
+face = "#F1B67B"
+iris = "#4A696D"
+skin = "#EFAD6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030880"  # Paul Appleton
-moves = [
-  { move = 0x21127474, level = 1 },                         # Ultra Moon
-  { move = 0xC66BD10D, level = 11 },                        # Zigzag Spark
-  { move = 0x2B343D01, level = 33 },                        # Cyclone
-  { move = 0x47380F29, level = 59 },                        # Echo Ball
-]
+id = "paul_appleton"  # Paul Appleton
+
+[edit.moves]
+who00630 = 1  # Ultra Moon
+who00080 = 11  # Zigzag Spark
+whd00070 = 33  # Cyclone
+who00570 = 59  # Echo Ball
 
 [[edit.cards]]
-id = 0x3FBB4E2A  # MF/DF · forest
+id = "c03030880"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 258, technique = 273, pressure = 180, physical = 196, intelligence = 231, agility = 180, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Corte por toda a lateral[C]\\nAgilidade [CPASSIVE0
 description.ja = "[CPASSIVE01]サイドを切り裂く一歩[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]横扫整条边路[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]橫掃整條邊路[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030880"
+head = "_face/03_IE3/c03030880/c03030880.g4tx"
+hair = "#CAB180"
+face = "#ECB990"
+iris = "#659280"
+skin = "#ECB990"

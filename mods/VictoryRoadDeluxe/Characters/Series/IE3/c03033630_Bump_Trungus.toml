@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033630"  # Bump Trungus
-moves = [
-  { move = 0x2DFFFFEA, level = 1 },                         # Ground Quake
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0x4BD584B7, level = 1 },                         # Power Charge
-  { move = 0xAEEA9F97, level = 65 },                        # Sigma Zone
-]
+id = "bump_trungus"  # Bump Trungus
 VRFW.MoveGrades = [
   { Move = 0x4BD584B7, Grade = 2 },                         # Power Charge
 ]
 
+[edit.moves]
+whd00570 = 1  # Ground Quake
+who00510 = 1  # Bewilder Blast
+whd00630 = 1  # Power Charge
+whd00380 = 65  # Sigma Zone
+
 [[edit.cards]]
-id = 0xC4641505  # DF/MF · wind
+id = "c03033630"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Irmãos de sangue[C]\\nPor cada colega do grupo [C
 description.ja = "[CPASSIVE01]血の兄弟[C]\\nピッチ上の[CPASSIVE01]王牙学園[C]系の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]血脉兄弟[C]\\n场上每有1名[CPASSIVE01]王牙[C]系的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]血脈兄弟[C]\\n場上每有1名[CPASSIVE01]王牙[C]系的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033630"
+head = "_face/03_IE3/c03033630/c03033630.g4tx"
+hair = "#ECE4A4"
+face = "#E2988D"
+iris = "#000000"
+skin = "#E2988D"

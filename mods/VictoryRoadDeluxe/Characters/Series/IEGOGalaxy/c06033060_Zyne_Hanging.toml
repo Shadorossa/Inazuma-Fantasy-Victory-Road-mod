@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033060"  # Zyne Hanging
+id = "zyne_hanging"  # Zyne Hanging
 moves = [
-  { move = 0x91CEE43D, level = 13 },                        # Phalanx
-  { move = 0xB7F1AED6, level = 38 },                        # Double Cyclone
-  { move = 0xD9BB22A7, level = 40 },                        # Air Ride
-  { move = 0xC79443BB, level = 51 },                        # Waterfall
+  { move = "whd01370", level = 13 },                        # Phalanx
+  { move = "whd00390", level = 38 },                        # Double Cyclone
+  { move = "who00590", level = 40 },                        # Air Ride
+  { move = "whd01310", level = 51 },                        # Waterfall
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x951E6853, level = 20 },                        # wso000320
+  { move = "wso000320", level = 20 },                        # wso000320
 ]
 
 [[edit.cards]]
-id = 0xEFA6B255  # DF/MF · wind
+id = "c06033060"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Corda de laço[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]投げ縄[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]套索之绳[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]套索之繩[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033060"
+head = "_face/06_GO3/c06033060/c06033060.g4tx"
+hair = "#A0AFB5"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

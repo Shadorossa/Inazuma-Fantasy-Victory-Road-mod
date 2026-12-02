@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110500"  # Apia Crownwell
-moves = [
-  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
-  { move = 0x518BCA26, level = 20 },                        # Fire Tornado
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "apia_crownwell"  # Apia Crownwell
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whs00030 = 20  # Fire Tornado
+whd00610 = 30  # Racing Flame
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x1513C603  # FW/MF · fire
+id = "c11110500"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 242, technique = 205, pressure = 171, physical = 215, intelligence = 177, agility = 185, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coroa ardente[C]\\nSe estiver a ganhar: poder de [
 description.ja = "[CPASSIVE01]燃える王冠[C]\\nリード中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]燃烧的王冠[C]\\n领先时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]燃燒的王冠[C]\\n領先時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110500"
+head = "_face/11_VICTORY/c11110500/c11110500.g4tx"
+hair = "#E0CD8B"
+face = "#D19F7C"
+iris = "#9F4C2A"
+skin = "#D19F7C"

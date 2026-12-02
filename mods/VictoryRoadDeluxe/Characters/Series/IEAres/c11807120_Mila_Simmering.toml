@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807120"  # Mila Simmering
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x79224D8B, level = 30 },                        # Freeze Shot
-  { move = 0x5E5AF1A9, level = 38 },                        # Northern Impact
-]
+id = "mila_simmering"  # Mila Simmering
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00290 = 20  # Aurora Dribble
+whs00200 = 30  # Freeze Shot
+whs00930 = 38  # Northern Impact
 
 [[edit.cards]]
-id = 0xA7944C9C  # MF/FW · mountain
+id = "c11807120"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Travar o ritmo[C]\\nTensão ganha [CPASSIVE01]-5%[
 description.ja = "[CPASSIVE01]テンポを落とせ[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]放慢节奏[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]放慢節奏[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807120"
+head = "_face/11_VICTORY/c11807120/c11807120.g4tx"
+hair = "#EEF0F0"
+face = "#F6E0C5"
+iris = "#6B7190"
+skin = "#F5E0C5"

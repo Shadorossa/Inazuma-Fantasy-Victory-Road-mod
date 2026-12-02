@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11040130"  # Burley Billabong
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-]
+id = "burley_billabong"  # Burley Billabong
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whk00350 = 20  # Double Rocket
+whk00210 = 30  # Blazing Knuckle
+whk00300 = 38  # Beast Fang
 
 [[edit.cards]]
-id = 0x3A8B61C9  # GK/DF · fire
+id = "c11040130"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Presa de Fera[C]\\nCom um colega «Fera» avançad
 description.ja = "[CPASSIVE01]猛獣の牙[C]\\n「野獣」のFWの同じチームの味方がピッチにいる間：\\n[CPASSIVE01]パンチング[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]猛兽之牙[C]\\n场上有「野兽」的前锋的同队的队友时：[CPASSIVE01]击球[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]猛獸之牙[C]\\n場上有「野獸」的前鋒的同隊的隊友時：[CPASSIVE01]擊球[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040130"
+head = "_face/11_VICTORY/c11040130/c11040130.g4tx"
+hair = "#383838"
+face = "#BE8768"
+iris = "#A16850"
+skin = "#BE8768"

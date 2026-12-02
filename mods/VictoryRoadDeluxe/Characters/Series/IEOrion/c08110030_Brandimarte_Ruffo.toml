@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110030"  # Brandimarte Ruffo
-moves = [
-  { move = 0x433E65C8, level = 13 },                        # Off-Balance Pisa Kick
-  { move = 0x7DD6FEF8, level = 20 },                        # Athena's Anthem
-  { move = 0x91CEE43D, level = 30 },                        # Phalanx
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-]
+id = "brandimarte_ruffo"  # Brandimarte Ruffo
+
+[edit.moves]
+whs03030 = 13  # Off-Balance Pisa Kick
+who00850 = 20  # Athena's Anthem
+whd01370 = 30  # Phalanx
+whs01070 = 38  # Odin Sword
 
 [[edit.cards]]
-id = 0x61C71266  # FW/DF · mountain
+id = "c08110030"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Espada de Odin[C]\\nPor cada colega «Nobre» em c
 description.ja = "[CPASSIVE01]オーディンの剣[C]\\nピッチ上の「貴族」の味方1人につき：\\n[CR]オーディンソード[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]奥丁之剑[C]\\n场上每有1名「贵族」的队友：[CR]奥丁神剑[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]奧丁之劍[C]\\n場上每有1名「貴族」的隊友：[CR]奧丁神劍[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110030"
+head = "_face/08_ORION/c08110030/c08110030.g4tx"
+hair = "#EDEBB0"
+face = "#FFDECD"
+iris = "#8577CE"
+skin = "#FFDECD"

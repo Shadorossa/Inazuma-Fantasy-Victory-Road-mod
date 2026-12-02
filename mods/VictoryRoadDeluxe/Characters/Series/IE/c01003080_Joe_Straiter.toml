@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003080"  # Joe Straiter
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0x44E1A25A, level = 10 },                        # Pressure Punch
-  { move = 0xA6D711A6, level = 33 },                        # Full Power Shield
-  { move = 0xF08DB620, level = 35 },                        # Whirlwind
-]
+id = "joe_straiter"  # Joe Straiter
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00090 = 10  # Pressure Punch
+whk00120 = 33  # Full Power Shield
+whk00140 = 35  # Whirlwind
 
 [[edit.cards]]
-id = 0xF322DB85  # GK/MF · fire
+id = "c01003080"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha sólida[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]堅牢な城壁[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚实城墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅實城牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003080"
+head = "_face/01_IE1/c01003080/c01003080.g4tx"
+hair = "#6B9498"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

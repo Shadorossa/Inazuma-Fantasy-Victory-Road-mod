@@ -1,71 +1,55 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Yami Enma: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90650000_Yami_Enma/Kits/yami_enma_outfit.toml; force_kit 1: no team kit replaces it).
 # Authored stats, inside the range of the 20 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
 [[add]]
 id = "yami_enma"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 203
-name.ja = "闇エンマ"
-name.en = "Yami Enma"
-name.es = "Yami Enma"
-name.fr = "Yami Enma"
-name.de = "Yami Enma"
-name.it = "Yami Enma"
-name.pt = "Yami Enma"
-name.zh_hans = "暗阎魔"
-name.zh_hant = "暗閻魔"
-short.ja = "闇エンマ"
-short.en = "Yami Enma"
-short.es = "Yami Enma"
-short.fr = "Yami Enma"
-short.de = "Yami Enma"
-short.it = "Yami Enma"
-short.pt = "Yami Enma"
-short.zh_hans = "暗阎魔"
-short.zh_hant = "暗閻魔"
+name = { all = "Yami Enma", ja = "闇エンマ", zh_hans = "暗阎魔", zh_hant = "暗閻魔" }
+short = { all = "Yami Enma", ja = "闇エンマ", zh_hans = "暗阎魔", zh_hant = "暗閻魔" }
 upper = "YAMI ENMA"
-description.ja = "[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]\nエンマの[闇/やみ]の[姿/すがた]。"
-description.en = "The shadow side of Enma, the great king\nwho rules the Yo-kai world."
-description.es = "El lado oscuro de Enma, el gran rey\nque gobierna el mundo yo-kai."
-description.fr = "La face sombre d'Enma, le grand roi\nqui règne sur le monde yo-kai."
-description.de = "Die Schattenseite von Enma, dem großen\nKönig, der die Yo-kai-Welt regiert."
-description.it = "Il lato oscuro di Enma, il grande re\nche governa il mondo yo-kai."
-description.pt = "O lado sombrio de Enma, o grande rei\nque governa o mundo yo-kai."
-description.zh_hans = "统治妖魔界的大王\n阎魔的暗之姿态。"
-description.zh_hant = "統治妖魔界的大王\n閻魔的暗之姿態。"
+description = { all = """
+The shadow side of Enma, the great king
+who rules the Yo-kai world.""", es = """
+El lado oscuro de Enma, el gran rey
+que gobierna el mundo yo-kai.""", fr = """
+La face sombre d'Enma, le grand roi
+qui règne sur le monde yo-kai.""", de = """
+Die Schattenseite von Enma, dem großen
+König, der die Yo-kai-Welt regiert.""", it = """
+Il lato oscuro di Enma, il grande re
+che governa il mondo yo-kai.""", pt = """
+O lado sombrio de Enma, o grande rei
+que governa o mundo yo-kai.""", ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマの[闇/やみ]の[姿/すがた]。""", zh_hans = """
+统治妖魔界的大王
+阎魔的暗之姿态。""", zh_hant = """
+統治妖魔界的大王
+閻魔的暗之姿態。""" }
+team = 0
 
 [add.base_row]
-id = 0x273B8CE3  # crc32("c90650000")
-name = "c90650000"
-name_text = 0x39060285  # crc32("c90650000_name")
-short_name_text = 0xFBFE6744  # crc32("c90650000_short")
-upper_name_text = 0x1A89287A  # crc32("c90650000_upper")
-description_text = 0x072A123D  # crc32("c90650000_description")
-model = 0xA343853F
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 sort_order = 153  # Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list): the album lists the Yo-kai Watch tab by it
 
 [add.new_model]
-id = 0xA343853F  # crc32("c90650000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0xBC8D7731  # crc32("c90650000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+body = "c90650000_body"  # crc32("c90650000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90650000/c90650000.g4md"
-clothes = 0x16999F20  # crc32("u90650000_10"), his outfit, Characters/Series/IEYokaiWatch/c90650000_Yami_Enma/Kits/yami_enma_outfit.toml
-skin_color = 0x86827EFF  # his grey skin: the outfit's skin part draws the wearer's skin colour
+clothes = "u90650000_10"  # crc32("u90650000_10"), his outfit, Characters/Series/IEYokaiWatch/c90650000_Yami_Enma/Kits/yami_enma_outfit.toml
+skin_color = "#86827E"  # his grey skin: the outfit's skin part draws the wearer's skin colour
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0x7131E450  # crc32("c90650000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 203
 element = "neutral"
 position = "fw"
@@ -78,3 +62,93 @@ moves = [
     { move = "whs00900", level = 38 },                    # God Break (shot, wind, 540)
     { move = "whs02680", level = 60 },                    # Twister Tornado (shot, wind, 640)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Yami Enma: Power of Darkness — while his team is trailing, his shot technique power +8 % and his Kick +4 %
+[[add.embed.add]]
+id = "c90650000_power_of_darkness"
+blocks = ["yami_enma_score_trailing", "yami_enma_techniquepower_self_shoot_8", "yami_enma_stat_self_kick_4", "yami_enma_card_c90650000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90650000"
+passive = "c90650000_power_of_darkness"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90650000"
+tags = ["divine", "mystic"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Yami Enma: Power of Darkness
+[[add.embed.VRFW.Score]]
+id = "yami_enma_score_trailing"
+states = ["trailing"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "yami_enma_techniquepower_self_shoot_8"
+value = 8
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.Stat]]
+id = "yami_enma_stat_self_kick_4"
+value = 4
+mode = "percent"
+stats = ["kick"]
+target = "self"
+
+[[add.embed.VRFW.GamePassive]]
+id = "yami_enma_card_c90650000"
+passive = "own_c90650000"
+unlock = "always"
+
+# Yami Enma's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His white hair is the hair colour, his grey skin the face and body skin, and the red iris inside the blue ring his iris.
+# The black brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90650000"
+head = "_face/90_FANTASY/c90650000/c90650000.g4tx"
+hair = "#DEE1E9"
+face = "#86827E"
+iris = "#FC615D"
+skin = "#86827E"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the white hair and the purple mane around his head on the head texture (never the smoke below it).
+zones = { face = "c90650000_face.png", hair = "c90650000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90650000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Power of Darkness[C]\\nWhile his team is behind:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C] and [CPASSIVE01]Kick[C] [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Poder de las tinieblas[C]\\nSi su equipo va perdiendo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C] y [CPASSIVE01]Tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Pouvoir des ténèbres[C]\\nQuand son équipe est menée :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C] et [CPASSIVE01]Tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Macht der Finsternis[C]\\nWenn sein Team zurückliegt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C] und [CPASSIVE01]Schuss[C] [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Potere delle tenebre[C]\\nSe la sua squadra è in svantaggio:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C] e [CPASSIVE01]Tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Poder das trevas[C]\\nSe a sua equipa estiver a perder:\\npoder de [CPASSIVE01]remate[C] [CPASSIVE01]+8%[C] e [CPASSIVE01]Remate[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]闇の力[C]\\nチームが負けている間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]・[CPASSIVE01]キック[C][CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]黑暗之力[C]\\n本队落后时：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]，[CPASSIVE01]踢力[C][CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]黑暗之力[C]\\n本隊落後時：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]，[CPASSIVE01]踢力[C][CPASSIVE01]+4%[C]"

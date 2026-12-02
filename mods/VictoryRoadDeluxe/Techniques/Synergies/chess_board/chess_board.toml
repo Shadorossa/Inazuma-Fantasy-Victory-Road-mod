@@ -1,0 +1,121 @@
+type = "VRFW.Item"
+schema = 2
+language = "en"
+
+[[add]]
+id = "chess_board"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "sp09003"
+category = "synergy"
+icon_key = "sp11002"
+key_id = true
+name.es = "Tablero de Ajedrez"
+name.en = "Chessboard"
+name.fr = "Échiquier"
+name.de = "Schachbrett"
+name.it = "Scacchiera"
+name.pt = "Tabuleiro de Xadrez"
+name.ja = "チェス[盤/ばん]"
+name.zh_hans = "国际象棋棋盘"
+name.zh_hant = "國際象棋棋盤"
+
+[[add.embed]]
+type = "VRFW.Synergy"
+schema = 1
+
+[[add.embed.VRFW.SynergyPool]]
+id = "chess_spirits"
+charas = [
+    "c04003220",
+    "c05024910_5100",                # Gentian, armed card (White Queen armour)
+    "c04003260", "c04002300", "c04002300_5100", "c04003290", "c04003660",
+    "c04003230", "c04003230_5100", "c04003710", "c04003710_5000",   # Eljas Viisi (+armed), Yang (+armed Black Rook): White Rook
+    "c01009010", "c04003240", "c04003240_5100", "c04003250", "c04003690", "c04003690_5000",
+    "c04001420", "c04001420_5100", "c04002060", "c04003270", "c04003280", "c04003300", "c04003310", "c04003440", "c04003470",
+]
+show_candidates = true
+hint = "VictoryRoadDeluxe.HintChessBoard"
+
+[[add.embed.add]]
+key = "sp11002"
+nexus = ["c04003210", "c04003210_5000"]  # Quentin Cinquedea (White King) or his armed King card
+pool = "chess_spirits"
+count = 2
+rule = "min"
+distinct = "person"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "VictoryRoadDeluxe.HintChessBoard"
+text.en = "A player with a chess fighting spirit"
+text.es = "Un jugador con un espíritu guerrero de ajedrez"
+text.fr = "Un joueur avec un esprit guerrier d'échecs"
+text.de = "Ein Spieler mit einem Schach-Kampfgeist"
+text.it = "Un giocatore con uno spirito guerriero degli scacchi"
+text.pt = "Um jogador com um espírito guerreiro de xadrez"
+text.ja = "チェスの化身を持つ選手"
+text.zh_hans = "拥有国际象棋化身的球员"
+text.zh_hant = "擁有國際象棋化身的球員"
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+atlas = "#/menu/200_icon/30_icon_synergy/passives_synergies_icons.g4tx"
+
+[[add.embed.VRFW.ImageSprite]]
+id = "sp11002"
+texture = "passives_synergies_icons"
+x = 300
+y = 0
+size = [56, 56]
+png = "chess_board.png"
+
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+# In the retail synergy shop 0x5B032CEA for 10 cards each of the white King, Queen, Rook and Knight (at most 4 costs).
+[[add.embed.edit]]
+id = "0x5B032CEA"
+[[add.embed.edit.entry]]
+item = "chess_board"
+stock = 1
+costs = [
+    { currency = "quentin_cinquedea_card", count = 10 },
+    { currency = "aime_quintet_card", count = 10 },
+    { currency = "eljas_viisi_card", count = 10 },
+    { currency = "ferdinand_delafunfe_card", count = 10 },
+  ]
+
+# In the Training Shop's synergy tab (the unified shops send 0x5B032CEA to the General Store).
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]
+item = "chess_board"
+price = 1
+currency = "tk_bb000001"
+stock = 1
+
+[[VRFW.ItemCurrency]]
+id = "quentin_cinquedea_card"
+spirit = 0x735C9B05  # chara_param of Quentin Cinquedea c04003210
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "aime_quintet_card"
+spirit = 0x5871C8C6
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "eljas_viisi_card"
+spirit = 0x416AF987  # chara_param of Eljas Viisi c04003230
+rarity = 4
+
+[[VRFW.ItemCurrency]]
+id = "ferdinand_delafunfe_card"
+spirit = 0x3C1D0DC2  # chara_param of Ferdinand Delafünfe c04003260
+rarity = 4

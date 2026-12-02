@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015350"  # Locke Saflowe
-moves = [
-  { move = 0xDA3FF6C9, level = 17 },                        # Criss-Cross
-  { move = 0x2A4E3349, level = 27 },                        # Heart Beat
-  { move = 0x585098FC, level = 39 },                        # Slice and Dice
-  { move = 0xA1BE38E6, level = 50 },                        # La Flamme
-]
+id = "locke_saflowe"  # Locke Saflowe
+
+[edit.moves]
+who00790 = 17  # Criss-Cross
+who00930 = 27  # Heart Beat
+whd00820 = 39  # Slice and Dice
+whd01050 = 50  # La Flamme
 
 [[edit.cards]]
-id = 0x0EF9425A  # DF/MF · fire
+id = "c04015350"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Briga de rua[C]\\nAo ganhar um duelo: tensão da e
 description.ja = "[CPASSIVE01]下町のケンカ[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]街头斗殴[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]街頭鬥毆[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015350"
+head = "_face/04_GO1/c04015350/c04015350.g4tx"
+hair = "#464557"
+face = "#F8C89A"
+iris = "#98406A"
+skin = "#F8C89A"

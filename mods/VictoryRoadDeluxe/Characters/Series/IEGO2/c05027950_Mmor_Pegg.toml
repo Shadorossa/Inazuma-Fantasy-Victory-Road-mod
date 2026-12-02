@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027950"  # Mmor Pegg
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x457EB170, level = 18 },                        # Pyrokinetic
-  { move = 0x585098FC, level = 25 },                        # Slice and Dice
-  { move = 0x25276CB9, level = 40 },                        # Solar Surprise
-]
+id = "mmor_pegg"  # Mmor Pegg
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+who00670 = 18  # Pyrokinetic
+whd00820 = 25  # Slice and Dice
+whd00870 = 40  # Solar Surprise
 
 [[edit.cards]]
-id = 0x48B07E63  # DF/MF · fire
+id = "c05027950"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Domínio de zona de muralha[C]\\nNo seu meio-campo
 description.ja = "[CPASSIVE01]壁のゾーン支配[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]铁壁的区域掌控[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]鐵壁的區域掌控[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027950"
+head = "_face/05_GO2/c05027950/c05027950.g4tx"
+hair = "#24252A"
+face = "#F0CFB0"
+iris = "#FE9311"
+skin = "#F0CFB0"

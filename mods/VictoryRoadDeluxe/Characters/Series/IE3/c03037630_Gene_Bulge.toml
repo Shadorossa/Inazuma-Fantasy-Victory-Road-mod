@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037630"  # Gene Bulge
-moves = [
-  { move = 0x520F1E48, level = 13 },                        # Psycho Shot
-  { move = 0x3B8D915B, level = 31 },                        # Meteor Shower
-  { move = 0x79E3E635, level = 33 },                        # Racing Flame
-  { move = 0x2A37FC88, level = 45 },                        # Revolution V
-]
+id = "gene_bulge"  # Gene Bulge
+
+[edit.moves]
+whs00230 = 13  # Psycho Shot
+who00420 = 31  # Meteor Shower
+whd00610 = 33  # Racing Flame
+whs00560 = 45  # Revolution V
 
 [[edit.cards]]
-id = 0x4B068252  # FW/MF · wind
+id = "c03037630"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canhonaço do vento[C]\\nQuando um colega «Céreb
 description.ja = "[CPASSIVE01]風のキャノン砲[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]风之炮轰[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]風之砲轟[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037630"
+head = "_face/03_IE3/c03037630/c03037630.g4tx"
+hair = "#ADCCC6"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037870"  # Joy Seeker
-moves = [
-  { move = 0x5049A011, level = 16 },                        # Spinning Shot
-  { move = 0x27D9B69F, level = 29 },                        # Prima Donna
-  { move = 0x7C6D5B0E, level = 35 },                        # Astro Break
-  { move = 0x21127474, level = 45 },                        # Ultra Moon
-]
+id = "joy_seeker"  # Joy Seeker
+
+[edit.moves]
+whs00130 = 16  # Spinning Shot
+who00330 = 29  # Prima Donna
+whs00500 = 35  # Astro Break
+who00630 = 45  # Ultra Moon
 
 [[edit.cards]]
-id = 0x25F46A5C  # FW/MF · fire
+id = "c03037870"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 278, technique = 248, pressure = 147, physical = 173, intelligence = 177, agility = 138, freedom = 335 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Honra do fogo[C]\\nControlo [CPASSIVE01]+3%[C] par
 description.ja = "[CPASSIVE01]炎の名誉[C]\\n「頭脳派」の味方全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之荣誉[C]\\n所有「智将」的队友的控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之榮譽[C]\\n所有「智將」的隊友的控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037870"
+head = "_face/03_IE3/c03037870/c03037870.g4tx"
+hair = "#2E2C2C"
+face = "#FFE1B1"
+iris = "#7E7371"
+skin = "#FFE1B1"

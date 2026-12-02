@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011490"  # Rory Tigre
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x332CCDC9, level = 16 },                        # Heel Kick
-  { move = 0x9B916289, level = 43 },                        # Jurassic Jaws
-  { move = 0x232D05EC, level = 50 },                        # Tiger Drive
-]
+id = "rory_tigre"  # Rory Tigre
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+whs00570 = 16  # Heel Kick
+whs01960 = 43  # Jurassic Jaws
+whs00960 = 50  # Tiger Drive
 
 [[edit.cards]]
-id = 0x28618C84  # FW/MF · fire
+id = "c04011490"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 257, technique = 221, pressure = 177, physical = 184, intelligence = 181, agility = 170, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega avançado da 
 description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011490"
+head = "_face/04_GO1/c04011490/c04011490.g4tx"
+hair = "#CFB560"
+face = "#FABC70"
+iris = "#B44B20"
+skin = "#F9BC70"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024080"  # Terracotta Warrior 8
-moves = [
-  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
-  { move = 0x41F3CDC2, level = 30 },                        # Scorching Tackle
-  { move = 0x12E67CC1, level = 30 },                        # Future Eye
-  { move = 0xC66BD10D, level = 36 },                        # Zigzag Spark
-]
+id = "terracotta_warrior_8"  # Terracotta Warrior 8
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+who00070 = 30  # Scorching Tackle
+who00710 = 30  # Future Eye
+who00080 = 36  # Zigzag Spark
 
 [[edit.cards]]
-id = 0xE07A944F  # MF/FW · forest
+id = "c05024080"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 273, technique = 274, pressure = 170, physical = 216, intelligence = 235, agility = 194, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arqueiro do dragão[C]\\nQuando um colega «Ilusio
 description.ja = "[CPASSIVE01]龍の弓兵[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]龙之弓手[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]龍之弓手[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024080"
+head = "_face/05_GO2/c05024010/c05024010.g4tx"
+hair = "#73644D"
+face = "#DBC6A9"
+iris = "#000000"
+skin = "#DBC6A9"

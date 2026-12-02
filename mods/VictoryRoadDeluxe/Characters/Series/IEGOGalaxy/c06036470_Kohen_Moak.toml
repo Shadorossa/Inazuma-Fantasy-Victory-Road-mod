@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036470"  # Kohen Moak
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0xE196F1D1, level = 19 },                        # Burning Bomb
-  { move = 0x650FA58E, level = 31 },                        # Spin Out
-  { move = 0x9EA7BBCD, level = 46 },                        # Magmire
-]
+id = "kohen_moak"  # Kohen Moak
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+who01160 = 19  # Burning Bomb
+who00940 = 31  # Spin Out
+who01230 = 46  # Magmire
 
 [[edit.cards]]
-id = 0xC66ADBFA  # MF/DF · fire
+id = "c06036470"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso do fogo[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]炎のリズム[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之节拍[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之節拍[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036470"
+head = "_face/06_GO3/c06036470/c06036470.g4tx"
+hair = "#575046"
+face = "#B7DCE5"
+iris = "#000000"
+skin = "#B7DCE5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033110"  # Melisizwe Zamani
-moves = [
-  { move = 0xC0A013E6, level = 1 },                         # Liar Shot
-  { move = 0x41F3CDC2, level = 16 },                        # Scorching Tackle
-  { move = 0x0B011EBF, level = 45 },                        # Fireball Screw
-  { move = 0x142DBE2A, level = 53 },                        # Foul Offence
-]
+id = "melisizwe_zamani"  # Melisizwe Zamani
+
+[edit.moves]
+who00580 = 1  # Liar Shot
+who00070 = 16  # Scorching Tackle
+whs01180 = 45  # Fireball Screw
+who00210 = 53  # Foul Offence
 
 [[edit.cards]]
-id = 0xF31D6102  # FW/MF · fire
+id = "c03033110"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 394, control = 198, technique = 143, pressure = 117, physical = 242, intelligence = 122, agility = 181, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Bola de fogo rebelde[C]\\nCom um aliado de [CPASSI
 description.ja = "[CPASSIVE01]反逆の火球[C]\\n[CPASSIVE01]ザ・グレイトホーン[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]叛逆火球[C]\\n场上有[CPASSIVE01]蛮角巨兽[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]叛逆火球[C]\\n場上有[CPASSIVE01]雄偉巨角[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033110"
+head = "_face/03_IE3/c03033110/c03033110.g4tx"
+hair = "#A02E22"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

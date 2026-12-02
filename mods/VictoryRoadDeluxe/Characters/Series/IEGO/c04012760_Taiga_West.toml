@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012760"  # Taiga West
-moves = [
-  { move = 0x8C382852, level = 9 },                         # God Hand
-  { move = 0x2C5D1441, level = 30 },                        # Song of the Three Kingdoms
-  { move = 0x1FA91CF4, level = 52 },                        # Negative Feedback
-  { move = 0xE647BCEE, level = 62 },                        # God Hand V
-]
+id = "taiga_west"  # Taiga West
+
+[edit.moves]
+whk00010 = 9  # God Hand
+whk01100 = 30  # Song of the Three Kingdoms
+whk01020 = 52  # Negative Feedback
+whk00850 = 62  # God Hand V
 
 [[edit.cards]]
-id = 0xBF0A81FC  # GK/DF · mountain
+id = "c04012760"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 112, control = 205, technique = 247, pressure = 263, physical = 197, intelligence = 239, agility = 261, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Reflexos de Montanha[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]山の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]山之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]山之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012760"
+head = "_face/04_GO1/c04012760/c04012760.g4tx"
+hair = "#D7E0E5"
+face = "#FFE1B1"
+iris = "#D9C737"
+skin = "#FFE1B1"

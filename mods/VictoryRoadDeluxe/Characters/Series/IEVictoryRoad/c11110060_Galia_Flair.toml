@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11110060"  # Galia Flair
-moves = [
-  { move = 0xAF150D21, level = 13 },                        # Swallow Counter
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "galia_flair"  # Galia Flair
+
+[edit.moves]
+who01010 = 13  # Swallow Counter
+who00790 = 20  # Criss-Cross
+whd00820 = 30  # Slice and Dice
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x4582A36E  # MF/DF · fire
+id = "c11110060"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 240, technique = 227, pressure = 180, physical = 216, intelligence = 207, agility = 188, freedom = 232 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garra coletiva[C]\\nQuando alguém da sua equipa g
 description.ja = "[CPASSIVE01]みんなの爪[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]集体之爪[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]集體之爪[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11110060"
+head = "_face/11_VICTORY/c11110060/c11110060.g4tx"
+hair = "#4D5F85"
+face = "#D39983"
+iris = "#956C8E"
+skin = "#D39983"

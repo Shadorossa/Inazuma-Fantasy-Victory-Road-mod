@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009590"  # Dwight Self
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x261BDCA8, level = 21 },                        # Moonsault
-  { move = 0x34256515, level = 29 },                        # Dynamite Shot
-  { move = 0x7B64F3D2, level = 50 },                        # Hawk Shot
-]
+id = "dwight_self"  # Dwight Self
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00230 = 21  # Moonsault
+whs00170 = 29  # Dynamite Shot
+whs00100 = 50  # Hawk Shot
 
 [[edit.cards]]
-id = 0x834FC84B  # FW/MF · wind
+id = "c01009590"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Instinto fulminante[C]\\nPor cada colega «Ilusion
 description.ja = "[CPASSIVE01]電撃の本能[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]雷霆本能[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雷霆本能[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009590"
+head = "_face/01_IE1/c01009590/c01009590.g4tx"
+hair = "#EADDBA"
+face = "#C1975D"
+iris = "#D0BD6D"
+skin = "#C1975D"

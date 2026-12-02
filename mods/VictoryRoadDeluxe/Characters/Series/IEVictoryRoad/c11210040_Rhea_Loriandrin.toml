@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210040"  # Rhea Loriandrin
-moves = [
-  { move = 0x0D0B77EA, level = 13 },                        # Floral Fiesta
-  { move = 0x7F2824DE, level = 20 },                        # Dual Storm
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x00AF8010, level = 38 },                        # Splitting Hares
-]
+
+[edit.moves]
+whd01090 = 13  # Floral Fiesta
+whd00310 = 20  # Dual Storm
+who00810 = 30  # Dance on Air
+whs02190 = 38  # Splitting Hares
 
 [[edit.cards]]
-id = 0xF120B342  # DF/FW · mountain
+id = "c11210040"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 182, technique = 180, pressure = 232, physical = 288, intelligence = 265, agility = 205, freedom = 252 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pétalas da academia[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]学園の花びら[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]学园花瓣[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]學園花瓣[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210040"
+head = "_face/11_VICTORY/c11210040/c11210040.g4tx"
+hair = "#F48152"
+face = "#FECBB8"
+iris = "#083381"
+skin = "#FDCBB8"

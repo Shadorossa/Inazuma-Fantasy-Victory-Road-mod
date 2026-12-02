@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020100"  # Creepy
-moves = [
-  { move = 0xF6E75EE9, level = 3 },                         # Headbanger
-  { move = 0xA9A7000B, level = 23 },                        # Bouncing Bunny
-  { move = 0xF5A22139, level = 31 },                        # Bindweed
-  { move = 0x1876DB66, level = 43 },                        # Disaster Strike
-]
+id = "creepy"  # Creepy
+
+[edit.moves]
+whs01520 = 3  # Headbanger
+whs01940 = 23  # Bouncing Bunny
+whd01330 = 31  # Bindweed
+whs02080 = 43  # Disaster Strike
 
 [[edit.cards]]
-id = 0xA603E327  # FW/DF · forest
+id = "c05020100"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 244, technique = 203, pressure = 146, physical = 165, intelligence = 149, agility = 223, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sorriso de pesadelo[C]\\nPor cada colega «Místic
 description.ja = "[CPASSIVE01]悪夢の笑み[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]梦魇之笑[C]\\n场上每有1名「神秘」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]夢魘之笑[C]\\n場上每有1名「神秘」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020100"
+head = "_face/05_GO2/c05020100/c05020100.g4tx"
+hair = "#598D4B"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

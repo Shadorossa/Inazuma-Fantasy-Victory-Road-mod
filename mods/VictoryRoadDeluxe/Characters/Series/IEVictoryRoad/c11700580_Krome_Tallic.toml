@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700580"  # Krome Tallic
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "krome_tallic"  # Krome Tallic
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+who00810 = 20  # Dance on Air
+whd00810 = 30  # Pancake Defence
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x36F386A6  # MF/DF · mountain
+id = "c11700580"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mãos de Seda para o Time II II[C]\\nControlo [CPA
 description.ja = "[CPASSIVE01]チームへの絹の手 II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队丝绸之手 II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊絲綢之手 II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700580"
+head = "_face/11_VICTORY/c11700580/c11700580.g4tx"
+hair = "#3D5054"
+face = "#D3A898"
+iris = "#AD6571"
+skin = "#D3A898"

@@ -48,6 +48,8 @@ local LO = {
   title_y = 150, subtitle_y = 200, top = 250, card_w = 420, card_h = 560, gap = 60, view = 3, border = 6, focus = 16,
   face_y = 150, face = 210, icon = 160, name_y = 292, sub_y = 330, line_y = 372, line_dy = 34, desc_dy = 30,
   desc_lines = 4, badge_h = 52, skip_y = 905, skip_w = 360, skip_h = 70, arrow = 64,
+  set = {plate_h = 64, team = 56, team_gap = 8, teams_max = 4, team_inset = 18, plus = 150, plus_bar = 22,
+    dash_scale = 2},
   prio = {dim = 1001, focus = 1002, frame = 1002, card = 1003, part = 1004, text = 1006},
 }
 
@@ -71,6 +73,12 @@ local FALLBACK = {
   skip_focus = {"square", {1, 0.84, 0.25}},
   arrow_l = {"arrow_l", {1, 1, 1}},
   arrow_r = {"arrow_r", {1, 1, 1}},
+  set_plate = {"square", {0.02, 0.05, 0.12}},    -- a set card's name plate
+  team_badge = {"circle", {0.15, 0.45, 0.95}},   -- a set card's dock number
+  new_dash_h = {"dash_h", {1, 1, 1}},            -- the «New» card's dashed border (VRFW.dashed_frame), across
+  new_dash_v = {"dash_v", {1, 1, 1}},            -- and down
+  new_fill = {"square", {0.12, 0.20, 0.38}},
+  new_plus = {"square", {1, 1, 1}},              -- the «New» card's «+» (two bars)
 }
 local FALLBACK_ANY = {"square", {1, 1, 1}}
 
@@ -468,6 +476,47 @@ local function CardX(k)
   return x0 + (k - 1) * (LO.card_w + LO.gap)
 end
 
+-- The dock numbers of a set card (its badge, «2 · 35») as circles in its top right corner.
+local function TeamBadges(badge, x, y, w)
+  local S = LO.set
+  local numbers = {}
+  for n in tostring(badge or ""):gmatch("%d+") do
+    numbers[#numbers + 1] = n
+  end
+  for n = 1, math.min(#numbers, S.teams_max) do
+    local bx = x + w - S.team_inset - n * S.team - (n - 1) * S.team_gap
+    local by = y + S.team_inset
+    Plate("team_badge", bx, by, S.team, S.team, LO.prio.part)
+    LineC(numbers[#numbers - n + 1], bx + S.team / 2, by + S.team / 2, 0.6)
+  end
+end
+
+-- A set card (kind "set", docs/framework/pick-cards.md §1): the player's face, the set's dock numbers, its name plate
+-- and its line.
+local function DrawSet(c, x, y, w, cx)
+  local S = LO.set
+  Face(Int(c.card), cx, y + LO.face_y, LO.face)
+  TeamBadges(c.badge, x, y, w)
+  Plate("set_plate", x + 30, y + LO.name_y - S.plate_h / 2, w - 60, S.plate_h, LO.prio.part)
+  LineC(tostring(c.title or ""), cx, y + LO.name_y, 0.9)
+  LineC(tostring(c.subtitle or ""), cx, y + LO.name_y + S.plate_h, 0.68)
+end
+
+-- The «New» card (kind "new"): a card with a dashed border (the bank's «New» card, VRFW.dashed_frame), a «+», its
+-- title and its line.
+local function DrawNew(c, x, y, w, h, cx)
+  local S = LO.set
+  local py = y + LO.face_y
+  Plate("new_fill", x, y, w, h, LO.prio.card)
+  for _, p in ipairs(VRFW.dashed_frame.pieces(x, y, w, h, S.dash_scale)) do
+    Plate("new_" .. p.shape, p.x, p.y, p.w, p.h, LO.prio.part)
+  end
+  Plate("new_plus", cx - S.plus / 2, py - S.plus_bar / 2, S.plus, S.plus_bar, LO.prio.part)
+  Plate("new_plus", cx - S.plus_bar / 2, py - S.plus / 2, S.plus_bar, S.plus, LO.prio.part)
+  LineC(tostring(c.title or ""), cx, y + LO.name_y, 0.9)
+  LineC(tostring(c.subtitle or ""), cx, y + LO.name_y + S.plate_h, 0.68)
+end
+
 local function DrawCard(i, k)
   local c = cards[i]
   local x, y, w, h = CardX(k), LO.top, LO.card_w, LO.card_h
@@ -475,6 +524,17 @@ local function DrawCard(i, k)
   local on = sel == i
   if on then
     Plate("focus", x - LO.focus, y - LO.focus, w + 2 * LO.focus, h + 2 * LO.focus, LO.prio.focus)
+  end
+  zones[i] = {x = cx, y = y + h / 2, hw = w / 2, hh = h / 2}
+  if c.kind == "new" then
+    DrawNew(c, x, y, w, h, cx)
+    return
+  end
+  if c.kind == "set" then
+    Plate("rarity_0", x - LO.border, y - LO.border, w + 2 * LO.border, h + 2 * LO.border, LO.prio.frame)
+    Plate("card", x, y, w, h, LO.prio.card)
+    DrawSet(c, x, y, w, cx)
+    return
   end
   Plate("rarity_" .. Int(c.rarity), x - LO.border, y - LO.border, w + 2 * LO.border, h + 2 * LO.border, LO.prio.frame)
   Plate(c.disabled == true and "card_disabled" or "card", x, y, w, h, LO.prio.card)
@@ -512,7 +572,6 @@ local function DrawCard(i, k)
     Plate("badge", x + 40, by, w - 80, LO.badge_h, LO.prio.part)
     LineC(badge, cx, by + LO.badge_h / 2, 0.72)
   end
-  zones[i] = {x = cx, y = y + h / 2, hw = w / 2, hh = h / 2}
 end
 
 local function DrawAll()
@@ -819,7 +878,6 @@ function Step()
   end
   -- Redraws once every texture being waited for finished loading.
   if Kit.waiting then
-    Kit.settle()
     if not Kit.pending() then
       DrawAll()
     end

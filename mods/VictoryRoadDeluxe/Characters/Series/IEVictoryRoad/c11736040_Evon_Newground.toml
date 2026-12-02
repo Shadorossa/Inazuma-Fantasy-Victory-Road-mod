@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736040"  # Evon Newground
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "evon_newground"  # Evon Newground
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+who00280 = 20  # Three-Legged Rush
+who01030 = 38  # Sword of the King
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xFE462E4D  # MF/DF · mountain
+id = "c11736040"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bola Dócil II II II[C]\\nControlo [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]従順なボール II II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]温顺之球 II II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]溫順之球 II II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736040"
+head = "_face/11_VICTORY/c11736040/c11736040.g4tx"
+hair = "#ECD4E4"
+face = "#FEDACA"
+iris = "#D38B43"
+skin = "#FFDACA"

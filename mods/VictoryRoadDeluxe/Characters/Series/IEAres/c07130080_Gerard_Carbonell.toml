@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07130080"  # Gerard Carbonell
-moves = [
-  { move = 0xC0A013E6, level = 13 },                        # Liar Shot
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x1D8F2331, level = 30 },                        # Yo-Yo Ball
-  { move = 0x5FE1545F, level = 38 },                        # Flame Veil
-]
+id = "gerard_carbonell"  # Gerard Carbonell
+
+[edit.moves]
+who00580 = 13  # Liar Shot
+whd00600 = 20  # Gravestone
+whd00650 = 30  # Yo-Yo Ball
+who00460 = 38  # Flame Veil
 
 [[edit.cards]]
-id = 0x0EBBE824  # DF/MF · forest
+id = "c07130080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lápide de pedra[C]\\nPor cada colega de Floresta 
 description.ja = "[CPASSIVE01]石の墓標[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]石碑[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]石碑[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130080"
+head = "_face/07_ARES/c07130080/c07130080.g4tx"
+hair = "#E5D1B9"
+face = "#BE8E68"
+iris = "#ABC7DD"
+skin = "#BE8E68"

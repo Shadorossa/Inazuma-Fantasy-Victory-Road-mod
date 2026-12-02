@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003870"
-moves = [
-  { move = 0x6F918884, level = 4 },                         # Easy Breezy
-  { move = 0xC4D13C6B, level = 15 },                        # Katana Kick
-  { move = 0x14D1ED15, level = 26 },                        # Jumping Jack
-  { move = 0x4FE09C7A, level = 35 },                        # Acrobatic Keep
-]
+id = "hal_l_w_n"
+
+[edit.moves]
+who00740 = 4  # Easy Breezy
+whs01500 = 15  # Katana Kick
+whs01490 = 26  # Jumping Jack
+who00870 = 35  # Acrobatic Keep
 
 [[edit.cards]]
-id = 0x2891B955  # MF/FW · mountain
+id = "c04003870"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Juba de leão[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]獅子のたてがみ[C]\\nピッチ上の[CPASSIVE01]秋空チャレンジャーズ[C]の味方1人につき：\\nキック[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]狮子鬃毛[C]\\n场上每有1名[CPASSIVE01]秋空挑战者[C]的队友：踢力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獅子鬃毛[C]\\n場上每有1名[CPASSIVE01]秋空挑戰者[C]的隊友：踢力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003870"
+head = "_face/04_GO1/c04003870/c04003870.g4tx"
+hair = "#7A83A0"
+face = "#F8C89A"
+iris = "#A6684F"
+skin = "#F8C89A"

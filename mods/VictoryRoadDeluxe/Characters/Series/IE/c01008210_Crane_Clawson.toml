@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008210"  # Crane Clawson
-moves = [
-  { move = 0x6B1CF436, level = 14 },                        # Bewildered
-  { move = 0x142DBE2A, level = 21 },                        # Foul Offence
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
-]
+id = "crane_clawson"  # Crane Clawson
+
+[edit.moves]
+who00140 = 14  # Bewildered
+who00210 = 21  # Foul Offence
+whs00210 = 25  # Cross Drive
+whd00190 = 40  # Divine Stamp
 
 [[edit.cards]]
-id = 0xF66533A3  # MF/DF · wind
+id = "c01008210"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Abertura fresca[C]\\nNo início de cada parte: ten
 description.ja = "[CPASSIVE01]新鮮な切り出し[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]清新开局[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]清新開局[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008210"
+head = "_face/01_IE1/c01008210/c01008210.g4tx"
+hair = "#EADDBA"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

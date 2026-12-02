@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037850"  # Rich Fowler
-moves = [
-  { move = 0xD824318D, level = 18 },                        # Swan Dive
-  { move = 0xBA833662, level = 38 },                        # Million Hands
-  { move = 0x5E7E4775, level = 39 },                        # Table-Turner
-  { move = 0xEA12530F, level = 51 },                        # Double Rocket
-]
+id = "rich_fowler"  # Rich Fowler
+
+[edit.moves]
+whk00370 = 18  # Swan Dive
+whk00630 = 38  # Million Hands
+whk00280 = 39  # Table-Turner
+whk00350 = 51  # Double Rocket
 
 [[edit.cards]]
-id = 0x17C208DE  # GK/DF · fire
+id = "c03037850"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito do azarão do fogo[C]\\nSe estiver a per
 description.ja = "[CPASSIVE01]炎の逆境の闘志[C]\\nビハインド中：チーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之逆境斗志[C]\\n落后时：全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之逆境鬥志[C]\\n落後時：全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037850"
+head = "_face/03_IE3/c03037850/c03037850.g4tx"
+hair = "#B3B8B8"
+face = "#F7E5CB"
+iris = "#4F4B50"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140010"  # Asuna Sugami
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0x6E53E2B3, level = 30 },                        # Angel Ball
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x1C8CE2B8, level = 38 },                        # God Knows
-]
+id = "asuna_sugami"  # Asuna Sugami
+
+[edit.moves]
+who00680 = 13  # Log Roll
+who00640 = 30  # Angel Ball
+who01060 = 30  # Easy Breezy Kid
+whs00340 = 38  # God Knows
 
 [[edit.cards]]
-id = 0xC223BAD9  # FW/MF · wind
+id = "c11140010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Prece da baía[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]湾の祈り[C]\\n[CPASSIVE01]海カモメサッカークラブ[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]海湾祈祷[C]\\n[CPASSIVE01]海鸥足球俱乐部[C]的队友进球时：踢力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]海灣祈禱[C]\\n[CPASSIVE01]海鷗足球俱樂部[C]的隊友進球時：踢力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140010"
+head = "_face/11_VICTORY/c11140010/c11140010.g4tx"
+hair = "#E0D5B5"
+face = "#F9D6C8"
+iris = "#73998C"
+skin = "#FFDBCD"

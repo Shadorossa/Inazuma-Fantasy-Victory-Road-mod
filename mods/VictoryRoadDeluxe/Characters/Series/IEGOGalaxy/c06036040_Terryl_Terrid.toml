@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036040"  # Terryl Terrid
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0xD0A1DBC3, level = 28 },                        # Bungee Ball Burst
-  { move = 0x0A3F27B7, level = 38 },                        # Foul Offence 3
-  { move = 0x43B5739B, level = 45 },                        # Lightning Bolt
-]
+id = "terryl_terrid"  # Terryl Terrid
+
+[edit.moves]
+who00300 = 1  # Double Touch
+who00990 = 28  # Bungee Ball Burst
+who00600 = 38  # Foul Offence 3
+who00370 = 45  # Lightning Bolt
 
 [[edit.cards]]
-id = 0xEA4E20E5  # MF/DF · fire
+id = "c06036040"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 104, control = 207, technique = 296, pressure = 124, physical = 239, intelligence = 142, agility = 238, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulmão da equipa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]チームの心肺[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]球队之肺[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊之肺[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036040"
+head = "_face/06_GO3/c06036040/c06036040.g4tx"
+hair = "#D88A97"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140510"  # Hopkins Foamcrest
-moves = [
-  { move = 0x96A7CD7D, level = 13 },                        # Tsunami Wall
-  { move = 0x422A60B1, level = 20 },                        # Barrier Reef
-  { move = 0xC636A810, level = 30 },                        # Combustion Catch
-  { move = 0x5E7E4775, level = 38 },                        # Table-Turner
-]
+id = "hopkins_foamcrest"  # Hopkins Foamcrest
+
+[edit.moves]
+whk00200 = 13  # Tsunami Wall
+whk00590 = 20  # Barrier Reef
+whk00760 = 30  # Combustion Catch
+whk00280 = 38  # Table-Turner
 
 [[edit.cards]]
-id = 0xC4E87832  # GK/DF · wind
+id = "c11140510"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro que anima[C]\\nAo fazer uma defesa: tensão d
 description.ja = "[CPASSIVE01]励ます壁[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]鼓舞之墙[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]鼓舞之牆[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140510"
+head = "_face/11_VICTORY/c11140510/c11140510.g4tx"
+hair = "#395F5F"
+face = "#DB8E62"
+iris = "#789797"
+skin = "#DB8E62"

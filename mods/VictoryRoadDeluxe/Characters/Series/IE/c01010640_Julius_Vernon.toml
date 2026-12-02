@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010640"  # Julius Vernon
-moves = [
-  { move = 0xBFCC20E7, level = 14 },                        # Wood Chopper
-  { move = 0xC2BBD4A2, level = 19 },                        # Wild Claw
-  { move = 0x44E1A25A, level = 29 },                        # Pressure Punch
-  { move = 0xEBD03938, level = 42 },                        # Utter Gutsiness Catch
-]
+id = "julius_vernon"  # Julius Vernon
+
+[edit.moves]
+whk00130 = 14  # Wood Chopper
+whk00160 = 19  # Wild Claw
+whk00090 = 29  # Pressure Punch
+whk00250 = 42  # Utter Gutsiness Catch
 
 [[edit.cards]]
-id = 0x74CF6E65  # GK/DF · mountain
+id = "c01010640"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 186, technique = 155, pressure = 257, physical = 171, intelligence = 207, agility = 234, freedom = 389 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Barreira firme da montanha[C]\\nPor cada colega «
 description.ja = "[CPASSIVE01]山の揺るぎない防壁[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n獲得テンション[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之坚定屏障[C]\\n场上每有1名「射手」的队友：获得的气势[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之堅定屏障[C]\\n場上每有1名「射手」的隊友：獲得的氣勢[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010640"
+head = "_face/01_IE1/c01010640/c01010640.g4tx"
+hair = "#9D7F74"
+face = "#EBAE6D"
+iris = "#000000"
+skin = "#EBAE6D"

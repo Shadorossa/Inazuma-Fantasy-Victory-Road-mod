@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005420"  # Viv Grey
-moves = [
-  { move = 0xB633C4E1, level = 10 },                        # Photon Crash
-  { move = 0x6633159F, level = 21 },                        # Gravitation
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x514A6198, level = 43 },                        # Asteroid Belt
-]
+id = "viv_grey"  # Viv Grey
+
+[edit.moves]
+whd00290 = 10  # Photon Crash
+whd00300 = 21  # Gravitation
+who00080 = 30  # Zigzag Spark
+whd00420 = 43  # Asteroid Belt
 
 [[edit.cards]]
-id = 0x2BAFC40F  # DF/MF · fire
+id = "c01005420"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 188, technique = 161, pressure = 182, physical = 265, intelligence = 192, agility = 186, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força rochosa[C]\\nQuando um colega ganha um duel
 description.ja = "[CPASSIVE01]岩の剛力[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]岩石力量[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]岩石力量[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005420"
+head = "_face/01_IE1/c01005420/c01005420.g4tx"
+hair = "#C9C6A5"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

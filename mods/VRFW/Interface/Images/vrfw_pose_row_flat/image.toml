@@ -5,251 +5,195 @@ type = "VRFW.Image"
 # script gen_flat.py; to change a colour, change its recipe's rgb. The roles: options.toml
 # [defaults.pose_row.layout.carousel.art].
 schema = 1
+atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
 id = "vrfw_pose_row_flat"
 size = [484, 44]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_backdrop_block"
+size = [40, 40]
+recipe = "backdrop"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_backdrop"
+x = 4
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_card_block"
+x = 44
+size = [40, 40]
+recipe = "card"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_card"
+x = 48
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_card_focus_block"
+x = 88
+size = [40, 40]
+recipe = "card_focus"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_card_focus"
+x = 92
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_panel_ground_block"
+x = 132
+size = [40, 40]
+recipe = "panel_ground"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_panel_ground"
+x = 136
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_info_ground_block"
+x = 176
+size = [40, 40]
+recipe = "info_ground"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_info_ground"
+x = 180
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_block"
+x = 220
+size = [40, 40]
+recipe = "cell"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell"
+x = 224
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_filled_block"
+x = 264
+size = [40, 40]
+recipe = "cell_filled"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_filled"
+x = 268
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_border_block"
+x = 308
+size = [40, 40]
+recipe = "cell_border"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_border"
+x = 312
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_glow_block"
+x = 352
+size = [40, 40]
+recipe = "cell_glow"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_glow"
+x = 356
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_name_block"
+x = 396
+size = [40, 40]
+recipe = "cell_name"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_cell_name"
+x = 400
+y = 4
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_action_block"
+x = 440
+size = [40, 40]
+recipe = "action"
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_pose_row_flat_action"
+x = 444
+y = 4
+size = [32, 32]
 
 [[VRFW.ImageRecipe]]
 id = "backdrop"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [5, 13, 31] }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_backdrop_block"
-texture = "vrfw_pose_row_flat"
-x = 0
-y = 0
-size = [40, 40]
-recipe = "backdrop"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_backdrop"
-texture = "vrfw_pose_row_flat"
-x = 4
-y = 4
-size = [32, 32]
-
 [[VRFW.ImageRecipe]]
 id = "card"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [26, 43, 87] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_card_block"
-texture = "vrfw_pose_row_flat"
-x = 44
-y = 0
-size = [40, 40]
-recipe = "card"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_card"
-texture = "vrfw_pose_row_flat"
-x = 48
-y = 4
-size = [32, 32]
 
 [[VRFW.ImageRecipe]]
 id = "card_focus"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [23, 61, 148] }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_card_focus_block"
-texture = "vrfw_pose_row_flat"
-x = 88
-y = 0
-size = [40, 40]
-recipe = "card_focus"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_card_focus"
-texture = "vrfw_pose_row_flat"
-x = 92
-y = 4
-size = [32, 32]
-
 [[VRFW.ImageRecipe]]
 id = "panel_ground"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [23, 61, 148] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_panel_ground_block"
-texture = "vrfw_pose_row_flat"
-x = 132
-y = 0
-size = [40, 40]
-recipe = "panel_ground"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_panel_ground"
-texture = "vrfw_pose_row_flat"
-x = 136
-y = 4
-size = [32, 32]
 
 [[VRFW.ImageRecipe]]
 id = "info_ground"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [18, 48, 122] }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_info_ground_block"
-texture = "vrfw_pose_row_flat"
-x = 176
-y = 0
-size = [40, 40]
-recipe = "info_ground"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_info_ground"
-texture = "vrfw_pose_row_flat"
-x = 180
-y = 4
-size = [32, 32]
-
 [[VRFW.ImageRecipe]]
 id = "cell"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [31, 74, 168] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_block"
-texture = "vrfw_pose_row_flat"
-x = 220
-y = 0
-size = [40, 40]
-recipe = "cell"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell"
-texture = "vrfw_pose_row_flat"
-x = 224
-y = 4
-size = [32, 32]
 
 [[VRFW.ImageRecipe]]
 id = "cell_filled"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [43, 94, 199] }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_filled_block"
-texture = "vrfw_pose_row_flat"
-x = 264
-y = 0
-size = [40, 40]
-recipe = "cell_filled"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_filled"
-texture = "vrfw_pose_row_flat"
-x = 268
-y = 4
-size = [32, 32]
-
 [[VRFW.ImageRecipe]]
 id = "cell_border"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [77, 128, 230] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_border_block"
-texture = "vrfw_pose_row_flat"
-x = 308
-y = 0
-size = [40, 40]
-recipe = "cell_border"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_border"
-texture = "vrfw_pose_row_flat"
-x = 312
-y = 4
-size = [32, 32]
 
 [[VRFW.ImageRecipe]]
 id = "cell_glow"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [140, 230, 255] }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_glow_block"
-texture = "vrfw_pose_row_flat"
-x = 352
-y = 0
-size = [40, 40]
-recipe = "cell_glow"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_glow"
-texture = "vrfw_pose_row_flat"
-x = 356
-y = 4
-size = [32, 32]
-
 [[VRFW.ImageRecipe]]
 id = "cell_name"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [14, 34, 86] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_name_block"
-texture = "vrfw_pose_row_flat"
-x = 396
-y = 0
-size = [40, 40]
-recipe = "cell_name"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_cell_name"
-texture = "vrfw_pose_row_flat"
-x = 400
-y = 4
-size = [32, 32]
 
 # a place whose rewards wait for a claim (the place's `action`): its cell border, its «Reward!» plates
 [[VRFW.ImageRecipe]]
 id = "action"
 canvas = [40, 40]
 ops = [{ op = "opaque" }, { op = "fill", rgb = [255, 196, 46] }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_action_block"
-texture = "vrfw_pose_row_flat"
-x = 440
-y = 0
-size = [40, 40]
-recipe = "action"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/vrfw_pose_row_flat/vrfw_pose_row_flat.g4tx"
-id = "vrfw_pose_row_flat_action"
-texture = "vrfw_pose_row_flat"
-x = 444
-y = 4
-size = [32, 32]

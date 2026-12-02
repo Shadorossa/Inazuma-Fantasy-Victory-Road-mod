@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027440"  # Herman Chauvin
-moves = [
-  { move = 0x5DA7EA06, level = 2 },                         # Boomerang Bluff
-  { move = 0x81FC5E34, level = 20 },                        # Driving Header
-  { move = 0x4FE09C7A, level = 36 },                        # Acrobatic Keep
-  { move = 0x2B8C597E, level = 47 },                        # Fugue Wave
-]
+id = "herman_chauvin"  # Herman Chauvin
+
+[edit.moves]
+who00760 = 2  # Boomerang Bluff
+whs02460 = 20  # Driving Header
+who00870 = 36  # Acrobatic Keep
+who00830 = 47  # Fugue Wave
 
 [[edit.cards]]
-id = 0x5973DC71  # MF/FW · mountain
+id = "c05027440"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pressão asfixiante[C]\\nPor cada colega «Cérebr
 description.ja = "[CPASSIVE01]息詰まる圧力[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]窒息式压迫[C]\\n场上每有1名「智将」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]窒息式壓迫[C]\\n場上每有1名「智將」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027440"
+head = "_face/05_GO2/c05027440/c05027440.g4tx"
+hair = "#A79A8A"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

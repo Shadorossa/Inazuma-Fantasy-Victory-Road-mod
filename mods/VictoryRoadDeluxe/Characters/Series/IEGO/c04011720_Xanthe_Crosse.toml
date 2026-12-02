@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011720"  # Xanthe Crosse
-moves = [
-  { move = 0xA9E3374B, level = 4 },                         # Cyclone Sprint
-  { move = 0xC4D13C6B, level = 43 },                        # Katana Kick
-  { move = 0xD0AF516E, level = 43 },                        # Asteride
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-]
+id = "xanthe_crosse"  # Xanthe Crosse
+
+[edit.moves]
+whd00780 = 4  # Cyclone Sprint
+whs01500 = 43  # Katana Kick
+whs02000 = 43  # Asteride
+who00020 = 62  # Flurry Dash
 
 [[edit.cards]]
-id = 0xC9D3EB16  # MF/DF · wind
+id = "c04011720"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011720"
+head = "_face/04_GO1/c04011720/c04011720.g4tx"
+hair = "#423C36"
+face = "#F8C89A"
+iris = "#CCA045"
+skin = "#F8C89A"

@@ -6,6 +6,7 @@ type = "VRFW.Image"
 # git-ignored and shipped as a frozen asset (tools/VictoryRoadDeluxe/achievements_room_frozen_assets.tsv), made by the scratch repo's
 # research/scripts/sd/figure_sprites.py.
 schema = 1
+atlas = "#/menu/220_img/sd490221500_sprite/sd490221500_sprite.g4tx"
 
 [[VRFW.ImageRecipe]]
 id = "sd490221500_sprite_dark"
@@ -13,27 +14,16 @@ png = "sd490221500_sprite.png"
 ops = [{ op = "fill", rgb = [0, 0, 0] }]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/220_img/sd490221500_sprite/sd490221500_sprite.g4tx"
-id = "sd490221500_sprite"
 png = "sd490221500_sprite.png"
 
+[[VRFW.ImageTexture.sprites]]
+id = "sd490221500_sprite"
+size = [512, 512]
+
 [[VRFW.ImageTexture]]
-atlas = "#/menu/220_img/sd490221500_sprite/sd490221500_sprite.g4tx"
 id = "sd490221500_sprite_dark"
 recipe = "sd490221500_sprite_dark"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/sd490221500_sprite/sd490221500_sprite.g4tx"
-id = "sd490221500_sprite"
-texture = "sd490221500_sprite"
-x = 0
-y = 0
-size = [512, 512]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/220_img/sd490221500_sprite/sd490221500_sprite.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "sd490221500_sprite_dark"
-texture = "sd490221500_sprite_dark"
-x = 0
-y = 0
 size = [512, 512]

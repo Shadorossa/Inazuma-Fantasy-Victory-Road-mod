@@ -2,7 +2,7 @@ type = "VictoryRoadDeluxe.FriendlyZone"
 # The friendly zones: 50 zones of 511 5v5 friendlies («pachangas») against the teams of Teams/zone_teams.toml (each
 # friendly names its team: the players and the name come from it), the music of each saga and how the levels scale.
 # Each friendly is one pachanga NPC of the BasicQOL school hub once its zone's `after` Chronicle game is won at one of
-# the `after_won` difficulties (the rule of the board points they had until 2026-11-20). Read by Scripts/friendly_zones.lua; schema Framework/DeclSchemas/friendly_zone.toml.
+# the `after_won` difficulties (the rule of the board points they had until 2026-11-20). Read by Scripts/friendly_zones.lua; schema Framework/Schemas/friendly_zone.toml.
 schema = 1
 
 [VictoryRoadDeluxe.FriendlyLevel]
@@ -44,6 +44,23 @@ after_won = [1]
 title = "friendly_zone_name_ie1_raimon"
 stadium = "s10g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie1_raimon"
+text.en = "Raimon Junior High"
+text.es = "Instituto Raimon"
+text.fr = "Collège Raimon"
+text.de = "Raimon-Mittelschule"
+text.it = "Istituto Raimon"
+text.pt = "Escola Raimon"
+text.ja = "雷門中"
+text.zh_hans = "雷门中学"
+text.zh_hant = "雷門中學"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_inazuma_town"
 game = "ie2"
@@ -51,6 +68,23 @@ after = "fbtl_cro02_010_010"
 after_won = [1]
 title = "friendly_zone_name_ie2_inazuma_town"
 stadium = "s42g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_inazuma_town"
+text.en = "Inazuma Town"
+text.es = "Ciudad Inazuma"
+text.fr = "Ville d'Inazuma"
+text.de = "Inazuma-Stadt"
+text.it = "Città di Inazuma"
+text.pt = "Cidade Inazuma"
+text.ja = "稲妻町"
+text.zh_hans = "稻妻町"
+text.zh_hant = "稻妻町"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_fuji_forest"
@@ -60,6 +94,23 @@ after_won = [1]
 title = "friendly_zone_name_ie2_fuji_forest"
 stadium = "s13g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_fuji_forest"
+text.en = "Mount Fuji Forest"
+text.es = "Bosque del monte Fuji"
+text.fr = "Forêt du mont Fuji"
+text.de = "Wald am Fuji"
+text.it = "Foresta del monte Fuji"
+text.pt = "Floresta do monte Fuji"
+text.ja = "富士の樹海"
+text.zh_hans = "富士树海"
+text.zh_hant = "富士樹海"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_osaka"
 game = "ie2"
@@ -67,6 +118,23 @@ after = "fbtl_cro02_090_010"
 after_won = [1]
 title = "friendly_zone_name_ie2_osaka"
 stadium = "s49g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_osaka"
+text.en = "Osaka (Naniwa)"
+text.es = "Osaka (Naniwa)"
+text.fr = "Osaka (Naniwa)"
+text.de = "Osaka (Naniwa)"
+text.it = "Osaka (Naniwa)"
+text.pt = "Osaka (Naniwa)"
+text.ja = "大阪（ナニワ）"
+text.zh_hans = "大阪（浪速）"
+text.zh_hant = "大阪（浪速）"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_fukuoka"
@@ -76,6 +144,23 @@ after_won = [1]
 title = "friendly_zone_name_ie2_fukuoka"
 stadium = "s51g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_fukuoka"
+text.en = "Fukuoka"
+text.es = "Fukuoka"
+text.fr = "Fukuoka"
+text.de = "Fukuoka"
+text.it = "Fukuoka"
+text.pt = "Fukuoka"
+text.ja = "福岡"
+text.zh_hans = "福冈"
+text.zh_hant = "福岡"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_hokkaido"
 game = "ie2"
@@ -83,6 +168,23 @@ after = "fbtl_cro02_040_010"
 after_won = [1]
 title = "friendly_zone_name_ie2_hokkaido"
 stadium = "s30g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_hokkaido"
+text.en = "Hokkaido"
+text.es = "Hokkaido"
+text.fr = "Hokkaido"
+text.de = "Hokkaido"
+text.it = "Hokkaido"
+text.pt = "Hokkaido"
+text.ja = "北海道"
+text.zh_hans = "北海道"
+text.zh_hant = "北海道"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_ehime"
@@ -92,6 +194,23 @@ after_won = [1]
 title = "friendly_zone_name_ie2_ehime"
 stadium = "s48g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_ehime"
+text.en = "Ehime"
+text.es = "Ehime"
+text.fr = "Ehime"
+text.de = "Ehime"
+text.it = "Ehime"
+text.pt = "Ehime"
+text.ja = "愛媛"
+text.zh_hans = "爱媛"
+text.zh_hant = "愛媛"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_okinawa"
 game = "ie2"
@@ -99,6 +218,23 @@ after = "fbtl_cro02_130_010"
 after_won = [1]
 title = "friendly_zone_name_ie2_okinawa"
 stadium = "s52g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_okinawa"
+text.en = "Okinawa"
+text.es = "Okinawa"
+text.fr = "Okinawa"
+text.de = "Okinawa"
+text.it = "Okinawa"
+text.pt = "Okinawa"
+text.ja = "沖縄"
+text.zh_hans = "冲绳"
+text.zh_hant = "沖繩"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_kyoto"
@@ -108,6 +244,23 @@ after_won = [1]
 title = "friendly_zone_name_ie2_kyoto"
 stadium = "s47g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_kyoto"
+text.en = "Kyoto"
+text.es = "Kioto"
+text.fr = "Kyoto"
+text.de = "Kyoto"
+text.it = "Kyoto"
+text.pt = "Quioto"
+text.ja = "京都"
+text.zh_hans = "京都"
+text.zh_hant = "京都"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_redux_ship"
 game = "ie2"
@@ -115,6 +268,23 @@ after = "fbtl_cro02_080_010"
 after_won = [1]
 title = "friendly_zone_name_ie2_redux_ship"
 stadium = "s48g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_redux_ship"
+text.en = "Royal Academy Redux Ship"
+text.es = "Barco de la Royal Academy Redux"
+text.fr = "Navire de la Royal Academy Redux"
+text.de = "Schiff der Royal Academy Redux"
+text.it = "Nave della Royal Academy Redux"
+text.pt = "Navio da Royal Academy Redux"
+text.ja = "真帝国学園の艦内"
+text.zh_hans = "真帝国学园舰内"
+text.zh_hant = "真帝國學園艦內"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie2_nara"
@@ -124,6 +294,23 @@ after_won = [1]
 title = "friendly_zone_name_ie2_nara"
 stadium = "s40g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie2_nara"
+text.en = "Nara"
+text.es = "Nara"
+text.fr = "Nara"
+text.de = "Nara"
+text.it = "Nara"
+text.pt = "Nara"
+text.ja = "奈良"
+text.zh_hans = "奈良"
+text.zh_hant = "奈良"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_japan"
 game = "ie3"
@@ -131,6 +318,23 @@ after = "fbtl_cro03_010_010"
 after_won = [1]
 title = "friendly_zone_name_ie3_japan"
 stadium = "s42g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_japan"
+text.en = "Japan (IE3)"
+text.es = "Japón (IE3)"
+text.fr = "Japon (IE3)"
+text.de = "Japan (IE3)"
+text.it = "Giappone (IE3)"
+text.pt = "Japão (IE3)"
+text.ja = "日本（IE3）"
+text.zh_hans = "日本（IE3）"
+text.zh_hant = "日本（IE3）"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_japan"
@@ -140,6 +344,23 @@ after_won = [1]
 title = "friendly_zone_name_ie3_liocott_japan"
 stadium = "s57g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_japan"
+text.en = "Liocott Island – Japan Area"
+text.es = "Isla Liocott (zona de Japón)"
+text.fr = "Archipel de Liocott - Zone du Japon"
+text.de = "Liocott Insel – Japan"
+text.it = "Isola di Liocott - Area giapponese"
+text.pt = "Ilha Liocott - Área do Japão"
+text.ja = "ライオコット[島/とう]　ジャパンエリア"
+text.zh_hans = "莱欧克特岛 日本区"
+text.zh_hant = "萊歐克特島 日本區"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_south_america"
 game = "ie3"
@@ -147,6 +368,23 @@ after = "fbtl_cro03_150_010"
 after_won = [1]
 title = "friendly_zone_name_ie3_liocott_south_america"
 stadium = "s61g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_south_america"
+text.en = "Liocott: Brazil and Argentina Areas"
+text.es = "Liocott: zonas de Brasil y Argentina"
+text.fr = "Liocott : zones du Brésil et d'Argentine"
+text.de = "Liocott: Brasilien- und Argentinien-Bereich"
+text.it = "Liocott: zone di Brasile e Argentina"
+text.pt = "Liocott: zonas do Brasil e da Argentina"
+text.ja = "ライオコット島 ブラジル・アルゼンチンエリア"
+text.zh_hans = "莱奥科特岛 巴西・阿根廷区"
+text.zh_hant = "萊奧科特島 巴西・阿根廷區"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_cotarl"
@@ -156,6 +394,23 @@ after_won = [1]
 title = "friendly_zone_name_ie3_liocott_cotarl"
 stadium = "s62g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_cotarl"
+text.en = "Liocott Island – Côte-Victoire Area"
+text.es = "Isla Liocott (zona de Costail)"
+text.fr = "Archipel de Liocott - Zone de Costail"
+text.de = "Liocott Insel – Côte-Victoire"
+text.it = "Isola di Liocott - Area di Cotarl"
+text.pt = "Ilha Liocott - Área de Côte-Victoire"
+text.ja = "ライオコット[島/とう]　コトアールエリア"
+text.zh_hans = "莱欧克特岛 科特亚鲁区"
+text.zh_hant = "萊歐克特島 科特亞魯區"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_usa"
 game = "ie3"
@@ -163,6 +418,23 @@ after = "fbtl_cro03_090_010"
 after_won = [1]
 title = "friendly_zone_name_ie3_liocott_usa"
 stadium = "s56g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_usa"
+text.en = "Liocott: USA Area"
+text.es = "Liocott: zona de Estados Unidos"
+text.fr = "Liocott : zone des États-Unis"
+text.de = "Liocott: USA-Bereich"
+text.it = "Liocott: zona degli Stati Uniti"
+text.pt = "Liocott: zona dos Estados Unidos"
+text.ja = "ライオコット島 アメリカエリア"
+text.zh_hans = "莱奥科特岛 美国区"
+text.zh_hant = "萊奧科特島 美國區"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_europe"
@@ -172,6 +444,23 @@ after_won = [1]
 title = "friendly_zone_name_ie3_liocott_europe"
 stadium = "s54g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_europe"
+text.en = "Liocott: Italy and England Areas"
+text.es = "Liocott: zonas de Italia e Inglaterra"
+text.fr = "Liocott : zones de l'Italie et de l'Angleterre"
+text.de = "Liocott: Italien- und England-Bereich"
+text.it = "Liocott: zone di Italia e Inghilterra"
+text.pt = "Liocott: zonas de Itália e Inglaterra"
+text.ja = "ライオコット島 イタリア・イギリスエリア"
+text.zh_hans = "莱奥科特岛 意大利・英国区"
+text.zh_hant = "萊奧科特島 義大利・英國區"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "ie3_liocott_roads"
 game = "ie3"
@@ -179,6 +468,23 @@ after = "fbtl_cro03_060_010"
 after_won = [1]
 title = "friendly_zone_name_ie3_liocott_roads"
 stadium = "s53g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_ie3_liocott_roads"
+text.en = "Liocott: Roads and Stadiums"
+text.es = "Liocott: caminos y estadios"
+text.fr = "Liocott : routes et stades"
+text.de = "Liocott: Wege und Stadien"
+text.it = "Liocott: strade e stadi"
+text.pt = "Liocott: caminhos e estádios"
+text.ja = "ライオコット島 道とスタジアム"
+text.zh_hans = "莱奥科特岛 道路与球场"
+text.zh_hant = "萊奧科特島 道路與球場"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_raimon"
@@ -188,6 +494,23 @@ after_won = [1]
 title = "friendly_zone_name_go_raimon"
 stadium = "s22g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_raimon"
+text.en = "Raimon Junior High (GO)"
+text.es = "Instituto Raimon (GO)"
+text.fr = "Collège Raimon (GO)"
+text.de = "Raimon-Mittelschule (GO)"
+text.it = "Istituto Raimon (GO)"
+text.pt = "Escola Raimon (GO)"
+text.ja = "雷門中（GO）"
+text.zh_hans = "雷门中学（GO）"
+text.zh_hant = "雷門中學（GO）"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_inazuma_town"
 game = "go"
@@ -195,6 +518,23 @@ after = "fbtl_cro04_020_010"
 after_won = [1]
 title = "friendly_zone_name_go_inazuma_town"
 stadium = "s26g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_inazuma_town"
+text.en = "Inazuma Town (GO)"
+text.es = "Ciudad Inazuma (GO)"
+text.fr = "Ville d'Inazuma (GO)"
+text.de = "Inazuma-Stadt (GO)"
+text.it = "Città di Inazuma (GO)"
+text.pt = "Cidade Inazuma (GO)"
+text.ja = "稲妻町（GO）"
+text.zh_hans = "稻妻町（GO）"
+text.zh_hant = "稻妻町（GO）"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_prodigy_grammar"
@@ -204,6 +544,23 @@ after_won = [1]
 title = "friendly_zone_name_go_prodigy_grammar"
 stadium = "s27g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_prodigy_grammar"
+text.en = "Prodigy Grammar"
+text.es = "Empollones"
+text.fr = "Surdoués"
+text.de = "Prodigy Grammar"
+text.it = "Istituto Superiore per Prodigi"
+text.pt = "Instituto Eito"
+text.ja = "[栄都学園/えいとがくえん]"
+text.zh_hans = "荣都"
+text.zh_hant = "榮都"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_milky_way"
 game = "go"
@@ -211,6 +568,23 @@ after = "fbtl_cro04_040_010"
 after_won = [1]
 title = "friendly_zone_name_go_milky_way"
 stadium = "s63g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_milky_way"
+text.en = "Milky Way Charter"
+text.es = "Vía Láctea"
+text.fr = "Voie lactée"
+text.de = "Milky Way Charter"
+text.it = "Collegio Via Lattea"
+text.pt = "Tengawara"
+text.ja = "[天河原中/てんがわらちゅう]"
+text.zh_hans = "天河原"
+text.zh_hant = "天河原"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_almighty_faith"
@@ -220,6 +594,23 @@ after_won = [1]
 title = "friendly_zone_name_go_almighty_faith"
 stadium = "s64g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_almighty_faith"
+text.en = "Almighty Faith"
+text.es = "Poderosa Fe"
+text.fr = "Foi toute-puissante"
+text.de = "Almighty Faith"
+text.it = "Collegio Fiducia Incrollabile"
+text.pt = "Mannouzaka"
+text.ja = "[万能坂中/まんのうざかちゅう]"
+text.zh_hans = "万能坂"
+text.zh_hant = "萬能坂"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_royal_academy"
 game = "go"
@@ -227,6 +618,23 @@ after = "fbtl_cro04_060_010"
 after_won = [1]
 title = "friendly_zone_name_go_royal_academy"
 stadium = "s65g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_royal_academy"
+text.en = "Royal Academy"
+text.es = "Royal Academy"
+text.fr = "Royal Academy"
+text.de = "Royal Academy"
+text.it = "Royal Academy"
+text.pt = "Instituto Imperial"
+text.ja = "[帝国学園/ていこくがくえん]"
+text.zh_hans = "帝国"
+text.zh_hant = "帝國"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_imperial_road"
@@ -236,6 +644,23 @@ after_won = [1]
 title = "friendly_zone_name_go_imperial_road"
 stadium = "s17g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_imperial_road"
+text.en = "Saints' Way Stadium"
+text.es = "Estadio Camino Imperial"
+text.fr = "Stade de la route du sacre"
+text.de = "Saints-Way-Stadion"
+text.it = "Stadio Cammino Imperiale"
+text.pt = "Estádio da Jornada Imaculada"
+text.ja = "ホーリーロードスタジアム"
+text.zh_hans = "神圣之路体育馆"
+text.zh_hant = "聖光之路體育館"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_turbine"
 game = "go"
@@ -243,6 +668,23 @@ after = "fbtl_cro04_090_010"
 after_won = [1]
 title = "friendly_zone_name_go_turbine"
 stadium = "s34g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_turbine"
+text.en = "Aerodrome Arena"
+text.es = "Estadio Turbina"
+text.fr = "Stade aérodrome"
+text.de = "Aero-Arena"
+text.it = "Stadio Turbina"
+text.pt = "Estádio Cúpula dos Ventos"
+text.ja = "サイクロンスタジアム"
+text.zh_hans = "旋风体育馆"
+text.zh_hant = "旋風競技場"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_iceberg"
@@ -252,6 +694,23 @@ after_won = [1]
 title = "friendly_zone_name_go_iceberg"
 stadium = "s35g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_iceberg"
+text.en = "Ice Palace Arena"
+text.es = "Estadio Iceberg"
+text.fr = "Stade de glace"
+text.de = "Arkto-Arena"
+text.it = "Stadio Iceberg"
+text.pt = "Estádio Palácio de Gelo"
+text.ja = "スノーランドスタジアム"
+text.zh_hans = "冰雪体育馆"
+text.zh_hant = "冰雪競技場"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_raft"
 game = "go"
@@ -259,6 +718,23 @@ after = "fbtl_cro04_110_010"
 after_won = [1]
 title = "friendly_zone_name_go_raft"
 stadium = "s36g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_raft"
+text.en = "River Raft Arena"
+text.es = "Estadio Balsa"
+text.fr = "Stade fluvial"
+text.de = "Aqua-Arena"
+text.it = "Stadio Zattera"
+text.pt = "Estádio Baía das Balsas"
+text.ja = "ウォーターワールドスタジアム"
+text.zh_hans = "水上世界体育馆"
+text.zh_hant = "水世界競技場"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_god_eden"
@@ -268,6 +744,23 @@ after_won = [1]
 title = "friendly_zone_name_go_god_eden"
 stadium = "s68g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_god_eden"
+text.en = "God Eden (GO)"
+text.es = "Isla Santuario (GO)"
+text.fr = "Île Sanctuaire (GO)"
+text.de = "God Eden (GO)"
+text.it = "Isola Santuario (GO)"
+text.pt = "Ilha Santuário (GO)"
+text.ja = "ゴッドエデン（GO）"
+text.zh_hans = "神之伊甸（GO）"
+text.zh_hant = "神之伊甸（GO）"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_pinball"
 game = "go"
@@ -275,6 +768,23 @@ after = "fbtl_cro04_150_010"
 after_won = [1]
 title = "friendly_zone_name_go_pinball"
 stadium = "s37g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_pinball"
+text.en = "Pinball Adventure Arena"
+text.es = "Estadio Pinball"
+text.fr = "Stade flipper"
+text.de = "Arcade-Arena"
+text.it = "Stadio Flipper"
+text.pt = "Estádio Fliperama"
+text.ja = "ピンボールスタジアム"
+text.zh_hans = "弹珠体育馆"
+text.zh_hant = "彈珠台競技場"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_desert"
@@ -284,6 +794,23 @@ after_won = [1]
 title = "friendly_zone_name_go_desert"
 stadium = "s38g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_desert"
+text.en = "Shifting Sands Arena"
+text.es = "Estadio Desierto"
+text.fr = "Stade sables"
+text.de = "Arid-Arena"
+text.it = "Stadio Deserto"
+text.pt = "Estádio Areias Escaldantes"
+text.ja = "デザートスタジアム"
+text.zh_hans = "沙漠体育馆"
+text.zh_hant = "沙漠競技場"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "go_zenith"
 game = "go"
@@ -291,6 +818,23 @@ after = "fbtl_cro04_180_010"
 after_won = [1]
 title = "friendly_zone_name_go_zenith"
 stadium = "s18g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_go_zenith"
+text.en = "Zenith Stadium"
+text.es = "Estadio Cénit"
+text.fr = "Stade du zénith"
+text.de = "Zenit-Turm"
+text.it = "Stadio Zenit"
+text.pt = "Estádio Zênite"
+text.ja = "アマノミカドスタジアム"
+text.zh_hans = "天帝体育馆"
+text.zh_hant = "天之御門體育館"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_raimon"
@@ -300,6 +844,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_raimon"
 stadium = "s22g001c"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_raimon"
+text.en = "Raimon Junior High (CS)"
+text.es = "Instituto Raimon (CS)"
+text.fr = "Collège Raimon (CS)"
+text.de = "Raimon-Mittelschule (CS)"
+text.it = "Istituto Raimon (CS)"
+text.pt = "Escola Raimon (CS)"
+text.ja = "雷門中（CS）"
+text.zh_hans = "雷门中学（CS）"
+text.zh_hant = "雷門中學（CS）"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_inazuma_town"
 game = "cs"
@@ -307,6 +868,23 @@ after = "fbtl_cro05_020_010"
 after_won = [1]
 title = "friendly_zone_name_cs_inazuma_town"
 stadium = "s26g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_inazuma_town"
+text.en = "Inazuma Town (CS)"
+text.es = "Ciudad Inazuma (CS)"
+text.fr = "Ville d'Inazuma (CS)"
+text.de = "Inazuma-Stadt (CS)"
+text.it = "Città di Inazuma (CS)"
+text.pt = "Cidade Inazuma (CS)"
+text.ja = "稲妻町（CS）"
+text.zh_hans = "稻妻町（CS）"
+text.zh_hant = "稻妻町（CS）"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_god_eden"
@@ -316,6 +894,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_god_eden"
 stadium = "s68g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_god_eden"
+text.en = "God Eden (CS)"
+text.es = "Isla Santuario (CS)"
+text.fr = "Île Sanctuaire (CS)"
+text.de = "God Eden (CS)"
+text.it = "Isola Santuario (CS)"
+text.pt = "Ilha Santuário (CS)"
+text.ja = "ゴッドエデン（CS）"
+text.zh_hans = "神之伊甸（CS）"
+text.zh_hant = "神之伊甸（CS）"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_okinawa"
 game = "cs"
@@ -323,6 +918,23 @@ after = "fbtl_cro05_010_010"
 after_won = [1]
 title = "friendly_zone_name_cs_okinawa"
 stadium = "s39g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_okinawa"
+text.en = "Okinawa (CS)"
+text.es = "Okinawa (CS)"
+text.fr = "Okinawa (CS)"
+text.de = "Okinawa (CS)"
+text.it = "Okinawa (CS)"
+text.pt = "Okinawa (CS)"
+text.ja = "沖縄（CS）"
+text.zh_hans = "冲绳（CS）"
+text.zh_hant = "沖繩（CS）"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_tonghana"
@@ -332,6 +944,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_tonghana"
 stadium = "s31g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_tonghana"
+text.en = "Tonghana Pitch"
+text.es = "Campo de Tonghana"
+text.fr = "Terrain de Tonghana"
+text.de = "Tonghana-Spielfeld"
+text.it = "Campo di Tonghana"
+text.pt = "Campo de Tonghana"
+text.ja = "トンガットルグラウンド"
+text.zh_hans = "汤加特鲁球场"
+text.zh_hant = "東卡特魯球場"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_nobunaga"
 game = "cs"
@@ -339,6 +968,23 @@ after = "fbtl_cro05_060_010"
 after_won = [1]
 title = "friendly_zone_name_cs_nobunaga"
 stadium = "s69g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_nobunaga"
+text.en = "Oda Nobunaga's Japan"
+text.es = "Japón de Oda Nobunaga"
+text.fr = "Japon d'Oda Nobunaga"
+text.de = "Japan von Oda Nobunaga"
+text.it = "Giappone di Oda Nobunaga"
+text.pt = "Japão de Oda Nobunaga"
+text.ja = "織田信長の時代"
+text.zh_hans = "织田信长的时代"
+text.zh_hant = "織田信長的時代"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_france"
@@ -348,6 +994,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_france"
 stadium = "s28g001b"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_france"
+text.en = "Joan of Arc's France"
+text.es = "Francia de Juana de Arco"
+text.fr = "France de Jeanne d'Arc"
+text.de = "Frankreich von Jeanne d'Arc"
+text.it = "Francia di Giovanna d'Arco"
+text.pt = "França de Joana d'Arc"
+text.ja = "ジャンヌ・ダルクのフランス"
+text.zh_hans = "贞德的法国"
+text.zh_hant = "貞德的法國"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_three_kingdoms"
 game = "cs"
@@ -355,6 +1018,23 @@ after = "fbtl_cro05_090_010"
 after_won = [1]
 title = "friendly_zone_name_cs_three_kingdoms"
 stadium = "s71g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_three_kingdoms"
+text.en = "Three Kingdoms China"
+text.es = "China de los Tres Reinos"
+text.fr = "Chine des Trois Royaumes"
+text.de = "China der Drei Reiche"
+text.it = "Cina dei Tre Regni"
+text.pt = "China dos Três Reinos"
+text.ja = "三国志の中国"
+text.zh_hans = "三国时代的中国"
+text.zh_hant = "三國時代的中國"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_edo_kyoto"
@@ -364,6 +1044,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_edo_kyoto"
 stadium = "s29g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_edo_kyoto"
+text.en = "Edo-period Kyoto"
+text.es = "Kioto, era Edo"
+text.fr = "Kyoto à l'époque d'Edo"
+text.de = "Kyoto der Edo-Zeit"
+text.it = "Kyoto, periodo Edo"
+text.pt = "Quioto, era Edo"
+text.ja = "江戸時代の京都"
+text.zh_hans = "江户时代的京都"
+text.zh_hant = "江戶時代的京都"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_camelot"
 game = "cs"
@@ -371,6 +1068,23 @@ after = "fbtl_cro05_140_010"
 after_won = [1]
 title = "friendly_zone_name_cs_camelot"
 stadium = "s74g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_camelot"
+text.en = "Camelot and the Dinosaur Age"
+text.es = "Camelot y era de los dinosaurios"
+text.fr = "Camelot et l'ère des dinosaures"
+text.de = "Camelot und Dinosaurier-Zeitalter"
+text.it = "Camelot ed era dei dinosauri"
+text.pt = "Camelot e era dos dinossauros"
+text.ja = "キャメロットと恐竜時代"
+text.zh_hans = "卡美洛与恐龙时代"
+text.zh_hant = "卡美洛與恐龍時代"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_el_dorado"
@@ -380,6 +1094,23 @@ after_won = [1]
 title = "friendly_zone_name_cs_el_dorado"
 stadium = "s19g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_el_dorado"
+text.en = "El Dorado (Future)"
+text.es = "El Dorado (futuro)"
+text.fr = "El Dorado (futur)"
+text.de = "El Dorado (Zukunft)"
+text.it = "El Dorado (futuro)"
+text.pt = "El Dorado (futuro)"
+text.ja = "エルドラド（未来）"
+text.zh_hans = "黄金国（未来）"
+text.zh_hant = "黃金國（未來）"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "cs_ragnarok"
 game = "cs"
@@ -387,6 +1118,23 @@ after = "fbtl_cro05_160_010"
 after_won = [1]
 title = "friendly_zone_name_cs_ragnarok"
 stadium = "s19g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_cs_ragnarok"
+text.en = "Ragnarok Stadium"
+text.es = "Estadio Ragnarok"
+text.fr = "Stade du ragnarok"
+text.de = "Ragnarök-Stadion"
+text.it = "Stadio Ragnarok"
+text.pt = "Estádio Ragnarok"
+text.ja = "ラグナロクスタジアム"
+text.zh_hans = "诸神黄昏体育馆"
+text.zh_hant = "諸神黃昏體育館"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_silice"
@@ -396,6 +1144,23 @@ after_won = [1]
 title = "friendly_zone_name_galaxy_silice"
 stadium = "s20g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_silice"
+text.en = "Silica Eleven"
+text.es = "Sílice"
+text.fr = "Onze de Silica"
+text.de = "Silica Eleven"
+text.it = "Silica"
+text.pt = "Onze de Silica"
+text.ja = "サンドリアスイレブン"
+text.zh_hans = "沙德利亚斯十一人"
+text.zh_hant = "沙德利亞斯十一人"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_naiadi"
 game = "galaxy"
@@ -403,6 +1168,23 @@ after = "fbtl_cro06_090_010"
 after_won = [1]
 title = "friendly_zone_name_galaxy_naiadi"
 stadium = "s20g001b"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_naiadi"
+text.en = "Naiadi Eleven"
+text.es = "Naiadi"
+text.fr = "Onze de Naiadi"
+text.de = "Naiadi Eleven"
+text.it = "Naiadi"
+text.pt = "Onze de Naiadi"
+text.ja = "サザナーライレブン"
+text.zh_hans = "萨扎纳拉十一人"
+text.zh_hant = "薩扎納拉十一人"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_magmavis"
@@ -412,6 +1194,23 @@ after_won = [1]
 title = "friendly_zone_name_galaxy_magmavis"
 stadium = "s20g001c"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_magmavis"
+text.en = "Magmavia Eleven"
+text.es = "Magmavís"
+text.fr = "Onze de Magmavia"
+text.de = "Magmavia Eleven"
+text.it = "Magmavia"
+text.pt = "Onze de Magmavia"
+text.ja = "ガードンイレブン"
+text.zh_hans = "卡顿十一人"
+text.zh_hant = "卡頓十一人"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_fertilia"
 game = "galaxy"
@@ -419,6 +1218,23 @@ after = "fbtl_cro06_110_010"
 after_won = [1]
 title = "friendly_zone_name_galaxy_fertilia"
 stadium = "s20g001d"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_fertilia"
+text.en = "Fertilia Eleven"
+text.es = "Fertilia"
+text.fr = "Onze de Fertilia"
+text.de = "Fertilia Eleven"
+text.it = "Fertilia"
+text.pt = "Onze de Fertilia"
+text.ja = "ラトニークイレブン"
+text.zh_hans = "拉托尼克十一人"
+text.zh_hant = "拉托尼克十一人"
 
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_falam_orbius"
@@ -428,6 +1244,23 @@ after_won = [1]
 title = "friendly_zone_name_galaxy_falam_orbius"
 stadium = "s21g001"
 
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_falam_orbius"
+text.en = "Faram Orbius"
+text.es = "Falam Orbius"
+text.fr = "Falam Orbius"
+text.de = "Falam Orbius"
+text.it = "Falam Orbius"
+text.pt = "Falam Orbius"
+text.ja = "ファラム・オービアス"
+text.zh_hans = "法拉姆奥比亚斯"
+text.zh_hant = "法拉姆奧比亞斯"
+
 [[VictoryRoadDeluxe.FriendlyZone]]
 id = "galaxy_lost_nebula"
 game = "galaxy"
@@ -435,6 +1268,23 @@ after = "fbtl_cro06_160_010"
 after_won = [1]
 title = "friendly_zone_name_galaxy_lost_nebula"
 stadium = "s32g001"
+
+[[VictoryRoadDeluxe.FriendlyZone.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VictoryRoadDeluxe.FriendlyZone.embed.add]]
+id = "friendly_zone_name_galaxy_lost_nebula"
+text.en = "Lost Galaxy Stadium"
+text.es = "Estadio Galaxia Perdida"
+text.fr = "Stade de la galaxie perdue"
+text.de = "Verlorene-Galaxie-Stadion"
+text.it = "Stadio Galassia Perduta"
+text.pt = "Estádio Galáxia Perdida"
+text.ja = "ロストギャラクシースタジアム"
+text.zh_hans = "失落银河体育馆"
+text.zh_hant = "失落銀河體育館"
 
 [[VictoryRoadDeluxe.Friendly]]
 id = "ie1_002"

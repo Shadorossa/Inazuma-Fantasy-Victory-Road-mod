@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026830"  # James Hearson
-moves = [
-  { move = 0x3C843987, level = 9 },                         # Flurry Dash
-  { move = 0x33ED6677, level = 18 },                        # Doppelganger
-  { move = 0x3EC287DE, level = 26 },                        # Bubble Gum
-  { move = 0x592A96B4, level = 34 },                        # Afterimage
-]
+id = "james_hearson"  # James Hearson
+
+[edit.moves]
+who00020 = 9  # Flurry Dash
+whd00160 = 18  # Doppelganger
+who00320 = 26  # Bubble Gum
+who00160 = 34  # Afterimage
 
 [[edit.cards]]
-id = 0x6233EA39  # MF/DF · forest
+id = "c02026830"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 279, technique = 247, pressure = 162, physical = 184, intelligence = 180, agility = 166, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fio de musgo[C]\\nPor cada colega de Floresta em c
 description.ja = "[CPASSIVE01]苔の糸[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]苔藓之丝[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]苔蘚之絲[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026830"
+head = "_face/02_IE2/c02026830/c02026830.g4tx"
+hair = "#E7DEAF"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

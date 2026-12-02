@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012370"  # Cara Mass
-moves = [
-  { move = 0x900C8E0A, level = 3 },                         # Maestro's Call
-  { move = 0xA23AEC88, level = 19 },                        # Copy Cut
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0x25276CB9, level = 58 },                        # Solar Surprise
-]
+id = "cara_mass"  # Cara Mass
+
+[edit.moves]
+whd01270 = 3  # Maestro's Call
+whd01250 = 19  # Copy Cut
+whd00780 = 35  # Cyclone Sprint
+whd00870 = 58  # Solar Surprise
 
 [[edit.cards]]
-id = 0xA1181861  # DF/MF · wind
+id = "c04012370"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Estrategista do Vento[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]風の策士[C]\\n風属性の味方全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之策士[C]\\n所有风属性的队友的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之策士[C]\\n所有風屬性的隊友的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012370"
+head = "_face/04_GO1/c04012370/c04012370.g4tx"
+hair = "#608CAB"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004140"  # Jack Balance
-moves = [
-  { move = 0xC2E6ADBF, level = 22 },                        # Log Roll
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-  { move = 0x0DCADC54, level = 31 },                        # Emperor Penguin 7
-  { move = 0xD1E62D0A, level = 59 },                        # Mushroom Hop
-]
+id = "jack_balance"  # Jack Balance
+
+[edit.moves]
+who00680 = 22  # Log Roll
+whs01130 = 30  # Megalodon
+whs01480 = 31  # Emperor Penguin 7
+who01240 = 59  # Mushroom Hop
 
 [[edit.cards]]
-id = 0x91BAE9A0  # MF/FW · wind
+id = "c04004140"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 221, technique = 169, pressure = 184, physical = 159, intelligence = 176, agility = 176, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Equilíbrio no convés[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]甲板のバランス[C]\\nピッチ上の[CPASSIVE01]青葉学園[C]の味方1人につき：アジリティ[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]甲板平衡[C]\\n场上每有1名[CPASSIVE01]青叶学园[C]的队友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]甲板平衡[C]\\n場上每有1名[CPASSIVE01]青葉學園[C]的隊友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004140"
+head = "_face/04_GO1/c04004140/c04004140.g4tx"
+hair = "#F5F3C3"
+face = "#DAC7A9"
+iris = ""
+skin = "#DAC6A8"

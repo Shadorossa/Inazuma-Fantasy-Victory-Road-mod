@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000460"  # Bilbo Baton
-moves = [
-  { move = 0x928B9BED, level = 6 },                         # Optimal Trajectory
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x3C843987, level = 62 },                        # Flurry Dash
-  { move = 0x660EED1E, level = 62 },                        # Low Scythe Slice
-]
+id = "bilbo_baton"  # Bilbo Baton
+
+[edit.moves]
+whs01560 = 6  # Optimal Trajectory
+who00710 = 13  # Future Eye
+who00020 = 62  # Flurry Dash
+who01190 = 62  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x2A25DE9E  # MF/FW · forest
+id = "c04000460"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000460"
+head = "_face/04_GO1/c04000460/c04000460.g4tx"
+hair = "#475257"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

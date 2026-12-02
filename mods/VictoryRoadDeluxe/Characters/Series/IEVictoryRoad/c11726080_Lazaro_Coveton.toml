@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726080"  # Lazaro Coveton
-moves = [
-  { move = 0x17110E3B, level = 13 },                        # Jumbo Sandwich
-  { move = 0x2AF65736, level = 30 },                        # Bamboo Pattern
-  { move = 0xC5EF0563, level = 30 },                        # Three-Legged Rush
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "lazaro_coveton"  # Lazaro Coveton
+
+[edit.moves]
+whd00850 = 13  # Jumbo Sandwich
+whd00170 = 30  # Bamboo Pattern
+who00280 = 30  # Three-Legged Rush
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x6F9348F1  # MF/DF · mountain
+id = "c11726080"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Defesa Dupla[C]\\nQuando um colega da sua própria
 description.ja = "[CPASSIVE01]ダブルディフェンス[C]\\n同じチームの味方のデュエル勝利時：コントロール[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]双重防守[C]\\n同队的队友赢得对决时：控球[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雙重防守[C]\\n同隊的隊友贏得對決時：控球[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726080"
+head = "_face/11_VICTORY/c11726080/c11726080.g4tx"
+hair = "#AF8AB5"
+face = "#F4D0C4"
+iris = "#CFA199"
+skin = "#F4D0C4"

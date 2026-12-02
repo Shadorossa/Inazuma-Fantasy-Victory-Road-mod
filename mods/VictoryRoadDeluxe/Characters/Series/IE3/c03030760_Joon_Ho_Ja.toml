@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030760"  # Joon-Ho Ja
-moves = [
-  { move = 0x087999EE, level = 1 },                         # Heel Drop
-  { move = 0x58E8FC83, level = 20 },                        # Rolling Hell
-  { move = 0x01DB04F5, level = 28 },                        # Defence Scan
-  { move = 0x29B328E6, level = 55 },                        # Spectacle Crash
-]
+id = "joon_ho_ja"  # Joon-Ho Ja
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+who00060 = 20  # Rolling Hell
+whd00140 = 28  # Defence Scan
+whs00760 = 55  # Spectacle Crash
 
 [[edit.cards]]
-id = 0xAA642499  # MF/DF · mountain
+id = "c03030760"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 257, technique = 271, pressure = 189, physical = 166, intelligence = 238, agility = 157, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Irmãozinho, grande impulso[C]\\nNo início de cad
 description.ja = "[CPASSIVE01]小さな弟、大きな推進力[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]弟弟虽小，干劲十足[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]弟弟雖小，幹勁十足[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030760"
+head = "_face/03_IE3/c03030760/c03030760.g4tx"
+hair = "#576153"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

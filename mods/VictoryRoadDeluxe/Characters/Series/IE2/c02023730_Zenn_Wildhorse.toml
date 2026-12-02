@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023730"  # Zenn Wildhorse
-moves = [
-  { move = 0xDF70E04C, level = 1 },                         # Rodeo Clown
-  { move = 0xAB6422AC, level = 1 },                         # Phantom Shot
-  { move = 0x6ADE9E01, level = 31 },                        # Illusory Ball
-  { move = 0x68982058, level = 53 },                        # Armadillo Circus
-]
+id = "zenn_wildhorse"  # Zenn Wildhorse
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00090 = 1  # Phantom Shot
+who00040 = 31  # Illusory Ball
+who00340 = 53  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x5EB15D36  # FW/MF · wind
+id = "c02023730"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corcel selvagem[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]荒馬[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野性骏马[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]野性駿馬[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023730"
+head = "_face/02_IE2/c02023730/c02023730.g4tx"
+hair = "#B0000A"
+face = "#EFA77E"
+iris = ""
+skin = "#EFA77E"

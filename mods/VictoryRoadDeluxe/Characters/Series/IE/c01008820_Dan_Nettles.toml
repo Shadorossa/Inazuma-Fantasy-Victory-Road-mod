@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008820"  # Dan Nettles
-moves = [
-  { move = 0x8DFA4265, level = 14 },                        # Toughness Block
-  { move = 0xC2BBD4A2, level = 22 },                        # Wild Claw
-  { move = 0xF14FDC17, level = 27 },                        # Shot Pocket
-  { move = 0x8FBCFC3C, level = 43 },                        # Blazing Knuckle
-]
+id = "dan_nettles"  # Dan Nettles
+
+[edit.moves]
+whk00110 = 14  # Toughness Block
+whk00160 = 22  # Wild Claw
+whk00040 = 27  # Shot Pocket
+whk00210 = 43  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0xD0DFE5B6  # GK/DF · forest
+id = "c01008820"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Revezamento incansável[C]\\nRecuperação de fôl
 description.ja = "[CPASSIVE01]疲れ知らずの交代[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不倦接替[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不倦接替[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008820"
+head = "_face/01_IE1/c01008820/c01008820.g4tx"
+hair = "#DAD7A2"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

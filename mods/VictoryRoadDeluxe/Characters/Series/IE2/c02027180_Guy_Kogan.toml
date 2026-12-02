@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027180"  # Guy Kogan
-moves = [
-  { move = 0xAB6422AC, level = 11 },                        # Phantom Shot
-  { move = 0x039DBAAC, level = 23 },                        # Land of Ice
-  { move = 0x2B343D01, level = 40 },                        # Cyclone
-  { move = 0xB7300568, level = 56 },                        # Double Tornado
-]
+id = "guy_kogan"  # Guy Kogan
+
+[edit.moves]
+whs00090 = 11  # Phantom Shot
+whd00240 = 23  # Land of Ice
+whd00070 = 40  # Cyclone
+whs00780 = 56  # Double Tornado
 
 [[edit.cards]]
-id = 0x36AA6F18  # DF/FW · wind
+id = "c02027180"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Dique de rajada[C]\\nQuando um adversário «Veloc
 description.ja = "[CPASSIVE01]突風の堤防[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]阵风堤坝[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]陣風堤壩[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027180"
+head = "_face/02_IE2/c02027180/c02027180.g4tx"
+hair = "#B3C4C7"
+face = "#FFE1B1"
+iris = "#14A190"
+skin = "#FFE1B1"

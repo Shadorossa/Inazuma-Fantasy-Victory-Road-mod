@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024450"  # Esther Greenland
-moves = [
-  { move = 0x2C3D95DD, level = 1 },                         # Sleeping Dust
-  { move = 0x7EEA4EE9, level = 26 },                        # Blade Attack
-  { move = 0x1F0836D6, level = 33 },                        # Comet Shot
-  { move = 0x65766A4F, level = 33 },                        # Meteor Blade
-]
+id = "esther_greenland"  # Esther Greenland
+
+[edit.moves]
+whd00470 = 1  # Sleeping Dust
+whd00210 = 26  # Blade Attack
+whs00140 = 33  # Comet Shot
+whs00510 = 33  # Meteor Blade
 
 [[edit.cards]]
-id = 0x977A7C50  # DF/FW · fire
+id = "c02024450"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 200, technique = 204, pressure = 225, physical = 204, intelligence = 277, agility = 188, freedom = 321 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Ferrão de meteoro[C]\\nNas bolas paradas da sua e
 description.ja = "[CPASSIVE01]流星の針[C]\\n自チームのセットプレー：[CR]流星ブレード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]流星毒刺[C]\\n己方定位球时：[CR]流星刃[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]流星毒刺[C]\\n己方定位球時：[CR]流星之刃[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024450"
+head = "_face/02_IE2/c02024450/c02024450.g4tx"
+hair = "#7A4B4B"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

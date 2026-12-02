@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011660"  # Pontius Blank
-moves = [
-  { move = 0xF6E75EE9, level = 13 },                        # Headbanger
-  { move = 0xD8794890, level = 16 },                        # Kangaroo Kick
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x05567847, level = 32 },                        # Runaway Train
-]
+id = "pontius_blank"  # Pontius Blank
+
+[edit.moves]
+whs01520 = 13  # Headbanger
+who00490 = 16  # Kangaroo Kick
+who00700 = 19  # Grand Slam
+whd00740 = 32  # Runaway Train
 
 [[edit.cards]]
-id = 0xAC7D4425  # DF/MF · wind
+id = "c04011660"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto de área[C]\\nPor cada colega «Goleador�
 description.ja = "[CPASSIVE01]ゴール前の嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]禁区嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]禁區嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011660"
+head = "_face/04_GO1/c04011660/c04011660.g4tx"
+hair = "#967C5D"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

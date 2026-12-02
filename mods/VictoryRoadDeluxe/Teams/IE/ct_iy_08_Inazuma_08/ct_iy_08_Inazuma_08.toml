@@ -1,0 +1,133 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+[[add]]
+id = "ct_iy_08"
+based_on = "tm_cro_legend_ie1_12"  # FF National Pick A (its formation, tactics, team skills)
+kit = "rt_slot_5v5_t1_kit"
+level = 85
+series = "IE1"
+roster = "exact"
+name = { all = "Inazuma '08", es = "Ases de Inazuma", ja = "イナズマ'08" }
+short = { all = "Inazuma '08", es = "Ases de Inazuma", ja = "イナズマ'08" }
+emblem = "VictoryRoadDeluxe.ct_iy_08"
+
+[[add.member]]  # Albert Green (GK)
+card = "c01001410"
+number = 1
+
+[[add.member]]  # Newton Flust (DF)
+card = "c01001220"
+number = 2
+
+[[add.member]]  # Ricky Clover (DF)
+card = "c01001650"
+number = 3
+
+[[add.member]]  # Tammy Fielding (DF)
+card = "c01002420"
+number = 4
+
+[[add.member]]  # Light Nobel (MF)
+card = "c01001030"
+number = 5
+
+[[add.member]]  # Steve Eagle (MF)
+card = "c01000670"
+number = 6
+
+[[add.member]]  # Arion Matlock (MF)
+card = "c01001870"
+number = 7
+
+[[add.member]]  # Cameron Morefield (MF)
+card = "c01002300"
+number = 8
+
+[[add.member]]  # Edward Gladstone (MF)
+card = "c01002670"
+number = 9
+
+[[add.member]]  # Neil Turner (FW)
+card = "c01000910"
+number = 10
+
+[[add.member]]  # Johan Tassman (FW)
+card = "c01000490"
+number = 11
+captain = true
+
+# each player plays its card's first 4 moves (the engine reads them from the card)
+[[edit]]
+id = "ct_iy_08"
+card_moves = 4
+
+# Variant ie1_sonny_l09 of this team (joined from ie1_sonny_l09_Inazuma_08.toml, 2026-11-29)
+# l09: DS PracticeGame1 record 54 «Ases de Inazuma» Lv 75
+[[add]]
+id = "ie1_sonny_l09"
+based_on = "VictoryRoadDeluxe.ct_iy_08"
+series = "IE1"
+kit = { home = "ORION_star_unicorn", flip = true }  # Star-Spangled Unicorns Kit worn with its away model: the closest Victory Road kit to the original Shinkai no Wear (away) (research/build/taisen_route_kits.tsv).
+same_as = "VictoryRoadDeluxe.ct_iy_08"
+key = "evt_te_268886"
+
+[[edit]]
+id = "ie1_sonny_l09"
+
+[[edit.member]]
+patch = true
+level_offset = 8
+moves = { whk00130 = 1, whk00180 = 1, whk00230 = 1, whd00220 = 68 }  # Wood Chopper, Mistral, Infinite Wall, About Face
+
+[[edit.member]]
+patch = true
+level_offset = 2
+moves = { whd00090 = 1, who00010 = 1, who00140 = 52, whs00360 = 93 }  # Shadow Stitch, Clone Faker, Bewildered, Dirt Ball
+
+[[edit.member]]
+patch = true
+level_offset = 4
+moves = { whd00030 = 1, whd00120 = 1, whs00110 = 44, whs00320 = 64 }  # Coil Turn, Hurricane Arrows, Meteor Attack, Back Tornado
+
+[[edit.member]]
+slot = 4
+patch = true
+level_offset = 0
+moves = { whd00080 = 1, whs00270 = 25, who00050 = 46, who00140 = 72 }  # Fake Ball, Utter Gutsiness Bat, Dash Accelerator, Bewildered
+
+[[edit.member]]
+patch = true
+level_offset = 4
+moves = { whs00240 = 1, whs00100 = 20, who00040 = 28, who00150 = 90 }  # Condor Dive, Hawk Shot, Illusory Ball, Boost Glider
+
+[[edit.member]]
+patch = true
+level_offset = 10
+moves = { who00200 = 1, whd00190 = 1, whd00070 = 53, whk00140 = 80 }  # Heaven's Time, Divine Stamp, Cyclone, Whirlwind
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { who00020 = 1, whs00130 = 10, whs00170 = 28, whs00200 = 49 }  # Flurry Dash, Spinning Shot, Dynamite Shot, Freeze Shot
+
+[[edit.member]]
+patch = true
+level_offset = 0
+moves = { whs00210 = 1, whd00130 = 34, whs00020 = 38, whd00190 = 88 }  # Cross Drive, Spinning Cut, Twin Boost, Divine Stamp
+
+[[edit.member]]
+patch = true
+level_offset = 6
+moves = { whs00180 = 1, who00130 = 1, whs00030 = 1, whd00140 = 38 }  # Patriot Shot, Attack Scan, Fire Tornado, Defence Scan
+
+[[edit.member]]
+patch = true
+level_offset = 6
+moves = { whs00220 = 1, whs00090 = 1, whs00200 = 29, who00180 = 47 }  # Teleport Shot, Phantom Shot, Freeze Shot, Whirlwind Cut

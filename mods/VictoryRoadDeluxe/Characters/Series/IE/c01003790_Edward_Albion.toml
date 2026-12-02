@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003790"  # Edward Albion
-moves = [
-  { move = 0xBFCC20E7, level = 11 },                        # Wood Chopper
-  { move = 0xC2BBD4A2, level = 29 },                        # Wild Claw
-  { move = 0xEBD03938, level = 43 },                        # Utter Gutsiness Catch
-  { move = 0xB907E20C, level = 50 },                        # Procyon Net
-]
+id = "edward_albion"  # Edward Albion
+
+[edit.moves]
+whk00130 = 11  # Wood Chopper
+whk00160 = 29  # Wild Claw
+whk00250 = 43  # Utter Gutsiness Catch
+whk00430 = 50  # Procyon Net
 
 [[edit.cards]]
-id = 0xEF76FC41  # GK/MF · mountain
+id = "c01003790"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo fechado[C]\\nAo ganhar um duelo: tempo de r
 description.ja = "[CPASSIVE01]閉ざされた盾[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]封闭盾牌[C]\\n赢得对决时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]封閉盾牌[C]\\n贏得對決時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003790"
+head = "_face/01_IE1/c01003790/c01003790.g4tx"
+hair = "#1F3C42"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030120"  # Armin Marshall
-moves = [
-  { move = 0xE9968761, level = 13 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 20 },                        # Blazing Knuckle
-  { move = 0xEF5D458A, level = 30 },                        # Burnout
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "armin_marshall"  # Armin Marshall
+
+[edit.moves]
+whk00150 = 13  # Rocket Kobushi
+whk00210 = 20  # Blazing Knuckle
+whk00450 = 30  # Burnout
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0x91B08C98  # GK/DF · fire
+id = "c11030120"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo do capitão[C]\\nPor cada aliado de [CPASSI
 description.ja = "[CPASSIVE01]キャプテンの盾[C]\\nピッチ上の[CPASSIVE01]北陽学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]队长之盾[C]\\n场上每有1名[CPASSIVE01]北阳学园[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]隊長之盾[C]\\n場上每有1名[CPASSIVE01]北陽學園[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030120"
+head = "_face/11_VICTORY/c11030120/c11030120.g4tx"
+hair = "#EFD9B9"
+face = "#C38C77"
+iris = "#CC5269"
+skin = "#C38C77"

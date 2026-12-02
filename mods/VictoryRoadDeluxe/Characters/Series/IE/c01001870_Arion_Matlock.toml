@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01001870"  # Arion Matlock
 birthday = { month = 4, day = 28 }
-moves = [
-  { move = 0x0D368F6B, level = 1 },                         # Heaven's Time
-  { move = 0x12E67CC1, level = 6 },                         # Future Eye
-  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
-  { move = 0x2B343D01, level = 53 },                        # Cyclone
-]
+
+[edit.moves]
+who00200 = 1  # Heaven's Time
+who00710 = 6  # Future Eye
+whd00190 = 40  # Divine Stamp
+whd00070 = 53  # Cyclone
 
 [[edit.cards]]
-id = 0xD0A05E79  # MF/DF · forest
+id = "c01001870"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sandálias de Hermes[C]\\nVelocidade de movimento 
 description.ja = "[CPASSIVE01]ヘルメスのサンダル[C]\\n「神」の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]赫尔墨斯之履[C]\\n所有「神圣」的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]赫爾墨斯之履[C]\\n所有「神聖」的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001870"
+head = "_face/01_IE1/c01001870/c01001870.g4tx"
+hair = "#9FA7A9"
+face = "#FEDCB7"
+iris = "#D8AA8F"
+skin = "#FDDCB7"

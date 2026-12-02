@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090060"  # Maddox Rock
 birthday = { month = 1, day = 6 }
-moves = [
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-]
+
+[edit.moves]
+who00250 = 13  # Deceptor Dribble
+who00300 = 20  # Double Touch
+who00290 = 38  # Aurora Dribble
+whs01690 = 38  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x11D40EAE  # MF/FW · forest
+id = "c07090060"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Arco-íris gelado[C]\\nAo ganhar com uma supertéc
 description.ja = "[CPASSIVE01]凍った虹[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冰封彩虹[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冰封彩虹[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090060"
+head = "_face/02_IE2/c02023270/c02023270.g4tx"
+hair = "#815041"
+face = "#EEAC6A"
+iris = ""
+skin = "#EEAC6A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032650"  # Selenia Mund
-moves = [
-  { move = 0xC8FD1C4B, level = 8 },                         # Holograb
-  { move = 0x803E3403, level = 22 },                        # Overclock Spiral
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-  { move = 0x0D0B77EA, level = 52 },                        # Floral Fiesta
-]
+id = "selenia_mund"  # Selenia Mund
+
+[edit.moves]
+who01250 = 8  # Holograb
+whs02560 = 22  # Overclock Spiral
+whd01340 = 38  # Stealth Step
+whd01090 = 52  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x78BAFA41  # MF/DF · fire
+id = "c06032650"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 230, technique = 311, pressure = 201, physical = 174, intelligence = 232, agility = 196, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Grito de golo[C]\\nQuando a sua equipa marca: tens
 description.ja = "[CPASSIVE01]ゴールの雄叫び[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]进球呐喊[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]進球吶喊[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032650"
+head = "_face/06_GO3/c06032650/c06032650.g4tx"
+hair = "#AB6886"
+face = "#F0CFB0"
+iris = "#3686AC"
+skin = "#F0CFB0"

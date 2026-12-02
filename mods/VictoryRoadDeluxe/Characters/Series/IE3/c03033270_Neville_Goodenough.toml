@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033270"  # Neville Goodenough
-moves = [
-  { move = 0x29B328E6, level = 1 },                         # Spectacle Crash
-  { move = 0x6C155CEA, level = 5 },                         # Card Slap
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0xC42D6F54, level = 33 },                        # Aikido
-]
+id = "neville_goodenough"  # Neville Goodenough
 VRFW.MoveGrades = [
   { Move = 0x29B328E6, Grade = 1 },                         # Spectacle Crash
 ]
 
+[edit.moves]
+whs00760 = 1  # Spectacle Crash
+who00540 = 5  # Card Slap
+whs00270 = 20  # Utter Gutsiness Bat
+who00380 = 33  # Aikido
+
 [[edit.cards]]
-id = 0xA70178DD  # MF/FW · mountain
+id = "c03033270"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 240, technique = 259, pressure = 205, physical = 181, intelligence = 248, agility = 192, freedom = 209 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Tática da montanha[C]\\nQuando um colega «Nobre�
 description.ja = "[CPASSIVE01]山の戦術[C]\\n「貴族」の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之战术[C]\\n「贵族」的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之戰術[C]\\n「貴族」的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033270"
+head = "_face/03_IE3/c03033270/c03033270.g4tx"
+hair = "#445A65"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

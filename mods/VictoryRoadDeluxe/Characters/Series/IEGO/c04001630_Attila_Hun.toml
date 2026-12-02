@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001630"  # Attila Hun
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x81FC5E34, level = 19 },                        # Driving Header
-  { move = 0xB60E3C60, level = 33 },                        # Plasma Cut
-  { move = 0x414BA9BD, level = 52 },                        # Pincer Pinch
-]
+id = "attila_hun"  # Attila Hun
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+whs02460 = 19  # Driving Header
+who01000 = 33  # Plasma Cut
+whd00830 = 52  # Pincer Pinch
 
 [[edit.cards]]
-id = 0xEC6A99D0  # DF/MF · fire
+id = "c04001630"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro coletivo[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]みんなの壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体之墙[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體之牆[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001630"
+head = "_face/04_GO1/c04001630/c04001630.g4tx"
+hair = "#AA4334"
+face = "#C9966B"
+iris = "#1A130E"
+skin = "#C9956B"

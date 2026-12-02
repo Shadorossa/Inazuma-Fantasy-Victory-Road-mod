@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023860"  # Cannon Random
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x68982058, level = 1 },                         # Armadillo Circus
-  { move = 0x3663DB4C, level = 20 },                        # Utter Gutsiness Bat
-  { move = 0xBDAE2862, level = 48 },                        # Hellfire
-]
+id = "cannon_random"  # Cannon Random
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+who00340 = 1  # Armadillo Circus
+whs00270 = 20  # Utter Gutsiness Bat
+whs00980 = 48  # Hellfire
 
 [[edit.cards]]
-id = 0x289AEE4E  # MF/DF · fire
+id = "c02023860"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Bala perdida[C]\\nCom um adversário «Muralha» g
 description.ja = "[CPASSIVE01]流れ弾[C]\\n「壁」のGKの相手がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]流弹[C]\\n场上有「铁壁」的门将的对手时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]流彈[C]\\n場上有「鐵壁」的門將的對手時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023860"
+head = "_face/02_IE2/c02023860/c02023860.g4tx"
+hair = "#B62929"
+face = "#EFAF6E"
+iris = "#3E3933"
+skin = "#EFAF6E"

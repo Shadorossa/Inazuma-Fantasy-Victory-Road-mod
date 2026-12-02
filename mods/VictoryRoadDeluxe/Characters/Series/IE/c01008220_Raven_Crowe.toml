@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008220"  # Raven Crowe
-moves = [
-  { move = 0x55C71D2A, level = 10 },                        # About Face
-  { move = 0x4E9A9232, level = 19 },                        # Spinning Cut
-  { move = 0x74CC079C, level = 29 },                        # Big Fan
-  { move = 0x58E8FC83, level = 41 },                        # Rolling Hell
-]
+id = "raven_crowe"  # Raven Crowe
+
+[edit.moves]
+whd00220 = 10  # About Face
+whd00130 = 19  # Spinning Cut
+who00450 = 29  # Big Fan
+who00060 = 41  # Rolling Hell
 
 [[edit.cards]]
-id = 0xDD486060  # DF/MF · mountain
+id = "c01008220"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira aguerrida[C]\\nPor cada colega da sua sag
 description.ja = "[CPASSIVE01]歴戦の防壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]百战屏障[C]\\n场上每有1名同系列的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]百戰屏障[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008220"
+head = "_face/01_IE1/c01008220/c01008220.g4tx"
+hair = "#D17922"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

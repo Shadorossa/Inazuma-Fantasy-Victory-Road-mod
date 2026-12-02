@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120080"  # Saiph
-moves = [
-  { move = 0xC79443BB, level = 13 },                        # Waterfall
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-]
+id = "saiph"  # Saiph
+
+[edit.moves]
+whd01310 = 13  # Waterfall
+who00790 = 20  # Criss-Cross
+whd00970 = 30  # Fractal Repeller
+whd00300 = 38  # Gravitation
 
 [[edit.cards]]
-id = 0xC593B17D  # DF/GK · mountain
+id = "c08120080"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 163, technique = 142, pressure = 243, physical = 238, intelligence = 236, agility = 212, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força da gravidade[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]重力の力[C]\\nピッチ上の山属性の味方1人につき：\\n相手チーム全員の移動速度[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]重力之力[C]\\n场上每有1名山属性的队友：对方全队移动速度[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]重力之力[C]\\n場上每有1名山屬性的隊友：對方全隊移動速度[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120080"
+head = "_face/08_ORION/c08120080/c08120080.g4tx"
+hair = "#C9ABA1"
+face = "#FFECD1"
+iris = "#000000"
+skin = "#FFECD1"

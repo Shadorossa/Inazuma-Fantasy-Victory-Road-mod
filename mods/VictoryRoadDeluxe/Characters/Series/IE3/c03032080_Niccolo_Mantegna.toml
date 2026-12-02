@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032080"  # Niccolo Mantegna
-moves = [
-  { move = 0x6633159F, level = 1 },                         # Gravitation
-  { move = 0x71831119, level = 20 },                        # Foul Offence 2
-  { move = 0x0A3F27B7, level = 20 },                        # Foul Offence 3
-  { move = 0x568262FA, level = 38 },                        # Dark Tornado
-]
+id = "niccolo_mantegna"  # Niccolo Mantegna
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+who00350 = 20  # Foul Offence 2
+who00600 = 20  # Foul Offence 3
+whs00430 = 38  # Dark Tornado
 
 [[edit.cards]]
-id = 0x9BA1D719  # MF/DF · forest
+id = "c03032080"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 227, technique = 209, pressure = 151, physical = 209, intelligence = 169, agility = 197, freedom = 221 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Parede temporal[C]\\nNa segunda parte: tempo de re
 description.ja = "[CPASSIVE01]時の壁[C]\\n後半：リキャスト時間[CPASSIVE01]-12％[C]"
 description.zh_hans = "[CPASSIVE01]时间之墙[C]\\n下半场：冷却时间[CPASSIVE01]-12%[C]"
 description.zh_hant = "[CPASSIVE01]時間之牆[C]\\n下半場：冷卻時間[CPASSIVE01]-12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032080"
+head = "_face/03_IE3/c03032080/c03032080.g4tx"
+hair = "#72B377"
+face = "#F1B67B"
+iris = "#69584D"
+skin = "#F1B67B"

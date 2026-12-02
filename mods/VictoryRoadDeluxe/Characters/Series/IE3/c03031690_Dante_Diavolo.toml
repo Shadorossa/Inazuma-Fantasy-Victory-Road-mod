@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031690"  # Dante Diavolo
-moves = [
-  { move = 0x47380F29, level = 1 },                         # Echo Ball
-  { move = 0x34E4CEAB, level = 20 },                        # Barbarian Shield
-  { move = 0x28B0E96F, level = 35 },                        # Heavy Mettle
-  { move = 0xB4757AB8, level = 55 },                        # Divine Stamp
-]
+id = "dante_diavolo"  # Dante Diavolo
+
+[edit.moves]
+who00570 = 1  # Echo Ball
+whd00560 = 20  # Barbarian Shield
+whd00270 = 35  # Heavy Mettle
+whd00190 = 55  # Divine Stamp
 
 [[edit.cards]]
-id = 0x94823504  # MF/DF · fire
+id = "c03031690"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 224, technique = 217, pressure = 157, physical = 170, intelligence = 182, agility = 190, freedom = 213 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Inferno de Dante[C]\\nPor cada adversário de [CPA
 description.ja = "[CPASSIVE01]ダンテの地獄[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の相手1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]但丁地狱[C]\\n场上每有1名[CPASSIVE01]帝国[C]的对手：对方全队压迫[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]但丁地獄[C]\\n場上每有1名[CPASSIVE01]帝國[C]的對手：對方全隊壓迫[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031690"
+head = "_face/03_IE3/c03031690/c03031690.g4tx"
+hair = "#354159"
+face = "#E29084"
+iris = ""
+skin = "#E29084"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020430"  # Echo
-moves = [
-  { move = 0xDCC9CCA3, level = 1 },                         # Tesla Coil
-  { move = 0xA3392D01, level = 1 },                         # Rainbow Bubble Burst
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-  { move = 0xF626F557, level = 51 },                        # Electric Impedance
-]
+id = "echo"  # Echo
+
+[edit.moves]
+whd01000 = 1  # Tesla Coil
+whs01740 = 1  # Rainbow Bubble Burst
+whd01110 = 38  # Acrobotics
+whd01130 = 51  # Electric Impedance
 
 [[edit.cards]]
-id = 0x8BE5720F  # DF/GK · forest
+id = "c05020430"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impedância elétrica[C]\\nPor cada aliado de [CPA
 description.ja = "[CPASSIVE01]電気インピーダンス[C]\\nピッチ上の[CPASSIVE01]プロトコル・オメガ[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]电阻抗[C]\\n场上每有1名[CPASSIVE01]欧米伽协议[C]的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]電阻抗[C]\\n場上每有1名[CPASSIVE01]歐米伽協議[C]的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020430"
+head = "_face/05_GO2/c05020430/c05020430.g4tx"
+hair = "#C9CC8A"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

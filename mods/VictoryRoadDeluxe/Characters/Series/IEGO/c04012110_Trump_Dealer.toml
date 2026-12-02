@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012110"  # Trump Dealer
-moves = [
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0xE196F1D1, level = 14 },                        # Burning Bomb
-  { move = 0xD8794890, level = 23 },                        # Kangaroo Kick
-  { move = 0xC4D13C6B, level = 33 },                        # Katana Kick
-]
+id = "trump_dealer"  # Trump Dealer
+
+[edit.moves]
+who00700 = 12  # Grand Slam
+who01160 = 14  # Burning Bomb
+who00490 = 23  # Kangaroo Kick
+whs01500 = 33  # Katana Kick
 
 [[edit.cards]]
-id = 0xF4C66B89  # FW/MF · forest
+id = "c04012110"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 285, technique = 174, pressure = 181, physical = 166, intelligence = 205, agility = 188, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Matilha de Floresta[C]\\nFísico [CPASSIVE01]+3%[C
 description.ja = "[CPASSIVE01]林の群れ[C]\\n林属性の味方全員のフィジカル[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]林之群[C]\\n所有林属性的队友的体格[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]林之群[C]\\n所有林屬性的隊友的體格[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012110"
+head = "_face/04_GO1/c04012110/c04012110.g4tx"
+hair = "#677390"
+face = "#FFE1B1"
+iris = "#A9D24F"
+skin = "#FFE1B1"

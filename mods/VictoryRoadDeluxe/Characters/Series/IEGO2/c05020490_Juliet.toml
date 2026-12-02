@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020490"  # Juliet
-moves = [
-  { move = 0xFB8202AD, level = 3 },                         # Gaussian Goal
-  { move = 0x828A53C8, level = 25 },                        # Plasma Ball
-  { move = 0x650FA58E, level = 30 },                        # Spin Out
-  { move = 0x768AB9C5, level = 58 },                        # Frosticle
-]
+
+[edit.moves]
+whs02030 = 3  # Gaussian Goal
+whs01970 = 25  # Plasma Ball
+who00940 = 30  # Spin Out
+who00750 = 58  # Frosticle
 
 [[edit.cards]]
-id = 0x710A9A85  # FW/MF · wind
+id = "c05020490"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 248, technique = 213, pressure = 142, physical = 177, intelligence = 165, agility = 177, freedom = 375 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Plasma de vanguarda[C]\\nNo primeiro terço de cad
 description.ja = "[CPASSIVE01]先鋒プラズマ[C]\\n各ハーフの最初の3分の1：\\n[CR]プラズマボール[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]先锋等离子[C]\\n每个半场的最初三分之一：[CR]电浆弹[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]先鋒電漿[C]\\n每個半場的最初三分之一：[CR]電漿彈[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020490"
+head = "_face/05_GO2/c05020490/c05020490.g4tx"
+hair = "#F0B662"
+face = "#BA8D6C"
+iris = "#46ACC5"
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11080120"  # Lenox Grinder
-moves = [
-  { move = 0x4890FB67, level = 13 },                        # Twin Boost
-  { move = 0x6ADE9E01, level = 20 },                        # Illusory Ball
-  { move = 0xFB0BF8BD, level = 30 },                        # Marshal's Light
-  { move = 0x2B343D01, level = 38 },                        # Cyclone
-]
+id = "lenox_grinder"  # Lenox Grinder
+
+[edit.moves]
+whs00020 = 13  # Twin Boost
+who00040 = 20  # Illusory Ball
+who10080 = 30  # Marshal's Light
+whd00070 = 38  # Cyclone
 
 [[edit.cards]]
-id = 0xE660BD89  # FW/MF · fire
+id = "c11080120"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 244, technique = 216, pressure = 189, physical = 208, intelligence = 200, agility = 173, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faca de dois gumes[C]\\nQuando um colega de Fogo g
 description.ja = "[CPASSIVE01]諸刃の剣[C]\\n火属性の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]双刃剑[C]\\n火属性的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]雙刃劍[C]\\n火屬性的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080120"
+head = "_face/11_VICTORY/c11080120/c11080120.g4tx"
+hair = "#6A7D81"
+face = "#C38C77"
+iris = "#C95325"
+skin = "#C38C77"

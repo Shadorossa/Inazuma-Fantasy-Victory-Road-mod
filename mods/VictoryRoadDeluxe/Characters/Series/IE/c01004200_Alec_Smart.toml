@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004200"  # Alec Smart
-moves = [
-  { move = 0xBFCC20E7, level = 10 },                        # Wood Chopper
-  { move = 0xDA628FD4, level = 20 },                        # Sliding Goal
-  { move = 0x8DFA4265, level = 30 },                        # Toughness Block
-  { move = 0xEA12530F, level = 50 },                        # Double Rocket
-]
+id = "alec_smart"  # Alec Smart
+
+[edit.moves]
+whk00130 = 10  # Wood Chopper
+whk00070 = 20  # Sliding Goal
+whk00110 = 30  # Toughness Block
+whk00350 = 50  # Double Rocket
 
 [[edit.cards]]
-id = 0xA5A8BD5A  # GK/DF · fire
+id = "c01004200"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 185, control = 246, technique = 216, pressure = 159, physical = 212, intelligence = 173, agility = 203, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião fechado[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]閉ざされた要塞[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]封闭堡垒[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]封閉堡壘[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004200"
+head = "_face/01_IE1/c01004200/c01004200.g4tx"
+hair = "#645631"
+face = "#EFCE9B"
+iris = "#94AB7A"
+skin = "#EFCE9B"

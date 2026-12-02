@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010400"  # Piero Mantisse
-moves = [
-  { move = 0x5739C70C, level = 6 },                         # Guided Collide
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0x414BA9BD, level = 39 },                        # Pincer Pinch
-  { move = 0x035C1112, level = 47 },                        # Gungnir
-]
+id = "piero_mantisse"  # Piero Mantisse
+
+[edit.moves]
+who00960 = 6  # Guided Collide
+who00730 = 19  # Hey Presto
+whd00830 = 39  # Pincer Pinch
+whs00650 = 47  # Gungnir
 
 [[edit.cards]]
-id = 0x411F50A8  # FW/MF · forest
+id = "c04010400"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010400"
+head = "_face/04_GO1/c04010400/c04010400.g4tx"
+hair = "#8EAD6A"
+face = "#DAC6A8"
+iris = "#B63C42"
+skin = "#DAC6A8"

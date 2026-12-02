@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007670"  # Irv Washinton
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x592A96B4, level = 23 },                        # Afterimage
-  { move = 0x17A96A44, level = 38 },                        # Clone Faker
-]
+id = "irv_washinton"  # Irv Washinton
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whd00090 = 20  # Shadow Stitch
+who00160 = 23  # Afterimage
+who00010 = 38  # Clone Faker
 
 [[edit.cards]]
-id = 0xFF552CAF  # DF/MF · wind
+id = "c01007670"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo implacável[C]\\nCom um colega da sua próp
 description.ja = "[CPASSIVE01]容赦なき盾[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]无情盾牌[C]\\n场上有同队的同属性的队友时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]無情盾牌[C]\\n場上有同隊的同屬性的隊友時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007670"
+head = "_face/01_IE1/c01007670/c01007670.g4tx"
+hair = "#C8712E"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

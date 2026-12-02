@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026960"  # Toshihito Ishida
-moves = [
-  { move = 0xF6E75EE9, level = 1 },                         # Headbanger
-  { move = 0xBBE07677, level = 13 },                        # Sidewinder
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x9FEEC7A9, level = 29 },                        # Gigaton Head
-]
+id = "toshihito_ishida"  # Toshihito Ishida
+
+[edit.moves]
+whs01520 = 1  # Headbanger
+whs01650 = 13  # Sidewinder
+who00870 = 20  # Acrobatic Keep
+whs02070 = 29  # Gigaton Head
 
 [[edit.cards]]
-id = 0xDB214AC5  # FW/MF · mountain
+id = "c05026960"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 266, technique = 204, pressure = 200, physical = 213, intelligence = 224, agility = 174, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão coletivo II[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]全員の後押し II[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体推进 II[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體推進 II[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026960"
+head = "_face/05_GO2/c05026960/c05026960.g4tx"
+hair = "#2D3C4E"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

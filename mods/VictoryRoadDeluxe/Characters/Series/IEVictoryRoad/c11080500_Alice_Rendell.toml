@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11080500"  # Alice Rendell
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x0F4F25F0, level = 20 },                        # The Stronghold
-  { move = 0xFB0BF8BD, level = 30 },                        # Marshal's Light
-  { move = 0xBF6D0AC5, level = 38 },                        # Emperor Penguin No. 3
-]
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd10060 = 20  # The Stronghold
+who10080 = 30  # Marshal's Light
+whs01050 = 38  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0xD35F77D7  # MF/FW · forest
+id = "c11080500"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 246, technique = 263, pressure = 200, physical = 192, intelligence = 236, agility = 178, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Estratega genial[C]\\nEm campo: efeitos das [CPASS
 description.ja = "[CPASSIVE01]天才策士[C]\\n出場中：味方の[CPASSIVE01]必殺タクティクス[C]の効果[CPASSIVE01]+20％[C]"
 description.zh_hans = "[CPASSIVE01]天才策士[C]\\n在场时：己方[CPASSIVE01]必杀战术[C]效果[CPASSIVE01]+20%[C]"
 description.zh_hant = "[CPASSIVE01]天才策士[C]\\n在場時：己方[CPASSIVE01]必殺戰術[C]效果[CPASSIVE01]+20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11080500"
+head = "_face/11_VICTORY/c11080500/c11080500.g4tx"
+hair = "#143641"
+face = "#FEE0D6"
+iris = "#FF5852"
+skin = "#FEE0D6"

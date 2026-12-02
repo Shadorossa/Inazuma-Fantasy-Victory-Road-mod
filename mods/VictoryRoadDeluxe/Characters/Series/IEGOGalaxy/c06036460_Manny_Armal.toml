@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036460"  # Manny Armal
-moves = [
-  { move = 0x8A52C09B, level = 20 },                        # Doomsword Slash
-  { move = 0xDDCA0D2A, level = 32 },                        # Bouncing Bomb
-  { move = 0xB60E3C60, level = 38 },                        # Plasma Cut
-  { move = 0xE0DF8DB5, level = 47 },                        # No Future
-]
+id = "manny_armal"  # Manny Armal
+
+[edit.moves]
+whs01470 = 20  # Doomsword Slash
+whs01510 = 32  # Bouncing Bomb
+who01000 = 38  # Plasma Cut
+whs02320 = 47  # No Future
 
 [[edit.cards]]
-id = 0xDF71EABB  # FW/MF · fire
+id = "c06036460"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 230, technique = 221, pressure = 189, physical = 135, intelligence = 184, agility = 238, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036460"
+head = "_face/06_GO3/c06036460/c06036460.g4tx"
+hair = "#2D190E"
+face = "#DBC6A9"
+iris = ""
+skin = "#DAC6A8"

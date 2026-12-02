@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160010"  # Griffit Valiance
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x19C3F43D, level = 30 },                        # Eternal Blizzard
-]
+id = "griffit_valiance"  # Griffit Valiance
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+whs00440 = 30  # Eternal Blizzard
 
 [[edit.cards]]
-id = 0x1799DC1D  # FW/MF · wind
+id = "c07160010"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 248, technique = 231, pressure = 178, physical = 189, intelligence = 194, agility = 189, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego[C]\\nRecuperação de fôlego [CPA
 description.ja = "[CPASSIVE01]セカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160010"
+head = "_face/07_ARES/c07160010/c07160010.g4tx"
+hair = "#6D4E49"
+face = "#FDC7A1"
+iris = "#668654"
+skin = "#FDC7A1"

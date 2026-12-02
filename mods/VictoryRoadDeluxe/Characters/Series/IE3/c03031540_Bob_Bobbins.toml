@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031540"  # Bob Bobbins
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x7EEA4EE9, level = 18 },                        # Blade Attack
-  { move = 0xACAC21CE, level = 20 },                        # Fake Ball
-  { move = 0x4DDFEDE2, level = 30 },                        # Eagle Buster
-]
+id = "bob_bobbins"  # Bob Bobbins
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00210 = 18  # Blade Attack
+whd00080 = 20  # Fake Ball
+whs00720 = 30  # Eagle Buster
 
 [[edit.cards]]
-id = 0x236AF510  # DF/MF · wind
+id = "c03031540"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 198, technique = 197, pressure = 189, physical = 201, intelligence = 239, agility = 176, freedom = 336 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Muro infinito[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]無限の壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]无限之墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]無限之牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031540"
+head = "_face/03_IE3/c03031540/c03031540.g4tx"
+hair = "#7D6D3D"
+face = "#EDA47A"
+iris = ""
+skin = "#EDA47A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037200"  # Roland Lex
-moves = [
-  { move = 0xA4B51923, level = 4 },                         # The Typhoon
-  { move = 0xAB6422AC, level = 23 },                        # Phantom Shot
-  { move = 0x5F989B9E, level = 43 },                        # Wyvern Crash
-  { move = 0x4031A7F5, level = 47 },                        # Mole Fake
-]
+id = "roland_lex"  # Roland Lex
+
+[edit.moves]
+whs00990 = 4  # The Typhoon
+whs00090 = 23  # Phantom Shot
+whs00830 = 43  # Wyvern Crash
+who00170 = 47  # Mole Fake
 
 [[edit.cards]]
-id = 0x6722794D  # FW/MF · wind
+id = "c03037200"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 290, technique = 181, pressure = 162, physical = 138, intelligence = 207, agility = 269, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pulmões de reserva do vento[C]\\nRecuperação de
 description.ja = "[CPASSIVE01]風の予備の肺[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]风之备用肺活量[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]風之備用肺活量[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037200"
+head = "_face/03_IE3/c03037200/c03037200.g4tx"
+hair = "#E0E1BF"
+face = "#BA8D6C"
+iris = "#727272"
+skin = "#BA8D6C"

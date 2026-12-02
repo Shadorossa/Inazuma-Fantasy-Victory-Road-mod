@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016200"  # Damon Valiant
-moves = [
-  { move = 0xB3CA3CB6, level = 15 },                        # Parkour Power
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0x518BCA26, level = 30 },                        # Fire Tornado
-  { move = 0x910F4F83, level = 65 },                        # Fire Tornado DD
-]
+id = "damon_valiant"  # Damon Valiant
+
+[edit.moves]
+whs02440 = 15  # Parkour Power
+who00790 = 20  # Criss-Cross
+whs00030 = 30  # Fire Tornado
+whs01760 = 65  # Fire Tornado DD
 
 [[edit.cards]]
-id = 0x60F973C6  # FW/MF · fire
+id = "c04016200"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 265, technique = 257, pressure = 155, physical = 197, intelligence = 194, agility = 143, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016200"
+head = "_face/04_GO1/c04016200/c04016200.g4tx"
+hair = "#F3E1B1"
+face = "#F8C89A"
+iris = "#84110C"
+skin = "#F8C89A"

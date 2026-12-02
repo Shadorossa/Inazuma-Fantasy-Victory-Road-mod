@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023940"  # Alton Cotts
-moves = [
-  { move = 0x35E70F22, level = 1 },                         # Grenade Shot
-  { move = 0x1E0BF75F, level = 30 },                        # Mega Wall
-  { move = 0xAC6D8A70, level = 36 },                        # Rainbow Arc
-  { move = 0x4D1E465C, level = 45 },                        # Fake Bomber
-]
+id = "alton_cotts"  # Alton Cotts
+
+[edit.moves]
+whs00070 = 1  # Grenade Shot
+whd00450 = 30  # Mega Wall
+whs00490 = 36  # Rainbow Arc
+whd00330 = 45  # Fake Bomber
 
 [[edit.cards]]
-id = 0x1B6EE6FB  # MF/DF · mountain
+id = "c02023940"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 209, technique = 198, pressure = 248, physical = 219, intelligence = 244, agility = 224, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sabedoria de mesa[C]\\nTécnica [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]卓上の知恵[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]牌桌智慧[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]牌桌智慧[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023940"
+head = "_face/02_IE2/c02023940/c02023940.g4tx"
+hair = "#425272"
+face = "#EEAC6B"
+iris = ""
+skin = "#EEAC6B"

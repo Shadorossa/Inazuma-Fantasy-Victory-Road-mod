@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005610"  # Paul Downs
-moves = [
-  { move = 0x3D4653B0, level = 12 },                        # Poison Fog
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x6ADE9E01, level = 31 },                        # Illusory Ball
-  { move = 0x0D368F6B, level = 66 },                        # Heaven's Time
-]
+id = "paul_downs"  # Paul Downs
+
+[edit.moves]
+who00120 = 12  # Poison Fog
+whd00210 = 22  # Blade Attack
+who00040 = 31  # Illusory Ball
+who00200 = 66  # Heaven's Time
 
 [[edit.cards]]
-id = 0x030643A2  # MF/DF · wind
+id = "c01005610"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 292, technique = 312, pressure = 128, physical = 167, intelligence = 209, agility = 138, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Farsa ágil[C]\\nAo ganhar um duelo: tempo de reca
 description.ja = "[CPASSIVE01]俊敏な偽装[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]のリキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]敏捷佯装[C]\\n赢得对决时：[CPASSIVE01]盘带[C]的冷却时间[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]敏捷佯裝[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]的冷卻時間[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005610"
+head = "_face/01_IE1/c01005610/c01005610.g4tx"
+hair = "#734E55"
+face = "#FFDEAD"
+iris = "#000000"
+skin = "#FFDEAD"

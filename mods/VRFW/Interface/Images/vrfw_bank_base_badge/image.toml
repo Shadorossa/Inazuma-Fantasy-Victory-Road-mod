@@ -1,0 +1,32 @@
+type = "VRFW.Image"
+# The badge of a player's own card (the base version) on his set grid (VRFW.bank_set_grid, owner 2026-12-02): an orange
+# disc with a white «B», drawn in the card's corner like every player badge (VRFW.player_badges), so it joins the card
+# atlas at the lock sprite's size. glyph_b.png is the letter alone (Pillow's bundled Aileron font, OFL); the disc is
+# drawn here.
+schema = 1
+atlas = "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"
+
+[[VRFW.ImageTexture]]
+id = "vrfw_bank_base_badge"
+size = [72, 80]
+
+[[VRFW.ImageTexture.sprites]]
+id = "vrfw_bank_base_badge"
+size = [72, 80]
+recipe = "vrfw_bank_base_badge"
+
+[[VRFW.ImageRecipe]]
+id = "vrfw_bank_base_disc"
+canvas = [68, 68]
+ops = [{ op = "opaque" }, { op = "fill", rgb = [245, 140, 30] }, { op = "round_corners", radius = 34 },
+  { op = "outline", width = 4, rgb = [255, 255, 255] }]
+
+[[VRFW.ImageRecipe]]
+id = "vrfw_bank_base_letter"
+png = "glyph_b.png"
+ops = [{ op = "alpha_crop" }, { op = "fit", box = [36, 40] }]
+
+[[VRFW.ImageRecipe]]
+id = "vrfw_bank_base_badge"
+canvas = [72, 80]
+ops = [{ op = "paste", image = "vrfw_bank_base_disc", centre = [36.0, 40.0] }, { op = "paste", image = "vrfw_bank_base_letter", centre = [36.0, 40.0] }]

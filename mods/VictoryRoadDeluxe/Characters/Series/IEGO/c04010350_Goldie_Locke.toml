@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010350"  # Goldie Locke
-moves = [
-  { move = 0x6DD736DD, level = 19 },                        # Ribbon Shower
-  { move = 0x5DA7EA06, level = 22 },                        # Boomerang Bluff
-  { move = 0x4031A7F5, level = 35 },                        # Mole Fake
-  { move = 0xA4B51923, level = 40 },                        # The Typhoon
-]
+id = "goldie_locke"  # Goldie Locke
+
+[edit.moves]
+who00440 = 19  # Ribbon Shower
+who00760 = 22  # Boomerang Bluff
+who00170 = 35  # Mole Fake
+whs00990 = 40  # The Typhoon
 
 [[edit.cards]]
-id = 0x3927B268  # FW/MF · mountain
+id = "c04010350"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 250, technique = 217, pressure = 182, physical = 201, intelligence = 180, agility = 173, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010350"
+head = "_face/04_GO1/c04010350/c04010350.g4tx"
+hair = "#C79739"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

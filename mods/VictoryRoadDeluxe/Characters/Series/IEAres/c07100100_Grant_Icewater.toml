@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100100"  # Grant Icewater
-moves = [
-  { move = 0x6633159F, level = 13 },                        # Gravitation
-  { move = 0x7FE98F60, level = 20 },                        # Ganymede Ray
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "grant_icewater"  # Grant Icewater
+
+[edit.moves]
+whd00300 = 13  # Gravitation
+whs00700 = 20  # Ganymede Ray
+whs00540 = 30  # Double Grenade
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x800072CB  # DF/FW · mountain
+id = "c07100100"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 197, technique = 201, pressure = 192, physical = 258, intelligence = 250, agility = 208, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Gravitação[C]\\nVelocidade de movimento [CPASSIV
 description.ja = "[CPASSIVE01]グラビテイション[C]\\n3m以内の相手の移動速度[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]重力[C]\\n3米内对手的移动速度[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]重力[C]\\n3米內對手的移動速度[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100100"
+head = "_face/02_IE2/c02021040/c02021040.g4tx"
+hair = "#4C6746"
+face = "#AC8C75"
+iris = "#E1D3B8"
+skin = "#AC8C75"

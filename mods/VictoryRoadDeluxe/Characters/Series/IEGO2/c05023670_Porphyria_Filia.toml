@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023670"  # Porphyria Filia
-moves = [
-  { move = 0x768AB9C5, level = 6 },                         # Frosticle
-  { move = 0x0D0B77EA, level = 14 },                        # Floral Fiesta
-  { move = 0xAC1ACF1C, level = 29 },                        # Flower Plower
-  { move = 0xF94FAAA7, level = 55 },                        # Decoy Deploy
-]
+id = "porphyria_filia"  # Porphyria Filia
+
+[edit.moves]
+who00750 = 6  # Frosticle
+whd01090 = 14  # Floral Fiesta
+whs02150 = 29  # Flower Plower
+who01070 = 55  # Decoy Deploy
 
 [[edit.cards]]
-id = 0xFEB8CC8B  # MF/DF · wind
+id = "c05023670"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sede de flores[C]\\nPoder de [CPASSIVE01]drible[C]
 description.ja = "[CPASSIVE01]花への渇き[C]\\n「神秘」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]渴求花朵[C]\\n所有「神秘」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]渴求花朵[C]\\n所有「神秘」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023670"
+head = "_face/05_GO2/c05023670/c05023670.g4tx"
+hair = "#BAB4D0"
+face = "#FEE0B1"
+iris = "#009E96"
+skin = "#FEE0B1"

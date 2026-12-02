@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039060"  # Gladius Swinger
-moves = [
-  { move = 0x0CF4E55C, level = 9 },                         # Double Touch
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x60F8D774, level = 58 },                        # Gravestone
-]
+id = "gladius_swinger"  # Gladius Swinger
 VRFW.MoveGrades = [
   { Move = 0x3C843987, Grade = 2 },                         # Flurry Dash
 ]
 
+[edit.moves]
+who00300 = 9  # Double Touch
+who00020 = 13  # Flurry Dash
+whd00260 = 20  # Circus Block
+whd00600 = 58  # Gravestone
+
 [[edit.cards]]
-id = 0xD2237D96  # MF/DF · mountain
+id = "c03039060"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 236, technique = 215, pressure = 189, physical = 185, intelligence = 196, agility = 197, freedom = 351 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Galope da rocha[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]岩の疾走[C]\\nピッチ上の山属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]岩石之疾驰[C]\\n场上每有1名山属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]岩石之疾馳[C]\\n場上每有1名山屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039060"
+head = "_face/03_IE3/c03039060/c03039060.g4tx"
+hair = "#405F6F"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

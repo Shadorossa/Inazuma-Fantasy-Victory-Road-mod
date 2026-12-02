@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026550"  # Percival Travis
 birthday = { month = 9, day = 1 }
-moves = [
-  { move = 0x4E22F64D, level = 8 },                         # Transporter Device
-  { move = 0x6BA49049, level = 19 },                        # Mystic Mist
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x2296A01A, level = 33 },                        # Southern Cross
-]
+
+[edit.moves]
+who00970 = 8  # Transporter Device
+whd00900 = 19  # Mystic Mist
+who00630 = 30  # Ultra Moon
+who00430 = 33  # Southern Cross
 
 [[edit.cards]]
-id = 0xF916E062  # MF/DF · forest
+id = "c05026550"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 296, technique = 244, pressure = 217, physical = 144, intelligence = 305, agility = 193, freedom = 213 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Olhar de treinador[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]監督の眼差し[C]\\n[CPASSIVE01]雷門ファーストチーム[C]の味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]教练的目光[C]\\n所有[CPASSIVE01]雷门一队[C]的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]教練的目光[C]\\n所有[CPASSIVE01]雷門一隊[C]的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026550"
+head = "_face/05_GO2/c05026550/c05026550.g4tx"
+hair = "#69595C"
+face = "#F8BF88"
+iris = "#1A1A1A"
+skin = "#F8BF88"

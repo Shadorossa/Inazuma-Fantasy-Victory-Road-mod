@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032460"
-moves = [
-  { move = 0x5B6C28ED, level = 7 },                         # Invisible Fake
-  { move = 0x132416F6, level = 20 },                        # Dog Run
-  { move = 0x6633159F, level = 28 },                        # Gravitation
-  { move = 0x3BF45E9A, level = 68 },                        # Triple Boost
-]
+id = "roland_p_rec"
+
+[edit.moves]
+who00260 = 7  # Invisible Fake
+who00610 = 20  # Dog Run
+whd00300 = 28  # Gravitation
+whs00870 = 68  # Triple Boost
 
 [[edit.cards]]
-id = 0x022B524B  # MF/DF · forest
+id = "c03032460"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 281, technique = 313, pressure = 207, physical = 136, intelligence = 275, agility = 171, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Primeiro passo de dança[C]\\nNo primeiro terço d
 description.ja = "[CPASSIVE01]ダンスの第一歩[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]舞步之始[C]\\n每个半场的最初三分之一：全队智力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]舞步之始[C]\\n每個半場的最初三分之一：全隊智力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032460"
+head = "_face/03_IE3/c03032460/c03032460.g4tx"
+hair = "#C3C49E"
+face = "#FFE1B1"
+iris = "#63A6C8"
+skin = "#FFE1B1"

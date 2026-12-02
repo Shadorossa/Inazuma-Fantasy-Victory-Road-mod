@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003040"  # Iapetus Pierce
-moves = [
-  { move = 0xB0F8060A, level = 3 },                         # Ozone Flayer
-  { move = 0x660EED1E, level = 39 },                        # Low Scythe Slice
-  { move = 0x768AB9C5, level = 43 },                        # Frosticle
-  { move = 0x72BFA108, level = 59 },                        # Wall of Atlantis
-]
+id = "iapetus_pierce"  # Iapetus Pierce
+
+[edit.moves]
+whd00790 = 3  # Ozone Flayer
+who01190 = 39  # Low Scythe Slice
+who00750 = 43  # Frosticle
+whd00910 = 59  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x0DAFBB2E  # DF/MF · forest
+id = "c04003040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lança do titã[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]巨神の槍[C]\\nピッチ上の[CPASSIVE01]聖堂山中[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]泰坦之枪[C]\\n场上每有1名[CPASSIVE01]圣堂山[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]泰坦之槍[C]\\n場上每有1名[CPASSIVE01]聖堂山[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003040"
+head = "_face/04_GO1/c04003040/c04003040.g4tx"
+hair = "#AFBABC"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

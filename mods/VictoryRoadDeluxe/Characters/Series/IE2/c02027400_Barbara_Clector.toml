@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027400"  # Barbara Clector
-moves = [
-  { move = 0x33ED6677, level = 15 },                        # Doppelganger
-  { move = 0x105C91A7, level = 20 },                        # Slingshot
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-  { move = 0x61FB16FD, level = 54 },                        # Divine Arrows
-]
+id = "barbara_clector"  # Barbara Clector
+
+[edit.moves]
+whd00160 = 15  # Doppelganger
+whs01290 = 20  # Slingshot
+whd00090 = 34  # Shadow Stitch
+whs00310 = 54  # Divine Arrows
 
 [[edit.cards]]
-id = 0xF8B827FB  # DF/FW · mountain
+id = "c02027400"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 209, technique = 207, pressure = 198, physical = 220, intelligence = 252, agility = 185, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção de falésia[C]\\nQuando um adversário
 description.ja = "[CPASSIVE01]断崖の封じ込め[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖遏制[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖遏制[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027400"
+head = "_face/02_IE2/c02027400/c02027400.g4tx"
+hair = "#93A8A1"
+face = "#F0B37B"
+iris = "#737E53"
+skin = "#F0B37B"

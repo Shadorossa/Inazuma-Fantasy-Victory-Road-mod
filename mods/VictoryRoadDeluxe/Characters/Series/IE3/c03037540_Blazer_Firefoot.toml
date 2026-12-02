@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037540"  # Blazer Firefoot
-moves = [
-  { move = 0x47657634, level = 12 },                        # Flame Breath
-  { move = 0x5B3151F0, level = 30 },                        # Nitro Slap
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0xEF5D458A, level = 55 },                        # Burnout
-]
+id = "blazer_firefoot"  # Blazer Firefoot
 VRFW.MoveGrades = [
   { Move = 0x47657634, Grade = 1 },                         # Flame Breath
 ]
 
+[edit.moves]
+whk00290 = 12  # Flame Breath
+whk00580 = 30  # Nitro Slap
+whk00300 = 38  # Beast Fang
+whk00450 = 55  # Burnout
+
 [[edit.cards]]
-id = 0x0601AACC  # GK/DF · fire
+id = "c03037540"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 196, technique = 189, pressure = 261, physical = 169, intelligence = 239, agility = 266, freedom = 255 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Força do duelo do fogo[C]\\nQuando um colega ganh
 description.ja = "[CPASSIVE01]炎の競り合いの力[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火焰之对决之力[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火焰之對決之力[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037540"
+head = "_face/03_IE3/c03037540/c03037540.g4tx"
+hair = "#C31D0C"
+face = "#C9956B"
+iris = "#0FBDE8"
+skin = "#C9956B"

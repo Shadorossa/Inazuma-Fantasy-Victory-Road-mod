@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026040"  # Fern Mycota
-moves = [
-  { move = 0x1F0836D6, level = 7 },                         # Comet Shot
-  { move = 0x33ED6677, level = 13 },                        # Doppelganger
-  { move = 0x3D4653B0, level = 23 },                        # Poison Fog
-  { move = 0x039DBAAC, level = 34 },                        # Land of Ice
-]
+id = "fern_mycota"  # Fern Mycota
+
+[edit.moves]
+whs00140 = 7  # Comet Shot
+whd00160 = 13  # Doppelganger
+who00120 = 23  # Poison Fog
+whd00240 = 34  # Land of Ice
 
 [[edit.cards]]
-id = 0x23612D46  # DF/MF · fire
+id = "c02026040"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 196, technique = 184, pressure = 225, physical = 232, intelligence = 248, agility = 193, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia de forja[C]\\nAo ganhar um bloqueio: tensã
 description.ja = "[CPASSIVE01]鍛冶場の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]熔炉连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]熔爐連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026040"
+head = "_face/02_IE2/c02026040/c02026040.g4tx"
+hair = "#993232"
+face = "#FFE1B1"
+iris = "#F5C919"
+skin = "#FFE1B1"

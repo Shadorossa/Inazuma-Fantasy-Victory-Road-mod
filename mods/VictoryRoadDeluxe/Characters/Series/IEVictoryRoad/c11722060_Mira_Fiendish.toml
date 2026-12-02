@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11722060"  # Mira Fiendish
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0xAF150D21, level = 20 },                        # Swallow Counter
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "mira_fiendish"  # Mira Fiendish
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who01010 = 20  # Swallow Counter
+who00520 = 38  # The Ikaros
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x7E72F228  # MF/DF · fire
+id = "c11722060"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -82,3 +82,15 @@ description.pt = "[CPASSIVE01]Rally infinito[C]\\nCom um aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]終わらないラリー[C]\\n[CPASSIVE01]卓球部[C]の味方がピッチにいる間：コントロール[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]无尽对打[C]\\n场上有[CPASSIVE01]乒乓球社[C]的队友时：控球[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]無盡對打[C]\\n場上有[CPASSIVE01]桌球社[C]的隊友時：控球[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11722060"
+head = "_face/11_VICTORY/c11722060/c11722060.g4tx"
+hair = "#4E372F"
+face = "#FECBB8"
+iris = "#955732"
+skin = "#FECBB8"

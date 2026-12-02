@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036050"  # Malachi Way
-moves = [
-  { move = 0xF309624E, level = 20 },                        # Dual Smash
-  { move = 0x91AE65A1, level = 30 },                        # Giant Spider
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-  { move = 0x46A71C03, level = 54 },                        # Black Hole
-]
+id = "malachi_way"  # Malachi Way
+
+[edit.moves]
+whk00340 = 20  # Dual Smash
+whk00600 = 30  # Giant Spider
+whk00240 = 38  # Mugen the Hand
+whk00390 = 54  # Black Hole
 
 [[edit.cards]]
-id = 0xA16D3E03  # GK/DF · forest
+id = "c03036050"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Baluarte da floresta[C]\\nPor cada colega «Muralh
 description.ja = "[CPASSIVE01]森の砦[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林堡垒[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林堡壘[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036050"
+head = "_face/03_IE3/c03036050/c03036050.g4tx"
+hair = "#855525"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

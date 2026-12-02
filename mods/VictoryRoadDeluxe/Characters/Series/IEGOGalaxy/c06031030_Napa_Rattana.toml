@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031030"  # Napa Rattana
-moves = [
-  { move = 0x179492C5, level = 1 },                         # Center Scythe Slice
-  { move = 0xDBFD9CFE, level = 31 },                        # Big Ball Trick
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-  { move = 0x25276CB9, level = 53 },                        # Solar Surprise
-]
+id = "napa_rattana"  # Napa Rattana
+
+[edit.moves]
+whd01280 = 1  # Center Scythe Slice
+who00690 = 31  # Big Ball Trick
+whd00710 = 38  # Duskfall
+whd00870 = 53  # Solar Surprise
 
 [[edit.cards]]
-id = 0x38D88E9B  # DF/MF · forest
+id = "c06031030"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vento a favor[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]追い風[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]顺风[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]順風[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031030"
+head = "_face/06_GO3/c06031030/c06031030.g4tx"
+hair = "#1E4A3B"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

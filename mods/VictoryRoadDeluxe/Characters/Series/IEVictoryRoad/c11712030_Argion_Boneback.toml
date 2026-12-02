@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712030"  # Argion Boneback
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x29B328E6, level = 20 },                        # Spectacle Crash
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0xD8851BAF, level = 38 },                        # Unicorn Boost
-]
+id = "argion_boneback"  # Argion Boneback
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whs00760 = 20  # Spectacle Crash
+who00840 = 30  # Rising Dragon
+whs01210 = 38  # Unicorn Boost
 
 [[edit.cards]]
-id = 0x44A57CBD  # FW/MF · mountain
+id = "c11712030"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chifre de unicórnio[C]\\nPoder de [CR]Ascensão d
 description.ja = "[CPASSIVE01]ユニコーンの角[C]\\n[CR]昇り龍[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]独角兽之角[C]\\n[CR]升龙[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]獨角獸之角[C]\\n[CR]昇龍[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712030"
+head = "_face/11_VICTORY/c11712030/c11712030.g4tx"
+hair = "#38365B"
+face = "#B3775D"
+iris = "#1F5E6F"
+skin = "#B3775D"

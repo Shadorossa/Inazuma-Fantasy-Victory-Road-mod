@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037290"  # Aaron Gossamer
-moves = [
-  { move = 0x58B5859E, level = 3 },                         # Whip Crack
-  { move = 0xF400CA92, level = 21 },                        # Anchors Aweigh
-  { move = 0x41AEB4DF, level = 32 },                        # Crystal Barrier
-  { move = 0xDCA94D3F, level = 38 },                        # Flash Upper
-]
+id = "aaron_gossamer"  # Aaron Gossamer
+
+[edit.moves]
+whk00780 = 3  # Whip Crack
+whk00740 = 21  # Anchors Aweigh
+whk00790 = 32  # Crystal Barrier
+whk00570 = 38  # Flash Upper
 
 [[edit.cards]]
-id = 0xB6E0C204  # GK/MF · wind
+id = "c03037290"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 219, technique = 173, pressure = 196, physical = 267, intelligence = 198, agility = 262, freedom = 409 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Honra do vento[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]風の名誉[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]风之荣誉[C]\\n场上每有1名「智将」的队友：控球[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風之榮譽[C]\\n場上每有1名「智將」的隊友：控球[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037290"
+head = "_face/03_IE3/c03037290/c03037290.g4tx"
+hair = "#F6F2CF"
+face = "#FFE1B2"
+iris = "#606D33"
+skin = "#FFE1B2"

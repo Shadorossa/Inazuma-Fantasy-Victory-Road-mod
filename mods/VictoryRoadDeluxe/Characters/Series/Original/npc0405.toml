@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc0405"  # npc0405
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+who00380 = 20  # Aikido
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x0377CEAB  # MF/DF · wind
+id = "npc0405"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"

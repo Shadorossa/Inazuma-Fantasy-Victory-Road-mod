@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032510"  # Alain Favreau
-moves = [
-  { move = 0x316A7390, level = 1 },                         # Land Dragon
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x132416F6, level = 33 },                        # Dog Run
-  { move = 0xB6F26F5F, level = 59 },                        # Tri-Pegasus
-]
+id = "alain_favreau"  # Alain Favreau
+
+[edit.moves]
+whs00670 = 1  # Land Dragon
+whd00070 = 1  # Cyclone
+who00610 = 33  # Dog Run
+whs00680 = 59  # Tri-Pegasus
 
 [[edit.cards]]
-id = 0x4CA8AEBB  # FW/MF · fire
+id = "c03032510"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 289, control = 292, technique = 300, pressure = 136, physical = 203, intelligence = 213, agility = 166, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dragão da corte[C]\\nPoder de [CR]Dragão da Terr
 description.ja = "[CPASSIVE01]宮廷の竜[C]\\n[CR]ドラゴングランド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]宫廷之龙[C]\\n[CR]地龙咆哮[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]宮廷之龍[C]\\n[CR]地龍咆嘯[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032510"
+head = "_face/03_IE3/c03032510/c03032510.g4tx"
+hair = "#D8C668"
+face = "#B47641"
+iris = "#738751"
+skin = "#B47641"

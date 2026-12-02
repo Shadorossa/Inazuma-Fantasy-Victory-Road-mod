@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100120"  # Bonnie Sparks
+id = "bonnie_sparks"  # Bonnie Sparks
 birthday = { month = 8, day = 11 }
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-  { move = 0xB13A6C3D, level = 38 },                        # Zigzag Flame
-]
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+whd00140 = 30  # Defence Scan
+who00420 = 38  # Meteor Shower
+whd00690 = 38  # Zigzag Flame
 
 [[edit.cards]]
-id = 0xB2361049  # DF/MF · forest
+id = "c07100120"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 177, technique = 192, pressure = 262, physical = 239, intelligence = 263, agility = 158, freedom = 335 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passo em chamas[C]\\nAo recuperar a bola: tensão 
 description.ja = "[CPASSIVE01]炎の一歩[C]\\nボール奪取時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烈焰之步[C]\\n抢断成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]烈焰之步[C]\\n搶斷成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100120"
+head = "_face/02_IE2/c02020820/c02020820.g4tx"
+hair = "#73517F"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

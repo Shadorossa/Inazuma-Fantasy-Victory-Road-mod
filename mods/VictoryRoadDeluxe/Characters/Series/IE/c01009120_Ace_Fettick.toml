@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009120"  # Ace Fettick
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0x94E17324, level = 24 },                        # Tornado Catch
-  { move = 0x422A60B1, level = 30 },                        # Barrier Reef
-  { move = 0xC379BE95, level = 36 },                        # Counter Strike
-]
+id = "ace_fettick"  # Ace Fettick
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00100 = 24  # Tornado Catch
+whk00590 = 30  # Barrier Reef
+whk00060 = 36  # Counter Strike
 
 [[edit.cards]]
-id = 0x67B2B95C  # GK/MF · mountain
+id = "c01009120"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 207, technique = 180, pressure = 251, physical = 165, intelligence = 216, agility = 231, freedom = 381 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ritmo frio[C]\\nCusto de tensão [CPASSIVE01]-2%[C
 description.ja = "[CPASSIVE01]冷たいリズム[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]冷静节奏[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]冷靜節奏[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009120"
+head = "_face/01_IE1/c01009120/c01009120.g4tx"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

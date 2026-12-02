@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013940"  # Rocky Zine
-moves = [
-  { move = 0x928B9BED, level = 5 },                         # Optimal Trajectory
-  { move = 0xD8794890, level = 16 },                        # Kangaroo Kick
-  { move = 0xAC91D94F, level = 23 },                        # Major Miner
-  { move = 0xE6144F5E, level = 67 },                        # Orbital Drive
-]
+id = "rocky_zine"  # Rocky Zine
+
+[edit.moves]
+whs01560 = 5  # Optimal Trajectory
+who00490 = 16  # Kangaroo Kick
+who01210 = 23  # Major Miner
+whs02620 = 67  # Orbital Drive
 
 [[edit.cards]]
-id = 0x3F1EA911  # FW/MF · mountain
+id = "c04013940"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 258, technique = 182, pressure = 166, physical = 217, intelligence = 165, agility = 159, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mente fria[C]\\nPor cada colega «Cérebro» em ca
 description.ja = "[CPASSIVE01]冷徹な頭脳[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷静心智[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷靜心智[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013940"
+head = "_face/04_GO1/c04013940/c04013940.g4tx"
+hair = "#3F4C55"
+face = "#DAC6A8"
+iris = ""
+skin = "#DBC6A9"

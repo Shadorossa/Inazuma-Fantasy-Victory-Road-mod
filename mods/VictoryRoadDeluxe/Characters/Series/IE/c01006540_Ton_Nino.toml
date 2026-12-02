@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01006540"  # Ton Nino
-moves = [
-  { move = 0x60397CCA, level = 14 },                        # Cross Drive
-  { move = 0xC66BD10D, level = 22 },                        # Zigzag Spark
-  { move = 0x3663DB4C, level = 36 },                        # Utter Gutsiness Bat
-  { move = 0x47380F29, level = 51 },                        # Echo Ball
-]
+
+[edit.moves]
+whs00210 = 14  # Cross Drive
+who00080 = 22  # Zigzag Spark
+whs00270 = 36  # Utter Gutsiness Bat
+who00570 = 51  # Echo Ball
 
 [[edit.cards]]
-id = 0x6E82A650  # MF/DF · wind
+id = "c01006540"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rebatida de apoio[C]\\nTécnica [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]援護打撃[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]支援击球[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]支援擊球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006540"
+head = "_face/01_IE1/c01006540/c01006540.g4tx"
+hair = "#F8D8AF"
+face = "#C89150"
+iris = "#935A2A"
+skin = "#C89150"

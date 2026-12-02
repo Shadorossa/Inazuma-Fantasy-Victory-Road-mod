@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028480"  # Adrian Heartly
-moves = [
-  { move = 0xDF70E04C, level = 13 },                        # Rodeo Clown
-  { move = 0x19025F83, level = 19 },                        # Quick Draw
-  { move = 0x322F0C40, level = 30 },                        # Spider Web
-  { move = 0x36A270F2, level = 42 },                        # Rolling Slide
-]
+id = "adrian_heartly"  # Adrian Heartly
+
+[edit.moves]
+who00090 = 13  # Rodeo Clown
+whd00050 = 19  # Quick Draw
+whd00060 = 30  # Spider Web
+whd00660 = 42  # Rolling Slide
 
 [[edit.cards]]
-id = 0x6802BDA5  # DF/MF · forest
+id = "c02028480"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 204, technique = 213, pressure = 215, physical = 230, intelligence = 278, agility = 193, freedom = 301 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bloqueio de raiz[C]\\nQuando um adversário «Acro
 description.ja = "[CPASSIVE01]根のブロック[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树根拦截[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹根攔截[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028480"
+head = "_face/02_IE2/c02028480/c02028480.g4tx"
+hair = "#2A716E"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

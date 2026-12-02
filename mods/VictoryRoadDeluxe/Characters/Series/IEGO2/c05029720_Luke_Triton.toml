@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029720"  # Luke Triton
-moves = [
-  { move = 0x0455B9CE, level = 1 },                         # Run Ball Run
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x62BE692D, level = 1 },                         # Whirlwind Force
-]
+id = "luke_triton"  # Luke Triton
+
+[edit.moves]
+whs00250 = 1  # Run Ball Run
+whd00070 = 1  # Cyclone
+who00230 = 1  # Moonsault
+whd00500 = 1  # Whirlwind Force
 
 [[edit.cards]]
-id = 0xEDB0B29D  # DF/MF · wind
+id = "c05029720"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 78, control = 178, technique = 109, pressure = 309, physical = 208, intelligence = 343, agility = 235, freedom = 375 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Aprendiz do professor[C]\\nTécnica [CPASSIVE01]+3
 description.ja = "[CPASSIVE01]教授の弟子[C]\\n「ルーキー」の味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]教授的徒弟[C]\\n所有「新人」的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]教授的徒弟[C]\\n所有「新人」的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029720"
+head = "_face/05_GO2/c05029720/c05029720.g4tx"
+hair = "#62889D"
+face = "#E9AB86"
+iris = "#AB7252"
+skin = "#E9AB86"

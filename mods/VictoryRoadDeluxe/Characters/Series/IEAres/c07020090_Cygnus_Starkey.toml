@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020090"  # Cygnus Starkey
+id = "cygnus_starkey"  # Cygnus Starkey
 birthday = { month = 8, day = 18 }
-moves = [
-  { move = 0x8331F63E, level = 13 },                        # Divine Dummy
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-]
+
+[edit.moves]
+who01420 = 13  # Divine Dummy
+whd00410 = 20  # Flame Dance
+who00040 = 30  # Illusory Ball
+who00630 = 30  # Ultra Moon
 
 [[edit.cards]]
-id = 0xE19C2370  # DF/MF · forest
+id = "c07020090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Dança das chamas fantasma[C]\\nPor cada colega de
 description.ja = "[CPASSIVE01]鬼火の舞[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大2人）"
 description.zh_hans = "[CPASSIVE01]鬼火之舞[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+5%[C]（最多2名）"
 description.zh_hant = "[CPASSIVE01]鬼火之舞[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+5%[C]（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020090"
+head = "_face/07_ARES/c07020090/c07020090.g4tx"
+hair = "#DADAD8"
+face = "#FCD6BF"
+iris = "#8788B1"
+skin = "#FBD6BF"

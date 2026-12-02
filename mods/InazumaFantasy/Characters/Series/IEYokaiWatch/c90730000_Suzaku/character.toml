@@ -1,70 +1,54 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Suzaku: forward, fire, on the retail tall c000301 skeleton, wearing his own outfit (Characters/Series/IEYokaiWatch/c90730000_Suzaku/Kits/suzaku_outfit.toml; force_kit 1: no team kit replaces it).
 # Authored stats, inside the range of the rank-3 forward cards of this mod (rolled with seed 20261118): kick and agility in their upper half, the rest in their lower half.
 [[add]]
 id = "suzaku"
-base = "c05029720"  # template: Luke Triton (own clothes, no kit)
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
 order = 211
-name.ja = "朱雀"
-name.en = "Suzaku"
-name.es = "Suzaku"
-name.fr = "Suzaku"
-name.de = "Suzaku"
-name.it = "Suzaku"
-name.pt = "Suzaku"
-name.zh_hans = "朱雀"
-name.zh_hant = "朱雀"
-short.ja = "朱雀"
-short.en = "Suzaku"
-short.es = "Suzaku"
-short.fr = "Suzaku"
-short.de = "Suzaku"
-short.it = "Suzaku"
-short.pt = "Suzaku"
-short.zh_hans = "朱雀"
-short.zh_hant = "朱雀"
+name = { all = "Suzaku", ja = "朱雀", zh = "朱雀" }
+short = { all = "Suzaku", ja = "朱雀", zh = "朱雀" }
 upper = "SUZAKU"
-description.ja = "[剣/けん]を[携/たずさ]える[妖怪/ようかい]の[一人/ひとり]、\n[炎/ほのお]をまとう[朱/しゅ]の[霊鳥/れいちょう]。"
-description.en = "One of the Sword Bearers: the vermilion\nbird of the south, wrapped in flames."
-description.es = "Uno de los Portadores de la Espada: el ave\nbermellón del sur, envuelta en llamas."
-description.fr = "L'un des Porteurs d'épée : l'oiseau\nvermillon du sud, drapé de flammes."
-description.de = "Einer der Schwertträger: der zinnoberrote\nVogel des Südens, in Flammen gehüllt."
-description.it = "Uno dei Portatori di Spada: l'uccello\nvermiglio del sud, avvolto dalle fiamme."
-description.pt = "Um dos Portadores da Espada: a ave\nvermelhão do sul, envolta em chamas."
-description.zh_hans = "持剑妖怪之一，\n身披烈焰的南方朱红灵鸟。"
-description.zh_hant = "持劍妖怪之一，\n身披烈焰的南方朱紅靈鳥。"
+description = { all = """
+One of the Sword Bearers: the vermilion
+bird of the south, wrapped in flames.""", es = """
+Uno de los Portadores de la Espada: el ave
+bermellón del sur, envuelta en llamas.""", fr = """
+L'un des Porteurs d'épée : l'oiseau
+vermillon du sud, drapé de flammes.""", de = """
+Einer der Schwertträger: der zinnoberrote
+Vogel des Südens, in Flammen gehüllt.""", it = """
+Uno dei Portatori di Spada: l'uccello
+vermiglio del sud, avvolto dalle fiamme.""", pt = """
+Um dos Portadores da Espada: a ave
+vermelhão do sul, envolta em chamas.""", ja = """
+[剣/けん]を[携/たずさ]える[妖怪/ようかい]の[一人/ひとり]、
+[炎/ほのお]をまとう[朱/しゅ]の[霊鳥/れいちょう]。""", zh_hans = """
+持剑妖怪之一，
+身披烈焰的南方朱红灵鸟。""", zh_hant = """
+持劍妖怪之一，
+身披烈焰的南方朱紅靈鳥。""" }
+team = 0
 
 [add.base_row]
-id = 0x6327AAE6  # crc32("c90730000")
-name = "c90730000"
-name_text = 0xF596AD02  # crc32("c90730000_name")
-short_name_text = 0x88EEE168  # crc32("c90730000_short")
-upper_name_text = 0x6999AE56  # crc32("c90730000_upper")
-description_text = 0x4F4C13D4  # crc32("c90730000_description")
-model = 0xD0530313
-  # album only: not on any team, so Luke's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x81320030  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
 
 [add.new_model]
-id = 0xD0530313  # crc32("c90730000_model")
 from = "c05029720"
 [add.new_model.cells]
-body = 0x701DD8B6  # crc32("c90730000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
+body = "c90730000_body"  # crc32("c90730000_body"), Characters/Series/IEYokaiWatch/yokai_bodies.toml
 head_mesh_path = "_face/90_FANTASY/c90730000/c90730000.g4md"
-clothes = 0xC78D82E4  # crc32("u90730000_10"), his outfit, Characters/Series/IEYokaiWatch/c90730000_Suzaku/Kits/suzaku_outfit.toml
-skin_color = 0xFCDFDBFF  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+clothes = "u90730000_10"  # crc32("u90730000_10"), his outfit, Characters/Series/IEYokaiWatch/c90730000_Suzaku/Kits/suzaku_outfit.toml
+skin_color = "#FCDFDB"  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
 shoes = 0
 gloves = 0
 force_kit = 1
 
 [[add.cards]]
-id = 0xBDA14BD7  # crc32("c90730000_card")
-from = 0xEDB0B29D  # template: Luke Triton's card
+from = "c05029720"  # template: Luke Triton's card
 order = 211
 element = "fire"
 position = "fw"
@@ -77,3 +61,99 @@ moves = [
     { move = "who01230", level = 38 },                    # Magmire (dribble, fire, 540)
     { move = "whs02570", level = 60 },                    # Volcanic Lightning (shot, fire, 640)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Suzaku: Vermilion Rebirth — once a match, when the rival scores, Kick and Agility +8 % for 60 s for the fire players
+# of his team, him included
+[[add.embed.add]]
+id = "c90730000_vermilion_rebirth"
+blocks = ["suzaku_when_goal_by_opponent", "suzaku_once_a_match", "suzaku_stack_max1_60s", "suzaku_stat_team_kick_agility_8_fire", "suzaku_card_c90730000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90730000"
+passive = "c90730000_vermilion_rebirth"
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90730000"
+tags = ["divine", "speedster"]
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Suzaku: Vermilion Rebirth
+[[add.embed.VRFW.Trigger]]
+id = "suzaku_when_goal_by_opponent"
+on = "match:goal"
+by = "opponent"
+
+[[add.embed.VRFW.Limit]]
+id = "suzaku_once_a_match"
+per_match = 1
+
+[[add.embed.VRFW.Stack]]
+id = "suzaku_stack_max1_60s"
+max = 1
+duration_s = 60
+
+[[add.embed.VRFW.Stat]]
+id = "suzaku_stat_team_kick_agility_8_fire"
+value = 8
+mode = "percent"
+stats = ["kick", "agility"]
+target = "team"
+elements = ["fire"]
+
+[[add.embed.VRFW.GamePassive]]
+id = "suzaku_card_c90730000"
+passive = "own_c90730000"
+unlock = "always"
+
+# Suzaku's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His magenta-to-gold feathered hair is the hair colour (its most common texel), his pale skin the face and body skin, and
+# his green eyeball the iris. The dark lashes and his orange face marks are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90730000"
+head = "_face/90_FANTASY/c90730000/c90730000.g4tx"
+hair = "#BA36AA"
+face = "#FCDFDB"
+iris = "#26DC86"
+skin = "#FCDFDB"
+# The painted zones of his head: the eyes on the face atlas (what each eye's dark outline encloses), and every hair
+# triangle's texels on the head texture (the hair plumes and braids, never the gold crest).
+zones = { face = "c90730000_face.png", hair = "c90730000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90730000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Vermilion Rebirth[C]\\nOnce a match, when the rival scores:\\n[CPASSIVE01]Fire[C] teammates' Kick and Agility [CPASSIVE01]+8%[C] for 60 s"
+description.es = "[CPASSIVE01]Renacer bermellón[C]\\nUna vez por partido, al marcar el rival:\\nTiro y Agilidad de su equipo de [CPASSIVE01]fuego[C] [CPASSIVE01]+8 %[C] 60 s"
+description.fr = "[CPASSIVE01]Renaissance vermillon[C]\\nUne fois par match, quand l'adversaire marque :\\nTir et Agilité des [CPASSIVE01]Feu[C] de l'équipe [CPASSIVE01]+8 %[C] 60 s"
+description.de = "[CPASSIVE01]Zinnoberrote Wiedergeburt[C]\\nEinmal pro Spiel, wenn der Gegner trifft:\\nSchuss und Agilität der [CPASSIVE01]Feuer[C]-Mitspieler [CPASSIVE01]+8 %[C] 60 s"
+description.it = "[CPASSIVE01]Rinascita vermiglia[C]\\nUna volta a partita, quando l'avversario segna:\\nTiro e Agilità dei compagni [CPASSIVE01]Fuoco[C] [CPASSIVE01]+8%[C] 60 s"
+description.pt = "[CPASSIVE01]Renascer vermelhão[C]\\nUma vez por jogo, quando o rival marca:\\nRemate e Agilidade da equipa de [CPASSIVE01]Fogo[C] [CPASSIVE01]+8%[C] 60 s"
+description.ja = "[CPASSIVE01]朱の再誕[C]\\n1試合に1回、相手が得点した時：\\n味方の[CPASSIVE01]火[C]属性の[CPASSIVE01]キック[C]・[CPASSIVE01]スピード[C][CPASSIVE01]+8％[C]（60秒）"
+description.zh_hans = "[CPASSIVE01]朱红重生[C]\\n每场比赛一次，对手得分时：\\n己方[CPASSIVE01]火[C]属性球员踢力与敏捷[CPASSIVE01]+8%[C]（60秒）"
+description.zh_hant = "[CPASSIVE01]朱紅重生[C]\\n每場比賽一次，對手得分時：\\n己方[CPASSIVE01]火[C]屬性球員踢力與敏捷[CPASSIVE01]+8%[C]（60秒）"

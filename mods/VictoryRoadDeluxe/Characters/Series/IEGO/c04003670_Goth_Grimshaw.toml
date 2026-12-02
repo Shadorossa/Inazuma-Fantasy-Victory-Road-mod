@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003670"  # Goth Grimshaw
-moves = [
-  { move = 0x3297683F, level = 13 },                        # Warp Step
-  { move = 0xBBA44137, level = 27 },                        # Great Wall
-  { move = 0xB0F8060A, level = 55 },                        # Ozone Flayer
-  { move = 0x141046AB, level = 60 },                        # Overnight Fortress
-]
+id = "goth_grimshaw"  # Goth Grimshaw
+
+[edit.moves]
+who00820 = 13  # Warp Step
+whd00890 = 27  # Great Wall
+whd00790 = 55  # Ozone Flayer
+whd01080 = 60  # Overnight Fortress
 
 [[edit.cards]]
-id = 0x220F945F  # MF/DF · wind
+id = "c04003670"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 227, technique = 274, pressure = 186, physical = 185, intelligence = 201, agility = 153, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo fantasma[C]\\nAo fazer um sprint:\\nagilidad
 description.ja = "[CPASSIVE01]幻の歩み[C]\\nダッシュ時：相手チーム全員のアジリティ[CPASSIVE01]-2％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]幻影步[C]\\n冲刺时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]幻影步[C]\\n衝刺時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003670"
+head = "_face/04_GO1/c04003670/c04003670.g4tx"
+hair = "#362C29"
+face = "#EDCDAE"
+iris = "#F80000"
+skin = "#EFCFB0"

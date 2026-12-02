@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021480"  # Ark
-moves = [
-  { move = 0x43B5739B, level = 1 },                         # Lightning Bolt
-  { move = 0x1D8F2331, level = 42 },                        # Yo-Yo Ball
-  { move = 0x520F1E48, level = 52 },                        # Psycho Shot
-  { move = 0x65766A4F, level = 56 },                        # Meteor Blade
-]
+id = "ark"  # Ark
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 244, technique = 289, pressure = 201, physical = 178, intelligence = 244, agility = 174, freedom = 217 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whd00650 = 42  # Yo-Yo Ball
+whs00230 = 52  # Psycho Shot
+whs00510 = 56  # Meteor Blade
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Psicoflecha[C]\\nQuando um colega «Cérebro» tem
 description.ja = "[CPASSIVE01]サイコアロー[C]\\n「頭脳派」の味方がボール保持中：\\n[CR]サイコショット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]心灵之箭[C]\\n「智将」的队友持球时：[CR]灵能幻射[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]心靈之箭[C]\\n「智將」的隊友持球時：[CR]超能射門[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021480"
+head = "_face/02_IE2/c02021480/c02021480.g4tx"
+hair = "#494350"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

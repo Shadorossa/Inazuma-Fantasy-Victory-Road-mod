@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005900"  # Ches Nutcracker
-moves = [
-  { move = 0xC2BBD4A2, level = 17 },                        # Wild Claw
-  { move = 0x8FBCFC3C, level = 40 },                        # Blazing Knuckle
-  { move = 0x9765A74A, level = 50 },                        # Beast Fang
-  { move = 0xF08DB620, level = 71 },                        # Whirlwind
-]
+id = "ches_nutcracker"  # Ches Nutcracker
+
+[edit.moves]
+whk00160 = 17  # Wild Claw
+whk00210 = 40  # Blazing Knuckle
+whk00300 = 50  # Beast Fang
+whk00140 = 71  # Whirlwind
 
 [[edit.cards]]
-id = 0x114135DE  # GK/DF · fire
+id = "c01005900"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 220, technique = 225, pressure = 209, physical = 186, intelligence = 232, agility = 265, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda inamovível[C]\\nPor cada colega «Velocist
 description.ja = "[CPASSIVE01]不動の守り[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不动守卫[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不動守衛[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005900"
+head = "_face/01_IE1/c01005900/c01005900.g4tx"
+hair = "#AC8947"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

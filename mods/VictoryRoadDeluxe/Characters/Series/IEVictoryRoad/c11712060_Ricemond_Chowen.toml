@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11712060"  # Ricemond Chowen
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "ricemond_chowen"  # Ricemond Chowen
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00060 = 20  # Spider Web
+whd00540 = 38  # Diabolical Cut
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0x39D288F8  # DF/MF · forest
+id = "c11712060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Banquete de arroz[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ちゃんこの宴[C]\\nピッチ上の[CPASSIVE01]相撲部[C]の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]米饭盛宴[C]\\n场上每有1名[CPASSIVE01]相扑社[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]米飯盛宴[C]\\n場上每有1名[CPASSIVE01]相撲社[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11712060"
+head = "_face/11_VICTORY/c11712060/c11712060.g4tx"
+hair = "#AE655E"
+face = "#F2C5A6"
+iris = "#3D111A"
+skin = "#F2C5A6"

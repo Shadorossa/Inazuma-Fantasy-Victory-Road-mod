@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028690"  # Teal Redsky
-moves = [
-  { move = 0x332CCDC9, level = 22 },                        # Heel Kick
-  { move = 0x34256515, level = 27 },                        # Dynamite Shot
-  { move = 0x2F78EA0D, level = 55 },                        # Triangle Z
-  { move = 0x0800562F, level = 60 },                        # Cross Fire
-]
+id = "teal_redsky"  # Teal Redsky
+
+[edit.moves]
+whs00570 = 22  # Heel Kick
+whs00170 = 27  # Dynamite Shot
+whs00260 = 55  # Triangle Z
+whs00950 = 60  # Cross Fire
 
 [[edit.cards]]
-id = 0x729D588A  # FW/MF · fire
+id = "c02028690"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Patada de brasa viva[C]\\nQuando um colega «Canho
 description.ja = "[CPASSIVE01]熾火の爪撃[C]\\n「キャノン」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]炭火爪击[C]\\n「重炮手」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]炭火爪擊[C]\\n「重砲手」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028690"
+head = "_face/02_IE2/c02028690/c02028690.g4tx"
+hair = "#724506"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67A"

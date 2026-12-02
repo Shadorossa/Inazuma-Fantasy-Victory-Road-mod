@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024500"  # Suzette Hartland
-moves = [
-  { move = 0x4C1D87D5, level = 1 },                         # Bed of Roses
-  { move = 0x54C4DCA3, level = 1 },                         # Butterfly Trance
-  { move = 0x27D9B69F, level = 31 },                        # Prima Donna
-  { move = 0xC5EF0563, level = 45 },                        # Three-Legged Rush
-]
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 250, technique = 220, pressure = 185, physical = 169, intelligence = 205, agility = 178, freedom = 301 }
 cells = { rogue_rarity = 3 }
+
+[edit.moves]
+whs00620 = 1  # Bed of Roses
+whs00730 = 1  # Butterfly Trance
+who00330 = 31  # Prima Donna
+who00280 = 45  # Three-Legged Rush
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Gala das flores[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]花の祭典[C]\\n[CPASSIVE01]大阪ギャルズ・ＣＣＣ[C]の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]百花盛会[C]\\n所有[CPASSIVE01]大阪辣妹CCC[C]的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]百花盛會[C]\\n所有[CPASSIVE01]大阪辣妹CCC[C]的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024500"
+head = "_face/02_IE2/c02024500/c02024500.g4tx"
+hair = "#63A6AC"
+face = "#AC8C75"
+iris = "#191923"
+skin = "#AC8C75"

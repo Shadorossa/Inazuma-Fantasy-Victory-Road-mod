@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210010"  # Torin Sandels
-moves = [
-  { move = 0xC6978232, level = 13 },                        # Dinosaur Roar
-  { move = 0xB9676390, level = 20 },                        # Particle Accelerator
-  { move = 0x1162A8AF, level = 30 },                        # Bewilder Blast
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whs01600 = 13  # Dinosaur Roar
+whd01140 = 20  # Particle Accelerator
+who00510 = 30  # Bewilder Blast
+whd00970 = 30  # Fractal Repeller
 
 [[edit.cards]]
-id = 0x8C574707  # MF/DF · mountain
+id = "c11210010"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 243, technique = 265, pressure = 196, physical = 219, intelligence = 239, agility = 184, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sabedoria das areias[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]砂の叡智[C]\\nピッチ上の[CPASSIVE01]プラトス[C]の味方1人につき：テクニック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙之智慧[C]\\n场上每有1名[CPASSIVE01]普拉托斯[C]的队友：技术[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙之智慧[C]\\n場上每有1名[CPASSIVE01]普拉托斯[C]的隊友：技術[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210010"
+head = "_face/11_VICTORY/c11210010/c11210010.g4tx"
+hair = "#3B498E"
+face = "#B3705D"
+iris = "#75A2A5"
+skin = "#B3705D"

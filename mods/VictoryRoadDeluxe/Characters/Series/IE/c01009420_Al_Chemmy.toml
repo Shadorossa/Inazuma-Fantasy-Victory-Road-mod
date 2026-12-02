@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009420"  # Al Chemmy
-moves = [
-  { move = 0x18C035B4, level = 20 },                        # Ghost Pull
-  { move = 0x142DBE2A, level = 25 },                        # Foul Offence
-  { move = 0x7A67325B, level = 36 },                        # Flame Dance
-  { move = 0x06D2AC29, level = 71 },                        # Diabolical Cut
-]
+id = "al_chemmy"  # Al Chemmy
+
+[edit.moves]
+whd00150 = 20  # Ghost Pull
+who00210 = 25  # Foul Offence
+whd00410 = 36  # Flame Dance
+whd00540 = 71  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x61797BB7  # DF/MF · fire
+id = "c01009420"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 190, technique = 190, pressure = 227, physical = 246, intelligence = 266, agility = 205, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pontapé inicial enérgico[C]\\nNo início de cada
 description.ja = "[CPASSIVE01]力強いキックオフ[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]强劲开球[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]強勁開球[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009420"
+head = "_face/01_IE1/c01009420/c01009420.g4tx"
+hair = "#42576B"
+face = "#DCCBB7"
+iris = "#C0A794"
+skin = "#DCCBB7"

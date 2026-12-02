@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715100"  # Misia Cheveuse
-moves = [
-  { move = 0x3B8D915B, level = 13 },                        # Meteor Shower
-  { move = 0xB13A6C3D, level = 20 },                        # Zigzag Flame
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "misia_cheveuse"  # Misia Cheveuse
+
+[edit.moves]
+who00420 = 13  # Meteor Shower
+whd00690 = 20  # Zigzag Flame
+whd00200 = 38  # Mega Quake
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF39D7DF0  # DF/MF · fire
+id = "c11715100"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fandango dos Meteoros[C]\\nPor cada colega de Fogo
 description.ja = "[CPASSIVE01]流星のファンダンゴ[C]\\nピッチ上の火属性の味方1人につき：キック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]流星方丹戈[C]\\n场上每有1名火属性的队友：踢力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]流星方丹戈[C]\\n場上每有1名火屬性的隊友：踢力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715100"
+head = "_face/11_VICTORY/c11715100/c11715100.g4tx"
+hair = "#B9A580"
+face = "#F2C5A6"
+iris = "#5C7B90"
+skin = "#EFC5A5"

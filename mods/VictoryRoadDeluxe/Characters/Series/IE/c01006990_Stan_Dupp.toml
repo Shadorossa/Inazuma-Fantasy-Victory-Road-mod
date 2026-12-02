@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006990"  # Stan Dupp
-moves = [
-  { move = 0x55C71D2A, level = 15 },                        # About Face
-  { move = 0x74CC079C, level = 33 },                        # Big Fan
-  { move = 0x4E5B398C, level = 36 },                        # Acrobat Bomber
-  { move = 0x2A37FC88, level = 44 },                        # Revolution V
-]
+id = "stan_dupp"  # Stan Dupp
+
+[edit.moves]
+whd00220 = 15  # About Face
+who00450 = 33  # Big Fan
+whs00520 = 36  # Acrobat Bomber
+whs00560 = 44  # Revolution V
 
 [[edit.cards]]
-id = 0xD2362179  # FW/MF · forest
+id = "c01006990"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 221, technique = 185, pressure = 231, physical = 215, intelligence = 204, agility = 213, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeado tranquilo[C]\\nSe estiver a ganhar:\\npode
 description.ja = "[CPASSIVE01]落ち着いた錠前[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]安稳挂锁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]安穩掛鎖[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006990"
+head = "_face/01_IE1/c01006990/c01006990.g4tx"
+hair = "#938C70"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

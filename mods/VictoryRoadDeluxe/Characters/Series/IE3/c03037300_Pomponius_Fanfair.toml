@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037300"  # Pomponius Fanfair
-moves = [
-  { move = 0x0455B9CE, level = 6 },                         # Run Ball Run
-  { move = 0x68982058, level = 41 },                        # Armadillo Circus
-  { move = 0x09BBF3D9, level = 45 },                        # Dark Whirlwind
-  { move = 0xD9BB22A7, level = 45 },                        # Air Ride
-]
+id = "pomponius_fanfair"  # Pomponius Fanfair
 VRFW.MoveGrades = [
   { Move = 0x09BBF3D9, Grade = 2 },                         # Dark Whirlwind
 ]
 
+[edit.moves]
+whs00250 = 6  # Run Ball Run
+who00340 = 41  # Armadillo Circus
+who00400 = 45  # Dark Whirlwind
+who00590 = 45  # Air Ride
+
 [[edit.cards]]
-id = 0x66E0137A  # MF/FW · forest
+id = "c03037300"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 258, technique = 266, pressure = 180, physical = 189, intelligence = 224, agility = 186, freedom = 335 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Pés leves da floresta[C]\\nAgilidade [CPASSIVE01]
 description.ja = "[CPASSIVE01]森の軽やかな足[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之轻盈步伐[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之輕盈步伐[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037300"
+head = "_face/03_IE3/c03037300/c03037300.g4tx"
+hair = "#0E4F19"
+face = "#F1B67B"
+iris = "#783118"
+skin = "#F1B67B"

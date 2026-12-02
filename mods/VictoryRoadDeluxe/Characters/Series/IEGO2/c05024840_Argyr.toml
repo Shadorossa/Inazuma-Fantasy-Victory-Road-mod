@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024840"  # Argyr
-moves = [
-  { move = 0x0D0B77EA, level = 1 },                         # Floral Fiesta
-  { move = 0x5643C944, level = 22 },                        # Killer Slide
-  { move = 0xF4604B0E, level = 30 },                        # Fancy-Footwork
-  { move = 0x457EB170, level = 51 },                        # Pyrokinetic
-]
+id = "argyr"  # Argyr
+
+[edit.moves]
+whd01090 = 1  # Floral Fiesta
+whd00020 = 22  # Killer Slide
+whd01230 = 30  # Fancy-Footwork
+who00670 = 51  # Pyrokinetic
 
 [[edit.cards]]
-id = 0x42DC8AFB  # DF/MF · fire
+id = "c05024840"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Prata para o fôlego[C]\\nRecuperação de fôlego
 description.ja = "[CPASSIVE01]息吹に銀を[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]白银换气息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]白銀換氣息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024840"
+head = "_face/05_GO2/c05024840/c05024840.g4tx"
+hair = "#F4DEAF"
+face = "#F0B57E"
+iris = "#FE912A"
+skin = "#F1B67C"

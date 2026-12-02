@@ -40,8 +40,10 @@ handler = "BasicQOL.TeamFile.Check"
 name = "CMND_BASICQOL_TEAM_FILE_SEAL"
 handler = "BasicQOL.TeamFile.Seal"
 
-# Arguments: index, team set[, open ticket]; results: true, members placed, members skipped, their names, fields kept;
-# or false and why (the file's member data is never applied: the importer's cards keep theirs).
+# Arguments: index, team set[, open ticket]. Results: true, the count of members placed, the count skipped, the skipped
+# names, the count of fields kept and the notices of member information not applied ({ { text = text key, names } });
+# or false and why. Of a member's data only what a [[VRFW.Share.MemberInfo]] `apply` takes is written (the card look,
+# when the importer's card has unlocked it).
 [[VRFW.Command]]
 name = "CMND_BASICQOL_TEAM_FILE_APPLY"
 handler = "BasicQOL.TeamFile.Apply"

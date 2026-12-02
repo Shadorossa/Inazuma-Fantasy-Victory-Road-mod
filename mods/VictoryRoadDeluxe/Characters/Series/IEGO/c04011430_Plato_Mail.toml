@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011430"  # Plato Mail
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x141046AB, level = 8 },                         # Overnight Fortress
-  { move = 0xC4D13C6B, level = 20 },                        # Katana Kick
-  { move = 0xAF150D21, level = 32 },                        # Swallow Counter
-]
+id = "plato_mail"  # Plato Mail
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+whd01080 = 8  # Overnight Fortress
+whs01500 = 20  # Katana Kick
+who01010 = 32  # Swallow Counter
 
 [[edit.cards]]
-id = 0xD28E640E  # DF/MF · fire
+id = "c04011430"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Grito de guerra[C]\\nDurante a [CPASSIVE01]Fase de
 description.ja = "[CPASSIVE01]雄叫び[C]\\nチームの[CPASSIVE01]ヒーロータイム[C]中：\\nチーム全員の必殺技のテンション消費[CPASSIVE01]-20％[C]（重複しない）"
 description.zh_hans = "[CPASSIVE01]战吼[C]\\n队伍的[CPASSIVE01]怒火时刻[C]期间：\\n全队必杀技的气势消耗[CPASSIVE01]-20%[C]（不叠加）"
 description.zh_hant = "[CPASSIVE01]戰吼[C]\\n隊伍的[CPASSIVE01]怒火時刻[C]期間：\\n全隊必殺技的氣勢消耗[CPASSIVE01]-20%[C]（不疊加）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011430"
+head = "_face/04_GO1/c04011430/c04011430.g4tx"
+hair = "#B63B4D"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

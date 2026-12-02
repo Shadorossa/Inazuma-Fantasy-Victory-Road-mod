@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030140"  # Fake Victor
-moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x1F7F73BA, level = 10 },                        # Bicycle Slash
-  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
-]
+
+[edit.moves]
+whs01470 = 1  # Doomsword Slash
+whs01580 = 1  # Doom Dive Drive
+whs02480 = 10  # Bicycle Slash
+whs01660 = 20  # Supernatural Strike
 
 [[edit.cards]]
-id = 0xCEE7150E  # FW/MF · fire
+id = "c06030140"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 350, control = 259, technique = 247, pressure = 192, physical = 177, intelligence = 231, agility = 174, freedom = 213 }
 cells = { rogue_rarity = 4 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Impostor da espada[C]\\nCom um adversário «Capit
 description.ja = "[CPASSIVE01]剣の偽者[C]\\n「キャプテン」の相手がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]剑之冒牌者[C]\\n场上有「队长」的对手时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]劍之冒牌者[C]\\n場上有「隊長」的對手時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030140"
+head = "_face/06_GO3/c06030140/c06030140.g4tx"
+hair = "#2F456E"
+face = "#F1D5BD"
+iris = "#C960E1"
+skin = "#F1D5BD"

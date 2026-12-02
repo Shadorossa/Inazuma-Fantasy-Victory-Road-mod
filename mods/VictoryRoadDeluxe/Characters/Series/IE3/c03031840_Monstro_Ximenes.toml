@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031840"  # Monstro Ximenes
-moves = [
-  { move = 0x36A270F2, level = 1 },                         # Rolling Slide
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0x7D6E9A87, level = 38 },                        # The Wall
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "monstro_ximenes"  # Monstro Ximenes
+
+[edit.moves]
+whd00660 = 1  # Rolling Slide
+whd00210 = 1  # Blade Attack
+whd00010 = 38  # The Wall
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x2BB26643  # DF/GK · fire
+id = "c03031840"  # DF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 288, control = 147, technique = 116, pressure = 232, physical = 231, intelligence = 201, agility = 223, freedom = 225 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Monstro da área[C]\\nNo seu meio-campo: poder de 
 description.ja = "[CPASSIVE01]ゴール前の怪物[C]\\n自陣：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]禁区怪物[C]\\n在己方半场：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]禁區怪物[C]\\n在己方半場：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031840"
+head = "_face/03_IE3/c03031840/c03031840.g4tx"
+hair = "#BC9E17"
+face = "#B47641"
+iris = "#A40035"
+skin = "#B47641"

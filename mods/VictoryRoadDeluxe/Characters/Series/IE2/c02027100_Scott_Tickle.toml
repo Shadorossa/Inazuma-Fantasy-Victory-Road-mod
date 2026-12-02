@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027100"  # Scott Tickle
-moves = [
-  { move = 0x01DB04F5, level = 17 },                        # Defence Scan
-  { move = 0x261BDCA8, level = 27 },                        # Moonsault
-  { move = 0x68982058, level = 32 },                        # Armadillo Circus
-  { move = 0xA6763B84, level = 44 },                        # Gladius Arch
-]
+id = "scott_tickle"  # Scott Tickle
+
+[edit.moves]
+whd00140 = 17  # Defence Scan
+who00230 = 27  # Moonsault
+who00340 = 32  # Armadillo Circus
+whs01040 = 44  # Gladius Arch
 
 [[edit.cards]]
-id = 0xFE73E510  # DF/MF · mountain
+id = "c02027100"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Couraça do penhasco[C]\\nQuando um adversário «
 description.ja = "[CPASSIVE01]崖の鎧[C]\\n「野獣」の相手がボール保持中：\\n[CR]アイアンウォール[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]悬崖铠甲[C]\\n「野兽」的对手持球时：[CR]铜墙铁壁[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]懸崖鎧甲[C]\\n「野獸」的對手持球時：[CR]銅牆鐵壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027100"
+head = "_face/02_IE2/c02027100/c02027100.g4tx"
+hair = "#D0602A"
+face = "#F9EED8"
+iris = "#8DA55F"
+skin = "#AC8C75"

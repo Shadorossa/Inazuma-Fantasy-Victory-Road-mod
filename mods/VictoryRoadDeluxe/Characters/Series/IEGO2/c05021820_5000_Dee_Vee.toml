@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021820_5000"  # Dee Vee
-moves = [
-  { move = 0xC41097D5, level = 6 },                         # Acrobotics
-  { move = 0xCB79C825, level = 19 },                        # In-Line Stampede
-  { move = 0x585098FC, level = 42 },                        # Slice and Dice
-  { move = 0xEFFC6FA8, level = 51 },                        # Warhead
-]
+
+[edit.moves]
+whd01110 = 6  # Acrobotics
+who01050 = 19  # In-Line Stampede
+whd00820 = 42  # Slice and Dice
+whs01530 = 51  # Warhead
 
 [[edit.cards]]
-id = 0xB4FBE2EE  # DF/MF · fire
+id = "c05021820_5000"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 194, technique = 181, pressure = 248, physical = 235, intelligence = 282, agility = 197, freedom = 355 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021820_5000"
+head = "_face/05_GO2/c05021820/c05021820.g4tx"
+hair = "#B2A4A4"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E6CC"

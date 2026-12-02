@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02024270"  # Tim Saunders
-moves = [
-  { move = 0x427719AC, level = 1 },                         # Gale Dash
-  { move = 0x259F08C6, level = 6 },                         # Whirlwind Twister
-  { move = 0xA8E0F6C2, level = 18 },                        # Kung Fu Header
-  { move = 0x011AAF4B, level = 18 },                        # Gyro Head
-]
+
+[edit.moves]
+who00270 = 1  # Gale Dash
+who00030 = 6  # Whirlwind Twister
+whs00290 = 18  # Kung Fu Header
+whs00550 = 18  # Gyro Head
 
 [[edit.cards]]
-id = 0xA1C16260  # MF/DF · forest
+id = "c02024270"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 243, technique = 258, pressure = 201, physical = 177, intelligence = 243, agility = 212, freedom = 417 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Clones subjugados[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]従えた分身[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]驯服的分身[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]馴服的分身[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024270"
+head = "_face/02_IE2/c02024270/c02024270.g4tx"
+hair = "#844E18"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67A"

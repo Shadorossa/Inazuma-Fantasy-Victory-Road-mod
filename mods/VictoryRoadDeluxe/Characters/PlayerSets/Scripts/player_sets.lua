@@ -9,7 +9,7 @@ VictoryRoadDeluxe.PlayerSets = VictoryRoadDeluxe.PlayerSets or {}
 local info, _, err = VRFW.logger("player sets")
 local u32 = VRFW.ids.unsigned
 local BuildClean = require "lib/build_clean"
-local Files = VRFW.vrmod
+local Files = VRFW.share
 
 -- An id as 8 hex digits: the form of the store's handle keys and of the saved matches.
 local function hex8(value)

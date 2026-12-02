@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008240"  # Cody Barani
-moves = [
-  { move = 0x94E17324, level = 12 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 26 },                        # Whirlwind
-  { move = 0xD824318D, level = 40 },                        # Swan Dive
-  { move = 0x422A60B1, level = 60 },                        # Barrier Reef
-]
+id = "cody_barani"  # Cody Barani
+
+[edit.moves]
+whk00100 = 12  # Tornado Catch
+whk00140 = 26  # Whirlwind
+whk00370 = 40  # Swan Dive
+whk00590 = 60  # Barrier Reef
 
 [[edit.cards]]
-id = 0x8B12C7E6  # GK/MF · mountain
+id = "c01008240"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muralha intransponível[C]\\nPor cada colega da su
 description.ja = "[CPASSIVE01]越えられない城壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]难越城墙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]難越城牆[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008240"
+head = "_face/01_IE1/c01008240/c01008240.g4tx"
+hair = "#F8D8AF"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

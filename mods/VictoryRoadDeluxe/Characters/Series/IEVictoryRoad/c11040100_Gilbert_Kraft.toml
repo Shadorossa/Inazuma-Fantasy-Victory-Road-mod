@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11040100"  # Gilbert Kraft
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "gilbert_kraft"  # Gilbert Kraft
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd00610 = 20  # Racing Flame
+whd00690 = 30  # Zigzag Flame
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x11A6320A  # DF/MF · fire
+id = "c11040100"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corte Diabólico[C]\\nAo ganhar um bloqueio:\\npod
 description.ja = "[CPASSIVE01]悪魔のカット[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]恶魔切入[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]惡魔切入[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040100"
+head = "_face/11_VICTORY/c11040100/c11040100.g4tx"
+hair = "#8C7086"
+face = "#BE8768"
+iris = "#34396E"
+skin = "#BE8768"

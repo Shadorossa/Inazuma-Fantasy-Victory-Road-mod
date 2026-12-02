@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030050"  # Malik Sinn
-moves = [
-  { move = 0x457EB170, level = 13 },                        # Pyrokinetic
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0xC324C788, level = 30 },                        # Blast Mine
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "malik_sinn"  # Malik Sinn
+
+[edit.moves]
+who00670 = 13  # Pyrokinetic
+whd00820 = 20  # Slice and Dice
+who00780 = 30  # Blast Mine
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x86013525  # MF/DF · mountain
+id = "c08030050"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pecado compartilhado[C]\\nPressão [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]分かち合う罪[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共负之罪[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共負之罪[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030050"
+head = "_face/08_ORION/c08030050/c08030050.g4tx"
+hair = "#735A94"
+face = "#E4A77B"
+iris = "#D56186"
+skin = "#E4A77B"

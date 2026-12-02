@@ -313,11 +313,12 @@ attach = [
     { layer = "victoryroaddeluxe_skill_board_skin_card", joint = "_pos_atc_free01" },
 ]
 
-# The card skin button's small card (parts/card_skin_button.lua): a copy of the game's list card, the player's card in
-# the look he wears, with no touch box and no cursor locator.
+# The card skin button's small card (parts/card_skin_button.lua): a copy of the game's formation card, the player's card
+# in the look he wears, with no touch box and no cursor locator. The formation card, not the list card: only it hangs the
+# rarity frame effects (AttachEffect ega1400a_* / ega1450a_*: the Fabled look's frame), the list card has none.
 [[VRFW.MenuObject]]
 name = "victoryroaddeluxe_skill_board_skin_card"
-from = "team00_01_chara_card_for_list"
+from = "team00_01_chara_card_for_soccer"
 remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
 
 # The board's player card and the card skin button's small card are VRFW's card surface card_view (docs/framework/

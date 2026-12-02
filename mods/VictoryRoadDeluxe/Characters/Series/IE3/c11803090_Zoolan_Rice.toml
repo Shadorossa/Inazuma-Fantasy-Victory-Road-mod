@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803090"  # Zoolan Rice
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0x91AE65A1, level = 20 },                        # Giant Spider
-  { move = 0xDD6B2708, level = 30 },                        # Majin the Hand
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-]
+id = "zoolan_rice"  # Zoolan Rice
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+whk00600 = 20  # Giant Spider
+whk00470 = 30  # Majin the Hand
+whk00240 = 38  # Mugen the Hand
 
 [[edit.cards]]
-id = 0xCAC06837  # GK/FW · forest
+id = "c11803090"  # GK/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]A mão que tudo vê[C]\\nPoder de [CR]Mão Demoní
 description.ja = "[CPASSIVE01]全てを見通す手[C]\\n[CR]マジン・ザ・ハンド[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]洞悉一切之手[C]\\n[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]洞悉一切之手[C]\\n[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803090"
+head = "_face/11_VICTORY/c11803090/c11803090.g4tx"
+hair = "#473C66"
+face = "#B08467"
+iris = "#000000"
+skin = "#B08467"

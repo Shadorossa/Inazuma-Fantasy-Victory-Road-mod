@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015320"  # Brutus Nastion
-moves = [
-  { move = 0xF5C2A0A5, level = 26 },                        # Capoeira Grab
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-  { move = 0xCD6AEF2D, level = 53 },                        # All-Star
-  { move = 0xFF5C8DAF, level = 60 },                        # Shot Stopper
-]
+id = "brutus_nastion"  # Brutus Nastion
+
+[edit.moves]
+whk00640 = 26  # Capoeira Grab
+whk00790 = 38  # Crystal Barrier
+whk00860 = 53  # All-Star
+whk00840 = 60  # Shot Stopper
 
 [[edit.cards]]
-id = 0x41B8D49D  # GK/MF · fire
+id = "c04015320"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 194, technique = 223, pressure = 231, physical = 252, intelligence = 217, agility = 286, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mais cinco minutos[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]あと5分[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]再来五分钟[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]再來五分鐘[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015320"
+head = "_face/04_GO1/c04015320/c04015320.g4tx"
+hair = "#63406B"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

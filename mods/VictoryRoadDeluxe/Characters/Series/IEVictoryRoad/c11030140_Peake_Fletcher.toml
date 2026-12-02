@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030140"  # Peake Fletcher
-moves = [
-  { move = 0x7238D1B5, level = 13 },                        # Foil Formula
-  { move = 0x79E3E635, level = 20 },                        # Racing Flame
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0x1D4E888F, level = 38 },                        # Condor Dive
-]
+id = "peake_fletcher"  # Peake Fletcher
+
+[edit.moves]
+whd10030 = 13  # Foil Formula
+whd00610 = 20  # Racing Flame
+who00500 = 30  # Heel Drop
+whs00240 = 38  # Condor Dive
 
 [[edit.cards]]
-id = 0xC7EA2B1E  # DF/MF · forest
+id = "c11030140"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cauda de fogo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]炎の尾[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]火焰之尾[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]火焰之尾[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030140"
+head = "_face/11_VICTORY/c11030140/c11030140.g4tx"
+hair = "#799A3D"
+face = "#FDC7A1"
+iris = "#B79594"
+skin = "#FDC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030710"  # Octavius Parson
-moves = [
-  { move = 0xE8F5C774, level = 1 },                         # Megalodon
-  { move = 0xA2FB4736, level = 15 },                        # Flying Fish
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-  { move = 0xA4B51923, level = 41 },                        # The Typhoon
-]
+id = "octavius_parson"  # Octavius Parson
+
+[edit.moves]
+whs01130 = 1  # Megalodon
+whs01640 = 15  # Flying Fish
+whs00310 = 38  # Divine Arrows
+whs00990 = 41  # The Typhoon
 
 [[edit.cards]]
-id = 0xB71D9DF9  # FW/MF · wind
+id = "c06030710"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 236, technique = 216, pressure = 221, physical = 192, intelligence = 215, agility = 181, freedom = 231 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Tufão[C]\\nPor cada colega «Velocista» da sua s
 description.ja = "[CPASSIVE01]台風[C]\\nピッチ上の「スピードスター」の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]台风[C]\\n场上每有1名「速度型」的同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]颱風[C]\\n場上每有1名「速度型」的同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030710"
+head = "_face/06_GO3/c06030710/c06030710.g4tx"
+hair = "#DACFD3"
+face = "#BA8D6C"
+iris = "#53B8D4"
+skin = "#BA8D6C"

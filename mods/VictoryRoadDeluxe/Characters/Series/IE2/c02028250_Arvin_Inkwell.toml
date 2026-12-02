@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028250"  # Arvin Inkwell
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0xC66BD10D, level = 29 },                        # Zigzag Spark
-  { move = 0x0710C61E, level = 37 },                        # Perimeter Zone
-  { move = 0xB7F1AED6, level = 53 },                        # Double Cyclone
-]
+id = "arvin_inkwell"  # Arvin Inkwell
 VRFW.MoveGrades = [
   { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
 ]
 
+[edit.moves]
+whd00020 = 10  # Killer Slide
+who00080 = 29  # Zigzag Spark
+whd00440 = 37  # Perimeter Zone
+whd00390 = 53  # Double Cyclone
+
 [[edit.cards]]
-id = 0xD921BF5A  # DF/MF · wind
+id = "c02028250"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 203, technique = 198, pressure = 231, physical = 215, intelligence = 269, agility = 193, freedom = 355 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Barricada de nortada[C]\\nAo ganhar um bloqueio: t
 description.ja = "[CPASSIVE01]北風のバリケード[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]北风路障[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]北風路障[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028250"
+head = "_face/02_IE2/c02028250/c02028250.g4tx"
+hair = "#CE9B66"
+face = "#FFE1B1"
+iris = "#9B81AA"
+skin = "#FFE1B1"

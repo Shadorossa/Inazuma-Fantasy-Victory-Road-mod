@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024470"  # Natalie Sunrise
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x55C71D2A, level = 1 },                         # About Face
-  { move = 0x4D1E465C, level = 29 },                        # Fake Bomber
-  { move = 0x21127474, level = 57 },                        # Ultra Moon
-]
+id = "natalie_sunrise"  # Natalie Sunrise
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00220 = 1  # About Face
+whd00330 = 29  # Fake Bomber
+who00630 = 57  # Ultra Moon
 
 [[edit.cards]]
-id = 0xA54C1ED2  # MF/DF · forest
+id = "c02024470"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 262, technique = 275, pressure = 176, physical = 198, intelligence = 228, agility = 178, freedom = 255 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Amanhecer lunar[C]\\nNo primeiro terço de cada pa
 description.ja = "[CPASSIVE01]月の夜明け[C]\\n各ハーフの最初の3分の1：獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]月之黎明[C]\\n每个半场的最初三分之一：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]月之黎明[C]\\n每個半場的最初三分之一：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024470"
+head = "_face/02_IE2/c02024470/c02024470.g4tx"
+hair = "#ECDAAF"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

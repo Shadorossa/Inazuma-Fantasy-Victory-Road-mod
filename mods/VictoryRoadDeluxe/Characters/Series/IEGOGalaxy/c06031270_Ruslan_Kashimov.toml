@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031270"  # Ruslan Kashimov
-moves = [
-  { move = 0xB58AE80E, level = 1 },                         # Silk Road
-  { move = 0x0E8FA384, level = 21 },                        # Warsaw
-  { move = 0xCF7FA2C4, level = 36 },                        # Gold Rush
-  { move = 0x64CDCFB9, level = 38 },                        # Rising Dragon
-]
+id = "ruslan_kashimov"  # Ruslan Kashimov
+
+[edit.moves]
+who01200 = 1  # Silk Road
+whd01290 = 21  # Warsaw
+whs02510 = 36  # Gold Rush
+who00840 = 38  # Rising Dragon
 
 [[edit.cards]]
-id = 0x5F309FF1  # MF/DF · mountain
+id = "c06031270"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Febre do ouro[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]ゴールドラッシュ[C]\\n[CPASSIVE01]ストームウルフ[C]の味方のゴール時：\\n自チームのテンション[CPASSIVE01]+2[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]淘金热[C]\\n[CPASSIVE01]风暴之狼[C]的队友进球时：己方的气势[CPASSIVE01]+2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]淘金熱[C]\\n[CPASSIVE01]風暴之狼[C]的隊友進球時：己方的氣勢[CPASSIVE01]+2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031270"
+head = "_face/06_GO3/c06031270/c06031270.g4tx"
+hair = "#5C937E"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

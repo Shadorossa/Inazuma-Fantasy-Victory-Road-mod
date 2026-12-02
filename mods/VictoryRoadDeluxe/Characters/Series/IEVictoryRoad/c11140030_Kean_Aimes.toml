@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140030"  # Kean Aimes
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0xEFFC6FA8, level = 20 },                        # Warhead
-  { move = 0x0CF4E55C, level = 30 },                        # Double Touch
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "kean_aimes"  # Kean Aimes
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+whs01530 = 20  # Warhead
+who00300 = 30  # Double Touch
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xF015D85B  # FW/DF · fire
+id = "c11140030"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 246, technique = 225, pressure = 189, physical = 215, intelligence = 204, agility = 188, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Âncora na proa[C]\\nNo meio-campo adversário:\\n
 description.ja = "[CPASSIVE01]船首の錨[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]船首之锚[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]船首之錨[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140030"
+head = "_face/11_VICTORY/c11140030/c11140030.g4tx"
+hair = "#973449"
+face = "#FDC0A1"
+iris = "#997D72"
+skin = "#FDC0A1"

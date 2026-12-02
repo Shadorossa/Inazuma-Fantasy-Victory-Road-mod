@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060130"  # Gordon Siu
-moves = [
-  { move = 0x2B343D01, level = 13 },                        # Cyclone
-  { move = 0xD8794890, level = 20 },                        # Kangaroo Kick
-  { move = 0x64CDCFB9, level = 38 },                        # Rising Dragon
-  { move = 0x316A7390, level = 38 },                        # Land Dragon
-]
+id = "gordon_siu"  # Gordon Siu
+
+[edit.moves]
+whd00070 = 13  # Cyclone
+who00490 = 20  # Kangaroo Kick
+who00840 = 38  # Rising Dragon
+whs00670 = 38  # Land Dragon
 
 [[edit.cards]]
-id = 0x197977E4  # DF/FW · wind
+id = "c08060130"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Vento do dragão[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]龍の風[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]龙之风[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]龍之風[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060130"
+head = "_face/08_ORION/c08060130/c08060130.g4tx"
+hair = "#688FA8"
+face = "#EECCB3"
+iris = ""
+skin = "#EECCB3"

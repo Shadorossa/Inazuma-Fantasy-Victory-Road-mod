@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028560"  # Beth Doodle
-moves = [
-  { move = 0xB3BD79DA, level = 21 },                        # Patriot Shot
-  { move = 0xADAFE047, level = 21 },                        # Dual Strike
-  { move = 0x6DD736DD, level = 25 },                        # Ribbon Shower
-  { move = 0x7EEA4EE9, level = 27 },                        # Blade Attack
-]
+id = "beth_doodle"  # Beth Doodle
+
+[edit.moves]
+whs00180 = 21  # Patriot Shot
+whs00590 = 21  # Dual Strike
+who00440 = 25  # Ribbon Shower
+whd00210 = 27  # Blade Attack
 
 [[edit.cards]]
-id = 0xF743FA1C  # MF/DF · forest
+id = "c02028560"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engrenagem do trilho[C]\\nPor cada colega de Flore
 description.ja = "[CPASSIVE01]小道の歯車[C]\\nピッチ上の林属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]小径齿轮[C]\\n场上每有1名林属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]小徑齒輪[C]\\n場上每有1名林屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028560"
+head = "_face/02_IE2/c02028560/c02028560.g4tx"
+hair = "#C6B5BB"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

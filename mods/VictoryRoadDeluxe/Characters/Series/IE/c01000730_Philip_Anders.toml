@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000730"  # Philip Anders
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x142DBE2A, level = 24 },                        # Foul Offence
-  { move = 0xA8E0F6C2, level = 35 },                        # Kung Fu Header
-  { move = 0x68982058, level = 66 },                        # Armadillo Circus
-]
+id = "philip_anders"  # Philip Anders
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00210 = 24  # Foul Offence
+whs00290 = 35  # Kung Fu Header
+who00340 = 66  # Armadillo Circus
 
 [[edit.cards]]
-id = 0x072CBB25  # FW/MF · fire
+id = "c01000730"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 232, technique = 193, pressure = 231, physical = 180, intelligence = 205, agility = 197, freedom = 304 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Panda kung fu[C]\\nPoder de [CR]Cabeçada Kung Fu[
 description.ja = "[CPASSIVE01]カンフーパンダ[C]\\nチーム全員の[CR]クンフーヘッド[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]功夫熊猫[C]\\n全队[CR]功夫头槌[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]功夫熊貓[C]\\n全隊[CR]功夫頭槌[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000730"
+head = "_face/01_IE1/c01000730/c01000730.g4tx"
+hair = "#455F6F"
+face = "#FFDFAE"
+iris = "#000000"
+skin = "#FFDFAE"

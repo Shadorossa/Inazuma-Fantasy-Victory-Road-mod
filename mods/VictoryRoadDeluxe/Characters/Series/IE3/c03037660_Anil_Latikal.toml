@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037660"  # Anil Latikal
-moves = [
-  { move = 0x18C035B4, level = 35 },                        # Ghost Pull
-  { move = 0x1ECA5CE1, level = 36 },                        # Wrath Shot
-  { move = 0x7EEA4EE9, level = 40 },                        # Blade Attack
-  { move = 0x520F1E48, level = 54 },                        # Psycho Shot
-]
+id = "anil_latikal"  # Anil Latikal
+
+[edit.moves]
+whd00150 = 35  # Ghost Pull
+whs00040 = 36  # Wrath Shot
+whd00210 = 40  # Blade Attack
+whs00230 = 54  # Psycho Shot
 
 [[edit.cards]]
-id = 0x36717617  # DF/FW · mountain
+id = "c03037660"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritual da montanha[C]\\nPor cada colega «Místico
 description.ja = "[CPASSIVE01]山の儀式[C]\\nピッチ上の「神秘」の味方1人につき：\\nプレッシャー[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]山之仪式[C]\\n场上每有1名「神秘」的队友：压迫[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山之儀式[C]\\n場上每有1名「神秘」的隊友：壓迫[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037660"
+head = "_face/03_IE3/c03037660/c03037660.g4tx"
+hair = "#745D3C"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

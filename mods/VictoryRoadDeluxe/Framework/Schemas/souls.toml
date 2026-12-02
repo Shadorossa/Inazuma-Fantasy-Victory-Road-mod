@@ -1,0 +1,70 @@
+type = "VRFW.Framework.DeclSchema"
+read_order = "Spirit"
+# The declaration schemas of the totem data (Techniques/Hypertechniques/Soul, read by Scripts/souls.lua): each totem's SP route and reel
+# slots, its level-up cost group, the cost groups and the skill families of the reel. The pace of the level points is
+# [config.totems] of options.toml.
+schema = 1
+
+[[add]]
+id = "VictoryRoadDeluxe.Totem"
+version = 1
+label = "Totems"
+label_es = "Tótems"
+doc = "A totem (an aura of type 3): its SP at each level and its six reel slots."
+doc_es = "Un tótem (un aura de tipo 3): su SP en cada nivel y sus seis ranuras de ruleta."
+
+[add.entry.Totem]
+doc = "one totem: its SP route per level and its 6 reel slots; a later declaration of the same aura replaces the earlier one"
+sp = { type = "ints", required = true, min = 1, max = 9999, doc = "SP at each level, level 1 first (the SP bar's max at that level); its length is the totem's top level" }
+roulette = { type = "strings", required = true, doc = "the 6 reel slots in order: \"<skill>:<level>\" (shoot_up:2) or \"<skill>\" for level 1 (miss)" }
+level_costs = { type = "name", required = true, doc = "its level-up cost group: the id of a VictoryRoadDeluxe.TotemLevelCosts declaration (medium)" }
+lp_scale = { type = "number", default = 1.0, min = 0, max = 10, doc = "this totem's level points × this" }
+shop_lock = { type = "string", item = "id", doc = "the [[VRFW.Shop.RowLock]] (<mod>.<id>) the shop rows of this totem's item wait for (docs/framework/shop-locks.md); none = its rows wait for nothing" }
+
+[add.entry.Totem.id]
+type = "string"
+required = true
+ref = "aura"
+doc = "the totem's aura key (wsd000040)"
+
+[[add]]
+id = "VictoryRoadDeluxe.TotemSkill"
+version = 1
+label = "Totem reel skills"
+label_es = "Habilidades de la ruleta de tótem"
+doc = "A skill family of the totem reel: the mechanism it uses and its values per skill level."
+doc_es = "Una familia de habilidades de la ruleta de tótem: el mecanismo que usa y sus valores por nivel de habilidad."
+
+[add.entry.TotemSkill]
+doc = "one skill family of the reel: what it does (`effect`) and its values per skill level; a later declaration of the same id replaces the earlier one"
+text = { type = "string", required = true, ref = "text_key", doc = "text key of its reel label (VictoryRoadDeluxe.<key>); {level} = the skill level" }
+icon = { type = "string", default = "", doc = "its card icon on the reel: a sprite of the game's team-buff icons (icon_teambuff15); empty = no icon" }
+effect = { type = "string", required = true, values = ["passive", "level_points", "team_stamina", "team_tension", "team_stamina_tension", "untouchable", "knockdown", "none"], doc = "passive: he carries `passive` at the skill level; level_points: his totem's level points × (1 + value / 100); team_stamina: his team's stamina + value % of each player's max (no stamina resource: `fallback`); team_tension: his team's tension + units; team_stamina_tension: both; untouchable: no block battle starts against his shot; knockdown: the nearest opponent's run speed × (1 + value / 100); none: a miss" }
+passive = { type = "string", default = "", ref = "special_passive", doc = "effect passive: a passive declared with grant = true (VictoryRoadDeluxe.totem_reel_shoot_up), granted at the skill level" }
+values = { type = "numbers", default = [], min = -100, max = 1000, doc = "per skill level (level 1 first): the effect's percent" }
+units = { type = "ints", default = [], min = 0, max = 100, doc = "team_tension / team_stamina_tension: tension units per skill level" }
+seconds = { type = "numbers", default = [], min = 0, max = 600, doc = "per skill level: how long it lasts; empty = while the totem is out (instant effects ignore it)" }
+levels = { type = "int", default = 0, min = 0, max = 9, doc = "how many skill levels it has when no per-level list says it; 0 = the longest of values / units / seconds" }
+fallback = { type = "string", default = "", doc = "team_stamina: the family used when no stamina resource exists (tension_recovery)" }
+
+[add.entry.TotemSkill.id]
+type = "name"
+required = true
+doc = "the family's name (a-z 0-9 _), used by the totems' slots"
+
+[[add]]
+id = "VictoryRoadDeluxe.TotemLevelCosts"
+version = 1
+label = "Totem level costs"
+label_es = "Costes de nivel de tótem"
+doc = "A level-up cost group of the totems: the level points each level-up costs."
+doc_es = "Un grupo de costes de subida de nivel de los tótems: los puntos de nivel que cuesta cada subida."
+
+[add.entry.TotemLevelCosts]
+doc = "one cost group: the level points of each level-up, level 1 -> 2 first; a totem reaches level N + 1 at the sum of the first N; a later declaration of the same id replaces the earlier one"
+costs = { type = "ints", required = true, min = 1, max = 99999, doc = "the level points each level-up costs, level 1 -> 2 first (one value per level above 1)" }
+
+[add.entry.TotemLevelCosts.id]
+type = "name"
+required = true
+doc = "the group's name (a-z 0-9 _), named by the totems' level_costs"

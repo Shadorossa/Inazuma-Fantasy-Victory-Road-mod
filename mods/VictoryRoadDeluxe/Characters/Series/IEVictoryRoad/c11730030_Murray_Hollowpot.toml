@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11730030"  # Murray Hollowpot
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "murray_hollowpot"  # Murray Hollowpot
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00690 = 20  # Big Ball Trick
+who00650 = 38  # Devil Ball
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0x946CE756  # MF/FW · forest
+id = "c11730030"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Entrar em campo a arder[C]\\nNo início de cada pa
 description.ja = "[CPASSIVE01]燃えて出陣[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]带火上场[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]帶火上場[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11730030"
+head = "_face/11_VICTORY/c11730030/c11730030.g4tx"
+hair = "#415C53"
+face = "#FECBB8"
+iris = "#D07731"
+skin = "#FECBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011330"  # Adi Sivfeet
-moves = [
-  { move = 0x20D01E43, level = 23 },                        # Hey Presto
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0x56FBAD3B, level = 50 },                        # Seal Matrix
-]
+id = "adi_sivfeet"  # Adi Sivfeet
+
+[edit.moves]
+who00730 = 23  # Hey Presto
+who00170 = 38  # Mole Fake
+who00780 = 39  # Blast Mine
+who00860 = 50  # Seal Matrix
 
 [[edit.cards]]
-id = 0xD7C1728B  # MF/DF · forest
+id = "c04011330"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vontade de ajudar[C]\\nAgilidade [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]助けたい気持ち[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]乐于助人[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]樂於助人[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011330"
+head = "_face/04_GO1/c04011330/c04011330.g4tx"
+hair = "#8FB470"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

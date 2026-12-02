@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001360"  # Kevin Castle
-moves = [
-  { move = 0x8DFA4265, level = 1 },                         # Toughness Block
-  { move = 0x5C38F92C, level = 18 },                        # Mistral
-  { move = 0xF08DB620, level = 28 },                        # Whirlwind
-  { move = 0x5E7E4775, level = 48 },                        # Table-Turner
-]
+id = "kevin_castle"  # Kevin Castle
+
+[edit.moves]
+whk00110 = 1  # Toughness Block
+whk00180 = 18  # Mistral
+whk00140 = 28  # Whirlwind
+whk00280 = 48  # Table-Turner
 
 [[edit.cards]]
-id = 0xC5EE80D9  # GK/MF · wind
+id = "c01001360"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 192, technique = 176, pressure = 250, physical = 282, intelligence = 220, agility = 275, freedom = 225 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Escudo roubado[C]\\nPoder de [CR]Barreira Luminosa
 description.ja = "[CPASSIVE01]奪った盾[C]\\n[CR]パワーシールド[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]夺来之盾[C]\\n[CR]力量屏障[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]奪來之盾[C]\\n[CR]能量防護罩[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001360"
+head = "_face/01_IE1/c01001360/c01001360.g4tx"
+hair = "#8C4229"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001460"  # Cheung Po
-moves = [
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x5643C944, level = 16 },                        # Killer Slide
-  { move = 0xAF150D21, level = 30 },                        # Swallow Counter
-  { move = 0x322F0C40, level = 44 },                        # Spider Web
-]
+id = "cheung_po"  # Cheung Po
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00020 = 16  # Killer Slide
+who01010 = 30  # Swallow Counter
+whd00060 = 44  # Spider Web
 
 [[edit.cards]]
-id = 0x9299B9FB  # MF/DF · forest
+id = "c04001460"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 232, technique = 215, pressure = 271, physical = 158, intelligence = 250, agility = 162, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão firme[C]\\nSe estiver a perder:\\npoder de [C
 description.ja = "[CPASSIVE01]揺るがぬ手[C]\\nビハインド中：チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳之手[C]\\n落后时：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩之手[C]\\n落後時：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001460"
+head = "_face/04_GO1/c04001460/c04001460.g4tx"
+hair = "#1C1413"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

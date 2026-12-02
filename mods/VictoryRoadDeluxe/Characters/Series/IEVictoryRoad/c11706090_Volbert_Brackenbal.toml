@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706090"  # Volbert Brackenbal
-moves = [
-  { move = 0x1FA91CF4, level = 20 },                        # Negative Feedback
-  { move = 0x906C0F96, level = 30 },                        # Electric Trap
-  { move = 0xBA662B00, level = 30 },                        # Pterrordactyl Swoop
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "volbert_brackenbal"  # Volbert Brackenbal
+
+[edit.moves]
+whk01020 = 20  # Negative Feedback
+whk00700 = 30  # Electric Trap
+whd00990 = 30  # Pterrordactyl Swoop
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0x0C482AD0  # GK/DF · wind
+id = "c11706090"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fechar a reta final[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]最後の区間を締める[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]锁定最后阶段[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鎖定最後階段[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706090"
+head = "_face/11_VICTORY/c11706090/c11706090.g4tx"
+hair = "#59726F"
+face = "#C38C77"
+iris = "#8E3555"
+skin = "#C38C77"

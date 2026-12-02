@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010780"  # Bert Laydie
-moves = [
-  { move = 0x62DEE8B1, level = 7 },                         # Jumping Whack
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x78410D9E, level = 39 },                        # Venus Balltrap
-  { move = 0x41AEB4DF, level = 48 },                        # Crystal Barrier
-]
+id = "bert_laydie"  # Bert Laydie
+
+[edit.moves]
+whk01070 = 7  # Jumping Whack
+whk00740 = 35  # Anchors Aweigh
+whk01260 = 39  # Venus Balltrap
+whk00790 = 48  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x8B8064F9  # GK/MF · forest
+id = "c04010780"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 192, technique = 279, pressure = 215, physical = 181, intelligence = 182, agility = 219, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção[C]\\nQuando alguém da sua equipa bloq
 description.ja = "[CPASSIVE01]封じ込め[C]\\n自チームの選手のシュートブロック時：\\nプレッシャー[CPASSIVE01]+3％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]围堵[C]\\n己方球员封堵射门时：压迫[CPASSIVE01]+3%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]圍堵[C]\\n己方球員封堵射門時：壓迫[CPASSIVE01]+3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010780"
+head = "_face/04_GO1/c04010780/c04010780.g4tx"
+hair = "#443937"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

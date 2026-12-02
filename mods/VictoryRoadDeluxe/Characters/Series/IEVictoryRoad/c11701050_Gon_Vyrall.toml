@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701050"  # Gon Vyrall
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0xB3BD79DA, level = 20 },                        # Patriot Shot
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "gon_vyrall"  # Gon Vyrall
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+whs00180 = 20  # Patriot Shot
+whs02320 = 38  # No Future
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0x3D2A5D65  # FW/DF · fire
+id = "c11701050"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passo Sem Futuro[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]未来なき一歩[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]无未来之步[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]無未來之步[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701050"
+head = "_face/11_VICTORY/c11701050/c11701050.g4tx"
+hair = "#DB4E57"
+face = "#EFA679"
+iris = "#35C77F"
+skin = "#EFA679"

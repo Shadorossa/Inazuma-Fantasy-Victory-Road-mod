@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014360"  # Jon Gleur
-moves = [
-  { move = 0x900C8E0A, level = 8 },                         # Maestro's Call
-  { move = 0x530CDFC1, level = 20 },                        # Mystifying Mist
-  { move = 0xEF3DC416, level = 38 },                        # Skytree Hop
-  { move = 0x00A10ABD, level = 62 },                        # Ball Lightning
-]
+id = "jon_gleur"  # Jon Gleur
+
+[edit.moves]
+whd01270 = 8  # Maestro's Call
+whd00720 = 20  # Mystifying Mist
+whd01120 = 38  # Skytree Hop
+who00800 = 62  # Ball Lightning
 
 [[edit.cards]]
-id = 0x9D6876FC  # DF/MF · mountain
+id = "c04014360"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mente fria[C]\\nPor cada colega «Cérebro» em ca
 description.ja = "[CPASSIVE01]冷徹な頭脳[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷静心智[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷靜心智[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014360"
+head = "_face/04_GO1/c04014360/c04014360.g4tx"
+hair = "#414365"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F6E6CC"

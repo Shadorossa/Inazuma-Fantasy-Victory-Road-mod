@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709020"  # Tufton Frizzell
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "tufton_frizzell"  # Tufton Frizzell
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xB7DFE34D  # MF/DF · wind
+id = "c11709020"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eco do golo[C]\\nQuando a sua equipa marca: tensã
 description.ja = "[CPASSIVE01]ゴールのこだま[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]进球回响[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]進球回響[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709020"
+head = "_face/11_VICTORY/c11709020/c11709020.g4tx"
+hair = "#131B2E"
+face = "#ECB7A5"
+iris = "#C26F79"
+skin = "#ECB7A5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090510"  # Mabel Greenwood
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0xACAC21CE, level = 20 },                        # Fake Ball
-  { move = 0x485150D9, level = 30 },                        # Body Shield
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-]
+id = "mabel_greenwood"  # Mabel Greenwood
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whd00080 = 20  # Fake Ball
+whd00430 = 30  # Body Shield
+who01020 = 30  # Black Tide Ride
 
 [[edit.cards]]
-id = 0xF7246F26  # DF/MF · mountain
+id = "c11090510"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Casca dura[C]\\nNo seu meio-campo: poder de [CPASS
 description.ja = "[CPASSIVE01]硬い樹皮[C]\\n自陣：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]坚硬树皮[C]\\n在己方半场：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]堅硬樹皮[C]\\n在己方半場：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090510"
+head = "_face/11_VICTORY/c11090510/c11090510.g4tx"
+hair = "#6E544D"
+face = "#FEDACA"
+iris = "#91BFD6"
+skin = "#FFDACA"

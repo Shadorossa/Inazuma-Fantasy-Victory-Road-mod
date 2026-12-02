@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001070"  # Gaby Farmer
-moves = [
-  { move = 0x142DBE2A, level = 1 },                         # Foul Offence
-  { move = 0x6B1CF436, level = 25 },                        # Bewildered
-  { move = 0x2B343D01, level = 30 },                        # Cyclone
-  { move = 0x63BDA8A4, level = 40 },                        # Inazuma Drop
-]
+id = "gaby_farmer"  # Gaby Farmer
+
+[edit.moves]
+who00210 = 1  # Foul Offence
+who00140 = 25  # Bewildered
+whd00070 = 30  # Cyclone
+whs00010 = 40  # Inazuma Drop
 
 [[edit.cards]]
-id = 0xDEB30FC1  # FW/MF · wind
+id = "c01001070"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fã número um[C]\\nCom um aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]一番のファン[C]\\n[CPASSIVE01]秋葉名戸学園[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]头号粉丝[C]\\n场上有[CPASSIVE01]秋叶名户[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]頭號粉絲[C]\\n場上有[CPASSIVE01]秋葉名戶[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001070"
+head = "_face/01_IE1/c01001070/c01001070.g4tx"
+hair = "#5A8389"
+face = "#EFAD6B"
+iris = "#000000"
+skin = "#EFAD6B"

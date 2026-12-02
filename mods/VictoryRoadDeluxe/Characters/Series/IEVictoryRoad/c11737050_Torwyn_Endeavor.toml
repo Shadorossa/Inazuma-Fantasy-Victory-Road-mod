@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737050"  # Torwyn Endeavor
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "torwyn_endeavor"  # Torwyn Endeavor
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+who00630 = 30  # Ultra Moon
+who00480 = 38  # Field of Force
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x5FE17869  # MF/DF · forest
+id = "c11737050"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Visão Periférica[C]\\nQuando um colega de Flores
 description.ja = "[CPASSIVE01]周辺視野[C]\\n林属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]周边视野[C]\\n林属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]周邊視野[C]\\n林屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737050"
+head = "_face/11_VICTORY/c11737050/c11737050.g4tx"
+hair = "#7BC8DA"
+face = "#FDC0A1"
+iris = "#1E1F24"
+skin = "#FDC0A1"

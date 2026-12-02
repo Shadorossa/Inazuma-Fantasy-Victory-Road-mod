@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030220"  # David Waterman
-moves = [
-  { move = 0x60F8D774, level = 5 },                         # Gravestone
-  { move = 0x039DBAAC, level = 20 },                        # Land of Ice
-  { move = 0x259F08C6, level = 36 },                        # Whirlwind Twister
-  { move = 0x2296A01A, level = 53 },                        # Southern Cross
-]
+id = "david_waterman"  # David Waterman
+
+[edit.moves]
+whd00600 = 5  # Gravestone
+whd00240 = 20  # Land of Ice
+who00030 = 36  # Whirlwind Twister
+who00430 = 53  # Southern Cross
 
 [[edit.cards]]
-id = 0xC8C32376  # DF/MF · wind
+id = "c03030220"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 169, technique = 151, pressure = 240, physical = 207, intelligence = 238, agility = 203, freedom = 247 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Sopro do Cruzeiro do Sul[C]\\nCom a bola, no seu m
 description.ja = "[CPASSIVE01]南十字星の吐息[C]\\nボール保持中、自陣：[CR]サザンクロスカット[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]南十字星之息[C]\\n持球时、在己方半场：[CR]南十字星爆[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]南十字星之息[C]\\n持球時、在己方半場：[CR]南十字星爆[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030220"
+head = "_face/03_IE3/c03030220/c03030220.g4tx"
+hair = "#905477"
+face = "#ECB990"
+iris = "#699E86"
+skin = "#ECB990"

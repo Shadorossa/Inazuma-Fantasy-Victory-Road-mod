@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06037930"  # Biffy Sausse
-moves = [
-  { move = 0xD3A09353, level = 1 },                         # Hoopsie-Daisy
-  { move = 0x0D0B77EA, level = 25 },                        # Floral Fiesta
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0xC5D2FDE2, level = 60 },                        # Oglitteration
-]
+id = "biffy_sausse"  # Biffy Sausse
+
+[edit.moves]
+who01140 = 1  # Hoopsie-Daisy
+whd01090 = 25  # Floral Fiesta
+whd00910 = 38  # Wall of Atlantis
+whd01010 = 60  # Oglitteration
 
 [[edit.cards]]
-id = 0x1262EAC8  # DF/MF · mountain
+id = "c06037930"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nPor cada colega de Montan
 description.ja = "[CPASSIVE01]山の城壁[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之城墙[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之城牆[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037930"
+head = "_face/06_GO3/c06037930/c06037930.g4tx"
+hair = "#A9322C"
+face = "#ECB990"
+iris = "#92631F"
+skin = "#ECB990"

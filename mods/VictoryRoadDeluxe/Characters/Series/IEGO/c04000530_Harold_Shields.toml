@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000530"  # Harold Shields
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0xC4D13C6B, level = 31 },                        # Katana Kick
-  { move = 0xB60E3C60, level = 56 },                        # Plasma Cut
-]
+id = "harold_shields"  # Harold Shields
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+who00670 = 22  # Pyrokinetic
+whs01500 = 31  # Katana Kick
+who01000 = 56  # Plasma Cut
 
 [[edit.cards]]
-id = 0x569040EC  # FW/MF · mountain
+id = "c04000530"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 127, control = 238, technique = 236, pressure = 261, physical = 194, intelligence = 223, agility = 136, freedom = 209 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Escudo e chute[C]\\nPoder de [CPASSIVE01]remate[C]
 description.ja = "[CPASSIVE01]盾とシュート[C]\\nFWの[CPASSIVE01]黒の騎士団[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]盾与射门[C]\\n所有前锋的[CPASSIVE01]漆黑骑士团[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]盾與射門[C]\\n所有前鋒的[CPASSIVE01]漆黑騎士團[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000530"
+head = "_face/04_GO1/c04000530/c04000530.g4tx"
+hair = "#C44268"
+face = "#FFE1B2"
+iris = "#B58E33"
+skin = "#FFE1B2"

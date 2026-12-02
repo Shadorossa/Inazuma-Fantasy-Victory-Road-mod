@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03030060"  # Jordan Greenway
 birthday = { month = 9, day = 26 }
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x10A0C298, level = 5 },                         # Warp Drive
-  { move = 0x97C48D68, level = 20 },                        # Astro Gate
-  { move = 0x43B5739B, level = 38 },                        # Lightning Bolt
-]
 VRFW.MoveGrades = [
   { Move = 0x7C6D5B0E, Grade = 1 },                         # Astro Break
 ]
 
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00410 = 5  # Warp Drive
+whs01260 = 20  # Astro Gate
+who00370 = 38  # Lightning Bolt
+
 [[edit.cards]]
-id = 0xAF2B321C  # MF/FW · forest
+id = "c03030060"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Portal astral[C]\\nPor cada colega da saga IE1 em 
 description.ja = "[CPASSIVE01]アストラルゲート[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]星界之门[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]星界之門[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030060"
+head = "_face/03_IE3/c03030060/c03030060.g4tx"
+hair = "#ACB660"
+face = "#FABC71"
+iris = "#D49158"
+skin = "#FABC71"

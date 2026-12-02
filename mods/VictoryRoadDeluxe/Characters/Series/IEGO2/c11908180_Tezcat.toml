@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908180"  # Tezcat
 moves = [
-  { move = 0xEC78BBC6, level = 15 },                        # Black Ash
-  { move = 0xC9BAEA82, level = 30 },                        # Eye of the Storm
-  { move = 0xA2BF7076, level = 48 },                        # Side Swipe
-  { move = 0x0E4E083A, level = 74 },                        # Zero Magnum
+  { move = "whs01730", level = 15 },                        # Black Ash
+  { move = "who00980", level = 30 },                        # Eye of the Storm
+  { move = "whd00880", level = 48 },                        # Side Swipe
+  { move = "whs01680", level = 74 },                        # Zero Magnum
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8013DD1E, level = 20 },                        # wks00280
+  { move = "wks00280", level = 20 },                        # wks00280
 ]
 
 [[edit.cards]]
-id = 0xCE4467E5  # FW/MF · forest
+id = "c11908180"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 333, control = 254, technique = 279, pressure = 221, physical = 163, intelligence = 240, agility = 158, freedom = 209 }
 
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Espírito de Quetzal[C]\\nCom um colega com keshin
 description.ja = "[CPASSIVE01]ケツァルの魂[C]\\n化身を持つの味方がピッチにいる間：フィジカル[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]格查尔之魂[C]\\n场上有拥有化身的队友时：体格[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]格查爾之魂[C]\\n場上有擁有化身的隊友時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908180"
+head = "_face/05_GO2/c05029450/c05029450.g4tx"
+hair = "#C4E0E4"
+face = "#E4A363"
+iris = "#8A6E6C"
+skin = "#E4A363"

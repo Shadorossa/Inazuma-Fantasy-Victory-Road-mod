@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028360"  # Jon Izumo
-moves = [
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x79224D8B, level = 23 },                        # Freeze Shot
-  { move = 0x568262FA, level = 34 },                        # Dark Tornado
-  { move = 0xC66BD10D, level = 39 },                        # Zigzag Spark
-]
+id = "jon_izumo"  # Jon Izumo
+
+[edit.moves]
+who00630 = 20  # Ultra Moon
+whs00200 = 23  # Freeze Shot
+whs00430 = 34  # Dark Tornado
+who00080 = 39  # Zigzag Spark
 
 [[edit.cards]]
-id = 0xF3CE86AE  # FW/MF · forest
+id = "c02028360"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 225, technique = 203, pressure = 231, physical = 212, intelligence = 217, agility = 209, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lampejo de seiva[C]\\nQuando um colega «Acrobata�
 description.ja = "[CPASSIVE01]樹液の輝き[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]树液光芒[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]樹液光芒[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028360"
+head = "_face/02_IE2/c02028360/c02028360.g4tx"
+hair = "#9B7AB9"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

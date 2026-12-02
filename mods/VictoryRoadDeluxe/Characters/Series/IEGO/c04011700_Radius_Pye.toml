@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011700"  # Radius Pye
-moves = [
-  { move = 0xDCC9CCA3, level = 16 },                        # Tesla Coil
-  { move = 0x530CDFC1, level = 19 },                        # Mystifying Mist
-  { move = 0xC8FD1C4B, level = 38 },                        # Holograb
-  { move = 0x803E3403, level = 50 },                        # Overclock Spiral
-]
+id = "radius_pye"  # Radius Pye
+
+[edit.moves]
+whd01000 = 16  # Tesla Coil
+whd00720 = 19  # Mystifying Mist
+who01250 = 38  # Holograb
+whs02560 = 50  # Overclock Spiral
 
 [[edit.cards]]
-id = 0xFBE58994  # DF/MF · wind
+id = "c04011700"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 190, technique = 224, pressure = 163, physical = 234, intelligence = 201, agility = 159, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Presa fácil[C]\\nQuando um adversário «Velocist
 description.ja = "[CPASSIVE01]格好の獲物[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]囊中之物[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]囊中之物[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011700"
+head = "_face/04_GO1/c04011700/c04011700.g4tx"
+hair = "#8B9B9B"
+face = "#A4C3C3"
+iris = "#000000"
+skin = "#F1B67A"

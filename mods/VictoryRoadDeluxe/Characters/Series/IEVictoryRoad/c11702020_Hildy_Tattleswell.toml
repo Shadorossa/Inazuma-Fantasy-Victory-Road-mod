@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702020"  # Hildy Tattleswell
-moves = [
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x8A936B25, level = 20 },                        # Goopy Gloopy Goo
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "hildy_tattleswell"  # Hildy Tattleswell
+
+[edit.moves]
+who00930 = 13  # Heart Beat
+whd01060 = 20  # Goopy Gloopy Goo
+whd00610 = 30  # Racing Flame
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x60DE644C  # DF/MF · fire
+id = "c11702020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Batida do Bloqueio[C]\\nQuando um colega de Fogo g
 description.ja = "[CPASSIVE01]ブロックの鼓動[C]\\n火属性の味方のブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]拦截心跳[C]\\n火属性的队友拦截成功时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]攔截心跳[C]\\n火屬性的隊友攔截成功時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702020"
+head = "_face/11_VICTORY/c11702020/c11702020.g4tx"
+hair = "#885894"
+face = "#FEE0D6"
+iris = "#3C323D"
+skin = "#FDE0D6"

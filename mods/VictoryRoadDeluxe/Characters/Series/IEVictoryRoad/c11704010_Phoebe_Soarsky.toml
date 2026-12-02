@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704010"  # Phoebe Soarsky
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0x0710C61E, level = 20 },                        # Perimeter Zone
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "phoebe_soarsky"  # Phoebe Soarsky
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whd00440 = 20  # Perimeter Zone
+whd00390 = 30  # Double Cyclone
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x6E986853  # DF/MF · wind
+id = "c11704010"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ciclone Duplo[C]\\nPor cada colega defesa de Vento
 description.ja = "[CPASSIVE01]ダブルサイクロン[C]\\nピッチ上の風属性のDFの味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重旋风[C]\\n场上每有1名风属性的后卫的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重旋風[C]\\n場上每有1名風屬性的後衛的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704010"
+head = "_face/11_VICTORY/c11704010/c11704010.g4tx"
+hair = "#F6F0E4"
+face = "#EDB4A0"
+iris = "#566582"
+skin = "#EDB4A0"

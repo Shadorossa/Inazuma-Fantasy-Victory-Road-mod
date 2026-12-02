@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023210"  # Hippos Kohlt
 moves = [
-  { move = 0x1FA91CF4, level = 1 },                         # Negative Feedback
-  { move = 0xB01D1B68, level = 38 },                        # Power Spike
-  { move = 0x585098FC, level = 42 },                        # Slice and Dice
-  { move = 0x53E9C2A3, level = 63 },                        # Capable Hands
+  { move = "whk01020", level = 1 },                         # Negative Feedback
+  { move = "whk00830", level = 38 },                        # Power Spike
+  { move = "whd00820", level = 42 },                        # Slice and Dice
+  { move = "whk00880", level = 63 },                        # Capable Hands
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xCF76FD05, level = 43 },                        # wkk00940
+  { move = "wkk00940", level = 43 },                        # wkk00940
 ]
 
 [[edit.cards]]
-id = 0xAFEBC3D1  # GK/DF · fire
+id = "c05023210"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 225, technique = 216, pressure = 234, physical = 190, intelligence = 255, agility = 263, freedom = 293 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Barreira do rio[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]川の障壁[C]\\nピッチ上の[CPASSIVE01]ザ・ラグーン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]河流屏障[C]\\n场上每有1名[CPASSIVE01]拉古那尔队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]河流屏障[C]\\n場上每有1名[CPASSIVE01]拉古那爾隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023210"
+head = "_face/05_GO2/c05023210/c05023210.g4tx"
+hair = "#C5BABF"
+face = "#C77454"
+iris = "#000000"
+skin = "#C77454"

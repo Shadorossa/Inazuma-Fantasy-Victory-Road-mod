@@ -1,29 +1,25 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "briar_bloomhurst_cross"  # Briar Bloomhurst (Cross)
-base = "c11010020"
+template = "c11010020"
 order = 84
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x3E8B4852  # crc32("c90000400")
-name = "c90000400"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010020 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010020 (the team of origin)
 
 [add.new_model]
-id = 0x60C5DD91  # crc32("c90000400_model")
-from = 0xDA61DDFC  # model of c11010020
+from = "c11010020"  # model of c11010020
 order = 92
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000400/c90000400.g4md"
 
 [[add.cards]]
-id = 0xFBE7EBAD  # crc32("c90000400_card")
-from = 0xEAB2B5CF  # Briar Bloomhurst's first card (c11010020)
+from = "c11010020"  # Briar Bloomhurst's first card (c11010020)
 order = 89
 element = "mountain"
 position = "fw"
@@ -32,3 +28,17 @@ growth_pattern = 1
 
 [add.recruit]
 beside = "c11010020"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000400"  # briar_bloomhurst_cross
+id = "0x3E8B4852"
+head = "_face/90_CROSS/c90000400/c90000400.g4tx"
+hair = "#31293A"
+face = "#B3705D"
+iris = "#5D5B80"
+skin = "#B3705D"
+zones = { face = "c90000400_face.png", hair = "c90000400_hair.png" }

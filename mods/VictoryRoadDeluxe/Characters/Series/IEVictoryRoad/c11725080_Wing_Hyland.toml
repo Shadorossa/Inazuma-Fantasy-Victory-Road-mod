@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11725080"  # Wing Hyland
-moves = [
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0xC5B27C7E, level = 30 },                        # Storm Rider
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "wing_hyland"  # Wing Hyland
+
+[edit.moves]
+whk00610 = 20  # Galatyn
+whk00560 = 30  # Storm Rider
+whk00890 = 38  # Bridge to Nowhere
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x7D26E71F  # GK/DF · wind
+id = "c11725080"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Atrás sem medo[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]恐れなき守備[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]无畏后防[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]無畏後防[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11725080"
+head = "_face/11_VICTORY/c11725080/c11725080.g4tx"
+hair = "#99443D"
+face = "#C38C77"
+iris = "#DC82A6"
+skin = "#C38C77"

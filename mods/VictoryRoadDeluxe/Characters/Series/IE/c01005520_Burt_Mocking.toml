@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005520"  # Burt Mocking
-moves = [
-  { move = 0x5643C944, level = 11 },                        # Killer Slide
-  { move = 0xDF70E04C, level = 19 },                        # Rodeo Clown
-  { move = 0x17A96A44, level = 34 },                        # Clone Faker
-  { move = 0x47380F29, level = 49 },                        # Echo Ball
-]
+id = "burt_mocking"  # Burt Mocking
+
+[edit.moves]
+whd00020 = 11  # Killer Slide
+who00090 = 19  # Rodeo Clown
+who00010 = 34  # Clone Faker
+who00570 = 49  # Echo Ball
 
 [[edit.cards]]
-id = 0x2A6DAE38  # DF/MF · forest
+id = "c01005520"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 190, technique = 176, pressure = 190, physical = 246, intelligence = 217, agility = 189, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Rugido implacável[C]\\nPor cada colega «Muralha�
 description.ja = "[CPASSIVE01]容赦なき咆哮[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]无情咆哮[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無情咆哮[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005520"
+head = "_face/01_IE1/c01005520/c01005520.g4tx"
+hair = "#A7310B"
+face = "#FFDEAD"
+iris = "#000000"
+skin = "#FFDEAD"

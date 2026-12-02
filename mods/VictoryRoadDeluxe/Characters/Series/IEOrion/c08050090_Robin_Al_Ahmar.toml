@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050090"  # Robin Al-Ahmar
-moves = [
-  { move = 0x12DB8440, level = 13 },                        # Red Hot Shower
-  { move = 0x00A10ABD, level = 20 },                        # Ball Lightning
-  { move = 0x5DA7EA06, level = 30 },                        # Boomerang Bluff
-  { move = 0x18019E0A, level = 30 },                        # Double Grenade
-]
+id = "robin_al_ahmar"  # Robin Al-Ahmar
+
+[edit.moves]
+whd01580 = 13  # Red Hot Shower
+who00800 = 20  # Ball Lightning
+who00760 = 30  # Boomerang Bluff
+whs00540 = 30  # Double Grenade
 
 [[edit.cards]]
-id = 0xA5F48F89  # MF/FW · mountain
+id = "c08050090"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 267, control = 223, technique = 216, pressure = 180, physical = 180, intelligence = 190, agility = 184, freedom = 225 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Fogo de artifício[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]打ち上げ花火[C]\\n[CPASSIVE01]アラブの火の鳥軍団[C]の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]烟火[C]\\n[CPASSIVE01]阿拉伯火鸟军团[C]的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]煙火[C]\\n[CPASSIVE01]阿拉伯火鳥軍團[C]的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050090"
+head = "_face/08_ORION/c08050090/c08050090.g4tx"
+hair = "#B65230"
+face = "#BA835A"
+iris = ""
+skin = "#BA835A"

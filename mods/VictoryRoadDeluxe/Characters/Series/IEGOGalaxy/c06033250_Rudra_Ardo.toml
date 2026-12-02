@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033250"  # Rudra Ardo
+id = "rudra_ardo"  # Rudra Ardo
 moves = [
-  { move = 0x1656F8F2, level = 9 },                         # Psychic Lift
-  { move = 0x322F0C40, level = 32 },                        # Spider Web
-  { move = 0xCB79C825, level = 44 },                        # In-Line Stampede
-  { move = 0xF5A22139, level = 52 },                        # Bindweed
+  { move = "whd01380", level = 9 },                         # Psychic Lift
+  { move = "whd00060", level = 32 },                        # Spider Web
+  { move = "who01050", level = 44 },                        # In-Line Stampede
+  { move = "whd01330", level = 52 },                        # Bindweed
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xC60BD950, level = 20 },                        # wso000440
+  { move = "wso000440", level = 20 },                        # wso000440
 ]
 
 [[edit.cards]]
-id = 0xC70F35F8  # DF/MF · forest
+id = "c06033250"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 192, technique = 204, pressure = 266, physical = 181, intelligence = 312, agility = 201, freedom = 225 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Teia psíquica[C]\\nPor cada colega de Floresta em
 description.ja = "[CPASSIVE01]サイキックウェブ[C]\\nピッチ上の林属性の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]心灵之网[C]\\n场上每有1名林属性的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]心靈之網[C]\\n場上每有1名林屬性的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033250"
+head = "_face/06_GO3/c06033250/c06033250.g4tx"
+hair = "#E7E7E7"
+face = "#E7E7E7"
+iris = "#A40035"
+skin = "#E7E7E7"

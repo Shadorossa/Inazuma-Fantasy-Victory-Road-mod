@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023350"  # Gem Strata
-moves = [
-  { move = 0x261BDCA8, level = 9 },                         # Moonsault
-  { move = 0x21127474, level = 40 },                        # Ultra Moon
-  { move = 0x316A7390, level = 52 },                        # Land Dragon
-  { move = 0x2FB941B3, level = 55 },                        # Stone Prison
-]
+id = "gem_strata"  # Gem Strata
+
+[edit.moves]
+who00230 = 9  # Moonsault
+who00630 = 40  # Ultra Moon
+whs00670 = 52  # Land Dragon
+whd00670 = 55  # Stone Prison
 
 [[edit.cards]]
-id = 0x0FE2526C  # DF/MF · fire
+id = "c02023350"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 189, technique = 180, pressure = 205, physical = 234, intelligence = 236, agility = 194, freedom = 263 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Estrato lunar[C]\\nCom a bola:\\npoder de [CR]Supe
 description.ja = "[CPASSIVE01]月の地層[C]\\nボール保持中：\\n[CR]ウルトラムーン[C]と[CR]ムーンサルト[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]月之地层[C]\\n持球时：[CR]至高之月[C]和[CR]旋月突破[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]月之地層[C]\\n持球時：[CR]至高之月[C]和[CR]旋月突破[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023350"
+head = "_face/02_IE2/c02023350/c02023350.g4tx"
+hair = "#424D55"
+face = "#C99864"
+iris = "#030303"
+skin = "#C99864"

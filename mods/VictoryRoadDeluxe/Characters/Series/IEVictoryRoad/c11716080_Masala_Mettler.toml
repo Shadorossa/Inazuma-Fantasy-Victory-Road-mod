@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716080"  # Masala Mettler
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x18019E0A, level = 20 },                        # Double Grenade
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x0C08B663, level = 38 },                        # Doom Dive Drive
-]
+id = "masala_mettler"  # Masala Mettler
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00540 = 20  # Double Grenade
+who00790 = 30  # Criss-Cross
+whs01580 = 38  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0x28333221  # FW/MF · fire
+id = "c11716080"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dois cubos de açúcar[C]\\nAo ganhar com uma supe
 description.ja = "[CPASSIVE01]角砂糖ふたつ[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]两块方糖[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]兩塊方糖[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716080"
+head = "_face/11_VICTORY/c11716080/c11716080.g4tx"
+hair = "#B64563"
+face = "#FECBB8"
+iris = "#A11D42"
+skin = "#FDCBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025680"  # Mary Cramer
-moves = [
-  { move = 0x259F08C6, level = 11 },                        # Whirlwind Twister
-  { move = 0x6B1CF436, level = 15 },                        # Bewildered
-  { move = 0x3069B219, level = 28 },                        # Super Sumo Stomp
-  { move = 0x3526A49C, level = 39 },                        # Road Roller
-]
+id = "mary_cramer"  # Mary Cramer
+
+[edit.moves]
+who00030 = 11  # Whirlwind Twister
+who00140 = 15  # Bewildered
+whd00360 = 28  # Super Sumo Stomp
+whd00460 = 39  # Road Roller
 
 [[edit.cards]]
-id = 0x99ECB116  # MF/DF · forest
+id = "c02025680"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia do intervalo[C]\\nTempo de recarga [CPASS
 description.ja = "[CPASSIVE01]ハーフタイムの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]中场的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]中場的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025680"
+head = "_face/02_IE2/c02025680/c02025680.g4tx"
+hair = "#84728C"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

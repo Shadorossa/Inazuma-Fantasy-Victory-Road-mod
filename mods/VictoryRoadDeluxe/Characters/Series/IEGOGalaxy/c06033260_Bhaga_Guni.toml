@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06033260"  # Bhaga Guni
+id = "bhaga_guni"  # Bhaga Guni
 moves = [
-  { move = 0x1656F8F2, level = 12 },                        # Psychic Lift
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x44BCDB47, level = 42 },                        # Pyroclastic
-  { move = 0xECB91078, level = 55 },                        # Volcanic Flight
+  { move = "whd01380", level = 12 },                        # Psychic Lift
+  { move = "whs01530", level = 30 },                        # Warhead
+  { move = "who00770", level = 42 },                        # Pyroclastic
+  { move = "whd01320", level = 55 },                        # Volcanic Flight
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEA6EC8EC, level = 20 },                        # wsd000370
+  { move = "wsd000370", level = 20 },                        # wsd000370
 ]
 
 [[edit.cards]]
-id = 0xEC22663B  # DF/MF · fire
+id = "c06033260"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ogiva piroclástica[C]\\nQuando um adversário de 
 description.ja = "[CPASSIVE01]火砕流の弾頭[C]\\n[CPASSIVE01]ビッグバン[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火山碎屑弹头[C]\\n[CPASSIVE01]大爆炸[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火山碎屑彈頭[C]\\n[CPASSIVE01]大霹靂[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06033260"
+head = "_face/06_GO3/c06033260/c06033260.g4tx"
+hair = "#504C5B"
+face = "#C0DBD2"
+iris = "#7F7590"
+skin = "#C0DBD2"

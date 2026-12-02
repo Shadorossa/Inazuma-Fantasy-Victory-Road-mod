@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006800"  # Bill Mumm
-moves = [
-  { move = 0x1ECA5CE1, level = 14 },                        # Wrath Shot
-  { move = 0x568262FA, level = 28 },                        # Dark Tornado
-  { move = 0x70417B2E, level = 37 },                        # Deceptor Dribble
-  { move = 0xEE3E059F, level = 52 },                        # Celestial Smash
-]
+id = "bill_mumm"  # Bill Mumm
+
+[edit.moves]
+whs00040 = 14  # Wrath Shot
+whs00430 = 28  # Dark Tornado
+who00250 = 37  # Deceptor Dribble
+whs01430 = 52  # Celestial Smash
 
 [[edit.cards]]
-id = 0x0236F007  # FW/MF · forest
+id = "c01006800"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 250, technique = 240, pressure = 219, physical = 213, intelligence = 234, agility = 211, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede letal[C]\\nCom a bola, no meio-campo adversá
 description.ja = "[CPASSIVE01]致命的な渇望[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命渴望[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命渴望[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006800"
+head = "_face/01_IE1/c01006800/c01006800.g4tx"
+hair = "#C1706C"
+face = "#E6AF6E"
+iris = "#000000"
+skin = "#E7B06F"

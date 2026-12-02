@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008580"  # Tim Bergoods
-moves = [
-  { move = 0x3C843987, level = 8 },                         # Flurry Dash
-  { move = 0x039DBAAC, level = 29 },                        # Land of Ice
-  { move = 0x79224D8B, level = 36 },                        # Freeze Shot
-  { move = 0xB7F1AED6, level = 59 },                        # Double Cyclone
-]
+id = "tim_bergoods"  # Tim Bergoods
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whd00240 = 29  # Land of Ice
+whs00200 = 36  # Freeze Shot
+whd00390 = 59  # Double Cyclone
 
 [[edit.cards]]
-id = 0x22E89E6F  # MF/DF · wind
+id = "c01008580"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 273, technique = 282, pressure = 171, physical = 135, intelligence = 224, agility = 158, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pulso prudente[C]\\nCusto de tensão [CPASSIVE01]-
 description.ja = "[CPASSIVE01]慎重な脈動[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]谨慎脉搏[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]謹慎脈搏[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008580"
+head = "_face/01_IE1/c01008580/c01008580.g4tx"
+hair = "#77934F"
+face = "#E7AF71"
+iris = "#000000"
+skin = "#E7AF71"

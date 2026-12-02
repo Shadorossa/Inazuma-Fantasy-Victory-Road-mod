@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110010"  # Billy Miller
+id = "billy_miller"  # Billy Miller
 birthday = { month = 6, day = 8 }
-moves = [
-  { move = 0x025FD09B, level = 13 },                        # Volcano Cut
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0xA6763B84, level = 38 },                        # Gladius Arch
-  { move = 0x232D05EC, level = 38 },                        # Tiger Drive
-]
+
+[edit.moves]
+whd00340 = 13  # Volcano Cut
+whd00120 = 20  # Hurricane Arrows
+whs01040 = 38  # Gladius Arch
+whs00960 = 38  # Tiger Drive
 
 [[edit.cards]]
-id = 0xA5B9000D  # DF/FW · fire
+id = "c07110010"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bola segura[C]\\nControlo [CPASSIVE01]+2%[C] para 
 description.ja = "[CPASSIVE01]確実なボール[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳妥控球[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩妥控球[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110010"
+head = "_face/07_ARES/c07110010/c07110010.g4tx"
+hair = "#900019"
+face = "#E5A671"
+iris = "#45313A"
+skin = "#E5A671"

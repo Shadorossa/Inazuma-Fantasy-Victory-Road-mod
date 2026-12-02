@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023100"  # Dekih
 moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x5739C70C, level = 19 },                        # Guided Collide
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-  { move = 0xEDBAD1F1, level = 62 },                        # Brimstone Rain
+  { move = "whs02330", level = 1 },                         # Double Helix
+  { move = "who00960", level = 19 },                        # Guided Collide
+  { move = "whd00880", level = 30 },                        # Side Swipe
+  { move = "whs01630", level = 62 },                        # Brimstone Rain
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x308B7A17, level = 43 },                        # wko00900
+  { move = "wko00900", level = 43 },                        # wko00900
 ]
 
 [[edit.cards]]
-id = 0xB4B64CC9  # FW/MF · forest
+id = "c05023100"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 248, technique = 239, pressure = 203, physical = 163, intelligence = 216, agility = 189, freedom = 213 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Hélice da tempestade[C]\\nQuando um colega «Canh
 description.ja = "[CPASSIVE01]嵐のプロペラ[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]风暴螺旋桨[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]風暴螺旋槳[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023100"
+head = "_face/05_GO2/c05023100/c05023100.g4tx"
+hair = "#B6A0DE"
+face = "#F7E6CC"
+iris = "#706587"
+skin = "#F7E6CC"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036520"  # Josina Mary
-moves = [
-  { move = 0x900C8E0A, level = 8 },                         # Maestro's Call
-  { move = 0xC8FD1C4B, level = 30 },                        # Holograb
-  { move = 0x2C3D95DD, level = 36 },                        # Sleeping Dust
-  { move = 0x0D0B77EA, level = 51 },                        # Floral Fiesta
-]
+id = "josina_mary"  # Josina Mary
+
+[edit.moves]
+whd01270 = 8  # Maestro's Call
+who01250 = 30  # Holograb
+whd00470 = 36  # Sleeping Dust
+whd01090 = 51  # Floral Fiesta
 
 [[edit.cards]]
-id = 0xBADF4588  # DF/MF · mountain
+id = "c06036520"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036520"
+head = "_face/06_GO3/c06036520/c06036520.g4tx"
+hair = "#DB5F3D"
+face = "#C9956B"
+iris = "#4D364A"
+skin = "#C9956B"

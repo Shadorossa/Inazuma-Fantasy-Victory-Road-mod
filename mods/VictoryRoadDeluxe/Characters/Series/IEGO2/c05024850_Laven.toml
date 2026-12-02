@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024850"  # Laven
-moves = [
-  { move = 0xD262F964, level = 10 },                        # Format Disk
-  { move = 0x414BA9BD, level = 25 },                        # Pincer Pinch
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xC513565C, level = 40 },                        # Doom Spear
-]
+id = "laven"  # Laven
+
+[edit.moves]
+who01040 = 10  # Format Disk
+whd00830 = 25  # Pincer Pinch
+who00480 = 38  # Field of Force
+whs01400 = 40  # Doom Spear
 
 [[edit.cards]]
-id = 0x5BC7BBBA  # MF/DF · forest
+id = "c05024850"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lavanda envenenada[C]\\nCom um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]毒のラベンダー[C]\\n[CPASSIVE01]デストラクチャーズ[C]の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-20％[C]"
 description.zh_hans = "[CPASSIVE01]毒薰衣草[C]\\n场上有[CPASSIVE01]破坏者[C]的队友时：冷却时间[CPASSIVE01]-20%[C]"
 description.zh_hant = "[CPASSIVE01]毒薰衣草[C]\\n場上有[CPASSIVE01]破壞者[C]的隊友時：冷卻時間[CPASSIVE01]-20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024850"
+head = "_face/05_GO2/c05024850/c05024850.g4tx"
+hair = "#DAB779"
+face = "#EFCEAF"
+iris = "#FDDE88"
+skin = "#EFCEAF"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023440"  # Hunter O'Mann
-moves = [
-  { move = 0xB60E3C60, level = 3 },                         # Plasma Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0xAF28F5A0, level = 45 },                        # The Tower
-  { move = 0x2296A01A, level = 52 },                        # Southern Cross
-]
+id = "hunter_o_mann"  # Hunter O'Mann
+
+[edit.moves]
+who01000 = 3  # Plasma Cut
+who00650 = 38  # Devil Ball
+whd00280 = 45  # The Tower
+who00430 = 52  # Southern Cross
 
 [[edit.cards]]
-id = 0xD6114B26  # MF/DF · forest
+id = "c05023440"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 213, technique = 306, pressure = 255, physical = 185, intelligence = 248, agility = 192, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Torre de caça[C]\\nCom um aliado de [CPASSIVE01]C
 description.ja = "[CPASSIVE01]狩りの櫓[C]\\n[CPASSIVE01]ツキガミの一族[C]の味方がピッチにいる間：\\nリキャスト時間[CPASSIVE01]-20％[C]"
 description.zh_hans = "[CPASSIVE01]狩猎之塔[C]\\n场上有[CPASSIVE01]月神一族[C]的队友时：冷却时间[CPASSIVE01]-20%[C]"
 description.zh_hant = "[CPASSIVE01]狩獵之塔[C]\\n場上有[CPASSIVE01]月神一族[C]的隊友時：冷卻時間[CPASSIVE01]-20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023440"
+head = "_face/05_GO2/c05023440/c05023440.g4tx"
+hair = "#A9CEC6"
+face = "#C67353"
+iris = "#000000"
+skin = "#C67353"

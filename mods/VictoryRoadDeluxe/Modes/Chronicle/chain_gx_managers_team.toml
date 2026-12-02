@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Nelly and Silvia's Routes: the original chains gx_13, gx_15 (plan docs/plans/mods/vrd-chronicle-ie-chains.md), rivals in their original order.
@@ -76,14 +76,15 @@ Text = "chronicle_deluxe_chain_prize_upgrade_book"
 [[VRFW.Chain.Tile]]
 Id = "start"
 Kind = "start"
-Pos = [5, 3]
+Pos = [1, 2]
+Links = ["m01"]
 
   # 1: Equipo de Niños (gx_15, original level 99; vanilla team)
 [[VRFW.Chain.Tile]]
 Id = "m01"
 Kind = "match"
-Pos = [6, 2]
-Links = ["m02", "start"]
+Pos = [2, 2]
+Links = ["m02"]
 Team = "tm_cro_legend_GO3_03"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Overnight Fortress» (original drop)
@@ -109,8 +110,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m02"
 Kind = "match"
-Pos = [7, 3]
-Links = ["m03"]
+Pos = [3, 2]
+Links = ["c21"]
 Team = "tm_cro_legend_GO3_04"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Floral Fiesta» (original drop)
@@ -136,7 +137,7 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m03"
 Kind = "match"
-Pos = [8, 3]
+Pos = [5, 2]
 Links = ["m04"]
 Team = "tm_cro_legend_GO3_01"
 Level = 200
@@ -163,7 +164,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m04"
 Kind = "match"
-Pos = [9, 3]
+Pos = [6, 2]
+Links = ["c10"]
 Team = "tm_cro_legend_GO3_09"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Athena's Anthem» (original drop)
@@ -189,8 +191,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m05"
 Kind = "match"
-Pos = [4, 3]
-Links = ["start"]
+Pos = [8, 2]
+Links = ["m06"]
 Team = "tm_cro_legend_GO3_02"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Fire Tornado DD» (original drop)
@@ -216,8 +218,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m06"
 Kind = "match"
-Pos = [8, 1]
-Links = ["m07"]
+Pos = [9, 2]
+Links = ["c05"]
 Team = "tm_cro_legend_GO3_10"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Gravity Point» (original drop)
@@ -243,7 +245,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m07"
 Kind = "match"
-Pos = [7, 2]
+Pos = [8, 3]
+Links = ["m08"]
 Team = "VictoryRoadDeluxe.gx_managers_m07"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Supernatural Strike» (original drop)
@@ -269,7 +272,8 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "m08"
 Kind = "match"
-Pos = [5, 2]
+Pos = [7, 3]
+Links = ["l_s"]
 Team = "VictoryRoadDeluxe.gx_managers_m08"
 Level = 200
 [[VRFW.Chain.Tile.Drop]]  # «Card Shark» (original drop)
@@ -297,34 +301,42 @@ Chance = 15
 [[VRFW.Chain.Tile]]
 Id = "c02"
 Kind = "chest"
-Pos = [4, 1]
-Links = ["m08"]
+Pos = [5, 3]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0x85712286  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "c05"
 Kind = "chest"
-Pos = [6, 1]
-Links = ["m07", "m08"]
+Pos = [9, 3]
+Links = ["m07"]
 [[VRFW.Chain.Tile.Reward]]
 Item = "abl_000001"  # stand-in for «cuaderno de supertécnica / habilidad»
 
 [[VRFW.Chain.Tile]]
 Id = "c10"
 Kind = "chest"
-Pos = [9, 2]
-Links = ["m04", "m06"]
+Pos = [7, 2]
+Links = ["m05"]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0xAD53B378  # manual of the VR skill of the same name
 
 [[VRFW.Chain.Tile]]
 Id = "c21"
 Kind = "chest"
-Pos = [3, 3]
-Links = ["m05"]
+Pos = [4, 2]
+Links = ["m03"]
 [[VRFW.Chain.Tile.Reward]]
 Item = 0xE0549BE6  # manual of the VR skill of the same name
+
+  # the lock before the last chest c02: rank S on every match of the road (owner 2026-12-01)
+[[VRFW.Chain.Tile]]
+Id = "l_s"
+Kind = "blocked"
+Pos = [6, 3]
+Links = ["c02"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this board, derived from its road (owner 2026-12-01)
 
 
 # no in-match drops in this chain's matches (the rewards are the rank rewards above)

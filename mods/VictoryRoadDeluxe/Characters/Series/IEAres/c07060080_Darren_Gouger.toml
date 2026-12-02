@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07060080"  # Darren Gouger
-moves = [
-  { move = 0x38094535, level = 13 },                        # Sub-Terfuge
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0xC0A013E6, level = 30 },                        # Liar Shot
-  { move = 0x74B5C85D, level = 38 },                        # Security Shot
-]
+id = "darren_gouger"  # Darren Gouger
+
+[edit.moves]
+who00620 = 13  # Sub-Terfuge
+whd00140 = 20  # Defence Scan
+who00580 = 30  # Liar Shot
+whs00800 = 38  # Security Shot
 
 [[edit.cards]]
-id = 0x0D07B4F1  # MF/DF · mountain
+id = "c07060080"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 243, technique = 246, pressure = 196, physical = 200, intelligence = 225, agility = 198, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sub-terfúgio[C]\\nCom a bola:\\npoder de [CPASSIV
 description.ja = "[CPASSIVE01]地下の策略[C]\\nボール保持中：相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]地下诡计[C]\\n持球时：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]地下詭計[C]\\n持球時：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060080"
+head = "_face/07_ARES/c07060080/c07060080.g4tx"
+hair = "#EFEBE8"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035110"  # Silt Deigan
-moves = [
-  { move = 0xA3392D01, level = 1 },                         # Rainbow Bubble Burst
-  { move = 0x016DEA27, level = 10 },                        # Accelerator Gears
-  { move = 0x13D845C9, level = 21 },                        # Samba Strike
-  { move = 0xCF7FA2C4, level = 35 },                        # Gold Rush
-]
+id = "silt_deigan"  # Silt Deigan
+
+[edit.moves]
+whs01740 = 1  # Rainbow Bubble Burst
+whs02090 = 10  # Accelerator Gears
+whs01090 = 21  # Samba Strike
+whs02510 = 35  # Gold Rush
 
 [[edit.cards]]
-id = 0x844E1179  # FW/MF · mountain
+id = "c06035110"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 211, technique = 190, pressure = 227, physical = 146, intelligence = 184, agility = 188, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035110"
+head = "_face/06_GO3/c06035110/c06035110.g4tx"
+hair = "#8F713D"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

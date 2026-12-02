@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001670"  # Jerry Onimo
-moves = [
-  { move = 0xC324C788, level = 1 },                         # Blast Mine
-  { move = 0x81FC5E34, level = 23 },                        # Driving Header
-  { move = 0xEFFC6FA8, level = 24 },                        # Warhead
-  { move = 0x141046AB, level = 46 },                        # Overnight Fortress
-]
+id = "jerry_onimo"  # Jerry Onimo
+
+[edit.moves]
+who00780 = 1  # Blast Mine
+whs02460 = 23  # Driving Header
+whs01530 = 24  # Warhead
+whd01080 = 46  # Overnight Fortress
 
 [[edit.cards]]
-id = 0x88065CD4  # MF/DF · fire
+id = "c04001670"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 246, technique = 182, pressure = 292, physical = 144, intelligence = 292, agility = 132, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Mina de guerrilha[C]\\nPor cada colega «Místico�
 description.ja = "[CPASSIVE01]ゲリラの地雷[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]游击地雷[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]游擊地雷[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001670"
+head = "_face/04_GO1/c04001670/c04001670.g4tx"
+hair = "#424348"
+face = "#ECB990"
+iris = "#150701"
+skin = "#ECB990"

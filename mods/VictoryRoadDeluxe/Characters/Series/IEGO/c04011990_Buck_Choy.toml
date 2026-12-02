@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011990"  # Buck Choy
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x2CFC3E63, level = 22 },                        # Dragon Crash
-  { move = 0xCABBA212, level = 29 },                        # Menacing Glare
-  { move = 0x660EED1E, level = 38 },                        # Low Scythe Slice
-]
+id = "buck_choy"  # Buck Choy
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+whs00060 = 22  # Dragon Crash
+who01150 = 29  # Menacing Glare
+who01190 = 38  # Low Scythe Slice
 
 [[edit.cards]]
-id = 0x20B91FD7  # MF/FW · mountain
+id = "c04011990"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gol chama gol[C]\\nQuando um colega da sua própri
 description.ja = "[CPASSIVE01]ゴールがゴールを呼ぶ[C]\\n同じチームの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球引进球[C]\\n同队的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球引進球[C]\\n同隊的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011990"
+head = "_face/04_GO1/c04011990/c04011990.g4tx"
+hair = "#A0A478"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036510"  # Abel Forager
-moves = [
-  { move = 0xC4701649, level = 13 },                        # Ice Block
-  { move = 0x88B554E0, level = 34 },                        # Galatyn
-  { move = 0x4523C86D, level = 37 },                        # Killer Blade
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-]
+id = "abel_forager"  # Abel Forager
+
+[edit.moves]
+whk00460 = 13  # Ice Block
+whk00610 = 34  # Galatyn
+whk00190 = 37  # Killer Blade
+whk00200 = 38  # Tsunami Wall
 
 [[edit.cards]]
-id = 0xC3CA39EC  # GK/DF · wind
+id = "c03036510"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 212, technique = 174, pressure = 248, physical = 189, intelligence = 204, agility = 235, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Toque fino do vento[C]\\nTécnica [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]風の繊細な手さばき[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之精妙触感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之精妙觸感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036510"
+head = "_face/03_IE3/c03036510/c03036510.g4tx"
+hair = "#6B4B54"
+face = "#FABC71"
+iris = "#D70202"
+skin = "#FABC71"

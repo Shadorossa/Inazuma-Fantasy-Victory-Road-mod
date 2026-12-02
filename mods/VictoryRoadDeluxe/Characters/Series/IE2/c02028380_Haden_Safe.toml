@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028380"  # Haden Safe
-moves = [
-  { move = 0x627FC293, level = 16 },                        # Meteor Attack
-  { move = 0x4031A7F5, level = 26 },                        # Mole Fake
-  { move = 0x1A472053, level = 51 },                        # Double Wrath Shot
-  { move = 0x32EEA7FE, level = 65 },                        # Death Zone 2
-]
+id = "haden_safe"  # Haden Safe
 VRFW.MoveGrades = [
   { Move = 0x627FC293, Grade = 1 },                         # Meteor Attack
 ]
 
+[edit.moves]
+whs00110 = 16  # Meteor Attack
+who00170 = 26  # Mole Fake
+whs00640 = 51  # Double Wrath Shot
+whs00470 = 65  # Death Zone 2
+
 [[edit.cards]]
-id = 0x6D4DAB20  # FW/MF · fire
+id = "c02028380"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 230, technique = 198, pressure = 209, physical = 188, intelligence = 198, agility = 192, freedom = 271 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Farol de brasa viva[C]\\nPoder das supertécnicas 
 description.ja = "[CPASSIVE01]熾火の灯台[C]\\nチーム全員の[CPASSIVE01]デスゾーン[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]炭火灯塔[C]\\n全队[CPASSIVE01]死亡领域[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]炭火燈塔[C]\\n全隊[CPASSIVE01]死亡領域[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028380"
+head = "_face/02_IE2/c02028380/c02028380.g4tx"
+hair = "#5B8A7F"
+face = "#F1B67B"
+iris = "#6C672C"
+skin = "#F1B67B"

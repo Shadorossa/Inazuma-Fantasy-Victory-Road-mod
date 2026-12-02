@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010660"  # Narcisse Rotondo
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x98E76F75, level = 9 },                         # Rapid Fire
-  { move = 0xF6E75EE9, level = 21 },                        # Headbanger
-  { move = 0x04941270, level = 55 },                        # Vac Attack
-]
+id = "narcisse_rotondo"  # Narcisse Rotondo
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs02470 = 9  # Rapid Fire
+whs01520 = 21  # Headbanger
+whd00640 = 55  # Vac Attack
 
 [[edit.cards]]
-id = 0x14C12340  # MF/FW · wind
+id = "c04010660"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010660"
+head = "_face/04_GO1/c04010660/c04010660.g4tx"
+hair = "#44434F"
+face = "#DAC6A8"
+iris = "#B94951"
+skin = "#DAC6A8"

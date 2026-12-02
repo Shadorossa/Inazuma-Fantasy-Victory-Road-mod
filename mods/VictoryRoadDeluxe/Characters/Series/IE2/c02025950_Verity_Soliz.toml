@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025950"  # Verity Soliz
-moves = [
-  { move = 0x01DB04F5, level = 15 },                        # Defence Scan
-  { move = 0x79224D8B, level = 29 },                        # Freeze Shot
-  { move = 0x7EEA4EE9, level = 33 },                        # Blade Attack
-  { move = 0x70417B2E, level = 48 },                        # Deceptor Dribble
-]
+id = "verity_soliz"  # Verity Soliz
+
+[edit.moves]
+whd00140 = 15  # Defence Scan
+whs00200 = 29  # Freeze Shot
+whd00210 = 33  # Blade Attack
+who00250 = 48  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0x271E8866  # MF/DF · wind
+id = "c02025950"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ligação vaporosa[C]\\nQuando um colega da sua pr
 description.ja = "[CPASSIVE01]湯気の連携[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]蒸汽联动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]蒸汽聯動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025950"
+head = "_face/02_IE2/c02025950/c02025950.g4tx"
+hair = "#85B4A0"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

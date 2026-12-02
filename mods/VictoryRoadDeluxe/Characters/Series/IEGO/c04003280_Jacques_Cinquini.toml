@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003280"  # Jacques Cinquini
 moves = [
-  { move = 0x3297683F, level = 14 },                        # Warp Step
-  { move = 0xA0BDF96F, level = 50 },                        # Ballista Barrage
-  { move = 0xB3CA3CB6, level = 53 },                        # Parkour Power
-  { move = 0xAC1ACF1C, level = 65 },                        # Flower Plower
+  { move = "who00820", level = 14 },                        # Warp Step
+  { move = "whs01540", level = 50 },                        # Ballista Barrage
+  { move = "whs02440", level = 53 },                        # Parkour Power
+  { move = "whs02150", level = 65 },                        # Flower Plower
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0xA29E204C  # FW/MF · mountain
+id = "c04003280"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 247, technique = 207, pressure = 166, physical = 190, intelligence = 176, agility = 154, freedom = 279 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Salto na parede[C]\\nSe estiver a ganhar: poder de
 description.ja = "[CPASSIVE01]壁蹴りジャンプ[C]\\nリード中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]蹬墙跳[C]\\n领先时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]蹬牆跳[C]\\n領先時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003280"
+head = "_face/04_GO1/c04003280/c04003280.g4tx"
+hair = "#C8D2D4"
+face = "#F1B67B"
+iris = "#953634"
+skin = "#F1B67B"

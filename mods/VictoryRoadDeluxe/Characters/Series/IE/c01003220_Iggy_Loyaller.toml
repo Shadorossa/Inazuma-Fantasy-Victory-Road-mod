@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003220"  # Iggy Loyaller
-moves = [
-  { move = 0x011AAF4B, level = 14 },                        # Gyro Head
-  { move = 0x4E9A9232, level = 28 },                        # Spinning Cut
-  { move = 0x4E5B398C, level = 31 },                        # Acrobat Bomber
-  { move = 0x1A472053, level = 44 },                        # Double Wrath Shot
-]
+id = "iggy_loyaller"  # Iggy Loyaller
+
+[edit.moves]
+whs00550 = 14  # Gyro Head
+whd00130 = 28  # Spinning Cut
+whs00520 = 31  # Acrobat Bomber
+whs00640 = 44  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0x0A49E761  # FW/DF · forest
+id = "c01003220"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 235, technique = 204, pressure = 215, physical = 201, intelligence = 203, agility = 201, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olhar certeiro[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]的確な眼差し[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]精准目光[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]精準目光[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003220"
+head = "_face/01_IE1/c01003220/c01003220.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = "#C48857"
+skin = "#E7B06F"

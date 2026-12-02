@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026600"  # Egon Omercer
-moves = [
-  { move = 0x4523C86D, level = 12 },                        # Killer Blade
-  { move = 0x88B554E0, level = 38 },                        # Galatyn
-  { move = 0xF08DB620, level = 39 },                        # Whirlwind
-  { move = 0x96A7CD7D, level = 56 },                        # Tsunami Wall
-]
+id = "egon_omercer"  # Egon Omercer
+
+[edit.moves]
+whk00190 = 12  # Killer Blade
+whk00610 = 38  # Galatyn
+whk00140 = 39  # Whirlwind
+whk00200 = 56  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x438094F0  # GK/DF · wind
+id = "c02026600"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 186, technique = 167, pressure = 235, physical = 248, intelligence = 205, agility = 266, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sentinela de altitude[C]\\nPoder dos remates que s
 description.ja = "[CPASSIVE01]高地の歩哨[C]\\n「トリックスター」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]高地哨兵[C]\\n所受「幻术师」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]高地哨兵[C]\\n所受「幻術師」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026600"
+head = "_face/02_IE2/c02026600/c02026600.g4tx"
+hair = "#3C87C3"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

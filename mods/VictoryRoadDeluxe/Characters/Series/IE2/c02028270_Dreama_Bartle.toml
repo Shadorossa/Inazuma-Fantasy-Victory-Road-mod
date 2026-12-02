@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028270"  # Dreama Bartle
-moves = [
-  { move = 0xAAA6489B, level = 15 },                        # Spiral Shot
-  { move = 0x27D9B69F, level = 15 },                        # Prima Donna
-  { move = 0xAC6D8A70, level = 27 },                        # Rainbow Arc
-  { move = 0x5B6C28ED, level = 42 },                        # Invisible Fake
-]
+id = "dreama_bartle"  # Dreama Bartle
+
+[edit.moves]
+whs00190 = 15  # Spiral Shot
+who00330 = 15  # Prima Donna
+whs00490 = 27  # Rainbow Arc
+who00260 = 42  # Invisible Fake
 
 [[edit.cards]]
-id = 0xEB17DDD8  # FW/MF · fire
+id = "c02028270"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso de forja[C]\\nPor cada colega de Fogo em c
 description.ja = "[CPASSIVE01]鍛冶場の勢い[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]熔炉冲劲[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]熔爐衝勁[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028270"
+head = "_face/02_IE2/c02028270/c02028270.g4tx"
+hair = "#B16C2C"
+face = "#F1B67B"
+iris = "#344E4F"
+skin = "#F1B67B"

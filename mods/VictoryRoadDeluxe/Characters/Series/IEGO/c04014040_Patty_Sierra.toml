@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014040"  # Patty Sierra
-moves = [
-  { move = 0x9B3048AB, level = 2 },                         # Shadow Catch
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xC7F4C227, level = 22 },                        # Shot Trap
-  { move = 0xF5C2A0A5, level = 39 },                        # Capoeira Grab
-]
+id = "patty_sierra"  # Patty Sierra
+
+[edit.moves]
+whk00800 = 2  # Shadow Catch
+whk00760 = 4  # Combustion Catch
+whk00660 = 22  # Shot Trap
+whk00640 = 39  # Capoeira Grab
 
 [[edit.cards]]
-id = 0xAD18AA27  # GK/MF · fire
+id = "c04014040"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 225, technique = 198, pressure = 149, physical = 273, intelligence = 178, agility = 224, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos de Fogo[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]火の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014040"
+head = "_face/04_GO1/c04014040/c04014040.g4tx"
+hair = "#7C5C54"
+face = "#FFE1B1"
+iris = "#B85172"
+skin = "#FFE1B1"

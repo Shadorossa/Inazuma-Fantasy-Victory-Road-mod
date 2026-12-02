@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040030"  # Rumba Mansurov
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x17110E3B, level = 20 },                        # Jumbo Sandwich
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x41F3CDC2, level = 38 },                        # Scorching Tackle
-]
+id = "rumba_mansurov"  # Rumba Mansurov
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whd00850 = 20  # Jumbo Sandwich
+whd00120 = 30  # Hurricane Arrows
+who00070 = 38  # Scorching Tackle
 
 [[edit.cards]]
-id = 0x627B4EB3  # DF/FW · fire
+id = "c08040030"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rumba ardente[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]燃えるルンバ[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热伦巴[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱倫巴[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040030"
+head = "_face/08_ORION/c08040030/c08040030.g4tx"
+hair = "#BE3B34"
+face = "#BE8E68"
+iris = "#677DB9"
+skin = "#BE8E68"

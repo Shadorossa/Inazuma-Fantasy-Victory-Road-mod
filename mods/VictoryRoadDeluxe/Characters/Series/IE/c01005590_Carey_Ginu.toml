@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005590"  # Carey Ginu
-moves = [
-  { move = 0x3069B219, level = 19 },                        # Super Sumo Stomp
-  { move = 0x4B142F09, level = 21 },                        # Teleport Shot
-  { move = 0x70417B2E, level = 34 },                        # Deceptor Dribble
-  { move = 0x2F78EA0D, level = 57 },                        # Triangle Z
-]
+id = "carey_ginu"  # Carey Ginu
+
+[edit.moves]
+whd00360 = 19  # Super Sumo Stomp
+whs00220 = 21  # Teleport Shot
+who00250 = 34  # Deceptor Dribble
+whs00260 = 57  # Triangle Z
 
 [[edit.cards]]
-id = 0xC99977F3  # FW/MF · forest
+id = "c01005590"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 143, control = 265, technique = 246, pressure = 220, physical = 162, intelligence = 228, agility = 182, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Apito inicial[C]\\nNo início de cada parte: tens�
 description.ja = "[CPASSIVE01]開始の笛[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]开场哨[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]開場哨[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005590"
+head = "_face/01_IE1/c01005590/c01005590.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

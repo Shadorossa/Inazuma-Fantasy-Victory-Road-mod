@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000710"  # Adrian Speed
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
-  { move = 0x2296A01A, level = 1 },                         # Southern Cross
-  { move = 0x34256515, level = 24 },                        # Dynamite Shot
-]
+id = "adrian_speed"  # Adrian Speed
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whs00330 = 1  # Tarzan Kick
+who00430 = 1  # Southern Cross
+whs00170 = 24  # Dynamite Shot
 
 [[edit.cards]]
-id = 0x351AD9A7  # FW/MF · wind
+id = "c01000710"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 257, technique = 278, pressure = 153, physical = 212, intelligence = 163, agility = 185, freedom = 335 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Guepardo[C]\\nVelocidade de movimento [CPASSIVE01]
 description.ja = "[CPASSIVE01]チーター[C]\\n[CPASSIVE01]野生中[C]の味方全員の移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]猎豹[C]\\n所有[CPASSIVE01]野生[C]的队友的移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]獵豹[C]\\n所有[CPASSIVE01]野生[C]的隊友的移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000710"
+head = "_face/01_IE1/c01000710/c01000710.g4tx"
+hair = "#CDB55F"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

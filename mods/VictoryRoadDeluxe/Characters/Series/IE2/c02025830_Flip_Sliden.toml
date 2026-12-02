@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025830"  # Flip Sliden
-moves = [
-  { move = 0x039DBAAC, level = 13 },                        # Land of Ice
-  { move = 0xC7A9BB3A, level = 27 },                        # Whirlwind Cut
-  { move = 0x65766A4F, level = 35 },                        # Meteor Blade
-  { move = 0xD9BB22A7, level = 51 },                        # Air Ride
-]
+id = "flip_sliden"  # Flip Sliden
+
+[edit.moves]
+whd00240 = 13  # Land of Ice
+who00180 = 27  # Whirlwind Cut
+whs00510 = 35  # Meteor Blade
+who00590 = 51  # Air Ride
 
 [[edit.cards]]
-id = 0x708645D7  # FW/MF · wind
+id = "c02025830"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 254, technique = 242, pressure = 207, physical = 204, intelligence = 223, agility = 198, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Inspiração ao apito[C]\\nTécnica [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]笛の合図の閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]哨响时的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]哨響時的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025830"
+head = "_face/02_IE2/c02025830/c02025830.g4tx"
+hair = "#ABCFC1"
+face = "#ECB990"
+iris = "#F8BC05"
+skin = "#EBB88F"

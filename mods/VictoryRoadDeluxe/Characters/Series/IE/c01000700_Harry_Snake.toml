@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000700"  # Harry Snake
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0xC66BD10D, level = 21 },                        # Zigzag Spark
-  { move = 0x60397CCA, level = 36 },                        # Cross Drive
-  { move = 0x43B5739B, level = 65 },                        # Lightning Bolt
-]
+id = "harry_snake"  # Harry Snake
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+who00080 = 21  # Zigzag Spark
+whs00210 = 36  # Cross Drive
+who00370 = 65  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x2C01E8E6  # FW/MF · forest
+id = "c01000700"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Mordida de serpente[C]\\nPor cada colega da sua sa
 description.ja = "[CPASSIVE01]蛇の牙[C]\\nピッチ上の同じシリーズの味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛇咬[C]\\n场上每有1名同系列的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蛇咬[C]\\n場上每有1名同系列的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000700"
+head = "_face/01_IE1/c01000700/c01000700.g4tx"
+hair = "#817384"
+face = "#DAD18F"
+iris = "#DBBF63"
+skin = "#DAD18F"

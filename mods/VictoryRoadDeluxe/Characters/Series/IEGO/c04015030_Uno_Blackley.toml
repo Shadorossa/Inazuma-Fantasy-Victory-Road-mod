@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015030"  # Uno Blackley
-moves = [
-  { move = 0x06B22DB5, level = 25 },                        # Gyro-Blocker
-  { move = 0x50E88A33, level = 30 },                        # Fist Beam
-  { move = 0xF400CA92, level = 35 },                        # Anchors Aweigh
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+id = "uno_blackley"  # Uno Blackley
+
+[edit.moves]
+whk01030 = 25  # Gyro-Blocker
+whk01050 = 30  # Fist Beam
+whk00740 = 35  # Anchors Aweigh
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0x5AE55B85  # GK/DF · fire
+id = "c04015030"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 213, technique = 190, pressure = 203, physical = 228, intelligence = 194, agility = 223, freedom = 312 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ajuda na defesa[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]守備の助け[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]防守支援[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]防守支援[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015030"
+head = "_face/04_GO1/c04015030/c04015030.g4tx"
+hair = "#3E3B3E"
+face = "#F0CFB0"
+iris = ""
+skin = "#F0CFB0"

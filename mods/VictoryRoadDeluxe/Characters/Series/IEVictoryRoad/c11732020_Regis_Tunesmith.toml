@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732020"  # Regis Tunesmith
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x17A96A44, level = 20 },                        # Clone Faker
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "regis_tunesmith"  # Regis Tunesmith
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00010 = 20  # Clone Faker
+who00480 = 38  # Field of Force
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x277E1E9C  # MF/DF · forest
+id = "c11732020"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clone de Harmonia[C]\\nPor cada colega «Ilusionis
 description.ja = "[CPASSIVE01]ハーモニークローン[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]和声分身[C]\\n场上每有1名「幻术师」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]和聲分身[C]\\n場上每有1名「幻術師」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732020"
+head = "_face/11_VICTORY/c11732020/c11732020.g4tx"
+hair = "#AC9B6F"
+face = "#FEE0D6"
+iris = "#D8AEA7"
+skin = "#FEE0D6"

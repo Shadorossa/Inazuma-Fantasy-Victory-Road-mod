@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023220"  # Joaquine Downtown
 birthday = { month = 12, day = 2 }
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x2C3D95DD, level = 27 },                        # Sleeping Dust
-  { move = 0x37A1B17B, level = 34 },                        # Fire Rooster
-  { move = 0x1FC99D68, level = 55 },                        # Snow Angel
-]
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whd00470 = 27  # Sleeping Dust
+whs00370 = 34  # Fire Rooster
+whd00550 = 55  # Snow Angel
 
 [[edit.cards]]
-id = 0x4161AE9C  # DF/FW · fire
+id = "c02023220"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Dança no gelo[C]\\nAo ganhar com [CR]Chão de Gel
 description.ja = "[CPASSIVE01]氷上の舞[C]\\n[CR]アイスグランド[C]の成功時：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冰上之舞[C]\\n[CR]冰天雪地[C]成功时：对方全队敏捷[CPASSIVE01]-2%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冰上之舞[C]\\n[CR]冰天雪地[C]成功時：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023220"
+head = "_face/02_IE2/c02023220/c02023220.g4tx"
+hair = "#E1DAD5"
+face = "#F4D4C6"
+iris = "#646B73"
+skin = "#F4D4C6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05024890"  # Orchid
-moves = [
-  { move = 0xD262F964, level = 11 },                        # Format Disk
-  { move = 0x7C6D5B0E, level = 14 },                        # Astro Break
-  { move = 0xC66BD10D, level = 34 },                        # Zigzag Spark
-  { move = 0x04941270, level = 60 },                        # Vac Attack
-]
+id = "orchid"  # Orchid
+
+[edit.moves]
+who01040 = 11  # Format Disk
+whs00500 = 14  # Astro Break
+who00080 = 34  # Zigzag Spark
+whd00640 = 60  # Vac Attack
 
 [[edit.cards]]
-id = 0xF772F4B6  # MF/DF · wind
+id = "c05024890"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Orquídea veloz[C]\\nPor cada adversário «Ilusio
 description.ja = "[CPASSIVE01]俊足の蘭[C]\\nピッチ上の「トリックスター」の相手1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]迅捷兰花[C]\\n场上每有1名「幻术师」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]迅捷蘭花[C]\\n場上每有1名「幻術師」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024890"
+head = "_face/05_GO2/c05024890/c05024890.g4tx"
+hair = "#E5C89C"
+face = "#FEC987"
+iris = "#FE8518"
+skin = "#FEC987"

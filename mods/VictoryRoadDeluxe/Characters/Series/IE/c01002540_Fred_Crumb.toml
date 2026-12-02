@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002540"  # Fred Crumb
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x33ED6677, level = 24 },                        # Doppelganger
-  { move = 0x55C71D2A, level = 36 },                        # About Face
-  { move = 0x60F8D774, level = 50 },                        # Gravestone
-]
+id = "fred_crumb"  # Fred Crumb
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whd00160 = 24  # Doppelganger
+whd00220 = 36  # About Face
+whd00600 = 50  # Gravestone
 
 [[edit.cards]]
-id = 0xE1E03107  # DF/MF · mountain
+id = "c01002540"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 204, technique = 208, pressure = 217, physical = 252, intelligence = 273, agility = 185, freedom = 209 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Poça de lama[C]\\nCom um colega com [CR]Bola de L
 description.ja = "[CPASSIVE01]泥だまり[C]\\n[CR]つちだるま[C]を持つの味方がピッチにいる間：\\n相手チーム全員の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]泥坑[C]\\n场上有持有[CR]土球达摩[C]的队友时：对方全队移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]泥坑[C]\\n場上有持有[CR]巨石達摩[C]的隊友時：對方全隊移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002540"
+head = "_face/01_IE1/c01002540/c01002540.g4tx"
+hair = "#5B5B3D"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031950"  # Tigre Mendes
-moves = [
-  { move = 0xB7300568, level = 1 },                         # Double Tornado
-  { move = 0xC5EF0563, level = 1 },                         # Three-Legged Rush
-  { move = 0x4AD6453E, level = 13 },                        # Back Tornado
-  { move = 0x41F3CDC2, level = 44 },                        # Scorching Tackle
-]
+id = "tigre_mendes"  # Tigre Mendes
+
+[edit.moves]
+whs00780 = 1  # Double Tornado
+who00280 = 1  # Three-Legged Rush
+whs00320 = 13  # Back Tornado
+who00070 = 44  # Scorching Tackle
 
 [[edit.cards]]
-id = 0x336B3D35  # MF/FW · wind
+id = "c03031950"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 263, technique = 274, pressure = 157, physical = 234, intelligence = 212, agility = 200, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Tigre dos cipós[C]\\nCom um colega «Fera» em ca
 description.ja = "[CPASSIVE01]ツタのタイガー[C]\\n「野獣」の味方がピッチにいる間：アジリティ[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]藤蔓之虎[C]\\n场上有「野兽」的队友时：敏捷[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]藤蔓之虎[C]\\n場上有「野獸」的隊友時：敏捷[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031950"
+head = "_face/03_IE3/c03031950/c03031950.g4tx"
+hair = "#464134"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

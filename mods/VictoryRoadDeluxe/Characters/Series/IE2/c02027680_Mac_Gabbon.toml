@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027680"  # Mac Gabbon
-moves = [
-  { move = 0xAB6422AC, level = 15 },                        # Phantom Shot
-  { move = 0x79224D8B, level = 27 },                        # Freeze Shot
-  { move = 0x34E4CEAB, level = 35 },                        # Barbarian Shield
-  { move = 0x4890FB67, level = 46 },                        # Twin Boost
-]
+id = "mac_gabbon"  # Mac Gabbon
+
+[edit.moves]
+whs00090 = 15  # Phantom Shot
+whs00200 = 27  # Freeze Shot
+whd00560 = 35  # Barbarian Shield
+whs00020 = 46  # Twin Boost
 
 [[edit.cards]]
-id = 0x33E5799D  # FW/DF · forest
+id = "c02027680"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Farol do matagal[C]\\nQuando um colega «Ilusionis
 description.ja = "[CPASSIVE01]茂みの灯台[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]密林灯塔[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]密林燈塔[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027680"
+head = "_face/02_IE2/c02027680/c02027680.g4tx"
+hair = "#86354B"
+face = "#DAC6A8"
+iris = "#EBBB27"
+skin = "#DAC6A8"

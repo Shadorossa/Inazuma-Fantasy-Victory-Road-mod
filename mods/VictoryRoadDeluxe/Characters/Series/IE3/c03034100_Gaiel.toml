@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034100"  # Gaiel
-moves = [
-  { move = 0x0AC37488, level = 1 },                         # Heavenly Drive
-  { move = 0x3A4FFB6C, level = 1 },                         # The Ikaros
-  { move = 0x27D9B69F, level = 43 },                        # Prima Donna
-  { move = 0x035C1112, level = 60 },                        # Gungnir
-]
+id = "gaiel"  # Gaiel
+
+[edit.moves]
+whs01080 = 1  # Heavenly Drive
+who00520 = 1  # The Ikaros
+who00330 = 43  # Prima Donna
+whs00650 = 60  # Gungnir
 
 [[edit.cards]]
-id = 0x77D168FA  # FW/MF · wind
+id = "c03034100"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 304, control = 239, technique = 238, pressure = 192, physical = 171, intelligence = 197, agility = 204, freedom = 375 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Voz de prima-dona[C]\\nCom um colega «Divino» em
 description.ja = "[CPASSIVE01]プリマドンナの歌声[C]\\n「神」の味方がピッチにいる間：コントロール[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]首席女高音之声[C]\\n场上有「神圣」的队友时：控球[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]首席女高音之聲[C]\\n場上有「神聖」的隊友時：控球[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034100"
+head = "_face/03_IE3/c03034100/c03034100.g4tx"
+hair = "#D6DBB6"
+face = "#F0CFB0"
+iris = "#5C6A73"
+skin = "#EFCFB0"

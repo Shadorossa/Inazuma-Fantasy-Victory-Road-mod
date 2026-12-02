@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002220"  # Dock Hickory
-moves = [
-  { move = 0x414BA9BD, level = 2 },                         # Pincer Pinch
-  { move = 0xF88DC090, level = 26 },                        # Z Slash
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0x93885A64, level = 32 },                        # Fire Drill
-]
+id = "dock_hickory"  # Dock Hickory
+
+[edit.moves]
+whd00830 = 2  # Pincer Pinch
+who01170 = 26  # Z Slash
+who00680 = 27  # Log Roll
+whd01070 = 32  # Fire Drill
 
 [[edit.cards]]
-id = 0xE0CDAFA3  # DF/MF · forest
+id = "c04002220"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Garras de carvalho[C]\\nAo ganhar um bloqueio: pre
 description.ja = "[CPASSIVE01]樫の爪[C]\\nブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]橡木之爪[C]\\n拦截成功时：压迫[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]橡木之爪[C]\\n攔截成功時：壓迫[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002220"
+head = "_face/04_GO1/c04002220/c04002220.g4tx"
+hair = "#92560E"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67A"

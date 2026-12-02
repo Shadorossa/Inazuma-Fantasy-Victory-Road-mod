@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001560"  # Ben Nevis
-moves = [
-  { move = 0x49529150, level = 1 },                         # Snake Shot
-  { move = 0x322F0C40, level = 39 },                        # Spider Web
-  { move = 0x53CD747F, level = 48 },                        # Tarzan Kick
-  { move = 0xC7A9BB3A, level = 56 },                        # Whirlwind Cut
-]
+id = "ben_nevis"  # Ben Nevis
+
+[edit.moves]
+whs00120 = 1  # Snake Shot
+whd00060 = 39  # Spider Web
+whs00330 = 48  # Tarzan Kick
+who00180 = 56  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0xC163FC6B  # DF/FW · wind
+id = "c01001560"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 176, technique = 165, pressure = 282, physical = 261, intelligence = 281, agility = 219, freedom = 234 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cume sagrado[C]\\nPoder de [CR]Chute Teleportado[C
 description.ja = "[CPASSIVE01]聖なる頂[C]\\nチーム全員の[CR]神隠し[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]神圣山巅[C]\\n全队[CR]神隐[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]神聖山巔[C]\\n全隊[CR]神隱無蹤[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001560"
+head = "_face/01_IE1/c01001560/c01001560.g4tx"
+hair = "#C1706C"
+face = "#E9AF6F"
+iris = "#565A21"
+skin = "#EEAC6A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037640"  # Candy Reviva
-moves = [
-  { move = 0x4D1E465C, level = 12 },                        # Fake Bomber
-  { move = 0x514A6198, level = 13 },                        # Asteroid Belt
-  { move = 0xC7A9BB3A, level = 22 },                        # Whirlwind Cut
-  { move = 0xDCF43422, level = 47 },                        # Aurora Dribble
-]
+id = "candy_reviva"  # Candy Reviva
+
+[edit.moves]
+whd00330 = 12  # Fake Bomber
+whd00420 = 13  # Asteroid Belt
+who00180 = 22  # Whirlwind Cut
+who00290 = 47  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x04471495  # DF/MF · forest
+id = "c03037640"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 197, technique = 190, pressure = 239, physical = 207, intelligence = 267, agility = 203, freedom = 317 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Eco do gol da floresta[C]\\nQuando a sua equipa ma
 description.ja = "[CPASSIVE01]森のゴールの余韻[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林之进球回响[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林之進球迴響[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037640"
+head = "_face/03_IE3/c03037640/c03037640.g4tx"
+hair = "#9B4847"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

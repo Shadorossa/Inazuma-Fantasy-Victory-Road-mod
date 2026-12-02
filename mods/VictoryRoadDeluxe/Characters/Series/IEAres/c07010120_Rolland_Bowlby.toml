@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07010120"  # Rolland Bowlby
-moves = [
-  { move = 0x31CB59B2, level = 13 },                        # God Hand
-  { move = 0xC636A810, level = 20 },                        # Combustion Catch
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0xBE0E4AD0, level = 38 },                        # Fireball Knuckle
-]
+id = "rolland_bowlby"  # Rolland Bowlby
+
+[edit.moves]
+whk01710 = 13  # God Hand
+whk00760 = 20  # Combustion Catch
+whk00210 = 30  # Blazing Knuckle
+whk00030 = 38  # Fireball Knuckle
 
 [[edit.cards]]
-id = 0x440AEA5C  # GK/FW · fire
+id = "c07010120"  # GK/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Punho do veterano[C]\\nPor cada colega da saga IE1
 description.ja = "[CPASSIVE01]ベテランの拳[C]\\nピッチ上のIE1シリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]老将之拳[C]\\n场上每有1名IE1系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]老將之拳[C]\\n場上每有1名IE1系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010120"
+head = "_face/07_ARES/c07010120/c07010120.g4tx"
+hair = "#E96800"
+face = "#FDC7A1"
+iris = "#8D5429"
+skin = "#FCC7A1"

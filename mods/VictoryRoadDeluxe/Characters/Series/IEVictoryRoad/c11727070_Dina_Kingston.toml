@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727070"  # Dina Kingston
-moves = [
-  { move = 0x011AAF4B, level = 12 },                        # Gyro Head
-  { move = 0x60F8D774, level = 20 },                        # Gravestone
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "dina_kingston"  # Dina Kingston
+
+[edit.moves]
+whs00550 = 12  # Gyro Head
+whd00600 = 20  # Gravestone
+whd00620 = 30  # Iron Wall
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x50B7335B  # DF/GK · mountain
+id = "c11727070"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guardião do Palco[C]\\nPor cada colega com uma su
 description.ja = "[CPASSIVE01]舞台の守護者[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]舞台守护者[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]舞台守護者[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727070"
+head = "_face/11_VICTORY/c11727070/c11727070.g4tx"
+hair = "#C9C49C"
+face = "#FECBB8"
+iris = "#CFA948"
+skin = "#FECBB8"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11908110"  # Master Li
+id = "master_li"  # Master Li
 birthday = { month = 7, day = 20 }
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x63BDA8A4, level = 30 },                        # Inazuma Drop
-  { move = 0x61FB16FD, level = 38 },                        # Divine Arrows
-  { move = 0xB4757AB8, level = 38 },                        # Divine Stamp
-]
+
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+whs00010 = 30  # Inazuma Drop
+whs00310 = 38  # Divine Arrows
+whd00190 = 38  # Divine Stamp
 
 [[edit.cards]]
-id = 0x1F86DCAC  # FW/MF · wind
+id = "c11908110"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 236, technique = 186, pressure = 174, physical = 151, intelligence = 171, agility = 182, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mentor do Inazuma[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]イナズマの師[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]闪电的导师[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]閃電的導師[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908110"
+head = "_face/11_VICTORY/c11908110/c11908110.g4tx"
+hair = "#454D50"
+face = "#FDB491"
+iris = "#000000"
+skin = "#E0C3A1"

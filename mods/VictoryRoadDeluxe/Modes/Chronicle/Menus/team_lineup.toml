@@ -8,12 +8,19 @@ name = "chronicle_deluxe_lineup_pitch"
 from = "vsroute02_06_enemy_formation_base"
 remove_block = ["CMenuAttachLocator"]
 
+# the lineup's cards: a card a screen shows on its own (VRFW's card_view surface), so a mod's card layout (BasicQOL's
+# small card) draws them too; without one, this copy of the rival card without touch box and attach rows
 [[VRFW.MenuObject]]
 name = "chronicle_deluxe_lineup_card"
 from = "team00_01_chara_card_for_vsroute"
-if_not_mod = "BasicQOL"
 keep_name = true
 remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+
+[[VRFW.MenuCardSurface]]
+name = "card_view"
+layers = ["chronicle_deluxe_lineup_card"]
+card = true
+menus = ["vs_route_town_command_select_menu"]
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
@@ -34,8 +41,7 @@ add_layer = { name = "chronicle_deluxe_lineup_mark", object = "cmn01_10_new_icon
 
 [[VRFW.MenuPatch]]
 menu = "vs_route_town_command_select_menu"
-resources = ["#/menu/200_icon/100_num/num_menu02.g4tx", { path = "ega1400a_1", kind = 1 }, { path = "ega1400a_2", kind = 1 },
-       { path = "ega1450a_1", kind = 1 }, { path = "ega1450a_3", kind = 1 }]
+resources = ["#/menu/200_icon/100_num/num_menu02.g4tx"]
 
 # Y on the battle list: the team dock
 [[VRFW.MenuPatch]]

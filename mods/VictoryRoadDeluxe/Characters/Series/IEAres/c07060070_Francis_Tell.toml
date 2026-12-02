@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07060070"  # Francis Tell
 birthday = { month = 2, day = 11 }
-moves = [
-  { move = 0x520F1E48, level = 20 },                        # Psycho Shot
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-  { move = 0x1755397B, level = 38 },                        # Dark Energy Star
-]
+
+[edit.moves]
+whs00230 = 20  # Psycho Shot
+who00130 = 30  # Attack Scan
+whd00090 = 38  # Shadow Stitch
+whs01690 = 38  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x8A9FA83E  # MF/FW · forest
+id = "c07060070"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Pontaria de equipa[C]\\nRemate [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]チームの一撃[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]团队重击[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]團隊重擊[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060070"
+head = "_face/07_ARES/c07060070/c07060070.g4tx"
+hair = "#614F67"
+face = "#FEDAB8"
+iris = "#5D8486"
+skin = "#FEDAB8"

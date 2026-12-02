@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727050"  # Valentine Lovejoy
-moves = [
-  { move = 0xABA58912, level = 13 },                        # Ignited Steal
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0xA1BE38E6, level = 30 },                        # La Flamme
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "valentine_lovejoy"  # Valentine Lovejoy
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+who01000 = 20  # Plasma Cut
+whd01050 = 30  # La Flamme
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x628151D9  # MF/DF · fire
+id = "c11727050"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rosa Ardente[C]\\nPor cada colega de Fogo em campo
 description.ja = "[CPASSIVE01]燃える薔薇[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]燃烧的玫瑰[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]燃燒的玫瑰[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727050"
+head = "_face/11_VICTORY/c11727050/c11727050.g4tx"
+hair = "#CF5155"
+face = "#FEDACA"
+iris = "#DD8474"
+skin = "#FFDACA"

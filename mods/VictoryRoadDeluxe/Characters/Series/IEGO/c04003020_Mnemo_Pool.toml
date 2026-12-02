@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003020"  # Mnemo Pool
-moves = [
-  { move = 0xB0F8060A, level = 1 },                         # Ozone Flayer
-  { move = 0x650FA58E, level = 23 },                        # Spin Out
-  { move = 0xDA3FF6C9, level = 26 },                        # Criss-Cross
-  { move = 0x1C4D4906, level = 59 },                        # Whirlpool
-]
+id = "mnemo_pool"  # Mnemo Pool
+
+[edit.moves]
+whd00790 = 1  # Ozone Flayer
+who00940 = 23  # Spin Out
+who00790 = 26  # Criss-Cross
+whd00750 = 59  # Whirlpool
 
 [[edit.cards]]
-id = 0x5BF51CA8  # DF/MF · wind
+id = "c04003020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 123, control = 198, technique = 144, pressure = 257, physical = 262, intelligence = 293, agility = 200, freedom = 271 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Memória olímpica[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]オリンポスの記憶[C]\\nDFの[CPASSIVE01]聖堂山中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]奥林匹斯的记忆[C]\\n所有后卫的[CPASSIVE01]圣堂山[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]奧林匹斯的記憶[C]\\n所有後衛的[CPASSIVE01]聖堂山[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003020"
+head = "_face/04_GO1/c04003020/c04003020.g4tx"
+hair = "#CDCB52"
+face = "#F1B67C"
+iris = "#287A74"
+skin = "#F1B67A"

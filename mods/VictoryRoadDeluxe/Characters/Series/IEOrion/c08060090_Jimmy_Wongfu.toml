@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060090"  # Jimmy Wongfu
+id = "jimmy_wongfu"  # Jimmy Wongfu
 birthday = { month = 11, day = 30 }
 
 [[edit.cards]]
-id = 0xE254F559  # MF/DF · wind
-moves = [
-    { move = 0x0E394D56, level = 13 },                      # Avenging Eagle
-    { move = 0x17227C17, level = 20 },                      # Crack Shot
-    { move = 0x259F08C6, level = 30 },                      # Whirlwind Twister
-    { move = 0xAEEA9F97, level = 38 },                      # Sigma Zone
-  ]
+id = "c08060090"  # MF/DF · wind
 growth = "normal"
 stats = { kick = 305, control = 244, technique = 257, pressure = 189, physical = 169, intelligence = 235, agility = 174, freedom = 251 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x75247A4F  # special card, list of card 0xE254F559
-moves = [
-    { move = 0x0E394D56, level = 13 },                      # Avenging Eagle
-    { move = 0x17227C17, level = 20 },                      # Crack Shot
-    { move = 0x259F08C6, level = 30 },                      # Whirlwind Twister
-    { move = 0xAEEA9F97, level = 38 },                      # Sigma Zone
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs03340 = 13  # Avenging Eagle
+whs03350 = 20  # Crack Shot
+who00030 = 30  # Whirlwind Twister
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0xDB4CEBDE  # special card, list of card 0xE254F559
-moves = [
-    { move = 0x0E394D56, level = 13 },                      # Avenging Eagle
-    { move = 0x17227C17, level = 20 },                      # Crack Shot
-    { move = 0x259F08C6, level = 30 },                      # Whirlwind Twister
-    { move = 0xAEEA9F97, level = 38 },                      # Sigma Zone
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08060090@hero6"  # special card, list of card 0xE254F559
+
+[edit.cards.moves]
+whs03340 = 13  # Avenging Eagle
+whs03350 = 20  # Crack Shot
+who00030 = 30  # Whirlwind Twister
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x6EC011E4  # special card, list of card 0xE254F559
-moves = [
-    { move = 0x0E394D56, level = 13 },                      # Avenging Eagle
-    { move = 0x17227C17, level = 20 },                      # Crack Shot
-    { move = 0x259F08C6, level = 30 },                      # Whirlwind Twister
-    { move = 0xAEEA9F97, level = 38 },                      # Sigma Zone
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08060090@hero7"  # special card, list of card 0xE254F559
+
+[edit.cards.moves]
+whs03340 = 13  # Avenging Eagle
+whs03350 = 20  # Crack Shot
+who00030 = 30  # Whirlwind Twister
+whd00380 = 38  # Sigma Zone
+
+[[edit.cards]]
+id = "c08060090@fabled"  # special card, list of card 0xE254F559
+
+[edit.cards.moves]
+whs03340 = 13  # Avenging Eagle
+whs03350 = 20  # Crack Shot
+who00030 = 30  # Whirlwind Twister
+whd00380 = 38  # Sigma Zone
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -114,3 +99,15 @@ description.pt = "[CPASSIVE01]Águia vingadora[C]\\nSe estiver a perder:\\npoder
 description.ja = "[CPASSIVE01]復讐の鷲[C]\\nビハインド中：[CR]天空隼弾[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]复仇之鹰[C]\\n落后时：[CR]天空隼弹[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]復仇之鷹[C]\\n落後時：[CR]天空隼彈[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060090"
+head = "_face/08_ORION/c08060090/c08060090.g4tx"
+hair = "#4B766D"
+face = "#FDC7A1"
+iris = "#6694AC"
+skin = "#FCC7A1"

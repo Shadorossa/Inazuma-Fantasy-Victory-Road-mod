@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000940"  # Isaac Binks
-moves = [
-  { move = 0x2E7B2B84, level = 1 },                         # Thief's Eye
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-  { move = 0x0F4DC9B3, level = 35 },                        # Logicstical Sync
-]
+id = "isaac_binks"  # Isaac Binks
+
+[edit.moves]
+whd00770 = 1  # Thief's Eye
+whd00130 = 1  # Spinning Cut
+whd00780 = 35  # Cyclone Sprint
+whd01390 = 35  # Logicstical Sync
 
 [[edit.cards]]
-id = 0x10CB2F4F  # DF/MF · forest
+id = "c04000940"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 203, technique = 167, pressure = 189, physical = 279, intelligence = 220, agility = 166, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000940"
+head = "_face/04_GO1/c04000940/c04000940.g4tx"
+hair = "#F6F3EE"
+face = "#F2B77C"
+iris = "#714526"
+skin = "#F1B67A"

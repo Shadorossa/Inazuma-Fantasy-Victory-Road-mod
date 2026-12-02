@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220090"  # Arden Drax
-moves = [
-  { move = 0xB8A509A7, level = 13 },                        # Asterocks
-  { move = 0x0D0B77EA, level = 20 },                        # Floral Fiesta
-  { move = 0xD262F964, level = 30 },                        # Format Disk
-  { move = 0xC41097D5, level = 38 },                        # Acrobotics
-]
+
+[edit.moves]
+whd01040 = 13  # Asterocks
+whd01090 = 20  # Floral Fiesta
+who01040 = 30  # Format Disk
+whd01110 = 38  # Acrobotics
 
 [[edit.cards]]
-id = 0x032EB7DF  # DF/FW · mountain
+id = "c11220090"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 185, technique = 182, pressure = 232, physical = 282, intelligence = 265, agility = 208, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força Bruta Calculada[C]\\nPor cada colega «Fera
 description.ja = "[CPASSIVE01]計算された剛力[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]精算的蛮力[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]精算的蠻力[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220090"
+head = "_face/11_VICTORY/c11220090/c11220090.g4tx"
+hair = "#6A6C60"
+face = "#FAC49E"
+iris = "#000000"
+skin = "#FAC49E"

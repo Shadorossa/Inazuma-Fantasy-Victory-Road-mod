@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004980"  # Alf Groundsman
-moves = [
-  { move = 0x3C843987, level = 18 },                        # Flurry Dash
-  { move = 0x4D1E465C, level = 26 },                        # Fake Bomber
-  { move = 0x6B1CF436, level = 30 },                        # Bewildered
-  { move = 0x09BBF3D9, level = 40 },                        # Dark Whirlwind
-]
+id = "alf_groundsman"  # Alf Groundsman
+
+[edit.moves]
+who00020 = 18  # Flurry Dash
+whd00330 = 26  # Fake Bomber
+who00140 = 30  # Bewildered
+who00400 = 40  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0x6124D8B3  # DF/MF · mountain
+id = "c01004980"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arranque contundente[C]\\nNo início de cada parte
 description.ja = "[CPASSIVE01]強烈な発進[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]猛烈起步[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]猛烈起步[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004980"
+head = "_face/01_IE1/c01004980/c01004980.g4tx"
+hair = "#898B42"
+face = "#E7B06F"
+iris = "#639188"
+skin = "#E7B06F"

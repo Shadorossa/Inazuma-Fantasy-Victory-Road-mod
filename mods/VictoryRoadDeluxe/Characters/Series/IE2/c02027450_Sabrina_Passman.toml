@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027450"  # Sabrina Passman
-moves = [
-  { move = 0x73C5AF40, level = 1 },                         # Dash Accelerator
-  { move = 0x316A7390, level = 17 },                        # Land Dragon
-  { move = 0x427719AC, level = 49 },                        # Gale Dash
-  { move = 0xC3D894B7, level = 58 },                        # The Dawn
-]
+id = "sabrina_passman"  # Sabrina Passman
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whs00670 = 17  # Land Dragon
+who00270 = 49  # Gale Dash
+whs01100 = 58  # The Dawn
 
 [[edit.cards]]
-id = 0x85CFD3BE  # FW/MF · mountain
+id = "c02027450"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Investida do cume[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]頂の猛攻[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]山顶猛攻[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]山頂猛攻[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027450"
+head = "_face/02_IE2/c02027450/c02027450.g4tx"
+hair = "#62AE8A"
+face = "#EDB991"
+iris = "#544969"
+skin = "#EDB991"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031930"  # Ulisses Nogueira
-moves = [
-  { move = 0x1A868BED, level = 1 },                         # Clone Defence
-  { move = 0x01DB04F5, level = 1 },                         # Defence Scan
-  { move = 0x485150D9, level = 30 },                        # Body Shield
-  { move = 0x74B5C85D, level = 52 },                        # Security Shot
-]
+id = "ulisses_nogueira"  # Ulisses Nogueira
+
+[edit.moves]
+whd00250 = 1  # Clone Defence
+whd00140 = 1  # Defence Scan
+whd00430 = 30  # Body Shield
+whs00800 = 52  # Security Shot
 
 [[edit.cards]]
-id = 0x65319AB3  # DF/FW · fire
+id = "c03031930"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 196, technique = 196, pressure = 269, physical = 220, intelligence = 298, agility = 221, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Volta de Ulisses[C]\\nRecuperação de fôlego [CP
 description.ja = "[CPASSIVE01]オデュッセウスの帰還[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]奥德修斯归来[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]奧德修斯歸來[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031930"
+head = "_face/03_IE3/c03031930/c03031930.g4tx"
+hair = "#786C67"
+face = "#ECB990"
+iris = "#6C5224"
+skin = "#ECB990"

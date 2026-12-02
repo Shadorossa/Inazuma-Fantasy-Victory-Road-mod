@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027140"  # Jeku Hydia
-moves = [
-  { move = 0x05567847, level = 2 },                         # Runaway Train
-  { move = 0x585098FC, level = 25 },                        # Slice and Dice
-  { move = 0x457EB170, level = 44 },                        # Pyrokinetic
-  { move = 0x8A936B25, level = 59 },                        # Goopy Gloopy Goo
-]
+id = "jeku_hydia"  # Jeku Hydia
+
+[edit.moves]
+whd00740 = 2  # Runaway Train
+whd00820 = 25  # Slice and Dice
+who00670 = 44  # Pyrokinetic
+whd01060 = 59  # Goopy Gloopy Goo
 
 [[edit.cards]]
-id = 0x5FB81E9A  # DF/MF · forest
+id = "c05027140"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ambiente hostil[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]敵地の空気[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]敌意氛围[C]\\n场上每有1名「铁壁」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]敵意氛圍[C]\\n場上每有1名「鐵壁」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027140"
+head = "_face/05_GO2/c05027140/c05027140.g4tx"
+hair = "#1E4566"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

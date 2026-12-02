@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250020"  # Hurricane Zeta
 moves = [
-  { move = 0x7EEA4EE9, level = 1 },                         # Blade Attack
-  { move = 0xA4B51923, level = 13 },                        # The Typhoon
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0xB6852A33, level = 30 },                        # «I Am the Almighty»
+  { move = "whd00210", level = 1 },                         # Blade Attack
+  { move = "whs00990", level = 13 },                        # The Typhoon
+  { move = "who00220", level = 20 },                        # Dash Storm
+  { move = "whs02340", level = 30 },                        # «I Am the Almighty»
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 43 },                        # wks00720
+  { move = "wks00720", level = 43 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x52FAB204  # FW/GK · wind
+id = "c11250020"  # FW/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 366, control = 185, technique = 227, pressure = 251, physical = 230, intelligence = 213, agility = 151, freedom = 305 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Dono da Tempestade[C]\\nPor cada jogador «Divino�
 description.ja = "[CPASSIVE01]嵐の支配者[C]\\nピッチ上の「神」の選手1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风暴之主[C]\\n场上每有1名「神圣」的球员：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]風暴之主[C]\\n場上每有1名「神聖」的球員：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250020"
+head = "_face/11_VICTORY/c11250020/c11250020.g4tx"
+hair = "#4AB5BD"
+face = "#183964"
+iris = ""
+skin = "#C77354"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028390"  # Lisle Plotter
-moves = [
-  { move = 0x332CCDC9, level = 13 },                        # Heel Kick
-  { move = 0x025FD09B, level = 13 },                        # Volcano Cut
-  { move = 0x4AD6453E, level = 24 },                        # Back Tornado
-  { move = 0xA5777314, level = 46 },                        # Assault Shot
-]
+id = "lisle_plotter"  # Lisle Plotter
+
+[edit.moves]
+whs00570 = 13  # Heel Kick
+whd00340 = 13  # Volcano Cut
+whs00320 = 24  # Back Tornado
+whs00890 = 46  # Assault Shot
 
 [[edit.cards]]
-id = 0x74569A61  # FW/DF · wind
+id = "c02028390"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso em bloco[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]一丸の勢い[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的冲劲[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的衝勁[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028390"
+head = "_face/02_IE2/c02028390/c02028390.g4tx"
+hair = "#306977"
+face = "#FABC71"
+iris = "#A29017"
+skin = "#FABC71"

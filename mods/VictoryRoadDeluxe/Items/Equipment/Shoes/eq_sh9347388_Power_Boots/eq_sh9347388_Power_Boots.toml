@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # B200156E パワフルシューズ, GO/Chrono Stone/Galaxy
+id = "power_boots"
+base = "eq_sh111101"
+category = "shoes"
+icon_key = "eq_sh9347388"
+icon_png = "eq_sh9347388_Power_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas potentes"
+name.en = "Power boots"
+name.fr = "Crampons de puissance"
+name.de = "Kraftschuhe"
+name.it = "Scarpini potenti"
+name.pt = "Chuteiras Poderosas"
+name.ja = "パワフルシューズ"
+name.zh_hans = "强力球鞋"
+name.zh_hant = "強力球鞋"
+description.es = "Estas botas te proporcionarán una fuerza\ninigualable en el campo."
+description.en = "These heavy boots were made for\nfearless tackles."
+description.fr = "Des crampons extrêmement solides,\nparfaits pour tacler en toute sécurité."
+description.de = "Schweres Gerät, das jedem Verteidiger\ndie Knie schlottern lässt."
+description.it = "Scarpini da calcio estremamente\nresistenti, ideali per duri contrasti."
+description.pt = "Estas chuteiras pesadas foram feitas\npara desarmes sem medo."
+description.ja = "恐れ知らずのタックルのために\n作られた重めのシューズ。"
+description.zh_hans = "为无畏的铲球\n而设计的厚重球鞋。"
+description.zh_hant = "為無畏的鏟球\n而設計的厚重球鞋。"
+[add.scale_stats]
+kick = 1.0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.power_boots"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000007", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.power_boots"
+price = 4
+currency = "tk_bb000001"

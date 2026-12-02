@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100040"  # Froclan Junn
-moves = [
-  { move = 0xB3BD79DA, level = 13 },                        # Patriot Shot
-  { move = 0xC324C788, level = 20 },                        # Blast Mine
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0xB27F13ED, level = 38 },                        # Death Zone
-]
+id = "froclan_junn"  # Froclan Junn
+
+[edit.moves]
+whs00180 = 13  # Patriot Shot
+who00780 = 20  # Blast Mine
+whd00730 = 30  # Hunter's Net
+whs00080 = 38  # Death Zone
 
 [[edit.cards]]
-id = 0x4AD4E85C  # MF/FW · forest
+id = "c11100040"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 244, technique = 248, pressure = 194, physical = 201, intelligence = 225, agility = 178, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pólvora para Começar Forte[C]\\nNo início de ca
 description.ja = "[CPASSIVE01]好スタートの火薬[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]强势开局的火药[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]強勢開局的火藥[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100040"
+head = "_face/11_VICTORY/c11100040/c11100040.g4tx"
+hair = "#404040"
+face = "#FEB990"
+iris = "#42FE38"
+skin = "#FEB990"

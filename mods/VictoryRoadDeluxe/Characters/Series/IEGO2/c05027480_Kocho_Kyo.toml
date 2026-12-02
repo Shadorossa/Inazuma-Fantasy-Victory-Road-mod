@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027480"  # Kocho Kyo
-moves = [
-  { move = 0x9B916289, level = 6 },                         # Jurassic Jaws
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0xD0A1DBC3, level = 40 },                        # Bungee Ball Burst
-  { move = 0xBA221C40, level = 43 },                        # Dragon's Tail
-]
+id = "kocho_kyo"  # Kocho Kyo
+
+[edit.moves]
+whs01960 = 6  # Jurassic Jaws
+who00870 = 20  # Acrobatic Keep
+who00990 = 40  # Bungee Ball Burst
+whs01750 = 43  # Dragon's Tail
 
 [[edit.cards]]
-id = 0xF5C6937D  # FW/MF · mountain
+id = "c05027480"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 378, control = 221, technique = 170, pressure = 130, physical = 203, intelligence = 130, agility = 155, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Empurrão para a frente II[C]\\nNo meio-campo adve
 description.ja = "[CPASSIVE01]前への後押し II[C]\\n敵陣：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]向前推进 II[C]\\n在对方半场：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]向前推進 II[C]\\n在對方半場：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027480"
+head = "_face/05_GO2/c05027480/c05027480.g4tx"
+hair = "#3B6865"
+face = "#C77454"
+iris = "#754048"
+skin = "#C77354"

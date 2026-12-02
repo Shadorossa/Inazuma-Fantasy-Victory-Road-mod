@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002050"  # Sothern Newman
-moves = [
-  { move = 0x73C5AF40, level = 13 },                        # Dash Accelerator
-  { move = 0x7D6E9A87, level = 23 },                        # The Wall
-  { move = 0x166B0073, level = 34 },                        # Super Armadillo
-  { move = 0x28B0E96F, level = 37 },                        # Heavy Mettle
-]
+id = "sothern_newman"  # Sothern Newman
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00010 = 23  # The Wall
+who00110 = 34  # Super Armadillo
+whd00270 = 37  # Heavy Mettle
 
 [[edit.cards]]
-id = 0xFE30C2AD  # DF/MF · mountain
+id = "c01002050"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Muro em miniatura[C]\\nPoder de [CR]O Muro[C] [CPA
 description.ja = "[CPASSIVE01]ミニチュアの壁[C]\\nチーム全員の[CR]ザ・ウォール[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]迷你之墙[C]\\n全队[CR]大岩壁[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]迷你之牆[C]\\n全隊[CR]大岩壁[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002050"
+head = "_face/01_IE1/c01002050/c01002050.g4tx"
+hair = "#82675C"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

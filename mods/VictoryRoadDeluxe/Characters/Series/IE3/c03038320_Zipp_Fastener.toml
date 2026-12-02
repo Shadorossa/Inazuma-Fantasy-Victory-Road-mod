@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038320"  # Zipp Fastener
-moves = [
-  { move = 0x322F0C40, level = 19 },                        # Spider Web
-  { move = 0xC19E2AEE, level = 30 },                        # Pegasus Shot
-  { move = 0x07D16DA0, level = 56 },                        # Inazuma-1
-  { move = 0x132416F6, level = 65 },                        # Dog Run
-]
+id = "zipp_fastener"  # Zipp Fastener
+
+[edit.moves]
+whd00060 = 19  # Spider Web
+whs01200 = 30  # Pegasus Shot
+whs00050 = 56  # Inazuma-1
+who00610 = 65  # Dog Run
 
 [[edit.cards]]
-id = 0x0CB561AE  # FW/MF · forest
+id = "c03038320"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Investida da floresta[C]\\nPor cada colega de Flor
 description.ja = "[CPASSIVE01]森の突進[C]\\nピッチ上の林属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林之冲撞[C]\\n场上每有1名林属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林之衝撞[C]\\n場上每有1名林屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038320"
+head = "_face/03_IE3/c03038320/c03038320.g4tx"
+hair = "#58A918"
+face = "#FFE1B1"
+iris = "#633113"
+skin = "#FFE1B1"

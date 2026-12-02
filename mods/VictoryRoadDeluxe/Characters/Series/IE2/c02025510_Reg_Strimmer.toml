@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025510"  # Reg Strimmer
-moves = [
-  { move = 0x55C71D2A, level = 19 },                        # About Face
-  { move = 0x2AF65736, level = 20 },                        # Bamboo Pattern
-  { move = 0x6B1CF436, level = 26 },                        # Bewildered
-  { move = 0x60F8D774, level = 26 },                        # Gravestone
-]
+id = "reg_strimmer"  # Reg Strimmer
+
+[edit.moves]
+whd00220 = 19  # About Face
+whd00170 = 20  # Bamboo Pattern
+who00140 = 26  # Bewildered
+whd00600 = 26  # Gravestone
 
 [[edit.cards]]
-id = 0x4A68B406  # DF/GK · mountain
+id = "c02025510"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Trincheira de pedreira[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]石切り場の塹壕[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]采石场战壕[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]採石場戰壕[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025510"
+head = "_face/02_IE2/c02025510/c02025510.g4tx"
+hair = "#676E5C"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

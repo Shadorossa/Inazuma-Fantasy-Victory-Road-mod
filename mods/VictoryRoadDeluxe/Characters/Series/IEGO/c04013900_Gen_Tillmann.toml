@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013900"  # Gen Tillmann
-moves = [
-  { move = 0x17110E3B, level = 22 },                        # Jumbo Sandwich
-  { move = 0x05567847, level = 27 },                        # Runaway Train
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "gen_tillmann"  # Gen Tillmann
+
+[edit.moves]
+whd00850 = 22  # Jumbo Sandwich
+whd00740 = 27  # Runaway Train
+whd00900 = 30  # Mystic Mist
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x5B726C15  # DF/GK · forest
+id = "c04013900"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013900"
+head = "_face/04_GO1/c04013900/c04013900.g4tx"
+hair = "#9C585D"
+face = "#AC8864"
+iris = "#843825"
+skin = "#AC8864"

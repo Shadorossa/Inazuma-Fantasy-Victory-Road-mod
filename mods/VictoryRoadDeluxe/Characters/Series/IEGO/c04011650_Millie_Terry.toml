@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011650"  # Millie Terry
-moves = [
-  { move = 0x6B1CF436, level = 21 },                        # Bewildered
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x518BCA26, level = 60 },                        # Fire Tornado
-  { move = 0x9B916289, level = 60 },                        # Jurassic Jaws
-]
+id = "millie_terry"  # Millie Terry
+
+[edit.moves]
+who00140 = 21  # Bewildered
+who00730 = 26  # Hey Presto
+whs00030 = 60  # Fire Tornado
+whs01960 = 60  # Jurassic Jaws
 
 [[edit.cards]]
-id = 0x875017E6  # FW/MF · mountain
+id = "c04011650"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 238, technique = 201, pressure = 169, physical = 217, intelligence = 182, agility = 216, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Névoa de Montanha[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]山の霧[C]\\n山属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之雾[C]\\n所有山属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之霧[C]\\n所有山屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011650"
+head = "_face/04_GO1/c04011650/c04011650.g4tx"
+hair = "#474643"
+face = "#F7E5CB"
+iris = "#D1810D"
+skin = "#F7E5CB"

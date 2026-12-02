@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736020"  # Salpida Longwheel
-moves = [
-  { move = 0x53CD747F, level = 13 },                        # Tarzan Kick
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "salpida_longwheel"  # Salpida Longwheel
+
+[edit.moves]
+whs00330 = 13  # Tarzan Kick
+who00280 = 20  # Three-Legged Rush
+who00870 = 30  # Acrobatic Keep
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xA81C89CB  # MF/FW · mountain
+id = "c11736020"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré de Tarzan[C]\\nQuando um colega de Montanha 
 description.ja = "[CPASSIVE01]ターザンの潮[C]\\n山属性の味方の[CPASSIVE01]ドリブル[C]技の成功時：アジリティ[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]泰山之潮[C]\\n山属性的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]泰山之潮[C]\\n山屬性的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736020"
+head = "_face/11_VICTORY/c11736020/c11736020.g4tx"
+hair = "#BFD2BC"
+face = "#FEE0D6"
+iris = "#848E89"
+skin = "#FDE0D6"

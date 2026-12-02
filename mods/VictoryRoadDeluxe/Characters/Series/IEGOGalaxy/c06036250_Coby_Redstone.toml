@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036250"  # Coby Redstone
-moves = [
-  { move = 0xA2FB4736, level = 1 },                         # Flying Fish
-  { move = 0xE8F5C774, level = 18 },                        # Megalodon
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-  { move = 0x0DCADC54, level = 45 },                        # Emperor Penguin 7
-]
+id = "coby_redstone"  # Coby Redstone
+
+[edit.moves]
+whs01640 = 1  # Flying Fish
+whs01130 = 18  # Megalodon
+whd01310 = 38  # Waterfall
+whs01480 = 45  # Emperor Penguin 7
 
 [[edit.cards]]
-id = 0xF0D1C5CA  # FW/MF · wind
+id = "c06036250"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 279, technique = 170, pressure = 155, physical = 216, intelligence = 188, agility = 203, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Nunca desistir[C]\\nSe estiver a perder:\\nagilida
 description.ja = "[CPASSIVE01]決して諦めない[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]永不言弃[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]永不言棄[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036250"
+head = "_face/06_GO3/c06036250/c06036250.g4tx"
+hair = "#457BA1"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9956B"

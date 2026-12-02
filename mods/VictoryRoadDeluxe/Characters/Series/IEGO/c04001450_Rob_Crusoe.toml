@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001450"  # Rob Crusoe
-moves = [
-  { move = 0x6A66FA7E, level = 1 },                         # Killer Whale
-  { move = 0x1C4D4906, level = 13 },                        # Whirlpool
-  { move = 0x20D01E43, level = 30 },                        # Hey Presto
-  { move = 0x44BCDB47, level = 56 },                        # Pyroclastic
-]
+id = "rob_crusoe"  # Rob Crusoe
+
+[edit.moves]
+whd00800 = 1  # Killer Whale
+whd00750 = 13  # Whirlpool
+who00730 = 30  # Hey Presto
+who00770 = 56  # Pyroclastic
 
 [[edit.cards]]
-id = 0xB9B4EA38  # DF/MF · wind
+id = "c04001450"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 219, technique = 228, pressure = 150, physical = 209, intelligence = 207, agility = 157, freedom = 381 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ilha deserta[C]\\nPor cada aliado de [CPASSIVE01]I
 description.ja = "[CPASSIVE01]無人島[C]\\nピッチ上の[CPASSIVE01]海王学園[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无人岛[C]\\n场上每有1名[CPASSIVE01]海王[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]無人島[C]\\n場上每有1名[CPASSIVE01]海王[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001450"
+head = "_face/04_GO1/c04001450/c04001450.g4tx"
+hair = "#576300"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

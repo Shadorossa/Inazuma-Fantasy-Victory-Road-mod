@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008950"  # Biron Pendexter
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0x427719AC, level = 33 },                        # Gale Dash
-  { move = 0x6633159F, level = 40 },                        # Gravitation
-]
+id = "biron_pendexter"  # Biron Pendexter
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+who00300 = 20  # Double Touch
+who00270 = 33  # Gale Dash
+whd00300 = 40  # Gravitation
 
 [[edit.cards]]
-id = 0x9E5C1946  # MF/DF · forest
+id = "c01008950"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Unhada ágil[C]\\nCom a bola, no meio-campo advers
 description.ja = "[CPASSIVE01]敏捷な爪撃[C]\\nボール保持中、敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]敏捷爪击[C]\\n持球时、在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]敏捷爪擊[C]\\n持球時、在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008950"
+head = "_face/01_IE1/c01008950/c01008950.g4tx"
+hair = "#947D47"
+face = "#E8B170"
+iris = "#000000"
+skin = "#E8B170"

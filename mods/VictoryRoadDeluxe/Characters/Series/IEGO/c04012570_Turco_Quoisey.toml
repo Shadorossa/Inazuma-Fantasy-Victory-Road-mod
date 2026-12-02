@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012570"  # Turco Quoisey
-moves = [
-  { move = 0x016DEA27, level = 2 },                         # Accelerator Gears
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0x0CF4E55C, level = 19 },                        # Double Touch
-  { move = 0xD1E62D0A, level = 42 },                        # Mushroom Hop
-]
+id = "turco_quoisey"  # Turco Quoisey
+
+[edit.moves]
+whs02090 = 2  # Accelerator Gears
+whs01610 = 4  # Sonic Shot
+who00300 = 19  # Double Touch
+who01240 = 42  # Mushroom Hop
 
 [[edit.cards]]
-id = 0xA59564D3  # MF/FW · forest
+id = "c04012570"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012570"
+head = "_face/04_GO1/c04012570/c04012570.g4tx"
+hair = "#3DC0C2"
+face = "#F7E5CB"
+iris = "#383644"
+skin = "#F6E5CB"

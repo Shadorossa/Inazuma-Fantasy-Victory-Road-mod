@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011710"  # Rick Tangle
-moves = [
-  { move = 0xDBFD9CFE, level = 13 },                        # Big Ball Trick
-  { move = 0xCABBA212, level = 16 },                        # Menacing Glare
-  { move = 0x7F15DC5F, level = 35 },                        # Desert Drift
-  { move = 0x2296A01A, level = 46 },                        # Southern Cross
-]
+id = "rick_tangle"  # Rick Tangle
+
+[edit.moves]
+who00690 = 13  # Big Ball Trick
+who01150 = 16  # Menacing Glare
+who01180 = 35  # Desert Drift
+who00430 = 46  # Southern Cross
 
 [[edit.cards]]
-id = 0xE2FEB8D5  # MF/DF · forest
+id = "c04011710"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 250, technique = 212, pressure = 192, physical = 162, intelligence = 216, agility = 139, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011710"
+head = "_face/04_GO1/c04011710/c04011710.g4tx"
+hair = "#76A4B4"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

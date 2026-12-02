@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027530"  # Erhardt Knead
-moves = [
-  { move = 0x5643C944, level = 14 },                        # Killer Slide
-  { move = 0x695A4A6F, level = 18 },                        # Magic
-  { move = 0x01DB04F5, level = 27 },                        # Defence Scan
-  { move = 0x322F0C40, level = 36 },                        # Spider Web
-]
+id = "erhardt_knead"  # Erhardt Knead
+
+[edit.moves]
+whd00020 = 14  # Killer Slide
+who00240 = 18  # Magic
+whd00140 = 27  # Defence Scan
+whd00060 = 36  # Spider Web
 
 [[edit.cards]]
-id = 0xD2571E0F  # DF/MF · mountain
+id = "c02027530"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corte de falésia[C]\\nAo ganhar um bloqueio: tens
 description.ja = "[CPASSIVE01]断崖の切り込み[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]悬崖切入[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]懸崖切入[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027530"
+head = "_face/02_IE2/c02027530/c02027530.g4tx"
+hair = "#AFB3BD"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012910"  # Olympe Haymes
-moves = [
-  { move = 0x5B3151F0, level = 21 },                        # Nitro Slap
-  { move = 0xF5C2A0A5, level = 33 },                        # Capoeira Grab
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-  { move = 0xCD6AEF2D, level = 56 },                        # All-Star
-]
+id = "olympe_haymes"  # Olympe Haymes
+
+[edit.moves]
+whk00580 = 21  # Nitro Slap
+whk00640 = 33  # Capoeira Grab
+whk00790 = 38  # Crystal Barrier
+whk00860 = 56  # All-Star
 
 [[edit.cards]]
-id = 0xFAD53A31  # GK/MF · fire
+id = "c04012910"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 184, technique = 163, pressure = 223, physical = 273, intelligence = 193, agility = 251, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012910"
+head = "_face/04_GO1/c04012910/c04012910.g4tx"
+hair = "#C43935"
+face = "#F8C89A"
+iris = "#617573"
+skin = "#F8C89A"

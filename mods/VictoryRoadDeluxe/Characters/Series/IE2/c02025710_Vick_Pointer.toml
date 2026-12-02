@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025710"  # Vick Pointer
-moves = [
-  { move = 0x33ED6677, level = 12 },                        # Doppelganger
-  { move = 0x7B64F3D2, level = 26 },                        # Hawk Shot
-  { move = 0x7FE98F60, level = 30 },                        # Ganymede Ray
-  { move = 0x4CDC2C6B, level = 48 },                        # Shooting Star
-]
+id = "vick_pointer"  # Vick Pointer
+
+[edit.moves]
+whd00160 = 12  # Doppelganger
+whs00100 = 26  # Hawk Shot
+whs00700 = 30  # Ganymede Ray
+whd00230 = 48  # Shooting Star
 
 [[edit.cards]]
-id = 0x49EC6068  # FW/MF · wind
+id = "c02025710"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 252, technique = 201, pressure = 182, physical = 196, intelligence = 193, agility = 180, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Farol de ar fresco[C]\\nQuando um colega «Acrobat
 description.ja = "[CPASSIVE01]新鮮な風の灯台[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]清风灯塔[C]\\n「杂技型」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]清風燈塔[C]\\n「雜技型」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025710"
+head = "_face/02_IE2/c02025710/c02025710.g4tx"
+hair = "#779DA0"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

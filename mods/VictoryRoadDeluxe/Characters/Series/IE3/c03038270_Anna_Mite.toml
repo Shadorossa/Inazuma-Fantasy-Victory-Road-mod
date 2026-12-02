@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038270"  # Anna Mite
-moves = [
-  { move = 0x4031A7F5, level = 7 },                         # Mole Fake
-  { move = 0x1F0836D6, level = 19 },                        # Comet Shot
-  { move = 0x4F58F805, level = 39 },                        # Coil Turn
-  { move = 0xB13A6C3D, level = 56 },                        # Zigzag Flame
-]
+id = "anna_mite"  # Anna Mite
 VRFW.MoveGrades = [
   { Move = 0x4031A7F5, Grade = 1 },                         # Mole Fake
 ]
 
+[edit.moves]
+who00170 = 7  # Mole Fake
+whs00140 = 19  # Comet Shot
+whd00030 = 39  # Coil Turn
+whd00690 = 56  # Zigzag Flame
+
 [[edit.cards]]
-id = 0x7000FFDC  # DF/MF · wind
+id = "c03038270"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 205, technique = 208, pressure = 213, physical = 216, intelligence = 267, agility = 193, freedom = 230 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Truque da brisa[C]\\nQuando um colega «Velocista�
 description.ja = "[CPASSIVE01]微風の小細工[C]\\n「スピードスター」の味方がボール保持中：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]微风之诡计[C]\\n「速度型」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]微風之詭計[C]\\n「速度型」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038270"
+head = "_face/03_IE3/c03038270/c03038270.g4tx"
+hair = "#325A4F"
+face = "#FABC71"
+iris = "#B23D50"
+skin = "#FABC71"

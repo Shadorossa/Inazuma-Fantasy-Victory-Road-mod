@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030080"  # Willow Proude
+id = "willow_proude"  # Willow Proude
 birthday = { month = 1, day = 23 }
-moves = [
-  { move = 0xC6655BA0, level = 13 },                        # Celestial Saw
-  { move = 0x8331F63E, level = 20 },                        # Divine Dummy
-  { move = 0x6ADE9E01, level = 30 },                        # Illusory Ball
-  { move = 0x768AB9C5, level = 38 },                        # Frosticle
-]
+
+[edit.moves]
+whs02910 = 13  # Celestial Saw
+who01420 = 20  # Divine Dummy
+who00040 = 30  # Illusory Ball
+who00750 = 38  # Frosticle
 
 [[edit.cards]]
-id = 0xC5E73B81  # MF/FW · mountain
+id = "c07030080"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Serra celestial[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]天のノコギリ[C]\\nボール保持中：相手チーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]天界之锯[C]\\n持球时：对方全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]天界之鋸[C]\\n持球時：對方全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030080"
+head = "_face/07_ARES/c07030080/c07030080.g4tx"
+hair = "#E2E2E2"
+face = "#FFE4D3"
+iris = "#2E428B"
+skin = "#FBE3D5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020310"  # Gilles de Rais
-moves = [
-  { move = 0xC324C788, level = 2 },                         # Blast Mine
-  { move = 0x4A17EE80, level = 17 },                        # Hunter's Net
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-  { move = 0xDA3FF6C9, level = 39 },                        # Criss-Cross
-]
+id = "gilles_de_rais"  # Gilles de Rais
+
+[edit.moves]
+who00780 = 2  # Blast Mine
+whd00730 = 17  # Hunter's Net
+whd00970 = 30  # Fractal Repeller
+who00790 = 39  # Criss-Cross
 
 [[edit.cards]]
-id = 0xBC9C0608  # MF/DF · mountain
+id = "c05020310"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pacto do marechal sombrio[C]\\nPor cada colega «M
 description.ja = "[CPASSIVE01]闇の元帥の契約[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]黑暗元帅之约[C]\\n场上每有1名「神秘」的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]黑暗元帥之約[C]\\n場上每有1名「神秘」的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020310"
+head = "_face/05_GO2/c05020310/c05020310.g4tx"
+hair = "#434049"
+face = "#DBC6A9"
+iris = "#AE5043"
+skin = "#DBC6A9"

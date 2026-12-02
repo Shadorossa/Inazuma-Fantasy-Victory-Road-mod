@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11030130"  # Hugh Pronghorn
-moves = [
-  { move = 0x60397CCA, level = 13 },                        # Cross Drive
-  { move = 0xA0BDF96F, level = 30 },                        # Ballista Barrage
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
-]
+id = "hugh_pronghorn"  # Hugh Pronghorn
+
+[edit.moves]
+whs00210 = 13  # Cross Drive
+whs01540 = 30  # Ballista Barrage
+whd00640 = 30  # Vac Attack
+who00040 = 38  # Illusory Ball
 
 [[edit.cards]]
-id = 0x88ABBDD9  # FW/DF · wind
+id = "c11030130"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Besta do norte[C]\\nNo meio-campo adversário:\\np
 description.ja = "[CPASSIVE01]北のクロスボウ[C]\\n敵陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]北方弩[C]\\n在对方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]北方弩[C]\\n在對方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030130"
+head = "_face/11_VICTORY/c11030130/c11030130.g4tx"
+hair = "#6D998A"
+face = "#FFD9C9"
+iris = "#304767"
+skin = "#FFD9C9"

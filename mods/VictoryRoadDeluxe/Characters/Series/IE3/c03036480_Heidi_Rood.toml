@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036480"  # Heidi Rood
-moves = [
-  { move = 0xA37D1A41, level = 2 },                         # Hyper-Swiper
-  { move = 0x6B1CF436, level = 12 },                        # Bewildered
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x737DCB3F, level = 38 },                        # Pancake Defence
-]
+id = "heidi_rood"  # Heidi Rood
+
+[edit.moves]
+whd00980 = 2  # Hyper-Swiper
+who00140 = 12  # Bewildered
+whd00400 = 30  # No Escape
+whd00810 = 38  # Pancake Defence
 
 [[edit.cards]]
-id = 0x13CAE892  # DF/MF · mountain
+id = "c03036480"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 190, technique = 182, pressure = 225, physical = 232, intelligence = 251, agility = 205, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sprint final da montanha[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]山の終盤の疾走[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]山之最后冲刺[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]山之最後衝刺[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036480"
+head = "_face/03_IE3/c03036480/c03036480.g4tx"
+hair = "#AF3500"
+face = "#ECB98F"
+iris = "#64843D"
+skin = "#ECB98F"

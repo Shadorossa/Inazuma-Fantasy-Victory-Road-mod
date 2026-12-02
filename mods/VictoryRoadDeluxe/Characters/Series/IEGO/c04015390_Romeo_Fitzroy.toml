@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015390"  # Romeo Fitzroy
-moves = [
-  { move = 0x9B916289, level = 47 },                        # Jurassic Jaws
-  { move = 0x2B8C597E, level = 53 },                        # Fugue Wave
-  { move = 0xA2BF7076, level = 60 },                        # Side Swipe
-  { move = 0x05124F07, level = 66 },                        # Fission and Fusion
-]
+id = "romeo_fitzroy"  # Romeo Fitzroy
+
+[edit.moves]
+whs01960 = 47  # Jurassic Jaws
+who00830 = 53  # Fugue Wave
+whd00880 = 60  # Side Swipe
+whs01980 = 66  # Fission and Fusion
 
 [[edit.cards]]
-id = 0xA24C0D56  # MF/FW · mountain
+id = "c04015390"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 207, technique = 311, pressure = 208, physical = 207, intelligence = 212, agility = 201, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nInteligência [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015390"
+head = "_face/04_GO1/c04015390/c04015390.g4tx"
+hair = "#BFBC77"
+face = "#F0CFB0"
+iris = "#66327D"
+skin = "#F0CFB0"

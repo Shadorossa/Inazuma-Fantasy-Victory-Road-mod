@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026780"  # Toshiie Maeda
-moves = [
-  { move = 0xADD8A52B, level = 11 },                        # Matchlock Bullet
-  { move = 0xAF150D21, level = 23 },                        # Swallow Counter
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0xC4D13C6B, level = 55 },                        # Katana Kick
-]
+id = "toshiie_maeda"  # Toshiie Maeda
+
+[edit.moves]
+whs02050 = 11  # Matchlock Bullet
+who01010 = 23  # Swallow Counter
+whs01530 = 30  # Warhead
+whs01500 = 55  # Katana Kick
 
 [[edit.cards]]
-id = 0x4F3C4A41  # FW/MF · fire
+id = "c05026780"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 363, control = 285, technique = 289, pressure = 109, physical = 213, intelligence = 178, agility = 130, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arcabuz de Maeda[C]\\nQuando um colega «Canhoneir
 description.ja = "[CPASSIVE01]前田の鉄砲[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]前田之铳[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]前田之銃[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026780"
+head = "_face/05_GO2/c05026780/c05026780.g4tx"
+hair = "#61343B"
+face = "#F1B67C"
+iris = "#746F6C"
+skin = "#F1B67C"

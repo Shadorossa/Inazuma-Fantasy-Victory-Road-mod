@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001410"  # Albert Green
-moves = [
-  { move = 0x5C38F92C, level = 1 },                         # Mistral
-  { move = 0xBFCC20E7, level = 1 },                         # Wood Chopper
-  { move = 0xBD8A9EBE, level = 1 },                         # Infinite Wall
-  { move = 0x8AF3EAB9, level = 60 },                        # Hammer of Fury
-]
+id = "albert_green"  # Albert Green
+
+[edit.moves]
+whk00180 = 1  # Mistral
+whk00130 = 1  # Wood Chopper
+whk00230 = 1  # Infinite Wall
+whk00510 = 60  # Hammer of Fury
 
 [[edit.cards]]
-id = 0x8FE0009B  # GK/MF · fire
+id = "c01001410"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Muralha sem fim[C]\\nPoder de [CR]Muro Invencível
 description.ja = "[CPASSIVE01]果てしなき城壁[C]\\n[CR]無限の壁[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]无尽城墙[C]\\n[CR]无限之壁[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]無盡城牆[C]\\n[CR]無限之壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001410"
+head = "_face/01_IE1/c01001410/c01001410.g4tx"
+hair = "#516F7A"
+face = "#E3B270"
+iris = ""
+skin = "#EAAF6C"

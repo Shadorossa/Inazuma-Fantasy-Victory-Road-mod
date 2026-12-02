@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002280"  # Mildford Scott
-moves = [
-  { move = 0x01DB04F5, level = 19 },                        # Defence Scan
-  { move = 0x695A4A6F, level = 28 },                        # Magic
-  { move = 0xACAC21CE, level = 39 },                        # Fake Ball
-  { move = 0xC19E2AEE, level = 70 },                        # Pegasus Shot
-]
+id = "mildford_scott"  # Mildford Scott
+
+[edit.moves]
+whd00140 = 19  # Defence Scan
+who00240 = 28  # Magic
+whd00080 = 39  # Fake Ball
+whs01200 = 70  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x481A688E  # MF/DF · forest
+id = "c01002280"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 248, technique = 244, pressure = 194, physical = 184, intelligence = 220, agility = 193, freedom = 284 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Scanner da tempestade[C]\\nPor cada colega com [CR
 description.ja = "[CPASSIVE01]嵐のスキャナー[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风暴扫描[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n对方全队技术[CPASSIVE01]-2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風暴掃描[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n對方全隊技術[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002280"
+head = "_face/01_IE1/c01002280/c01002280.g4tx"
+hair = "#78390E"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

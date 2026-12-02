@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11807090"  # Lynn Tambelle
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x7207C577, level = 30 },                        # Boost Glider
-  { move = 0xACAC21CE, level = 38 },                        # Fake Ball
-]
+id = "lynn_tambelle"  # Lynn Tambelle
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00120 = 20  # Hurricane Arrows
+who00150 = 30  # Boost Glider
+whd00080 = 38  # Fake Ball
 
 [[edit.cards]]
-id = 0x45A2FF60  # DF/GK · forest
+id = "c11807090"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 184, technique = 189, pressure = 259, physical = 228, intelligence = 277, agility = 215, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Planeio defensivo[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]守備の滑空[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]防守滑翔[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]防守滑翔[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807090"
+head = "_face/11_VICTORY/c11807090/c11807090.g4tx"
+hair = "#E2D9CB"
+face = "#FFE4D5"
+iris = "#6D4A41"
+skin = "#FFE4D5"

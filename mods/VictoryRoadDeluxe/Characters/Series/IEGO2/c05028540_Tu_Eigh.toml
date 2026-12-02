@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028540"  # Tu Eigh
 moves = [
-  { move = 0xCB79C825, level = 12 },                        # In-Line Stampede
-  { move = 0x4A17EE80, level = 20 },                        # Hunter's Net
-  { move = 0x530CDFC1, level = 30 },                        # Mystifying Mist
-  { move = 0x14D1ED15, level = 44 },                        # Jumping Jack
+  { move = "who01050", level = 12 },                        # In-Line Stampede
+  { move = "whd00730", level = 20 },                        # Hunter's Net
+  { move = "whd00720", level = 30 },                        # Mystifying Mist
+  { move = "whs01490", level = 44 },                        # Jumping Jack
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7F240509, level = 1 },                         # wko00721
+  { move = "wko00721", level = 1 },                         # wko00721
 ]
 
 [[edit.cards]]
-id = 0x00D2A610  # MF/DF · forest
+id = "c05028540"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 252, technique = 205, pressure = 184, physical = 196, intelligence = 225, agility = 204, freedom = 417 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Salto na guarda[C]\\nPoder de [CPASSIVE01]defesa[C
 description.ja = "[CPASSIVE01]構えの跳躍[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]戒备一跃[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]戒備一躍[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028540"
+head = "_face/05_GO2/c05028540/c05028540.g4tx"
+hair = "#BBC39A"
+face = "#F7E6CC"
+iris = "#000000"
+skin = "#F5E6CB"

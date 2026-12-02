@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005110"  # Buster Locke
-moves = [
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0x6ADE9E01, level = 22 },                        # Illusory Ball
-  { move = 0x3EC287DE, level = 38 },                        # Bubble Gum
-  { move = 0x74B5C85D, level = 40 },                        # Security Shot
-]
+id = "buster_locke"  # Buster Locke
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+who00040 = 22  # Illusory Ball
+who00320 = 38  # Bubble Gum
+whs00800 = 40  # Security Shot
 
 [[edit.cards]]
-id = 0x06495527  # DF/MF · fire
+id = "c01005110"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 198, technique = 181, pressure = 171, physical = 246, intelligence = 204, agility = 180, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Garra firme[C]\\nPoder de [CPASSIVE01]bloqueio[C] 
 description.ja = "[CPASSIVE01]堅固な爪[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]稳固利爪[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]穩固利爪[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005110"
+head = "_face/01_IE1/c01005110/c01005110.g4tx"
+hair = "#A63007"
+face = "#E7AF71"
+iris = "#000000"
+skin = "#E7AF71"

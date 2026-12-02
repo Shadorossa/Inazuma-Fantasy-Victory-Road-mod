@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010570"  # Carter Nightly
-moves = [
-  { move = 0xB633C4E1, level = 9 },                         # Photon Crash
-  { move = 0x7EEA4EE9, level = 22 },                        # Blade Attack
-  { move = 0x592A96B4, level = 28 },                        # Afterimage
-  { move = 0x025FD09B, level = 44 },                        # Volcano Cut
-]
+id = "carter_nightly"  # Carter Nightly
+
+[edit.moves]
+whd00290 = 9  # Photon Crash
+whd00210 = 22  # Blade Attack
+who00160 = 28  # Afterimage
+whd00340 = 44  # Volcano Cut
 
 [[edit.cards]]
-id = 0x5DA483FF  # DF/MF · mountain
+id = "c01010570"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 197, technique = 200, pressure = 212, physical = 239, intelligence = 262, agility = 197, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rocha constante da montanha[C]\\nPor cada colega d
 description.ja = "[CPASSIVE01]山の不変の岩[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之不变岩石[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之不變岩石[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010570"
+head = "_face/01_IE1/c01010570/c01010570.g4tx"
+hair = "#43576F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

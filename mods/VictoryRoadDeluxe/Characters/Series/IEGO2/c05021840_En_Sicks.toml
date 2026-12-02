@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021840"  # En Sicks
 moves = [
-  { move = 0xC41097D5, level = 7 },                         # Acrobotics
-  { move = 0xCB79C825, level = 13 },                        # In-Line Stampede
-  { move = 0x530CDFC1, level = 29 },                        # Mystifying Mist
-  { move = 0xC2E6ADBF, level = 47 },                        # Log Roll
+  { move = "whd01110", level = 7 },                         # Acrobotics
+  { move = "who01050", level = 13 },                        # In-Line Stampede
+  { move = "whd00720", level = 29 },                        # Mystifying Mist
+  { move = "who00680", level = 47 },                        # Log Roll
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x8CEAA470, level = 20 },                        # wkd00722
+  { move = "wkd00722", level = 20 },                        # wkd00722
 ]
 
 [[edit.cards]]
-id = 0x75027AC9  # DF/MF · forest
+id = "c05021840"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Talho em cadeia[C]\\nPor cada colega «Muralha» e
 description.ja = "[CPASSIVE01]連鎖斬り[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]连锁斩[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]連鎖斬[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021840"
+head = "_face/05_GO2/c05021840/c05021840.g4tx"
+hair = "#B57F65"
+face = "#F7E6CC"
+iris = "#5E7384"
+skin = "#F7E6CC"

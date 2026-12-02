@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028910"  # Colin Glower
-moves = [
-  { move = 0x73C5AF40, level = 9 },                         # Dash Accelerator
-  { move = 0x627FC293, level = 19 },                        # Meteor Attack
-  { move = 0x087999EE, level = 35 },                        # Heel Drop
-  { move = 0x574008CD, level = 43 },                        # Kung Fu Fighting
-]
+id = "colin_glower"  # Colin Glower
+
+[edit.moves]
+who00050 = 9  # Dash Accelerator
+whs00110 = 19  # Meteor Attack
+who00500 = 35  # Heel Drop
+whs00530 = 43  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0xB11895BF  # MF/FW · fire
+id = "c02028910"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 293, technique = 317, pressure = 151, physical = 169, intelligence = 231, agility = 155, freedom = 381 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ligação de brasa viva[C]\\nPoder das supertécni
 description.ja = "[CPASSIVE01]熾火の連携[C]\\nチーム全員の[CPASSIVE01]ツインブースト[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]炭火联动[C]\\n全队[CPASSIVE01]双重推进[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]炭火聯動[C]\\n全隊[CPASSIVE01]雙重噴射[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028910"
+head = "_face/02_IE2/c02028910/c02028910.g4tx"
+hair = "#585D86"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

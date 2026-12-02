@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022310"  # Constant Builder
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x37A1B17B, level = 1 },                         # Fire Rooster
-  { move = 0x41F3CDC2, level = 38 },                        # Scorching Tackle
-  { move = 0xC21AFE80, level = 64 },                        # Whirlwind Drop
-]
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whs00370 = 1  # Fire Rooster
+who00070 = 38  # Scorching Tackle
+whs01000 = 64  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0xD332F00D  # FW/MF · fire
+id = "c02022310"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Alicerces da equipa[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]チームの土台[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]球队根基[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]球隊根基[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022310"
+head = "_face/02_IE2/c02022310/c02022310.g4tx"
+hair = "#483B32"
+face = "#B47641"
+iris = "#7C4420"
+skin = "#B47641"

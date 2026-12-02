@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007460"  # Tim Mittus
-moves = [
-  { move = 0x5643C944, level = 10 },                        # Killer Slide
-  { move = 0x71831119, level = 23 },                        # Foul Offence 2
-  { move = 0x4BD584B7, level = 40 },                        # Power Charge
-  { move = 0x0A3F27B7, level = 57 },                        # Foul Offence 3
-]
+id = "tim_mittus"  # Tim Mittus
+
+[edit.moves]
+whd00020 = 10  # Killer Slide
+who00350 = 23  # Foul Offence 2
+whd00630 = 40  # Power Charge
+who00600 = 57  # Foul Offence 3
 
 [[edit.cards]]
-id = 0xE5CAC980  # DF/MF · mountain
+id = "c01007460"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo áspero[C]\\nPor cada colega de [CPASSIVE01
 description.ja = "[CPASSIVE01]荒々しい盾[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]粗粝盾牌[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]粗糲盾牌[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007460"
+head = "_face/01_IE1/c01007460/c01007460.g4tx"
+hair = "#D0B123"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

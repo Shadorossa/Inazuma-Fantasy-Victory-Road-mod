@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023820"  # Drancis Fake
-moves = [
-  { move = 0x31ABD82E, level = 1 },                         # Circus Block
-  { move = 0x4F58F805, level = 28 },                        # Coil Turn
-  { move = 0x74CC079C, level = 28 },                        # Big Fan
-  { move = 0xA7B451B3, level = 46 },                        # Paladin Strike
-]
+id = "drancis_fake"  # Drancis Fake
+
+[edit.moves]
+whd00260 = 1  # Circus Block
+whd00030 = 28  # Coil Turn
+who00450 = 28  # Big Fan
+whs01140 = 46  # Paladin Strike
 
 [[edit.cards]]
-id = 0x4CF62B4A  # DF/MF · wind
+id = "c02023820"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 204, technique = 211, pressure = 205, physical = 246, intelligence = 267, agility = 185, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bluff da reviravolta[C]\\nSe estiver a perder:\\ni
 description.ja = "[CPASSIVE01]逆転のブラフ[C]\\nビハインド中：チーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]逆转虚张[C]\\n落后时：全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]逆轉虛張[C]\\n落後時：全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023820"
+head = "_face/02_IE2/c02023820/c02023820.g4tx"
+hair = "#B7B87F"
+face = "#FCD6BF"
+iris = "#000000"
+skin = "#FCD6BF"

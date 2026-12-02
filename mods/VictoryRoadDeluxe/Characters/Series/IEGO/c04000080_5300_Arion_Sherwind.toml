@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04000080_5300"  # Arion Sherwind
-moves = [
-  { move = 0x9349F1DA, level = 1 },                         # Zephyr Shot
-  { move = 0x6F918884, level = 1 },                         # Easy Breezy
-  { move = 0xA37D1A41, level = 1 },                         # Hyper-Swiper
-  { move = 0x7C1494CF, level = 40 },                        # Tornado Tunnel
-]
 celebrations = ["VictoryRoadDeluxe.cross_matsukaze"]
 celebration_auto = "VictoryRoadDeluxe.cross_matsukaze"
 
+[edit.moves]
+whs01460 = 1  # Zephyr Shot
+who00740 = 1  # Easy Breezy
+whd00980 = 1  # Hyper-Swiper
+who00950 = 40  # Tornado Tunnel
+
 [[edit.cards]]
-id = 0x4903905D  # MF/FW · wind
+id = "c04000080_5300"  # MF/FW · wind
 growth = "normal"
 stats = { kick = 266, control = 220, technique = 305, pressure = 200, physical = 197, intelligence = 219, agility = 174, freedom = 230 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000080_5300"
+head = "_face/04_GO1/c04000080/c04000080.g4tx"
+hair = "#925335"
+face = "#F6B582"
+iris = "#6C7991"
+skin = "#FDC7A1"

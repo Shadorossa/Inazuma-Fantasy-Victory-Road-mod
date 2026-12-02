@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008860"  # Cal Emarry
-moves = [
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0x44E1A25A, level = 13 },                        # Pressure Punch
-  { move = 0xC0FD6AFB, level = 33 },                        # Fireball Head
-  { move = 0xA6D711A6, level = 44 },                        # Full Power Shield
-]
+id = "cal_emarry"  # Cal Emarry
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00090 = 13  # Pressure Punch
+whk00260 = 33  # Fireball Head
+whk00120 = 44  # Full Power Shield
 
 [[edit.cards]]
-id = 0xB4B320B2  # GK/FW · forest
+id = "c01008860"  # GK/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 212, technique = 190, pressure = 201, physical = 228, intelligence = 193, agility = 235, freedom = 355 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cerca fechada da floresta[C]\\nCom um colega guard
 description.ja = "[CPASSIVE01]森の閉ざされた柵[C]\\n林属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]森之封闭栅栏[C]\\n场上有林属性的门将的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]森之封閉柵欄[C]\\n場上有林屬性的門將的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008860"
+head = "_face/01_IE1/c01008860/c01008860.g4tx"
+hair = "#B37E6E"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

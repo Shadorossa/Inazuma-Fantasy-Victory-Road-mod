@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030620"  # Umi Hwang
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x79E3E635, level = 10 },                        # Racing Flame
-  { move = 0x2B343D01, level = 34 },                        # Cyclone
-  { move = 0x4CDC2C6B, level = 53 },                        # Shooting Star
-]
+id = "umi_hwang"  # Umi Hwang
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whd00610 = 10  # Racing Flame
+whd00070 = 34  # Cyclone
+whd00230 = 53  # Shooting Star
 
 [[edit.cards]]
-id = 0xCFCA8BAA  # DF/MF · wind
+id = "c03030620"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 157, control = 205, technique = 219, pressure = 262, physical = 201, intelligence = 320, agility = 198, freedom = 209 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Cauda de dragão[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ドラゴンテイル[C]\\n[CPASSIVE01]ファイアードラゴン[C]の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+5％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]龙尾[C]\\n[CPASSIVE01]火焰神龙[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]龍尾[C]\\n[CPASSIVE01]火焰神龍[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030620"
+head = "_face/03_IE3/c03030620/c03030620.g4tx"
+hair = "#4D9134"
+face = "#F8D6A6"
+iris = ""
+skin = "#F8D6A6"

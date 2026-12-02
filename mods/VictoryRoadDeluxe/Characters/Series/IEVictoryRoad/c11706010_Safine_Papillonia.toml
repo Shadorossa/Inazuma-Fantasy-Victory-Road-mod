@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706010"  # Safine Papillonia
-moves = [
-  { move = 0x039DBAAC, level = 1 },                         # Land of Ice
-  { move = 0x63BDA8A4, level = 20 },                        # Inazuma Drop
-  { move = 0xA4B51923, level = 30 },                        # The Typhoon
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "safine_papillonia"  # Safine Papillonia
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whs00010 = 20  # Inazuma Drop
+whs00990 = 30  # The Typhoon
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xC491A0D8  # FW/GK · wind
+id = "c11706010"  # FW/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Borboleta da praia[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]浜辺の蝶[C]\\n[CPASSIVE01]サーフィン部[C]の味方がボール保持中：移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]海滩蝴蝶[C]\\n[CPASSIVE01]冲浪社[C]的队友持球时：移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]海灘蝴蝶[C]\\n[CPASSIVE01]衝浪社[C]的隊友持球時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706010"
+head = "_face/11_VICTORY/c11706010/c11706010.g4tx"
+hair = "#6D563D"
+face = "#E3AF97"
+iris = "#CD5401"
+skin = "#E3AF97"

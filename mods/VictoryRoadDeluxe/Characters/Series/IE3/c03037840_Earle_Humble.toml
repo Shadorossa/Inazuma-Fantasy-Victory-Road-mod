@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037840"  # Earle Humble
-moves = [
-  { move = 0x4C1D87D5, level = 18 },                        # Bed of Roses
-  { move = 0xB633C4E1, level = 33 },                        # Photon Crash
-  { move = 0x41F3CDC2, level = 45 },                        # Scorching Tackle
-  { move = 0x750E6DAB, level = 55 },                        # Matador Feint
-]
+id = "earle_humble"  # Earle Humble
+
+[edit.moves]
+whs00620 = 18  # Bed of Roses
+whd00290 = 33  # Photon Crash
+who00070 = 45  # Scorching Tackle
+who00550 = 55  # Matador Feint
 
 [[edit.cards]]
-id = 0x0ED9399F  # DF/MF · wind
+id = "c03037840"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Distinção do vento[C]\\nQuando um colega «Nobre
 description.ja = "[CPASSIVE01]風の気品[C]\\n「貴族」の味方がボール保持中：コントロール[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]风之高雅[C]\\n「贵族」的队友持球时：控球[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]風之高雅[C]\\n「貴族」的隊友持球時：控球[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037840"
+head = "_face/03_IE3/c03037840/c03037840.g4tx"
+hair = "#4A5554"
+face = "#FFD6BA"
+iris = "#A445A7"
+skin = "#FFD6BA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030520"  # Talal Hamad
-moves = [
-  { move = 0xC5B27C7E, level = 1 },                         # Storm Rider
-  { move = 0x94E17324, level = 15 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 20 },                        # Whirlwind
-  { move = 0x5E7E4775, level = 30 },                        # Table-Turner
-]
+id = "talal_hamad"  # Talal Hamad
+
+[edit.moves]
+whk00560 = 1  # Storm Rider
+whk00100 = 15  # Tornado Catch
+whk00140 = 20  # Whirlwind
+whk00280 = 30  # Table-Turner
 
 [[edit.cards]]
-id = 0xCD8C35F3  # GK/DF · mountain
+id = "c03030520"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 142, control = 176, technique = 154, pressure = 269, physical = 286, intelligence = 219, agility = 297, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ar de calma na área[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]ゴール前の静寂[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]禁区中的宁静[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]禁區中的寧靜[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030520"
+head = "_face/03_IE3/c03030520/c03030520.g4tx"
+hair = "#516F7A"
+face = "#C9956B"
+iris = "#254647"
+skin = "#C9956B"

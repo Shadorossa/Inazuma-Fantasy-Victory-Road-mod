@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024030"  # Victor Hills
-moves = [
-  { move = 0x637C031A, level = 1 },                         # No Escape
-  { move = 0x316A7390, level = 1 },                         # Land Dragon
-  { move = 0x00196EC2, level = 30 },                        # Earthquake
-  { move = 0x65B7C1F1, level = 51 },                        # Sumo Stomp
-]
+id = "victor_hills"  # Victor Hills
+
+[edit.moves]
+whd00400 = 1  # No Escape
+whs00670 = 1  # Land Dragon
+whd00040 = 30  # Earthquake
+whd00100 = 51  # Sumo Stomp
 
 [[edit.cards]]
-id = 0xC629730A  # DF/GK · mountain
+id = "c02024030"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 188, technique = 192, pressure = 254, physical = 235, intelligence = 290, agility = 213, freedom = 213 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Bloqueio de baleia[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]クジラブロック[C]\\nDFの[CPASSIVE01]大海原中[C]の味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]鲸鱼拦截[C]\\n所有后卫的[CPASSIVE01]大海原[C]的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鯨魚攔截[C]\\n所有後衛的[CPASSIVE01]大海原[C]的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024030"
+head = "_face/02_IE2/c02024030/c02024030.g4tx"
+hair = "#404E1E"
+face = "#BC7238"
+iris = "#000000"
+skin = "#BC7238"

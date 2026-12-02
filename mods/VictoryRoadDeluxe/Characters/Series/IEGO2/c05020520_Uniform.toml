@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020520"  # Uniform
-moves = [
-  { move = 0x4B3099D5, level = 3 },                         # Stomper Stopper
-  { move = 0xF14FDC17, level = 17 },                        # Shot Pocket
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0x7BC5D9F0, level = 45 },                        # Rotary Sander
-]
+id = "uniform"  # Uniform
+
+[edit.moves]
+whk00990 = 3  # Stomper Stopper
+whk00040 = 17  # Shot Pocket
+whk00410 = 20  # Wormhole
+whk01060 = 45  # Rotary Sander
 
 [[edit.cards]]
-id = 0x933C2979  # GK/MF · forest
+id = "c05020520"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 219, technique = 207, pressure = 235, physical = 227, intelligence = 239, agility = 204, freedom = 297 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ordens do gol[C]\\nInteligência [CPASSIVE01]+2%[C
 description.ja = "[CPASSIVE01]ゴールからの指令[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]球门发令[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]球門發令[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020520"
+head = "_face/05_GO2/c05020520/c05020520.g4tx"
+hair = "#2B242B"
+face = "#F1B67C"
+iris = "#8E5355"
+skin = "#F1B67C"

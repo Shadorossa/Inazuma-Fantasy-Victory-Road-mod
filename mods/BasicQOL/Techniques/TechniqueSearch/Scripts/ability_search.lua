@@ -1,4 +1,4 @@
--- Technique search and «Habilidades» rail filter of the ability list (Techniques/TechniqueSearch/ability_list_menu/900_technique_search.lua):
+-- Technique search and «Habilidades» rail filter of the ability list (Techniques/TechniqueSearch/Patches/ability_list_menu/900_technique_search.lua):
 -- after each build of the list, the rows the menu judged as not matching leave; rows it has not judged yet stay and wait
 -- in `pending` with their owned and equipped copies.
 local Memory = VRFW.memory

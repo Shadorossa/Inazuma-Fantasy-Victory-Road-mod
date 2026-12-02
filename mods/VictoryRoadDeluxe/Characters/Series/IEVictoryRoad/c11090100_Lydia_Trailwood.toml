@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11090100"  # Lydia Trailwood
-moves = [
-  { move = 0x4FE09C7A, level = 13 },                        # Acrobatic Keep
-  { move = 0x737DCB3F, level = 20 },                        # Pancake Defence
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x0455B9CE, level = 38 },                        # Run Ball Run
-]
+id = "lydia_trailwood"  # Lydia Trailwood
+
+[edit.moves]
+who00870 = 13  # Acrobatic Keep
+whd00810 = 20  # Pancake Defence
+who00810 = 30  # Dance on Air
+whs00250 = 38  # Run Ball Run
 
 [[edit.cards]]
-id = 0xE936F6BB  # MF/GK · mountain
+id = "c11090100"  # MF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Rede entre pinheiros[C]\\nPor cada colega de Monta
 description.ja = "[CPASSIVE01]松林のハンモック[C]\\nピッチ上の山属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]松间吊床[C]\\n场上每有1名山属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]松間吊床[C]\\n場上每有1名山屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11090100"
+head = "_face/11_VICTORY/c11090100/c11090100.g4tx"
+hair = "#6E715B"
+face = "#FEDACA"
+iris = "#283C32"
+skin = "#FFDACA"

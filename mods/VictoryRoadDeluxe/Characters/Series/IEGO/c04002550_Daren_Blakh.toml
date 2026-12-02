@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002550"  # Daren Blakh
-moves = [
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0xB0BC314A, level = 22 },                        # Spin Meister
-  { move = 0xF88DC090, level = 46 },                        # Z Slash
-  { move = 0x7E2BE557, level = 48 },                        # Legendary Wolf
-]
+id = "daren_blakh"  # Daren Blakh
+
+[edit.moves]
+who00940 = 13  # Spin Out
+whs01950 = 22  # Spin Meister
+who01170 = 46  # Z Slash
+whs00600 = 48  # Legendary Wolf
 
 [[edit.cards]]
-id = 0xAAC32FE1  # FW/MF · wind
+id = "c04002550"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 239, technique = 212, pressure = 190, physical = 192, intelligence = 185, agility = 165, freedom = 301 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Uivo da meia-noite[C]\\nNa segunda parte: poder de
 description.ja = "[CPASSIVE01]真夜中の遠吠え[C]\\n後半：[CR]ウルフレジェンド[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]午夜嚎叫[C]\\n下半场：[CR]饿狼传说[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]午夜嚎叫[C]\\n下半場：[CR]狼人傳奇[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002550"
+head = "_face/04_GO1/c04002550/c04002550.g4tx"
+hair = "#A28DA0"
+face = "#F1B67C"
+iris = "#405164"
+skin = "#F1B67C"

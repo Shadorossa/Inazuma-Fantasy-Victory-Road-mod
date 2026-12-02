@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021080"  # Denrai Ochimura
-moves = [
-  { move = 0xAF150D21, level = 1 },                         # Swallow Counter
-  { move = 0x05567847, level = 11 },                        # Runaway Train
-  { move = 0x457EB170, level = 43 },                        # Pyrokinetic
-  { move = 0xE196F1D1, level = 47 },                        # Burning Bomb
-]
+id = "denrai_ochimura"  # Denrai Ochimura
+
+[edit.moves]
+who01010 = 1  # Swallow Counter
+whd00740 = 11  # Runaway Train
+who00670 = 43  # Pyrokinetic
+who01160 = 47  # Burning Bomb
 
 [[edit.cards]]
-id = 0xD7A4647D  # MF/DF · mountain
+id = "c05021080"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trem do feudo[C]\\nPor cada colega «Fera» em cam
 description.ja = "[CPASSIVE01]藩の機関車[C]\\nピッチ上の「野獣」の味方1人につき：\\n相手チーム全員のフィジカル[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]藩地列车[C]\\n场上每有1名「野兽」的队友：对方全队体格[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]藩地列車[C]\\n場上每有1名「野獸」的隊友：對方全隊體格[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021080"
+head = "_face/05_GO2/c05021080/c05021080.g4tx"
+hair = "#841921"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012060"  # Bobbie Pompon
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0xE196F1D1, level = 22 },                        # Burning Bomb
-  { move = 0xC2E6ADBF, level = 27 },                        # Log Roll
-  { move = 0x3EC287DE, level = 28 },                        # Bubble Gum
-]
+id = "bobbie_pompon"  # Bobbie Pompon
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+who01160 = 22  # Burning Bomb
+who00680 = 27  # Log Roll
+who00320 = 28  # Bubble Gum
 
 [[edit.cards]]
-id = 0xBA459779  # MF/DF · mountain
+id = "c04012060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Linhagem do Fogo[C]\\nPoder de [CR]Bomba Incandesc
 description.ja = "[CPASSIVE01]炎の系譜[C]\\nチーム全員の[CR]導火線[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火之血统[C]\\n全队[CR]导火索[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火之血統[C]\\n全隊[CR]導火線[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012060"
+head = "_face/04_GO1/c04012060/c04012060.g4tx"
+hair = "#F1EDE8"
+face = "#BB8652"
+iris = ""
+skin = "#BB8652"

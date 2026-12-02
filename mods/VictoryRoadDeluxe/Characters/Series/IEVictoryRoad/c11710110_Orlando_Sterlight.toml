@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11710110"  # Orlando Sterlight
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x906C0F96, level = 20 },                        # Electric Trap
-  { move = 0x1FA91CF4, level = 30 },                        # Negative Feedback
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-]
+id = "orlando_sterlight"  # Orlando Sterlight
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whk00700 = 20  # Electric Trap
+whk01020 = 30  # Negative Feedback
+whk00890 = 38  # Bridge to Nowhere
 
 [[edit.cards]]
-id = 0xDD58BC83  # GK/DF · wind
+id = "c11710110"  # GK/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Último Ato[C]\\nNo último terço de cada parte: 
 description.ja = "[CPASSIVE01]ラストアクト[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]终幕[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]終幕[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11710110"
+head = "_face/11_VICTORY/c11710110/c11710110.g4tx"
+hair = "#353453"
+face = "#FEDACA"
+iris = "#D9A99E"
+skin = "#FFDACA"

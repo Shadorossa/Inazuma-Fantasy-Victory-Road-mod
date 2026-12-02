@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11040140"  # Britson Farago
-moves = [
-  { move = 0x7D6E9A87, level = 13 },                        # The Wall
-  { move = 0x14D1ED15, level = 20 },                        # Jumping Jack
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "britson_farago"  # Britson Farago
+
+[edit.moves]
+whd00010 = 13  # The Wall
+whs01490 = 20  # Jumping Jack
+whd00430 = 38  # Body Shield
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0x75CAF70E  # FW/DF · mountain
+id = "c11040140"  # FW/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro de Reserva[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]控えの壁[C]\\n山属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]后备之墙[C]\\n所有山属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]後備之牆[C]\\n所有山屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040140"
+head = "_face/11_VICTORY/c11040140/c11040140.g4tx"
+hair = "#D7AF4F"
+face = "#FECBB8"
+iris = "#C29A77"
+skin = "#FECBB8"

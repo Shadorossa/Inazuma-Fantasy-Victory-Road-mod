@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001700"  # Robert Lee
 moves = [
-  { move = 0xEFFC6FA8, level = 1 },                         # Warhead
-  { move = 0x81FC5E34, level = 16 },                        # Driving Header
-  { move = 0xC324C788, level = 41 },                        # Blast Mine
-  { move = 0xC4D13C6B, level = 47 },                        # Katana Kick
+  { move = "whs01530", level = 1 },                         # Warhead
+  { move = "whs02460", level = 16 },                        # Driving Header
+  { move = "who00780", level = 41 },                        # Blast Mine
+  { move = "whs01500", level = 47 },                        # Katana Kick
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x555C1AE5, level = 1 },                         # wks00410
+  { move = "wks00410", level = 1 },                         # wks00410
 ]
 
 [[edit.cards]]
-id = 0xC685A024  # FW/MF · mountain
+id = "c04001700"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Cabeçada foguete[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]ロケットヘッド[C]\\nピッチ上の[CPASSIVE01]月山国光中[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]火箭头槌[C]\\n场上每有1名[CPASSIVE01]月山国光[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]火箭頭槌[C]\\n場上每有1名[CPASSIVE01]月山國光[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001700"
+head = "_face/04_GO1/c04001700/c04001700.g4tx"
+hair = "#954E70"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67A"

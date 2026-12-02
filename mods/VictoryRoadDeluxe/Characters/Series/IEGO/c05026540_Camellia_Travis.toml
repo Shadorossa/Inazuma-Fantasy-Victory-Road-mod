@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026540"  # Camellia Travis
-moves = [
-  { move = 0x73C5AF40, level = 10 },                        # Dash Accelerator
-  { move = 0x7EEA4EE9, level = 16 },                        # Blade Attack
-  { move = 0x4890FB67, level = 23 },                        # Twin Boost
-  { move = 0x36A270F2, level = 38 },                        # Rolling Slide
-]
+
+[edit.moves]
+who00050 = 10  # Dash Accelerator
+whd00210 = 16  # Blade Attack
+whs00020 = 23  # Twin Boost
+whd00660 = 38  # Rolling Slide
 
 [[edit.cards]]
-id = 0xE00DD123  # DF/MF · forest
+id = "c05026540"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 204, technique = 231, pressure = 244, physical = 224, intelligence = 301, agility = 174, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Camélia afiada[C]\\nAo ganhar um duelo:\\npoder d
 description.ja = "[CPASSIVE01]鋭い椿[C]\\nデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]锋利山茶[C]\\n赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鋒利山茶[C]\\n贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026540"
+head = "_face/05_GO2/c05026540/c05026540.g4tx"
+hair = "#87708D"
+face = "#F0CFB0"
+iris = "#2E4459"
+skin = "#F0CFB0"

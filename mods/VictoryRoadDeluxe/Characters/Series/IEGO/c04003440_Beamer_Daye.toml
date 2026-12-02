@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003440"  # Beamer Daye
+id = "beamer_daye"  # Beamer Daye
 moves = [
-  { move = 0x39CB2F02, level = 1 },                         # Dragster
-  { move = 0x737DCB3F, level = 50 },                        # Pancake Defence
-  { move = 0x25276CB9, level = 53 },                        # Solar Surprise
-  { move = 0xB0F8060A, level = 60 },                        # Ozone Flayer
+  { move = "who00720", level = 1 },                         # Dragster
+  { move = "whd00810", level = 50 },                        # Pancake Defence
+  { move = "whd00870", level = 53 },                        # Solar Surprise
+  { move = "whd00790", level = 60 },                        # Ozone Flayer
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF641A1A7, level = 20 },                        # wko00180
+  { move = "wko00180", level = 20 },                        # wko00180
 ]
 
 [[edit.cards]]
-id = 0x0AA613F2  # DF/MF · fire
+id = "c04003440"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Erupção vulcânica[C]\\nAo fazer um sprint:\\npo
 description.ja = "[CPASSIVE01]火山の噴出[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]火山喷发[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]火山噴發[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003440"
+head = "_face/04_GO1/c04003440/c04003440.g4tx"
+hair = "#ED775D"
+face = "#FECA88"
+iris = ""
+skin = "#FFCA88"

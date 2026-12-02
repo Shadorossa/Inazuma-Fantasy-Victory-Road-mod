@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08050070"  # Shrike Al-Jazzar
-moves = [
-  { move = 0x5FE1545F, level = 13 },                        # Flame Veil
-  { move = 0x28B0E96F, level = 20 },                        # Heavy Mettle
-  { move = 0x427719AC, level = 30 },                        # Gale Dash
-  { move = 0xAE2B3429, level = 38 },                        # Atomic Flare
-]
+id = "shrike_al_jazzar"  # Shrike Al-Jazzar
+
+[edit.moves]
+who00460 = 13  # Flame Veil
+whd00270 = 20  # Heavy Mettle
+who00270 = 30  # Gale Dash
+whs00790 = 38  # Atomic Flare
 
 [[edit.cards]]
-id = 0x3B77A207  # MF/FW · mountain
+id = "c08050070"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 271, control = 223, technique = 213, pressure = 178, physical = 180, intelligence = 189, agility = 182, freedom = 230 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Sopro do braseiro[C]\\nCusto de tensão [CPASSIVE0
 description.ja = "[CPASSIVE01]火鉢の息吹[C]\\n山属性の味方全員のテンション消費[CPASSIVE01]-4％[C]"
 description.zh_hans = "[CPASSIVE01]火盆之息[C]\\n所有山属性的队友的气势消耗[CPASSIVE01]-4%[C]"
 description.zh_hant = "[CPASSIVE01]火盆之息[C]\\n所有山屬性的隊友的氣勢消耗[CPASSIVE01]-4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08050070"
+head = "_face/08_ORION/c08050070/c08050070.g4tx"
+hair = "#763531"
+face = "#BE8E68"
+iris = "#020200"
+skin = "#BE8E68"

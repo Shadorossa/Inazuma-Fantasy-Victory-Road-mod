@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11709040"  # Lysander Trimore
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "lysander_trimore"  # Lysander Trimore
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whd01100 = 20  # Okehazama Ravine
+whd00680 = 38  # The Mountain
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xE18544CB  # DF/MF · mountain
+id = "c11709040"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barranco sem saída[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]行き止まりの峡谷[C]\\nピッチ上の[CPASSIVE01]ラグビー部[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]绝路峡谷[C]\\n场上每有1名[CPASSIVE01]橄榄球社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]絕路峽谷[C]\\n場上每有1名[CPASSIVE01]橄欖球社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11709040"
+head = "_face/11_VICTORY/c11709040/c11709040.g4tx"
+hair = "#C29574"
+face = "#E6B8A0"
+iris = "#9A5E46"
+skin = "#E6B8A0"

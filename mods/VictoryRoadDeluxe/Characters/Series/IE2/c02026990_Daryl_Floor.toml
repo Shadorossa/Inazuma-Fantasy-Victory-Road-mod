@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026990"  # Daryl Floor
-moves = [
-  { move = 0x1F0836D6, level = 16 },                        # Comet Shot
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x1FC99D68, level = 46 },                        # Snow Angel
-  { move = 0x0597D3F9, level = 57 },                        # Dragon Tornado
-]
+id = "daryl_floor"  # Daryl Floor
+
+[edit.moves]
+whs00140 = 16  # Comet Shot
+whd00240 = 25  # Land of Ice
+whd00550 = 46  # Snow Angel
+whs00350 = 57  # Dragon Tornado
 
 [[edit.cards]]
-id = 0x991E6884  # FW/MF · fire
+id = "c02026990"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 247, technique = 216, pressure = 188, physical = 155, intelligence = 186, agility = 181, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Poupança do banco[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]ベンチの節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]替补席的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]替補席的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026990"
+head = "_face/02_IE2/c02026990/c02026990.g4tx"
+hair = "#E9CED7"
+face = "#F1B67C"
+iris = "#0372A0"
+skin = "#F1B67C"

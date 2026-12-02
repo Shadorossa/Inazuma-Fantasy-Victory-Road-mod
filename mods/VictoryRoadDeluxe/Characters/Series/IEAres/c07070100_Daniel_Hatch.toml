@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070100"  # Daniel Hatch
 birthday = { month = 11, day = 4 }
-moves = [
-  { move = 0x1ECA5CE1, level = 13 },                        # Wrath Shot
-  { move = 0x142DBE2A, level = 20 },                        # Foul Offence
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+
+[edit.moves]
+whs00040 = 13  # Wrath Shot
+who00210 = 20  # Foul Offence
+whs00080 = 30  # Death Zone
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xF97C7D7E  # FW/DF · forest
+id = "c07070100"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Ciclone duplo[C]\\nPor cada colega «Rebelde» em 
 description.ja = "[CPASSIVE01]ダブルサイクロン[C]\\nピッチ上の「反逆者」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重旋风[C]\\n场上每有1名「叛逆」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重旋風[C]\\n場上每有1名「叛逆」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070100"
+head = "_face/01_IE1/c01000290/c01000290.g4tx"
+hair = "#594137"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

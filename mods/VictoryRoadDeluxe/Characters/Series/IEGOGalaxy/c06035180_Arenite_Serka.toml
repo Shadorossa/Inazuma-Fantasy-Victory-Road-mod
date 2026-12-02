@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035180"  # Arenite Serka
-moves = [
-  { move = 0x05567847, level = 1 },                         # Runaway Train
-  { move = 0x585098FC, level = 19 },                        # Slice and Dice
-  { move = 0x93885A64, level = 31 },                        # Fire Drill
-  { move = 0xECB91078, level = 50 },                        # Volcanic Flight
-]
+id = "arenite_serka"  # Arenite Serka
+
+[edit.moves]
+whd00740 = 1  # Runaway Train
+whd00820 = 19  # Slice and Dice
+whd01070 = 31  # Fire Drill
+whd01320 = 50  # Volcanic Flight
 
 [[edit.cards]]
-id = 0x558CAA30  # DF/MF · fire
+id = "c06035180"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035180"
+head = "_face/06_GO3/c06035180/c06035180.g4tx"
+hair = "#B2A793"
+face = "#AC8864"
+iris = "#5766A7"
+skin = "#AC8864"

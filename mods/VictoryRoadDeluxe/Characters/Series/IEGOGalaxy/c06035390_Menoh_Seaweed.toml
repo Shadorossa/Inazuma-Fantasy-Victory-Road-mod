@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035390"  # Menoh Seaweed
-moves = [
-  { move = 0x4E22F64D, level = 1 },                         # Transporter Device
-  { move = 0xA3392D01, level = 20 },                        # Rainbow Bubble Burst
-  { move = 0xAF28F5A0, level = 30 },                        # The Tower
-  { move = 0xBB21DDC9, level = 46 },                        # Trina Tumble
-]
+id = "menoh_seaweed"  # Menoh Seaweed
+
+[edit.moves]
+who00970 = 1  # Transporter Device
+whs01740 = 20  # Rainbow Bubble Burst
+whd00280 = 30  # The Tower
+whd01240 = 46  # Trina Tumble
 
 [[edit.cards]]
-id = 0x4F134F1F  # DF/MF · forest
+id = "c06035390"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Resto de energia[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]残りの力[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]余力[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]餘力[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035390"
+head = "_face/06_GO3/c06035390/c06035390.g4tx"
+hair = "#9ADB81"
+face = "#B7DCE5"
+iris = "#C8222E"
+skin = "#B7DCE5"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026960"  # Ramona Wriston
-moves = [
-  { move = 0x1D4E888F, level = 1 },                         # Condor Dive
-  { move = 0x011AAF4B, level = 25 },                        # Gyro Head
-  { move = 0x5B6C28ED, level = 36 },                        # Invisible Fake
-  { move = 0xA4B51923, level = 40 },                        # The Typhoon
-]
+id = "ramona_wriston"  # Ramona Wriston
+
+[edit.moves]
+whs00240 = 1  # Condor Dive
+whs00550 = 25  # Gyro Head
+who00260 = 36  # Invisible Fake
+whs00990 = 40  # The Typhoon
 
 [[edit.cards]]
-id = 0x1E86744B  # MF/FW · mountain
+id = "c02026960"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 230, control = 242, technique = 238, pressure = 200, physical = 151, intelligence = 223, agility = 178, freedom = 289 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bússola de pedreira[C]\\nQuando um colega da sua 
 description.ja = "[CPASSIVE01]石切り場の羅針盤[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]采石场罗盘[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]採石場羅盤[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026960"
+head = "_face/02_IE2/c02026960/c02026960.g4tx"
+hair = "#E0BC78"
+face = "#FFE1B1"
+iris = "#663801"
+skin = "#FFDEAD"

@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "es"
 
 # Coach Routes: the chain ie2_marytimes (docs/plans/mods/chronicle-chain-merge.md; Rika's route ie2_rika has its own board again since 2026-11-25), laid out as three parallel roads inside the visible pitch (owner 2026-11-25); this node is ie2_marytimes's (its place, slot and road).
@@ -220,7 +220,7 @@ Chance = 15
 Id = "m03"
 Kind = "match"
 Pos = [11, 3]
-Links = ["m_chest"]
+Links = ["m_chest", "benchers_4"]
 Team = "tm_cro_legend_IE2_08"
 Level = 133
 [[VRFW.Chain.Tile.Drop]]  # «Ice Block» (a move this team plays)
@@ -245,9 +245,9 @@ Chance = 15
   # Middle: the double chest (DS tile 22: «Gakushuu», not in VR / S «Wyvern Blizzard»)
 [[VRFW.Chain.Tile]]
 Id = "m_chest"
-Kind = "dchest"
-Pos = [12, 3]
-[[VRFW.Chain.Tile.SReward]]  # Wyvern Blizzard (manual): the DS chest's S reward
+Kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
+Pos = [11, 4]  # beside m03; benchers_4 takes the road cell [12, 3] (owner 2026-12-01)
+[[VRFW.Chain.Tile.Reward]]  # Wyvern Blizzard (manual): the DS chest's S reward (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
 Item = 0x10D90D59
 
   # Lower 1: Royal Claustro A (DS tile 5, level 40): VR's own legend team
@@ -465,11 +465,11 @@ Chance = 15
 
 [[VRFW.Chain.Tile]]
 Id = "u_chest"
-Kind = "dchest"
+Kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
 Pos = [17, 1]
-[[VRFW.Chain.Tile.AReward]]  # Syon Blaze (c02024710, his only card)
+[[VRFW.Chain.Tile.Reward]]  # Syon Blaze (c02024710, his only card) (was its rank A reward: a plain chest gives it at once, owner 2026-12-01)
 Player = "0xF150070D"
-[[VRFW.Chain.Tile.SReward]]  # Canon Evans (c02024700, his only card)
+[[VRFW.Chain.Tile.Reward]]  # Canon Evans (c02024700, his only card) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
 Player = "0xE84B364C"
 
 [[VRFW.Chain.Tile]]
@@ -579,7 +579,7 @@ Chance = 15
 
 [[VRFW.Chain.Tile]]
 Id = "l_chest"
-Kind = "dchest"
+Kind = "chest"  # a plain chest: it opens once m03 is won and gives every reward at once (owner 2026-12-01: its rank S lock m_lock, two matches, left)
 Pos = [4, 4]
 Links = ["l_new2"]
     # left out: the S «Handa Shinichi» (a Raimon player)
@@ -590,8 +590,7 @@ Item = 0xB2BEB853
 [[VRFW.Chain.Tile]]
 Id = "benchers_4"
 Kind = "match"
-Pos = [13, 3]
-Links = ["m_chest"]
+Pos = [12, 3]
 Team = "VictoryRoadDeluxe.ie2_marytimes_benchers_4"
 Level = 87
 [[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (a usual drop of the same game)
@@ -620,7 +619,7 @@ Kind = "blocked"
 Pos = [16, 1]
 Links = ["u08", "u_chest"]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
   # a new lock before the chest l_chest: opens with a rival of another branch (benchers_4)
 [[VRFW.Chain.Tile]]
@@ -628,15 +627,22 @@ Id = "l_new2"
 Kind = "blocked"
 Pos = [3, 5]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.ie2_marytimes_benchers_4": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
   # an empty chest closing the road after benchers_4 (owner 2026-11-25: no match without a continuation); the reward redistribution fills it
 [[VRFW.Chain.Tile]]
 Id = "c_end1"
 Kind = "chest"
 Pos = [14, 3]
-Links = ["benchers_4"]
 
+  # a rank S lock before the road's last chest `c_end1` (owner 2026-12-01: rank S guards a road's last chest only)
+[[VRFW.Chain.Tile]]
+Id = "l_c_end1"
+Kind = "blocked"
+Pos = [13, 3]
+Links = ["benchers_4", "c_end1"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this road (owner 2026-12-01)
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.MaxLevel90"
@@ -646,6 +652,23 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { MaxLevel = 90 }
+
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_mc_max_level_90"
+text.en = "Lv. 90 or lower players only"
+text.es = "Solo jugadores de Nv. 90 o menos"
+text.fr = "Seulement des joueurs de Niv. 90 ou moins"
+text.de = "Nur Spieler bis Lv. 90"
+text.it = "Solo giocatori di Liv. 90 o meno"
+text.pt = "Só jogadores de Nv. 90 ou menos"
+text.ja = "Lv.90以下の選手のみ"
+text.zh_hans = "仅限Lv.90以下球员"
+text.zh_hant = "僅限Lv.90以下球員"
 
 # no in-match drops in this chain's matches (the rewards are the chests and the rank rewards above)
 [[VRFW.GameDrops]]

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010900"  # Oswald Bones
-moves = [
-  { move = 0xF88DC090, level = 20 },                        # Z Slash
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x14D1ED15, level = 34 },                        # Jumping Jack
-  { move = 0xBBE07677, level = 40 },                        # Sidewinder
-]
+id = "oswald_bones"  # Oswald Bones
+
+[edit.moves]
+who01170 = 20  # Z Slash
+who00670 = 22  # Pyrokinetic
+whs01490 = 34  # Jumping Jack
+whs01650 = 40  # Sidewinder
 
 [[edit.cards]]
-id = 0x49C7C3FB  # FW/MF · forest
+id = "c04010900"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 228, technique = 150, pressure = 267, physical = 150, intelligence = 219, agility = 181, freedom = 359 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010900"
+head = "_face/04_GO1/c04010900/c04010900.g4tx"
+hair = "#CDCFD1"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

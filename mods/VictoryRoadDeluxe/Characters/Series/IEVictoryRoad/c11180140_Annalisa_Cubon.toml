@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180140"  # Annalisa Cubon
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
-  { move = 0xA0BDF96F, level = 38 },                        # Ballista Barrage
-]
+id = "annalisa_cubon"  # Annalisa Cubon
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+who00630 = 30  # Ultra Moon
+whs00960 = 30  # Tiger Drive
+whs01540 = 38  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x7B66C9AA  # MF/FW · mountain
+id = "c11180140"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 254, control = 235, technique = 232, pressure = 190, physical = 228, intelligence = 215, agility = 182, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lua que Carrega a Partida[C]\\nNo início de cada 
 description.ja = "[CPASSIVE01]立ち上がりを満たす月[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]为开局蓄力的月亮[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]為開局蓄力的月亮[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180140"
+head = "_face/11_VICTORY/c11180140/c11180140.g4tx"
+hair = "#D15357"
+face = "#D3A898"
+iris = "#082E7D"
+skin = "#D3A898"

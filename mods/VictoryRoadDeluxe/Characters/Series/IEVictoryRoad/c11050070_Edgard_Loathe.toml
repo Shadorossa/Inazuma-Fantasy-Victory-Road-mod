@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050070"  # Edgard Loathe
-moves = [
-  { move = 0x20D01E43, level = 13 },                        # Hey Presto
-  { move = 0x12E67CC1, level = 20 },                        # Future Eye
-  { move = 0x8F1F3A5D, level = 30 },                        # Sniper Shot
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "edgard_loathe"  # Edgard Loathe
+
+[edit.moves]
+who00730 = 13  # Hey Presto
+who00710 = 20  # Future Eye
+whs10080 = 30  # Sniper Shot
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x6245E74A  # MF/FW · wind
+id = "c11050070"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dosear as forças[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]力を温存[C]\\n各ハーフの最後の3分の1：\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]保存体力[C]\\n每个半场的最后三分之一：全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]保存體力[C]\\n每個半場的最後三分之一：全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050070"
+head = "_face/11_VICTORY/c11050070/c11050070.g4tx"
+hair = "#1D2D56"
+face = "#FFD2BF"
+iris = "#4A5176"
+skin = "#FFD2BF"

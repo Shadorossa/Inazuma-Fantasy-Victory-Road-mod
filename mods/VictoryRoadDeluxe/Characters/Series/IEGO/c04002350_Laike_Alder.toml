@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002350"  # Laike Alder
-moves = [
-  { move = 0xB58AE80E, level = 4 },                         # Silk Road
-  { move = 0x5643C944, level = 25 },                        # Killer Slide
-  { move = 0xF4604B0E, level = 33 },                        # Fancy-Footwork
-  { move = 0xDD0BA694, level = 60 },                        # Okehazama Ravine
-]
+id = "laike_alder"  # Laike Alder
+
+[edit.moves]
+who01200 = 4  # Silk Road
+whd00020 = 25  # Killer Slide
+whd01230 = 33  # Fancy-Footwork
+whd01100 = 60  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0xAE4E5353  # DF/MF · mountain
+id = "c04002350"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Rota da seda[C]\\nAo ganhar um duelo: agilidade [C
 description.ja = "[CPASSIVE01]シルクロード[C]\\nデュエル勝利時：アジリティ[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]丝绸之路[C]\\n赢得对决时：敏捷[CPASSIVE01]+3%[C]（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]絲綢之路[C]\\n贏得對決時：敏捷[CPASSIVE01]+3%[C]（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002350"
+head = "_face/04_GO1/c04002350/c04002350.g4tx"
+hair = "#F6E4E2"
+face = "#C9966B"
+iris = "#B35E62"
+skin = "#C9966B"

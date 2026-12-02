@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004710"  # Nathin Gaunt
-moves = [
-  { move = 0x73C5AF40, level = 9 },                         # Dash Accelerator
-  { move = 0x259F08C6, level = 28 },                        # Whirlwind Twister
-  { move = 0x4BD584B7, level = 37 },                        # Power Charge
-  { move = 0x09BBF3D9, level = 47 },                        # Dark Whirlwind
-]
+id = "nathin_gaunt"  # Nathin Gaunt
+
+[edit.moves]
+who00050 = 9  # Dash Accelerator
+who00030 = 28  # Whirlwind Twister
+whd00630 = 37  # Power Charge
+who00400 = 47  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0xBA784EF0  # MF/DF · mountain
+id = "c01004710"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olhar paciente[C]\\nPor cada colega «Cérebro» e
 description.ja = "[CPASSIVE01]忍耐の眼差し[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]耐心目光[C]\\n场上每有1名「智将」的队友：冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]耐心目光[C]\\n場上每有1名「智將」的隊友：冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004710"
+head = "_face/01_IE1/c01004710/c01004710.g4tx"
+hair = "#938C70"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

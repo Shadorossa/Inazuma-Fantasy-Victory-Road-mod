@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037250"  # Becks Binder
-moves = [
-  { move = 0x3D4653B0, level = 10 },                        # Poison Fog
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x514A6198, level = 30 },                        # Asteroid Belt
-  { move = 0x2296A01A, level = 62 },                        # Southern Cross
-]
+id = "becks_binder"  # Becks Binder
+
+[edit.moves]
+who00120 = 10  # Poison Fog
+who00040 = 13  # Illusory Ball
+whd00420 = 30  # Asteroid Belt
+who00430 = 62  # Southern Cross
 
 [[edit.cards]]
-id = 0x1A558D08  # FW/MF · forest
+id = "c03037250"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço da floresta[C]\\nPor cada colega «Fera»
 description.ja = "[CPASSIVE01]森の呪文[C]\\nピッチ上の「野獣」の味方1人につき：\\nプレッシャー[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林之咒术[C]\\n场上每有1名「野兽」的队友：压迫[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林之咒術[C]\\n場上每有1名「野獸」的隊友：壓迫[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037250"
+head = "_face/03_IE3/c03037250/c03037250.g4tx"
+hair = "#E28F2D"
+face = "#FFD6BA"
+iris = "#6BC2CE"
+skin = "#FFD6BA"

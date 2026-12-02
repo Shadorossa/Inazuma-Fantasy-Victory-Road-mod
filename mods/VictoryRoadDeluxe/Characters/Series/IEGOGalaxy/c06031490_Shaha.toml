@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031490"  # S'haha
+id = "s_haha"  # S'haha
 moves = [
-  { move = 0xE452F107, level = 8 },                         # Dust Javelin
-  { move = 0xAC91D94F, level = 18 },                        # Major Miner
-  { move = 0xEFFC6FA8, level = 26 },                        # Warhead
-  { move = 0x9FEEC7A9, level = 42 },                        # Gigaton Head
+  { move = "whs02520", level = 8 },                         # Dust Javelin
+  { move = "who01210", level = 18 },                        # Major Miner
+  { move = "whs01530", level = 26 },                        # Warhead
+  { move = "whs02070", level = 42 },                        # Gigaton Head
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4A51D4F5, level = 20 },                        # wss000070
+  { move = "wss000070", level = 20 },                        # wss000070
 ]
 
 [[edit.cards]]
-id = 0xC53ECECD  # FW/MF · fire
+id = "c06031490"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 282, control = 246, technique = 227, pressure = 182, physical = 236, intelligence = 194, agility = 174, freedom = 231 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Finalização de uma tonelada[C]\\nNo último ter�
 description.ja = "[CPASSIVE01]トン級フィニッシュ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]千斤补射[C]\\n每个半场的最后三分之一：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]千斤補射[C]\\n每個半場的最後三分之一：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031490"
+head = "_face/06_GO3/c06031490/c06031490.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = "#030303"
+skin = "#C77454"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032070"  # Vespa Hornest
-moves = [
-  { move = 0xAB1367C0, level = 5 },                         # Giant Beanstalk
-  { move = 0xF88DC090, level = 20 },                        # Z Slash
-  { move = 0x2B8C597E, level = 35 },                        # Fugue Wave
-  { move = 0xB3CA3CB6, level = 45 },                        # Parkour Power
-]
+id = "vespa_hornest"  # Vespa Hornest
+
+[edit.moves]
+whs02550 = 5  # Giant Beanstalk
+who01170 = 20  # Z Slash
+who00830 = 35  # Fugue Wave
+whs02440 = 45  # Parkour Power
 
 [[edit.cards]]
-id = 0x4E01E471  # FW/MF · wind
+id = "c06032070"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 246, technique = 234, pressure = 204, physical = 174, intelligence = 217, agility = 190, freedom = 231 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrão de vespa[C]\\nQuando um colega faz um spri
 description.ja = "[CPASSIVE01]スズメバチの針[C]\\n味方のダッシュ時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]黄蜂之刺[C]\\n队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]黃蜂之刺[C]\\n隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032070"
+head = "_face/06_GO3/c06032070/c06032070.g4tx"
+hair = "#758DB9"
+face = "#F6E2F4"
+iris = "#FEC400"
+skin = "#F6E2F4"

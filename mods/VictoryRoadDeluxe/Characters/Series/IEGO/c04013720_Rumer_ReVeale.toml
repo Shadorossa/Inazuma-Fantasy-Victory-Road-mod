@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013720"  # Rumer ReVeale
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x98E76F75, level = 19 },                        # Rapid Fire
-  { move = 0xE196F1D1, level = 24 },                        # Burning Bomb
-  { move = 0xBBA44137, level = 28 },                        # Great Wall
-]
+id = "rumer_reveale"  # Rumer ReVeale
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+whs02470 = 19  # Rapid Fire
+who01160 = 24  # Burning Bomb
+whd00890 = 28  # Great Wall
 
 [[edit.cards]]
-id = 0x63DA239D  # FW/MF · fire
+id = "c04013720"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 321, control = 277, technique = 213, pressure = 123, physical = 223, intelligence = 171, agility = 167, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocis
 description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013720"
+head = "_face/04_GO1/c04013720/c04013720.g4tx"
+hair = "#774963"
+face = "#B63D22"
+iris = ""
+skin = "#AC8864"

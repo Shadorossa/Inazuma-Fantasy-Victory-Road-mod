@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037610"  # Eveline Veitch
-moves = [
-  { move = 0xB633C4E1, level = 30 },                        # Photon Crash
-  { move = 0x1D4E888F, level = 34 },                        # Condor Dive
-  { move = 0x695A4A6F, level = 48 },                        # Magic
-  { move = 0x7207C577, level = 60 },                        # Boost Glider
-]
+id = "eveline_veitch"  # Eveline Veitch
+
+[edit.moves]
+whd00290 = 30  # Photon Crash
+whs00240 = 34  # Condor Dive
+who00240 = 48  # Magic
+who00150 = 60  # Boost Glider
 
 [[edit.cards]]
-id = 0x7930E0D0  # MF/DF · fire
+id = "c03037610"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 244, technique = 231, pressure = 189, physical = 171, intelligence = 213, agility = 193, freedom = 301 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Estratégia da brasa[C]\\nCusto de tensão [CPASSI
 description.ja = "[CPASSIVE01]熾火の戦略[C]\\n火属性の味方全員のテンション消費[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之战略[C]\\n所有火属性的队友的气势消耗[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之戰略[C]\\n所有火屬性的隊友的氣勢消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037610"
+head = "_face/03_IE3/c03037610/c03037610.g4tx"
+hair = "#852E99"
+face = "#DAC6A8"
+iris = "#998D00"
+skin = "#DAC6A8"

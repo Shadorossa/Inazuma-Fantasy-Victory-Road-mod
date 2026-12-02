@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030900"  # Edgar Partinus
-moves = [
-  { move = 0x3A3634AD, level = 1 },                         # Excalibur
-  { move = 0xA7B451B3, level = 1 },                         # Paladin Strike
-  { move = 0x21127474, level = 1 },                         # Ultra Moon
-  { move = 0x8B90AAAC, level = 12 },                        # Fortissimo
-]
+id = "edgar_partinus"  # Edgar Partinus
 VRFW.MoveGrades = [
   { Move = 0x3A3634AD, Grade = 1 },                         # Excalibur
   { Move = 0xA7B451B3, Grade = 1 },                         # Paladin Strike
 ]
 
+[edit.moves]
+whs00970 = 1  # Excalibur
+whs01140 = 1  # Paladin Strike
+who00630 = 1  # Ultra Moon
+whs01570 = 12  # Fortissimo
+
 [[edit.cards]]
-id = 0xF6A0AE15  # FW/MF · forest
+id = "c03030900"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 315, control = 254, technique = 240, pressure = 194, physical = 184, intelligence = 213, agility = 167, freedom = 335 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Espada na pedra[C]\\nQuando um aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]岩に刺さった剣[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]石中剑[C]\\n[CPASSIVE01]女王骑士[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]石中劍[C]\\n[CPASSIVE01]女王騎士[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030900"
+head = "_face/03_IE3/c03030900/c03030900.g4tx"
+hair = "#82A2B7"
+face = "#EDB893"
+iris = "#53AEA5"
+skin = "#EDB893"

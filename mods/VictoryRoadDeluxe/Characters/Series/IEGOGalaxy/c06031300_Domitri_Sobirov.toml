@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031300"  # Domitri Sobirov
-moves = [
-  { move = 0xCF7FA2C4, level = 1 },                         # Gold Rush
-  { move = 0xB58AE80E, level = 11 },                        # Silk Road
-  { move = 0x0E8FA384, level = 38 },                        # Warsaw
-  { move = 0x1876DB66, level = 54 },                        # Disaster Strike
-]
+id = "domitri_sobirov"  # Domitri Sobirov
+
+[edit.moves]
+whs02510 = 1  # Gold Rush
+who01200 = 11  # Silk Road
+whd01290 = 38  # Warsaw
+whs02080 = 54  # Disaster Strike
 
 [[edit.cards]]
-id = 0x11B36301  # FW/MF · mountain
+id = "c06031300"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 274, technique = 236, pressure = 200, physical = 208, intelligence = 242, agility = 190, freedom = 231 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Desastre iminente[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]迫り来る災厄[C]\\n各ハーフの最後の3分の1：\\n[CR]ディザスターブレイク[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]灾难将至[C]\\n每个半场的最后三分之一：[CR]灾厄断破[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]災難將至[C]\\n每個半場的最後三分之一：[CR]災厄斷破[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031300"
+head = "_face/06_GO3/c06031300/c06031300.g4tx"
+hair = "#959595"
+face = "#F6E5CB"
+iris = "#C6BB13"
+skin = "#F6E5CB"

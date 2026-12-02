@@ -1,9 +1,0 @@
-type = "VRFW.Game.Code"
-# The story sequences (Framework/Scripts/story_sequence.lua, docs/framework/story-sequence.md), asked by the menu part
-# VRFW.story_sequence (Interface/MenuEngine/_all/88_story_sequence.lua).
-schema = 2
-
-# (key "<mod>.<id>") -> { key, mod, chain, friendly, steps = { { kind, talk | tile, cleared_on_play, guests, level_sync } } } | nil, why
-[[VRFW.Command]]
-name = "CMND_VRFW_STORY_SEQUENCE_GET"
-handler = "VRFW.story_sequences.by_key"

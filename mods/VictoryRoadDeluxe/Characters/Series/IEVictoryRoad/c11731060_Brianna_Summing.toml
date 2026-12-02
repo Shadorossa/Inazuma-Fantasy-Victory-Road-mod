@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11731060"  # Brianna Summing
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0x4FE09C7A, level = 20 },                        # Acrobatic Keep
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "brianna_summing"  # Brianna Summing
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00870 = 20  # Acrobatic Keep
+who01030 = 38  # Sword of the King
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x51A77476  # MF/DF · mountain
+id = "c11731060"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Grande muralha musical[C]\\nPor cada aliado de [CP
 description.ja = "[CPASSIVE01]音楽の大城壁[C]\\nピッチ上の[CPASSIVE01]吹奏楽部[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]音乐长城[C]\\n场上每有1名[CPASSIVE01]管乐社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]音樂長城[C]\\n場上每有1名[CPASSIVE01]管樂社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11731060"
+head = "_face/11_VICTORY/c11731060/c11731060.g4tx"
+hair = "#564D30"
+face = "#EFA679"
+iris = ""
+skin = "#EFA679"

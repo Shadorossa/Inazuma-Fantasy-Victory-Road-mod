@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010970"  # Iggy Heade
-moves = [
-  { move = 0xC6978232, level = 15 },                        # Dinosaur Roar
-  { move = 0x39CB2F02, level = 23 },                        # Dragster
-  { move = 0xCABBA212, level = 26 },                        # Menacing Glare
-  { move = 0x7F15DC5F, level = 42 },                        # Desert Drift
-]
+id = "iggy_heade"  # Iggy Heade
+
+[edit.moves]
+whs01600 = 15  # Dinosaur Roar
+who00720 = 23  # Dragster
+who01150 = 26  # Menacing Glare
+who01180 = 42  # Desert Drift
 
 [[edit.cards]]
-id = 0x0686553C  # FW/MF · mountain
+id = "c04010970"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 189, control = 224, technique = 182, pressure = 171, physical = 219, intelligence = 161, agility = 211, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010970"
+head = "_face/04_GO1/c04010970/c04010970.g4tx"
+hair = "#F1B67B"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

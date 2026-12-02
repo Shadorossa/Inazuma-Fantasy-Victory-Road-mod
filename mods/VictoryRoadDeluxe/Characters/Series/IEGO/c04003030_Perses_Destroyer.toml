@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003030"  # Perses Destroyer
-moves = [
-  { move = 0xB0F8060A, level = 1 },                         # Ozone Flayer
-  { move = 0x7F15DC5F, level = 28 },                        # Desert Drift
-  { move = 0x8917BF4B, level = 40 },                        # Willy-Willy
-  { move = 0xC6978232, level = 44 },                        # Dinosaur Roar
-]
+id = "perses_destroyer"  # Perses Destroyer
+
+[edit.moves]
+whd00790 = 1  # Ozone Flayer
+who01180 = 28  # Desert Drift
+whd01260 = 40  # Willy-Willy
+whs01600 = 44  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0x42EE2DE9  # DF/MF · mountain
+id = "c04003030"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 181, technique = 130, pressure = 267, physical = 258, intelligence = 279, agility = 162, freedom = 221 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Destruidor de titãs[C]\\nAo ganhar um bloqueio: f
 description.ja = "[CPASSIVE01]巨神殺し[C]\\nブロック成功時：フィジカル[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]泰坦破坏者[C]\\n拦截成功时：体格[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]泰坦破壞者[C]\\n攔截成功時：體格[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003030"
+head = "_face/04_GO1/c04003030/c04003030.g4tx"
+hair = "#B8BDC1"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

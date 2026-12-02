@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012780"  # Drakaina Eastwick
-moves = [
-  { move = 0x6F918884, level = 13 },                        # Easy Breezy
-  { move = 0x1C4D4906, level = 26 },                        # Whirlpool
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-  { move = 0x768AB9C5, level = 54 },                        # Frosticle
-]
+id = "drakaina_eastwick"  # Drakaina Eastwick
+
+[edit.moves]
+who00740 = 13  # Easy Breezy
+whd00750 = 26  # Whirlpool
+whd00880 = 38  # Side Swipe
+who00750 = 54  # Frosticle
 
 [[edit.cards]]
-id = 0x2189AC72  # DF/MF · wind
+id = "c04012780"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012780"
+head = "_face/04_GO1/c04012780/c04012780.g4tx"
+hair = "#516396"
+face = "#F7E5CB"
+iris = "#A598BC"
+skin = "#F6E5CB"

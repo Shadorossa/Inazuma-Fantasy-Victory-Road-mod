@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036170"  # Nemy Minimiz
-moves = [
-  { move = 0xC2E6ADBF, level = 17 },                        # Log Roll
-  { move = 0x650FA58E, level = 35 },                        # Spin Out
-  { move = 0xBAE3B7FE, level = 38 },                        # Stealth Step
-  { move = 0x04941270, level = 48 },                        # Vac Attack
-]
+id = "nemy_minimiz"  # Nemy Minimiz
+
+[edit.moves]
+who00680 = 17  # Log Roll
+who00940 = 35  # Spin Out
+whd01340 = 38  # Stealth Step
+whd00640 = 48  # Vac Attack
 
 [[edit.cards]]
-id = 0xC0A11911  # MF/DF · wind
+id = "c06036170"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036170"
+head = "_face/06_GO3/c06036170/c06036170.g4tx"
+hair = "#B7DCE5"
+face = "#B7DCE5"
+iris = "#87D3B5"
+skin = "#B7DCE5"

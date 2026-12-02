@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035270"  # Gupas Melaka
-moves = [
-  { move = 0x039DBAAC, level = 5 },                         # Land of Ice
-  { move = 0xA9E3374B, level = 14 },                        # Cyclone Sprint
-  { move = 0xAF28F5A0, level = 29 },                        # The Tower
-  { move = 0xC79443BB, level = 47 },                        # Waterfall
-]
+id = "gupas_melaka"  # Gupas Melaka
+
+[edit.moves]
+whd00240 = 5  # Land of Ice
+whd00780 = 14  # Cyclone Sprint
+whd00280 = 29  # The Tower
+whd01310 = 47  # Waterfall
 
 [[edit.cards]]
-id = 0xD05208A6  # DF/MF · mountain
+id = "c06035270"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corta-fogo[C]\\nTensão ganha [CPASSIVE01]-5%[C] p
 description.ja = "[CPASSIVE01]ファイアウォール[C]\\n相手チーム全員の獲得テンション[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]防火墙[C]\\n对方全队获得的气势[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]防火牆[C]\\n對方全隊獲得的氣勢[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035270"
+head = "_face/06_GO3/c06035270/c06035270.g4tx"
+hair = "#EBB3A4"
+face = "#B7DCE5"
+iris = "#7E4F85"
+skin = "#B7DCE5"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023420"  # Gerald Fuss
 moves = [
-  { move = 0xB0F8060A, level = 8 },                         # Ozone Flayer
-  { move = 0xB60E3C60, level = 19 },                        # Plasma Cut
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x25276CB9, level = 57 },                        # Solar Surprise
+  { move = "whd00790", level = 8 },                         # Ozone Flayer
+  { move = "who01000", level = 19 },                        # Plasma Cut
+  { move = "whd00530", level = 38 },                        # Perfect Tower
+  { move = "whd00870", level = 57 },                        # Solar Surprise
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x70A3B320, level = 43 },                        # wkd00830
+  { move = "wkd00830", level = 43 },                        # wkd00830
 ]
 
 [[edit.cards]]
-id = 0x804BECA0  # DF/MF · wind
+id = "c05023420"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Ozônio lunar[C]\\nQuando um colega «Velocista» 
 description.ja = "[CPASSIVE01]月のオゾン[C]\\n「スピードスター」の味方のダッシュ時：\\nプレッシャー[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]月之臭氧[C]\\n「速度型」的队友冲刺时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]月之臭氧[C]\\n「速度型」的隊友衝刺時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023420"
+head = "_face/05_GO2/c05023420/c05023420.g4tx"
+hair = "#CC9D7D"
+face = "#F0CFB0"
+iris = "#6B4E40"
+skin = "#EFCFB0"

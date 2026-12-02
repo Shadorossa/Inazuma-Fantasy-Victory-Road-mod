@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020350_5000"  # Zhuge Liang
-moves = [
-  { move = 0xCA30B441, level = 15 },                        # Thundertaker
-  { move = 0x6BA49049, level = 38 },                        # Mystic Mist
-  { move = 0x64CDCFB9, level = 50 },                        # Rising Dragon
-  { move = 0x0D368F6B, level = 55 },                        # Heaven's Time
-]
+
+[edit.moves]
+whs02210 = 15  # Thundertaker
+whd00900 = 38  # Mystic Mist
+who00840 = 50  # Rising Dragon
+who00200 = 55  # Heaven's Time
 
 [[edit.cards]]
-id = 0x3B4DD475  # MF/FW · wind
+id = "c05020350_5000"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 289, technique = 215, pressure = 193, physical = 181, intelligence = 277, agility = 189, freedom = 217 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020350_5000"
+head = "_face/05_GO2/c05020350/c05020350.g4tx"
+hair = "#7F5772"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

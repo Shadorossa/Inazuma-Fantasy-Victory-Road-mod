@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011940"  # Walter Skimmer
-moves = [
-  { move = 0x4B3099D5, level = 13 },                        # Stomper Stopper
-  { move = 0xA9062A29, level = 19 },                        # Ultrasonic
-  { move = 0x1C2DC89A, level = 37 },                        # Menace Elbow
-  { move = 0x9AF2229C, level = 38 },                        # Gravity Point
-]
+id = "walter_skimmer"  # Walter Skimmer
+
+[edit.moves]
+whk00990 = 13  # Stomper Stopper
+whk00820 = 19  # Ultrasonic
+whk01220 = 37  # Menace Elbow
+whk00900 = 38  # Gravity Point
 
 [[edit.cards]]
-id = 0x9517619A  # GK/DF · forest
+id = "c04011940"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 169, control = 219, technique = 209, pressure = 189, physical = 200, intelligence = 196, agility = 224, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011940"
+head = "_face/04_GO1/c04011940/c04011940.g4tx"
+hair = "#E1E8D9"
+face = "#F7E5CB"
+iris = "#6D83D8"
+skin = "#F6E5CB"

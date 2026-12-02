@@ -1,0 +1,74 @@
+type = "VRFW.Framework.DeclSchema"
+# Declaration schema for [[VRFW.ShopLock]] and [[VRFW.ShopLockText]] (content\shop_locks\*.toml); an unknown key, wrong type or out-of-range value drops that declaration with a warning.
+schema = 1
+
+[[add]]
+# v2 words, read beside the v1 ones until the switch: the type, its kind folder and its format version.
+id = "VRFW.Shop.Lock"
+version = 1
+label = "Shop locks"
+label_es = "Bloqueos de tienda"
+doc = "Shops whose rows hidden by an unmet progress condition are shown as locked instead of left out, and rows locked until their item is earned in play."
+doc_es = "Tiendas cuyas filas ocultas por una condición de progreso no cumplida se muestran bloqueadas en lugar de omitirse, y filas bloqueadas hasta conseguir su objeto jugando."
+
+[add.entry.ShopLock]
+doc = "shops whose rows hidden by an unmet progress condition are listed as locked (padlock, greyed, not buyable, what unlocks them as their name) instead of left out"
+shops = { type = "ids", doc = "the shops: SHOP_INFO ids (0x…) or their key names (crc32); needed unless all_shops = true" }
+all_shops = { type = "bool", default = false, doc = "every shop of the game and of the mods" }
+items = { type = "ids", ref = "item", doc = "only the rows selling these items (names or ids); none = every row of the shops" }
+keep_hidden = { type = "ids", doc = "flags (names or ids) whose mention in a row's condition keeps the row hidden: a hide or a page selector, not a progress gate" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.ShopLock.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"
+
+[add.entry.ShopLockText]
+doc = "what a locked row waiting for one of these global bit flags shows (the framework names story chapters, matches and Chronicle pieces by itself)"
+flags = { type = "ids", required = true, doc = "global bit flags (names or ids)" }
+text = { type = "string", required = true, doc = "text key of the sentence (a [[row]] of the mod's text, any table searched by CMND_TEXT_GET)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.ShopLockText.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"
+
+[add.entry.ShopRowLock]
+doc = "rows a shop lists normally that stay locked (greyed, not buyable, the lock text as their name) until their unlock condition holds; a condition that lifts the lock (a cheat row) opens them all at once. Its items are the ones whose own record names it: `shop_lock = \"<mod>.<id>\"` on a move, an aura command, an item or a record of a type whose schema has that field (docs/framework/shop-locks.md)"
+shops = { type = "ids", doc = "the shops: SHOP_INFO ids (0x…) or their key names (crc32); needed unless all_shops = true" }
+all_shops = { type = "bool", default = false, doc = "every shop of the game and of the mods" }
+unlock = { type = "string", values = ["earned", "earned_or_won"], default = "earned", doc = "what unlocks a row: earned = the save obtained its item in play, not bought (VRFW.earned, docs/framework/earned-items.md); earned_or_won = that, or the save won a match that can give it: a Chronicle board match whose drop row at that difficulty draws it, or a chain board match tile that plays such a game or lists it in its own drops (VRFW.earned.sources, docs/framework/shop-locks.md)" }
+lifted_when = { type = "when", doc = "while these conditions hold (e.g. a cheat row: { option = \"<mod>.<row>\", equals = 1 }) no row of this lock is locked; read each time a row is drawn: no restart" }
+text = { type = "string", required = true, doc = "text key of what a locked row shows as its name and in the notice (a [[row]] of the mod's text, any table searched by CMND_TEXT_GET)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.ShopRowLock.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"
+
+[add.entry.ShopRowLockOffMode]
+doc = "a game mode (a VRFW.Framework.GameMode key) in which no [[VRFW.Shop.RowLock]] applies: its rows wait for nothing earned in Chronicle or the Taisen Route there (the story's shops must never softlock); the game's own row conditions still apply"
+mode = { type = "string", required = true, doc = "the mode key, e.g. story" }
+
+[add.entry.ShopRowLockOffMode.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"
+
+[add.entry.ShopUnlockAll]
+doc = "a switch (a cheat row) that, while its conditions hold and the game is offline, skips every requirement of every shop row of every mod: the game's own row conditions (story chapter, Chronicle and match clears, flags, any other), the progress locks of [[VRFW.Shop.Lock]] and every [[VRFW.Shop.RowLock]]; a hide (VRFW_ROW_HIDDEN, a lock's keep_hidden flags) stays hidden and a shop lists one row per item"
+on_when = { type = "when", required = true, doc = "the conditions under which every row is open (e.g. { option = \"<mod>.<row>\", equals = 1, default = 0 }); read each time a shop builds its rows: no restart" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.ShopUnlockAll.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

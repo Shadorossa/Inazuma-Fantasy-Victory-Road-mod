@@ -1,12 +1,13 @@
 -- BasicQOL's combo partner picker on VictoryRoadDeluxe's skill board (victoryroaddeluxe_skill_board_menu), which takes
 -- the place of the retail ability board while that mod is on. The board offers extension points (its parts/host.lua):
--- VictoryRoadDeluxe's Techniques/SkillBoard/combo_partners_board.toml (if_mod = "BasicQOL") declares this file's X action and move detail
--- entry on them and adds the picker's layers and the performer faces to the screen. The picker, its save blob and its texts are this
+-- Techniques/ComboPartners/skill_board_action.toml (if_mod = "VictoryRoadDeluxe") declares this file's X action and move detail
+-- entry on them; skill_board_layers.toml adds the picker's layers and the partner row to the screen. The picker, its save blob and its texts are this
 -- mod's; the shared picker is basicqol_cp_core.lua, which graft.toml includes below.
 --   X on a move row whose move needs partners: the partner list over the board, then the confirm popup with the
 --   performer cards (basicqol_cp_gw.lua) and CMND_BASICQOL_COMBO_SET.
---   The move detail: one face per performer right of the learn level tab (the player, the move's fixed partners, the
---   chosen ones, «?» for a free slot the match picks at random).
+--   The move detail: the partner row under the move window's «IA activada» tag, one face per partner (the
+--   chosen ones, a fixed partner of the move in the squad for a slot with no choice); nothing for a solo move or while
+--   every slot is left to the match's random pick. Layout: partner_row_layout.toml.
 -- Definitions and handler registrations only at chunk load: the framework is read when a handler or the action runs.
 do
 @CORE@
@@ -17,16 +18,12 @@ do
     -- The board's help line under the rows.
     HELP_LINE = @crc:mainmenu90_05_content_guide_line01@,
     HELP_TEXT = @crc:_text_guide01@,
-    -- The picker draws over the move panel (657, 658) and the performer faces.
+    -- The picker draws over the move panel (657, 658) and the partner row.
     PRIO = {BG = 700, LIST = 701, ITEM = 702},
     FACES = {
       LAYER = @crc:basicqol_cp_face@,
-      -- The faces' size on screen, the space between two faces and the gap after the learn level tab.
-      SIZE = 60, SPACE = 8, GAP = 12,
-      -- The object's face (Interface/Menus/combo_partners.toml): 96 units wide, its centre 40 units above the layer origin.
-      FACE_WIDTH = 96, FACE_CENTRE_Y = 40,
-      -- Over the move detail windows (656-658), under the picker.
-      PRIORITY = 690,
+      -- Where the row goes under the tag and the object's frame (partner_row_layout.toml).
+      ROW = @PARTNER_ROW@,
       -- The dark rounded square behind each face: the plate row's teambuff_base01 of soccer11_20.g4tx.
       PLATE_TEXTURE = 4021797290,
       PLATE_SPRITE = @crc:teambuff_base01@,
@@ -40,7 +37,7 @@ do
       ROW_TEXTS = {@crc:_text_list01_on@, @crc:_text_list01_off@},
     },
   }
-  -- The performers the move detail wants (nil = none), the board's helpers, the face instances set up so far and the
+  -- The partners the move detail wants (nil = none), the screen's helpers, the face instances set up so far and the
   -- last drawn line written to the log.
   BasicQOL.combo_partners.board_faces = {want = nil, screen = nil, ready = {}, logged = nil}
 
@@ -99,7 +96,7 @@ do
     return nil
   end
 
-  -- The performer face instances the screen made (the add_layer count of combo_partners_board.toml); 0 before.
+  -- The partner row face instances the screen made (the add_layer count of combo_partners_board.toml); 0 before.
   local function face_count()
     local n = VRFW.host.menu_command(@crc:CMND_GET_CREATE_LAYER_NUM@, BasicQOL.combo_partners.SKILL_BOARD.FACES.LAYER)
     return type(n) == "number" and n or 0
@@ -119,7 +116,7 @@ do
     return true
   end
 
-  --- Hides the performer faces (the wanted performers stay for the next draw).
+  --- Hides the partner row (the wanted partners stay for the next draw).
   function BasicQOL.combo_partners.board_faces_hide()
     local F = BasicQOL.combo_partners.SKILL_BOARD.FACES
     for i = 0, face_count() - 1 do
@@ -129,7 +126,7 @@ do
     end
   end
 
-  -- Face instance `i` as a bare face in its dark frame: the list row parts of the object hidden.
+  -- Face instance `i` as partner `e`: his face in its dark frame, the list row parts of the object hidden.
   local function face_fill(i, e)
     local P = BasicQOL.combo_partners
     local F, R = P.SKILL_BOARD.FACES, P.R
@@ -152,63 +149,74 @@ do
     VRFW.host.menu_command(@crc:CMND_SET_MESH_VISIBLE@, L, F.PLATE_MESH, true, i)
   end
 
-  --- Draws the wanted performers right of the move detail's learn level tab, once every instance is set up.
+  --- Draws the wanted partners in a row under the move window's «IA activada» tag (the screen's ai_tag_place), once
+  --- every face instance is set up; hides the row while the tag is hidden.
   function BasicQOL.combo_partners.board_faces_draw()
     local P = BasicQOL.combo_partners
     local S, F = P.board_faces, P.SKILL_BOARD.FACES
     if S.want == nil or S.screen == nil or not faces_ready() then
       return
     end
-    local x0, y0, after_tab = S.screen.level_tab_end()
-    if type(x0) ~= "number" or type(y0) ~= "number" then
+    local tag_x, tag_y = S.screen.ai_tag_place()
+    if type(tag_x) ~= "number" or type(tag_y) ~= "number" then
       P.board_faces_hide()
       return
     end
-    local scale = F.SIZE / F.FACE_WIDTH
+    local row, object = F.ROW, F.ROW.object
+    local scale = row.frame / object.frame_side
     local drawn = {}
     for i = 0, face_count() - 1 do
       local e = S.want[i + 1]
       if e ~= nil then
-        local x = x0 + F.GAP + F.SIZE / 2 + i * (F.SIZE + F.SPACE)
-        VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_POS@, F.LAYER, x, y0 - F.FACE_CENTRE_Y * scale, 0, i)
+        local x = tag_x + row.left + i * row.pitch - object.frame_left * scale
+        local y = tag_y - row.below_tag - object.frame_top * scale
+        VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_POS@, F.LAYER, x, y, 0, i)
         VRFW.host.menu_command(@crc:CMND_SET_LAYER_LOCAL_SCALE@, F.LAYER, scale, scale, 1, i)
         face_fill(i, e)
-        drawn[#drawn + 1] = string.format("%08X", P.U32(e.hdl or 0))
+        drawn[#drawn + 1] = string.format("%08X", P.U32(e.hdl))
       end
       VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, F.LAYER, i, e ~= nil)
     end
-    local line = table.concat(drawn, " ") .. (after_tab and " after the level tab" or " after the AI use tag")
+    local line = table.concat(drawn, " ") .. string.format(" under the AI tag at %.0f, %.0f", tag_x, tag_y)
     if line ~= S.logged then
       S.logged = line
-      P.log("board faces", line)
+      P.log("partner row", line)
     end
   end
 
-  -- The performers of `move` for the board's player: the player, the move's fixed partners in the squad, the chosen
-  -- partners (0 = the match's random pick).
-  local function board_performers(board, player, move, info)
+  -- The partners of `move` who play it with the board's player: each slot's chosen partner, else the move's fixed
+  -- partner of that slot when he is in the squad; a slot left to the match's random pick shows nobody.
+  local function board_partners(board, player, move, info)
     local P = BasicQOL.combo_partners
     local squad = {}
     for _, m in ipairs(P.dock_members(board.dock()) or {}) do
       local chara = VRFW.host.command(P.CHARA_INFO, m.hdl, 1)
       squad[#squad + 1] = {hdl = m.hdl, chara = P.U32(chara)}
     end
-    return P.performers(player, squad, P.get(player, move), info)
+    local partners = {}
+    for k, e in ipairs(P.performers(player, squad, P.get(player, move), info)) do
+      if k > 1 and P.U32(e.hdl) ~= 0 then
+        partners[#partners + 1] = e
+      end
+    end
+    return partners
   end
 
-  --- The move detail now shows `move` (0 = hidden): the faces follow it.
+  --- The move detail now shows `move` (0 = hidden) on `board` (a screen that answers chara, dock and ai_tag_place):
+  --- the partner row follows it, and shows nothing for a solo move or a move with no partner set.
   function BasicQOL.combo_partners.board_faces_for(board, move)
     local P = BasicQOL.combo_partners
     local S = P.board_faces
     S.screen = board
     local info = (move ~= 0 and not P.picking) and P.combo_info(move) or nil
     local player = P.U32(board.chara())
-    if info == nil or player == 0 then
+    local partners = (info ~= nil and player ~= 0) and board_partners(board, player, P.U32(move), info) or {}
+    if #partners == 0 then
       S.want = nil
       P.board_faces_hide()
       return
     end
-    S.want = board_performers(board, player, P.U32(move), info)
+    S.want = partners
     P.board_faces_draw()
   end
 
@@ -220,7 +228,7 @@ do
     if P.ours(layer) then
       P.setup_layer(layer, instance, B.PRIO)
     elseif layer == B.FACES.LAYER and type(instance) == "number" then
-      VRFW.host.menu_command(@crc:CMND_SET_DRAW_PRIORITY@, layer, instance, B.FACES.PRIORITY, true)
+      VRFW.host.menu_command(@crc:CMND_SET_DRAW_PRIORITY@, layer, instance, B.FACES.ROW.priority, true)
       VRFW.host.menu_command(@crc:CMND_SET_LAYER_VISIBLE@, layer, instance, false)
       P.face_forget(layer, instance)
       P.board_faces.ready[instance] = true
@@ -242,7 +250,7 @@ do
   end})
 
   --- The board's move detail entry (declared beside the X action): the board tells which move its move detail shows
-  --- (ctx.move, 0 while it is hidden) and its helpers (ctx.screen); the performer faces follow it.
+  --- (ctx.move, 0 while it is hidden) and its helpers (ctx.screen); the partner row follows it.
   function BasicQOL.combo_partners.skill_board_move_detail(phase, ctx)
     if phase == "move_detail" and type(ctx) == "table" and type(ctx.screen) == "table" then
       BasicQOL.combo_partners.board_faces_for(ctx.screen, ctx.move or 0)

@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Serow soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000140.g4pk) on its model.
+
+[[add]]
+id = "wso000140"  # Kamoshika
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [120, 130, 150, 170, 220]
+level_costs = "fast"
+roulette = ["knockdown:2", "dribble_up:1", "miss", "knockdown:1", "dribble_up:1", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000140"
+model = "a000140"
+auras = ["wso000140"]

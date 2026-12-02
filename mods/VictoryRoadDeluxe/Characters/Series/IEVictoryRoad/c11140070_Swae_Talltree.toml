@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11140070"  # Swae Talltree
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0xC42D6F54, level = 30 },                        # Aikido
-  { move = 0xDCF43422, level = 38 },                        # Aurora Dribble
-]
+id = "swae_talltree"  # Swae Talltree
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00750 = 20  # Whirlpool
+who00380 = 30  # Aikido
+who00290 = 38  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x94791D5F  # DF/MF · wind
+id = "c11140070"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 193, technique = 180, pressure = 208, physical = 271, intelligence = 242, agility = 196, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Maré baixa[C]\\nQuando um adversário «Velocista
 description.ja = "[CPASSIVE01]干潮[C]\\n「スピードスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]退潮[C]\\n「速度型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]退潮[C]\\n「速度型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11140070"
+head = "_face/11_VICTORY/c11140070/c11140070.g4tx"
+hair = "#4F4957"
+face = "#F2C5A6"
+iris = "#332A3D"
+skin = "#F2C5A6"

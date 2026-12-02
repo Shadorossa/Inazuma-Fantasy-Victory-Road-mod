@@ -1,0 +1,80 @@
+type = "VRFW.Team"
+
+read_order = "Chronicle"
+
+schema = 3
+
+language = "en"
+
+
+# Schilleros (go_07, 3DS team 0BA26257; template tm_cro_ares_0820)
+[[add]]
+based_on = "tm_cro_ares_0820"
+level = 89
+series = "GO1"
+kit = { home = "go1_1300_kit", flip = true }  # Ancient Darkness Kit worn with its away model: the closest Victory Road kit to the original Ancient Wear (away) (research/build/taisen_route_kits.tsv).
+roster = "exact"
+name = { all = "Group Schiller", es = "Schilleros", ja = "キラリレーテッズ" }
+short = { all = "Group Schiller", es = "Schilleros", ja = "キラリレーテッズ" }
+emblem = "VictoryRoadDeluxe.go_sonny_m16"
+
+[[add.member]]
+player = "c02022610"  # Beluga
+number = 1
+moves = { whd00240 = 1, whk00790 = 1, whk00860 = 1 }
+captain = true  # the first player of the original line-up (the sources name no captain)
+
+[[add.member]]
+player = "c04000150"  # Aitor Cazador
+number = 2
+moves = { whd00730 = 1, who00780 = 1, who00040 = 1, whd00840 = 1 }
+
+[[add.member]]
+player = "c02021430"  # Kiburn
+number = 3
+moves = { who00670 = 1, whd00730 = 1, whs01540 = 1 }
+
+[[add.member]]
+player = "c07100050"  # Isabelle Trick
+number = 4
+moves = { whs01480 = 1, who00730 = 1, who00820 = 1 }
+
+[[add.member]]
+player = "c04017470"  # Ethan Whitering
+number = 5
+moves = { whs01510 = 1, who00870 = 1, whk00870 = 1 }
+
+[[add.member]]
+player = "c05026610"  # Jordan Greenway
+number = 6
+moves = { whs01570 = 1, whd00900 = 1, who00820 = 1 }
+
+[[add.member]]
+player = "c05026620"  # Dave Quagmire
+number = 7
+moves = { whd00820 = 1, whs01550 = 1, who00040 = 1, whs01540 = 1 }
+
+[[add.member]]
+player = "c11902340"  # Xavier Foster
+number = 8
+moves = { whs00510 = 1, who00800 = 1 }
+
+[[add.member]]
+player = "c04000310"  # Friedrich Schiller
+number = 9
+moves = { whs01510 = 1, who00790 = 1, whs00510 = 1 }
+
+[[add.member]]
+player = "c03030690"  # Claude Beacons
+number = 10
+moves = { who00770 = 1, whs00030 = 1, whs01630 = 1 }
+
+[[add.member]]
+player = "c03030710"  # Bryce Whitingale
+number = 11
+moves = { whs00440 = 1, who00750 = 1, whs01630 = 1 }
+
+# each player plays its card's first 4 moves (the engine reads them from the card; the Hiper comes from its slot 9)
+[[edit]]
+id = "go_sonny_m16"
+card_moves = 4

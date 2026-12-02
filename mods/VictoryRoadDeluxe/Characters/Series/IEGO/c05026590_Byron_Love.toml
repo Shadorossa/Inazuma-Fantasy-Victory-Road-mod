@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05026590"  # Byron Love
 birthday = { month = 5, day = 17 }
-moves = [
-  { move = 0x0D368F6B, level = 1 },                         # Heaven's Time
-  { move = 0x1C8CE2B8, level = 1 },                         # God Knows
-  { move = 0x7577A26A, level = 50 },                        # God Break
-  { move = 0x3A4FFB6C, level = 66 },                        # The Ikaros
-]
 celebrations = ["VictoryRoadDeluxe.cross_afuro"]
 celebration_auto = "VictoryRoadDeluxe.cross_afuro"
 
+[edit.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
 [[edit.cards]]
-id = 0x55A3AF6E  # MF/FW · forest
+id = "c05026590"  # MF/FW · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 301, control = 277, technique = 279, pressure = 166, physical = 151, intelligence = 263, agility = 154, freedom = 259 }
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Aura divina[C]\\nPor cada colega «Divino» em cam
 description.ja = "[CPASSIVE01]神のオーラ[C]\\nピッチ上の「神」の味方1人につき：\\nその全員の必殺技の威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]神圣灵气[C]\\n场上每有1名「神圣」的队友：\\n其中每人的必杀技威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]神聖靈氣[C]\\n場上每有1名「神聖」的隊友：\\n其中每人的必殺技威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026590"
+head = "_face/05_GO2/c05026590/c05026590.g4tx"
+hair = "#C8CB92"
+face = "#F8C79C"
+iris = "#B52D03"
+skin = "#F8C79C"

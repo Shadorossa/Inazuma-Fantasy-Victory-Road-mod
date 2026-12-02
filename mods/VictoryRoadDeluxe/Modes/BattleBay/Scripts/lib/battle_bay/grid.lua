@@ -42,6 +42,30 @@ function Grid.is_campaign(menu)
   return view ~= nil and (view.Campaign or 0) ~= 0
 end
 
+-- The grid's Decide slot: the profile site the hook BattleBayDecide sits on (Features\battle_bay_campaign.toml).
+local DECIDE_SLOT = "BattleBay.EnjoyMenuCtorVtable"
+local POINTER_SIZE = 8
+
+-- Decides `layer_pointer` / `slot` on `menu` as the game does, through the menu's own virtual Decide, so every script's
+-- `hook:BattleBayDecide` handlers run (the native function behind the slot would skip them); true, or nil and why.
+function Grid.decide(menu, layer_pointer, slot)
+  local site = VRFW.game.entry(DECIDE_SLOT)
+  local slot_address = type(site) == "table" and site.address or nil
+  if type(slot_address) ~= "number" then
+    return nil, "the Decide slot " .. DECIDE_SLOT .. " is not resolved"
+  end
+  local vtable = VRFW.memory.read("ptr", menu)
+  local index = type(vtable) == "number" and (slot_address - vtable) / POINTER_SIZE or nil
+  if index == nil or index < 0 or index ~= math.floor(index) then
+    return nil, "the menu's vtable does not hold the Decide slot"
+  end
+  local ok, why = pcall(VRFW.call_vslot, menu, index, "ptr, u32, u64 -> u64", layer_pointer, slot, 0)
+  if not ok then
+    return nil, tostring(why)
+  end
+  return true
+end
+
 -- The layer hash a Decide was called with (its second argument points at it).
 function Grid.decided_layer(layer_pointer)
   return VRFW.memory.read("u32", layer_pointer)

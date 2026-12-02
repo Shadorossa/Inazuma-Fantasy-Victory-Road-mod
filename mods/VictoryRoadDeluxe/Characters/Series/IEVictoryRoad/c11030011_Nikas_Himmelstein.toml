@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11030011"  # Nikas Himmelstein
 # His South Cirrus row has no bank of its own (voice_bank 0 looked for c11030011 and stayed silent): it speaks with the
 # bank of his base row c11030010, the same name text, as the Cross versions get through `based_on`.
-base = { voice_bank = 0x12ABBB1E }  # crc32("c11030010")
-moves = [
-  { move = 0x75F0D2D7, level = 13 },                        # Sunshine Splitter
-  { move = 0x4EA586F0, level = 20 },                        # Grand Glow
-  { move = 0x7238D1B5, level = 30 },                        # Foil Formula
-  { move = 0x637C031A, level = 30 },                        # No Escape
-]
+base = { voice_bank = "c11030010" }  # crc32("c11030010")
+
+[edit.moves]
+whs10020 = 13  # Sunshine Splitter
+who10050 = 20  # Grand Glow
+whd10030 = 30  # Foil Formula
+whd00400 = 30  # No Escape
 
 [[edit.cards]]
-id = 0xCC5885FA  # FW/DF · fire
+id = "c11030011"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Leveza contagiante[C]\\nAgilidade [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]伝わる軽やかさ[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]轻盈感染全队[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]輕盈感染全隊[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11030011"
+head = "_face/11_VICTORY/c11030011/c11030011.g4tx"
+hair = "#808354"
+face = "#C38C77"
+iris = "#8B8BC1"
+skin = "#C38C77"

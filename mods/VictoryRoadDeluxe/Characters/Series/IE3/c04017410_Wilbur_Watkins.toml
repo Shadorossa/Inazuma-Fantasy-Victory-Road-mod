@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04017410"  # Wilbur Watkins
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x7FE98F60, level = 10 },                        # Ganymede Ray
-  { move = 0xB4757AB8, level = 40 },                        # Divine Stamp
-  { move = 0x6DAEF91C, level = 55 },                        # Supernova
-]
+id = "wilbur_watkins"  # Wilbur Watkins
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whs00700 = 10  # Ganymede Ray
+whd00190 = 40  # Divine Stamp
+whs00810 = 55  # Supernova
 
 [[edit.cards]]
-id = 0xC5D35950  # FW/MF · forest
+id = "c04017410"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sequência do revezamento[C]\\nPor cada colega da 
 description.ja = "[CPASSIVE01]リレーの勢い[C]\\nピッチ上のGOシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]接力气势[C]\\n场上每有1名GO系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]接力氣勢[C]\\n場上每有1名GO系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04017410"
+head = "_face/02_IE2/c02021490/c02021490.g4tx"
+hair = "#C6EAF8"
+face = "#BE8E68"
+iris = "#C15467"
+skin = "#BE8E68"

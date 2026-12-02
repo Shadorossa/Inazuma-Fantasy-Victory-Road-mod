@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035360"  # Unahr Giil
-moves = [
-  { move = 0xA9A7000B, level = 1 },                         # Bouncing Bunny
-  { move = 0x7C6D5B0E, level = 20 },                        # Astro Break
-  { move = 0x568262FA, level = 35 },                        # Dark Tornado
-  { move = 0x7FE98F60, level = 45 },                        # Ganymede Ray
-]
+id = "unahr_giil"  # Unahr Giil
+
+[edit.moves]
+whs01940 = 1  # Bouncing Bunny
+whs00500 = 20  # Astro Break
+whs00430 = 35  # Dark Tornado
+whs00700 = 45  # Ganymede Ray
 
 [[edit.cards]]
-id = 0xC88B53D0  # FW/MF · forest
+id = "c06035360"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 277, technique = 228, pressure = 212, physical = 193, intelligence = 244, agility = 165, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contra-ataque letal[C]\\nSe estiver a perder: pode
 description.ja = "[CPASSIVE01]必殺カウンター[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]致命反击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]致命反擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035360"
+head = "_face/06_GO3/c06035360/c06035360.g4tx"
+hair = "#DDC0BD"
+face = "#C0DBD2"
+iris = "#000000"
+skin = "#C0DBD2"

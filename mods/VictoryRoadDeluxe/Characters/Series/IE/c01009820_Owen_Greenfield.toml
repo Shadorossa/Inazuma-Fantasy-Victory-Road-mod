@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009820"  # Owen Greenfield
-moves = [
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x60397CCA, level = 25 },                        # Cross Drive
-  { move = 0x4E5B398C, level = 33 },                        # Acrobat Bomber
-  { move = 0x7A67325B, level = 42 },                        # Flame Dance
-]
+id = "owen_greenfield"  # Owen Greenfield
+
+[edit.moves]
+who00080 = 20  # Zigzag Spark
+whs00210 = 25  # Cross Drive
+whs00520 = 33  # Acrobat Bomber
+whd00410 = 42  # Flame Dance
 
 [[edit.cards]]
-id = 0x686382D3  # MF/FW · forest
+id = "c01009820"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 259, technique = 279, pressure = 200, physical = 186, intelligence = 251, agility = 190, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Impulso contundente[C]\\nNo início de cada parte:
 description.ja = "[CPASSIVE01]強烈な衝動[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]重击冲劲[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]重擊衝勁[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009820"
+head = "_face/01_IE1/c01009820/c01009820.g4tx"
+hair = "#EADDBA"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

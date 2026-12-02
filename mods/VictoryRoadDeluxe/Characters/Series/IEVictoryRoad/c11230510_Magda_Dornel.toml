@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230510"  # Magda Dornel
-moves = [
-  { move = 0xB4B4D106, level = 1 },                         # Dragon Cannon
-  { move = 0xDA3FF6C9, level = 13 },                        # Criss-Cross
-  { move = 0xB7300568, level = 20 },                        # Double Tornado
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-]
+id = "magda_dornel"  # Magda Dornel
+
+[edit.moves]
+whs00580 = 1  # Dragon Cannon
+who00790 = 13  # Criss-Cross
+whs00780 = 20  # Double Tornado
+whd00340 = 30  # Volcano Cut
 
 [[edit.cards]]
-id = 0xF05CD68C  # FW/DF · fire
+id = "c11230510"  # FW/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 239, technique = 213, pressure = 173, physical = 213, intelligence = 182, agility = 190, freedom = 247 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rugido de Brasa[C]\\nPoder de [CR]Canhão do Drag�
 description.ja = "[CPASSIVE01]燠火の咆哮[C]\\nチーム全員の[CR]ドラゴンキャノン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬的咆哮[C]\\n全队[CR]神龙加农炮[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼的咆哮[C]\\n全隊[CR]神龍加農砲[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230510"
+head = "_face/11_VICTORY/c11230510/c11230510.g4tx"
+hair = "#BF484C"
+face = "#C38C77"
+iris = "#7A8388"
+skin = "#C38C77"

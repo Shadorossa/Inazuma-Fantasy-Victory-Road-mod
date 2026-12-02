@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11806060"  # Simeur Feromont
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x19C3F43D, level = 20 },                        # Eternal Blizzard
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "simeur_feromont"  # Simeur Feromont
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whs00440 = 20  # Eternal Blizzard
+whd00790 = 30  # Ozone Flayer
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x7A8684CA  # DF/FW · wind
+id = "c11806060"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 198, technique = 194, pressure = 217, physical = 232, intelligence = 271, agility = 217, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pontapé coletivo[C]\\nRemate [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]全員のキック[C]\\nチーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体踢力[C]\\n全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體踢力[C]\\n全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806060"
+head = "_face/11_VICTORY/c11806060/c11806060.g4tx"
+hair = "#EFE7DA"
+face = "#F9E4F7"
+iris = ""
+skin = "#F9E4F7"

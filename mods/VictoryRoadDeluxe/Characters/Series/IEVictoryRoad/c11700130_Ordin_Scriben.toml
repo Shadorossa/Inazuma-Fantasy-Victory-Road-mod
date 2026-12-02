@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700130"  # Ordin Scriben
-moves = [
-  { move = 0x5F989B9E, level = 1 },                         # Wyvern Crash
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0xAD6E4BF9, level = 30 },                        # Harvest
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "ordin_scriben"  # Ordin Scriben
+
+[edit.moves]
+whs00830 = 1  # Wyvern Crash
+whd00090 = 20  # Shadow Stitch
+whd00180 = 30  # Harvest
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0xD20EF7B1  # DF/GK · forest
+id = "c11700130"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Regulamento à letra[C]\\nCom um adversário de [C
 description.ja = "[CPASSIVE01]規則どおりに[C]\\n[CPASSIVE01]生徒会[C]の相手がピッチにいる間：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]严守章程[C]\\n场上有[CPASSIVE01]学生会[C]的对手时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]嚴守章程[C]\\n場上有[CPASSIVE01]學生會[C]的對手時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700130"
+head = "_face/11_VICTORY/c11700130/c11700130.g4tx"
+hair = "#363833"
+face = "#E6BEA5"
+iris = "#000000"
+skin = "#E6BEA5"

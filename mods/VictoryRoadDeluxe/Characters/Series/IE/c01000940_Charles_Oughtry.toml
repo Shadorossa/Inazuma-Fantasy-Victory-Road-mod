@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000940"  # Charles Oughtry
-moves = [
-  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-  { move = 0x01DB04F5, level = 30 },                        # Defence Scan
-  { move = 0xB3BD79DA, level = 60 },                        # Patriot Shot
-]
+
+[edit.moves]
+whs00230 = 1  # Psycho Shot
+who00420 = 20  # Meteor Shower
+whd00140 = 30  # Defence Scan
+whs00180 = 60  # Patriot Shot
 
 [[edit.cards]]
-id = 0x42F300E8  # MF/FW · mountain
+id = "c01000940"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 213, technique = 185, pressure = 223, physical = 142, intelligence = 208, agility = 188, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Controle mental[C]\\nTécnica [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]マインドコントロール[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]精神控制[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]精神控制[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000940"
+head = "_face/01_IE1/c01000940/c01000940.g4tx"
+hair = "#43586D"
+face = "#BD944A"
+iris = "#000000"
+skin = "#BD944A"

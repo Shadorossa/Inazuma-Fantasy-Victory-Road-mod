@@ -68,6 +68,12 @@ game = "Board.BadgeEquip"
 name = "VictoryRoadDeluxe.BadgeUnequip"
 game = "Board.BadgeUnequip"
 
+# RefreshByHandle(handle, 1, 0, 0): the game's refresh of a character after a role change, as the ability board's commit
+# runs it: the 5 team passive entries follow the badge the way every load computes them (board_role.lua).
+[[VRFW.Function]]
+name = "VictoryRoadDeluxe.CharaRefresh"
+game = "Chara.RefreshByHandle"
+
 # Item.Add(out handle, item, count, flags | 0): one copy of a medal when the save holds no stack of it (board_role.lua).
 [[VRFW.Function]]
 name = "VictoryRoadDeluxe.ItemAdd"
@@ -88,13 +94,26 @@ game = "CharaData"
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_GET_ROLE"
 handler = "VictoryRoadDeluxe.BoardRole.Get"
-needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
 
 # (handle, role 0..2) -> status, role now (the matches missing on status -10)
 [[VRFW.Command]]
 name = "CMND_VICTORYROADDELUXE_SET_ROLE"
 handler = "VictoryRoadDeluxe.BoardRole.Set"
-needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# (handle, team set, team) -> the role he wears after taking the one of his slot in that team | false (the staff slot check hook)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FOLLOW_SLOT_ROLE"
+handler = "VictoryRoadDeluxe.BoardRole.FollowSlot"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
+
+# (team set, team) -> how many members changed role after taking the ones of their slots in that team | false (the
+# game's whole-team check hook)
+[[VRFW.Command]]
+name = "CMND_VICTORYROADDELUXE_FOLLOW_TEAM_ROLES"
+handler = "VictoryRoadDeluxe.BoardRole.FollowTeam"
+needs = ["VictoryRoadDeluxe.BadgeEquip", "VictoryRoadDeluxe.BadgeUnequip", "VictoryRoadDeluxe.CharaRefresh", "Board.InvRecord", "VictoryRoadDeluxe.items"]
 
 # EquipSlot(handle, inventory handle | 0, board slot, native): puts an item on one slot of a player's board.
 [[VRFW.Function]]

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005880"  # Gene Bottle
-moves = [
-  { move = 0x33ED6677, level = 10 },                        # Doppelganger
-  { move = 0x1F0836D6, level = 10 },                        # Comet Shot
-  { move = 0x5049A011, level = 23 },                        # Spinning Shot
-  { move = 0xADAFE047, level = 72 },                        # Dual Strike
-]
+id = "gene_bottle"  # Gene Bottle
+
+[edit.moves]
+whd00160 = 10  # Doppelganger
+whs00140 = 10  # Comet Shot
+whs00130 = 23  # Spinning Shot
+whs00590 = 72  # Dual Strike
 
 [[edit.cards]]
-id = 0xD85AD5E1  # FW/MF · wind
+id = "c01005880"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 211, technique = 165, pressure = 236, physical = 208, intelligence = 194, agility = 208, freedom = 343 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede feroz[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]獰猛な渇望[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]凶猛渴望[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]兇猛渴望[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005880"
+head = "_face/01_IE1/c01005880/c01005880.g4tx"
+hair = "#C7E6D7"
+face = "#E7B06F"
+iris = "#C58958"
+skin = "#E7B06F"

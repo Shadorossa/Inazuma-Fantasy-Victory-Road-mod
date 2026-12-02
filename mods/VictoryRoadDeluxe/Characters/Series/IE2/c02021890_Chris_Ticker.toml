@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021890"  # Chris Ticker
-moves = [
-  { move = 0x1D4E888F, level = 13 },                        # Condor Dive
-  { move = 0x7B64F3D2, level = 25 },                        # Hawk Shot
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0xC5EF0563, level = 60 },                        # Three-Legged Rush
-]
+id = "chris_ticker"  # Chris Ticker
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+whs00100 = 25  # Hawk Shot
+whd00590 = 50  # Am-Bush
+who00280 = 60  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0x050B3A0A  # FW/MF · wind
+id = "c02021890"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 279, technique = 270, pressure = 165, physical = 174, intelligence = 208, agility = 159, freedom = 255 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Relógio do falcão[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]鷹の時計[C]\\nピッチ上の[CPASSIVE01]樹海チーム[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]猎鹰之钟[C]\\n场上每有1名[CPASSIVE01]树海队[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獵鷹之鐘[C]\\n場上每有1名[CPASSIVE01]樹海隊[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021890"
+head = "_face/02_IE2/c02021890/c02021890.g4tx"
+hair = "#C3BDA6"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

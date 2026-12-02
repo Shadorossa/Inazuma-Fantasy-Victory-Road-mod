@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000540"  # Uxley Allen
-moves = [
-  { move = 0x1F0836D6, level = 1 },                         # Comet Shot
-  { move = 0x7C6D5B0E, level = 16 },                        # Astro Break
-  { move = 0xA8E0F6C2, level = 38 },                        # Kung Fu Header
-  { move = 0x1B854A64, level = 47 },                        # Cosmic Blast
-]
+id = "uxley_allen"  # Uxley Allen
+
+[edit.moves]
+whs00140 = 1  # Comet Shot
+whs00500 = 16  # Astro Break
+whs00290 = 38  # Kung Fu Header
+whs00740 = 47  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x4BE9F98C  # FW/MF · wind
+id = "c01000540"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Mente psíquica[C]\\nPoder de [CR]Chute Psíquico[
 description.ja = "[CPASSIVE01]サイキックの精神[C]\\nチーム全員の[CR]サイコショット[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]灵能精神[C]\\n全队[CR]灵能幻射[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]靈能精神[C]\\n全隊[CR]超能射門[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000540"
+head = "_face/01_IE1/c01000540/c01000540.g4tx"
+hair = "#544532"
+face = "#DDA159"
+iris = "#000000"
+skin = "#DDA159"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031300"  # Leone Badigo
-moves = [
-  { move = 0xBDAE2862, level = 1 },                         # Hellfire
-  { move = 0x1D4E888F, level = 33 },                        # Condor Dive
-  { move = 0x4DDFEDE2, level = 36 },                        # Eagle Buster
-  { move = 0x41F3CDC2, level = 38 },                        # Scorching Tackle
-]
+id = "leone_badigo"  # Leone Badigo
 VRFW.MoveGrades = [
   { Move = 0xBDAE2862, Grade = 1 },                         # Hellfire
 ]
 
+[edit.moves]
+whs00980 = 1  # Hellfire
+whs00240 = 33  # Condor Dive
+whs00720 = 36  # Eagle Buster
+who00070 = 38  # Scorching Tackle
+
 [[edit.cards]]
-id = 0x438B4CA6  # FW/MF · fire
+id = "c03031300"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 342, control = 200, technique = 158, pressure = 261, physical = 151, intelligence = 209, agility = 224, freedom = 255 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Condor dos Andes[C]\\nQuando um colega «Cérebro�
 description.ja = "[CPASSIVE01]アンデスのコンドル[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]安第斯神鹰[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]安第斯神鷹[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031300"
+head = "_face/03_IE3/c03031300/c03031300.g4tx"
+hair = "#F6DC8E"
+face = "#F1B67B"
+iris = "#183D50"
+skin = "#F1B67A"

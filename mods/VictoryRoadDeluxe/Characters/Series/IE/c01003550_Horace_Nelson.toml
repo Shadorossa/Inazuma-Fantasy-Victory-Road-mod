@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003550"  # Horace Nelson
-moves = [
-  { move = 0x44E1A25A, level = 8 },                         # Pressure Punch
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0xA7157B91, level = 16 },                        # Power Shield
-  { move = 0x47657634, level = 31 },                        # Flame Breath
-]
+id = "horace_nelson"  # Horace Nelson
+
+[edit.moves]
+whk00090 = 8  # Pressure Punch
+whk00030 = 8  # Fireball Knuckle
+whk00020 = 16  # Power Shield
+whk00290 = 31  # Flame Breath
 
 [[edit.cards]]
-id = 0x40476723  # GK/DF · fire
+id = "c01003550"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 198, technique = 178, pressure = 196, physical = 251, intelligence = 185, agility = 224, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrolho vigilante[C]\\nPor cada colega de [CPASSI
 description.ja = "[CPASSIVE01]見張りの閂[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]戒备门闩[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]戒備門閂[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003550"
+head = "_face/01_IE1/c01003550/c01003550.g4tx"
+hair = "#C39D5F"
+face = "#A68768"
+iris = ""
+skin = "#A68768"

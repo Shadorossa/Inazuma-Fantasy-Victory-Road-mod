@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038780"  # Graplen Hawk
-moves = [
-  { move = 0xB5B7108F, level = 11 },                        # Shadow Stitch
-  { move = 0x2EBA803A, level = 26 },                        # Dirt Ball
-  { move = 0x7CACF0B0, level = 39 },                        # Horn Train
-  { move = 0x79E3E635, level = 43 },                        # Racing Flame
-]
+id = "graplen_hawk"  # Graplen Hawk
+
+[edit.moves]
+whd00090 = 11  # Shadow Stitch
+whs00360 = 26  # Dirt Ball
+whd00110 = 39  # Horn Train
+whd00610 = 43  # Racing Flame
 
 [[edit.cards]]
-id = 0xF15321F8  # MF/DF · wind
+id = "c03038780"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Feitiço do vento[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]風の呪文[C]\\nピッチ上の風属性の味方1人につき：プレッシャー[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之咒术[C]\\n场上每有1名风属性的队友：压迫[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之咒術[C]\\n場上每有1名風屬性的隊友：壓迫[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038780"
+head = "_face/03_IE3/c03038780/c03038780.g4tx"
+hair = "#35557C"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

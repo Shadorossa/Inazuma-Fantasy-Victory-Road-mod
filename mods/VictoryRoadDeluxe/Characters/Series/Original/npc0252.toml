@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc0252"  # npc0252
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0xEA12530F, level = 20 },                        # Double Rocket
-  { move = 0x50E88A33, level = 30 },                        # Fist Beam
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whk00350 = 20  # Double Rocket
+whk01050 = 30  # Fist Beam
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0xAC654EC9  # GK/MF · fire
+id = "npc0252"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703070"  # Aylin Terpheis
-moves = [
-  { move = 0x4E22F64D, level = 13 },                        # Transporter Device
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "aylin_terpheis"  # Aylin Terpheis
+
+[edit.moves]
+who00970 = 13  # Transporter Device
+whd00060 = 20  # Spider Web
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xA515F76C  # DF/MF · forest
+id = "c11703070"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da Reta Final[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]終盤の城壁[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后冲刺的壁垒[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後衝刺的壁壘[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703070"
+head = "_face/11_VICTORY/c11703070/c11703070.g4tx"
+hair = "#738CA2"
+face = "#FEDACA"
+iris = "#000000"
+skin = "#FFDACA"

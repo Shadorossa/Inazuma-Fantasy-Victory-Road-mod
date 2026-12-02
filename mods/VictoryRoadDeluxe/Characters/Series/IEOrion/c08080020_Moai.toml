@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080020"  # Moai
-moves = [
-  { move = 0x4DDFEDE2, level = 13 },                        # Eagle Buster
-  { move = 0xA0CABC03, level = 20 },                        # Cannonball
-  { move = 0x53CD747F, level = 30 },                        # Tarzan Kick
-  { move = 0xEEFFAE21, level = 38 },                        # Jungle Jam
-]
+id = "moai"  # Moai
+
+[edit.moves]
+whs00720 = 13  # Eagle Buster
+whs03080 = 20  # Cannonball
+whs00330 = 30  # Tarzan Kick
+whd01020 = 38  # Jungle Jam
 
 [[edit.cards]]
-id = 0xBE9092F3  # FW/DF · forest
+id = "c08080020"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Emboscada de pedra[C]\\nQuando um colega de Montan
 description.ja = "[CPASSIVE01]石の待ち伏せ[C]\\n山属性の味方のブロック成功時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]石之伏击[C]\\n山属性的队友拦截成功时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]石之伏擊[C]\\n山屬性的隊友攔截成功時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080020"
+head = "_face/08_ORION/c08080020/c08080020.g4tx"
+hair = "#E8B392"
+face = "#AE8066"
+iris = "#000000"
+skin = "#AE8066"

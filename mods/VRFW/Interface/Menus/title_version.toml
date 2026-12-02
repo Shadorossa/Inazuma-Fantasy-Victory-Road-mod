@@ -1,6 +1,7 @@
 # ---- the retail label ----------------------------------------------------------------------------------------------
 type = "VRFW.Menu"
-# The framework's title version label (docs/internal/lua-hosts.md §6.1): «ver.7.2.1  VRFW 0.4.0».
+# The framework's title version label (docs/internal/lua-hosts.md §6.1): «ver.7.2.1  VRFW 0.4.0f». The suffix's quad
+# («f», «-beta1»: a copy of _gtxt_ver01, `suffix_joint` of tools/data/title_version_word.toml) is a generated placement row.
 schema = 2
 
 # The retail X.YY ZZZ group is off screen; vrfw art title-word writes the other positions to title_version_placement.toml.
@@ -55,7 +56,7 @@ joint = "_num_net01"
 offset = [0.0, 3000.0, 0.0]
 
 # ---- the word's layer ----------------------------------------------------------------------------------------------
-# The word layer's object keeps the number primitives: Interface/MenuEngine/title_menu_2/100_version_label.lua fills them.
+# The word layer's object keeps the number primitives: Interface/Title/Patches/title_menu_2/100_version_label.lua fills them.
 [[VRFW.MenuObject]]
 name = "vrfw_title_word"
 from = "title02_04_version"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11020070"  # Clement Mariner
-moves = [
-  { move = 0x2BF596BF, level = 13 },                        # Tsunami Boost
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0xE8F5C774, level = 30 },                        # Megalodon
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "clement_mariner"  # Clement Mariner
+
+[edit.moves]
+whs00460 = 13  # Tsunami Boost
+whd00790 = 30  # Ozone Flayer
+whs01130 = 30  # Megalodon
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xD0653B5A  # DF/FW · wind
+id = "c11020070"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Maré crescente[C]\\nAo fazer um sprint:\\npoder d
 description.ja = "[CPASSIVE01]満ち潮[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]涨潮[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]漲潮[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11020070"
+head = "_face/11_VICTORY/c11020070/c11020070.g4tx"
+hair = "#49ADAF"
+face = "#DB8E62"
+iris = "#74483B"
+skin = "#DB8E62"

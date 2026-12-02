@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011840"  # Kit Cymbal
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x900C8E0A, level = 13 },                        # Maestro's Call
-  { move = 0x2B8C597E, level = 31 },                        # Fugue Wave
-  { move = 0xBB21DDC9, level = 49 },                        # Trina Tumble
-]
+id = "kit_cymbal"  # Kit Cymbal
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+whd01270 = 13  # Maestro's Call
+who00830 = 31  # Fugue Wave
+whd01240 = 49  # Trina Tumble
 
 [[edit.cards]]
-id = 0x94D50BAD  # DF/MF · fire
+id = "c04011840"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mente fria[C]\\nPor cada colega «Cérebro» em ca
 description.ja = "[CPASSIVE01]冷徹な頭脳[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテクニック[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]冷静心智[C]\\n场上每有1名「智将」的队友：技术[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]冷靜心智[C]\\n場上每有1名「智將」的隊友：技術[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011840"
+head = "_face/04_GO1/c04011840/c04011840.g4tx"
+hair = "#D78359"
+face = "#F8C89A"
+iris = "#9EBE5A"
+skin = "#F8C89A"

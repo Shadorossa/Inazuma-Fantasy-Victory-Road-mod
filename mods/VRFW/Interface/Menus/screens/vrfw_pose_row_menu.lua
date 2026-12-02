@@ -645,6 +645,9 @@ end
 
 local MV = {}
 MV.CAM, MV.CAM_OFS, MV.CAM_GET = 1752770328, 284729675, 1877348924   -- shared menu model camera offset (set / get)
+-- The offset's sign per axis against the world move of the eye (x, y, z): retail __UpdateMenuCharaCamera
+-- (visual_check_inc) steps x and z by minus the camera-to-model direction and y by plus it.
+MV.OFFSET_AXES = {-1, 1, -1}
 MV.ROT = 2463117189                    -- (layer, idx, rx, ry, rz): the retail view's turn after a build
 MV.MOTION, MV.STAND = 180466856, 2263925137
 MV.POSE_UPD, MV.POSE_ARG = 953552931, 3459069566                     -- CMND_UPDATE_CHARA_MODEL_POSE (dock pose)
@@ -2938,7 +2941,6 @@ function Step()
   end
   -- Redraws once every texture being waited for finished loading.
   if Kit.waiting then
-    Kit.settle()
     if not Kit.pending() then
       DrawAll()
     end

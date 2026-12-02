@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029080"  # Candice Mell
-moves = [
-  { move = 0x06130797, level = 10 },                        # Rolling Kick
-  { move = 0x011AAF4B, level = 19 },                        # Gyro Head
-  { move = 0x261BDCA8, level = 31 },                        # Moonsault
-  { move = 0x568262FA, level = 38 },                        # Dark Tornado
-]
+id = "candice_mell"  # Candice Mell
+
+[edit.moves]
+whs00150 = 10  # Rolling Kick
+whs00550 = 19  # Gyro Head
+who00230 = 31  # Moonsault
+whs00430 = 38  # Dark Tornado
 
 [[edit.cards]]
-id = 0xD7B7721C  # MF/FW · forest
+id = "c02029080"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Bússola de seiva[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]樹液の羅針盤[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]树液罗盘[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]樹液羅盤[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029080"
+head = "_face/02_IE2/c02029080/c02029080.g4tx"
+hair = "#7EA049"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

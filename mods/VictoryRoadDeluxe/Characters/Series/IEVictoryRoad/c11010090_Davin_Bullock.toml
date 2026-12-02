@@ -1,19 +1,19 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010090"  # Davin Bullock
-moves = [
-  { move = 0x58D7E841, level = 13 },                        # Runaway Bull
-  { move = 0x166B0073, level = 20 },                        # Super Armadillo
-  { move = 0xB13A6C3D, level = 30 },                        # Zigzag Flame
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 248, technique = 254, pressure = 188, physical = 207, intelligence = 232, agility = 180, freedom = 217 }
 cells = { rogue_rarity = 2 }
+
+[edit.moves]
+whd10100 = 13  # Runaway Bull
+who00110 = 20  # Super Armadillo
+whd00690 = 30  # Zigzag Flame
+whs00910 = 38  # Megaton Head
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -64,3 +64,15 @@ description.pt = "[CPASSIVE01]Touro no Pasto[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]牧場の猛牛[C]\\nピッチ上の[CPASSIVE01]南雲原中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]牧场之牛[C]\\n场上每有1名[CPASSIVE01]南云原中学[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]牧場之牛[C]\\n場上每有1名[CPASSIVE01]南雲原中學[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010090"
+head = "_face/11_VICTORY/c11010090/c11010090.g4tx"
+hair = "#8E3135"
+face = "#D7A58C"
+iris = "#4F343A"
+skin = "#D7A58C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020040"  # Smarty
-moves = [
-  { move = 0x24E5068E, level = 1 },                         # Fractal Repeller
-  { move = 0xC2E6ADBF, level = 19 },                        # Log Roll
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xA4B51923, level = 43 },                        # The Typhoon
-]
+id = "smarty"  # Smarty
+
+[edit.moves]
+whd00970 = 1  # Fractal Repeller
+who00680 = 19  # Log Roll
+who00630 = 30  # Ultra Moon
+whs00990 = 43  # The Typhoon
 
 [[edit.cards]]
-id = 0xC3AD4C14  # DF/MF · forest
+id = "c05020040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Sabichão da turma[C]\\nTécnica [CPASSIVE01]+5%[C
 description.ja = "[CPASSIVE01]クラスの物知り[C]\\n[CPASSIVE01]テンマーズ[C]の味方全員のテクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]班里的机灵鬼[C]\\n所有[CPASSIVE01]天马队[C]的队友的技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]班裡的機靈鬼[C]\\n所有[CPASSIVE01]天馬隊[C]的隊友的技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020040"
+head = "_face/05_GO2/c05020040/c05020040.g4tx"
+hair = "#75E776"
+face = "#FFE1B2"
+iris = "#08C0A8"
+skin = "#FFE1B2"

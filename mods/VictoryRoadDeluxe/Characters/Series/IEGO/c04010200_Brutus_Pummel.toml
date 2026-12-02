@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010200"  # Brutus Pummel
-moves = [
-  { move = 0x2E7B2B84, level = 4 },                         # Thief's Eye
-  { move = 0xE196F1D1, level = 17 },                        # Burning Bomb
-  { move = 0x0BFD4D80, level = 19 },                        # Grand Slam
-  { move = 0x179492C5, level = 27 },                        # Center Scythe Slice
-]
+id = "brutus_pummel"  # Brutus Pummel
+
+[edit.moves]
+whd00770 = 4  # Thief's Eye
+who01160 = 17  # Burning Bomb
+who00700 = 19  # Grand Slam
+whd01280 = 27  # Center Scythe Slice
 
 [[edit.cards]]
-id = 0x45922C1A  # DF/MF · forest
+id = "c04010200"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 170, technique = 258, pressure = 248, physical = 194, intelligence = 232, agility = 188, freedom = 335 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Especialista em Fogo[C]\\nPoder de [CR]Bomba Incan
 description.ja = "[CPASSIVE01]火のスペシャリスト[C]\\nチーム全員の[CR]導火線[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火之专家[C]\\n全队[CR]导火索[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火之專家[C]\\n全隊[CR]導火線[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010200"
+head = "_face/04_GO1/c04010200/c04010200.g4tx"
+hair = "#6C262E"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

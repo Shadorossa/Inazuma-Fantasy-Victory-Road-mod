@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05023150"  # Chikka
-moves = [
-  { move = 0xF94FAAA7, level = 12 },                        # Decoy Deploy
-  { move = 0x4031A7F5, level = 19 },                        # Mole Fake
-  { move = 0x5739C70C, level = 24 },                        # Guided Collide
-  { move = 0x20D01E43, level = 41 },                        # Hey Presto
-]
+id = "chikka"  # Chikka
+
+[edit.moves]
+who01070 = 12  # Decoy Deploy
+who00170 = 19  # Mole Fake
+who00960 = 24  # Guided Collide
+who00730 = 41  # Hey Presto
 
 [[edit.cards]]
-id = 0xC9C1B88C  # MF/DF · forest
+id = "c05023150"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque na hora certa[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]絶妙なタイミングの技[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]恰逢其时的妙招[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]恰逢其時的妙招[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023150"
+head = "_face/05_GO2/c05023150/c05023150.g4tx"
+hair = "#FEF0D2"
+face = "#F8C89A"
+iris = "#F78D8D"
+skin = "#ECB990"

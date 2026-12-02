@@ -1,15 +1,9 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023700"  # Caleb Stonewall
 birthday = { month = 2, day = 8 }
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0xC16279D1, level = 1 },                         # Field of Force
-  { move = 0xBF6D0AC5, level = 50 },                        # Emperor Penguin No. 3
-]
 VRFW.MoveGrades = [
   { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
 ]
@@ -19,6 +13,12 @@ stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical =
 celebrations = ["VictoryRoadDeluxe.cross_fudou"]
 celebration_auto = "VictoryRoadDeluxe.cross_fudou"
 cells = { rogue_rarity = 5 }
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -96,3 +96,15 @@ description.pt = "[CPASSIVE01]Lobo solitário[C]\\nSem colegas por perto, por ca
 description.ja = "[CPASSIVE01]一匹狼[C]\\n近くに味方がいない時、周りの相手1人につき：\\n全パラメータ[CPASSIVE01]+5％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]孤狼[C]\\n身边没有队友时，周围每有1名对手：\\n全部参数[CPASSIVE01]+5%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]孤狼[C]\\n身邊沒有隊友時，周圍每有1名對手：\\n全部參數[CPASSIVE01]+5%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023700"
+head = "_face/02_IE2/c02023700/c02023700.g4tx"
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"

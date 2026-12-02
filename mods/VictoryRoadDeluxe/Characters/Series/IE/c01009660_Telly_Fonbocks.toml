@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009660"  # Telly Fonbocks
-moves = [
-  { move = 0x4D1E465C, level = 19 },                        # Fake Bomber
-  { move = 0x025FD09B, level = 26 },                        # Volcano Cut
-  { move = 0x33ED6677, level = 35 },                        # Doppelganger
-  { move = 0xABA58912, level = 57 },                        # Ignited Steal
-]
+id = "telly_fonbocks"  # Telly Fonbocks
+
+[edit.moves]
+whd00330 = 19  # Fake Bomber
+whd00340 = 26  # Volcano Cut
+whd00160 = 35  # Doppelganger
+whd00480 = 57  # Ignited Steal
 
 [[edit.cards]]
-id = 0x06916ADD  # MF/DF · fire
+id = "c01009660"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Malabarismo incansável[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]疲れ知らずのジャグリング[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]不倦杂耍[C]\\n每个半场的最后三分之一：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]不倦雜耍[C]\\n每個半場的最後三分之一：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009660"
+head = "_face/01_IE1/c01009660/c01009660.g4tx"
+hair = "#6B949A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

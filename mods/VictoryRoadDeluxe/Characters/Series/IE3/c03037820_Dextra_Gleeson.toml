@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037820"  # Dextra Gleeson
-moves = [
-  { move = 0x2CFC3E63, level = 18 },                        # Dragon Crash
-  { move = 0x4F58F805, level = 22 },                        # Coil Turn
-  { move = 0x2FB941B3, level = 49 },                        # Stone Prison
-  { move = 0x4CDC2C6B, level = 55 },                        # Shooting Star
-]
+id = "dextra_gleeson"  # Dextra Gleeson
 VRFW.MoveGrades = [
   { Move = 0x2CFC3E63, Grade = 1 },                         # Dragon Crash
 ]
 
+[edit.moves]
+whs00060 = 18  # Dragon Crash
+whd00030 = 22  # Coil Turn
+whd00670 = 49  # Stone Prison
+whd00230 = 55  # Shooting Star
+
 [[edit.cards]]
-id = 0x58839E19  # FW/DF · forest
+id = "c03037820"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Rajada da folhagem[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]木の葉のラッシュ[C]\\n自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]枝叶之爆发[C]\\n己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]枝葉之爆發[C]\\n己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037820"
+head = "_face/03_IE3/c03037820/c03037820.g4tx"
+hair = "#9CBD79"
+face = "#FFE1B1"
+iris = "#5CA6B5"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc0080"  # npc0080
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00690 = 20  # Big Ball Trick
+whs00800 = 30  # Security Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xBCCD18F0  # MF/FW · forest
+id = "npc0080"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"

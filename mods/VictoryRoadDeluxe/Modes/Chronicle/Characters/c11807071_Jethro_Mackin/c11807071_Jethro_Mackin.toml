@@ -1,0 +1,41 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_28"  # sheet number 28, head c11807071
+template = "stan_proud"
+row = "c11807071"
+voice = "none"
+
+[add.base_row]
+description_text = 0
+
+[add.new_model]
+from = "c11807070"  # row of a sibling of the head's family
+[add.new_model.cells]
+head_mesh_path = "_face/11_VICTORY/c11807071/c11807071.g4md"
+
+[[add.cards]]
+id = "unused_faces_face_28_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11807071"  # face_28
+head = "_face/11_VICTORY/c11807071/c11807071.g4tx"
+hair = "#B88D55"
+face = "#71C4FC"
+iris = ""
+skin = "#F8C89A"
+zones = { face = "c11807071_face.png", hair = "c11807071_hair.png" }

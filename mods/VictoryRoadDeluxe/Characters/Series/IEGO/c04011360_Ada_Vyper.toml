@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011360"  # Ada Vyper
-moves = [
-  { move = 0xDDCA0D2A, level = 15 },                        # Bouncing Bomb
-  { move = 0x332CCDC9, level = 18 },                        # Heel Kick
-  { move = 0x20D01E43, level = 22 },                        # Hey Presto
-  { move = 0xBBE07677, level = 46 },                        # Sidewinder
-]
+id = "ada_vyper"  # Ada Vyper
+
+[edit.moves]
+whs01510 = 15  # Bouncing Bomb
+whs00570 = 18  # Heel Kick
+who00730 = 22  # Hey Presto
+whs01650 = 46  # Sidewinder
 
 [[edit.cards]]
-id = 0xAAB686CE  # FW/MF · fire
+id = "c04011360"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Último terço[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後の三分の一[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后三分之一[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後三分之一[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011360"
+head = "_face/04_GO1/c04011360/c04011360.g4tx"
+hair = "#404C72"
+face = "#ECB990"
+iris = "#9F7C8F"
+skin = "#ECB990"

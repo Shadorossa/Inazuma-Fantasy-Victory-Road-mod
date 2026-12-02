@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038830"  # Mykerinos Menkh
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x574008CD, level = 20 },                        # Kung Fu Fighting
-  { move = 0x8D5B6847, level = 38 },                        # Odin Sword
-  { move = 0x232D05EC, level = 60 },                        # Tiger Drive
-]
+id = "mykerinos_menkh"  # Mykerinos Menkh
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whs00530 = 20  # Kung Fu Fighting
+whs01070 = 38  # Odin Sword
+whs00960 = 60  # Tiger Drive
 
 [[edit.cards]]
-id = 0x19FBBF0E  # FW/MF · mountain
+id = "c03038830"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Artilharia da rocha[C]\\nNas bolas paradas da sua 
 description.ja = "[CPASSIVE01]岩の砲撃[C]\\n自チームのセットプレー：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之炮击[C]\\n己方定位球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之砲擊[C]\\n己方定位球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038830"
+head = "_face/03_IE3/c03038830/c03038830.g4tx"
+hair = "#D5B192"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

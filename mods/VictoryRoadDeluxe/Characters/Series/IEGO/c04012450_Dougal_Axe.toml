@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012450"  # Dougal Axe
-moves = [
-  { move = 0xD6649385, level = 16 },                        # Tusk Force
-  { move = 0x81FC5E34, level = 26 },                        # Driving Header
-  { move = 0x15138722, level = 46 },                        # Will-o'-the-Wisp Shot
-  { move = 0xDBFD9CFE, level = 51 },                        # Big Ball Trick
-]
+id = "dougal_axe"  # Dougal Axe
+
+[edit.moves]
+whs02500 = 16  # Tusk Force
+whs02460 = 26  # Driving Header
+whs01590 = 46  # Will-o'-the-Wisp Shot
+who00690 = 51  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x96616C66  # FW/MF · wind
+id = "c04012450"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 240, technique = 198, pressure = 138, physical = 200, intelligence = 138, agility = 182, freedom = 238 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Linha de ataque[C]\\nPor cada colega avançado da 
 description.ja = "[CPASSIVE01]攻撃ライン[C]\\nピッチ上のFWの同じチームの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]进攻线[C]\\n场上每有1名前锋的同队的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]進攻線[C]\\n場上每有1名前鋒的同隊的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012450"
+head = "_face/04_GO1/c04012450/c04012450.g4tx"
+hair = "#44423F"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

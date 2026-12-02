@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002710"  # Constant Builder
-moves = [
-  { move = 0x7D6E9A87, level = 1 },                         # The Wall
-  { move = 0x37A1B17B, level = 1 },                         # Fire Rooster
-  { move = 0x41F3CDC2, level = 38 },                        # Scorching Tackle
-  { move = 0xC21AFE80, level = 64 },                        # Whirlwind Drop
-]
+
+[edit.moves]
+whd00010 = 1  # The Wall
+whs00370 = 1  # Fire Rooster
+who00070 = 38  # Scorching Tackle
+whs01000 = 64  # Whirlwind Drop
 
 [[edit.cards]]
-id = 0x9F13112C  # FW/MF · fire
+id = "c01002710"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Fogo lendário[C]\\nCom um aliado «Velocista» de
 description.ja = "[CPASSIVE01]伝説の炎[C]\\n「スピードスター」の風属性の[CPASSIVE01]雷門中[C]の味方がピッチにいる間：\\n[CR]炎の風見鶏[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]传奇之火[C]\\n场上有「速度型」的风属性的[CPASSIVE01]雷门中学[C]的队友时：\\n[CR]火鸟风向标[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]傳奇之火[C]\\n場上有「速度型」的風屬性的[CPASSIVE01]雷門中學[C]的隊友時：\\n[CR]炎之風向雞[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002710"
+head = "_face/01_IE1/c01002710/c01002710.g4tx"
+hair = "#9A8A77"
+face = "#B97D47"
+iris = "#000000"
+skin = "#B97D47"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010430"  # Renardo Foxe
-moves = [
-  { move = 0x822B79EA, level = 9 },                         # Somersault Stamp
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-  { move = 0x4B3099D5, level = 20 },                        # Stomper Stopper
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-]
+id = "renardo_foxe"  # Renardo Foxe
+
+[edit.moves]
+whk00810 = 9  # Somersault Stamp
+whk00780 = 19  # Whip Crack
+whk00990 = 20  # Stomper Stopper
+whk01090 = 38  # Double God Hand
 
 [[edit.cards]]
-id = 0x6A32036B  # GK/MF · mountain
+id = "c04010430"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 171, control = 205, technique = 220, pressure = 135, physical = 306, intelligence = 146, agility = 278, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010430"
+head = "_face/04_GO1/c04010430/c04010430.g4tx"
+hair = "#DCD8D3"
+face = "#DAC6A8"
+iris = "#A29A0D"
+skin = "#DAC6A8"

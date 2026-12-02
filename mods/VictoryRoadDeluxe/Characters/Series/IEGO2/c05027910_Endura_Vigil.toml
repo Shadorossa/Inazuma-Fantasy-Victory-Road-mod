@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027910"  # Endura Vigil
-moves = [
-  { move = 0x928B9BED, level = 12 },                        # Optimal Trajectory
-  { move = 0x13D845C9, level = 24 },                        # Samba Strike
-  { move = 0x14D1ED15, level = 26 },                        # Jumping Jack
-  { move = 0x84385EE2, level = 30 },                        # Black Tide Ride
-]
+id = "endura_vigil"  # Endura Vigil
+
+[edit.moves]
+whs01560 = 12  # Optimal Trajectory
+whs01090 = 24  # Samba Strike
+whs01490 = 26  # Jumping Jack
+who01020 = 30  # Black Tide Ride
 
 [[edit.cards]]
-id = 0x2CDCBB67  # FW/MF · mountain
+id = "c05027910"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Maré comum da montanha[C]\\nRemate [CPASSIVE01]+3
 description.ja = "[CPASSIVE01]山の共通の潮[C]\\n「頭脳派」の味方全員のキック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之共同潮流[C]\\n所有「智将」的队友的踢力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之共同潮流[C]\\n所有「智將」的隊友的踢力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027910"
+head = "_face/05_GO2/c05027910/c05027910.g4tx"
+hair = "#8ECED0"
+face = "#BA8D6C"
+iris = "#7194E6"
+skin = "#BA8D6C"

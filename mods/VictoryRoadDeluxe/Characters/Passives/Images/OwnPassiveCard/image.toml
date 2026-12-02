@@ -2,6 +2,7 @@ type = "VRFW.Image"
 read_order = "OwnPassives"
 if_option = "own_passives"
 schema = 1
+atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
 # The own passive card's art (Menus/own_passive_card.toml, the player page graft's parts/own_passive_card.lua). Made at the
 # first start, and after a game update, from the player's own game files by the recipes below; the PNGs here are the
 # mod's masks and rim only.
@@ -9,9 +10,37 @@ schema = 1
 # ---- texture 1: the element bands. band<n>: n 1 wind, 2 forest, 3 fire, 4 mountain, 0 any other element. The game's
 # gate bands of team00_25 (844 x 80) without their rounded ends, cut to the card's slanted band by band_mask.png.
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
 id = "victoryroaddeluxe_own_passive_card_bands"
 size = [756, 300]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_band0"
+size = [756, 60]
+recipe = "band0"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_band1"
+y = 60
+size = [756, 60]
+recipe = "band1"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_band2"
+y = 120
+size = [756, 60]
+recipe = "band2"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_band3"
+y = 180
+size = [756, 60]
+recipe = "band3"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_band4"
+y = 240
+size = [756, 60]
+recipe = "band4"
 
 [[VRFW.ImageRecipe]]
 id = "band_mask"
@@ -24,30 +53,12 @@ game = "#/menu/102_team/team00/team00_25/team00_25.g4tx"
 sprite = "gate_base07"
 ops = [{ op = "crop", box = [10, 6, 834, 74] }, { op = "resize", size = [756, 60] }, { op = "alpha_from", image = "band_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_band0"
-texture = "victoryroaddeluxe_own_passive_card_bands"
-x = 0
-y = 0
-size = [756, 60]
-recipe = "band0"
-
 # wind: the blue band
 [[VRFW.ImageRecipe]]
 id = "band1"
 game = "#/menu/102_team/team00/team00_25/team00_25.g4tx"
 sprite = "gate_base02"
 ops = [{ op = "crop", box = [10, 6, 834, 74] }, { op = "resize", size = [756, 60] }, { op = "alpha_from", image = "band_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_band1"
-texture = "victoryroaddeluxe_own_passive_card_bands"
-x = 0
-y = 60
-size = [756, 60]
-recipe = "band1"
 
 # forest: the blue band turned green
 [[VRFW.ImageRecipe]]
@@ -56,30 +67,12 @@ game = "#/menu/102_team/team00/team00_25/team00_25.g4tx"
 sprite = "gate_base02"
 ops = [{ op = "crop", box = [10, 6, 834, 74] }, { op = "resize", size = [756, 60] }, { op = "hue", turns = 0.72 }, { op = "saturate", factor = 0.8 }, { op = "alpha_from", image = "band_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_band2"
-texture = "victoryroaddeluxe_own_passive_card_bands"
-x = 0
-y = 120
-size = [756, 60]
-recipe = "band2"
-
 # fire: the red band
 [[VRFW.ImageRecipe]]
 id = "band3"
 game = "#/menu/102_team/team00/team00_25/team00_25.g4tx"
 sprite = "gate_base06"
 ops = [{ op = "crop", box = [10, 6, 834, 74] }, { op = "resize", size = [756, 60] }, { op = "alpha_from", image = "band_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_band3"
-texture = "victoryroaddeluxe_own_passive_card_bands"
-x = 0
-y = 180
-size = [756, 60]
-recipe = "band3"
 
 # mountain: the orange band
 [[VRFW.ImageRecipe]]
@@ -88,24 +81,116 @@ game = "#/menu/102_team/team00/team00_25/team00_25.g4tx"
 sprite = "gate_base05"
 ops = [{ op = "crop", box = [10, 6, 834, 74] }, { op = "resize", size = [756, 60] }, { op = "alpha_from", image = "band_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_band4"
-texture = "victoryroaddeluxe_own_passive_card_bands"
-x = 0
-y = 240
-size = [756, 60]
-recipe = "band4"
-
 # ---- texture 2: the slanted card. plate<NN> = the game's list card face of card frame NN (team00_01 icon_chr_base01_lNN)
 # with its glow, cut to the slanted card by card_plate_mask.png; frames 16..19 are the position looks of the
 # NoRarities part (16 goalkeeper the gold face, 17 midfielder blue, 18 defender green, 19 forward the green face turned
-# red, as Characters/Rarities/Images/card_frames draws them). rim = the thin blue rim, face_mask = the portrait's mask, clear
+# red, as Characters/Rarities/card_frames draws them). rim = the thin blue rim, face_mask = the portrait's mask, clear
 # = a transparent cell (the portrait's side tint off). Sizes: the rim and card joints of Menus/own_passive_card.toml.
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
 id = "victoryroaddeluxe_own_passive_card_face"
 size = [1248, 360]
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate01"
+size = [156, 180]
+recipe = "plate01"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate02"
+x = 156
+size = [156, 180]
+recipe = "plate02"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate03"
+x = 312
+size = [156, 180]
+recipe = "plate03"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate04"
+x = 468
+size = [156, 180]
+recipe = "plate04"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate05"
+x = 624
+size = [156, 180]
+recipe = "plate05"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate06"
+x = 780
+size = [156, 180]
+recipe = "plate06"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate07"
+x = 936
+size = [156, 180]
+recipe = "plate07"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate08"
+x = 1092
+size = [156, 180]
+recipe = "plate08"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate10"
+y = 180
+size = [156, 180]
+recipe = "plate10"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate16"
+x = 156
+y = 180
+size = [156, 180]
+recipe = "plate16"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate17"
+x = 312
+y = 180
+size = [156, 180]
+recipe = "plate17"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate18"
+x = 468
+y = 180
+size = [156, 180]
+recipe = "plate18"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_plate19"
+x = 624
+y = 180
+size = [156, 180]
+recipe = "plate19"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_rim"
+x = 780
+y = 180
+size = [156, 180]
+png = "card_rim.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_face_mask"
+x = 936
+y = 180
+size = [156, 156]
+png = "card_face_mask.png"
+
+[[VRFW.ImageTexture.sprites]]
+id = "victoryroaddeluxe_own_passive_card_clear"
+x = 1092
+y = 180
+size = [8, 8]
+recipe = "clear"
 
 [[VRFW.ImageRecipe]]
 id = "plate_mask"
@@ -123,29 +208,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l01"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate01"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 0
-y = 0
-size = [156, 180]
-recipe = "plate01"
-
 [[VRFW.ImageRecipe]]
 id = "plate02"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l02"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate02"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 156
-y = 0
-size = [156, 180]
-recipe = "plate02"
 
 [[VRFW.ImageRecipe]]
 id = "plate03"
@@ -153,29 +220,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l03"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate03"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 312
-y = 0
-size = [156, 180]
-recipe = "plate03"
-
 [[VRFW.ImageRecipe]]
 id = "plate04"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l04"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate04"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 468
-y = 0
-size = [156, 180]
-recipe = "plate04"
 
 [[VRFW.ImageRecipe]]
 id = "plate05"
@@ -183,29 +232,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l05"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate05"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 624
-y = 0
-size = [156, 180]
-recipe = "plate05"
-
 [[VRFW.ImageRecipe]]
 id = "plate06"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l06"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate06"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 780
-y = 0
-size = [156, 180]
-recipe = "plate06"
 
 [[VRFW.ImageRecipe]]
 id = "plate07"
@@ -213,29 +244,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l07"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate07"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 936
-y = 0
-size = [156, 180]
-recipe = "plate07"
-
 [[VRFW.ImageRecipe]]
 id = "plate08"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l08"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate08"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 1092
-y = 0
-size = [156, 180]
-recipe = "plate08"
 
 [[VRFW.ImageRecipe]]
 id = "plate10"
@@ -243,29 +256,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l10"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate10"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 0
-y = 180
-size = [156, 180]
-recipe = "plate10"
-
 [[VRFW.ImageRecipe]]
 id = "plate16"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l04"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate16"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 156
-y = 180
-size = [156, 180]
-recipe = "plate16"
 
 [[VRFW.ImageRecipe]]
 id = "plate17"
@@ -273,29 +268,11 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l02"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate17"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 312
-y = 180
-size = [156, 180]
-recipe = "plate17"
-
 [[VRFW.ImageRecipe]]
 id = "plate18"
 game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l01"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate18"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 468
-y = 180
-size = [156, 180]
-recipe = "plate18"
 
 [[VRFW.ImageRecipe]]
 id = "plate19"
@@ -303,76 +280,29 @@ game = "#/menu/102_team/team00/team00_01/team00_01.g4tx"
 sprite = "icon_chr_base01_l01"
 ops = [{ op = "crop", box = [6, 6, 196, 114] }, { op = "resize", size = [156, 180] }, { op = "hue", turns = 0.67 }, { op = "saturate", factor = 1.1 }, { op = "paste", image = "plate_glow", at = [0, 0] }, { op = "alpha_from", image = "plate_mask" }]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_plate19"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 624
-y = 180
-size = [156, 180]
-recipe = "plate19"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_rim"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 780
-y = 180
-size = [156, 180]
-png = "card_rim.png"
-
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_face_mask"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 936
-y = 180
-size = [156, 156]
-png = "card_face_mask.png"
-
 [[VRFW.ImageRecipe]]
 id = "clear"
 canvas = [8, 8]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
-id = "victoryroaddeluxe_own_passive_card_clear"
-texture = "victoryroaddeluxe_own_passive_card_face"
-x = 1092
-y = 180
-size = [8, 8]
-recipe = "clear"
-
 # ---- texture 3: the level panel of a levels passive (parts/own_passive_card.lua): a level bar reached (orange) and not
 # reached (grey), slanted like the card, and the orange line under the passive's name. The tile layer stretches them.
 [[VRFW.ImageTexture]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
 id = "victoryroaddeluxe_own_passive_card_levels"
 size = [256, 96]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_own_passive_card_level_bar_lit"
-texture = "victoryroaddeluxe_own_passive_card_levels"
-x = 0
-y = 0
 size = [240, 40]
 png = "level_bar_lit.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_own_passive_card_level_bar_off"
-texture = "victoryroaddeluxe_own_passive_card_levels"
-x = 0
 y = 40
 size = [240, 40]
 png = "level_bar_off.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/102_team/team11/victoryroaddeluxe_own_passive_card/victoryroaddeluxe_own_passive_card.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_own_passive_card_level_underline"
-texture = "victoryroaddeluxe_own_passive_card_levels"
-x = 0
 y = 80
 size = [240, 8]
 png = "level_underline.png"

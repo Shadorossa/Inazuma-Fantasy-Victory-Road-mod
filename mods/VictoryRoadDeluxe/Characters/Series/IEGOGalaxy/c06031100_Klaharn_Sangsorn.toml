@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031100"  # Klaharn Sangsorn
-moves = [
-  { move = 0x660EED1E, level = 1 },                         # Low Scythe Slice
-  { move = 0xD6649385, level = 10 },                        # Tusk Force
-  { move = 0xCABBA212, level = 30 },                        # Menacing Glare
-  { move = 0x9FEEC7A9, level = 40 },                        # Gigaton Head
-]
+id = "klaharn_sangsorn"  # Klaharn Sangsorn
+
+[edit.moves]
+who01190 = 1  # Low Scythe Slice
+whs02500 = 10  # Tusk Force
+who01150 = 30  # Menacing Glare
+whs02070 = 40  # Gigaton Head
 
 [[edit.cards]]
-id = 0x1237B76F  # MF/FW · mountain
+id = "c06031100"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Finalização de gigante[C]\\nQuando um aliado de 
 description.ja = "[CPASSIVE01]巨人のフィニッシュ[C]\\n[CPASSIVE01]マッハタイガー[C]の味方がボール保持中：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]巨人补射[C]\\n[CPASSIVE01]凶猛之虎[C]的队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]巨人補射[C]\\n[CPASSIVE01]兇猛之虎[C]的隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031100"
+head = "_face/06_GO3/c06031100/c06031100.g4tx"
+hair = "#BB8652"
+face = "#BB8652"
+iris = "#B00100"
+skin = "#BB8652"

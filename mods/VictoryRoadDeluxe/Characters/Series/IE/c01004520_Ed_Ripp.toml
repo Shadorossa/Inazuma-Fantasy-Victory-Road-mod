@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004520"  # Ed Ripp
-moves = [
-  { move = 0x3069B219, level = 5 },                         # Super Sumo Stomp
-  { move = 0x79E3E635, level = 38 },                        # Racing Flame
-  { move = 0x7A67325B, level = 42 },                        # Flame Dance
-  { move = 0x1162A8AF, level = 46 },                        # Bewilder Blast
-]
+id = "ed_ripp"  # Ed Ripp
+
+[edit.moves]
+whd00360 = 5  # Super Sumo Stomp
+whd00610 = 38  # Racing Flame
+whd00410 = 42  # Flame Dance
+who00510 = 46  # Bewilder Blast
 
 [[edit.cards]]
-id = 0x92D1C95D  # DF/MF · mountain
+id = "c01004520"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte incansável[C]\\nPor cada colega «Fera»
 description.ja = "[CPASSIVE01]不屈の砦[C]\\nピッチ上の「野獣」の味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不倦堡垒[C]\\n场上每有1名「野兽」的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不倦堡壘[C]\\n場上每有1名「野獸」的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004520"
+head = "_face/01_IE1/c01004520/c01004520.g4tx"
+hair = "#9AC1BE"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

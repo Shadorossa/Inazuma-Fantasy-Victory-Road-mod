@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003650"  # Blake Obscura
-moves = [
-  { move = 0x0E0A3F7A, level = 6 },                         # Spatial Portal
-  { move = 0xAC91D94F, level = 14 },                        # Major Miner
-  { move = 0xC324C788, level = 26 },                        # Blast Mine
-  { move = 0x04941270, level = 59 },                        # Vac Attack
-]
+id = "blake_obscura"  # Blake Obscura
+
+[edit.moves]
+whd00840 = 6  # Spatial Portal
+who01210 = 14  # Major Miner
+who00780 = 26  # Blast Mine
+whd00640 = 59  # Vac Attack
 
 [[edit.cards]]
-id = 0x1039F6DD  # DF/MF · forest
+id = "c04003650"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 189, technique = 235, pressure = 257, physical = 204, intelligence = 292, agility = 174, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Armadilha nas sombras[C]\\nPor cada adversário «
 description.ja = "[CPASSIVE01]影の罠[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影陷阱[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影陷阱[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003650"
+head = "_face/04_GO1/c04003650/c04003650.g4tx"
+hair = "#F3E1B1"
+face = "#F8C79C"
+iris = "#AF7158"
+skin = "#F8C79C"

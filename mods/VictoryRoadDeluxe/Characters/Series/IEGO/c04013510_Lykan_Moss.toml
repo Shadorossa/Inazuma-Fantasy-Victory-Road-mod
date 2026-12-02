@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013510"  # Lykan Moss
-moves = [
-  { move = 0x2E1BAA18, level = 28 },                        # Crocodile Crush
-  { move = 0xFD9FAF08, level = 38 },                        # Twist 'n' Clout
-  { move = 0x41AEB4DF, level = 43 },                        # Crystal Barrier
-  { move = 0x78410D9E, level = 54 },                        # Venus Balltrap
-]
+id = "lykan_moss"  # Lykan Moss
+
+[edit.moves]
+whk01200 = 28  # Crocodile Crush
+whk01190 = 38  # Twist 'n' Clout
+whk00790 = 43  # Crystal Barrier
+whk01260 = 54  # Venus Balltrap
 
 [[edit.cards]]
-id = 0x4B73A430  # GK/MF · forest
+id = "c04013510"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 224, technique = 117, pressure = 217, physical = 282, intelligence = 228, agility = 259, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013510"
+head = "_face/04_GO1/c04013510/c04013510.g4tx"
+hair = "#5F7621"
+face = "#BE8044"
+iris = "#000000"
+skin = "#B47641"

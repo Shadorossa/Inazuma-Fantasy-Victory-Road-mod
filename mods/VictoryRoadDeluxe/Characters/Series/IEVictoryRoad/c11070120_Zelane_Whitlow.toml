@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070120"  # Zelane Whitlow
-moves = [
-  { move = 0xE9968761, level = 13 },                        # Rocket Kobushi
-  { move = 0xD471DE6C, level = 20 },                        # Snakebite
-  { move = 0xB633C4E1, level = 30 },                        # Photon Crash
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "zelane_whitlow"  # Zelane Whitlow
+
+[edit.moves]
+whk00150 = 13  # Rocket Kobushi
+whk00870 = 20  # Snakebite
+whd00290 = 30  # Photon Crash
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x64302A58  # GK/MF · fire
+id = "c11070120"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 205, technique = 190, pressure = 215, physical = 255, intelligence = 215, agility = 231, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mente clara[C]\\nCusto de tensão [CPASSIVE01]-3%[
 description.ja = "[CPASSIVE01]澄んだ心[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]头脑清晰[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]頭腦清晰[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070120"
+head = "_face/11_VICTORY/c11070120/c11070120.g4tx"
+hair = "#E7E8E3"
+face = "#B3775D"
+iris = "#80804E"
+skin = "#B3775D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11801120"  # Seth Nichols
-moves = [
-  { move = 0x518BCA26, level = 13 },                        # Fire Tornado
-  { move = 0xAF28F5A0, level = 20 },                        # The Tower
-  { move = 0x5781A373, level = 30 },                        # Hurricane Arrows
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whs00030 = 13  # Fire Tornado
+whd00280 = 20  # The Tower
+whd00120 = 30  # Hurricane Arrows
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x82FF1340  # DF/FW · wind
+id = "c11801120"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Vento de popa[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]追い風[C]\\nピッチ上の[CPASSIVE01]木戸川清修中[C]の味方1人につき：\\n移動速度[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]顺风[C]\\n场上每有1名[CPASSIVE01]木户川清修[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]順風[C]\\n場上每有1名[CPASSIVE01]木戶川清修[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801120"
+head = "_face/11_VICTORY/c11801120/c11801120.g4tx"
+hair = "#3E4055"
+face = "#D29B5D"
+iris = "#2D1E22"
+skin = "#D29B5D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022950"  # Nahrje
-moves = [
-  { move = 0xF94FAAA7, level = 14 },                        # Decoy Deploy
-  { move = 0x9349F1DA, level = 22 },                        # Zephyr Shot
-  { move = 0x585098FC, level = 29 },                        # Slice and Dice
-  { move = 0x43B5739B, level = 47 },                        # Lightning Bolt
-]
+id = "nahrje"  # Nahrje
+
+[edit.moves]
+who01070 = 14  # Decoy Deploy
+whs01460 = 22  # Zephyr Shot
+whd00820 = 29  # Slice and Dice
+who00370 = 47  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x7F6E8E51  # MF/DF · fire
+id = "c05022950"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Batida compartilhada[C]\\nPoder de [CPASSIVE01]dri
 description.ja = "[CPASSIVE01]重なる鼓動[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共同心跳[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共同心跳[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022950"
+head = "_face/05_GO2/c05022950/c05022950.g4tx"
+hair = "#C1D79B"
+face = "#F1D0B1"
+iris = "#8D6784"
+skin = "#F1D0B1"

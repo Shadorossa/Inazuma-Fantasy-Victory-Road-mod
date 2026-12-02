@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210130"  # Nikolaos Menandros
-moves = [
-  { move = 0x6BA49049, level = 13 },                        # Mystic Mist
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x00AF8010, level = 30 },                        # Splitting Hares
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whd00900 = 13  # Mystic Mist
+who00810 = 20  # Dance on Air
+whs02190 = 30  # Splitting Hares
+whd00970 = 30  # Fractal Repeller
 
 [[edit.cards]]
-id = 0xBFA34FB2  # MF/DF · mountain
+id = "c11210130"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 258, control = 239, technique = 247, pressure = 188, physical = 221, intelligence = 221, agility = 189, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Comédia de enganos[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]すれ違い喜劇[C]\\n[CPASSIVE01]プラトス[C]の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]错中错喜剧[C]\\n[CPASSIVE01]普拉托斯[C]的队友的[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]錯中錯喜劇[C]\\n[CPASSIVE01]普拉托斯[C]的隊友的[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210130"
+head = "_face/11_VICTORY/c11210130/c11210130.g4tx"
+hair = "#B57279"
+face = "#FFDECD"
+iris = "#3B3036"
+skin = "#FFDECD"

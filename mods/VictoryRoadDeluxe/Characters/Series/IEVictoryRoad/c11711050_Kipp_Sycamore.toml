@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711050"  # Kipp Sycamore
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x6BA49049, level = 20 },                        # Mystic Mist
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "kipp_sycamore"  # Kipp Sycamore
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00900 = 20  # Mystic Mist
+whd00840 = 30  # Spatial Portal
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x004A74D5  # DF/MF · forest
+id = "c11711050"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Espelho Encantado[C]\\nQuando um colega da sua pr�
 description.ja = "[CPASSIVE01]魔法の鏡[C]\\n同じチームの味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]魔法之镜[C]\\n同队的队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]魔法之鏡[C]\\n同隊的隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711050"
+head = "_face/11_VICTORY/c11711050/c11711050.g4tx"
+hair = "#8E2B30"
+face = "#F2C5A6"
+iris = "#CD9981"
+skin = "#F2C5A6"

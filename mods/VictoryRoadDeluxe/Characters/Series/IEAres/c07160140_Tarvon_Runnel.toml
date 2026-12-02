@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160140"  # Tarvon Runnel
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x3F00EDE9, level = 20 },                        # Dash Storm
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "tarvon_runnel"  # Tarvon Runnel
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00220 = 20  # Dash Storm
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x6B2C426F  # MF/DF · wind
+id = "c07160140"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso coletivo[C]\\nQuando um colega ganha um du
 description.ja = "[CPASSIVE01]全員の勢い[C]\\n味方のデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]集体冲劲[C]\\n队友赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]集體衝勁[C]\\n隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160140"
+head = "_face/07_ARES/c07160140/c07160140.g4tx"
+hair = "#ECE5DF"
+face = "#FDC7A1"
+iris = "#BCA198"
+skin = "#FDC7A1"

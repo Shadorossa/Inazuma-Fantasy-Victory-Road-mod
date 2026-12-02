@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05021950"  # Aye Nort
 moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0xDF8CB373, level = 10 },                        # Sonic Shot
-  { move = 0xE35B59DB, level = 44 },                        # Twin Sun Smash
-  { move = 0xAC91D94F, level = 53 },                        # Major Miner
+  { move = "whs00500", level = 1 },                         # Astro Break
+  { move = "whs01610", level = 10 },                        # Sonic Shot
+  { move = "whs02120", level = 44 },                        # Twin Sun Smash
+  { move = "who01210", level = 53 },                        # Major Miner
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7C37F77F, level = 20 },                        # wks00720
+  { move = "wks00720", level = 20 },                        # wks00720
 ]
 
 [[edit.cards]]
-id = 0x6DDB21BF  # FW/MF · mountain
+id = "c05021950"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 254, technique = 227, pressure = 147, physical = 166, intelligence = 167, agility = 223, freedom = 238 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Mina do veio[C]\\nNo meio-campo adversário: poder
 description.ja = "[CPASSIVE01]鉱脈の地雷[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]矿脉地雷[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]礦脈地雷[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021950"
+head = "_face/05_GO2/c05021950/c05021950.g4tx"
+hair = "#CBC9BD"
+face = "#F7E6CC"
+iris = "#B09933"
+skin = "#F7E6CC"

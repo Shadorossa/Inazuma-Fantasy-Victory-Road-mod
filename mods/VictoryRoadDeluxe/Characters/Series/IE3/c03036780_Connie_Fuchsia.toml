@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036780"  # Connie Fuchsia
-moves = [
-  { move = 0x1A868BED, level = 1 },                         # Clone Defence
-  { move = 0x73C5AF40, level = 18 },                        # Dash Accelerator
-  { move = 0x21127474, level = 40 },                        # Ultra Moon
-  { move = 0x0597D3F9, level = 46 },                        # Dragon Tornado
-]
+id = "connie_fuchsia"  # Connie Fuchsia
+
+[edit.moves]
+whd00250 = 1  # Clone Defence
+who00050 = 18  # Dash Accelerator
+who00630 = 40  # Ultra Moon
+whs00350 = 46  # Dragon Tornado
 
 [[edit.cards]]
-id = 0x118C56CB  # DF/MF · forest
+id = "c03036780"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Miragem da floresta[C]\\nPor cada colega «Cérebr
 description.ja = "[CPASSIVE01]森の蜃気楼[C]\\nピッチ上の「頭脳派」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森林之海市蜃楼[C]\\n场上每有1名「智将」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森林之海市蜃樓[C]\\n場上每有1名「智將」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036780"
+head = "_face/03_IE3/c03036780/c03036780.g4tx"
+hair = "#434C51"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

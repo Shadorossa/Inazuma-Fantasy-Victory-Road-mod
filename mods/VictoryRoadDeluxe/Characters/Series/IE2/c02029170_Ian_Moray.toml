@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029170"  # Ian Moray
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x41F3CDC2, level = 34 },                        # Scorching Tackle
-  { move = 0x2B343D01, level = 40 },                        # Cyclone
-  { move = 0xABA58912, level = 54 },                        # Ignited Steal
-]
+id = "ian_moray"  # Ian Moray
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+who00070 = 34  # Scorching Tackle
+whd00070 = 40  # Cyclone
+whd00480 = 54  # Ignited Steal
 
 [[edit.cards]]
-id = 0x51ED04E4  # MF/DF · wind
+id = "c02029170"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 250, technique = 246, pressure = 190, physical = 178, intelligence = 223, agility = 185, freedom = 284 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Compasso ligeiro[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]軽やかな拍子[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]轻盈节拍[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]輕盈節拍[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029170"
+head = "_face/02_IE2/c02029170/c02029170.g4tx"
+hair = "#61656A"
+face = "#AC8C75"
+iris = "#4F989B"
+skin = "#AC8C75"

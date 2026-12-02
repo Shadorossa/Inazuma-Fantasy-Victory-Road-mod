@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006740"  # Errol Lorre
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x520F1E48, level = 16 },                        # Psycho Shot
-  { move = 0x6ADE9E01, level = 24 },                        # Illusory Ball
-  { move = 0xAC6D8A70, level = 35 },                        # Rainbow Arc
-]
+id = "errol_lorre"  # Errol Lorre
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+whs00230 = 16  # Psycho Shot
+who00040 = 24  # Illusory Ball
+whs00490 = 35  # Rainbow Arc
 
 [[edit.cards]]
-id = 0x6D06723E  # FW/MF · forest
+id = "c01006740"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 238, technique = 207, pressure = 189, physical = 196, intelligence = 188, agility = 190, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede ambiciosa[C]\\nPor cada colega «Goleador» e
 description.ja = "[CPASSIVE01]野心的な渇望[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野心渴望[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]野心渴望[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006740"
+head = "_face/01_IE1/c01006740/c01006740.g4tx"
+hair = "#43586D"
+face = "#E6AF6E"
+iris = "#000000"
+skin = "#E7B06F"

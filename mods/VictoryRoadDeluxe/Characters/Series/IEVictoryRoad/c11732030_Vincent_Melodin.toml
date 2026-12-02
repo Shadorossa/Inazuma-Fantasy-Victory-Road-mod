@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11732030"  # Vincent Melodin
-moves = [
-  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0xB5B7108F, level = 30 },                        # Shadow Stitch
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "vincent_melodin"  # Vincent Melodin
+
+[edit.moves]
+whd00380 = 13  # Sigma Zone
+who00690 = 20  # Big Ball Trick
+whd00090 = 30  # Shadow Stitch
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x3E652FDD  # MF/DF · forest
+id = "c11732030"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Controle Compartilhado II II II[C]\\nControlo [CPA
 description.ja = "[CPASSIVE01]共有コントロール II II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]共享控球 II II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]共享控球 II II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11732030"
+head = "_face/11_VICTORY/c11732030/c11732030.g4tx"
+hair = "#99BDCD"
+face = "#F4D0C4"
+iris = "#56606C"
+skin = "#F4D0C4"

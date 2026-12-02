@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001480"  # Santelmo Phyre
-moves = [
-  { move = 0x2354CA2D, level = 1 },                         # Wind God's Dance
-  { move = 0x6A66FA7E, level = 23 },                        # Killer Whale
-  { move = 0xDDCA0D2A, level = 29 },                        # Bouncing Bomb
-  { move = 0x2A4E3349, level = 46 },                        # Heart Beat
-]
+id = "santelmo_phyre"  # Santelmo Phyre
+
+[edit.moves]
+who00530 = 1  # Wind God's Dance
+whd00800 = 23  # Killer Whale
+whs01510 = 29  # Bouncing Bomb
+who00930 = 46  # Heart Beat
 
 [[edit.cards]]
-id = 0x0C1A9475  # MF/DF · fire
+id = "c04001480"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 246, technique = 207, pressure = 244, physical = 211, intelligence = 257, agility = 144, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Fogo de Santelmo[C]\\nPoder de [CR]Raio Globular[C
 description.ja = "[CPASSIVE01]セントエルモの火[C]\\nチーム全員の[CR]ラウンドスパーク[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]圣艾尔摩之火[C]\\n全队[CR]圆轮火花[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]聖艾爾摩之火[C]\\n全隊[CR]圓輪火花[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001480"
+head = "_face/04_GO1/c04001480/c04001480.g4tx"
+hair = "#8A211D"
+face = "#AC8864"
+iris = "#000000"
+skin = "#AC8864"

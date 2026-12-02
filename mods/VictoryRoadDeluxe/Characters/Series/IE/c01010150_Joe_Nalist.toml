@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010150"  # Joe Nalist
-moves = [
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
-  { move = 0xE9968761, level = 27 },                        # Rocket Kobushi
-  { move = 0x922AB1CF, level = 47 },                        # Safety First
-]
+id = "joe_nalist"  # Joe Nalist
+
+[edit.moves]
+whk00190 = 14  # Killer Blade
+whk00040 = 21  # Shot Pocket
+whk00150 = 27  # Rocket Kobushi
+whk00400 = 47  # Safety First
 
 [[edit.cards]]
-id = 0x689B49A1  # GK/DF · forest
+id = "c01010150"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza paciente da floresta[C]\\nSe estiver a p
 description.ja = "[CPASSIVE01]森の忍耐の要塞[C]\\nビハインド中：獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]森之耐心要塞[C]\\n落后时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]森之耐心要塞[C]\\n落後時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010150"
+head = "_face/01_IE1/c01010150/c01010150.g4tx"
+hair = "#C1706C"
+face = "#E6AF6E"
+iris = ""
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025140"  # Pace Keeping
-moves = [
-  { move = 0x01DB04F5, level = 14 },                        # Defence Scan
-  { move = 0xC66BD10D, level = 18 },                        # Zigzag Spark
-  { move = 0x29B328E6, level = 23 },                        # Spectacle Crash
-  { move = 0xB5B7108F, level = 34 },                        # Shadow Stitch
-]
+id = "pace_keeping"  # Pace Keeping
+
+[edit.moves]
+whd00140 = 14  # Defence Scan
+who00080 = 18  # Zigzag Spark
+whs00760 = 23  # Spectacle Crash
+whd00090 = 34  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x3016E89F  # DF/MF · mountain
+id = "c02025140"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Contenção do glaciar[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]氷河の封じ込め[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冰川遏制[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冰川遏制[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025140"
+head = "_face/02_IE2/c02025140/c02025140.g4tx"
+hair = "#6D6851"
+face = "#FABC71"
+iris = "#81A2A4"
+skin = "#FABC71"

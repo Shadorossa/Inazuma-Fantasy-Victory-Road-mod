@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012580"  # Ophelio Albans
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0x81FC5E34, level = 21 },                        # Driving Header
-  { move = 0xBBE07677, level = 35 },                        # Sidewinder
-  { move = 0xC6978232, level = 40 },                        # Dinosaur Roar
-]
+id = "ophelio_albans"  # Ophelio Albans
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+whs02460 = 21  # Driving Header
+whs01650 = 35  # Sidewinder
+whs01600 = 40  # Dinosaur Roar
 
 [[edit.cards]]
-id = 0x220D781C  # MF/FW · wind
+id = "c04012580"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bom companheiro[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]良き仲間[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]好队友[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]好隊友[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012580"
+head = "_face/04_GO1/c04012580/c04012580.g4tx"
+hair = "#65C09B"
+face = "#C9956B"
+iris = "#AB7355"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04001660"  # Darius Cyrus
-moves = [
-  { move = 0xC324C788, level = 4 },                         # Blast Mine
-  { move = 0x1C4D4906, level = 31 },                        # Whirlpool
-  { move = 0xA37D1A41, level = 35 },                        # Hyper-Swiper
-  { move = 0xC66BD10D, level = 44 },                        # Zigzag Spark
-]
+id = "darius_cyrus"  # Darius Cyrus
+
+[edit.moves]
+who00780 = 4  # Blast Mine
+whd00750 = 31  # Whirlpool
+whd00980 = 35  # Hyper-Swiper
+who00080 = 44  # Zigzag Spark
 
 [[edit.cards]]
-id = 0x911D6D95  # MF/DF · wind
+id = "c04001660"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 281, technique = 153, pressure = 244, physical = 163, intelligence = 293, agility = 146, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Império veloz[C]\\nVelocidade de movimento [CPASS
 description.ja = "[CPASSIVE01]俊足の帝国[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]迅捷帝国[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]迅捷帝國[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001660"
+head = "_face/04_GO1/c04001660/c04001660.g4tx"
+hair = "#A8B5AB"
+face = "#F2B77C"
+iris = "#BB3C68"
+skin = "#F2B77C"

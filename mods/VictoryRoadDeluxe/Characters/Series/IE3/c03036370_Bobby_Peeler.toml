@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036370"  # Bobby Peeler
-moves = [
-  { move = 0x73C5AF40, level = 26 },                        # Dash Accelerator
-  { move = 0x01DB04F5, level = 31 },                        # Defence Scan
-  { move = 0x574008CD, level = 36 },                        # Kung Fu Fighting
-  { move = 0xC7A9BB3A, level = 38 },                        # Whirlwind Cut
-]
+id = "bobby_peeler"  # Bobby Peeler
+
+[edit.moves]
+who00050 = 26  # Dash Accelerator
+whd00140 = 31  # Defence Scan
+whs00530 = 36  # Kung Fu Fighting
+who00180 = 38  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0x911DE2D8  # MF/FW · fire
+id = "c03036370"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 103, control = 274, technique = 278, pressure = 207, physical = 143, intelligence = 246, agility = 196, freedom = 386 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Estratégia do fogo[C]\\nQuando um colega «Capit�
 description.ja = "[CPASSIVE01]炎の戦略[C]\\n「キャプテン」の味方がボール保持中：\\nテクニック[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之战略[C]\\n「队长」的队友持球时：技术[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之戰略[C]\\n「隊長」的隊友持球時：技術[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036370"
+head = "_face/03_IE3/c03036370/c03036370.g4tx"
+hair = "#3A5C81"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

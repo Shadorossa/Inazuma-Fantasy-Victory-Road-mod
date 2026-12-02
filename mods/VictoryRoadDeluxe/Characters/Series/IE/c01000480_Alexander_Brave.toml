@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000480"  # Alexander Brave
-moves = [
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0xB5B7108F, level = 36 },                        # Shadow Stitch
-  { move = 0x5781A373, level = 40 },                        # Hurricane Arrows
-  { move = 0xC7A9BB3A, level = 51 },                        # Whirlwind Cut
-]
+id = "alexander_brave"  # Alexander Brave
+
+[edit.moves]
+who00100 = 1  # Black Magic
+whd00090 = 36  # Shadow Stitch
+whd00120 = 40  # Hurricane Arrows
+who00180 = 51  # Whirlwind Cut
 
 [[edit.cards]]
-id = 0xE69EDCB7  # MF/DF · fire
+id = "c01000480"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Hora das bruxas[C]\\nNo último terço de cada par
 description.ja = "[CPASSIVE01]魔女の刻[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]魔女时刻[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]魔女時刻[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000480"
+head = "_face/01_IE1/c01000480/c01000480.g4tx"
+hair = "#4F4756"
+face = "#FEDEAD"
+iris = "#8E2C1A"
+skin = "#FEDEAD"

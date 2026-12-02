@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908170"  # Bailong
 moves = [
-  { move = 0x89D614F5, level = 12 },                        # White Hurricane
-  { move = 0x3297683F, level = 26 },                        # Warp Step
-  { move = 0x1C097E46, level = 45 },                        # Dragon Drive
-  { move = 0x0E4E083A, level = 67 },                        # Zero Magnum
+  { move = "whs01670", level = 12 },                        # White Hurricane
+  { move = "who00820", level = 26 },                        # Warp Step
+  { move = "whs01990", level = 45 },                        # Dragon Drive
+  { move = "whs01680", level = 67 },                        # Zero Magnum
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x9908EC5F, level = 20 },                        # wks00290
+  { move = "wks00290", level = 20 },                        # wks00290
 ]
 
 [[edit.cards]]
-id = 0x49DC7B2A  # FW/MF · wind
+id = "c11908170"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 370, control = 284, technique = 259, pressure = 143, physical = 165, intelligence = 213, agility = 144, freedom = 209 }
 
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Dragão desatado[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]解き放たれた龍[C]\\nピッチ上の[CPASSIVE01]アンリミテッドシャイニング[C]の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]脱缰之龙[C]\\n场上每有1名[CPASSIVE01]究极闪光[C]的队友：对方全队敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]脫韁之龍[C]\\n場上每有1名[CPASSIVE01]究極閃光[C]的隊友：對方全隊敏捷[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908170"
+head = "_face/05_GO2/c05029440/c05029440.g4tx"
+hair = "#6197A3"
+face = "#F0CFB0"
+iris = "#A1601C"
+skin = "#F0CFB0"

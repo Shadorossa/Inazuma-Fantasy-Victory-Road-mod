@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027310"  # Harry Angue
-moves = [
-  { move = 0x4F58F805, level = 11 },                        # Coil Turn
-  { move = 0x261BDCA8, level = 23 },                        # Moonsault
-  { move = 0x2B343D01, level = 34 },                        # Cyclone
-  { move = 0xB27F13ED, level = 55 },                        # Death Zone
-]
+id = "harry_angue"  # Harry Angue
+
+[edit.moves]
+whd00030 = 11  # Coil Turn
+who00230 = 23  # Moonsault
+whd00070 = 34  # Cyclone
+whs00080 = 55  # Death Zone
 
 [[edit.cards]]
-id = 0xE4EC003F  # DF/FW · wind
+id = "c02027310"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cadeia de rajada[C]\\nPor cada colega de Vento em 
 description.ja = "[CPASSIVE01]突風の連鎖[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]阵风连锁[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]陣風連鎖[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027310"
+head = "_face/02_IE2/c02027310/c02027310.g4tx"
+hair = "#6E495D"
+face = "#F1B67B"
+iris = "#36394C"
+skin = "#F1B67B"

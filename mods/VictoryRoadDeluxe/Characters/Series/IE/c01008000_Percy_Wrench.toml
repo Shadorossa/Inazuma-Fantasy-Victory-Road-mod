@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008000"  # Percy Wrench
-moves = [
-  { move = 0x41F3CDC2, level = 18 },                        # Scorching Tackle
-  { move = 0x322F0C40, level = 25 },                        # Spider Web
-  { move = 0xB5B7108F, level = 42 },                        # Shadow Stitch
-  { move = 0x3526A49C, level = 51 },                        # Road Roller
-]
+id = "percy_wrench"  # Percy Wrench
+
+[edit.moves]
+who00070 = 18  # Scorching Tackle
+whd00060 = 25  # Spider Web
+whd00090 = 42  # Shadow Stitch
+whd00460 = 51  # Road Roller
 
 [[edit.cards]]
-id = 0xECFAD68C  # MF/DF · fire
+id = "c01008000"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 234, technique = 213, pressure = 159, physical = 198, intelligence = 173, agility = 173, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro incansável[C]\\nPor cada colega «Goleador»
 description.ja = "[CPASSIVE01]疲れ知らずの嗅覚[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不倦嗅觉[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]不倦嗅覺[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008000"
+head = "_face/01_IE1/c01008000/c01008000.g4tx"
+hair = "#506070"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

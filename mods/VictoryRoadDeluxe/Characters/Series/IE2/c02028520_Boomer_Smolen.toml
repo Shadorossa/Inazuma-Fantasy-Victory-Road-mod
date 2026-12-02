@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028520"  # Boomer Smolen
-moves = [
-  { move = 0xD824318D, level = 10 },                        # Swan Dive
-  { move = 0xC0FD6AFB, level = 15 },                        # Fireball Head
-  { move = 0x8AF3EAB9, level = 20 },                        # Hammer of Fury
-  { move = 0x8FBCFC3C, level = 34 },                        # Blazing Knuckle
-]
+id = "boomer_smolen"  # Boomer Smolen
+
+[edit.moves]
+whk00370 = 10  # Swan Dive
+whk00260 = 15  # Fireball Head
+whk00510 = 20  # Hammer of Fury
+whk00210 = 34  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0x932F3F18  # GK/MF · mountain
+id = "c02028520"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Atalaia do penhasco[C]\\nPoder dos remates que sof
 description.ja = "[CPASSIVE01]岩山の物見櫓[C]\\n「トリックスター」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]岩峰瞭望塔[C]\\n所受「幻术师」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]岩峰瞭望塔[C]\\n所受「幻術師」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028520"
+head = "_face/02_IE2/c02028520/c02028520.g4tx"
+hair = "#724843"
+face = "#FABC71"
+iris = "#787A8F"
+skin = "#FABC71"

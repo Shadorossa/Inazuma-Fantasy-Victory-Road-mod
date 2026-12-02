@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032020"  # Jacques Allemand
-moves = [
-  { move = 0x71831119, level = 1 },                         # Foul Offence 2
-  { move = 0x06D2AC29, level = 10 },                        # Diabolical Cut
-  { move = 0x087999EE, level = 30 },                        # Heel Drop
-  { move = 0xB5B7108F, level = 45 },                        # Shadow Stitch
-]
+id = "jacques_allemand"  # Jacques Allemand
+
+[edit.moves]
+who00350 = 1  # Foul Offence 2
+whd00540 = 10  # Diabolical Cut
+who00500 = 30  # Heel Drop
+whd00090 = 45  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x614E3F93  # DF/MF · forest
+id = "c03032020"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 243, control = 181, technique = 173, pressure = 277, physical = 198, intelligence = 284, agility = 196, freedom = 230 }
@@ -83,3 +83,15 @@ description.pt = "[CPASSIVE01]Corte diabólico[C]\\nAo ganhar um bloqueio:\\ncon
 description.ja = "[CPASSIVE01]悪魔の斬撃[C]\\nブロック成功時：相手チーム全員のコントロール[CPASSIVE01]-3％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]恶魔斩击[C]\\n拦截成功时：对方全队控球[CPASSIVE01]-3%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]惡魔斬擊[C]\\n攔截成功時：對方全隊控球[CPASSIVE01]-3%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032020"
+head = "_face/03_IE3/c03032020/c03032020.g4tx"
+hair = "#902C44"
+face = "#D6A05A"
+iris = "#AE9A14"
+skin = "#D6A05A"

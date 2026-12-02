@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030310"  # Joe Dawes
-moves = [
-  { move = 0xE8F5C774, level = 1 },                         # Megalodon
-  { move = 0x46FA651E, level = 1 },                         # Water Veil
-  { move = 0x18C035B4, level = 12 },                        # Ghost Pull
-  { move = 0x67F17FA8, level = 48 },                        # Mega Quake
-]
+id = "joe_dawes"  # Joe Dawes
 VRFW.MoveGrades = [
   { Move = 0xE8F5C774, Grade = 1 },                         # Megalodon
 ]
 
+[edit.moves]
+whs01130 = 1  # Megalodon
+who00470 = 1  # Water Veil
+whd00150 = 12  # Ghost Pull
+whd00200 = 48  # Mega Quake
+
 [[edit.cards]]
-id = 0xE22C1A82  # FW/DF · fire
+id = "c03030310"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Ressaca de fundo[C]\\nCom um colega defesa em camp
 description.ja = "[CPASSIVE01]海底のうねり[C]\\nDFの味方がピッチにいる間：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]深海涌浪[C]\\n场上有后卫的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]深海湧浪[C]\\n場上有後衛的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030310"
+head = "_face/03_IE3/c03030310/c03030310.g4tx"
+hair = "#407F8F"
+face = "#E69E75"
+iris = "#17676E"
+skin = "#E69E75"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130510"  # Reuben Sidegate
-moves = [
-  { move = 0x922AB1CF, level = 13 },                        # Safety First
-  { move = 0x88B554E0, level = 30 },                        # Galatyn
-  { move = 0x04941270, level = 30 },                        # Vac Attack
-  { move = 0x41AEB4DF, level = 38 },                        # Crystal Barrier
-]
+id = "reuben_sidegate"  # Reuben Sidegate
+
+[edit.moves]
+whk00400 = 13  # Safety First
+whk00610 = 30  # Galatyn
+whd00640 = 30  # Vac Attack
+whk00790 = 38  # Crystal Barrier
 
 [[edit.cards]]
-id = 0x76C8A422  # GK/DF · wind
+id = "c11130510"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 201, control = 205, technique = 176, pressure = 190, physical = 262, intelligence = 189, agility = 247, freedom = 244 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Vigia que Poupa Energia[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]力を温存する見張り[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]保存体力的哨兵[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]保存體力的哨兵[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130510"
+head = "_face/11_VICTORY/c11130510/c11130510.g4tx"
+hair = "#3D7086"
+face = "#FDC0A1"
+iris = "#B4C5EF"
+skin = "#FDC0A1"

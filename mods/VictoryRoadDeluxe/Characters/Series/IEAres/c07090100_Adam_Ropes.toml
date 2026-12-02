@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07090100"  # Adam Ropes
 birthday = { month = 1, day = 5 }
-moves = [
-  { move = 0xD9E65BBA, level = 13 },                        # Aurora Curtain
-  { move = 0x5C38F92C, level = 20 },                        # Mistral
-  { move = 0x039DBAAC, level = 30 },                        # Land of Ice
-  { move = 0xB7F1AED6, level = 38 },                        # Double Cyclone
-]
+
+[edit.moves]
+whk00270 = 13  # Aurora Curtain
+whk00180 = 20  # Mistral
+whd00240 = 30  # Land of Ice
+whd00390 = 38  # Double Cyclone
 
 [[edit.cards]]
-id = 0x464CC31F  # GK/DF · wind
+id = "c07090100"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 204, control = 189, technique = 176, pressure = 242, physical = 255, intelligence = 217, agility = 252, freedom = 221 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cortina de aurora[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]オーロラカーテン[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]极光帷幕[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]極光帷幕[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07090100"
+head = "_face/02_IE2/c02023210/c02023210.g4tx"
+hair = "#6D6E17"
+face = "#FFB75E"
+iris = "#000000"
+skin = "#FFB75E"

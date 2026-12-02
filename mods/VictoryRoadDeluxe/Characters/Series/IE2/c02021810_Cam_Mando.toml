@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021810"  # Cam Mando
-moves = [
-  { move = 0xDBA0E5E3, level = 1 },                         # Gigant Wall
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x5DFA931B, level = 25 },                        # Triple Defence
-  { move = 0xB907E20C, level = 60 },                        # Procyon Net
-]
+id = "cam_mando"  # Cam Mando
+
+[edit.moves]
+whk00170 = 1  # Gigant Wall
+whk00010 = 1  # God Hand
+whk00080 = 25  # Triple Defence
+whk00430 = 60  # Procyon Net
 
 [[edit.cards]]
-id = 0xCDD2B002  # GK/MF · mountain
+id = "c02021810"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 186, technique = 173, pressure = 242, physical = 258, intelligence = 216, agility = 269, freedom = 213 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Constelação da floresta[C]\\nPoder das supertéc
 description.ja = "[CPASSIVE01]森の星座[C]\\n[CPASSIVE01]樹海チーム[C]の味方全員の[CPASSIVE01]ゴッドハンド[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]森林星座[C]\\n所有[CPASSIVE01]树海队[C]的队友的[CPASSIVE01]神之手[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]森林星座[C]\\n所有[CPASSIVE01]樹海隊[C]的隊友的[CPASSIVE01]神之手[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021810"
+head = "_face/02_IE2/c02021810/c02021810.g4tx"
+hair = "#2C3B41"
+face = "#C3BDA6"
+iris = ""
+skin = "#F2B678"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020090"  # Spikey
-moves = [
-  { move = 0x6ADE9E01, level = 4 },                         # Illusory Ball
-  { move = 0xA37D1A41, level = 16 },                        # Hyper-Swiper
-  { move = 0x1C4D4906, level = 38 },                        # Whirlpool
-  { move = 0x4A17EE80, level = 48 },                        # Hunter's Net
-]
+id = "spikey"  # Spikey
+
+[edit.moves]
+who00040 = 4  # Illusory Ball
+whd00980 = 16  # Hyper-Swiper
+whd00750 = 38  # Whirlpool
+whd00730 = 48  # Hunter's Net
 
 [[edit.cards]]
-id = 0x76033259  # MF/DF · forest
+id = "c05020090"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espinhos no contra-ataque[C]\\nPor cada colega «R
 description.ja = "[CPASSIVE01]カウンターの棘[C]\\nピッチ上の「反逆者」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]反击之刺[C]\\n场上每有1名「叛逆」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]反擊之刺[C]\\n場上每有1名「叛逆」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020090"
+head = "_face/05_GO2/c05020090/c05020090.g4tx"
+hair = "#97DDA9"
+face = "#FFE1B1"
+iris = "#08C0A8"
+skin = "#FFE1B1"

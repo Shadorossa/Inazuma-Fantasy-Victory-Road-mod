@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036420"  # Cole Bear
-moves = [
-  { move = 0xA7B451B3, level = 20 },                        # Paladin Strike
-  { move = 0x695A4A6F, level = 27 },                        # Magic
-  { move = 0xB3BD79DA, level = 32 },                        # Patriot Shot
-  { move = 0x105C91A7, level = 44 },                        # Slingshot
-]
+id = "cole_bear"  # Cole Bear
+
+[edit.moves]
+whs01140 = 20  # Paladin Strike
+who00240 = 27  # Magic
+whs00180 = 32  # Patriot Shot
+whs01290 = 44  # Slingshot
 
 [[edit.cards]]
-id = 0xE9250018  # MF/FW · mountain
+id = "c03036420"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 251, technique = 238, pressure = 205, physical = 149, intelligence = 221, agility = 178, freedom = 346 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Estratégia da montanha[C]\\nTécnica [CPASSIVE01]
 description.ja = "[CPASSIVE01]山の戦略[C]\\n「ストライカー」の味方全員のテクニック[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之战略[C]\\n所有「射手」的队友的技术[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之戰略[C]\\n所有「射手」的隊友的技術[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036420"
+head = "_face/03_IE3/c03036420/c03036420.g4tx"
+hair = "#8C9489"
+face = "#EDB991"
+iris = "#000000"
+skin = "#EDB991"

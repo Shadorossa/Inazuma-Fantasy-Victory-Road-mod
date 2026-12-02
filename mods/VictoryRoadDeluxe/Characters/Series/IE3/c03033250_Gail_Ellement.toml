@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033250"  # Gail Ellement
-moves = [
-  { move = 0x4F58F805, level = 1 },                         # Coil Turn
-  { move = 0x2354CA2D, level = 25 },                        # Wind God's Dance
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x5781A373, level = 55 },                        # Hurricane Arrows
-]
+id = "gail_ellement"  # Gail Ellement
 VRFW.MoveGrades = [
   { Move = 0x4F58F805, Grade = 2 },                         # Coil Turn
 ]
 
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00530 = 25  # Wind God's Dance
+whd00530 = 38  # Perfect Tower
+whd00120 = 55  # Hurricane Arrows
+
 [[edit.cards]]
-id = 0x95371A5F  # DF/MF · wind
+id = "c03033250"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Ímpeto do vento[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]風の勢い[C]\\n「ストライカー」の味方のダッシュ時：アジリティ[CPASSIVE01]+4％[C]\\n（20秒間、最大4回累積）"
 description.zh_hans = "[CPASSIVE01]风之气势[C]\\n「射手」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]風之氣勢[C]\\n「射手」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033250"
+head = "_face/03_IE3/c03033250/c03033250.g4tx"
+hair = "#647B45"
+face = "#FFE1B1"
+iris = "#453245"
+skin = "#FFE1B1"

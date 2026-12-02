@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036130"  # Hemo Globin
-moves = [
-  { move = 0xA9062A29, level = 20 },                        # Ultrasonic
-  { move = 0x8B31808E, level = 34 },                        # Wormhole
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-  { move = 0x615A3CDF, level = 53 },                        # Bounce Handler
-]
+id = "hemo_globin"  # Hemo Globin
+
+[edit.moves]
+whk00820 = 20  # Ultrasonic
+whk00410 = 34  # Wormhole
+whk00500 = 38  # Dimensional Hand
+whk01270 = 53  # Bounce Handler
 
 [[edit.cards]]
-id = 0xA4CDDC15  # GK/MF · forest
+id = "c06036130"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fio de seda[C]\\nControlo [CPASSIVE01]+3%[C] para 
 description.ja = "[CPASSIVE01]絹の糸[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]丝线[C]\\n全队控球[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]絲線[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036130"
+head = "_face/06_GO3/c06036130/c06036130.g4tx"
+hair = "#60865D"
+face = "#F8C89A"
+iris = "#EF6155"
+skin = "#F8C89A"

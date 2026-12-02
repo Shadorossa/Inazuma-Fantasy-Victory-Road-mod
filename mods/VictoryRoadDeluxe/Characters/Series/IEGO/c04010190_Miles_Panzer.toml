@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010190"  # Miles Panzer
-moves = [
-  { move = 0xBBA44137, level = 1 },                         # Great Wall
-  { move = 0x79E3E635, level = 16 },                        # Racing Flame
-  { move = 0x4E9A9232, level = 34 },                        # Spinning Cut
-  { move = 0xF7E49F60, level = 46 },                        # Magnetism
-]
+id = "miles_panzer"  # Miles Panzer
+
+[edit.moves]
+whd00890 = 1  # Great Wall
+whd00610 = 16  # Racing Flame
+whd00130 = 34  # Spinning Cut
+whd01030 = 46  # Magnetism
 
 [[edit.cards]]
-id = 0x9616290A  # DF/MF · forest
+id = "c04010190"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010190"
+head = "_face/04_GO1/c04010190/c04010190.g4tx"
+hair = "#6F2F48"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

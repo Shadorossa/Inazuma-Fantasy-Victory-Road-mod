@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009690"  # Keifer Tiliser
-moves = [
-  { move = 0x4F58F805, level = 15 },                        # Coil Turn
-  { move = 0x4C1D87D5, level = 21 },                        # Bed of Roses
-  { move = 0x7EEA4EE9, level = 29 },                        # Blade Attack
-  { move = 0x1A868BED, level = 49 },                        # Clone Defence
-]
+id = "keifer_tiliser"  # Keifer Tiliser
+
+[edit.moves]
+whd00030 = 15  # Coil Turn
+whs00620 = 21  # Bed of Roses
+whd00210 = 29  # Blade Attack
+whd00250 = 49  # Clone Defence
 
 [[edit.cards]]
-id = 0x81097612  # DF/FW · fire
+id = "c01009690"  # DF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ferrolho duro[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]硬い閂[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚硬门闩[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅硬門閂[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009690"
+head = "_face/01_IE1/c01009690/c01009690.g4tx"
+hair = "#D1B224"
+face = "#EFCE9B"
+iris = "#E09689"
+skin = "#EFCE9B"

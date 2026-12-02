@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031880"  # Cotopax Gerigar
-moves = [
-  { move = 0xB2085681, level = 5 },                         # Volcanic Rock
-  { move = 0x9EA7BBCD, level = 20 },                        # Magmire
-  { move = 0xDDCA0D2A, level = 29 },                        # Bouncing Bomb
-  { move = 0xB9A6C82E, level = 46 },                        # Triangle ZZ
-]
+id = "cotopax_gerigar"  # Cotopax Gerigar
+
+[edit.moves]
+whs02540 = 5  # Volcanic Rock
+who01230 = 20  # Magmire
+whs01510 = 29  # Bouncing Bomb
+whs01550 = 46  # Triangle ZZ
 
 [[edit.cards]]
-id = 0xD53F06E8  # FW/MF · mountain
+id = "c06031880"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 278, technique = 192, pressure = 194, physical = 161, intelligence = 235, agility = 227, freedom = 231 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Triângulo incandescente[C]\\nPoder das supertécn
 description.ja = "[CPASSIVE01]灼熱のトライアングル[C]\\nチーム全員の[CPASSIVE01]トライアングルＺ[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]炽热三角[C]\\n全队[CPASSIVE01]三角Z[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]熾熱三角[C]\\n全隊[CPASSIVE01]死亡三角洲Z[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031880"
+head = "_face/06_GO3/c06031880/c06031880.g4tx"
+hair = "#3081B6"
+face = "#E3E4C2"
+iris = "#000000"
+skin = "#9DA2A7"

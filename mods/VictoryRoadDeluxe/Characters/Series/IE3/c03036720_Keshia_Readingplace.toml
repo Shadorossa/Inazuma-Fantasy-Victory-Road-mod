@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036720"  # Keshia Readingplace
-moves = [
-  { move = 0xB4757AB8, level = 25 },                        # Divine Stamp
-  { move = 0x54C4DCA3, level = 34 },                        # Butterfly Trance
-  { move = 0x0CF4E55C, level = 35 },                        # Double Touch
-  { move = 0xC5EF0563, level = 51 },                        # Three-Legged Rush
-]
+id = "keshia_readingplace"  # Keshia Readingplace
+
+[edit.moves]
+whd00190 = 25  # Divine Stamp
+whs00730 = 34  # Butterfly Trance
+who00300 = 35  # Double Touch
+who00280 = 51  # Three-Legged Rush
 
 [[edit.cards]]
-id = 0xEB63BE41  # MF/DF · forest
+id = "c03036720"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leitura da floresta[C]\\nQuando um colega «Golead
 description.ja = "[CPASSIVE01]森の読み[C]\\n「ストライカー」の味方のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森林之解读[C]\\n「射手」的队友赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森林之解讀[C]\\n「射手」的隊友贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036720"
+head = "_face/03_IE3/c03036720/c03036720.g4tx"
+hair = "#E3DD9B"
+face = "#F8C89A"
+iris = "#7AB3D4"
+skin = "#F8C89A"

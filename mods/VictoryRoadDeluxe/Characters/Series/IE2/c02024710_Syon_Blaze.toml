@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024710"  # Syon Blaze
-moves = [
-  { move = 0x518BCA26, level = 1 },                         # Fire Tornado
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0x63BDA8A4, level = 1 },                         # Inazuma Drop
-  { move = 0x00D8C57C, level = 45 },                        # Fireball Storm
-]
+id = "syon_blaze"  # Syon Blaze
 VRFW.MoveGrades = [
   { Move = 0x41F3CDC2, Grade = 1 },                         # Scorching Tackle
 ]
 
+[edit.moves]
+whs00030 = 1  # Fire Tornado
+who00070 = 1  # Scorching Tackle
+whs00010 = 1  # Inazuma Drop
+whs00450 = 45  # Fireball Storm
+
 [[edit.cards]]
-id = 0xF150070D  # FW/MF · fire
+id = "c02024710"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 297, control = 261, technique = 267, pressure = 219, physical = 161, intelligence = 242, agility = 193, freedom = 335 }
 cells = { rogue_rarity = 4 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Chama de Syon[C]\\nPor cada colega da sua saga em 
 description.ja = "[CPASSIVE01]シオンの炎[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]西恩之焰[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]西恩之焰[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024710"
+head = "_face/02_IE2/c02024710/c02024710.g4tx"
+hair = "#F3E1C0"
+face = "#EFB57B"
+iris = "#000000"
+skin = "#EFB57B"

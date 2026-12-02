@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008420"  # Phil O'Biblist
-moves = [
-  { move = 0x01DB04F5, level = 18 },                        # Defence Scan
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-  { move = 0x1A868BED, level = 48 },                        # Clone Defence
-  { move = 0x5781A373, level = 55 },                        # Hurricane Arrows
-]
+id = "phil_o_biblist"  # Phil O'Biblist
+
+[edit.moves]
+whd00140 = 18  # Defence Scan
+who00250 = 30  # Deceptor Dribble
+whd00250 = 48  # Clone Defence
+whd00120 = 55  # Hurricane Arrows
 
 [[edit.cards]]
-id = 0xD9C51CD2  # MF/DF · fire
+id = "c01008420"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 243, technique = 248, pressure = 216, physical = 154, intelligence = 243, agility = 185, freedom = 375 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Prancheta fluida[C]\\nPor cada colega «Cérebro»
 description.ja = "[CPASSIVE01]流れる作戦盤[C]\\nピッチ上の「頭脳派」の味方1人につき：\\nテンション消費[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]流畅战术板[C]\\n场上每有1名「智将」的队友：气势消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]流暢戰術板[C]\\n場上每有1名「智將」的隊友：氣勢消耗[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008420"
+head = "_face/01_IE1/c01008420/c01008420.g4tx"
+hair = "#744F56"
+face = "#FFC792"
+iris = "#000000"
+skin = "#FFC792"

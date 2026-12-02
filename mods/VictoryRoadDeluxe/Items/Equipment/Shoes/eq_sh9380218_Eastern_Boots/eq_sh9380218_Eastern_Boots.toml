@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 660E6C4A とうえんのシューズ, Chrono Stone/Galaxy
+id = "eastern_boots"
+base = "eq_sh111101"
+category = "shoes"
+icon_key = "eq_sh9380218"
+icon_png = "eq_sh9380218_Eastern_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas orientales"
+name.en = "Eastern boots"
+name.fr = "Crampons de l'est"
+name.de = "Herosschuhe"
+name.it = "Scarpini orientali"
+name.pt = "Chuteiras Orientais"
+name.ja = "とうえんのシューズ"
+name.zh_hans = "东方球鞋"
+name.zh_hant = "東方球鞋"
+description.es = "Estas botas están inspiradas en las de\nun héroe de leyenda."
+description.en = "These boots were modelled on the boots\nof a hero of legend."
+description.fr = "Des crampons créés d'après les bottes\nd'un héros de légende."
+description.de = "Für diese Fußbekleidung stand ein\nlegendärer Held Modell."
+description.it = "Scarpini ispirati alle gesta leggendarie\ndi un eroe."
+description.pt = "Estas chuteiras foram inspiradas nas\nbotas de um herói lendário."
+description.ja = "伝説の英雄が履いていた\nブーツをモデルにしたシューズ。"
+description.zh_hans = "以传说中英雄的靴子\n为原型制成的球鞋。"
+description.zh_hant = "以傳說中英雄的靴子\n為原型製成的球鞋。"
+[add.scale_stats]
+kick = 0.6
+control = 0
+technique = 0
+pressure = 0.4
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.eastern_boots"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000007", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh111101
+item = "VictoryRoadDeluxe.eastern_boots"
+price = 4
+currency = "tk_bb000001"

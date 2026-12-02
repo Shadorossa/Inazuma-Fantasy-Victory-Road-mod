@@ -1,0 +1,26 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Item shop slots (docs/framework/item-sub-kinds.md).
+
+# The shop asks the slot type (game tab) of an item kind: (unused, item category, item sub-kind) -> slot type; its row
+# filler (0x1197540) lists a row in the open tab only when they match. After the game's answer, a declared
+# VRFW.Item.SubKind with `shop_slot` writes its slot type instead (a sub-kind the game does not know lists in tab 1).
+# The answer is a native table lookup (Items/Inventory/Scripts/item_sub_kinds.lua fills the table), no Lua per call.
+[[VRFW.Hook]]
+name = "ItemShopSlot"
+game = "Item.ShopSlotType"
+kind = "function"
+arguments = ["ptr", "u16", "u16"]
+returns = "u32"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+table = "Item.ShopSlot"
+key = ["args[2]", "args[3]"]
+write = "ret"
+
+# The declared VRFW.Item.SubKind with `shop_card_as`, for the shop menu's detail card (shop_menu_buy/155_shop_card_as.lua).
+[[VRFW.Command]]
+name = "CMND_VRFW_ITEM_SHOP_CARDS"
+handler = "VRFW.item_sub_kinds.shop_cards"

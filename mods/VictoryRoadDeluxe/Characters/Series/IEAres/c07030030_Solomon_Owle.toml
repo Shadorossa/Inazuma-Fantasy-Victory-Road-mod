@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030030"  # Solomon Owle
+id = "solomon_owle"  # Solomon Owle
 birthday = { month = 5, day = 3 }
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-]
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+who00230 = 20  # Moonsault
+who00130 = 30  # Attack Scan
+who00750 = 30  # Frosticle
 
 [[edit.cards]]
-id = 0x2613E24A  # DF/MF · wind
+id = "c07030030"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 197, technique = 189, pressure = 236, physical = 231, intelligence = 281, agility = 213, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Coração de campeão[C]\\nNo último terço de ca
 description.ja = "[CPASSIVE01]王者の心[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]冠军之心[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]冠軍之心[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030030"
+head = "_face/07_ARES/c07030030/c07030030.g4tx"
+hair = "#E2E3E7"
+face = "#FDC7A1"
+iris = "#131B3F"
+skin = "#FCC7A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027150"  # Cash Winfall
-moves = [
-  { move = 0x41F3CDC2, level = 15 },                        # Scorching Tackle
-  { move = 0x7EEA4EE9, level = 29 },                        # Blade Attack
-  { move = 0x592A96B4, level = 36 },                        # Afterimage
-  { move = 0x10D90D59, level = 44 },                        # Wyvern Blizzard
-]
+id = "cash_winfall"  # Cash Winfall
+
+[edit.moves]
+who00070 = 15  # Scorching Tackle
+whd00210 = 29  # Blade Attack
+who00160 = 36  # Afterimage
+whs00840 = 44  # Wyvern Blizzard
 
 [[edit.cards]]
-id = 0x83041155  # DF/MF · fire
+id = "c02027150"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 150, control = 227, technique = 234, pressure = 190, physical = 216, intelligence = 269, agility = 177, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passada vulcânica[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]火山の一歩[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火山大步[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火山大步[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027150"
+head = "_face/02_IE2/c02027150/c02027150.g4tx"
+hair = "#F1B143"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

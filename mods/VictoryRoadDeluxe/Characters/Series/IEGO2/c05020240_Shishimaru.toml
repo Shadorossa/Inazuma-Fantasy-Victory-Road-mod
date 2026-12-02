@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020240"  # Shishimaru
-moves = [
-  { move = 0x141046AB, level = 1 },                         # Overnight Fortress
-  { move = 0x0CF4E55C, level = 23 },                        # Double Touch
-  { move = 0x3663DB4C, level = 31 },                        # Utter Gutsiness Bat
-  { move = 0xBBE07677, level = 50 },                        # Sidewinder
-]
+id = "shishimaru"  # Shishimaru
+
+[edit.moves]
+whd01080 = 1  # Overnight Fortress
+who00300 = 23  # Double Touch
+whs00270 = 31  # Utter Gutsiness Bat
+whs01650 = 50  # Sidewinder
 
 [[edit.cards]]
-id = 0xC029987A  # DF/FW · mountain
+id = "c05020240"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Orgulho do leão samurai[C]\\nQuando um colega «F
 description.ja = "[CPASSIVE01]獅子侍の誇り[C]\\n「野獣」の味方のデュエル勝利時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]狮子武士之傲[C]\\n「野兽」的队友赢得对决时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獅子武士之傲[C]\\n「野獸」的隊友贏得對決時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020240"
+head = "_face/05_GO2/c05020240/c05020240.g4tx"
+hair = "#E6D5CB"
+face = "#E4A363"
+iris = "#252525"
+skin = "#E4A363"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038340"  # Luke Nohans
-moves = [
-  { move = 0x19025F83, level = 15 },                        # Quick Draw
-  { move = 0x4890FB67, level = 25 },                        # Twin Boost
-  { move = 0x71831119, level = 38 },                        # Foul Offence 2
-  { move = 0x41F3CDC2, level = 56 },                        # Scorching Tackle
-]
+id = "luke_nohans"  # Luke Nohans
 VRFW.MoveGrades = [
   { Move = 0x4890FB67, Grade = 1 },                         # Twin Boost
 ]
 
+[edit.moves]
+whd00050 = 15  # Quick Draw
+whs00020 = 25  # Twin Boost
+who00350 = 38  # Foul Offence 2
+who00070 = 56  # Scorching Tackle
+
 [[edit.cards]]
-id = 0x5AEFC628  # MF/DF · forest
+id = "c03038340"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Relâmpago da floresta[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]森の稲妻[C]\\n各ハーフの最後の3分の1：\\n林属性の味方全員の移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]森林之闪电[C]\\n每个半场的最后三分之一：\\n所有林属性的队友的移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]森林之閃電[C]\\n每個半場的最後三分之一：\\n所有林屬性的隊友的移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038340"
+head = "_face/03_IE3/c03038340/c03038340.g4tx"
+hair = "#E1D3B8"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

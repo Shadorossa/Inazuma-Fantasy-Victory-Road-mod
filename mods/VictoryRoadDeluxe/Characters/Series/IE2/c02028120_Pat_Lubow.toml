@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028120"  # Pat Lubow
-moves = [
-  { move = 0x55C71D2A, level = 16 },                        # About Face
-  { move = 0x7A67325B, level = 24 },                        # Flame Dance
-  { move = 0x2B343D01, level = 39 },                        # Cyclone
-  { move = 0x29728358, level = 45 },                        # Planet Shield
-]
+id = "pat_lubow"  # Pat Lubow
+
+[edit.moves]
+whd00220 = 16  # About Face
+whd00410 = 24  # Flame Dance
+whd00070 = 39  # Cyclone
+whd00370 = 45  # Planet Shield
 
 [[edit.cards]]
-id = 0x942697C4  # DF/MF · forest
+id = "c02028120"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda verde[C]\\nQuando um adversário «Acrobata
 description.ja = "[CPASSIVE01]緑の守り[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]绿色守卫[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]綠色守衛[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028120"
+head = "_face/02_IE2/c02028120/c02028120.g4tx"
+hair = "#B99F1D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012950"  # Amy Sargent
-moves = [
-  { move = 0x5739C70C, level = 22 },                        # Guided Collide
-  { move = 0x20D01E43, level = 30 },                        # Hey Presto
-  { move = 0xF88DC090, level = 31 },                        # Z Slash
-  { move = 0x6ADE9E01, level = 45 },                        # Illusory Ball
-]
+id = "amy_sargent"  # Amy Sargent
+
+[edit.moves]
+who00960 = 22  # Guided Collide
+who00730 = 30  # Hey Presto
+who01170 = 31  # Z Slash
+who00040 = 45  # Illusory Ball
 
 [[edit.cards]]
-id = 0x9EB9FF35  # MF/DF · forest
+id = "c04012950"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Domínio do ar[C]\\nPor cada colega de Vento em ca
 description.ja = "[CPASSIVE01]空中の支配[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]制空[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]制空[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012950"
+head = "_face/04_GO1/c04012950/c04012950.g4tx"
+hair = "#715B56"
+face = "#F1B67B"
+iris = "#996E62"
+skin = "#F1B67B"

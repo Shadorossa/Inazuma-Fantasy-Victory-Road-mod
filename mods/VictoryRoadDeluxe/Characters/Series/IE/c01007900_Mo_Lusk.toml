@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007900"  # Mo Lusk
-moves = [
-  { move = 0x332CCDC9, level = 18 },                        # Heel Kick
-  { move = 0x7EEA4EE9, level = 25 },                        # Blade Attack
-  { move = 0x025FD09B, level = 40 },                        # Volcano Cut
-  { move = 0x58E8FC83, level = 57 },                        # Rolling Hell
-]
+id = "mo_lusk"  # Mo Lusk
+
+[edit.moves]
+whs00570 = 18  # Heel Kick
+whd00210 = 25  # Blade Attack
+whd00340 = 40  # Volcano Cut
+who00060 = 57  # Rolling Hell
 
 [[edit.cards]]
-id = 0xBB48FD55  # FW/DF · mountain
+id = "c01007900"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 247, technique = 230, pressure = 234, physical = 184, intelligence = 232, agility = 201, freedom = 239 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Debandada letal[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]致命的な暴走[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]致命狂奔[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]致命狂奔[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007900"
+head = "_face/01_IE1/c01007900/c01007900.g4tx"
+hair = "#F6D9B0"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

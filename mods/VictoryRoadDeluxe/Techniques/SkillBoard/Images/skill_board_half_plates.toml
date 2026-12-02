@@ -3,6 +3,7 @@ type = "VRFW.Image"
 # the retail list row plate tinted purple for the Spirit half and orange for the Mix half, as CharacterReforged's two
 # Hiper slots drew them. The board menu loads the atlas with its resources (Techniques/SkillBoard/Menus/menu.toml).
 schema = 1
+atlas = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx"
 
 [[VRFW.ImageRecipe]]
 id = "skill_board_row_plate"
@@ -26,24 +27,16 @@ ops = [
 ]
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx"
 id = "victoryroaddeluxe_skill_board_halves"
 size = [568, 160]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_half_plate_spirit"
-texture = "victoryroaddeluxe_skill_board_halves"
-x = 0
-y = 0
 size = [568, 80]
 recipe = "skill_board_half_plate_spirit"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/00_soccer/soccer11/victoryroaddeluxe_skill_board_halves/victoryroaddeluxe_skill_board_halves.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "victoryroaddeluxe_half_plate_mix"
-texture = "victoryroaddeluxe_skill_board_halves"
-x = 0
 y = 80
 size = [568, 80]
 recipe = "skill_board_half_plate_mix"

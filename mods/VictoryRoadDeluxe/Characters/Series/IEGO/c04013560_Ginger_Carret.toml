@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013560"  # Ginger Carret
-moves = [
-  { move = 0xEBD03938, level = 6 },                         # Utter Gutsiness Catch
-  { move = 0xC7F4C227, level = 21 },                        # Shot Trap
-  { move = 0x37009B59, level = 40 },                        # Burnout Burst
-  { move = 0xED1BFBD3, level = 43 },                        # Fingers of Gaia
-]
+id = "ginger_carret"  # Ginger Carret
+
+[edit.moves]
+whk00250 = 6  # Utter Gutsiness Catch
+whk00660 = 21  # Shot Trap
+whk01210 = 40  # Burnout Burst
+whk00750 = 43  # Fingers of Gaia
 
 [[edit.cards]]
-id = 0x043232F7  # GK/MF · fire
+id = "c04013560"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 181, control = 205, technique = 169, pressure = 203, physical = 261, intelligence = 188, agility = 228, freedom = 279 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos de Fogo[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]火の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013560"
+head = "_face/04_GO1/c04013560/c04013560.g4tx"
+hair = "#F19149"
+face = "#F8C89A"
+iris = "#54A0C3"
+skin = "#F8C89A"

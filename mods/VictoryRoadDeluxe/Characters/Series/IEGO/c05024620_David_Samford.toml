@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024620"  # David Samford
 birthday = { month = 5, day = 8 }
-moves = [
-  { move = 0x427719AC, level = 1 },                         # Gale Dash
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x6730D416, level = 60 },                        # Emperor Penguin No. 1
-  { move = 0x4683AADF, level = 70 },                        # Space Penguin
-]
 celebrations = ["VictoryRoadDeluxe.cross_sakuma"]
 celebration_auto = "VictoryRoadDeluxe.cross_sakuma"
 
+[edit.moves]
+who00270 = 1  # Gale Dash
+whs00400 = 1  # Emperor Penguin No. 2
+whs00610 = 60  # Emperor Penguin No. 1
+whs00820 = 70  # Space Penguin
+
 [[edit.cards]]
-id = 0x1E180077  # FW/MF · forest
+id = "c05024620"  # FW/MF · forest
 growth = "normal"
 stats = { kick = 323, control = 263, technique = 290, pressure = 198, physical = 154, intelligence = 225, agility = 177, freedom = 217 }
 cells = { rogue_rarity = 4 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pinguim-imperador[C]\\nPoder de [CR]Pinguins Imper
 description.ja = "[CPASSIVE01]皇帝ペンギン[C]\\n[CR]皇帝ペンギン２号[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]皇帝企鹅[C]\\n[CR]皇帝企鹅2号[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]皇帝企鵝[C]\\n[CR]皇帝企鵝2號[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024620"
+head = "_face/05_GO2/c05024620/c05024620.g4tx"
+hair = "#C9E5D7"
+face = "#E4A363"
+iris = "#E08434"
+skin = "#E4A363"

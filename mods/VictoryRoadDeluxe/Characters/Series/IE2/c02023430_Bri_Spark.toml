@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023430"  # Bri Spark
-moves = [
-  { move = 0x3D4653B0, level = 13 },                        # Poison Fog
-  { move = 0x574008CD, level = 20 },                        # Kung Fu Fighting
-  { move = 0x09BBF3D9, level = 29 },                        # Dark Whirlwind
-  { move = 0x17A96A44, level = 50 },                        # Clone Faker
-]
+id = "bri_spark"  # Bri Spark
+
+[edit.moves]
+who00120 = 13  # Poison Fog
+whs00530 = 20  # Kung Fu Fighting
+who00400 = 29  # Dark Whirlwind
+who00010 = 50  # Clone Faker
 
 [[edit.cards]]
-id = 0x5CF7E36F  # DF/MF · mountain
+id = "c02023430"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 213, technique = 219, pressure = 198, physical = 257, intelligence = 265, agility = 177, freedom = 275 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Veneno de cinza[C]\\nPor cada colega com uma super
 description.ja = "[CPASSIVE01]灰の毒[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n相手チーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]-3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]灰烬之毒[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：\\n对方全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]灰燼之毒[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：\\n對方全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023430"
+head = "_face/02_IE2/c02023430/c02023430.g4tx"
+hair = "#FFDDAD"
+face = "#FFDDAD"
+iris = "#5F6736"
+skin = "#FFDDAD"

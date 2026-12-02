@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030300"  # Hamilton Reith
-moves = [
-  { move = 0xE8F5C774, level = 1 },                         # Megalodon
-  { move = 0x261BDCA8, level = 1 },                         # Moonsault
-  { move = 0x1F0836D6, level = 30 },                        # Comet Shot
-  { move = 0x70417B2E, level = 30 },                        # Deceptor Dribble
-]
+id = "hamilton_reith"  # Hamilton Reith
+
+[edit.moves]
+whs01130 = 1  # Megalodon
+who00230 = 1  # Moonsault
+whs00140 = 30  # Comet Shot
+who00250 = 30  # Deceptor Dribble
 
 [[edit.cards]]
-id = 0xFB372BC3  # FW/MF · forest
+id = "c03030300"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Anzol certeiro[C]\\nQuando um aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]必中のフィッシュフック[C]\\n[CPASSIVE01]ビッグウェイブス[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]精准鱼钩[C]\\n[CPASSIVE01]蔚蓝巨浪[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]精準魚鉤[C]\\n[CPASSIVE01]蔚藍巨浪[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030300"
+head = "_face/03_IE3/c03030300/c03030300.g4tx"
+hair = "#98AD63"
+face = "#FFD6BA"
+iris = "#158F8B"
+skin = "#FFD6BA"

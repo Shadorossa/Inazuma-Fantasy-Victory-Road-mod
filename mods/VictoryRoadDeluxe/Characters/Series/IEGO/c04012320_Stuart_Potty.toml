@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012320"  # Stuart Potty
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0x79E3E635, level = 6 },                         # Racing Flame
-  { move = 0xDDCA0D2A, level = 26 },                        # Bouncing Bomb
-  { move = 0xC2E6ADBF, level = 32 },                        # Log Roll
-]
+id = "stuart_potty"  # Stuart Potty
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+whd00610 = 6  # Racing Flame
+whs01510 = 26  # Bouncing Bomb
+who00680 = 32  # Log Roll
 
 [[edit.cards]]
-id = 0xDC6FEC24  # MF/DF · mountain
+id = "c04012320"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012320"
+head = "_face/04_GO1/c04012320/c04012320.g4tx"
+hair = "#BAB7B2"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

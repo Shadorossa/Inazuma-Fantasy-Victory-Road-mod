@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030840"  # Batal Majid
-moves = [
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0x7F15DC5F, level = 19 },                        # Desert Drift
-  { move = 0x585098FC, level = 29 },                        # Slice and Dice
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "batal_majid"  # Batal Majid
+
+[edit.moves]
+whd00580 = 1  # Desert Blast
+who01180 = 19  # Desert Drift
+whd00820 = 29  # Slice and Dice
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xC1362E81  # DF/MF · mountain
+id = "c06030840"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de luta[C]\\nSe estiver a perder:\\nagil
 description.ja = "[CPASSIVE01]闘志[C]\\nビハインド中：チーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]斗志[C]\\n落后时：全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]鬥志[C]\\n落後時：全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030840"
+head = "_face/06_GO3/c06030840/c06030840.g4tx"
+hair = "#5F4747"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

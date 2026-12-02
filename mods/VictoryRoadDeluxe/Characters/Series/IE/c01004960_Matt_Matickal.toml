@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004960"  # Matt Matickal
-moves = [
-  { move = 0x4523C86D, level = 10 },                        # Killer Blade
-  { move = 0xA7157B91, level = 20 },                        # Power Shield
-  { move = 0xA6D711A6, level = 35 },                        # Full Power Shield
-  { move = 0xC379BE95, level = 79 },                        # Counter Strike
-]
+id = "matt_matickal"  # Matt Matickal
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00020 = 20  # Power Shield
+whk00120 = 35  # Full Power Shield
+whk00060 = 79  # Counter Strike
 
 [[edit.cards]]
-id = 0xFFA7F53D  # GK/DF · forest
+id = "c01004960"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Baluarte fechado[C]\\nSe estiver a perder: tensão
 description.ja = "[CPASSIVE01]閉ざされた砦[C]\\nビハインド中：獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]封闭堡垒[C]\\n落后时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]封閉堡壘[C]\\n落後時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004960"
+head = "_face/01_IE1/c01004960/c01004960.g4tx"
+hair = "#C97129"
+face = "#E7B06F"
+iris = "#D9D0AC"
+skin = "#E7B06F"

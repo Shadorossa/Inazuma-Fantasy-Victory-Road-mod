@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11060080"  # Judie Cassios
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x31ABD82E, level = 38 },                        # Circus Block
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "judie_cassios"  # Judie Cassios
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+who00810 = 30  # Dance on Air
+whd00260 = 38  # Circus Block
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xA27D8155  # DF/MF · fire
+id = "c11060080"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Giro do Engano[C]\\nQuando um colega ganha com uma
 description.ja = "[CPASSIVE01]欺きの旋回[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]欺骗回旋[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]欺騙迴旋[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11060080"
+head = "_face/11_VICTORY/c11060080/c11060080.g4tx"
+hair = "#2A122E"
+face = "#73473B"
+iris = "#213D48"
+skin = "#73473B"

@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001610_5000"  # Alessandro il Grande
-moves = [
-  { move = 0xED1BFBD3, level = 1 },                         # Fingers of Gaia
-  { move = 0xE546F47E, level = 1 },                         # Dust Devil
-  { move = 0xB01D1B68, level = 26 },                        # Power Spike
-  { move = 0x53E9C2A3, level = 62 },                        # Capable Hands
-]
+
+[edit.moves]
+whk00750 = 1  # Fingers of Gaia
+whk01080 = 1  # Dust Devil
+whk00830 = 26  # Power Spike
+whk00880 = 62  # Capable Hands
 
 [[edit.cards]]
-id = 0x0FC97613  # GK/MF · mountain
+id = "c04001610_5000"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 243, technique = 186, pressure = 216, physical = 158, intelligence = 248, agility = 258, freedom = 347 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001610_5000"
+head = "_face/04_GO1/c04001610/c04001610.g4tx"
+hair = "#534965"
+face = "#F1B67C"
+iris = "#D5494A"
+skin = "#F1B67C"

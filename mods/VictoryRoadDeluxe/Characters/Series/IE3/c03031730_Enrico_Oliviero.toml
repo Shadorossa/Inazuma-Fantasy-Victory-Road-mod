@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031730"  # Enrico Oliviero
-moves = [
-  { move = 0x0CF4E55C, level = 1 },                         # Double Touch
-  { move = 0x60397CCA, level = 1 },                         # Cross Drive
-  { move = 0x47380F29, level = 59 },                        # Echo Ball
-  { move = 0x3BF45E9A, level = 68 },                        # Triple Boost
-]
+id = "enrico_oliviero"  # Enrico Oliviero
+
+[edit.moves]
+who00300 = 1  # Double Touch
+whs00210 = 1  # Cross Drive
+who00570 = 59  # Echo Ball
+whs00870 = 68  # Triple Boost
 
 [[edit.cards]]
-id = 0x6FAFB7B9  # MF/FW · mountain
+id = "c03031730"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 297, control = 225, technique = 219, pressure = 174, physical = 212, intelligence = 196, agility = 208, freedom = 230 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Eco da ópera[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]オペラの木霊[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]オルフェウス[C]の味方全員のテクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]歌剧回响[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]吟游诗人[C]的队友的技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]歌劇迴響[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]吟遊詩人[C]的隊友的技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031730"
+head = "_face/03_IE3/c03031730/c03031730.g4tx"
+hair = "#554E49"
+face = "#F7E5CB"
+iris = "#B78736"
+skin = "#F7E5CB"

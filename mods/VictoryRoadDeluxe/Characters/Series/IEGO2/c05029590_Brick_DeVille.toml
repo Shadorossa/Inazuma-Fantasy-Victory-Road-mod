@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029590"  # Brick DeVille
-moves = [
-  { move = 0x37601AC5, level = 1 },                         # Card Shark
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x39CB2F02, level = 24 },                        # Dragster
-  { move = 0x1C8CE2B8, level = 54 },                        # God Knows
-]
+id = "brick_deville"  # Brick DeVille
+
+[edit.moves]
+whd00760 = 1  # Card Shark
+who01060 = 20  # Easy Breezy Kid
+who00720 = 24  # Dragster
+whs00340 = 54  # God Knows
 
 [[edit.cards]]
-id = 0x0DC0BF38  # FW/MF · wind
+id = "c05029590"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 296, control = 228, technique = 236, pressure = 180, physical = 167, intelligence = 177, agility = 185, freedom = 293 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Efeito dominó de rajada[C]\\nQuando um colega «V
 description.ja = "[CPASSIVE01]疾風のドミノ効果[C]\\n「スピードスター」の味方のダッシュ時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]疾风多米诺效应[C]\\n「速度型」的队友冲刺时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]疾風骨牌效應[C]\\n「速度型」的隊友衝刺時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029590"
+head = "_face/05_GO2/c05029590/c05029590.g4tx"
+hair = "#50315B"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011340"  # Camille Aeon
-moves = [
-  { move = 0x0CF4E55C, level = 3 },                         # Double Touch
-  { move = 0x457EB170, level = 15 },                        # Pyrokinetic
-  { move = 0x39CB2F02, level = 33 },                        # Dragster
-  { move = 0xF94FAAA7, level = 59 },                        # Decoy Deploy
-]
+id = "camille_aeon"  # Camille Aeon
+
+[edit.moves]
+who00300 = 3  # Double Touch
+who00670 = 15  # Pyrokinetic
+who00720 = 33  # Dragster
+who01070 = 59  # Decoy Deploy
 
 [[edit.cards]]
-id = 0x9880E44C  # DF/MF · wind
+id = "c04011340"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 211, technique = 182, pressure = 182, physical = 209, intelligence = 230, agility = 196, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nQuando um adversário «Velocis
 description.ja = "[CPASSIVE01]追跡[C]\\n「スピードスター」の相手がボール保持中：\\n移動速度[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n「速度型」的对手持球时：移动速度[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n「速度型」的對手持球時：移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011340"
+head = "_face/04_GO1/c04011340/c04011340.g4tx"
+hair = "#525063"
+face = "#F8C89A"
+iris = ""
+skin = "#F8C89A"

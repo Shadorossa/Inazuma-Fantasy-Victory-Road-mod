@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012090"  # Gus Bagge
-moves = [
-  { move = 0x12E67CC1, level = 5 },                         # Future Eye
-  { move = 0xDDCA0D2A, level = 22 },                        # Bouncing Bomb
-  { move = 0x3663DB4C, level = 22 },                        # Utter Gutsiness Bat
-  { move = 0xB6852A33, level = 62 },                        # «I Am the Almighty»
-]
+id = "gus_bagge"  # Gus Bagge
+
+[edit.moves]
+who00710 = 5  # Future Eye
+whs01510 = 22  # Bouncing Bomb
+whs00270 = 22  # Utter Gutsiness Bat
+whs02340 = 62  # «I Am the Almighty»
 
 [[edit.cards]]
-id = 0x3DDD8BB6  # FW/MF · fire
+id = "c04012090"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 208, control = 238, technique = 234, pressure = 174, physical = 250, intelligence = 150, agility = 189, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012090"
+head = "_face/04_GO1/c04012090/c04012090.g4tx"
+hair = "#BBCFCF"
+face = "#F7E5CB"
+iris = "#9B4E07"
+skin = "#F7E5CB"

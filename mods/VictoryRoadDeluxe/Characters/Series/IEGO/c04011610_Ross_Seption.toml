@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011610"  # Ross Seption
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0xA23AEC88, level = 26 },                        # Copy Cut
-  { move = 0x0F4DC9B3, level = 38 },                        # Logicstical Sync
-  { move = 0x0E8FA384, level = 46 },                        # Warsaw
-]
+id = "ross_seption"  # Ross Seption
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+whd01250 = 26  # Copy Cut
+whd01390 = 38  # Logicstical Sync
+whd01290 = 46  # Warsaw
 
 [[edit.cards]]
-id = 0xE33CD2E2  # DF/MF · wind
+id = "c04011610"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 123, control = 219, technique = 198, pressure = 219, physical = 232, intelligence = 278, agility = 170, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011610"
+head = "_face/04_GO1/c04011610/c04011610.g4tx"
+hair = "#796567"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

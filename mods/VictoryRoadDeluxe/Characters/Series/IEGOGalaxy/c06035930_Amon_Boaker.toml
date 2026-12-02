@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035930"  # Amon Boaker
-moves = [
-  { move = 0x4E22F64D, level = 23 },                        # Transporter Device
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xF626F557, level = 34 },                        # Electric Impedance
-  { move = 0xC41097D5, level = 51 },                        # Acrobotics
-]
+id = "amon_boaker"  # Amon Boaker
+
+[edit.moves]
+who00970 = 23  # Transporter Device
+who00630 = 30  # Ultra Moon
+whd01130 = 34  # Electric Impedance
+whd01110 = 51  # Acrobotics
 
 [[edit.cards]]
-id = 0xB86B2243  # DF/MF · forest
+id = "c06035930"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035930"
+head = "_face/06_GO3/c06035930/c06035930.g4tx"
+hair = "#B6BDCD"
+face = "#9EA1A8"
+iris = "#FF9A71"
+skin = "#9EA1A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008540"  # Chick Adiddy
-moves = [
-  { move = 0x332CCDC9, level = 17 },                        # Heel Kick
-  { move = 0xC66BD10D, level = 30 },                        # Zigzag Spark
-  { move = 0x232D05EC, level = 31 },                        # Tiger Drive
-  { move = 0x47380F29, level = 45 },                        # Echo Ball
-]
+id = "chick_adiddy"  # Chick Adiddy
+
+[edit.moves]
+whs00570 = 17  # Heel Kick
+who00080 = 30  # Zigzag Spark
+whs00960 = 31  # Tiger Drive
+who00570 = 45  # Echo Ball
 
 [[edit.cards]]
-id = 0x8E5DD163  # FW/MF · fire
+id = "c01008540"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 242, technique = 216, pressure = 235, physical = 180, intelligence = 224, agility = 209, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede ousada[C]\\nPor cada colega de [CPASSIVE01]Se
 description.ja = "[CPASSIVE01]大胆な渇望[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]大胆渴望[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]大膽渴望[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008540"
+head = "_face/01_IE1/c01008540/c01008540.g4tx"
+hair = "#7F501A"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

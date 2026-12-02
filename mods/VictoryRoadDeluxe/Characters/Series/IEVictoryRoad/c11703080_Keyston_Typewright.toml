@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703080"  # Keyston Typewright
-moves = [
-  { move = 0x141046AB, level = 13 },                        # Overnight Fortress
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0x8FBCFC3C, level = 30 },                        # Blazing Knuckle
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "keyston_typewright"  # Keyston Typewright
+
+[edit.moves]
+whd01080 = 13  # Overnight Fortress
+whk00530 = 20  # God Hand X
+whk00210 = 30  # Blazing Knuckle
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0x228DEBA3  # GK/DF · fire
+id = "c11703080"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fortaleza Noturna[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]夜の要塞[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]夜之要塞[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]夜之要塞[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703080"
+head = "_face/11_VICTORY/c11703080/c11703080.g4tx"
+hair = "#4FB381"
+face = "#FFDCC9"
+iris = "#1F262E"
+skin = "#FFDCC9"

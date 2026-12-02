@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037550"  # Adam Montayne
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x029E7B25, level = 27 },                        # Gaia Break
-  { move = 0xDD365E15, level = 32 },                        # Mole Shuffle
-  { move = 0xA8215D7C, level = 60 },                        # The Mountain
-]
+id = "adam_montayne"  # Adam Montayne
 VRFW.MoveGrades = [
   { Move = 0x029E7B25, Grade = 1 },                         # Gaia Break
 ]
 
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whs00750 = 27  # Gaia Break
+who00390 = 32  # Mole Shuffle
+whd00680 = 60  # The Mountain
+
 [[edit.cards]]
-id = 0x1F1A9B8D  # FW/MF · mountain
+id = "c03037550"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Sede da rocha[C]\\nSe estiver a perder: remate [CP
 description.ja = "[CPASSIVE01]岩の渇望[C]\\nビハインド中：キック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之渴望[C]\\n落后时：踢力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之渴望[C]\\n落後時：踢力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037550"
+head = "_face/03_IE3/c03037550/c03037550.g4tx"
+hair = "#3F3630"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025050"  # Quill Inker
-moves = [
-  { move = 0xDCF43422, level = 28 },                        # Aurora Dribble
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x4E5B398C, level = 39 },                        # Acrobat Bomber
-  { move = 0x4E9A9232, level = 43 },                        # Spinning Cut
-]
+id = "quill_inker"  # Quill Inker
+
+[edit.moves]
+who00290 = 28  # Aurora Dribble
+who00600 = 30  # Foul Offence 3
+whs00520 = 39  # Acrobat Bomber
+whd00130 = 43  # Spinning Cut
 
 [[edit.cards]]
-id = 0x28CFB3E9  # MF/DF · fire
+id = "c02025050"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 235, technique = 223, pressure = 204, physical = 184, intelligence = 216, agility = 186, freedom = 305 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ponte de fumo[C]\\nPor cada colega de Fogo em camp
 description.ja = "[CPASSIVE01]煙の橋[C]\\nピッチ上の火属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]烟之桥[C]\\n场上每有1名火属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]煙之橋[C]\\n場上每有1名火屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025050"
+head = "_face/02_IE2/c02025050/c02025050.g4tx"
+hair = "#877091"
+face = "#F1B67B"
+iris = "#050401"
+skin = "#F1B67A"

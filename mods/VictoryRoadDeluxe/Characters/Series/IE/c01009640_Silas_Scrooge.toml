@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009640"  # Silas Scrooge
-moves = [
-  { move = 0x6B1CF436, level = 8 },                         # Bewildered
-  { move = 0x4E9A9232, level = 24 },                        # Spinning Cut
-  { move = 0x79E3E635, level = 32 },                        # Racing Flame
-  { move = 0x025FD09B, level = 48 },                        # Volcano Cut
-]
+id = "silas_scrooge"  # Silas Scrooge
+
+[edit.moves]
+who00140 = 8  # Bewildered
+whd00130 = 24  # Spinning Cut
+whd00610 = 32  # Racing Flame
+whd00340 = 48  # Volcano Cut
 
 [[edit.cards]]
-id = 0x34A7085F  # DF/MF · fire
+id = "c01009640"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 196, technique = 201, pressure = 220, physical = 259, intelligence = 273, agility = 207, freedom = 259 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha constante[C]\\nPor cada colega de [CPASSIV
 description.ja = "[CPASSIVE01]不変の城壁[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]不变城墙[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]不變城牆[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009640"
+head = "_face/01_IE1/c01009640/c01009640.g4tx"
+hair = "#C97129"
+face = "#EFCE9B"
+iris = "#010207"
+skin = "#EFCE9B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11701030"  # Megpie O'Neering
-moves = [
-  { move = 0xC324C788, level = 13 },                        # Blast Mine
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "megpie_o_neering"  # Megpie O'Neering
+
+[edit.moves]
+who00780 = 13  # Blast Mine
+whd00400 = 20  # No Escape
+whd00910 = 38  # Wall of Atlantis
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x6B70FAE3  # DF/MF · mountain
+id = "c11701030"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Dança das Rochas[C]\\nPoder de [CPASSIVE01]bloque
 description.ja = "[CPASSIVE01]岩の舞[C]\\n山属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]岩石之舞[C]\\n所有山属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]岩石之舞[C]\\n所有山屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11701030"
+head = "_face/11_VICTORY/c11701030/c11701030.g4tx"
+hair = "#B17776"
+face = "#FEDACA"
+iris = "#543362"
+skin = "#FFDACA"

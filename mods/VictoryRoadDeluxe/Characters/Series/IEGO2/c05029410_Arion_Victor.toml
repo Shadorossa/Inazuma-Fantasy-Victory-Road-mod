@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05029410"  # Victor Blade
 moves = [
-  { move = 0x8A52C09B, level = 1 },                         # Doomsword Slash
-  { move = 0x0C08B663, level = 1 },                         # Doom Dive Drive
-  { move = 0x1F7F73BA, level = 13 },                        # Bicycle Slash
-  { move = 0x90CD25B4, level = 20 },                        # Supernatural Strike
+  { move = "whs01470", level = 1 },                         # Doomsword Slash
+  { move = "whs01580", level = 1 },                         # Doom Dive Drive
+  { move = "whs02480", level = 13 },                        # Bicycle Slash
+  { move = "whs01660", level = 20 },                        # Supernatural Strike
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7978E1FA, level = 20 },                        # wks00020
+  { move = "wks00020", level = 20 },                        # wks00020
 ]
 celebrations = ["VictoryRoadDeluxe.cross_tsurugi"]
 celebration_auto = "VictoryRoadDeluxe.cross_tsurugi"
 
 [[edit.cards]]
-id = 0xC4DB5F07  # FW/MF · fire
+id = "c05029410"  # FW/MF · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 360, control = 261, technique = 231, pressure = 189, physical = 182, intelligence = 225, agility = 170, freedom = 213 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Dinastia da chama negra[C]\\nPoder de [CR]Ataque d
 description.ja = "[CPASSIVE01]黒炎の王朝[C]\\n[CR]デビルバースト[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]黑炎王朝[C]\\n[CR]堕翼强袭[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]黑炎王朝[C]\\n[CR]墮翼強襲[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029410"
+head = "_face/05_GO2/c05029410/c05029410.g4tx"
+hair = "#928467"
+face = "#F0CFB0"
+iris = "#9A4C76"
+skin = "#EFCFB0"

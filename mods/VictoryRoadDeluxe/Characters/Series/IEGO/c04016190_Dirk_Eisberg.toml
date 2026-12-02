@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04016190"  # Dirk Eisberg
-moves = [
-  { move = 0x64CDCFB9, level = 24 },                        # Rising Dragon
-  { move = 0x89D614F5, level = 37 },                        # White Hurricane
-  { move = 0x039DBAAC, level = 49 },                        # Land of Ice
-  { move = 0xA0BDF96F, level = 55 },                        # Ballista Barrage
-]
+id = "dirk_eisberg"  # Dirk Eisberg
+
+[edit.moves]
+who00840 = 24  # Rising Dragon
+whs01670 = 37  # White Hurricane
+whd00240 = 49  # Land of Ice
+whs01540 = 55  # Ballista Barrage
 
 [[edit.cards]]
-id = 0xB37D76D6  # MF/FW · mountain
+id = "c04016190"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Canhonaço de longe[C]\\nNo seu meio-campo: poder 
 description.ja = "[CPASSIVE01]遠距離砲撃[C]\\n自陣：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]远程炮击[C]\\n在己方半场：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]遠程炮擊[C]\\n在己方半場：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04016190"
+head = "_face/04_GO1/c04016190/c04016190.g4tx"
+hair = "#D4D9DF"
+face = "#F7E5CB"
+iris = "#2E69C3"
+skin = "#F7E5CB"

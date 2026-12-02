@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007850"  # Urson Brown
-moves = [
-  { move = 0xBFCC20E7, level = 19 },                        # Wood Chopper
-  { move = 0x8DFA4265, level = 21 },                        # Toughness Block
-  { move = 0x8FBCFC3C, level = 33 },                        # Blazing Knuckle
-  { move = 0x46A71C03, level = 40 },                        # Black Hole
-]
+id = "urson_brown"  # Urson Brown
+
+[edit.moves]
+whk00130 = 19  # Wood Chopper
+whk00110 = 21  # Toughness Block
+whk00210 = 33  # Blazing Knuckle
+whk00390 = 40  # Black Hole
 
 [[edit.cards]]
-id = 0xC7FD6327  # GK/DF · forest
+id = "c01007850"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 190, technique = 154, pressure = 185, physical = 255, intelligence = 155, agility = 244, freedom = 389 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza firme[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]揺るぎない要塞[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]坚定要塞[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]堅定要塞[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007850"
+head = "_face/01_IE1/c01007850/c01007850.g4tx"
+hair = "#6B949A"
+face = "#ECAE64"
+iris = ""
+skin = "#ECAE64"

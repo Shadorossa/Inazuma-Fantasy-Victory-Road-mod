@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008060"  # Bamber Mandrina
-moves = [
-  { move = 0x0F703132, level = 16 },                        # Black Magic
-  { move = 0x18C035B4, level = 17 },                        # Ghost Pull
-  { move = 0x322F0C40, level = 26 },                        # Spider Web
-  { move = 0x09BBF3D9, level = 36 },                        # Dark Whirlwind
-]
+id = "bamber_mandrina"  # Bamber Mandrina
+
+[edit.moves]
+who00100 = 16  # Black Magic
+whd00150 = 17  # Ghost Pull
+whd00060 = 26  # Spider Web
+who00400 = 36  # Dark Whirlwind
 
 [[edit.cards]]
-id = 0xBAA0710A  # DF/MF · forest
+id = "c01008060"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro tranquilo[C]\\nSe estiver a ganhar:\\npoder d
 description.ja = "[CPASSIVE01]落ち着いた壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]安稳墙[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]安穩牆[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008060"
+head = "_face/01_IE1/c01008060/c01008060.g4tx"
+hair = "#747239"
+face = "#DBCCB5"
+iris = "#000000"
+skin = "#DBCCB5"

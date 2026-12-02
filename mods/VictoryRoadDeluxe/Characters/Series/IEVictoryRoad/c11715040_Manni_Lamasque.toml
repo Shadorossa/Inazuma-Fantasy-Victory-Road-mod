@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11715040"  # Manni Lamasque
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0xC5EF0563, level = 20 },                        # Three-Legged Rush
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "manni_lamasque"  # Manni Lamasque
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+who00280 = 20  # Three-Legged Rush
+whd00810 = 30  # Pancake Defence
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x9633D2C3  # MF/DF · mountain
+id = "c11715040"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Roda da Grande Muralha[C]\\nPoder de [CPASSIVE01]b
 description.ja = "[CPASSIVE01]大城壁の輪舞[C]\\n山属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]长城圆舞[C]\\n所有山属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]長城圓舞[C]\\n所有山屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11715040"
+head = "_face/11_VICTORY/c11715040/c11715040.g4tx"
+hair = "#4B3937"
+face = "#B3705D"
+iris = "#594C68"
+skin = "#B3705D"

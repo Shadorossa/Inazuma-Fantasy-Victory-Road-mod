@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028990"  # Colt Youngstein
-moves = [
-  { move = 0x7EEA4EE9, level = 17 },                        # Blade Attack
-  { move = 0x17A96A44, level = 32 },                        # Clone Faker
-  { move = 0x0710C61E, level = 46 },                        # Perimeter Zone
-  { move = 0xDCF43422, level = 57 },                        # Aurora Dribble
-]
+id = "colt_youngstein"  # Colt Youngstein
+
+[edit.moves]
+whd00210 = 17  # Blade Attack
+who00010 = 32  # Clone Faker
+whd00440 = 46  # Perimeter Zone
+who00290 = 57  # Aurora Dribble
 
 [[edit.cards]]
-id = 0x79C11FB7  # DF/MF · forest
+id = "c02028990"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 208, technique = 225, pressure = 207, physical = 259, intelligence = 286, agility = 198, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muro de casca[C]\\nPor cada colega com uma supert�
 description.ja = "[CPASSIVE01]樹皮の壁[C]\\nピッチ上の[CPASSIVE01]分身[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]树皮之墙[C]\\n场上每有1名持有[CPASSIVE01]分身[C]系技能的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]樹皮之牆[C]\\n場上每有1名持有[CPASSIVE01]分身[C]系技能的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028990"
+head = "_face/02_IE2/c02028990/c02028990.g4tx"
+hair = "#4B4455"
+face = "#FABC71"
+iris = "#7E4C20"
+skin = "#FABC71"

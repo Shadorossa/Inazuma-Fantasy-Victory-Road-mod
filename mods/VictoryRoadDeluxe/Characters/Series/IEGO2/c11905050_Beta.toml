@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11905050"  # Beta
 moves = [
-  { move = 0x05124F07, level = 6 },                         # Fission and Fusion
-  { move = 0x650FA58E, level = 22 },                        # Spin Out
-  { move = 0x518BCA26, level = 30 },                        # Fire Tornado
-  { move = 0x1BF20F08, level = 71 },                        # Omega Assault
+  { move = "whs01980", level = 6 },                         # Fission and Fusion
+  { move = "who00940", level = 22 },                        # Spin Out
+  { move = "whs00030", level = 30 },                        # Fire Tornado
+  { move = "whs02280", level = 71 },                        # Omega Assault
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x64EEAC09, level = 43 },                        # wks00630
+  { move = "wks00630", level = 43 },                        # wks00630
 ]
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Visão do comandante[C]\\nInteligência [CPASSIVE0
 description.ja = "[CPASSIVE01]指揮官の視野[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]指挥官的视野[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]指揮官的視野[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11905050"
+head = "_face/11_VICTORY/c11905050/c11905050.g4tx"
+hair = "#88B4B5"
+face = "#F7E6CC"
+iris = "#775D8D"
+skin = "#F7E6CC"

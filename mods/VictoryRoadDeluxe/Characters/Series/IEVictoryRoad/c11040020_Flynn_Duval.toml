@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11040020"  # Flynn Duval
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0x19C3F43D, level = 20 },                        # Eternal Blizzard
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whs00440 = 20  # Eternal Blizzard
+whs01710 = 38  # Snowstorm Leopard
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x22523ABF  # FW/DF · wind
+id = "c11040020"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Nevasca de Rebatida[C]\\nPor cada colega «Canhone
 description.ja = "[CPASSIVE01]バッティングブリザード[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]击球暴风雪[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]擊球暴風雪[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040020"
+head = "_face/11_VICTORY/c11040020/c11040020.g4tx"
+hair = "#3D2421"
+face = "#CE8562"
+iris = "#030303"
+skin = "#CE8562"

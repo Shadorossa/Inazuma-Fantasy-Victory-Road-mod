@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08010010"  # Philip Star
-moves = [
-  { move = 0x2296A01A, level = 13 },                        # Southern Cross
-  { move = 0xA9E3374B, level = 20 },                        # Cyclone Sprint
-  { move = 0x07A628CC, level = 38 },                        # Stargazer
-  { move = 0xB0F8060A, level = 38 },                        # Ozone Flayer
-]
+
+[edit.moves]
+who00430 = 13  # Southern Cross
+whd00780 = 20  # Cyclone Sprint
+whs02590 = 38  # Stargazer
+whd00790 = 38  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x98ADA341  # MF/FW · wind
+id = "c08010010"  # MF/FW · wind
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 305, control = 242, technique = 258, pressure = 201, physical = 154, intelligence = 240, agility = 166, freedom = 225 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Constelação gêmea[C]\\nPor cada colega «Astral
 description.ja = "[CPASSIVE01]双子の星座[C]\\nピッチ上の「星」の味方1人につき：コントロール[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]双子星座[C]\\n场上每有1名「星辰」的队友：控球[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙子星座[C]\\n場上每有1名「星辰」的隊友：控球[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08010010"
+head = "_face/08_ORION/c08010010/c08010010.g4tx"
+hair = "#213979"
+face = "#F7BB9F"
+iris = "#39312E"
+skin = "#F7BB9F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11704040"  # Barnaby Livergain
-moves = [
-  { move = 0x1C8CE2B8, level = 13 },                        # God Knows
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "barnaby_livergain"  # Barnaby Livergain
+
+[edit.moves]
+whs00340 = 13  # God Knows
+who01060 = 20  # Easy Breezy Kid
+who00750 = 30  # Frosticle
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x13EF9C16  # MF/FW · wind
+id = "c11704040"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque de Berço[C]\\nControlo [CPASSIVE01]+2%[C] p
 description.ja = "[CPASSIVE01]ゆりかごのタッチ[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]摇篮之触[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]搖籃之觸[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11704040"
+head = "_face/11_VICTORY/c11704040/c11704040.g4tx"
+hair = "#92B4D5"
+face = "#C38C77"
+iris = "#000000"
+skin = "#C38C77"

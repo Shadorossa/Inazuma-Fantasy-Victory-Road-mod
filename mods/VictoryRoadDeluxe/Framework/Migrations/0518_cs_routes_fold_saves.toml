@@ -1,0 +1,180 @@
+type = "VRFW.Framework.Migration"
+# The Brawl and Inferno Taisen Routes fold into the Chrono Stone decisive routes (owner 2026-12-01, docs/plans/mods/
+# vrd-chronicle-ie-chains.md §«cs_main_routes fold»): cs_main_routes loses its empty path tiles c11 / ou_gate and the
+# rank locks c01 / tr_l24 (positions 8, 9, 31, 53); cs_brawl loses its start and chest c12 (1, 7), cs_inferno its start
+# and empty chest c_end2 (1, 13); then cs_brawl's 10 tiles follow cs_main_routes' 49 (tile numbers from 50, paid
+# chests br_<id>) and cs_inferno's 11 follow them (from 60, in_<id>). Every step runs only on the lengths the boards
+# had before this change (after 0516 every save holds today's layout, a shorter string being its first tiles), so a
+# save already folded is left as it is.
+schema = 1
+number = 518
+id = "VictoryRoadDeluxe.cs_routes_fold_saves"
+description = "Each save keeps the progress of the Brawl and Inferno Taisen Routes inside the Chrono Stone decisive routes"
+phase = "saves"
+
+# cs_main_routes: c01, c11, tr_l24 and ou_gate leave (53 tiles; 50 after the 0516 replay)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+positions = [8, 9, 31, 53]
+separator = ";"
+if_length = [50, 51, 52, 53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "wins"
+positions = [8, 9, 31, 53]
+separator = ";"
+if_length = [50, 51, 52, 53]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_main_routes"
+positions = [8, 9, 31, 53]
+if_length = [50, 51, 52, 53]
+
+# cs_brawl: positions [1, 7] leave (12 tiles)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "ranks"
+positions = [1, 7]
+separator = ";"
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+part = "wins"
+positions = [1, 7]
+separator = ";"
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_brawl"
+positions = [1, 7]
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+# cs_inferno: positions [1, 13] leave (13 tiles)
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+part = "ranks"
+positions = [1, 13]
+separator = ";"
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+part = "wins"
+positions = [1, 13]
+separator = ";"
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+[[VRFW.Framework.MigrationStep]]
+kind = "remove_save_positions"
+chain = "VictoryRoadDeluxe.cs_inferno"
+positions = [1, 13]
+if_length = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+
+# cs_brawl -> cs_main_routes: 10 tiles from tile number 50
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_brawl"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+separator = ";"
+index_offset = 49
+if_length = [0, 47, 49]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_brawl"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "wins"
+separator = ";"
+index_offset = 49
+if_length = [0, 47, 49]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_brawl"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "paid"
+separator = ";"
+item_prefix = "br_"
+if_length = [0, 47, 49]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_brawl"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "news"
+separator = ","
+if_length = [0, 47, 49]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_brawl"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+pad_to = 10
+to_pad_to = 49
+if_length = [0, 47, 49]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+# cs_inferno -> cs_main_routes: 11 tiles from tile number 60
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_inferno"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "ranks"
+separator = ";"
+index_offset = 59
+if_length = [0, 47, 49, 59]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_inferno"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "wins"
+separator = ";"
+index_offset = 59
+if_length = [0, 47, 49, 59]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_inferno"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "paid"
+separator = ";"
+item_prefix = "in_"
+if_length = [0, 47, 49, 59]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_inferno"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+part = "news"
+separator = ","
+if_length = [0, 47, 49, 59]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "append_save_value"
+chain = "VictoryRoadDeluxe.cs_inferno"
+to_chain = "VictoryRoadDeluxe.cs_main_routes"
+pad_to = 11
+to_pad_to = 59
+if_length = [0, 47, 49, 59]
+if_length_of = "VictoryRoadDeluxe.cs_main_routes"

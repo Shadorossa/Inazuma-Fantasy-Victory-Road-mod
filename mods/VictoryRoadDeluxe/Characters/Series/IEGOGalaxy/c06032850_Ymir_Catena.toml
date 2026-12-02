@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032850"  # Ymir Catena
+id = "ymir_catena"  # Ymir Catena
 moves = [
-  { move = 0x88D5D57C, level = 1 },                         # Judgment Ray
-  { move = 0xC8FD1C4B, level = 30 },                        # Holograb
-  { move = 0x650FA58E, level = 37 },                        # Spin Out
-  { move = 0xBA662B00, level = 54 },                        # Pterrordactyl Swoop
+  { move = "whd01360", level = 1 },                         # Judgment Ray
+  { move = "who01250", level = 30 },                        # Holograb
+  { move = "who00940", level = 37 },                        # Spin Out
+  { move = "whd00990", level = 54 },                        # Pterrordactyl Swoop
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x752F8F55, level = 20 },                        # wsd000290
+  { move = "wsd000290", level = 20 },                        # wsd000290
 ]
 
 [[edit.cards]]
-id = 0x7224D74B  # DF/MF · wind
+id = "c06032850"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Corrente de ferro[C]\\nQuando um adversário de [C
 description.ja = "[CPASSIVE01]鉄の鎖[C]\\n[CPASSIVE01]ビッグバン[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]铁链[C]\\n[CPASSIVE01]大爆炸[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]鐵鏈[C]\\n[CPASSIVE01]大霹靂[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032850"
+head = "_face/06_GO3/c06032850/c06032850.g4tx"
+hair = "#B7D4E4"
+face = "#E7E7E7"
+iris = "#76B2C4"
+skin = "#E7E7E7"

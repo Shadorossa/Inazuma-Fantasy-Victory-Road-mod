@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026660"  # Adelpha Lovelace
-moves = [
-  { move = 0x7CACF0B0, level = 16 },                        # Horn Train
-  { move = 0x2C3D95DD, level = 32 },                        # Sleeping Dust
-  { move = 0x3F00EDE9, level = 53 },                        # Dash Storm
-  { move = 0xEB71131A, level = 66 },                        # X Blast
-]
+id = "adelpha_lovelace"  # Adelpha Lovelace
+
+[edit.moves]
+whd00110 = 16  # Horn Train
+whd00470 = 32  # Sleeping Dust
+who00220 = 53  # Dash Storm
+whs01330 = 66  # X Blast
 
 [[edit.cards]]
-id = 0x15DA3376  # DF/MF · wind
+id = "c02026660"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 192, technique = 196, pressure = 238, physical = 231, intelligence = 281, agility = 205, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bloqueio de brisa[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]そよ風のブロック[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]微风拦截[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]微風攔截[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026660"
+head = "_face/02_IE2/c02026660/c02026660.g4tx"
+hair = "#FECA40"
+face = "#BB8652"
+iris = "#2C363F"
+skin = "#BB8652"

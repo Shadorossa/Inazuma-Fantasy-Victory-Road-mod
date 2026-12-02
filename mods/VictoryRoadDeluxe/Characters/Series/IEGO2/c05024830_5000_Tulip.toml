@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05024830_5000"  # Tulip
-moves = [
-  { move = 0x0D0B77EA, level = 3 },                         # Floral Fiesta
-  { move = 0xA8215D7C, level = 30 },                        # The Mountain
-  { move = 0xC324C788, level = 33 },                        # Blast Mine
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+
+[edit.moves]
+whd01090 = 3  # Floral Fiesta
+whd00680 = 30  # The Mountain
+who00780 = 33  # Blast Mine
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x581BAC15  # DF/MF · mountain
+id = "c05024830_5000"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 196, technique = 151, pressure = 255, physical = 252, intelligence = 294, agility = 224, freedom = 301 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05024830_5000"
+head = "_face/05_GO2/c05024830/c05024830.g4tx"
+hair = "#F4DEAF"
+face = "#DAC5A8"
+iris = "#FE8919"
+skin = "#DAC5A8"

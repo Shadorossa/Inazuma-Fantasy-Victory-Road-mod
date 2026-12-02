@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011640"  # Walden Squire
-moves = [
-  { move = 0xC6978232, level = 11 },                        # Dinosaur Roar
-  { move = 0xA2FB4736, level = 30 },                        # Flying Fish
-  { move = 0xD8794890, level = 33 },                        # Kangaroo Kick
-  { move = 0x56FBAD3B, level = 40 },                        # Seal Matrix
-]
+id = "walden_squire"  # Walden Squire
+
+[edit.moves]
+whs01600 = 11  # Dinosaur Roar
+whs01640 = 30  # Flying Fish
+who00490 = 33  # Kangaroo Kick
+who00860 = 40  # Seal Matrix
 
 [[edit.cards]]
-id = 0x9E4B26A7  # FW/MF · mountain
+id = "c04011640"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 244, technique = 144, pressure = 211, physical = 180, intelligence = 209, agility = 188, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Arranque de chute[C]\\nQuando um colega de [CPASSI
 description.ja = "[CPASSIVE01]シュートへの踏み込み[C]\\n[CPASSIVE01]無所属[C]の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]射门启动[C]\\n[CPASSIVE01]无所属[C]的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]射門啟動[C]\\n[CPASSIVE01]無所屬[C]的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011640"
+head = "_face/04_GO1/c04011640/c04011640.g4tx"
+hair = "#414752"
+face = "#FFE1B1"
+iris = "#F3C963"
+skin = "#FFE1B1"

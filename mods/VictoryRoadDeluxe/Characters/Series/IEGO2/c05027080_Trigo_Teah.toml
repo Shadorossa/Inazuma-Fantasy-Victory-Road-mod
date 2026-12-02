@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027080"  # Trigo Teah
-moves = [
-  { move = 0x58B5859E, level = 5 },                         # Whip Crack
-  { move = 0xF400CA92, level = 18 },                        # Anchors Aweigh
-  { move = 0x4AF2F3E2, level = 38 },                        # Bridge to Nowhere
-  { move = 0x7BC5D9F0, level = 48 },                        # Rotary Sander
-]
+id = "trigo_teah"  # Trigo Teah
+
+[edit.moves]
+whk00780 = 5  # Whip Crack
+whk00740 = 18  # Anchors Aweigh
+whk00890 = 38  # Bridge to Nowhere
+whk01060 = 48  # Rotary Sander
 
 [[edit.cards]]
-id = 0xF2CF3BA1  # GK/MF · wind
+id = "c05027080"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 207, technique = 167, pressure = 201, physical = 286, intelligence = 189, agility = 235, freedom = 405 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pressão psicológica II[C]\\nCusto de tensão [CP
 description.ja = "[CPASSIVE01]心理的圧力 II[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]心理施压 II[C]\\n对方全队气势消耗[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]心理施壓 II[C]\\n對方全隊氣勢消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027080"
+head = "_face/05_GO2/c05027080/c05027080.g4tx"
+hair = "#3B4C5C"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

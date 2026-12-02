@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037580"  # Lucien Thrope
-moves = [
-  { move = 0xC2BBD4A2, level = 13 },                        # Wild Claw
-  { move = 0xA7157B91, level = 13 },                        # Power Shield
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-]
+id = "lucien_thrope"  # Lucien Thrope
+
+[edit.moves]
+whk00160 = 13  # Wild Claw
+whk00020 = 13  # Power Shield
+whk00300 = 38  # Beast Fang
+whk00120 = 38  # Full Power Shield
 
 [[edit.cards]]
-id = 0xAAB4E5C0  # GK/DF · fire
+id = "c03037580"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 205, technique = 181, pressure = 207, physical = 216, intelligence = 200, agility = 257, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fúria do fogo[C]\\nCom um colega «Muralha» em c
 description.ja = "[CPASSIVE01]炎の怒り[C]\\n「壁」の味方がピッチにいる間：フィジカル[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之狂怒[C]\\n场上有「铁壁」的队友时：体格[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之狂怒[C]\\n場上有「鐵壁」的隊友時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037580"
+head = "_face/03_IE3/c03037580/c03037580.g4tx"
+hair = "#734524"
+face = "#FFD6BA"
+iris = "#D60800"
+skin = "#FFD6BA"

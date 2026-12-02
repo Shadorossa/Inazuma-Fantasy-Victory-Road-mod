@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027100"  # Chaa Mehn
-moves = [
-  { move = 0xBBE07677, level = 7 },                         # Sidewinder
-  { move = 0x016DEA27, level = 25 },                        # Accelerator Gears
-  { move = 0x5DA7EA06, level = 32 },                        # Boomerang Bluff
-  { move = 0xBA221C40, level = 40 },                        # Dragon's Tail
-]
+id = "chaa_mehn"  # Chaa Mehn
+
+[edit.moves]
+whs01650 = 7  # Sidewinder
+whs02090 = 25  # Accelerator Gears
+who00760 = 32  # Boomerang Bluff
+whs01750 = 40  # Dragon's Tail
 
 [[edit.cards]]
-id = 0x3BD4DB9E  # FW/MF · mountain
+id = "c05027100"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 240, technique = 225, pressure = 207, physical = 204, intelligence = 203, agility = 194, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Posição-chave da rocha[C]\\nNo meio-campo advers
 description.ja = "[CPASSIVE01]岩の要所[C]\\n敵陣：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]岩石的关键位置[C]\\n在对方半场：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]岩石的關鍵位置[C]\\n在對方半場：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027100"
+head = "_face/05_GO2/c05027100/c05027100.g4tx"
+hair = "#4B6570"
+face = "#AC8864"
+iris = "#334251"
+skin = "#AB8763"

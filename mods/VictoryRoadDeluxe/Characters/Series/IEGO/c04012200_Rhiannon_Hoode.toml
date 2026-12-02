@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012200"  # Rhiannon Hoode
-moves = [
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0x6B1CF436, level = 27 },                        # Bewildered
-  { move = 0xB58AE80E, level = 44 },                        # Silk Road
-  { move = 0xA3392D01, level = 53 },                        # Rainbow Bubble Burst
-]
+id = "rhiannon_hoode"  # Rhiannon Hoode
+
+[edit.moves]
+who00730 = 26  # Hey Presto
+who00140 = 27  # Bewildered
+who01200 = 44  # Silk Road
+whs01740 = 53  # Rainbow Bubble Burst
 
 [[edit.cards]]
-id = 0xEF9BE491  # FW/MF · fire
+id = "c04012200"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 190, control = 227, technique = 225, pressure = 232, physical = 203, intelligence = 201, agility = 216, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012200"
+head = "_face/04_GO1/c04012200/c04012200.g4tx"
+hair = "#B5281F"
+face = "#F7E5CB"
+iris = "#63AAA4"
+skin = "#F6E5CB"

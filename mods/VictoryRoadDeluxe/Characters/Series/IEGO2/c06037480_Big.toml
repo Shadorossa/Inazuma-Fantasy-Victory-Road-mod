@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037480"  # Big
-moves = [
-  { move = 0xAE5C7145, level = 5 },                         # Fangtasmagoria
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0xA9A7000B, level = 36 },                        # Bouncing Bunny
-  { move = 0xF5638A87, level = 61 },                        # Elemental Destroyer
-]
+
+[edit.moves]
+whs02250 = 5  # Fangtasmagoria
+whs01560 = 13  # Optimal Trajectory
+whs01940 = 36  # Bouncing Bunny
+whs01720 = 61  # Elemental Destroyer
 
 [[edit.cards]]
-id = 0xF94EA050  # FW/GK · forest
+id = "c06037480"  # FW/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 362, control = 201, technique = 246, pressure = 219, physical = 200, intelligence = 194, agility = 189, freedom = 289 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Gigante da floresta[C]\\nPor cada adversário «Fe
 description.ja = "[CPASSIVE01]森の巨人[C]\\nピッチ上の「野獣」の相手1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森林巨人[C]\\n场上每有1名「野兽」的对手：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森林巨人[C]\\n場上每有1名「野獸」的對手：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037480"
+head = "_face/06_GO3/c06037480/c06037480.g4tx"
+hair = "#334287"
+face = "#E7E7E7"
+iris = "#8B6A87"
+skin = "#E7E7E7"

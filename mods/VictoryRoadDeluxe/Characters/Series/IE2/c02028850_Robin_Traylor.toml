@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028850"  # Robin Traylor
-moves = [
-  { move = 0xAB6422AC, level = 12 },                        # Phantom Shot
-  { move = 0x4031A7F5, level = 28 },                        # Mole Fake
-  { move = 0xAC6D8A70, level = 35 },                        # Rainbow Arc
-  { move = 0x8EDFBC29, level = 58 },                        # Double Jaw
-]
+id = "robin_traylor"  # Robin Traylor
 VRFW.MoveGrades = [
   { Move = 0xAB6422AC, Grade = 1 },                         # Phantom Shot
 ]
 
+[edit.moves]
+whs00090 = 12  # Phantom Shot
+who00170 = 28  # Mole Fake
+whs00490 = 35  # Rainbow Arc
+whs01270 = 58  # Double Jaw
+
 [[edit.cards]]
-id = 0xD4B63A8C  # MF/FW · fire
+id = "c02028850"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Pulso do plantel[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]チームの鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]阵容的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]陣容的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028850"
+head = "_face/02_IE2/c02028850/c02028850.g4tx"
+hair = "#425869"
+face = "#FABC71"
+iris = "#898F41"
+skin = "#FABC71"

@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07080020"  # Ross Siddon
+id = "ross_siddon"  # Ross Siddon
 birthday = { month = 10, day = 9 }
-moves = [
-  { move = 0x96A7CD7D, level = 13 },                        # Tsunami Wall
-  { move = 0xDBA0E5E3, level = 20 },                        # Gigant Wall
-  { move = 0x89773ED7, level = 30 },                        # Celestial Zone
-  { move = 0x34844F37, level = 38 },                        # White Hole
-]
+
+[edit.moves]
+whk00200 = 13  # Tsunami Wall
+whk00170 = 20  # Gigant Wall
+whk00710 = 30  # Celestial Zone
+whk01010 = 38  # White Hole
 
 [[edit.cards]]
-id = 0x48D8E21A  # GK/FW · mountain
+id = "c07080020"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 201, technique = 196, pressure = 251, physical = 235, intelligence = 243, agility = 258, freedom = 242 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro dos mares[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]海の壁[C]\\nピッチ上の[CPASSIVE01]世宇子中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]大海之墙[C]\\n场上每有1名[CPASSIVE01]世宇子[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]大海之牆[C]\\n場上每有1名[CPASSIVE01]世宇子[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080020"
+head = "_face/07_ARES/c07080020/c07080020.g4tx"
+hair = "#F2B82C"
+face = "#B5835C"
+iris = ""
+skin = "#B5835C"

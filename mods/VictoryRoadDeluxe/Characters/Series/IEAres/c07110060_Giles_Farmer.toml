@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110060"  # Giles Farmer
+id = "giles_farmer"  # Giles Farmer
 birthday = { month = 10, day = 7 }
-moves = [
-  { move = 0x0EBCD1A8, level = 13 },                        # Heavenly Tianlong
-  { move = 0xDEB28A7B, level = 20 },                        # Monkey Turn
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-]
+
+[edit.moves]
+whs02990 = 13  # Heavenly Tianlong
+who00190 = 20  # Monkey Turn
+who00170 = 30  # Mole Fake
+whs01290 = 30  # Slingshot
 
 [[edit.cards]]
-id = 0xEAF896CA  # MF/FW · mountain
+id = "c07110060"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Corrida coral[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]合唱ラン[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]合唱奔跑[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]合唱奔跑[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110060"
+head = "_face/07_ARES/c07110060/c07110060.g4tx"
+hair = "#425261"
+face = "#F5C595"
+iris = "#000000"
+skin = "#F5C595"

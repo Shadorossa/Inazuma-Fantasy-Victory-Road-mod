@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023050"  # Ian Smith
-moves = [
-  { move = 0x485150D9, level = 1 },                         # Body Shield
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x01DB04F5, level = 33 },                        # Defence Scan
-  { move = 0xB4757AB8, level = 39 },                        # Divine Stamp
-]
+id = "ian_smith"  # Ian Smith
+
+[edit.moves]
+whd00430 = 1  # Body Shield
+whs00800 = 30  # Security Shot
+whd00140 = 33  # Defence Scan
+whd00190 = 39  # Divine Stamp
 
 [[edit.cards]]
-id = 0x0DA4EC35  # DF/GK · forest
+id = "c02023050"  # DF/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 180, technique = 176, pressure = 217, physical = 261, intelligence = 247, agility = 205, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Guarda-costas[C]\\nPoder de [CPASSIVE01]bloqueio d
 description.ja = "[CPASSIVE01]ボディガード[C]\\nDFの[CPASSIVE01]ＳＰフィクサーズ[C]の味方全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]保镖[C]\\n所有后卫的[CPASSIVE01]SP护卫队[C]的队友的[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]保鑣[C]\\n所有後衛的[CPASSIVE01]SP護衛隊[C]的隊友的[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023050"
+head = "_face/02_IE2/c02023050/c02023050.g4tx"
+hair = "#B03622"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

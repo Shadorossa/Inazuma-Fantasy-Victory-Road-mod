@@ -1,27 +1,20 @@
 type = "VRFW.Image"
 read_order = "SDSeries"
 schema = 1
+atlas = "#/menu/200_icon/sd_own/sd_icon_list_tab.g4tx"
 # The Inazuma Eleven SD tab icon (lit and off), in its own atlas (tab_icons_atlas.toml): the bolt of the SD
 # logo with its base, without the title, drawn white like the game's own series icons. The sprite is named after the
 # series type (13, Tables/chara_series_config.toml), so the series icon lookup (CMND_VRFW_SERIES_ICON) finds it too.
 
 [[VRFW.ImageTexture]]
-atlas = "#/menu/200_icon/sd_own/sd_icon_list_tab.g4tx"
 id = "sd_icon_list_tab"
 size = [292, 96]
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/sd_own/sd_icon_list_tab.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "icon_list_tab_series13"
-texture = "sd_icon_list_tab"
-x = 0
-y = 0
 png = "icon_list_tab_series13.png"
 
-[[VRFW.ImageSprite]]
-atlas = "#/menu/200_icon/sd_own/sd_icon_list_tab.g4tx"
+[[VRFW.ImageTexture.sprites]]
 id = "icon_list_tab_series13_off"
-texture = "sd_icon_list_tab"
 x = 148
-y = 0
 png = "icon_list_tab_series13_off.png"

@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # A284D47F らくえんのペンダント, GO/Chrono Stone/Galaxy
+id = "paradise_pendant"
+base = "eq_ac0103301"
+category = "pendant"
+icon_key = "eq_ac9353168"
+icon_png = "eq_ac9353168_Paradise_Pendant.png"
+key_id = true
+affinity_position = "none"
+name.es = "Colgante paradisíaco"
+name.en = "Paradise pendant"
+name.fr = "Pendentif paradis"
+name.de = "Paradiesanhänger"
+name.it = "Ciondolo multicolore"
+name.pt = "Pingente do Paraíso"
+name.ja = "らくえんのペンダント"
+name.zh_hans = "乐园吊坠"
+name.zh_hant = "樂園吊墜"
+description.es = "Tanto el que lo lleva como quienes lo\nrodean disfrutan de la alegría del paraíso."
+description.en = "This pendant grants the wearer and\nthose around them the joy of paradise."
+description.fr = "Un pendentif qui place son porteur dans\nun état de béatitude incomparable."
+description.de = "Ein paradiesisch buntes Schmuckstück,\ndas geradezu überirdisch fröhlich macht!"
+description.it = "Ciondolo che si crede porti a chi lo indos-\nsa gioie e soddisfazioni."
+description.pt = "Este pingente dá a quem o usa, e a quem\no rodeia, a alegria do paraíso."
+description.ja = "身につけた者と周りの人に\n楽園の喜びを与えるペンダント。"
+description.zh_hans = "让佩戴者和周围的人\n都能感受到乐园的喜悦。"
+description.zh_hant = "讓佩戴者和周圍的人\n都能感受到樂園的喜悅。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0.5429
+physical = 0
+intelligence = 0.2429
+agility = 0.2143
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x9BE09172"
+[[add.embed.edit.entry]]  # as eq_ac0103301
+item = "VictoryRoadDeluxe.paradise_pendant"
+costs = [{ currency = "tk_vi000002", count = 3 }, { currency = "tk_vi000003", count = 3 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_ac0103301
+item = "VictoryRoadDeluxe.paradise_pendant"
+price = 4
+currency = "tk_bb000001"

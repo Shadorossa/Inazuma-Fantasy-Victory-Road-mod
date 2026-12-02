@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034010"  # Anorel
-moves = [
-  { move = 0x89773ED7, level = 1 },                         # Celestial Zone
-  { move = 0xCD6AEF2D, level = 53 },                        # All-Star
-  { move = 0xE647BCEE, level = 62 },                        # God Hand V
-  { move = 0xEE9F2FBD, level = 72 },                        # God Catch
-]
+id = "anorel"  # Anorel
+
+[edit.moves]
+whk00710 = 1  # Celestial Zone
+whk00860 = 53  # All-Star
+whk00850 = 62  # God Hand V
+whk00550 = 72  # God Catch
 
 [[edit.cards]]
-id = 0x6F08338C  # GK/MF · forest
+id = "c03034010"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 167, technique = 189, pressure = 213, physical = 255, intelligence = 165, agility = 269, freedom = 351 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Trono celestial[C]\\nCom um colega «Divino» em c
 description.ja = "[CPASSIVE01]天の玉座[C]\\n「神」の味方がピッチにいる間：\\n[CR]ホーリーゾーン[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]天界王座[C]\\n场上有「神圣」的队友时：[CR]神圣领域[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]天界王座[C]\\n場上有「神聖」的隊友時：[CR]神聖領域[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034010"
+head = "_face/03_IE3/c03034010/c03034010.g4tx"
+hair = "#55B29D"
+face = "#F7E5CB"
+iris = ""
+skin = "#F6E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012190"  # Leroy Kingsley
-moves = [
-  { move = 0xC636A810, level = 4 },                         # Combustion Catch
-  { move = 0xEBD03938, level = 5 },                         # Utter Gutsiness Catch
-  { move = 0xDBA0E5E3, level = 17 },                        # Gigant Wall
-  { move = 0x58B5859E, level = 19 },                        # Whip Crack
-]
+id = "leroy_kingsley"  # Leroy Kingsley
+
+[edit.moves]
+whk00760 = 4  # Combustion Catch
+whk00250 = 5  # Utter Gutsiness Catch
+whk00170 = 17  # Gigant Wall
+whk00780 = 19  # Whip Crack
 
 [[edit.cards]]
-id = 0x3C1FE181  # GK/MF · mountain
+id = "c04012190"  # GK/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Goleiro de ferro[C]\\nPor cada colega «Muralha» 
 description.ja = "[CPASSIVE01]鉄のキーパー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁门将[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵門將[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012190"
+head = "_face/04_GO1/c04012190/c04012190.g4tx"
+hair = "#B7ABA1"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE0B1"

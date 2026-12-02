@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022930"  # Darehn
-moves = [
-  { move = 0x0D0B77EA, level = 4 },                         # Floral Fiesta
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0xAF28F5A0, level = 31 },                        # The Tower
-  { move = 0x04941270, level = 46 },                        # Vac Attack
-]
+id = "darehn"  # Darehn
+
+[edit.moves]
+whd01090 = 4  # Floral Fiesta
+who00200 = 30  # Heaven's Time
+whd00280 = 31  # The Tower
+whd00640 = 46  # Vac Attack
 
 [[edit.cards]]
-id = 0x293429D7  # DF/MF · wind
+id = "c05022930"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torre em marcha[C]\\nPor cada adversário «Veloci
 description.ja = "[CPASSIVE01]進む塔[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]行进之塔[C]\\n场上每有1名「速度型」的对手：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]行進之塔[C]\\n場上每有1名「速度型」的對手：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022930"
+head = "_face/05_GO2/c05022930/c05022930.g4tx"
+hair = "#BEADA5"
+face = "#F7E5CB"
+iris = "#CD6855"
+skin = "#F7E5CB"

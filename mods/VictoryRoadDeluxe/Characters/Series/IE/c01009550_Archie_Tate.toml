@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009550"  # Archie Tate
-moves = [
-  { move = 0xA6D711A6, level = 14 },                        # Full Power Shield
-  { move = 0xA7157B91, level = 18 },                        # Power Shield
-  { move = 0x8B31808E, level = 28 },                        # Wormhole
-  { move = 0xA3980723, level = 45 },                        # Colosseum Guard
-]
+id = "archie_tate"  # Archie Tate
+
+[edit.moves]
+whk00120 = 14  # Full Power Shield
+whk00020 = 18  # Power Shield
+whk00410 = 28  # Wormhole
+whk00620 = 45  # Colosseum Guard
 
 [[edit.cards]]
-id = 0x2FFA8747  # GK/MF · wind
+id = "c01009550"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 144, control = 207, technique = 154, pressure = 230, physical = 188, intelligence = 163, agility = 205, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Bastião imperturbável do ar[C]\\nQuando um coleg
 description.ja = "[CPASSIVE01]空の動じない牙城[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]空之沉稳据点[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]空之沉穩據點[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009550"
+head = "_face/01_IE1/c01009550/c01009550.g4tx"
+hair = "#346048"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

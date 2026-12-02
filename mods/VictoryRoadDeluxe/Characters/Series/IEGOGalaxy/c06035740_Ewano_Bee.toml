@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035740"  # Ewano Bee
-moves = [
-  { move = 0xA9E3374B, level = 12 },                        # Cyclone Sprint
-  { move = 0x737DCB3F, level = 24 },                        # Pancake Defence
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0x0AC37488, level = 55 },                        # Heavenly Drive
-]
+id = "ewano_bee"  # Ewano Bee
+
+[edit.moves]
+whd00780 = 12  # Cyclone Sprint
+whd00810 = 24  # Pancake Defence
+whd00430 = 38  # Body Shield
+whs01080 = 55  # Heavenly Drive
 
 [[edit.cards]]
-id = 0xFDB4998E  # FW/DF · mountain
+id = "c06035740"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 305, control = 254, technique = 225, pressure = 180, physical = 198, intelligence = 217, agility = 193, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035740"
+head = "_face/06_GO3/c06035740/c06035740.g4tx"
+hair = "#525961"
+face = "#525961"
+iris = "#248699"
+skin = "#9DA2A7"

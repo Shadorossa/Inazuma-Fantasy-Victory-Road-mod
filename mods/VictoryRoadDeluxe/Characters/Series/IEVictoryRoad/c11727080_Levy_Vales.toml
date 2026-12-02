@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11727080"  # Levy Vales
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0xF309624E, level = 20 },                        # Dual Smash
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0x93E8DBF8, level = 38 },                        # Dimensional Hand
-]
+id = "levy_vales"  # Levy Vales
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whk00340 = 20  # Dual Smash
+whk00800 = 30  # Shadow Catch
+whk00500 = 38  # Dimensional Hand
 
 [[edit.cards]]
-id = 0xD72F2F94  # GK/DF · forest
+id = "c11727080"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cortina Dimensional[C]\\nPoder de [CR]Mão Interdi
 description.ja = "[CPASSIVE01]次元の緞帳[C]\\nチーム全員の[CR]イジゲン・ザ・ハンド[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]次元帷幕[C]\\n全队[CR]异次元之手[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]次元帷幕[C]\\n全隊[CR]異次元之手[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11727080"
+head = "_face/11_VICTORY/c11727080/c11727080.g4tx"
+hair = "#5E4C42"
+face = "#FFDCC9"
+iris = "#D1DCB1"
+skin = "#FFDCC9"

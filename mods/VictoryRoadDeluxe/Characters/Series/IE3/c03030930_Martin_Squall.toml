@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030930"  # Martin Squall
-moves = [
-  { move = 0x73C5AF40, level = 6 },                         # Dash Accelerator
-  { move = 0x21127474, level = 15 },                        # Ultra Moon
-  { move = 0x4D1E465C, level = 27 },                        # Fake Bomber
-  { move = 0xD8851BAF, level = 68 },                        # Unicorn Boost
-]
+id = "martin_squall"  # Martin Squall
+
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+who00630 = 15  # Ultra Moon
+whd00330 = 27  # Fake Bomber
+whs01210 = 68  # Unicorn Boost
 
 [[edit.cards]]
-id = 0xDD8DFDD6  # DF/MF · fire
+id = "c03030930"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 232, technique = 254, pressure = 215, physical = 143, intelligence = 313, agility = 166, freedom = 375 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Galope de unicórnio[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]ユニコーンギャロップ[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+5％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]独角兽疾驰[C]\\n[CPASSIVE01]女王骑士[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獨角獸疾馳[C]\\n[CPASSIVE01]女王騎士[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030930"
+head = "_face/03_IE3/c03030930/c03030930.g4tx"
+hair = "#B44737"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

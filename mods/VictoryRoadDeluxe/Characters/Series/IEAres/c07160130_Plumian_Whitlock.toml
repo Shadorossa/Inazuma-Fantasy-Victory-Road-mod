@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07160130"  # Plumian Whitlock
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0xC21AFE80, level = 20 },                        # Whirlwind Drop
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "plumian_whitlock"  # Plumian Whitlock
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whs01000 = 20  # Whirlwind Drop
+who00220 = 30  # Dash Storm
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x246DD4A8  # MF/FW · wind
+id = "c07160130"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 247, technique = 259, pressure = 196, physical = 176, intelligence = 232, agility = 190, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Dança do vento[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]風の舞[C]\\nピッチ上の風属性の味方1人につき：アジリティ[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之舞[C]\\n场上每有1名风属性的队友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之舞[C]\\n場上每有1名風屬性的隊友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160130"
+head = "_face/07_ARES/c07160130/c07160130.g4tx"
+hair = "#444041"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

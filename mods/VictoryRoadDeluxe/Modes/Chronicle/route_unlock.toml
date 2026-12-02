@@ -1,9 +1,21 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 # Victory Road Deluxe, Chronicle part: the three GO pieces after Dragon Link (the desert, glacier and fire-and-ice matches) open with the
 # Dragon Link win. Retail opens the first of them from the last Galaxy match; the other two open from the one before
 # them, so only the first link moves (VRFW RouteUnlock).
 [[VRFW.RouteUnlock]]
 Piece = "fbtl_cro04_200_010"  # The desert match.
 After = "fbtl_cro04_190_010"  # The Dragon Link match.
+
+# The Galaxy region opens with the Desesperdidos win (owner 2026-12-01). Retail opens it from the Zanark Outsiders gate
+# battle (piece 0xF7D93161): the Galaxy route start (eventType 2) and, after its hidden story step, Royal Academy. Both
+# links move onto Desesperdidos; the gate keeps its lock and keys and opens nothing more. Royal Academy still opens the
+# rest of Galaxy and the chains whose After is Royal Academy.
+[[VRFW.RouteUnlock]]
+Piece = "0x7182CA5A"          # The Galaxy route start.
+After = "fbtl_cro05_240_010"  # Desesperdidos (rival tm_cro_go2_2200).
+
+[[VRFW.RouteUnlock]]
+Piece = "fbtl_cro06_010_010"  # Royal Academy, the first Galaxy match (with the hidden story step before it).
+After = "fbtl_cro05_240_010"

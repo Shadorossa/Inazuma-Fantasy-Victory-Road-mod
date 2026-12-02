@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11734010"  # Aldus Ogden
-moves = [
-  { move = 0x514A6198, level = 13 },                        # Asteroid Belt
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0x9B3048AB, level = 30 },                        # Shadow Catch
-  { move = 0xF2CB0879, level = 38 },                        # Mugen the Hand
-]
+id = "aldus_ogden"  # Aldus Ogden
+
+[edit.moves]
+whd00420 = 13  # Asteroid Belt
+whk00040 = 20  # Shot Pocket
+whk00800 = 30  # Shadow Catch
+whk00240 = 38  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x29381283  # GK/DF · forest
+id = "c11734010"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Arquivo trancado[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]鍵付きの資料室[C]\\n「ストライカー」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]上锁的档案[C]\\n所受「射手」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]上鎖的檔案[C]\\n所受「射手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11734010"
+head = "_face/11_VICTORY/c11734010/c11734010.g4tx"
+hair = "#65656D"
+face = "#EFA679"
+iris = "#E5D739"
+skin = "#EFA679"

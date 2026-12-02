@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803080"  # Leão Samus
-moves = [
-  { move = 0x4E9A9232, level = 13 },                        # Spinning Cut
-  { move = 0x0710C61E, level = 30 },                        # Perimeter Zone
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x25141E95, level = 48 },                        # Twin Gallop
-]
+id = "le_o_samus"  # Leão Samus
+
+[edit.moves]
+whd00130 = 13  # Spinning Cut
+whd00440 = 30  # Perimeter Zone
+whd00530 = 38  # Perfect Tower
+whs03370 = 48  # Twin Gallop
 
 [[edit.cards]]
-id = 0xD3DB5976  # DF/GK · wind
+id = "c11803080"  # DF/GK · wind
 rank = 3
 growth = "normal"
 stats = { kick = 196, control = 185, technique = 184, pressure = 247, physical = 211, intelligence = 263, agility = 204, freedom = 305 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Coração de rei[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]王者の心[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+4[C]"
 description.zh_hans = "[CPASSIVE01]王者之心[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+4[C]"
 description.zh_hant = "[CPASSIVE01]王者之心[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+4[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803080"
+head = "_face/11_VICTORY/c11803080/c11803080.g4tx"
+hair = "#4C433C"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

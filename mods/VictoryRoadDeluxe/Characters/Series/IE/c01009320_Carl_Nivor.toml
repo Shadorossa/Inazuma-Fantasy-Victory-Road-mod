@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009320"  # Carl Nivor
-moves = [
-  { move = 0x8DFA4265, level = 12 },                        # Toughness Block
-  { move = 0xC2BBD4A2, level = 21 },                        # Wild Claw
-  { move = 0x8FBCFC3C, level = 28 },                        # Blazing Knuckle
-  { move = 0xA6D711A6, level = 33 },                        # Full Power Shield
-]
+id = "carl_nivor"  # Carl Nivor
+
+[edit.moves]
+whk00110 = 12  # Toughness Block
+whk00160 = 21  # Wild Claw
+whk00210 = 28  # Blazing Knuckle
+whk00120 = 33  # Full Power Shield
 
 [[edit.cards]]
-id = 0x64366D32  # GK/DF · forest
+id = "c01009320"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha atenta da floresta[C]\\nSe estiver a perde
 description.ja = "[CPASSIVE01]森の油断なき城壁[C]\\nビハインド中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]森之警觉城墙[C]\\n落后时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]森之警覺城牆[C]\\n落後時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009320"
+head = "_face/01_IE1/c01009320/c01009320.g4tx"
+hair = "#CFB324"
+face = "#A68768"
+iris = ""
+skin = "#A68768"

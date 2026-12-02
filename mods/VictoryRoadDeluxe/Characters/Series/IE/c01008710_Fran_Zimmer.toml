@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008710"  # Fran Zimmer
-moves = [
-  { move = 0x33ED6677, level = 12 },                        # Doppelganger
-  { move = 0x0CF4E55C, level = 19 },                        # Double Touch
-  { move = 0xACAC21CE, level = 28 },                        # Fake Ball
-  { move = 0x4E9A9232, level = 36 },                        # Spinning Cut
-]
+id = "fran_zimmer"  # Fran Zimmer
+
+[edit.moves]
+whd00160 = 12  # Doppelganger
+who00300 = 19  # Double Touch
+whd00080 = 28  # Fake Ball
+whd00130 = 36  # Spinning Cut
 
 [[edit.cards]]
-id = 0xF0AEF148  # DF/MF · wind
+id = "c01008710"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca aguerrida[C]\\nQuando um colega ganha um due
 description.ja = "[CPASSIVE01]歴戦の柵[C]\\n味方のデュエル勝利時：\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战栅栏[C]\\n队友赢得对决时：所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰柵欄[C]\\n隊友贏得對決時：所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008710"
+head = "_face/01_IE1/c01008710/c01008710.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = "#7A994C"
+skin = "#E7B06F"

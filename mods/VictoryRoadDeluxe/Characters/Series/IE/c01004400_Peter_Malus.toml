@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004400"  # Peter Malus
-moves = [
-  { move = 0x33ED6677, level = 10 },                        # Doppelganger
-  { move = 0x592A96B4, level = 18 },                        # Afterimage
-  { move = 0x4D1E465C, level = 36 },                        # Fake Bomber
-  { move = 0x1A868BED, level = 42 },                        # Clone Defence
-]
+id = "peter_malus"  # Peter Malus
+
+[edit.moves]
+whd00160 = 10  # Doppelganger
+who00160 = 18  # Afterimage
+whd00330 = 36  # Fake Bomber
+whd00250 = 42  # Clone Defence
 
 [[edit.cards]]
-id = 0xA125C1E8  # MF/DF · mountain
+id = "c01004400"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 250, control = 248, technique = 244, pressure = 170, physical = 194, intelligence = 203, agility = 180, freedom = 312 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sequência paciente[C]\\nQuando um colega ganha um
 description.ja = "[CPASSIVE01]忍耐の連続[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]耐心连击[C]\\n队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]耐心連擊[C]\\n隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004400"
+head = "_face/01_IE1/c01004400/c01004400.g4tx"
+hair = "#9F966D"
+face = "#C1975D"
+iris = "#000000"
+skin = "#C1975D"

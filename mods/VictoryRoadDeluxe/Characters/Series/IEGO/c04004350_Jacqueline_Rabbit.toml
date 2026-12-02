@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004350"  # Jacqueline Rabbit
-moves = [
-  { move = 0x928B9BED, level = 4 },                         # Optimal Trajectory
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x6B1CF436, level = 17 },                        # Bewildered
-  { move = 0x14D1ED15, level = 31 },                        # Jumping Jack
-]
+id = "jacqueline_rabbit"  # Jacqueline Rabbit
+
+[edit.moves]
+whs01560 = 4  # Optimal Trajectory
+whs01940 = 13  # Bouncing Bunny
+who00140 = 17  # Bewildered
+whs01490 = 31  # Jumping Jack
 
 [[edit.cards]]
-id = 0x8B250C8F  # FW/MF · forest
+id = "c04004350"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 227, technique = 219, pressure = 212, physical = 197, intelligence = 171, agility = 231, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Salto de coelho[C]\\nPor cada aliado de [CPASSIVE0
 description.ja = "[CPASSIVE01]うさぎ跳び[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]兔子跳[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]兔子跳[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004350"
+head = "_face/04_GO1/c04004350/c04004350.g4tx"
+hair = "#B27030"
+face = "#FEE2B4"
+iris = "#DF6602"
+skin = "#FFE2B4"

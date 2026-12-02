@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11250100"  # Panca
-moves = [
-  { move = 0xD0A1DBC3, level = 13 },                        # Bungee Ball Burst
-  { move = 0x93885A64, level = 20 },                        # Fire Drill
-  { move = 0x62BE692D, level = 30 },                        # Whirlwind Force
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+
+[edit.moves]
+who00990 = 13  # Bungee Ball Burst
+whd01070 = 20  # Fire Drill
+whd00500 = 30  # Whirlwind Force
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0x610EBAB1  # MF/DF · wind
+id = "c11250100"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 263, technique = 209, pressure = 189, physical = 170, intelligence = 230, agility = 204, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Passo de Mestre para o Time[C]\\nTécnica [CPASSIV
 description.ja = "[CPASSIVE01]チームのための達人の一歩[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]为全队而生的大师步伐[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]為全隊而生的大師步伐[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11250100"
+head = "_face/11_VICTORY/c11250100/c11250100.g4tx"
+hair = "#7FC5BA"
+face = "#6B6E77"
+iris = ""
+skin = "#AB6A64"

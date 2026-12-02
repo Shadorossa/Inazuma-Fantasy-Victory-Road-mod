@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # David Evans's route (IE3): split back out of ie3_ultimate exactly as it was before the fusion (owner 2026-11-25: as it was before), without Brocken Brigade, Cape Crusaders and Young Inazuma, now Chronicle nodes of their own (owner 2026-11-25): node, tiles and links of the pre-fusion chain, its two pages side by side on the GO honeycomb (owner 2026-11-25: every board isometric like GO); the board's picture is the Ultimate Allstars' stadium until its own is rendered.
@@ -216,9 +216,8 @@ Chance = 15
 Id = "dv_chest_1"
 Kind = "chest"
 Pos = [6, 1]
-Links = ["dv_s_chest_1"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]
-Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Currencies/no_shop_collectibles.toml)
+Item = "tk_hr000008"  # Friendship and Passion Points: the victory stone (tk_hr000009) left the game (Items/Removed/shop_collectibles.toml)
 [[VRFW.Chain.Tile.Reward]]
 Item = "tk_bb000001"
 
@@ -226,7 +225,7 @@ Item = "tk_bb000001"
   # filled: supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
 [[VRFW.Chain.Tile]]
 Id = "dv_s_chest_1"
-Kind = "schest"
+Kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
 Pos = [6, 2]
 [[VRFW.Chain.Tile.Reward]]  # supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
 Item = "abl_000001"
@@ -432,7 +431,6 @@ Chance = 15
 Id = "dv_chest_2"
 Kind = "chest"
 Pos = [8, 3]
-Links = ["dv_s_chest_2"]  # no two chests linked in a row (owner 2026-11-24)
 [[VRFW.Chain.Tile.Reward]]  # plain boots (boots VR lacks) (the IE3 chest has no VR twin)
 Item = "eq_sh110001"
 
@@ -440,8 +438,8 @@ Item = "eq_sh110001"
   # filled: supertechnique upgrade (the IE3 S chest has no VR twin, owner 2026-11-20)
 [[VRFW.Chain.Tile]]
 Id = "dv_s_chest_2"
-Kind = "schest"
-Pos = [8, 2]
+Kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
+Pos = [8, 1]  # was [8, 2]: lock dv_lock_2 took that cell (owner 2026-12-01)
 
 # no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above)
 # VictoryRoadDeluxe.OnlyEarth / OnlyWind / OnlyFire: declared by chain_ie1_sonny.toml; GirlsOnly / BoysOnly: chain_ares_legend.toml
@@ -455,6 +453,22 @@ Id = "start"
 Kind = "start"
 Pos = [1, 2]
 
+[[VRFW.Chain.Tile]]
+Id = "dv_lock_1"
+Kind = "blocked"  # the lock before chest dv_s_chest_1: rank S on every earlier match (owner 2026-12-01)
+Pos = [7, 2]
+Links = ["dv_chest_1", "dv_s_chest_1"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this board, derived from its roads (owner 2026-12-01)
+
+[[VRFW.Chain.Tile]]
+Id = "dv_lock_2"
+Kind = "blocked"  # the lock before chest dv_s_chest_2: rank S on every earlier match (owner 2026-12-01)
+Pos = [8, 2]
+Links = ["dv_chest_2", "dv_s_chest_2"]
+[[VRFW.Chain.Tile.Requires]]
+PreviousRank = "S"  # every earlier match of this board, derived from its roads (owner 2026-12-01)
+
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.NoShootMoves"
@@ -466,6 +480,23 @@ Difficulties = [4]
 Banned = ["shoot"]
 Sides = "user"
 
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_mc_no_shoot_moves"
+text.en = "No shooting special moves"
+text.es = "Sin supertécnicas de tiro"
+text.fr = "Pas de supertechniques de tir"
+text.de = "Keine Schuss-Spezialtechniken"
+text.it = "Niente supertecniche di tiro"
+text.pt = "Sem supertécnicas de remate"
+text.ja = "シュート技の使用禁止"
+text.zh_hans = "禁用射门必杀技"
+text.zh_hant = "禁用射門必殺技"
+
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.NoKeeperMoves"
 Title = "chronicle_deluxe_mc_no_keeper_moves"
@@ -475,6 +506,23 @@ Difficulties = [4]
 [VRFW.MatchChallenge.Moves]  # the user's team cannot use goalkeeping special moves in the match
 Banned = ["keeper"]
 Sides = "user"
+
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_mc_no_keeper_moves"
+text.en = "No goalkeeping special moves"
+text.es = "Sin supertécnicas de portero"
+text.fr = "Pas de supertechniques de gardien"
+text.de = "Keine Torwart-Spezialtechniken"
+text.it = "Niente supertecniche da portiere"
+text.pt = "Sem supertécnicas de guarda-redes"
+text.ja = "キーパー技の使用禁止"
+text.zh_hans = "禁用守门必杀技"
+text.zh_hant = "禁用守門必殺技"
 
 # the line-up this match plays when the club cannot field its challenge (docs/framework/match-challenge.md, supplied squad)
 [[VRFW.GameRival]]

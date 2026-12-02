@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07100080"  # Nigel August
+id = "nigel_august"  # Nigel August
 birthday = { month = 6, day = 6 }
-moves = [
-  { move = 0x7FE98F60, level = 13 },                        # Ganymede Ray
-  { move = 0xABA58912, level = 20 },                        # Ignited Steal
-  { move = 0x3B8D915B, level = 30 },                        # Meteor Shower
-  { move = 0xAE2B3429, level = 38 },                        # Atomic Flare
-]
+
+[edit.moves]
+whs00700 = 13  # Ganymede Ray
+whd00480 = 20  # Ignited Steal
+who00420 = 30  # Meteor Shower
+whs00790 = 38  # Atomic Flare
 
 [[edit.cards]]
-id = 0x491B92F4  # FW/MF · forest
+id = "c07100080"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 302, control = 244, technique = 236, pressure = 157, physical = 200, intelligence = 176, agility = 194, freedom = 230 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Impulso duplo[C]\\nQuando um colega de Fogo tem a 
 description.ja = "[CPASSIVE01]ダブルブースト[C]\\n火属性の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]双重推进[C]\\n火属性的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]雙重推進[C]\\n火屬性的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100080"
+head = "_face/02_IE2/c02020910/c02020910.g4tx"
+hair = "#766619"
+face = "#FDC7A1"
+iris = "#20486C"
+skin = "#FCC7A1"

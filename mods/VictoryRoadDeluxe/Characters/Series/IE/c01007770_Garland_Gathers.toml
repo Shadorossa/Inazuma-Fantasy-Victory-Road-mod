@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007770"  # Garland Gathers
-moves = [
-  { move = 0xDEB28A7B, level = 15 },                        # Monkey Turn
-  { move = 0x55C71D2A, level = 27 },                        # About Face
-  { move = 0xA8E0F6C2, level = 33 },                        # Kung Fu Header
-  { move = 0x17A96A44, level = 45 },                        # Clone Faker
-]
+id = "garland_gathers"  # Garland Gathers
 VRFW.MoveGrades = [
   { Move = 0xDEB28A7B, Grade = 1 },                         # Monkey Turn
 ]
 
+[edit.moves]
+who00190 = 15  # Monkey Turn
+whd00220 = 27  # About Face
+whs00290 = 33  # Kung Fu Header
+who00010 = 45  # Clone Faker
+
 [[edit.cards]]
-id = 0xFE974698  # MF/DF · mountain
+id = "c01007770"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 235, control = 269, technique = 255, pressure = 159, physical = 176, intelligence = 193, agility = 144, freedom = 393 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Esquiva precisa[C]\\nCom a bola, no meio-campo adv
 description.ja = "[CPASSIVE01]正確な切り返し[C]\\nボール保持中、敵陣：移動速度[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]精准变向[C]\\n持球时、在对方半场：移动速度[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]精準變向[C]\\n持球時、在對方半場：移動速度[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007770"
+head = "_face/01_IE1/c01007770/c01007770.g4tx"
+hair = "#506070"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028070"  # Jean-Pierre Lapin
 moves = [
-  { move = 0xC636A810, level = 1 },                         # Combustion Catch
-  { move = 0x62DEE8B1, level = 9 },                         # Jumping Whack
-  { move = 0xF2CB0879, level = 30 },                        # Mugen the Hand
-  { move = 0x1DEFA2AD, level = 47 },                        # «We Have Liftoff!»
+  { move = "whk00760", level = 1 },                         # Combustion Catch
+  { move = "whk01070", level = 9 },                         # Jumping Whack
+  { move = "whk00240", level = 30 },                        # Mugen the Hand
+  { move = "whk01320", level = 47 },                        # «We Have Liftoff!»
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xDA3823A5, level = 20 },                        # wkk00250
+  { move = "wkk00250", level = 20 },                        # wkk00250
 ]
 
 [[edit.cards]]
-id = 0x2D343738  # GK/DF · mountain
+id = "c05028070"  # GK/DF · mountain
 growth = "normal"
 stats = { kick = 130, control = 223, technique = 189, pressure = 161, physical = 247, intelligence = 186, agility = 335, freedom = 367 }
 cells = { rogue_rarity = 5 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Torre de doces e nervos[C]\\nCusto de tensão [CPA
 description.ja = "[CPASSIVE01]飴と緊張の塔[C]\\n相手チーム全員のテンション消費[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]糖果与紧张之塔[C]\\n对方全队气势消耗[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]糖果與緊張之塔[C]\\n對方全隊氣勢消耗[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028070"
+head = "_face/05_GO2/c05028070/c05028070.g4tx"
+hair = "#5676AF"
+face = "#F1B67C"
+iris = "#BF7D66"
+skin = "#F1B67C"

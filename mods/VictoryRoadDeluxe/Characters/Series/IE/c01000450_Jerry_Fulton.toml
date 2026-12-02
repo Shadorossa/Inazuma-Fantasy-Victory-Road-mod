@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000450"  # Jerry Fulton
-moves = [
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-  { move = 0xAB6422AC, level = 12 },                        # Phantom Shot
-  { move = 0x10A0C298, level = 44 },                        # Warp Drive
-  { move = 0xB5B7108F, level = 50 },                        # Shadow Stitch
-]
+id = "jerry_fulton"  # Jerry Fulton
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+whs00090 = 12  # Phantom Shot
+who00410 = 44  # Warp Drive
+whd00090 = 50  # Shadow Stitch
 
 [[edit.cards]]
-id = 0x5330A2FA  # DF/MF · fire
+id = "c01000450"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corpo sem vida[C]\\nQuando um colega ganha com [CR
 description.ja = "[CPASSIVE01]生なき肉体[C]\\n味方の[CR]ドッペルゲンガー[C]の成功時：\\n自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]无生命之躯[C]\\n队友的[CR]二象乱影[C]成功时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]無生命之軀[C]\\n隊友的[CR]二象亂影[C]成功時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000450"
+head = "_face/01_IE1/c01000450/c01000450.g4tx"
+hair = "#CFB674"
+face = "#CDB48C"
+iris = "#5B0906"
+skin = "#CDB48C"

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002610"  # Seymour Hillman
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
-  { move = 0xA491AFFF, level = 1 },                         # Majin the Hand
-  { move = 0xF64674CB, level = 40 },                        # Fist of Justice
-]
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 215, technique = 225, pressure = 238, physical = 240, intelligence = 248, agility = 269, freedom = 209 }
 
+[edit.moves]
+whk00010 = 1  # God Hand
+whk00210 = 1  # Blazing Knuckle
+whk00220 = 1  # Majin the Hand
+whk00440 = 40  # Fist of Justice
+
 [[edit.cards]]
-id = 0x9ED17B1B  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+id = "c01002610"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
 cells = { rogue_rarity = 3 }
 
 [[edit.embed]]
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Legado da mão[C]\\nPoder de [CR]Mão Fantasma[C] 
 description.ja = "[CPASSIVE01]手の遺産[C]\\n自チームのGKの[CR]ゴッドハンド[C]と[CR]マジン・ザ・ハンド[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]手之遗产[C]\\n己方门将的[CR]神之手[C]和[CR]魔神之手[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]手之遺產[C]\\n己方門將的[CR]神之手[C]和[CR]魔神之手[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002610"
+head = "_face/01_IE1/c01002610/c01002610.g4tx"
+hair = "#D7C89F"
+face = "#BA835A"
+iris = "#000000"
+skin = "#C9986D"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036440"  # Oz Tier
-moves = [
-  { move = 0x6B1CF436, level = 34 },                        # Bewildered
-  { move = 0x1162A8AF, level = 40 },                        # Bewilder Blast
-  { move = 0xAA67E325, level = 48 },                        # Desert Blast
-  { move = 0xDCF43422, level = 66 },                        # Aurora Dribble
-]
+id = "oz_tier"  # Oz Tier
+
+[edit.moves]
+who00140 = 34  # Bewildered
+who00510 = 40  # Bewilder Blast
+whd00580 = 48  # Desert Blast
+who00290 = 66  # Aurora Dribble
 
 [[edit.cards]]
-id = 0xBF7FA79E  # DF/MF · fire
+id = "c03036440"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Máscara do fogo[C]\\nPor cada colega «Velocista�
 description.ja = "[CPASSIVE01]炎の仮面[C]\\nピッチ上の「スピードスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]火焰之面具[C]\\n场上每有1名「速度型」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]火焰之面具[C]\\n場上每有1名「速度型」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036440"
+head = "_face/03_IE3/c03036440/c03036440.g4tx"
+hair = "#534431"
+face = "#E4A363"
+iris = "#C0020A"
+skin = "#E4A363"

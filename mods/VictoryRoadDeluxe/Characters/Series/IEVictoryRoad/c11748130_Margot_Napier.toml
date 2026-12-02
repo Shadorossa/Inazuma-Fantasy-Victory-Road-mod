@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11748130"  # Margot Napier
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "margot_napier"  # Margot Napier
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whd00400 = 20  # No Escape
+whd01110 = 30  # Acrobotics
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xE23A799E  # MF/DF · mountain
+id = "c11748130"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 236, control = 234, technique = 225, pressure = 182, physical = 223, intelligence = 198, agility = 188, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Equipa de borracha[C]\\nAgilidade [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]ゴムのチーム[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]橡皮之队[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]橡皮之隊[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11748130"
+head = "_face/11_VICTORY/c11748130/c11748130.g4tx"
+hair = "#DFC280"
+face = "#F4D0C4"
+iris = "#AE8E45"
+skin = "#F4D0C4"

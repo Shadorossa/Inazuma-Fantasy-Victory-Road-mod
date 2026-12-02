@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11706100"  # Niles Gawkerson
-moves = [
-  { move = 0xDEB28A7B, level = 13 },                        # Monkey Turn
-  { move = 0x637C031A, level = 20 },                        # No Escape
-  { move = 0x52CEB5F6, level = 30 },                        # Iron Wall
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "niles_gawkerson"  # Niles Gawkerson
+
+[edit.moves]
+who00190 = 13  # Monkey Turn
+whd00400 = 20  # No Escape
+whd00620 = 30  # Iron Wall
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0xDC48FBAE  # DF/MF · mountain
+id = "c11706100"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Prancha de carvalho[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]樫のボード[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]橡木冲浪板[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]橡木衝浪板[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11706100"
+head = "_face/11_VICTORY/c11706100/c11706100.g4tx"
+hair = "#266495"
+face = "#B3705D"
+iris = ""
+skin = "#B3705D"

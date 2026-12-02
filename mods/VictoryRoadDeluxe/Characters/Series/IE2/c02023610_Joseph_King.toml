@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02023610"  # Joseph King
 birthday = { month = 4, day = 14 }
-moves = [
-  { move = 0xA7157B91, level = 1 },                         # Power Shield
-  { move = 0xBD8A9EBE, level = 1 },                         # Infinite Wall
-  { move = 0x8E7E960B, level = 10 },                        # Drill Smasher
-  { move = 0xA6D711A6, level = 26 },                        # Full Power Shield
-]
 VRFW.MoveGrades = [
   { Move = 0xBD8A9EBE, Grade = 2 },                         # Infinite Wall
 ]
 # Owner 2026-11-23: the red-haired Genda figure is the pose of his Royal Academy Redux identity.
 menu_pose = "VictoryRoadDeluxe.kojiro_genda_490206200"
 
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00230 = 1  # Infinite Wall
+whk00310 = 10  # Drill Smasher
+whk00120 = 26  # Full Power Shield
+
 [[edit.cards]]
-id = 0x6D455583  # GK/MF · fire
+id = "c02023610"  # GK/MF · fire
 growth = "normal"
 stats = { kick = 177, control = 194, technique = 193, pressure = 239, physical = 252, intelligence = 212, agility = 261, freedom = 305 }
 cells = { rogue_rarity = 5 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Orgulho imperial[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]帝国の誇り[C]\\nピッチ上の[CPASSIVE01]帝国学園[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]帝国的骄傲[C]\\n场上每有1名[CPASSIVE01]帝国[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]帝國的驕傲[C]\\n場上每有1名[CPASSIVE01]帝國[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023610"
+head = "_face/02_IE2/c02023610/c02023610.g4tx"
+hair = "#823C08"
+face = "#EAB686"
+iris = "#46585C"
+skin = "#EAB686"

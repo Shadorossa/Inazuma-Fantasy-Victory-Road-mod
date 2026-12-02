@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013410"  # Tish Badum
-moves = [
-  { move = 0xC7F4C227, level = 26 },                        # Shot Trap
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0x4A776F1C, level = 51 },                        # Hydro Breath
-  { move = 0xDF2D9951, level = 52 },                        # Close Counter
-]
+id = "tish_badum"  # Tish Badum
+
+[edit.moves]
+whk00660 = 26  # Shot Trap
+whk00740 = 30  # Anchors Aweigh
+whk01240 = 51  # Hydro Breath
+whk00770 = 52  # Close Counter
 
 [[edit.cards]]
-id = 0x4AB1CE07  # GK/DF · wind
+id = "c04013410"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 269, control = 192, technique = 232, pressure = 182, physical = 230, intelligence = 180, agility = 284, freedom = 339 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013410"
+head = "_face/04_GO1/c04013410/c04013410.g4tx"
+hair = "#146B7D"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

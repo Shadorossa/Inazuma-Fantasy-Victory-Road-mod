@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027690"  # Macha Green
-moves = [
-  { move = 0x035C1112, level = 9 },                         # Gungnir
-  { move = 0x4FE09C7A, level = 18 },                        # Acrobatic Keep
-  { move = 0xAC1ACF1C, level = 47 },                        # Flower Plower
-  { move = 0xC755E805, level = 63 },                        # Triple Threat
-]
+id = "macha_green"  # Macha Green
+
+[edit.moves]
+whs00650 = 9  # Gungnir
+who00870 = 18  # Acrobatic Keep
+whs02150 = 47  # Flower Plower
+whs01700 = 63  # Triple Threat
 
 [[edit.cards]]
-id = 0xEF597652  # FW/MF · mountain
+id = "c05027690"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 325, control = 236, technique = 278, pressure = 205, physical = 204, intelligence = 217, agility = 134, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escolta de rocha[C]\\nQuando um colega «Goleador�
 description.ja = "[CPASSIVE01]岩の護衛[C]\\n「ストライカー」の味方がボール保持中：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]岩石护卫[C]\\n「射手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]岩石護衛[C]\\n「射手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027690"
+head = "_face/05_GO2/c05027690/c05027690.g4tx"
+hair = "#574E81"
+face = "#F6E5CB"
+iris = "#AE5DA0"
+skin = "#F6E5CB"

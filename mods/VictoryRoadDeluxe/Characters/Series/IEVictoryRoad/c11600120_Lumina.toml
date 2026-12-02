@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11600120"  # Lumina
-moves = [
-  { move = 0xD9E65BBA, level = 13 },                        # Aurora Curtain
-  { move = 0x41AEB4DF, level = 20 },                        # Crystal Barrier
-  { move = 0x34844F37, level = 30 },                        # White Hole
-  { move = 0x324F8DDC, level = 38 },                        # Force Shield
-]
+id = "lumina"  # Lumina
+
+[edit.moves]
+whk00270 = 13  # Aurora Curtain
+whk00790 = 20  # Crystal Barrier
+whk01010 = 30  # White Hole
+whk01510 = 38  # Force Shield
 
 [[edit.cards]]
-id = 0x00491555  # GK/FW · wind
+id = "c11600120"  # GK/FW · wind
 growth = "normal"
 stats = { kick = 266, control = 216, technique = 243, pressure = 213, physical = 238, intelligence = 235, agility = 211, freedom = 217 }
 cells = { rogue_rarity = 4 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cortina de luz[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]光のカーテン[C]\\nリード中：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]光之帷幕[C]\\n领先时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]光之帷幕[C]\\n領先時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600120"
+head = "_face/11_VICTORY/c11600120/c11600120.g4tx"
+hair = "#E5DE90"
+face = "#FECBB8"
+iris = "#229D33"
+skin = "#FECBB8"

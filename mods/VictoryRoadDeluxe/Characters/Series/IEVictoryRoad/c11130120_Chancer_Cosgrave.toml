@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130120"  # Chancer Cosgrave
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0x3069B219, level = 20 },                        # Super Sumo Stomp
-  { move = 0x585098FC, level = 30 },                        # Slice and Dice
-  { move = 0x17110E3B, level = 38 },                        # Jumbo Sandwich
-]
+id = "chancer_cosgrave"  # Chancer Cosgrave
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whd00360 = 20  # Super Sumo Stomp
+whd00820 = 30  # Slice and Dice
+whd00850 = 38  # Jumbo Sandwich
 
 [[edit.cards]]
-id = 0x5AEC5F3D  # DF/FW · fire
+id = "c11130120"  # DF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 194, technique = 177, pressure = 203, physical = 266, intelligence = 242, agility = 197, freedom = 217 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Pisada de Gigante[C]\\nPoder das supertécnicas [C
 description.ja = "[CPASSIVE01]巨人の足音[C]\\nチーム全員の[CPASSIVE01]ファイアトルネード[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]巨人之步[C]\\n全队[CPASSIVE01]烈焰龙卷风[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]巨人之步[C]\\n全隊[CPASSIVE01]烈焰龍捲風[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130120"
+head = "_face/11_VICTORY/c11130120/c11130120.g4tx"
+hair = "#D5BB8A"
+face = "#B3705D"
+iris = "#BD9445"
+skin = "#B3705D"

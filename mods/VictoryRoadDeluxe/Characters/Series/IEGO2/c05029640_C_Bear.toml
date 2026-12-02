@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05029640"  # C-Bear
-moves = [
-  { move = 0x37601AC5, level = 1 },                         # Card Shark
-  { move = 0x585098FC, level = 20 },                        # Slice and Dice
-  { move = 0x2A4E3349, level = 31 },                        # Heart Beat
-  { move = 0xB8A509A7, level = 48 },                        # Asterocks
-]
+id = "c_bear"  # C-Bear
+
+[edit.moves]
+whd00760 = 1  # Card Shark
+whd00820 = 20  # Slice and Dice
+who00930 = 31  # Heart Beat
+whd01040 = 48  # Asterocks
 
 [[edit.cards]]
-id = 0xBA287F2C  # DF/MF · fire
+id = "c05029640"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Onda de muralha[C]\\nQuando um colega «Muralha» 
 description.ja = "[CPASSIVE01]壁の波[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]铁壁之浪[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鐵壁之浪[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05029640"
+head = "_face/05_GO2/c05029640/c05029640.g4tx"
+hair = "#5B2970"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

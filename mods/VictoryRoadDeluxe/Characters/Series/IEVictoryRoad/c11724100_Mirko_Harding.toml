@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724100"  # Mirko Harding
-moves = [
-  { move = 0x05567847, level = 13 },                        # Runaway Train
-  { move = 0xB01D1B68, level = 20 },                        # Power Spike
-  { move = 0x47657634, level = 30 },                        # Flame Breath
-  { move = 0x9765A74A, level = 38 },                        # Beast Fang
-]
+id = "mirko_harding"  # Mirko Harding
+
+[edit.moves]
+whd00740 = 13  # Runaway Train
+whk00830 = 20  # Power Spike
+whk00290 = 30  # Flame Breath
+whk00300 = 38  # Beast Fang
 
 [[edit.cards]]
-id = 0x0C816045  # GK/DF · fire
+id = "c11724100"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeira linha de fogo[C]\\nPoder de [CPASSIVE01]b
 description.ja = "[CPASSIVE01]最前線の炎[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]第一火线[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]第一火線[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724100"
+head = "_face/11_VICTORY/c11724100/c11724100.g4tx"
+hair = "#DF5B72"
+face = "#FEE0D6"
+iris = "#3B3A5A"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023830"  # Mick Mishap
-moves = [
-  { move = 0x4CDC2C6B, level = 1 },                         # Shooting Star
-  { move = 0x7CACF0B0, level = 29 },                        # Horn Train
-  { move = 0x427719AC, level = 33 },                        # Gale Dash
-  { move = 0x38094535, level = 55 },                        # Sub-Terfuge
-]
+id = "mick_mishap"  # Mick Mishap
+
+[edit.moves]
+whd00230 = 1  # Shooting Star
+whd00110 = 29  # Horn Train
+who00270 = 33  # Gale Dash
+who00620 = 55  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x55ED1A0B  # DF/MF · forest
+id = "c02023830"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 220, control = 180, technique = 173, pressure = 231, physical = 273, intelligence = 254, agility = 205, freedom = 213 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Má jogada[C]\\nQuando um adversário comete falta
 description.ja = "[CPASSIVE01]悪い手[C]\\n相手のファウル時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]恶劣一手[C]\\n对手犯规时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]惡劣一手[C]\\n對手犯規時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023830"
+head = "_face/02_IE2/c02023830/c02023830.g4tx"
+hair = "#F6DC8E"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

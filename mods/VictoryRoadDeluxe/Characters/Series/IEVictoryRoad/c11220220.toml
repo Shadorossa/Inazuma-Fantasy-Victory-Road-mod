@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11220220"  # Vector Vernam
-moves = [
-  { move = 0xC8760A18, level = 13 },                        # Falling Planet
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0xE29933EC, level = 30 },                        # Dimensional Deluge
-  { move = 0xDDCA0D2A, level = 38 },                        # Bouncing Bomb
-]
+
+[edit.moves]
+whs02110 = 13  # Falling Planet
+who00990 = 20  # Bungee Ball Burst
+whs02020 = 30  # Dimensional Deluge
+whs01510 = 38  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0xE35EBA7A  # FW/GK · fire
+id = "c11220220"  # FW/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 342, control = 232, technique = 230, pressure = 204, physical = 212, intelligence = 211, agility = 184, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Órbita Quebrada[C]\\nQuando um colega «Cérebro�
 description.ja = "[CPASSIVE01]砕けた軌道[C]\\n「頭脳派」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]破碎的轨道[C]\\n「智将」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]破碎的軌道[C]\\n「智將」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11220220"
+head = "_face/11_VICTORY/c11220220/c11220220.g4tx"
+hair = "#822520"
+face = "#FDC7A1"
+iris = "#DC0588"
+skin = "#FDC7A1"

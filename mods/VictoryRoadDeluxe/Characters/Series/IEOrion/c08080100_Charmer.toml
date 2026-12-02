@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080100"  # Charmer
-moves = [
-  { move = 0x7EEA4EE9, level = 13 },                        # Blade Attack
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-  { move = 0x0D368F6B, level = 38 },                        # Heaven's Time
-]
+id = "charmer"  # Charmer
+
+[edit.moves]
+whd00210 = 13  # Blade Attack
+whd00620 = 20  # Iron Wall
+whs03080 = 30  # Cannonball
+who00200 = 38  # Heaven's Time
 
 [[edit.cards]]
-id = 0x8D649A46  # DF/FW · mountain
+id = "c08080100"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 171, technique = 147, pressure = 225, physical = 230, intelligence = 228, agility = 209, freedom = 242 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Feitiço de ferro[C]\\nQuando um adversário de [C
 description.ja = "[CPASSIVE01]鉄の呪文[C]\\n[CPASSIVE01]帝国学園[C]の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]钢铁咒语[C]\\n[CPASSIVE01]帝国[C]的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]鋼鐵咒語[C]\\n[CPASSIVE01]帝國[C]的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080100"
+head = "_face/08_ORION/c08080100/c08080100.g4tx"
+hair = "#969269"
+face = "#FDC7A1"
+iris = "#5A618D"
+skin = "#FDC7A1"

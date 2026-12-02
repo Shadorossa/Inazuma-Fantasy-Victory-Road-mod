@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11737060"  # Torric Brawnstone
-moves = [
-  { move = 0xD8794890, level = 13 },                        # Kangaroo Kick
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "torric_brawnstone"  # Torric Brawnstone
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whd00620 = 20  # Iron Wall
+whd00670 = 30  # Stone Prison
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0x74CC2BAA  # DF/MF · mountain
+id = "c11737060"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Corpo de Armadura[C]\\nPor cada colega de Montanha
 description.ja = "[CPASSIVE01]鎧の肉体[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铠甲之躯[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]鎧甲之軀[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11737060"
+head = "_face/11_VICTORY/c11737060/c11737060.g4tx"
+hair = "#ED7842"
+face = "#C38C77"
+iris = "#5DBD7E"
+skin = "#C38C77"

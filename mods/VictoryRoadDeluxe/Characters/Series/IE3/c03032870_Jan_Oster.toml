@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032870"  # Jan Oster
-moves = [
-  { move = 0xB37CD264, level = 1 },                         # Am-Bush
-  { move = 0x38094535, level = 31 },                        # Sub-Terfuge
-  { move = 0x01DB04F5, level = 40 },                        # Defence Scan
-  { move = 0x8C990270, level = 66 },                        # Gunshot
-]
+id = "jan_oster"  # Jan Oster
+
+[edit.moves]
+whd00590 = 1  # Am-Bush
+who00620 = 31  # Sub-Terfuge
+whd00140 = 40  # Defence Scan
+whs01170 = 66  # Gunshot
 
 [[edit.cards]]
-id = 0x122A9A6E  # MF/DF · forest
+id = "c03032870"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 216, control = 271, technique = 296, pressure = 181, physical = 159, intelligence = 246, agility = 193, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fôlego da brigada[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]旅団の一息[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]旅团的喘息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]旅團的喘息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032870"
+head = "_face/03_IE3/c03032870/c03032870.g4tx"
+hair = "#7E6B5A"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#EFB579"

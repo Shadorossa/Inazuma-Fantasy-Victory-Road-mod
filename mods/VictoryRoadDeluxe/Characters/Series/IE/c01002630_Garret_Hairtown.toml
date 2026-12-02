@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01002630"  # Garret Hairtown
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0xC7A9BB3A, level = 21 },                        # Whirlwind Cut
-  { move = 0x37A1B17B, level = 35 },                        # Fire Rooster
-  { move = 0x31ABD82E, level = 35 },                        # Circus Block
-]
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+who00180 = 21  # Whirlwind Cut
+whs00370 = 35  # Fire Rooster
+whd00260 = 35  # Circus Block
 
 [[edit.cards]]
-id = 0xACE71999  # DF/FW · wind
+id = "c01002630"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 207, technique = 221, pressure = 250, physical = 248, intelligence = 312, agility = 204, freedom = 209 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Mentor[C]\\nRemate [CPASSIVE01]+5%[C] para cada al
 description.ja = "[CPASSIVE01]メンター[C]\\n[CPASSIVE01]雷門ＯＢ[C]の味方全員のキック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]导师[C]\\n所有[CPASSIVE01]雷门OB[C]的队友的踢力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]導師[C]\\n所有[CPASSIVE01]雷門OB[C]的隊友的踢力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002630"
+head = "_face/01_IE1/c01002630/c01002630.g4tx"
+hair = "#B18D75"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

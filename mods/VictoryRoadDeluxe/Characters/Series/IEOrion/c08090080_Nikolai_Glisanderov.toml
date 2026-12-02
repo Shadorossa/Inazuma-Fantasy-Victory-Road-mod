@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08090080"  # Nikolai Glisanderov
-moves = [
-  { move = 0x5AAE42DA, level = 13 },                        # Triple Dash
-  { move = 0xDCF43422, level = 20 },                        # Aurora Dribble
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0xB9676390, level = 38 },                        # Particle Accelerator
-]
+id = "nikolai_glisanderov"  # Nikolai Glisanderov
+
+[edit.moves]
+who00360 = 13  # Triple Dash
+who00290 = 20  # Aurora Dribble
+whd00400 = 30  # No Escape
+whd01140 = 38  # Particle Accelerator
 
 [[edit.cards]]
-id = 0x791F53C9  # DF/FW · mountain
+id = "c08090080"  # DF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Saída tripla[C]\\nQuando um aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]三段スタート[C]\\n[CPASSIVE01]パーフェクトスパーク[C]の味方のダッシュ時：\\n移動速度[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]三重起步[C]\\n[CPASSIVE01]完美火花[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]三重起步[C]\\n[CPASSIVE01]完美火花[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08090080"
+head = "_face/08_ORION/c08090080/c08090080.g4tx"
+hair = "#FFE8C9"
+face = "#FEDCB7"
+iris = "#5F6186"
+skin = "#FEDCB7"

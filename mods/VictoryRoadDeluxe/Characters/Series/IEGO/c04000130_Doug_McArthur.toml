@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000130"  # Doug McArthur
-moves = [
-  { move = 0xDF8CB373, level = 1 },                         # Sonic Shot
-  { move = 0x828A53C8, level = 15 },                        # Plasma Ball
-  { move = 0xC324C788, level = 24 },                        # Blast Mine
-  { move = 0x7E2BE557, level = 24 },                        # Legendary Wolf
-]
+id = "doug_mcarthur"  # Doug McArthur
+
+[edit.moves]
+whs01610 = 1  # Sonic Shot
+whs01970 = 15  # Plasma Ball
+who00780 = 24  # Blast Mine
+whs00600 = 24  # Legendary Wolf
 
 [[edit.cards]]
-id = 0x5199E830  # FW/MF · wind
+id = "c04000130"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 262, control = 251, technique = 250, pressure = 225, physical = 189, intelligence = 231, agility = 144, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lobo solitário[C]\\nSe estiver a perder: poder de
 description.ja = "[CPASSIVE01]一匹狼[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]孤狼[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]孤狼[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000130"
+head = "_face/04_GO1/c04000130/c04000130.g4tx"
+hair = "#7C4B60"
+face = "#F1B67C"
+iris = "#63301B"
+skin = "#F1B67C"

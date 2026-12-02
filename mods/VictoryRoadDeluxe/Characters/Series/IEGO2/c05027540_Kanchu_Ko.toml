@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027540"  # Kanchu Ko
-moves = [
-  { move = 0x4031A7F5, level = 11 },                        # Mole Fake
-  { move = 0xC4D13C6B, level = 25 },                        # Katana Kick
-  { move = 0x64CDCFB9, level = 36 },                        # Rising Dragon
-  { move = 0xF4A1E0B0, level = 62 },                        # Entropic Arrows
-]
+id = "kanchu_ko"  # Kanchu Ko
+
+[edit.moves]
+who00170 = 11  # Mole Fake
+whs01500 = 25  # Katana Kick
+who00840 = 36  # Rising Dragon
+whs01620 = 62  # Entropic Arrows
 
 [[edit.cards]]
-id = 0x58B1B646  # MF/FW · mountain
+id = "c05027540"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eco do grupo da montanha[C]\\nPor cada colega «Ac
 description.ja = "[CPASSIVE01]山の仲間の木霊[C]\\nピッチ上の「アクロバット」の味方1人につき：\\nテクニック[CPASSIVE01]+4％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]山之群体回响[C]\\n场上每有1名「杂技型」的队友：技术[CPASSIVE01]+4%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]山之群體迴響[C]\\n場上每有1名「雜技型」的隊友：技術[CPASSIVE01]+4%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027540"
+head = "_face/05_GO2/c05027540/c05027540.g4tx"
+hair = "#303437"
+face = "#B88451"
+iris = "#CCB201"
+skin = "#B88451"

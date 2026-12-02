@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000120"  # Lars Dijkstra
-moves = [
-  { move = 0x457EB170, level = 17 },                        # Pyrokinetic
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x585098FC, level = 44 },                        # Slice and Dice
-  { move = 0x4E9A9232, level = 44 },                        # Spinning Cut
-]
+id = "lars_dijkstra"  # Lars Dijkstra
+
+[edit.moves]
+who00670 = 17  # Pyrokinetic
+who01060 = 30  # Easy Breezy Kid
+whd00820 = 44  # Slice and Dice
+whd00130 = 44  # Spinning Cut
 
 [[edit.cards]]
-id = 0x4882D971  # MF/DF · wind
+id = "c04000120"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000120"
+head = "_face/04_GO1/c04000120/c04000120.g4tx"
+hair = "#ABA068"
+face = "#BB8652"
+iris = "#030303"
+skin = "#BB8652"

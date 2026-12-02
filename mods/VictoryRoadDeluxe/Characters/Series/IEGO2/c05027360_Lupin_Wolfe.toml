@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027360"  # Lupin Wolfe
-moves = [
-  { move = 0x9349F1DA, level = 2 },                         # Zephyr Shot
-  { move = 0x2CFC3E63, level = 17 },                        # Dragon Crash
-  { move = 0xB0BC314A, level = 37 },                        # Spin Meister
-  { move = 0xA0BDF96F, level = 46 },                        # Ballista Barrage
-]
+id = "lupin_wolfe"  # Lupin Wolfe
+
+[edit.moves]
+whs01460 = 2  # Zephyr Shot
+whs00060 = 17  # Dragon Crash
+whs01950 = 37  # Spin Meister
+whs01540 = 46  # Ballista Barrage
 
 [[edit.cards]]
-id = 0x6E0AA876  # FW/MF · wind
+id = "c05027360"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 244, technique = 205, pressure = 176, physical = 189, intelligence = 181, agility = 188, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pé de apoio[C]\\nQuando um colega «Canhoneiro» 
 description.ja = "[CPASSIVE01]軸足[C]\\n「キャノン」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]支撑脚[C]\\n「重炮手」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]支撐腳[C]\\n「重砲手」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027360"
+head = "_face/05_GO2/c05027360/c05027360.g4tx"
+hair = "#D2D3B1"
+face = "#F6E5CB"
+iris = "#638479"
+skin = "#F5E5CB"

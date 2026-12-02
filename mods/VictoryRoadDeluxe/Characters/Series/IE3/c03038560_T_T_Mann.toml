@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038560"  # T.T. Mann
-moves = [
-  { move = 0x1162A8AF, level = 15 },                        # Bewilder Blast
-  { move = 0x4890FB67, level = 37 },                        # Twin Boost
-  { move = 0x74CC079C, level = 40 },                        # Big Fan
-  { move = 0x7F2824DE, level = 51 },                        # Dual Storm
-]
+id = "t_t_mann"  # T.T. Mann
 VRFW.MoveGrades = [
   { Move = 0x1162A8AF, Grade = 1 },                         # Bewilder Blast
 ]
 
+[edit.moves]
+who00510 = 15  # Bewilder Blast
+whs00020 = 37  # Twin Boost
+who00450 = 40  # Big Fan
+whd00310 = 51  # Dual Storm
+
 [[edit.cards]]
-id = 0x6C54D818  # MF/DF · fire
+id = "c03038560"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Toque refinado do fogo[C]\\nTécnica [CPASSIVE01]+
 description.ja = "[CPASSIVE01]炎の繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火焰之细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火焰之細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038560"
+head = "_face/03_IE3/c03038560/c03038560.g4tx"
+hair = "#B79650"
+face = "#F1B67B"
+iris = "#A54D22"
+skin = "#F1B67B"

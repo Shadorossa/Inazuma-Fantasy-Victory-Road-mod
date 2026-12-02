@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013570"  # Shah Lott
-moves = [
-  { move = 0x2E1BAA18, level = 16 },                        # Crocodile Crush
-  { move = 0xB01D1B68, level = 26 },                        # Power Spike
-  { move = 0x1C2DC89A, level = 28 },                        # Menace Elbow
-  { move = 0x37009B59, level = 43 },                        # Burnout Burst
-]
+id = "shah_lott"  # Shah Lott
+
+[edit.moves]
+whk01200 = 16  # Crocodile Crush
+whk00830 = 26  # Power Spike
+whk01220 = 28  # Menace Elbow
+whk01210 = 43  # Burnout Burst
 
 [[edit.cards]]
-id = 0x1D2903B6  # GK/MF · forest
+id = "c04013570"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 213, technique = 196, pressure = 205, physical = 220, intelligence = 194, agility = 227, freedom = 325 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013570"
+head = "_face/04_GO1/c04013570/c04013570.g4tx"
+hair = "#F7E5CB"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

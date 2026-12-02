@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011460"  # Falco Peregrine
-moves = [
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0x62BE692D, level = 25 },                        # Whirlwind Force
-  { move = 0xA9E3374B, level = 30 },                        # Cyclone Sprint
-  { move = 0x4E9A9232, level = 43 },                        # Spinning Cut
-]
+id = "falco_peregrine"  # Falco Peregrine
+
+[edit.moves]
+who01060 = 20  # Easy Breezy Kid
+whd00500 = 25  # Whirlwind Force
+whd00780 = 30  # Cyclone Sprint
+whd00130 = 43  # Spinning Cut
 
 [[edit.cards]]
-id = 0xAFF9904B  # DF/MF · wind
+id = "c04011460"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 220, technique = 201, pressure = 244, physical = 197, intelligence = 304, agility = 201, freedom = 230 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Arranque explosivo[C]\\nAo fazer um sprint:\\npode
 description.ja = "[CPASSIVE01]爆発的なスタート[C]\\nダッシュ時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]爆发起步[C]\\n冲刺时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]爆發起步[C]\\n衝刺時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011460"
+head = "_face/04_GO1/c04011460/c04011460.g4tx"
+hair = "#6D5031"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

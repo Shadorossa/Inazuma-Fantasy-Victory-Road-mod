@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025010"  # Curtis Croon
-moves = [
-  { move = 0x7EEA4EE9, level = 20 },                        # Blade Attack
-  { move = 0x592A96B4, level = 26 },                        # Afterimage
-  { move = 0x2B343D01, level = 34 },                        # Cyclone
-  { move = 0x427719AC, level = 45 },                        # Gale Dash
-]
+id = "curtis_croon"  # Curtis Croon
+
+[edit.moves]
+whd00210 = 20  # Blade Attack
+who00160 = 26  # Afterimage
+whd00070 = 34  # Cyclone
+who00270 = 45  # Gale Dash
 
 [[edit.cards]]
-id = 0x4CA376ED  # DF/MF · fire
+id = "c02025010"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 188, technique = 176, pressure = 242, physical = 248, intelligence = 258, agility = 197, freedom = 385 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barricada escaldante[C]\\nPor cada colega de Fogo 
 description.ja = "[CPASSIVE01]灼熱のバリケード[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]炽热路障[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]熾熱路障[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025010"
+head = "_face/02_IE2/c02025010/c02025010.g4tx"
+hair = "#C97F7C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

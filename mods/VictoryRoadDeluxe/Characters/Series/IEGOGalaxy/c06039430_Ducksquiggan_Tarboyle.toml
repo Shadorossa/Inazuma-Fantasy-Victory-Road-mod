@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039430"  # Ducksquiggan Tarboyle
-moves = [
-  { move = 0xF626F557, level = 18 },                        # Electric Impedance
-  { move = 0x485150D9, level = 30 },                        # Body Shield
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-  { move = 0xCB79C825, level = 50 },                        # In-Line Stampede
-]
+id = "ducksquiggan_tarboyle"  # Ducksquiggan Tarboyle
+
+[edit.moves]
+whd01130 = 18  # Electric Impedance
+whd00430 = 30  # Body Shield
+who00420 = 38  # Meteor Shower
+who01050 = 50  # In-Line Stampede
 
 [[edit.cards]]
-id = 0xFA650EA8  # DF/MF · fire
+id = "c06039430"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039430"
+head = "_face/06_GO3/c06039430/c06039430.g4tx"
+hair = "#E1DD70"
+face = "#D9D9D9"
+iris = "#000000"
+skin = "#9DA2A8"

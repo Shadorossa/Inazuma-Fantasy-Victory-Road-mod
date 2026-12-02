@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039370"  # Catra Page
-moves = [
-  { move = 0x2C3D95DD, level = 18 },                        # Sleeping Dust
-  { move = 0x0D0B77EA, level = 38 },                        # Floral Fiesta
-  { move = 0x0AC37488, level = 39 },                        # Heavenly Drive
-  { move = 0x7DD6FEF8, level = 54 },                        # Athena's Anthem
-]
+
+[edit.moves]
+whd00470 = 18  # Sleeping Dust
+whd01090 = 38  # Floral Fiesta
+whs01080 = 39  # Heavenly Drive
+who00850 = 54  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x9B46DD29  # FW/MF · wind
+id = "c06039370"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 277, control = 235, technique = 261, pressure = 220, physical = 135, intelligence = 212, agility = 203, freedom = 375 }
 cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039370"
+head = "_face/06_GO3/c06039370/c06039370.g4tx"
+hair = "#DEC8EF"
+face = "#F6E5CB"
+iris = "#EDB0B8"
+skin = "#F6E5CB"

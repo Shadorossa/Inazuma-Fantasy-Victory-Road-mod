@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040050"  # Iggy Motte
+id = "iggy_motte"  # Iggy Motte
 birthday = { month = 11, day = 23 }
-moves = [
-  { move = 0x2CFC3E63, level = 13 },                        # Dragon Crash
-  { move = 0x1D4E888F, level = 20 },                        # Condor Dive
-  { move = 0x4031A7F5, level = 30 },                        # Mole Fake
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-]
+
+[edit.moves]
+whs00060 = 13  # Dragon Crash
+whs00240 = 20  # Condor Dive
+who00170 = 30  # Mole Fake
+who00220 = 30  # Dash Storm
 
 [[edit.cards]]
-id = 0xC26999DC  # FW/MF · wind
+id = "c07040050"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Condor em voo picado[C]\\nQuando um colega de Vent
 description.ja = "[CPASSIVE01]急降下するコンドル[C]\\n風属性の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]俯冲神鹰[C]\\n风属性的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]俯衝神鷹[C]\\n風屬性的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040050"
+head = "_face/07_ARES/c07040050/c07040050.g4tx"
+hair = "#686560"
+face = "#BE8E68"
+iris = "#000000"
+skin = "#BE8E68"

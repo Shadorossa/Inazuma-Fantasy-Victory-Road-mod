@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012280"  # Robbie Tout
-moves = [
-  { move = 0xE4849E49, level = 10 },                        # Wild Dunk
-  { move = 0xDBA0E5E3, level = 25 },                        # Gigant Wall
-  { move = 0xE6C22010, level = 34 },                        # Claw de Force
-  { move = 0x04F493EC, level = 48 },                        # Dragon Rage Dunk
-]
+id = "robbie_tout"  # Robbie Tout
+
+[edit.moves]
+whk01180 = 10  # Wild Dunk
+whk00170 = 25  # Gigant Wall
+whk01280 = 34  # Claw de Force
+whk01330 = 48  # Dragon Rage Dunk
 
 [[edit.cards]]
-id = 0x27426E99  # GK/MF · wind
+id = "c04012280"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 174, technique = 279, pressure = 155, physical = 238, intelligence = 132, agility = 235, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012280"
+head = "_face/04_GO1/c04012280/c04012280.g4tx"
+hair = "#1A5A9F"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F6E5CB"

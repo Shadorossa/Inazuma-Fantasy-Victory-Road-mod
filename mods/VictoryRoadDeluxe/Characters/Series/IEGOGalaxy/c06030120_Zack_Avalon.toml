@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06030120"  # Zack Avalon
+id = "zack_avalon"  # Zack Avalon
 moves = [
-  { move = 0xD4222DDC, level = 1 },                         # Kabuki Break
-  { move = 0x64CDCFB9, level = 30 },                        # Rising Dragon
-  { move = 0xC9BAEA82, level = 40 },                        # Eye of the Storm
-  { move = 0xB6852A33, level = 50 },                        # «I Am the Almighty»
+  { move = "whs02600", level = 1 },                         # Kabuki Break
+  { move = "who00840", level = 30 },                        # Rising Dragon
+  { move = "who00980", level = 40 },                        # Eye of the Storm
+  { move = "whs02340", level = 50 },                        # «I Am the Almighty»
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x7867B677, level = 20 },                        # wss000050
+  { move = "wss000050", level = 20 },                        # wss000050
 ]
 
 [[edit.cards]]
-id = 0x98BDB288  # FW/MF · forest
+id = "c06030120"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 336, control = 259, technique = 185, pressure = 215, physical = 224, intelligence = 240, agility = 153, freedom = 305 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Palavra de capitão[C]\\nPoder de [CPASSIVE01]rema
 description.ja = "[CPASSIVE01]キャプテンの言葉[C]\\n[CPASSIVE01]アースイレブン[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]队长的誓言[C]\\n所有[CPASSIVE01]地球十一人[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]隊長的誓言[C]\\n所有[CPASSIVE01]地球十一人[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030120"
+head = "_face/06_GO3/c06030120/c06030120.g4tx"
+hair = "#0A4452"
+face = "#C77454"
+iris = "#A40035"
+skin = "#C77454"

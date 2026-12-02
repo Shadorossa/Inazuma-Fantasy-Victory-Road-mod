@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08030020"  # Aster Roth
-moves = [
-  { move = 0xC6978232, level = 13 },                        # Dinosaur Roar
-  { move = 0x132416F6, level = 20 },                        # Dog Run
-  { move = 0x78218C02, level = 30 },                        # Duskfall
-  { move = 0xE29933EC, level = 38 },                        # Dimensional Deluge
-]
+id = "aster_roth"  # Aster Roth
+
+[edit.moves]
+whs01600 = 13  # Dinosaur Roar
+who00610 = 20  # Dog Run
+whd00710 = 30  # Duskfall
+whs02020 = 38  # Dimensional Deluge
 
 [[edit.cards]]
-id = 0xC940A3E2  # FW/DF · mountain
+id = "c08030020"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 339, control = 234, technique = 223, pressure = 190, physical = 174, intelligence = 198, agility = 180, freedom = 225 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Queda do crepúsculo[C]\\nNa segunda parte:\\npode
 description.ja = "[CPASSIVE01]黄昏の墜落[C]\\n後半：[CR]ディメンションストーム[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]黄昏坠落[C]\\n下半场：[CR]次元风暴[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]黃昏墜落[C]\\n下半場：[CR]次元風暴[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08030020"
+head = "_face/08_ORION/c08030020/c08030020.g4tx"
+hair = "#5C525B"
+face = "#AE8066"
+iris = "#D13C5C"
+skin = "#AE8066"

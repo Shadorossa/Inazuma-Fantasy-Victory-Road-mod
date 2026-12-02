@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210300"  # Dariusius Henletos
-moves = [
-  { move = 0x24E5068E, level = 13 },                        # Fractal Repeller
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0xF626F557, level = 30 },                        # Electric Impedance
-  { move = 0xF806D6C3, level = 38 },                        # Shell Burst
-]
+
+[edit.moves]
+whd00970 = 13  # Fractal Repeller
+who00810 = 20  # Dance on Air
+whd01130 = 30  # Electric Impedance
+whs02230 = 38  # Shell Burst
 
 [[edit.cards]]
-id = 0x970AC81F  # MF/DF · mountain
+id = "c11210300"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 238, technique = 258, pressure = 200, physical = 220, intelligence = 235, agility = 185, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Aquecer os motores[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]エンジン始動[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]热身发动[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]熱身發動[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210300"
+head = "_face/11_VICTORY/c11210300/c11210300.g4tx"
+hair = "#DED077"
+face = "#F0BA98"
+iris = "#FF6FF5"
+skin = "#F0BA98"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000320"  # Bob Carlton
-moves = [
-  { move = 0xA7157B91, level = 1 },                         # Power Shield
-  { move = 0xC0FD6AFB, level = 24 },                        # Fireball Head
-  { move = 0xA6D711A6, level = 24 },                        # Full Power Shield
-  { move = 0x91AE65A1, level = 44 },                        # Giant Spider
-]
+
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00260 = 24  # Fireball Head
+whk00120 = 24  # Full Power Shield
+whk00600 = 44  # Giant Spider
 
 [[edit.cards]]
-id = 0x193E22B8  # GK/DF · forest
+id = "c01000320"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 215, control = 221, technique = 225, pressure = 221, physical = 231, intelligence = 239, agility = 234, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Guarda dos minutos finais[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]終盤の守り[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后时刻的守卫[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後時刻的守衛[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000320"
+head = "_face/01_IE1/c01000320/c01000320.g4tx"
+hair = "#8C5A1F"
+face = "#D39854"
+iris = "#000000"
+skin = "#D39854"

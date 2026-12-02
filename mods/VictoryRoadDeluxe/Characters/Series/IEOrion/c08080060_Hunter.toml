@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08080060"  # Hunter
-moves = [
-  { move = 0x4A17EE80, level = 13 },                        # Hunter's Net
-  { move = 0xDD365E15, level = 20 },                        # Mole Shuffle
-  { move = 0xA0CABC03, level = 30 },                        # Cannonball
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "hunter"  # Hunter
+
+[edit.moves]
+whd00730 = 13  # Hunter's Net
+who00390 = 20  # Mole Shuffle
+whs03080 = 30  # Cannonball
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0xDAFC57F7  # DF/FW · forest
+id = "c08080060"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 181, technique = 170, pressure = 235, physical = 205, intelligence = 257, agility = 204, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Rede do caçador[C]\\nPressão [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]狩人の網[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]猎人之网[C]\\n全队压迫[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]獵人之網[C]\\n全隊壓迫[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08080060"
+head = "_face/08_ORION/c08080060/c08080060.g4tx"
+hair = "#E9E4BA"
+face = "#FDC7A1"
+iris = "#875749"
+skin = "#FDC7A1"

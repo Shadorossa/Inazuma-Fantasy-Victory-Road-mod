@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024440"  # Rose Pinkpetal
-moves = [
-  { move = 0x4D1E465C, level = 1 },                         # Fake Bomber
-  { move = 0x3EC287DE, level = 1 },                         # Bubble Gum
-  { move = 0x6DD736DD, level = 30 },                        # Ribbon Shower
-  { move = 0x2C3D95DD, level = 38 },                        # Sleeping Dust
-]
+id = "rose_pinkpetal"  # Rose Pinkpetal
+
+[edit.moves]
+whd00330 = 1  # Fake Bomber
+who00320 = 1  # Bubble Gum
+who00440 = 30  # Ribbon Shower
+whd00470 = 38  # Sleeping Dust
 
 [[edit.cards]]
-id = 0x8E614D11  # DF/MF · forest
+id = "c02024440"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 161, control = 217, technique = 236, pressure = 227, physical = 219, intelligence = 308, agility = 203, freedom = 213 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pétalas de abertura[C]\\nNo início de cada parte
 description.ja = "[CPASSIVE01]始まりの花びら[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]开场花瓣[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]開場花瓣[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024440"
+head = "_face/02_IE2/c02024440/c02024440.g4tx"
+hair = "#AA5C02"
+face = "#FABC71"
+iris = "#576F1E"
+skin = "#FABC71"

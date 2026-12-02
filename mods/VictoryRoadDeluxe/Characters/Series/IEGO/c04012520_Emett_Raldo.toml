@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012520"  # Emett Raldo
-moves = [
-  { move = 0x56FBAD3B, level = 14 },                        # Seal Matrix
-  { move = 0xA2FB4736, level = 18 },                        # Flying Fish
-  { move = 0xD6649385, level = 33 },                        # Tusk Force
-  { move = 0x1755397B, level = 49 },                        # Dark Energy Star
-]
+id = "emett_raldo"  # Emett Raldo
+
+[edit.moves]
+who00860 = 14  # Seal Matrix
+whs01640 = 18  # Flying Fish
+whs02500 = 33  # Tusk Force
+whs01690 = 49  # Dark Energy Star
 
 [[edit.cards]]
-id = 0xD8E29096  # FW/MF · forest
+id = "c04012520"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 257, technique = 231, pressure = 185, physical = 180, intelligence = 185, agility = 170, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Força bruta[C]\\nPor cada colega «Fera» em camp
 description.ja = "[CPASSIVE01]力ずく[C]\\nピッチ上の「野獣」の味方1人につき：キック[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]蛮力[C]\\n场上每有1名「野兽」的队友：踢力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]蠻力[C]\\n場上每有1名「野獸」的隊友：踢力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012520"
+head = "_face/04_GO1/c04012520/c04012520.g4tx"
+hair = "#5B9C58"
+face = "#F1B67B"
+iris = "#B7BF90"
+skin = "#F1B67B"

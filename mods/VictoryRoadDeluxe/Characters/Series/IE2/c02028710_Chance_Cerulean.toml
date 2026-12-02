@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028710"  # Chance Cerulean
-moves = [
-  { move = 0x01DB04F5, level = 14 },                        # Defence Scan
-  { move = 0x2B343D01, level = 23 },                        # Cyclone
-  { move = 0x5B6C28ED, level = 45 },                        # Invisible Fake
-  { move = 0x6F1A9ED7, level = 60 },                        # Cross Fire
-]
+id = "chance_cerulean"  # Chance Cerulean
+
+[edit.moves]
+whd00140 = 14  # Defence Scan
+whd00070 = 23  # Cyclone
+who00260 = 45  # Invisible Fake
+whs03400 = 60  # Cross Fire
 
 [[edit.cards]]
-id = 0xBB86B8B5  # MF/DF · wind
+id = "c02028710"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 246, technique = 243, pressure = 192, physical = 180, intelligence = 220, agility = 184, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sintonia de redemoinho[C]\\nPoder de [CR]Super Red
 description.ja = "[CPASSIVE01]渦の同調[C]\\nチーム全員の[CR]竜巻旋風[C]の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]漩涡共鸣[C]\\n全队[CR]龙卷旋风[C]的威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]漩渦共鳴[C]\\n全隊[CR]龍捲旋風[C]的威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028710"
+head = "_face/02_IE2/c02028710/c02028710.g4tx"
+hair = "#40515A"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032670"  # Neon Rotarus
-moves = [
-  { move = 0xC8FD1C4B, level = 12 },                        # Holograb
-  { move = 0x803E3403, level = 25 },                        # Overclock Spiral
-  { move = 0xC5EF0563, level = 30 },                        # Three-Legged Rush
-  { move = 0x8A936B25, level = 47 },                        # Goopy Gloopy Goo
-]
+id = "neon_rotarus"  # Neon Rotarus
+
+[edit.moves]
+who01250 = 12  # Holograb
+whs02560 = 25  # Overclock Spiral
+who00280 = 30  # Three-Legged Rush
+whd01060 = 47  # Goopy Gloopy Goo
 
 [[edit.cards]]
-id = 0x4A8C98C3  # MF/DF · mountain
+id = "c06032670"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Espiral sobrecarregada[C]\\nControlo [CPASSIVE01]-
 description.ja = "[CPASSIVE01]過充電スパイラル[C]\\n3m以内の相手のコントロール[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]超载螺旋[C]\\n3米内对手的控球[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]超載螺旋[C]\\n3米內對手的控球[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032670"
+head = "_face/06_GO3/c06032670/c06032670.g4tx"
+hair = "#B5DFB9"
+face = "#FFE1B2"
+iris = "#C44920"
+skin = "#FFE1B2"

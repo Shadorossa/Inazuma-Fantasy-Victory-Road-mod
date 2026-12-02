@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010470"  # Magnus Aype
-moves = [
-  { move = 0xD8794890, level = 11 },                        # Kangaroo Kick
-  { move = 0xCABBA212, level = 24 },                        # Menacing Glare
-  { move = 0x414BA9BD, level = 48 },                        # Pincer Pinch
-  { move = 0xDBFD9CFE, level = 61 },                        # Big Ball Trick
-]
+id = "magnus_aype"  # Magnus Aype
+
+[edit.moves]
+who00490 = 11  # Kangaroo Kick
+who01150 = 24  # Menacing Glare
+whd00830 = 48  # Pincer Pinch
+who00690 = 61  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x0E5EC66F  # DF/MF · mountain
+id = "c04010470"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010470"
+head = "_face/04_GO1/c04010470/c04010470.g4tx"
+hair = "#715D1E"
+face = "#B58D6F"
+iris = "#000000"
+skin = "#B58D6F"

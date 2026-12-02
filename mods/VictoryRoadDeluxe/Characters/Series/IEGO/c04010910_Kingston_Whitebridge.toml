@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04010910"  # Kingston Whitebridge
-moves = [
-  { move = 0x58B5859E, level = 3 },                         # Whip Crack
-  { move = 0xF400CA92, level = 21 },                        # Anchors Aweigh
-  { move = 0x41AEB4DF, level = 32 },                        # Crystal Barrier
-  { move = 0xDCA94D3F, level = 38 },                        # Flash Upper
-]
+
+[edit.moves]
+whk00780 = 3  # Whip Crack
+whk00740 = 21  # Anchors Aweigh
+whk00790 = 32  # Crystal Barrier
+whk00570 = 38  # Flash Upper
 
 [[edit.cards]]
-id = 0x50DCF2BA  # GK/MF · wind
+id = "c04010910"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 215, technique = 193, pressure = 203, physical = 220, intelligence = 194, agility = 224, freedom = 309 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010910"
+head = "_face/04_GO1/c04010910/c04010910.g4tx"
+hair = "#EBE9E5"
+face = "#F1B67B"
+iris = "#A3C4CB"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014150"  # Noah Nymous
-moves = [
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0x0CF4E55C, level = 24 },                        # Double Touch
-  { move = 0x5DA7EA06, level = 28 },                        # Boomerang Bluff
-  { move = 0x17110E3B, level = 32 },                        # Jumbo Sandwich
-]
+id = "noah_nymous"  # Noah Nymous
+
+[edit.moves]
+who00670 = 22  # Pyrokinetic
+who00300 = 24  # Double Touch
+who00760 = 28  # Boomerang Bluff
+whd00850 = 32  # Jumbo Sandwich
 
 [[edit.cards]]
-id = 0xB5C1F151  # MF/DF · wind
+id = "c04014150"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa do Vento[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]風の霧[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]风之雾[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]風之霧[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014150"
+head = "_face/04_GO1/c04014150/c04014150.g4tx"
+hair = "#566E78"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

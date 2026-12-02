@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030720"  # Chi-Won Ho
-moves = [
-  { move = 0x5B3151F0, level = 1 },                         # Nitro Slap
-  { move = 0x8FBCFC3C, level = 25 },                        # Blazing Knuckle
-  { move = 0xBFCC20E7, level = 30 },                        # Wood Chopper
-  { move = 0xEF5D458A, level = 50 },                        # Burnout
-]
+id = "chi_won_ho"  # Chi-Won Ho
+
+[edit.moves]
+whk00580 = 1  # Nitro Slap
+whk00210 = 25  # Blazing Knuckle
+whk00130 = 30  # Wood Chopper
+whk00450 = 50  # Burnout
 
 [[edit.cards]]
-id = 0xCE08E19D  # GK/MF · wind
+id = "c03030720"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 174, control = 201, technique = 184, pressure = 247, physical = 165, intelligence = 221, agility = 228, freedom = 255 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fôlego de ferreiro[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]鍛冶師の息吹[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]铁匠之息[C]\\n全队体力恢复[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]鐵匠之息[C]\\n全隊體力恢復[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030720"
+head = "_face/03_IE3/c03030720/c03030720.g4tx"
+hair = "#A8B68A"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

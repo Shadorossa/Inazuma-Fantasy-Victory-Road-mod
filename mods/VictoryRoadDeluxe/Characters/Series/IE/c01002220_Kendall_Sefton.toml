@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002220"  # Kendall Sefton
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0xA8E0F6C2, level = 16 },                        # Kung Fu Header
-  { move = 0x574008CD, level = 43 },                        # Kung Fu Fighting
-  { move = 0x79E3E635, level = 55 },                        # Racing Flame
-]
+id = "kendall_sefton"  # Kendall Sefton
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+whs00290 = 16  # Kung Fu Header
+whs00530 = 43  # Kung Fu Fighting
+whd00610 = 55  # Racing Flame
 
 [[edit.cards]]
-id = 0xB2F58004  # DF/FW · wind
+id = "c01002220"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 207, technique = 215, pressure = 201, physical = 262, intelligence = 267, agility = 216, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Vento da margem[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]河畔の風[C]\\n[CPASSIVE01]傘美野中[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]河畔之风[C]\\n所有[CPASSIVE01]伞美野中学[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]河畔之風[C]\\n所有[CPASSIVE01]傘美野中學[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002220"
+head = "_face/01_IE1/c01002220/c01002220.g4tx"
+hair = "#68606D"
+face = "#EEA47A"
+iris = "#424242"
+skin = "#EFA57A"

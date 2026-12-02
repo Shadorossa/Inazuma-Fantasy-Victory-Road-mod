@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015360"  # Nate Gobby
-moves = [
-  { move = 0xBBA44137, level = 15 },                        # Great Wall
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0x8A52C09B, level = 39 },                        # Doomsword Slash
-  { move = 0x2CFC3E63, level = 64 },                        # Dragon Crash
-]
+id = "nate_gobby"  # Nate Gobby
+
+[edit.moves]
+whd00890 = 15  # Great Wall
+whs01530 = 39  # Warhead
+whs01470 = 39  # Doomsword Slash
+whs00060 = 64  # Dragon Crash
 
 [[edit.cards]]
-id = 0x25D41199  # DF/FW · forest
+id = "c04015360"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 196, technique = 207, pressure = 269, physical = 186, intelligence = 306, agility = 248, freedom = 343 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Muralha de punhos[C]\\nSe estiver a perder: poder 
 description.ja = "[CPASSIVE01]拳の城壁[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]铁拳城墙[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]鐵拳城牆[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015360"
+head = "_face/04_GO1/c04015360/c04015360.g4tx"
+hair = "#353C6A"
+face = "#BA8D6C"
+iris = "#000000"
+skin = "#BA8D6C"

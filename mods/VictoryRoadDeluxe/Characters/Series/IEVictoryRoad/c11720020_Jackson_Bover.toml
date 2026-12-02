@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11720020"  # Jackson Bover
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "jackson_bover"  # Jackson Bover
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00250 = 20  # Clone Defence
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xB017FFA7  # DF/MF · forest
+id = "c11720020"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Experiência falhada[C]\\nPor cada colega «Ilusio
 description.ja = "[CPASSIVE01]失敗した実験[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]失败的实验[C]\\n场上每有1名「幻术师」的队友：对方全队技术[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]失敗的實驗[C]\\n場上每有1名「幻術師」的隊友：對方全隊技術[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11720020"
+head = "_face/11_VICTORY/c11720020/c11720020.g4tx"
+hair = "#705B7A"
+face = "#F2C5A6"
+iris = "#000000"
+skin = "#F2C5A6"

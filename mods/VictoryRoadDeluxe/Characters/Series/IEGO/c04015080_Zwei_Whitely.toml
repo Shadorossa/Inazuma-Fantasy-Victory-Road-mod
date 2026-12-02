@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015080"  # Zwei Whitely
-moves = [
-  { move = 0xBBA44137, level = 24 },                        # Great Wall
-  { move = 0x4031A7F5, level = 35 },                        # Mole Fake
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0xAF28F5A0, level = 50 },                        # The Tower
-]
+id = "zwei_whitely"  # Zwei Whitely
+
+[edit.moves]
+whd00890 = 24  # Great Wall
+who00170 = 35  # Mole Fake
+who00780 = 39  # Blast Mine
+whd00280 = 50  # The Tower
 
 [[edit.cards]]
-id = 0xB911824E  # DF/MF · wind
+id = "c04015080"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Espírito de equipe[C]\\nQuando a sua equipa marca
 description.ja = "[CPASSIVE01]チームスピリット[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]团队精神[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]團隊精神[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015080"
+head = "_face/04_GO1/c04015080/c04015080.g4tx"
+hair = "#EAEAE9"
+face = "#F7E5CB"
+iris = "#85C6C6"
+skin = "#F7E5CB"

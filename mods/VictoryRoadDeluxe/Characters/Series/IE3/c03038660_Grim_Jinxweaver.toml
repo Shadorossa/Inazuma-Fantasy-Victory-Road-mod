@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038660"  # Grim Jinxweaver
-moves = [
-  { move = 0x0F703132, level = 9 },                         # Black Magic
-  { move = 0x322F0C40, level = 22 },                        # Spider Web
-  { move = 0x520F1E48, level = 22 },                        # Psycho Shot
-  { move = 0x29728358, level = 52 },                        # Planet Shield
-]
+id = "grim_jinxweaver"  # Grim Jinxweaver
+
+[edit.moves]
+who00100 = 9  # Black Magic
+whd00060 = 22  # Spider Web
+whs00230 = 22  # Psycho Shot
+whd00370 = 52  # Planet Shield
 
 [[edit.cards]]
-id = 0x6E126641  # MF/DF · forest
+id = "c03038660"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 244, technique = 240, pressure = 184, physical = 188, intelligence = 212, agility = 185, freedom = 312 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Truque da floresta[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]森のトリック[C]\\n「キャノン」の味方全員のテンション消費[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]森林之诡计[C]\\n所有「重炮手」的队友的气势消耗[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]森林之詭計[C]\\n所有「重砲手」的隊友的氣勢消耗[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038660"
+head = "_face/03_IE3/c03038660/c03038660.g4tx"
+hair = "#135659"
+face = "#F1B67B"
+iris = "#980E3C"
+skin = "#F1B67B"

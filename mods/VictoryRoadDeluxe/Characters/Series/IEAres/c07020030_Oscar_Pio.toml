@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07020030"  # Oscar Pio
+id = "oscar_pio"  # Oscar Pio
 birthday = { month = 11, day = 5 }
-moves = [
-  { move = 0xB27F13ED, level = 13 },                        # Death Zone
-  { move = 0x88E6A750, level = 20 },                        # Centrifugal Blast
-  { move = 0x245D62F1, level = 30 },                        # Attack Scan
-  { move = 0x6ADE9E01, level = 38 },                        # Illusory Ball
-]
+
+[edit.moves]
+whs00080 = 13  # Death Zone
+whs02860 = 20  # Centrifugal Blast
+who00130 = 30  # Attack Scan
+who00040 = 38  # Illusory Ball
 
 [[edit.cards]]
-id = 0x1B73CBFA  # MF/FW · fire
+id = "c07020030"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Sombra de Oscar[C]\\nAo ganhar com uma supertécni
 description.ja = "[CPASSIVE01]オスカーの影[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]奥斯卡之影[C]\\n[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]奧斯卡之影[C]\\n[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020030"
+head = "_face/07_ARES/c07020030/c07020030.g4tx"
+hair = "#B6473F"
+face = "#FFECD1"
+iris = "#3C3944"
+skin = "#FFECD1"

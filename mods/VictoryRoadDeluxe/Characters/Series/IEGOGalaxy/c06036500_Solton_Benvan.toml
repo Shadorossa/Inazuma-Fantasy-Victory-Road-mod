@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036500"  # Solton Benvan
-moves = [
-  { move = 0xA23AEC88, level = 1 },                         # Copy Cut
-  { move = 0xC8FD1C4B, level = 30 },                        # Holograb
-  { move = 0x737DCB3F, level = 33 },                        # Pancake Defence
-  { move = 0xB4488239, level = 46 },                        # Look! UFO
-]
+id = "solton_benvan"  # Solton Benvan
+
+[edit.moves]
+whd01250 = 1  # Copy Cut
+who01250 = 30  # Holograb
+whd00810 = 33  # Pancake Defence
+who01300 = 46  # Look! UFO
 
 [[edit.cards]]
-id = 0x88E9270A  # DF/MF · mountain
+id = "c06036500"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de linha[C]\\nSe estiver a ganhar: poder de 
 description.ja = "[CPASSIVE01]ライン封鎖[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]封锁防线[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]封鎖防線[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036500"
+head = "_face/06_GO3/c06036500/c06036500.g4tx"
+hair = "#353142"
+face = "#F6E5CB"
+iris = "#309C8C"
+skin = "#F6E5CB"

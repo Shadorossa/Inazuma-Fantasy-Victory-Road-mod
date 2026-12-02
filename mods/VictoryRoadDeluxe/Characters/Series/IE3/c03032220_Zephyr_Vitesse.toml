@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032220"  # Zephyr Vitesse
-moves = [
-  { move = 0x1A868BED, level = 1 },                         # Clone Defence
-  { move = 0x17A96A44, level = 10 },                        # Clone Faker
-  { move = 0xD9BB22A7, level = 25 },                        # Air Ride
-  { move = 0xF1EEF635, level = 55 },                        # The Hurricane
-]
+id = "zephyr_vitesse"  # Zephyr Vitesse
+
+[edit.moves]
+whd00250 = 1  # Clone Defence
+who00010 = 10  # Clone Faker
+who00590 = 25  # Air Ride
+whs01120 = 55  # The Hurricane
 
 [[edit.cards]]
-id = 0x62CAEBFD  # DF/MF · wind
+id = "c03032220"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 221, technique = 242, pressure = 227, physical = 200, intelligence = 313, agility = 194, freedom = 230 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Clones de bolso[C]\\nPoder das supertécnicas [CPA
 description.ja = "[CPASSIVE01]ポケットの分身[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]口袋分身[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]口袋分身[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032220"
+head = "_face/03_IE3/c03032220/c03032220.g4tx"
+hair = "#AFCADC"
+face = "#DD8330"
+iris = "#4F5376"
+skin = "#DD8330"

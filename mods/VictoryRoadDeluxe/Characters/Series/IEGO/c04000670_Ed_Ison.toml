@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000670"  # Ed Ison
-moves = [
-  { move = 0x12E67CC1, level = 1 },                         # Future Eye
-  { move = 0x928B9BED, level = 13 },                        # Optimal Trajectory
-  { move = 0xEFFC6FA8, level = 30 },                        # Warhead
-  { move = 0x15138722, level = 38 },                        # Will-o'-the-Wisp Shot
-]
+id = "ed_ison"  # Ed Ison
+
+[edit.moves]
+who00710 = 1  # Future Eye
+whs01560 = 13  # Optimal Trajectory
+whs01530 = 30  # Warhead
+whs01590 = 38  # Will-o'-the-Wisp Shot
 
 [[edit.cards]]
-id = 0x30BA3BB1  # MF/FW · forest
+id = "c04000670"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 228, technique = 194, pressure = 186, physical = 278, intelligence = 161, agility = 146, freedom = 205 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça fria[C]\\nQuando alguém da sua equipa gan
 description.ja = "[CPASSIVE01]冷静な頭脳[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]冷静头脑[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]冷靜頭腦[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000670"
+head = "_face/04_GO1/c04000670/c04000670.g4tx"
+hair = "#3E85B9"
+face = "#DAC6A8"
+iris = "#BF7E66"
+skin = "#DAC6A8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05022640"  # Ludeau
-moves = [
-  { move = 0x17110E3B, level = 2 },                         # Jumbo Sandwich
-  { move = 0x414BA9BD, level = 35 },                        # Pincer Pinch
-  { move = 0xA8215D7C, level = 38 },                        # The Mountain
-  { move = 0x04941270, level = 58 },                        # Vac Attack
-]
+id = "ludeau"  # Ludeau
+
+[edit.moves]
+whd00850 = 2  # Jumbo Sandwich
+whd00830 = 35  # Pincer Pinch
+whd00680 = 38  # The Mountain
+whd00640 = 58  # Vac Attack
 
 [[edit.cards]]
-id = 0x6D29F82D  # DF/MF · mountain
+id = "c05022640"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Gruta de contenção[C]\\nPor cada colega «Muralh
 description.ja = "[CPASSIVE01]封じの洞窟[C]\\nピッチ上の「壁」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]遏制洞窟[C]\\n场上每有1名「铁壁」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]遏制洞窟[C]\\n場上每有1名「鐵壁」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022640"
+head = "_face/05_GO2/c05022640/c05022640.g4tx"
+hair = "#FFDE9B"
+face = "#DBC6A9"
+iris = "#434375"
+skin = "#DBC6A9"

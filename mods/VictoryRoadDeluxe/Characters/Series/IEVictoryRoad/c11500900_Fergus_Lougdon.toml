@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500900"  # Fergus Lougdon
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0xD0A1DBC3, level = 20 },                        # Bungee Ball Burst
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-]
+id = "fergus_lougdon"  # Fergus Lougdon
+
+[edit.moves]
+whd00410 = 13  # Flame Dance
+who00990 = 20  # Bungee Ball Burst
+who00790 = 30  # Criss-Cross
+whd00700 = 38  # Dawnrise
 
 [[edit.cards]]
-id = 0xBAF854C1  # DF/MF · fire
+id = "c11500900"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 188, technique = 176, pressure = 207, physical = 266, intelligence = 231, agility = 198, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dança das brasas[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]残り火の舞[C]\\n各ハーフの最後の3分の1：テンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之舞[C]\\n每个半场的最后三分之一：气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之舞[C]\\n每個半場的最後三分之一：氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500900"
+head = "_face/11_VICTORY/c11500900/c11500900.g4tx"
+hair = "#25255B"
+face = "#FECBB8"
+iris = "#575D73"
+skin = "#FECBB8"

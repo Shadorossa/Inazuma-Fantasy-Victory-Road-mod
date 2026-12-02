@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025450"  # Skip Vinall
-moves = [
-  { move = 0xC0FD6AFB, level = 19 },                        # Fireball Head
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0x47657634, level = 34 },                        # Flame Breath
-  { move = 0xF309624E, level = 57 },                        # Dual Smash
-]
+id = "skip_vinall"  # Skip Vinall
+
+[edit.moves]
+whk00260 = 19  # Fireball Head
+whk00530 = 20  # God Hand X
+whk00290 = 34  # Flame Breath
+whk00340 = 57  # Dual Smash
 
 [[edit.cards]]
-id = 0x2FC61B35  # GK/DF · fire
+id = "c02025450"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo de fumo[C]\\nPor cada colega com uma supert
 description.ja = "[CPASSIVE01]煙の盾[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]烟之盾[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]煙之盾[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025450"
+head = "_face/02_IE2/c02025450/c02025450.g4tx"
+hair = "#474149"
+face = "#C9956B"
+iris = "#AB7353"
+skin = "#C9956B"

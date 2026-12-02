@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003070"  # Hyperion Wise
 moves = [
-  { move = 0x00A10ABD, level = 11 },                        # Ball Lightning
-  { move = 0xDDCA0D2A, level = 16 },                        # Bouncing Bomb
-  { move = 0xA0BDF96F, level = 44 },                        # Ballista Barrage
-  { move = 0x25276CB9, level = 60 },                        # Solar Surprise
+  { move = "who00800", level = 11 },                        # Ball Lightning
+  { move = "whs01510", level = 16 },                        # Bouncing Bomb
+  { move = "whs01540", level = 44 },                        # Ballista Barrage
+  { move = "whd00870", level = 60 },                        # Solar Surprise
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF08A634C, level = 1 },                         # wko00480
+  { move = "wko00480", level = 1 },                         # wko00480
 ]
 
 [[edit.cards]]
-id = 0x2682E8ED  # MF/FW · fire
+id = "c04003070"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Voz em campo[C]\\nInteligência [CPASSIVE01]+2%[C]
 description.ja = "[CPASSIVE01]フィールドの声[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]场上之声[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]場上之聲[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003070"
+head = "_face/04_GO1/c04003070/c04003070.g4tx"
+hair = "#DFD2CF"
+face = "#FFE1B1"
+iris = "#396D57"
+skin = "#FFE1B1"

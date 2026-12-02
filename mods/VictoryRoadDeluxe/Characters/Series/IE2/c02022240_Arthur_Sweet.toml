@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022240"  # Arthur Sweet
-moves = [
-  { move = 0x2B343D01, level = 1 },                         # Cyclone
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0x1B44E1DA, level = 42 },                        # Stone Wall
-  { move = 0x0597D3F9, level = 52 },                        # Dragon Tornado
-]
+
+[edit.moves]
+whd00070 = 1  # Cyclone
+whs00060 = 1  # Dragon Crash
+whd00350 = 42  # Stone Wall
+whs00350 = 52  # Dragon Tornado
 
 [[edit.cards]]
-id = 0xAF876E7F  # DF/FW · mountain
+id = "c02022240"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 200, technique = 213, pressure = 242, physical = 258, intelligence = 301, agility = 219, freedom = 209 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Pilar da equipa[C]\\nCom um adversário de [CPASSI
 description.ja = "[CPASSIVE01]チームの柱[C]\\n[CPASSIVE01]雷門中[C]の相手がピッチにいる間：フィジカル[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]球队支柱[C]\\n场上有[CPASSIVE01]雷门中学[C]的对手时：体格[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]球隊支柱[C]\\n場上有[CPASSIVE01]雷門中學[C]的對手時：體格[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022240"
+head = "_face/02_IE2/c02022240/c02022240.g4tx"
+hair = "#65948E"
+face = "#F1B67B"
+iris = ""
+skin = "#F1B67B"

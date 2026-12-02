@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500470"  # Vane Nishmont
-moves = [
-  { move = 0x259F08C6, level = 13 },                        # Whirlwind Twister
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "vane_nishmont"  # Vane Nishmont
+
+[edit.moves]
+who00030 = 13  # Whirlwind Twister
+whd00790 = 20  # Ozone Flayer
+who01060 = 30  # Easy Breezy Kid
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0xFD615155  # DF/MF · wind
+id = "c11500470"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Encantamento do Cume[C]\\nPor cada colega de Vento
 description.ja = "[CPASSIVE01]山頂の呪文[C]\\nピッチ上の風属性の味方1人につき：移動速度[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山巅咒语[C]\\n场上每有1名风属性的队友：移动速度[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]山巔咒語[C]\\n場上每有1名風屬性的隊友：移動速度[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500470"
+head = "_face/11_VICTORY/c11500470/c11500470.g4tx"
+hair = "#36353A"
+face = "#F6C8A6"
+iris = "#6D6B81"
+skin = "#F1C6AA"

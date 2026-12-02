@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033060"  # Anton Nortje
-moves = [
-  { move = 0x166B0073, level = 1 },                         # Super Armadillo
-  { move = 0x4BD584B7, level = 17 },                        # Power Charge
-  { move = 0x41F3CDC2, level = 25 },                        # Scorching Tackle
-  { move = 0x7BA5586C, level = 48 },                        # Mad Express
-]
+id = "anton_nortje"  # Anton Nortje
+
+[edit.moves]
+who00110 = 1  # Super Armadillo
+whd00630 = 17  # Power Charge
+who00070 = 25  # Scorching Tackle
+whd00510 = 48  # Mad Express
 
 [[edit.cards]]
-id = 0xBD9E9DF2  # MF/DF · mountain
+id = "c03033060"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 252, control = 215, technique = 197, pressure = 161, physical = 243, intelligence = 171, agility = 194, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ritmo de tatu[C]\\nTempo de recarga [CPASSIVE01]-3
 description.ja = "[CPASSIVE01]アルマジロのリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]犰狳节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]犰狳節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033060"
+head = "_face/03_IE3/c03033060/c03033060.g4tx"
+hair = "#2D415E"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026910"  # Sandi Bay
-moves = [
-  { move = 0xA37D1A41, level = 6 },                         # Hyper-Swiper
-  { move = 0xA9E3374B, level = 21 },                        # Cyclone Sprint
-  { move = 0x39CB2F02, level = 29 },                        # Dragster
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "sandi_bay"  # Sandi Bay
+
+[edit.moves]
+whd00980 = 6  # Hyper-Swiper
+whd00780 = 21  # Cyclone Sprint
+who00720 = 29  # Dragster
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0x9460DC02  # DF/MF · wind
+id = "c05026910"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cerrar fileiras II[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]結束 II[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]紧密阵线 II[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]緊密陣線 II[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026910"
+head = "_face/05_GO2/c05026910/c05026910.g4tx"
+hair = "#CFD0B0"
+face = "#C77454"
+iris = "#6DB4D2"
+skin = "#C77354"

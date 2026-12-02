@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002440"  # Al Kazam
-moves = [
-  { move = 0xAC91D94F, level = 10 },                        # Major Miner
-  { move = 0xCABBA212, level = 25 },                        # Menacing Glare
-  { move = 0xD8794890, level = 29 },                        # Kangaroo Kick
-  { move = 0x7F15DC5F, level = 57 },                        # Desert Drift
-]
+id = "al_kazam"  # Al Kazam
+
+[edit.moves]
+who01210 = 10  # Major Miner
+who01150 = 25  # Menacing Glare
+who00490 = 29  # Kangaroo Kick
+who01180 = 57  # Desert Drift
 
 [[edit.cards]]
-id = 0xB21A7497  # DF/MF · mountain
+id = "c04002440"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escavação mágica[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]魔法の穴掘り[C]\\n各ハーフの最後の3分の1：フィジカル[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]魔法挖掘[C]\\n每个半场的最后三分之一：体格[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]魔法挖掘[C]\\n每個半場的最後三分之一：體格[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002440"
+head = "_face/04_GO1/c04002440/c04002440.g4tx"
+hair = "#3F3D4A"
+face = "#F6E5CB"
+iris = "#BB989D"
+skin = "#F5E5CB"

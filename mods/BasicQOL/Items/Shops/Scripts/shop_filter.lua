@@ -1,6 +1,6 @@
 -- Shop filter and technique name search, shop side: the hooks of Items/Shops/shop_filter.toml drop the rows of a shop tab
 -- the player's filter (the game's item filter window) or name search rejects; the grafts basicqol_shop_filter and
--- Techniques/TechniqueSearch/shop_menu_buy and Items/Shops/shop_menu_buy call the commands below.
+-- Techniques/TechniqueSearch/Patches/shop_menu_buy and Items/Shops/Patches/shop_menu_buy call the commands below.
 local Memory = VRFW.memory
 -- CMenuListViewShop: a row's item id, the shop view's shop record, the «new» id list and its length, rows per tab
 local ROW_ITEM = 0x4

@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026020"  # Ann Taisie
-moves = [
-  { move = 0x568262FA, level = 27 },                        # Dark Tornado
-  { move = 0x3663DB4C, level = 32 },                        # Utter Gutsiness Bat
-  { move = 0x2C3D95DD, level = 47 },                        # Sleeping Dust
-  { move = 0xB6F26F5F, level = 58 },                        # Tri-Pegasus
-]
+id = "ann_taisie"  # Ann Taisie
 VRFW.MoveGrades = [
   { Move = 0x568262FA, Grade = 1 },                         # Dark Tornado
 ]
 
+[edit.moves]
+whs00430 = 27  # Dark Tornado
+whs00270 = 32  # Utter Gutsiness Bat
+whd00470 = 47  # Sleeping Dust
+whs00680 = 58  # Tri-Pegasus
+
 [[edit.cards]]
-id = 0x753B8AC0  # FW/DF · forest
+id = "c02026020"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Impulso verde[C]\\nPor cada colega de Floresta em 
 description.ja = "[CPASSIVE01]緑の勢い[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]绿色冲劲[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]綠色衝勁[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026020"
+head = "_face/02_IE2/c02026020/c02026020.g4tx"
+hair = "#ECB125"
+face = "#FFE1B1"
+iris = "#4C848C"
+skin = "#FFDEAD"

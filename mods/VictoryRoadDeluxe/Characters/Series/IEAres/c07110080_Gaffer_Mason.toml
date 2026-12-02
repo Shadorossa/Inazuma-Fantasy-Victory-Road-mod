@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110080"  # Gaffer Mason
+id = "gaffer_mason"  # Gaffer Mason
 birthday = { month = 11, day = 4 }
-moves = [
-  { move = 0x74CC079C, level = 13 },                        # Big Fan
-  { move = 0xB7F1AED6, level = 20 },                        # Double Cyclone
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x316A7390, level = 38 },                        # Land Dragon
-]
+
+[edit.moves]
+who00450 = 13  # Big Fan
+whd00390 = 20  # Double Cyclone
+whd00670 = 30  # Stone Prison
+whs00670 = 38  # Land Dragon
 
 [[edit.cards]]
-id = 0x747BBB44  # MF/DF · fire
+id = "c07110080"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Grande ventoinha[C]\\nVelocidade de movimento [CPA
 description.ja = "[CPASSIVE01]大扇風機[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]巨型风扇[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]巨型風扇[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110080"
+head = "_face/07_ARES/c07110080/c07110080.g4tx"
+hair = "#30303C"
+face = "#DDA159"
+iris = "#000000"
+skin = "#DDA159"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11210330"  # Nikolaos Menandros
-moves = [
-  { move = 0x6BA49049, level = 13 },                        # Mystic Mist
-  { move = 0x19BA3BFC, level = 20 },                        # Dance on Air
-  { move = 0x00AF8010, level = 30 },                        # Splitting Hares
-  { move = 0x24E5068E, level = 30 },                        # Fractal Repeller
-]
+
+[edit.moves]
+whd00900 = 13  # Mystic Mist
+who00810 = 20  # Dance on Air
+whs02190 = 30  # Splitting Hares
+whd00970 = 30  # Fractal Repeller
 
 [[edit.cards]]
-id = 0xBC279BDC  # MF/DF · mountain
+id = "c11210330"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 238, technique = 254, pressure = 194, physical = 220, intelligence = 227, agility = 186, freedom = 255 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Alegria transbordante[C]\\nQuando a sua equipa mar
 description.ja = "[CPASSIVE01]あふれる喜び[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]满溢的喜悦[C]\\n己方进球时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]滿溢的喜悅[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11210330"
+head = "_face/11_VICTORY/c11210330/c11210330.g4tx"
+hair = "#B57279"
+face = "#FFDECD"
+iris = "#FF6FF3"
+skin = "#FFDECD"

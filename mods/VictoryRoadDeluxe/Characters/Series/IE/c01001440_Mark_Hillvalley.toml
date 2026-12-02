@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001440"  # Mark Hillvalley
-moves = [
-  { move = 0x5405771D, level = 1 },                         # Supreme Spin
-  { move = 0xAD6E4BF9, level = 1 },                         # Harvest
-  { move = 0x00196EC2, level = 10 },                        # Earthquake
-  { move = 0x58E8FC83, level = 39 },                        # Rolling Hell
-]
+id = "mark_hillvalley"  # Mark Hillvalley
+
+[edit.moves]
+whd00320 = 1  # Supreme Spin
+whd00180 = 1  # Harvest
+whd00040 = 10  # Earthquake
+who00060 = 39  # Rolling Hell
 
 [[edit.cards]]
-id = 0xF297F4DE  # DF/GK · mountain
+id = "c01001440"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Cerca do vale[C]\\nPor cada colega com [CR]Muro In
 description.ja = "[CPASSIVE01]谷の柵[C]\\nピッチ上の[CR]無限の壁[C]を持つの味方1人につき：\\n[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+5％[C]（最大2人）"
 description.zh_hans = "[CPASSIVE01]山谷围栏[C]\\n场上每有1名持有[CR]无限之壁[C]的队友：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+5%[C]\\n（最多2名）"
 description.zh_hant = "[CPASSIVE01]山谷圍欄[C]\\n場上每有1名持有[CR]無限之壁[C]的隊友：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+5%[C]\\n（最多2名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001440"
+head = "_face/01_IE1/c01001440/c01001440.g4tx"
+hair = "#6A2C1D"
+face = "#AF6F36"
+iris = ""
+skin = "#AF6F36"

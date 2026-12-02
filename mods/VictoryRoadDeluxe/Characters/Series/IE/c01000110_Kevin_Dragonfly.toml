@@ -1,15 +1,9 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c01000110"  # Kevin Dragonfly
 birthday = { month = 5, day = 24 }
-moves = [
-  { move = 0x2CFC3E63, level = 1 },                         # Dragon Crash
-  { move = 0xE937AD43, level = 1 },                         # Dragon Slayer
-  { move = 0x5F989B9E, level = 18 },                        # Wyvern Crash
-  { move = 0x10D90D59, level = 32 },                        # Wyvern Blizzard
-]
 VRFW.MoveGrades = [
   { Move = 0x2CFC3E63, Grade = 1 },                         # Dragon Crash
   { Move = 0x5F989B9E, Grade = 1 },                         # Wyvern Crash
@@ -20,12 +14,18 @@ celebrations = ["VictoryRoadDeluxe.cross_someoka"]
 celebration_auto = "VictoryRoadDeluxe.cross_someoka"
 cells = { rogue_rarity = 3 }
 
+[edit.moves]
+whs00060 = 1  # Dragon Crash
+whs01030 = 1  # Dragon Slayer
+whs00830 = 18  # Wyvern Crash
+whs00840 = 32  # Wyvern Blizzard
+
 [[edit.cards]]
-id = 0x3197A515  # FW/MF · forest
+id = "c01000110"  # FW/MF · forest
 stats = { kick = 317, control = 266, technique = 186, pressure = 159, physical = 261, intelligence = 186, agility = 184, freedom = 284 }
 
 [[edit.cards]]
-id = 0x4325EC2D  # FW/MF · forest
+id = "c01000110_2"  # FW/MF · forest
 stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, freedom = 284 }
 
 [[edit.embed]]
@@ -88,3 +88,15 @@ description.pt = "[CPASSIVE01]Dragão e tornado[C]\\nPoder de [CR]Furacão Drag�
 description.ja = "[CPASSIVE01]龍と竜巻[C]\\nチーム全員の[CR]ドラゴントルネード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]龙与龙卷风[C]\\n全队[CR]猛龙龙卷风[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]龍與龍捲風[C]\\n全隊[CR]龍型龍捲風[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000110"
+head = "_face/01_IE1/c01000110/c01000110.g4tx"
+hair = "#C1706C"
+face = "#C9966B"
+iris = "#0F0901"
+skin = "#C9966B"

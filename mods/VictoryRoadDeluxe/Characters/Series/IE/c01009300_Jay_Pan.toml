@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009300"  # Jay Pan
-moves = [
-  { move = 0xA7157B91, level = 15 },                        # Power Shield
-  { move = 0x5B3151F0, level = 30 },                        # Nitro Slap
-  { move = 0xDBA0E5E3, level = 44 },                        # Gigant Wall
-  { move = 0xBA833662, level = 45 },                        # Million Hands
-]
+id = "jay_pan"  # Jay Pan
+
+[edit.moves]
+whk00020 = 15  # Power Shield
+whk00580 = 30  # Nitro Slap
+whk00170 = 44  # Gigant Wall
+whk00630 = 45  # Million Hands
 
 [[edit.cards]]
-id = 0x56000FB0  # GK/DF · mountain
+id = "c01009300"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira desperta da montanha[C]\\nPor cada cole
 description.ja = "[CPASSIVE01]山の目覚めた塹壕[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]山之清醒战壕[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山之清醒戰壕[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009300"
+head = "_face/01_IE1/c01009300/c01009300.g4tx"
+hair = "#5F5D2D"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

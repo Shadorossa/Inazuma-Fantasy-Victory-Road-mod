@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029140"  # Tim Platton
-moves = [
-  { move = 0x3EC287DE, level = 19 },                        # Bubble Gum
-  { move = 0xB3BD79DA, level = 28 },                        # Patriot Shot
-  { move = 0x4D1E465C, level = 36 },                        # Fake Bomber
-  { move = 0x38094535, level = 42 },                        # Sub-Terfuge
-]
+id = "tim_platton"  # Tim Platton
+
+[edit.moves]
+who00320 = 19  # Bubble Gum
+whs00180 = 28  # Patriot Shot
+whd00330 = 36  # Fake Bomber
+who00620 = 42  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0x7AC05727  # MF/DF · mountain
+id = "c02029140"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso da encosta[C]\\nQuando um colega da sua p
 description.ja = "[CPASSIVE01]山腹の拍子[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山坡节拍[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山坡節拍[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029140"
+head = "_face/02_IE2/c02029140/c02029140.g4tx"
+hair = "#D8D2CC"
+face = ""
+iris = ""
+skin = "#F8C89A"

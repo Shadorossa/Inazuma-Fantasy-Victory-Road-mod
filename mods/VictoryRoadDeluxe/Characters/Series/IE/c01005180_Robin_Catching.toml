@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005180"  # Robin Catching
-moves = [
-  { move = 0xBE0E4AD0, level = 7 },                         # Fireball Knuckle
-  { move = 0x94E17324, level = 10 },                        # Tornado Catch
-  { move = 0xE9968761, level = 24 },                        # Rocket Kobushi
-  { move = 0x8FBCFC3C, level = 26 },                        # Blazing Knuckle
-]
+id = "robin_catching"  # Robin Catching
+
+[edit.moves]
+whk00030 = 7  # Fireball Knuckle
+whk00100 = 10  # Tornado Catch
+whk00150 = 24  # Rocket Kobushi
+whk00210 = 26  # Blazing Knuckle
 
 [[edit.cards]]
-id = 0xD78BEE6E  # GK/DF · fire
+id = "c01005180"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fôlego incansável[C]\\nRecuperação de fôlego 
 description.ja = "[CPASSIVE01]不屈の息[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]不倦气息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]不倦氣息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005180"
+head = "_face/01_IE1/c01005180/c01005180.g4tx"
+hair = "#6C9398"
+face = "#E7B06F"
+iris = "#836B74"
+skin = "#E7B06F"

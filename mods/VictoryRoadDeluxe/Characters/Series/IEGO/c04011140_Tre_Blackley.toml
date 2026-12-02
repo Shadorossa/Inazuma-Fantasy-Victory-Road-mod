@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011140"  # Tre Blackley
-moves = [
-  { move = 0x5739C70C, level = 18 },                        # Guided Collide
-  { move = 0x20D01E43, level = 26 },                        # Hey Presto
-  { move = 0xE196F1D1, level = 33 },                        # Burning Bomb
-  { move = 0x39CB2F02, level = 35 },                        # Dragster
-]
+id = "tre_blackley"  # Tre Blackley
+
+[edit.moves]
+who00960 = 18  # Guided Collide
+who00730 = 26  # Hey Presto
+who01160 = 33  # Burning Bomb
+who00720 = 35  # Dragster
 
 [[edit.cards]]
-id = 0x9B043022  # MF/DF · fire
+id = "c04011140"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Herança do Fogo[C]\\nPoder de [CR]A Flama[C] [CPA
 description.ja = "[CPASSIVE01]炎の遺産[C]\\nチーム全員の[CR]ラ・フラム[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火之传承[C]\\n全队[CR]圣女烈火[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火之傳承[C]\\n全隊[CR]聖女烈火[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011140"
+head = "_face/04_GO1/c04011140/c04011140.g4tx"
+hair = "#3E3B3E"
+face = "#F0CFB0"
+iris = ""
+skin = "#F0CFB0"

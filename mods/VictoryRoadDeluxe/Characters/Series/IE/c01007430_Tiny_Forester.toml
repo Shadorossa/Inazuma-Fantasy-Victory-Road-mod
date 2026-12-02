@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007430"  # Tiny Forester
-moves = [
-  { move = 0x7D6E9A87, level = 25 },                        # The Wall
-  { move = 0x3069B219, level = 31 },                        # Super Sumo Stomp
-  { move = 0x1E0BF75F, level = 55 },                        # Mega Wall
-  { move = 0xB37CD264, level = 60 },                        # Am-Bush
-]
+id = "tiny_forester"  # Tiny Forester
+
+[edit.moves]
+whd00010 = 25  # The Wall
+whd00360 = 31  # Super Sumo Stomp
+whd00450 = 55  # Mega Wall
+whd00590 = 60  # Am-Bush
 
 [[edit.cards]]
-id = 0x98BD3DC5  # DF/MF · mountain
+id = "c01007430"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Pisada dura[C]\\nPor cada colega da sua saga em ca
 description.ja = "[CPASSIVE01]硬い踏み込み[C]\\nピッチ上の同じシリーズの味方1人につき：\\nフィジカル[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚硬踏步[C]\\n场上每有1名同系列的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅硬踏步[C]\\n場上每有1名同系列的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007430"
+head = "_face/01_IE1/c01007430/c01007430.g4tx"
+hair = "#385E49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

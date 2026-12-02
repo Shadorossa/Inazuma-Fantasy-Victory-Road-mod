@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024130"  # Bevan Breakfast
-moves = [
-  { move = 0xDEB28A7B, level = 1 },                         # Monkey Turn
-  { move = 0x695A4A6F, level = 1 },                         # Magic
-  { move = 0x2EBA803A, level = 37 },                        # Dirt Ball
-  { move = 0x637C031A, level = 64 },                        # No Escape
-]
+id = "bevan_breakfast"  # Bevan Breakfast
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+who00240 = 1  # Magic
+whs00360 = 37  # Dirt Ball
+whd00400 = 64  # No Escape
 
 [[edit.cards]]
-id = 0xC7EB193D  # DF/MF · forest
+id = "c02024130"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 158, control = 208, technique = 224, pressure = 231, physical = 234, intelligence = 302, agility = 211, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pequeno-almoço armadilha[C]\\nAo ganhar com uma s
 description.ja = "[CPASSIVE01]罠の朝食[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：相手チームのテンション[CPASSIVE01]-2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]陷阱早餐[C]\\n[CPASSIVE01]盘带[C]技成功时：对方的气势[CPASSIVE01]-2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]陷阱早餐[C]\\n[CPASSIVE01]盤帶[C]技成功時：對方的氣勢[CPASSIVE01]-2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024130"
+head = "_face/02_IE2/c02024130/c02024130.g4tx"
+hair = "#615940"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

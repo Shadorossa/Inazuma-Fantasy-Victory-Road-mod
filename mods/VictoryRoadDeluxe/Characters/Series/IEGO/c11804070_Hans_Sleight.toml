@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11804070"  # Hans Sleight
-moves = [
-  { move = 0xBBA44137, level = 13 },                        # Great Wall
-  { move = 0x232D05EC, level = 18 },                        # Tiger Drive
-  { move = 0x737DCB3F, level = 30 },                        # Pancake Defence
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "hans_sleight"  # Hans Sleight
+
+[edit.moves]
+whd00890 = 13  # Great Wall
+whs00960 = 18  # Tiger Drive
+whd00810 = 30  # Pancake Defence
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xC9947D00  # DF/GK · mountain
+id = "c11804070"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 184, technique = 174, pressure = 228, physical = 266, intelligence = 238, agility = 186, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11804070"
+head = "_face/11_VICTORY/c11804070/c11804070.g4tx"
+hair = "#292824"
+face = "#F4E3C7"
+iris = "#DF9A70"
+skin = "#F4E3C7"

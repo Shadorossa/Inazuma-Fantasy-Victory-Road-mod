@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040080"  # Jazzar Belikov
-moves = [
-  { move = 0x56FBAD3B, level = 13 },                        # Seal Matrix
-  { move = 0x7CACF0B0, level = 20 },                        # Horn Train
-  { move = 0x17110E3B, level = 30 },                        # Jumbo Sandwich
-  { move = 0x637C031A, level = 38 },                        # No Escape
-]
+id = "jazzar_belikov"  # Jazzar Belikov
+
+[edit.moves]
+who00860 = 13  # Seal Matrix
+whd00110 = 20  # Horn Train
+whd00850 = 30  # Jumbo Sandwich
+whd00400 = 38  # No Escape
 
 [[edit.cards]]
-id = 0x818F9778  # MF/DF · mountain
+id = "c08040080"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Jazz sem saída[C]\\nPor cada colega «Bailarino»
 description.ja = "[CPASSIVE01]逃げ場なきジャズ[C]\\nピッチ上の「ダンサー」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]无路可逃的爵士[C]\\n场上每有1名「舞者」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]無路可逃的爵士[C]\\n場上每有1名「舞者」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040080"
+head = "_face/08_ORION/c08040080/c08040080.g4tx"
+hair = "#544FA1"
+face = "#E4A77B"
+iris = "#DEEF00"
+skin = "#E4A77B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011580"  # Mollie Cular
-moves = [
-  { move = 0x928B9BED, level = 15 },                        # Optimal Trajectory
-  { move = 0x86F5F6E8, level = 19 },                        # Cupid's Arrow
-  { move = 0xEFFC6FA8, level = 34 },                        # Warhead
-  { move = 0xDBFD9CFE, level = 55 },                        # Big Ball Trick
-]
+id = "mollie_cular"  # Mollie Cular
+
+[edit.moves]
+whs01560 = 15  # Optimal Trajectory
+whs02060 = 19  # Cupid's Arrow
+whs01530 = 34  # Warhead
+who00690 = 55  # Big Ball Trick
 
 [[edit.cards]]
-id = 0x30B8D7F2  # FW/MF · forest
+id = "c04011580"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apoio constante[C]\\nCusto de tensão [CPASSIVE01]
 description.ja = "[CPASSIVE01]変わらぬ支え[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]持续支援[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]持續支援[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011580"
+head = "_face/04_GO1/c04011580/c04011580.g4tx"
+hair = "#6C3850"
+face = "#FFE1B1"
+iris = "#9A8A67"
+skin = "#FFE1B1"

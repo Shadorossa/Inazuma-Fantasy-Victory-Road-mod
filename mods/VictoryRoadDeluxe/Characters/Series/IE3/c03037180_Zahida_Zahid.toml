@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03037180"  # Zahida Zahid
-moves = [
-  { move = 0x5B6C28ED, level = 25 },                        # Invisible Fake
-  { move = 0x73C5AF40, level = 36 },                        # Dash Accelerator
-  { move = 0x087999EE, level = 41 },                        # Heel Drop
-  { move = 0x1B854A64, level = 45 },                        # Cosmic Blast
-]
+id = "zahida_zahid"  # Zahida Zahid
+
+[edit.moves]
+who00260 = 25  # Invisible Fake
+who00050 = 36  # Dash Accelerator
+who00500 = 41  # Heel Drop
+whs00740 = 45  # Cosmic Blast
 
 [[edit.cards]]
-id = 0xADBD4D1C  # FW/MF · fire
+id = "c03037180"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 246, technique = 219, pressure = 188, physical = 170, intelligence = 193, agility = 193, freedom = 309 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Estocada da brasa[C]\\nNo último terço de cada p
 description.ja = "[CPASSIVE01]熾火の突き[C]\\n各ハーフの最後の3分の1：\\n火属性の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之突刺[C]\\n每个半场的最后三分之一：\\n所有火属性的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之突刺[C]\\n每個半場的最後三分之一：\\n所有火屬性的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037180"
+head = "_face/03_IE3/c03037180/c03037180.g4tx"
+hair = "#3F4256"
+face = "#D6A05A"
+iris = "#71080D"
+skin = "#D6A05A"

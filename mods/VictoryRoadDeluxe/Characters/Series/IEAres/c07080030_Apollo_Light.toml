@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07080030"  # Apollo Light
 birthday = { month = 8, day = 14 }
-moves = [
-  { move = 0xB4757AB8, level = 13 },                        # Divine Stamp
-  { move = 0x78E027BC, level = 20 },                        # Shine Drive
-  { move = 0x3F00EDE9, level = 38 },                        # Dash Storm
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+
+[edit.moves]
+whd00190 = 13  # Divine Stamp
+whs00300 = 20  # Shine Drive
+who00220 = 38  # Dash Storm
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0x51C3D35B  # DF/MF · forest
+id = "c07080030"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Carro do jovem sol[C]\\nPoder das supertécnicas [
 description.ja = "[CPASSIVE01]若き太陽の戦車[C]\\nチーム全員の[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]少年太阳战车[C]\\n全队[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]少年太陽戰車[C]\\n全隊[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07080030"
+head = "_face/07_ARES/c07080030/c07080030.g4tx"
+hair = "#747239"
+face = "#F6C9A0"
+iris = "#535027"
+skin = "#F6C9A0"

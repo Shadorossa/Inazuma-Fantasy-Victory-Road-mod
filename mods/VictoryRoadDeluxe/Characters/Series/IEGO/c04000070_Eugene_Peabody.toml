@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000070"  # Eugene Peabody
-moves = [
-  { move = 0x39CB2F02, level = 1 },                         # Dragster
-  { move = 0x2354CA2D, level = 25 },                        # Wind God's Dance
-  { move = 0xC66BD10D, level = 29 },                        # Zigzag Spark
-  { move = 0x04941270, level = 41 },                        # Vac Attack
-]
+id = "eugene_peabody"  # Eugene Peabody
+
+[edit.moves]
+who00720 = 1  # Dragster
+who00530 = 25  # Wind God's Dance
+who00080 = 29  # Zigzag Spark
+whd00640 = 41  # Vac Attack
 
 [[edit.cards]]
-id = 0x34374703  # MF/DF · wind
+id = "c04000070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Vento de Raimon[C]\\nVelocidade de movimento [CPAS
 description.ja = "[CPASSIVE01]雷門の風[C]\\n[CPASSIVE01]雷門中[C]の味方全員の移動速度[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]雷门之风[C]\\n所有[CPASSIVE01]雷门中学[C]的队友的移动速度[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]雷門之風[C]\\n所有[CPASSIVE01]雷門中學[C]的隊友的移動速度[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000070"
+head = "_face/04_GO1/c04000070/c04000070.g4tx"
+hair = "#934541"
+face = "#F1B67A"
+iris = "#C38B6A"
+skin = "#F1B67A"

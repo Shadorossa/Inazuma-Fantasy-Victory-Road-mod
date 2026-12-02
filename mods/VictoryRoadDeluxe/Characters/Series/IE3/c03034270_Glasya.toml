@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034270"  # Glasya
-moves = [
-  { move = 0x7748D3F2, level = 1 },                         # Devil Ball
-  { move = 0x34E4CEAB, level = 41 },                        # Barbarian Shield
-  { move = 0xBDAE2862, level = 51 },                        # Hellfire
-  { move = 0x1162A8AF, level = 72 },                        # Bewilder Blast
-]
+id = "glasya"  # Glasya
+
+[edit.moves]
+who00650 = 1  # Devil Ball
+whd00560 = 41  # Barbarian Shield
+whs00980 = 51  # Hellfire
+who00510 = 72  # Bewilder Blast
 
 [[edit.cards]]
-id = 0x3AD64064  # MF/DF · mountain
+id = "c03034270"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 328, control = 215, technique = 200, pressure = 151, physical = 201, intelligence = 167, agility = 197, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Chamas de Glasya[C]\\nPoder de [CR]Fogo Infernal[C
 description.ja = "[CPASSIVE01]グラシャの炎[C]\\n[CR]ヘルファイア[C]の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]格拉夏之焰[C]\\n[CR]地狱业火[C]的威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]格拉夏之焰[C]\\n[CR]地獄業火[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034270"
+head = "_face/03_IE3/c03034270/c03034270.g4tx"
+hair = "#C1706C"
+face = "#F7E5CA"
+iris = "#000000"
+skin = "#F7E5CA"

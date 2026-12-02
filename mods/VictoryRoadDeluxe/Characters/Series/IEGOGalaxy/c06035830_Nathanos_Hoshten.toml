@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035830"  # Nathanos Hoshten
-moves = [
-  { move = 0xF14FDC17, level = 1 },                         # Shot Pocket
-  { move = 0xCD6AEF2D, level = 30 },                        # All-Star
-  { move = 0xF309624E, level = 38 },                        # Dual Smash
-  { move = 0x1FA91CF4, level = 41 },                        # Negative Feedback
-]
+id = "nathanos_hoshten"  # Nathanos Hoshten
+
+[edit.moves]
+whk00040 = 1  # Shot Pocket
+whk00860 = 30  # All-Star
+whk00340 = 38  # Dual Smash
+whk01020 = 41  # Negative Feedback
 
 [[edit.cards]]
-id = 0xB9A94874  # GK/MF · forest
+id = "c06035830"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 185, technique = 209, pressure = 149, physical = 182, intelligence = 135, agility = 267, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Punhos de aço[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]鋼の拳[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]钢铁双拳[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鋼鐵雙拳[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035830"
+head = "_face/06_GO3/c06035830/c06035830.g4tx"
+hair = "#B44E49"
+face = "#F7E2F5"
+iris = "#000000"
+skin = "#F7E2F5"

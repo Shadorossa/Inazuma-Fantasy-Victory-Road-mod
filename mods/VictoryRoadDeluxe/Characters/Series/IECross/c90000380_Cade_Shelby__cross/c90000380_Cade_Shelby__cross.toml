@@ -1,42 +1,50 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "cade_shelby_cross"  # Cade Shelby (Cross)
-base = "c11010070"
+template = "c11010070"
 order = 82
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0xF31DD4DF  # crc32("c90000380")
-name = "c90000380"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010070 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010070 (the team of origin)
 
 [add.new_model]
-id = 0xD741ABED  # crc32("c90000380_model")
-from = 0xA71629B9  # model of c11010070
+from = "c11010070"  # model of c11010070
 order = 90
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000380/c90000380.g4md"
 
 [[add.cards]]
-id = 0xC2CDACD3  # crc32("c90000380_card")
-from = 0x97C5418A  # Cade Shelby's first card (c11010070)
+from = "c11010070"  # Cade Shelby's first card (c11010070)
 order = 87
 element = "wind"
 position = "df"
 sub_position = "mf"
 growth_pattern = 0
-# the moves of his first card as Characters/Series/IEVictoryRoad/ sets them: the template's own list holds an aura in
-# slot 3 that the aura slot (AuraSlots) cannot take
-moves = [
-    { move = 0x400EB337, level = 13 },  # Twirling Turtle
-    { move = 0x91CC087E, level = 30 },  # Kraken Seaquake
-    { move = 0x7C1494CF, level = 30 },  # Tornado Tunnel
-    { move = 0x3F00EDE9, level = 38 },  # Dash Storm
-  ]
+
+[add.cards.moves]
+whd10010 = 13  # Twirling Turtle
+whd10080 = 30  # Kraken Seaquake
+who00950 = 30  # Tornado Tunnel
+who00220 = 38  # Dash Storm
 
 [add.recruit]
 beside = "c11010070"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000380"  # cade_shelby_cross
+id = "0xF31DD4DF"
+head = "_face/90_CROSS/c90000380/c90000380.g4tx"
+hair = "#EADF75"
+face = "#F3C5A7"
+iris = "#163D3D"
+skin = "#F3C5A7"
+zones = { face = "c90000380_face.png", hair = "c90000380_hair.png" }

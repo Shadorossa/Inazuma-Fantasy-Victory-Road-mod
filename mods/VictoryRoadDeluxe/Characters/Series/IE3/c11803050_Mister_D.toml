@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11803050"  # Mister D
-moves = [
-  { move = 0x7DAF3139, level = 1 },                         # Emperor Penguin No. 2
-  { move = 0x6ADE9E01, level = 1 },                         # Illusory Ball
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xBF6D0AC5, level = 26 },                        # Emperor Penguin No. 3
-]
+id = "mister_d"  # Mister D
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+who00040 = 1  # Illusory Ball
+whd00020 = 1  # Killer Slide
+whs01050 = 26  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x6675273B  # MF/DF · wind
+id = "c11803050"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 248, technique = 238, pressure = 190, physical = 173, intelligence = 220, agility = 192, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Drible de mina[C]\\nPoder de [CPASSIVE01]drible[C]
 description.ja = "[CPASSIVE01]鉱山のドリブル[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]矿山盘带[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]礦山盤帶[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803050"
+head = "_face/11_VICTORY/c11803050/c11803050.g4tx"
+hair = "#E7D46C"
+face = "#CD9759"
+iris = ""
+skin = "#CD9759"

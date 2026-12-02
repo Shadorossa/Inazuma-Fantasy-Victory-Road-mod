@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190110"  # Fergat Silverpine
-moves = [
-  { move = 0xDCF43422, level = 13 },                        # Aurora Dribble
-  { move = 0x768AB9C5, level = 20 },                        # Frosticle
-  { move = 0x4FE09C7A, level = 30 },                        # Acrobatic Keep
-  { move = 0x12E67CC1, level = 30 },                        # Future Eye
-]
+id = "fergat_silverpine"  # Fergat Silverpine
+
+[edit.moves]
+who00290 = 13  # Aurora Dribble
+who00750 = 20  # Frosticle
+who00870 = 30  # Acrobatic Keep
+who00710 = 30  # Future Eye
 
 [[edit.cards]]
-id = 0x3B71145F  # MF/GK · forest
+id = "c11190110"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Visão Gelada do Meio-Campo[C]\\nControlo [CPASSIV
 description.ja = "[CPASSIVE01]中盤を見通す氷の視線[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]中场的冰冷视野[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]中場的冰冷視野[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190110"
+head = "_face/11_VICTORY/c11190110/c11190110.g4tx"
+hair = "#E4E2D3"
+face = "#D3A898"
+iris = "#8C7D71"
+skin = "#D3A898"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004360"  # Bert Trapper
-moves = [
-  { move = 0x2E7B2B84, level = 6 },                         # Thief's Eye
-  { move = 0xA23AEC88, level = 8 },                         # Copy Cut
-  { move = 0x650FA58E, level = 13 },                        # Spin Out
-  { move = 0x7DD6FEF8, level = 50 },                        # Athena's Anthem
-]
+id = "bert_trapper"  # Bert Trapper
+
+[edit.moves]
+whd00770 = 6  # Thief's Eye
+whd01250 = 8  # Copy Cut
+who00940 = 13  # Spin Out
+who00850 = 50  # Athena's Anthem
 
 [[edit.cards]]
-id = 0xA0085F4C  # DF/MF · wind
+id = "c04004360"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ladrão do recreio[C]\\nAo ganhar um duelo: tensã
 description.ja = "[CPASSIVE01]休み時間の泥棒[C]\\nデュエル勝利時：相手チームのテンション[CPASSIVE01]-2[C]"
 description.zh_hans = "[CPASSIVE01]课间小偷[C]\\n赢得对决时：对方的气势[CPASSIVE01]-2[C]"
 description.zh_hant = "[CPASSIVE01]課間小偷[C]\\n贏得對決時：對方的氣勢[CPASSIVE01]-2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004360"
+head = "_face/04_GO1/c04004360/c04004360.g4tx"
+hair = "#4A9499"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

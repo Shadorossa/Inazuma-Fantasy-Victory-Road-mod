@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009250"  # Paul Chucker
-moves = [
-  { move = 0xD824318D, level = 11 },                        # Swan Dive
-  { move = 0xE854ED56, level = 11 },                        # Warp Space
-  { move = 0x47657634, level = 28 },                        # Flame Breath
-  { move = 0x8B31808E, level = 39 },                        # Wormhole
-]
+id = "paul_chucker"  # Paul Chucker
+
+[edit.moves]
+whk00370 = 11  # Swan Dive
+whk00050 = 11  # Warp Space
+whk00290 = 28  # Flame Breath
+whk00410 = 39  # Wormhole
 
 [[edit.cards]]
-id = 0x2AB591C2  # GK/MF · forest
+id = "c01009250"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escudo sereno da floresta[C]\\nQuando um colega ga
 description.ja = "[CPASSIVE01]森の穏やかな盾[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]森之平静盾牌[C]\\n队友赢得对决时：获得的气势[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]森之平靜盾牌[C]\\n隊友贏得對決時：獲得的氣勢[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009250"
+head = "_face/01_IE1/c01009250/c01009250.g4tx"
+hair = "#645631"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E6B06F"

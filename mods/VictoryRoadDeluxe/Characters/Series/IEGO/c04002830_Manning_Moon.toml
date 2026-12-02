@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002830"  # Manning Moon
-moves = [
-  { move = 0x25276CB9, level = 4 },                         # Solar Surprise
-  { move = 0x5643C944, level = 39 },                        # Killer Slide
-  { move = 0x039DBAAC, level = 43 },                        # Land of Ice
-  { move = 0xD1E62D0A, level = 51 },                        # Mushroom Hop
-]
+id = "manning_moon"  # Manning Moon
+
+[edit.moves]
+whd00870 = 4  # Solar Surprise
+whd00020 = 39  # Killer Slide
+whd00240 = 43  # Land of Ice
+who01240 = 51  # Mushroom Hop
 
 [[edit.cards]]
-id = 0xF4411B34  # DF/MF · forest
+id = "c04002830"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Lua minguante[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]下弦の月[C]\\n各ハーフの最後の3分の1：\\n相手チーム全員のキック[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]下弦月[C]\\n每个半场的最后三分之一：对方全队踢力[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]下弦月[C]\\n每個半場的最後三分之一：對方全隊踢力[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002830"
+head = "_face/04_GO1/c04002830/c04002830.g4tx"
+hair = "#F2B77C"
+face = "#F2B77C"
+iris = "#000000"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120100"  # Brandy Ryehart
-moves = [
-  { move = 0x2EBA803A, level = 13 },                        # Dirt Ball
-  { move = 0xAC6D8A70, level = 20 },                        # Rainbow Arc
-  { move = 0x3663DB4C, level = 30 },                        # Utter Gutsiness Bat
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "brandy_ryehart"  # Brandy Ryehart
+
+[edit.moves]
+whs00360 = 13  # Dirt Ball
+whs00490 = 20  # Rainbow Arc
+whs00270 = 30  # Utter Gutsiness Bat
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x55BA140F  # FW/MF · mountain
+id = "c11120100"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Fornada de coragem[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]勇気の焼きたて[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]勇气出炉[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]勇氣出爐[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120100"
+head = "_face/11_VICTORY/c11120100/c11120100.g4tx"
+hair = "#3B333B"
+face = "#FECBB8"
+iris = "#B1896E"
+skin = "#FDCBB8"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010150"  # Soren Uphigh
-moves = [
-  { move = 0x39CB2F02, level = 21 },                        # Dragster
-  { move = 0xEFFC6FA8, level = 39 },                        # Warhead
-  { move = 0x035C1112, level = 39 },                        # Gungnir
-  { move = 0x4E22F64D, level = 42 },                        # Transporter Device
-]
+id = "soren_uphigh"  # Soren Uphigh
+
+[edit.moves]
+who00720 = 21  # Dragster
+whs01530 = 39  # Warhead
+whs00650 = 39  # Gungnir
+who00970 = 42  # Transporter Device
 
 [[edit.cards]]
-id = 0x3AA36606  # MF/FW · fire
+id = "c04010150"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 97, control = 319, technique = 228, pressure = 277, physical = 122, intelligence = 329, agility = 134, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010150"
+head = "_face/04_GO1/c04010150/c04010150.g4tx"
+hair = "#C9956B"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

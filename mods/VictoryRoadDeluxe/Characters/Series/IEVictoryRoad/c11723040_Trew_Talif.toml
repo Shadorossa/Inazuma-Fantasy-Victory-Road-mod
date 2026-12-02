@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11723040"  # Trew Talif
-moves = [
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x768AB9C5, level = 30 },                        # Frosticle
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "trew_talif"  # Trew Talif
+
+[edit.moves]
+who00380 = 20  # Aikido
+who00750 = 30  # Frosticle
+whd00530 = 38  # Perfect Tower
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0xF4F8F7CF  # MF/DF · wind
+id = "c11723040"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apito e Tudo a Mil[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]ホイッスルで全開[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]哨响即全力[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]哨響即全力[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11723040"
+head = "_face/11_VICTORY/c11723040/c11723040.g4tx"
+hair = "#E0CFD5"
+face = "#C38C77"
+iris = "#92BB7F"
+skin = "#C38C77"

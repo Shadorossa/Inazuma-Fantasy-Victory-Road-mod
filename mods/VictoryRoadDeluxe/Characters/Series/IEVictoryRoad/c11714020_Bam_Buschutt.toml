@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714020"  # Bam Buschutt
-moves = [
-  { move = 0x0CF4E55C, level = 13 },                        # Double Touch
-  { move = 0x4741C0E8, level = 20 },                        # Steeple Shot
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0xB9A6C82E, level = 38 },                        # Triangle ZZ
-]
+id = "bam_buschutt"  # Bam Buschutt
+
+[edit.moves]
+who00300 = 13  # Double Touch
+whs00920 = 20  # Steeple Shot
+who00600 = 30  # Foul Offence 3
+whs01550 = 38  # Triangle ZZ
 
 [[edit.cards]]
-id = 0x78D51220  # FW/MF · fire
+id = "c11714020"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Estocada Traiçoeira[C]\\nAo cometer falta: poder 
 description.ja = "[CPASSIVE01]卑劣な突き[C]\\nファウル時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]背刺突击[C]\\n犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]背刺突擊[C]\\n犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714020"
+head = "_face/11_VICTORY/c11714020/c11714020.g4tx"
+hair = "#372E29"
+face = "#CEA27F"
+iris = "#5C96C3"
+skin = "#CEA27F"

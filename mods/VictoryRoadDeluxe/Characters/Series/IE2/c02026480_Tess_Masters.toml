@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026480"  # Tess Masters
-moves = [
-  { move = 0x5049A011, level = 13 },                        # Spinning Shot
-  { move = 0x6ADE9E01, level = 23 },                        # Illusory Ball
-  { move = 0x4AD6453E, level = 34 },                        # Back Tornado
-  { move = 0x49933AEE, level = 40 },                        # Perfect Tower
-]
+id = "tess_masters"  # Tess Masters
 VRFW.MoveGrades = [
   { Move = 0x5049A011, Grade = 1 },                         # Spinning Shot
 ]
 
+[edit.moves]
+whs00130 = 13  # Spinning Shot
+who00040 = 23  # Illusory Ball
+whs00320 = 34  # Back Tornado
+whd00530 = 40  # Perfect Tower
+
 [[edit.cards]]
-id = 0x88DDCA96  # FW/MF · wind
+id = "c02026480"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Faísca de redemoinho[C]\\nQuando um colega «Ilus
 description.ja = "[CPASSIVE01]渦の火花[C]\\n「トリックスター」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]漩涡火花[C]\\n「幻术师」的队友进球时：踢力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]漩渦火花[C]\\n「幻術師」的隊友進球時：踢力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026480"
+head = "_face/02_IE2/c02026480/c02026480.g4tx"
+hair = "#8E8327"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

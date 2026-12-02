@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11050120"  # Chicory Bellflower
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x4F58F805, level = 20 },                        # Coil Turn
-  { move = 0x259F08C6, level = 30 },                        # Whirlwind Twister
-  { move = 0xAAA6489B, level = 38 },                        # Spiral Shot
-]
+id = "chicory_bellflower"  # Chicory Bellflower
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whd00030 = 20  # Coil Turn
+who00030 = 30  # Whirlwind Twister
+whs00190 = 38  # Spiral Shot
 
 [[edit.cards]]
-id = 0x1EF07938  # MF/DF · forest
+id = "c11050120"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 243, technique = 235, pressure = 190, physical = 205, intelligence = 216, agility = 186, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sino do jardim[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]庭の鐘[C]\\nピッチ上の[CPASSIVE01]西ノ宮中[C]の味方1人につき：アジリティ[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]花园之钟[C]\\n场上每有1名[CPASSIVE01]西之宫中学[C]的队友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]花園之鐘[C]\\n場上每有1名[CPASSIVE01]西之宮中學[C]的隊友：敏捷[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11050120"
+head = "_face/11_VICTORY/c11050120/c11050120.g4tx"
+hair = "#AC9BBD"
+face = "#FEC6AD"
+iris = "#534461"
+skin = "#FEC6AD"

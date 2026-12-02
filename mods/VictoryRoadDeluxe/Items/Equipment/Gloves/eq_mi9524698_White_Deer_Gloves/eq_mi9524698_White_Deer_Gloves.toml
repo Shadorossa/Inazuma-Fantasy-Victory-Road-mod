@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # D8797FCE しろしかグローブ, Chrono Stone/Galaxy
+id = "white_deer_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9524698"
+icon_png = "eq_mi9524698_White_Deer_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes Ciervo Blanco"
+name.en = "White Deer gloves"
+name.fr = "Gants cerf blanc"
+name.de = "Paarhufhandschuhe"
+name.it = "Guanti Cervi Bianchi"
+name.pt = "Luvas <MNT:SHIROSHIKA>"
+name.ja = "しろしかグローブ"
+name.zh_hans = "白鹿组手套"
+name.zh_hant = "白鹿組手套"
+description.es = "Los guantes del Ciervo Blanco están\nreforzados y listos para el combate."
+description.en = "The White Deer like their gloves battle\nready, with an armoured wrist-covering."
+description.fr = "Les gants du cerf blanc faisaient à\nl'origine partie d'une armure complète."
+description.de = "Hirsche setzen auf den Handschutz für\nKämpfer: Mit extrastarkem Gelenkschutz!"
+description.it = "Questi guanti con paramano corazzato\nmostrano l'aggressività dei Cervi Bianchi."
+description.pt = "O White Deer gosta das luvas prontas para\na batalha, com uma proteção blindada no pulso."
+description.ja = "白鹿は戦いに備えたグローブを好む。\n手首を覆う装甲つき。"
+description.zh_hans = "白鹿偏爱随时备战的手套，\n带有装甲护腕。"
+description.zh_hant = "白鹿偏愛隨時備戰的手套，\n帶有裝甲護腕。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 1.0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.white_deer_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.white_deer_gloves"
+price = 1
+currency = "tk_bb000001"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08060110"  # Stephen Chang
-moves = [
-  { move = 0xA8E0F6C2, level = 13 },                        # Kung Fu Header
-  { move = 0x574008CD, level = 20 },                        # Kung Fu Fighting
-  { move = 0x3C843987, level = 30 },                        # Flurry Dash
-  { move = 0x2354CA2D, level = 38 },                        # Wind God's Dance
-]
+id = "stephen_chang"  # Stephen Chang
+
+[edit.moves]
+whs00290 = 13  # Kung Fu Header
+whs00530 = 20  # Kung Fu Fighting
+who00020 = 30  # Flurry Dash
+who00530 = 38  # Wind God's Dance
 
 [[edit.cards]]
-id = 0x2B4F1566  # FW/DF · forest
+id = "c08060110"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -81,3 +81,15 @@ description.pt = "[CPASSIVE01]Cabeçada de kung-fu[C]\\nQuando um aliado de [CPA
 description.ja = "[CPASSIVE01]カンフーヘッド[C]\\n[CPASSIVE01]足球雑技団[C]の味方がボール保持中：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]功夫头球[C]\\n[CPASSIVE01]足球杂技团[C]的队友持球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]功夫頭球[C]\\n[CPASSIVE01]足球雜技團[C]的隊友持球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08060110"
+head = "_face/08_ORION/c08060110/c08060110.g4tx"
+hair = "#4C5051"
+face = "#FEE5BD"
+iris = "#687D74"
+skin = "#FEE5BD"

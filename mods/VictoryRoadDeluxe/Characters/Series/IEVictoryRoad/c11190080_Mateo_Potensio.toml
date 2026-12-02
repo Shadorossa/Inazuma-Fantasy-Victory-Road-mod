@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11190080"  # Mateo Potensio
-moves = [
-  { move = 0x00196EC2, level = 13 },                        # Earthquake
-  { move = 0x50880BAF, level = 20 },                        # Frozen Steal
-  { move = 0x637C031A, level = 38 },                        # No Escape
-  { move = 0x72BFA108, level = 38 },                        # Wall of Atlantis
-]
+id = "mateo_potensio"  # Mateo Potensio
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whd00520 = 20  # Frozen Steal
+whd00400 = 38  # No Escape
+whd00910 = 38  # Wall of Atlantis
 
 [[edit.cards]]
-id = 0xEB71C521  # DF/GK · wind
+id = "c11190080"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Crista da Nevasca[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]吹雪の稜線[C]\\nピッチ上の[CPASSIVE01]白恋中[C]の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]暴风雪之脊[C]\\n场上每有1名[CPASSIVE01]白恋[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]暴風雪之脊[C]\\n場上每有1名[CPASSIVE01]白戀[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11190080"
+head = "_face/11_VICTORY/c11190080/c11190080.g4tx"
+hair = "#C8BFB6"
+face = "#FFDCC9"
+iris = "#F8B895"
+skin = "#FFDCC9"

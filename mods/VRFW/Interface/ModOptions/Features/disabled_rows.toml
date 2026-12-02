@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Disabled menu rows (Interface/ModOptions/Scripts/disabled_rows.lua; declarations of the VRFW.Menu.DisabledRow type; docs/framework/disabled-rows.md).
+
+# (menu script) -> array of the menu's declared rows: { key, layer, row, reason, help_layer, material,
+# text_nodes_focused, text_nodes_unfocused }
+[[VRFW.Command]]
+name = "CMND_VRFW_DISABLED_ROWS"
+handler = "VRFW.disabled_row_decls.of_menu"

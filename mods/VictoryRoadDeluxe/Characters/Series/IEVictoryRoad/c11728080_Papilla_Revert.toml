@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11728080"  # Papilla Revert
-moves = [
-  { move = 0x35E70F22, level = 13 },                        # Grenade Shot
-  { move = 0xB60E3C60, level = 20 },                        # Plasma Cut
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "papilla_revert"  # Papilla Revert
+
+[edit.moves]
+whs00070 = 13  # Grenade Shot
+who01000 = 20  # Plasma Cut
+who00600 = 30  # Foul Offence 3
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0x8F4C3FC2  # MF/FW · fire
+id = "c11728080"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Mergulho de fogo[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]炎のダイブ[C]\\n[CPASSIVE01]水泳部[C]の味方のダッシュ時：キック[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]烈火入水[C]\\n[CPASSIVE01]游泳社[C]的队友冲刺时：踢力[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]烈火入水[C]\\n[CPASSIVE01]游泳社[C]的隊友衝刺時：踢力[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11728080"
+head = "_face/11_VICTORY/c11728080/c11728080.g4tx"
+hair = "#C5DADF"
+face = "#F2C5A6"
+iris = "#4E3536"
+skin = "#F2C5A6"

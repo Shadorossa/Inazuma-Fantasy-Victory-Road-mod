@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002880"  # Callis Jove
-moves = [
-  { move = 0x2B8C597E, level = 1 },                         # Fugue Wave
-  { move = 0x20D01E43, level = 22 },                        # Hey Presto
-  { move = 0x530CDFC1, level = 31 },                        # Mystifying Mist
-  { move = 0xF626F557, level = 33 },                        # Electric Impedance
-]
+id = "callis_jove"  # Callis Jove
+
+[edit.moves]
+who00830 = 1  # Fugue Wave
+who00730 = 22  # Hey Presto
+whd00720 = 31  # Mystifying Mist
+whd01130 = 33  # Electric Impedance
 
 [[edit.cards]]
-id = 0x17B5C2FF  # MF/DF · mountain
+id = "c04002880"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 286, control = 213, technique = 251, pressure = 140, physical = 230, intelligence = 146, agility = 153, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Primeiro fôlego[C]\\nNo início de cada parte: te
 description.ja = "[CPASSIVE01]最初の息吹[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]最初的气息[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]最初的氣息[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002880"
+head = "_face/04_GO1/c04002880/c04002880.g4tx"
+hair = "#DFCB5A"
+face = "#E4A363"
+iris = "#000000"
+skin = "#E4A363"

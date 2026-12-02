@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013350"  # Blakey Itchifoot
-moves = [
-  { move = 0x5DA7EA06, level = 15 },                        # Boomerang Bluff
-  { move = 0xCABBA212, level = 19 },                        # Menacing Glare
-  { move = 0x20D01E43, level = 29 },                        # Hey Presto
-  { move = 0xA9E3374B, level = 35 },                        # Cyclone Sprint
-]
+id = "blakey_itchifoot"  # Blakey Itchifoot
+
+[edit.moves]
+who00760 = 15  # Boomerang Bluff
+who01150 = 19  # Menacing Glare
+who00730 = 29  # Hey Presto
+whd00780 = 35  # Cyclone Sprint
 
 [[edit.cards]]
-id = 0x2B921D86  # MF/DF · forest
+id = "c04013350"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Névoa de Floresta[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]林の霧[C]\\n林属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之雾[C]\\n所有林属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之霧[C]\\n所有林屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013350"
+head = "_face/04_GO1/c04013350/c04013350.g4tx"
+hair = "#759C8D"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

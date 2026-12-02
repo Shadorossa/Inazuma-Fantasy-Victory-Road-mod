@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035710"  # Silas Kaye
-moves = [
-  { move = 0x05567847, level = 3 },                         # Runaway Train
-  { move = 0x79E3E635, level = 19 },                        # Racing Flame
-  { move = 0x4CDC2C6B, level = 38 },                        # Shooting Star
-  { move = 0xECB91078, level = 50 },                        # Volcanic Flight
-]
+id = "silas_kaye"  # Silas Kaye
+
+[edit.moves]
+whd00740 = 3  # Runaway Train
+whd00610 = 19  # Racing Flame
+whd00230 = 38  # Shooting Star
+whd01320 = 50  # Volcanic Flight
 
 [[edit.cards]]
-id = 0x80C36DCB  # DF/MF · fire
+id = "c06035710"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Defesa reforçada[C]\\nPor cada colega «Muralha»
 description.ja = "[CPASSIVE01]強化ディフェンス[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]强化防守[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]強化防守[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035710"
+head = "_face/06_GO3/c06035710/c06035710.g4tx"
+hair = "#AA6B59"
+face = "#F4EED4"
+iris = "#000000"
+skin = "#9DA2A7"

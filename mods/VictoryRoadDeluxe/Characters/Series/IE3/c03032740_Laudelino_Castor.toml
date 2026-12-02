@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032740"  # Laudelino Castor
-moves = [
-  { move = 0x025FD09B, level = 8 },                         # Volcano Cut
-  { move = 0x1D8F2331, level = 10 },                        # Yo-Yo Ball
-  { move = 0x750E6DAB, level = 38 },                        # Matador Feint
-  { move = 0x73C5AF40, level = 54 },                        # Dash Accelerator
-]
+id = "laudelino_castor"  # Laudelino Castor
+
+[edit.moves]
+whd00340 = 8  # Volcano Cut
+whd00650 = 10  # Yo-Yo Ball
+who00550 = 38  # Matador Feint
+who00050 = 54  # Dash Accelerator
 
 [[edit.cards]]
-id = 0x325B8E90  # DF/MF · forest
+id = "c03032740"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 149, technique = 117, pressure = 263, physical = 262, intelligence = 224, agility = 242, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Castor construtor[C]\\nPor cada colega «Muralha»
 description.ja = "[CPASSIVE01]建築ビーバー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]建筑河狸[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]建築河狸[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032740"
+head = "_face/03_IE3/c03032740/c03032740.g4tx"
+hair = "#786300"
+face = "#E7B06F"
+iris = "#3DAC00"
+skin = "#E7B06F"

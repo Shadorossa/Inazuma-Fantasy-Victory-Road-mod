@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716090"  # Machaela Thevert
-moves = [
-  { move = 0xDCC9CCA3, level = 13 },                        # Tesla Coil
-  { move = 0x750E6DAB, level = 20 },                        # Matador Feint
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "machaela_thevert"  # Machaela Thevert
+
+[edit.moves]
+whd01000 = 13  # Tesla Coil
+who00550 = 20  # Matador Feint
+who00650 = 38  # Devil Ball
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x31280360  # MF/DF · forest
+id = "c11716090"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Chá com armadilha[C]\\nQuando um aliado de [CPASS
 description.ja = "[CPASSIVE01]罠入りのお茶[C]\\n[CPASSIVE01]茶道部[C]の味方のデュエル勝利時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]暗藏玄机的茶[C]\\n[CPASSIVE01]茶道社[C]的队友赢得对决时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]暗藏玄機的茶[C]\\n[CPASSIVE01]茶道社[C]的隊友贏得對決時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716090"
+head = "_face/11_VICTORY/c11716090/c11716090.g4tx"
+hair = "#6E6754"
+face = "#F2C5A6"
+iris = "#3E5567"
+skin = "#F2C5A6"

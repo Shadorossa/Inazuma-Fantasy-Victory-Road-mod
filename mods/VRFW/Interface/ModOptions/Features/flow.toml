@@ -1,0 +1,59 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Flow toggles (type VRFW.Game.Code, schema 2). Nothing is installed unless a mod declares a toggle away from the game's rule (`apply = "script"`).
+
+# ------------------------------------------------------------------------------------------------ prematch_editor
+
+# Pre-kick-off team editor: opens only when match info flag 0x2000000 is set.
+[[VRFW.Hook]]
+name = "Flow.PrematchEditor"
+game = "Menu.PrematchEditor"
+apply = "script"
+needs = ["Flow.IsNetworkSession", "Flow.MatchInfo"]
+
+[[VRFW.Hook]]
+name = "Flow.ExitCover"
+game = "Render.BrightFadeLayer"
+kind = "function"
+apply = "script"
+
+# The black cover (docs/framework/flow.md §1): while an owner holds it (table VRFW.Flow.ExitCover, key 1 = the match exit
+# of Interface/ModOptions/Scripts/flow.lua, key 2 = the menu scenes of Interface/MenuEngine/Scripts/menu_scene.lua), every fade of any layer of the bright-fade
+# object leaves layer 1 opaque black (start and target colour). Not keyed by the object: a game reset builds a new one
+# (CSceneRoot init 0x143DC80, whose first fade, layer 0 to black, then blackens its layer 1 before its first frame).
+# Released, the answer writes the colours it reads (nothing changes).
+[[VRFW.Hook.answer]]
+phase = "post"
+each = { count = "8", max = 8 }
+value = "if(lookup_or(VRFW.Flow.ExitCover, 0, 1) + lookup_or(VRFW.Flow.ExitCover, 0, 2) > 0, if(i == 3, 1, if(i == 7, 1, 0)), [args[1] + 0x3C + i * 4]:f32)"
+write = "[args[1] + 0x3C + i * 4]:f32"
+
+# bool IsNetworkSession(): a network session (online or local) is up.
+[[VRFW.Function]]
+name = "Flow.IsNetworkSession"
+game = "Net.IsSession"
+returns = "bool"
+
+# Match info: Flags (0x2000000 = editor opens), MatchType, Observer.
+[[VRFW.Struct]]
+name = "Flow.MatchInfo"
+game = "MatchInfo"
+
+# ------------------------------------------------------------------------------------------------ match_exit
+
+[[VRFW.Global]]
+name = "flow_bright_fade"
+game = "Render.BrightFade"
+
+# ------------------------------------------------------------------------------------------------ commands
+
+# (name) -> value in force ("game" when no mod declares it, nil for an unknown toggle).
+[[VRFW.Command]]
+name = "CMND_VRFW_FLOW"
+handler = "Flow.Cmd"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_MATCH_EXIT_COVER"
+handler = "Flow.ExitCover"
+needs = ["flow_bright_fade"]

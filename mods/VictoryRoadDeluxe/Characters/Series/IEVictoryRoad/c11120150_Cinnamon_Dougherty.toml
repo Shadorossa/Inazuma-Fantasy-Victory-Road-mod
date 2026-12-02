@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11120150"  # Cinnamon Dougherty
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0x132416F6, level = 30 },                        # Dog Run
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "cinnamon_dougherty"  # Cinnamon Dougherty
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00770 = 20  # Thief's Eye
+who00610 = 30  # Dog Run
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x28CDE04A  # MF/GK · fire
+id = "c11120150"  # MF/GK · fire
 rank = 3
 growth = "normal"
 stats = { kick = 270, control = 231, technique = 219, pressure = 177, physical = 220, intelligence = 196, agility = 181, freedom = 230 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Cabeça da equipa[C]\\nInteligência [CPASSIVE01]+
 description.ja = "[CPASSIVE01]チームの頭脳[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队的头脑[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的頭腦[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11120150"
+head = "_face/11_VICTORY/c11120150/c11120150.g4tx"
+hair = "#8E6341"
+face = "#FECBB8"
+iris = "#744321"
+skin = "#FECBB8"

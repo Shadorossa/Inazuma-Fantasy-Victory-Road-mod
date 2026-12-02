@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001050"  # Spencer Gates
-moves = [
-  { move = 0xACAC21CE, level = 1 },                         # Fake Ball
-  { move = 0x3663DB4C, level = 1 },                         # Utter Gutsiness Bat
-  { move = 0x3069B219, level = 1 },                         # Super Sumo Stomp
-  { move = 0xC0A013E6, level = 50 },                        # Liar Shot
-]
+id = "spencer_gates"  # Spencer Gates
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+whs00270 = 1  # Utter Gutsiness Bat
+whd00360 = 1  # Super Sumo Stomp
+who00580 = 50  # Liar Shot
 
 [[edit.cards]]
-id = 0xEC856D43  # DF/MF · mountain
+id = "c01001050"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 197, technique = 197, pressure = 231, physical = 162, intelligence = 273, agility = 184, freedom = 267 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Caos organizado[C]\\nTécnica [CPASSIVE01]+4%[C] p
 description.ja = "[CPASSIVE01]秩序ある混沌[C]\\n[CR]五里霧中[C]を持つの味方全員のテクニック[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]有序的混乱[C]\\n所有持有[CR]五里雾中[C]的队友的技术[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]有序的混亂[C]\\n所有持有[CR]五里霧中[C]的隊友的技術[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001050"
+head = "_face/01_IE1/c01001050/c01001050.g4tx"
+hair = "#777738"
+face = "#FFDEAD"
+iris = "#000000"
+skin = "#FFDEAD"

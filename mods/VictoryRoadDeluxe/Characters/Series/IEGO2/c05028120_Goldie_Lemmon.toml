@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028120"  # Goldie Lemmon
 moves = [
-  { move = 0x8A936B25, level = 1 },                         # Goopy Gloopy Goo
-  { move = 0xC5D2FDE2, level = 1 },                         # Oglitteration
-  { move = 0xB7474004, level = 30 },                        # Dough Ray Me
-  { move = 0x87379CDF, level = 69 },                        # Fire Tornado TC
+  { move = "whd01060", level = 1 },                         # Goopy Gloopy Goo
+  { move = "whd01010", level = 1 },                         # Oglitteration
+  { move = "whs02240", level = 30 },                        # Dough Ray Me
+  { move = "whs02160", level = 69 },                        # Fire Tornado TC
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x50D2A7DE, level = 20 },                        # wkd00700
+  { move = "wkd00700", level = 20 },                        # wkd00700
 ]
 celebrations = ["VictoryRoadDeluxe.cross_nanobana"]
 celebration_auto = "VictoryRoadDeluxe.cross_nanobana"
 
 [[edit.cards]]
-id = 0x5181A94A  # DF/FW · fire
+id = "c05028120"  # DF/FW · fire
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 246, control = 204, technique = 224, pressure = 234, physical = 228, intelligence = 309, agility = 189, freedom = 225 }
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Sobremesa de última hora[C]\\nNo último terço d
 description.ja = "[CPASSIVE01]土壇場のデザート[C]\\n各ハーフの最後の3分の1：\\n「トリックスター」の味方全員のテンション消費[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]最后一刻的甜点[C]\\n每个半场的最后三分之一：\\n所有「幻术师」的队友的气势消耗[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]最後一刻的甜點[C]\\n每個半場的最後三分之一：\\n所有「幻術師」的隊友的氣勢消耗[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028120"
+head = "_face/05_GO2/c05028120/c05028120.g4tx"
+hair = "#E9D7A5"
+face = "#F8C89A"
+iris = "#395E79"
+skin = "#F8C89A"

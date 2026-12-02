@@ -1,21 +1,21 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003210"  # Quentin Cinquedea
 
 [[edit.cards]]
-id = 0x735C9B05  # GK/MF · fire
+id = "c04003210"  # GK/MF · fire
 moves = [
-    { move = 0xA7157B91, level = 2 },                       # Power Shield
-    { move = 0xFF5C8DAF, level = 22 },                      # Shot Stopper
-    { move = 0x35462500, level = 57 },                      # Crescent Cross
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
+    { move = "whk00020", level = 2 },                       # Power Shield
+    { move = "whk00840", level = 22 },                      # Shot Stopper
+    { move = "whk01110", level = 57 },                      # Crescent Cross
+    { move = "whk00900", level = 62 },                      # Gravity Point
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x8C628423, level = 20 },                      # wkk00230
+    { move = "wkk00230", level = 20 },                      # wkk00230
   ]
 rank = 3
 growth = "normal"
@@ -23,45 +23,45 @@ stats = { kick = 251, control = 221, technique = 184, pressure = 242, physical =
 cells = { rogue_rarity = 4 }
 
 [[edit.cards]]
-id = 0xCDE4A0E1  # special card, list of card 0x735C9B05
+id = "c04003210@hero7"  # special card, list of card 0x735C9B05
 moves = [
-    { move = 0xA7157B91, level = 2 },                       # Power Shield
-    { move = 0xFF5C8DAF, level = 22 },                      # Shot Stopper
-    { move = 0x35462500, level = 57 },                      # Crescent Cross
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
+    { move = "whk00020", level = 2 },                       # Power Shield
+    { move = "whk00840", level = 22 },                      # Shot Stopper
+    { move = "whk01110", level = 57 },                      # Crescent Cross
+    { move = "whk00900", level = 62 },                      # Gravity Point
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x8C628423, level = 43 },                      # wkk00230
+    { move = "wkk00230", level = 43 },                      # wkk00230
   ]
 
 [[edit.cards]]
-id = 0xE42C1413  # special card, list of card 0x735C9B05
+id = "c04003210@hero5"  # special card, list of card 0x735C9B05
 moves = [
-    { move = 0xA7157B91, level = 2 },                       # Power Shield
-    { move = 0xFF5C8DAF, level = 22 },                      # Shot Stopper
-    { move = 0x35462500, level = 57 },                      # Crescent Cross
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
+    { move = "whk00020", level = 2 },                       # Power Shield
+    { move = "whk00840", level = 22 },                      # Shot Stopper
+    { move = "whk01110", level = 57 },                      # Crescent Cross
+    { move = "whk00900", level = 62 },                      # Gravity Point
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x8C628423, level = 43 },                      # wkk00230
+    { move = "wkk00230", level = 43 },                      # wkk00230
   ]
 
 [[edit.cards]]
-id = 0xFFC87FB8  # special card, list of card 0x735C9B05
+id = "c04003210@fabled"  # special card, list of card 0x735C9B05
 moves = [
-    { move = 0xA7157B91, level = 2 },                       # Power Shield
-    { move = 0xFF5C8DAF, level = 22 },                      # Shot Stopper
-    { move = 0x35462500, level = 57 },                      # Crescent Cross
-    { move = 0x9AF2229C, level = 62 },                      # Gravity Point
+    { move = "whk00020", level = 2 },                       # Power Shield
+    { move = "whk00840", level = 22 },                      # Shot Stopper
+    { move = "whk01110", level = 57 },                      # Crescent Cross
+    { move = "whk00900", level = 62 },                      # Gravity Point
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
     { move = 0, level = 0 },                                # (empty)
-    { move = 0x8C628423, level = 43 },                      # wkk00230
+    { move = "wkk00230", level = 43 },                      # wkk00230
   ]
 
 [[edit.embed]]
@@ -114,3 +114,15 @@ description.pt = "[CPASSIVE01]Fôlego da arquibancada[C]\\nNo último terço de 
 description.ja = "[CPASSIVE01]スタンドの声援[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]看台的助威[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]看台的助威[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003210"
+head = "_face/04_GO1/c04003210/c04003210.g4tx"
+hair = "#DF7C77"
+face = "#BA8D6C"
+iris = "#667981"
+skin = "#BA8D6C"

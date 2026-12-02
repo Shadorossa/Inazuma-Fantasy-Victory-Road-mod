@@ -1,51 +1,36 @@
 type = "VRFW.Character"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "sena_arata"  # Sena Arata
-base = "c06037880"
-name.en = "Sena Arata"
-name.ja = "アラタ"
-name.es = "Sena Arata"
-name.fr = "Sena Arata"
-name.de = "Sena Arata"
-name.it = "Sena Arata"
-name.pt = "Sena Arata"
-name.zh_hans = "Sena Arata"
-name.zh_hant = "Sena Arata"
-short.en = "Arata"
-short.ja = "アラタ"
-short.es = "Arata"
-short.fr = "Arata"
-short.de = "Arata"
-short.it = "Arata"
-short.pt = "Arata"
-short.zh_hans = "Arata"
-short.zh_hant = "Arata"
-description.es = "Un Jugador LBX que asiste a la Kamui Daimon Tougou Gakuen.\nSupera situaciones difíciles gracias a su poder creativo natural."
-description.en = "An LBX Player who attends Kamui Daimon Tougou Gakuen.\nHe overcomes difficult situations thanks to his natural creative power."
-description.fr = "Un Joueur LBX qui fréquente la Kamui Daimon Tougou Gakuen.\nIl surmonte les situations difficiles grâce à son pouvoir créatif naturel."
-description.de = "Ein LBX-Spieler, der die Kamui Daimon Tougou Gakuen besucht.\nEr meistert schwierige Situationen dank seiner natürlichen Kreativität."
-description.it = "Un Giocatore LBX che frequenta la Kamui Daimon Tougou Gakuen.\nSupera situazioni difficili grazie al suo potere creativo naturale."
-description.pt = "Um Jogador LBX que frequenta a Kamui Daimon Tougou Gakuen.\nEle supera situações difíceis graças ao seu poder criativo natural."
-description.ja = "神威大門統合学園に通うLBXプレイヤー。\n生まれ持った発想力で困難を乗り越える。"
-description.zh_hans = "就读于神威大门统合学园的LBX玩家。\n凭借天生的创造力克服困境。"
-description.zh_hant = "就讀於神威大門統合學園的LBX玩家。\n憑藉天生的創造力克服困境。"
-upper.ja = "アラタ"
-upper.en = "ARATA"
-upper.es = "ARATA"
-upper.fr = "ARATA"
-upper.de = "ARATA"
-upper.it = "ARATA"
-upper.pt = "ARATA"
-upper.zh_hans = "ARATA"
-upper.zh_hant = "ARATA"
+template = "nathan_adams"
+name = { all = "Sena Arata", ja = "アラタ" }
+short = { all = "Arata", ja = "アラタ" }
+description = { all = """
+An LBX Player who attends Kamui Daimon Tougou Gakuen.
+He overcomes difficult situations thanks to his natural creative power.""", es = """
+Un Jugador LBX que asiste a la Kamui Daimon Tougou Gakuen.
+Supera situaciones difíciles gracias a su poder creativo natural.""", fr = """
+Un Joueur LBX qui fréquente la Kamui Daimon Tougou Gakuen.
+Il surmonte les situations difficiles grâce à son pouvoir créatif naturel.""", de = """
+Ein LBX-Spieler, der die Kamui Daimon Tougou Gakuen besucht.
+Er meistert schwierige Situationen dank seiner natürlichen Kreativität.""", it = """
+Un Giocatore LBX che frequenta la Kamui Daimon Tougou Gakuen.
+Supera situazioni difficili grazie al suo potere creativo naturale.""", pt = """
+Um Jogador LBX que frequenta a Kamui Daimon Tougou Gakuen.
+Ele supera situações difíceis graças ao seu poder criativo natural.""", ja = """
+神威大門統合学園に通うLBXプレイヤー。
+生まれ持った発想力で困難を乗り越える。""", zh_hans = """
+就读于神威大门统合学园的LBX玩家。
+凭借天生的创造力克服困境。""", zh_hant = """
+就讀於神威大門統合學園的LBX玩家。
+憑藉天生的創造力克服困境。""" }
+upper = { all = "ARATA", ja = "アラタ" }
+row = "c06037850"
 
 [add.base_row]
-id = 0xEC0E290B
-name = "c06037850"
 name_text = 0x1571229A
 short_name_text = 0x40D2A0FD
 upper_name_text = 0x40D2A0FD
@@ -53,37 +38,58 @@ model = 0x75294F4A
 description_text = 0x56B025B6
 
 [[add.cards]]
-id = 0xFFF7C504
-from = 0x85363312
+id = "market_galaxy_sena_arata_card"
+from = "c01000100_5"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x518BCA26, level = 1 },
-    { move = 0x828A53C8, level = 13 },
-    { move = 0x43B5739B, level = 20 },
-    { move = 0xF806D6C3, level = 30 },
-    { move = 0xB9676390, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whs01970 = 13  # Plasma Ball
+who00370 = 20  # Lightning Bolt
+whs02230 = 30  # Shell Burst
+whd01140 = 38  # Particle Accelerator
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037850"
+head = "_face/06_GO3/c06037850/c06037850.g4tx"
+hair = "#C94824"
+face = "#F4C797"
+iris = "#584A9F"
+skin = "#F4C797"
 
 [[add]]
 id = "sugawara_kenta"  # Sugawara Kenta
-base = "c06037880"
+template = "nathan_adams"
 name = "Sugawara Kenta"
 short = "Sugaken"
-description.es = "El gobernante más poderoso de la historia que reinó sobre\nla Categoría Junior del Torneo Oficial de Inazuma Eleven GO 2."
-description.en = "The most powerful ruler in history to reign over\nthe Junior Category of the Official Inazuma Eleven GO 2 Tournament."
-description.fr = "Le souverain le plus puissant de l'histoire à avoir régné sur\nla Catégorie Junior du Tournoi Officiel Inazuma Eleven GO 2."
-description.de = "Der mächtigste Herrscher der Geschichte, der über\ndie Junior-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte."
-description.it = "Il sovrano più potente della storia a regnare\nsulla Categoria Junior del Torneo Ufficiale di Inazuma Eleven GO 2."
-description.pt = "O governante mais poderoso da história a reinar sobre\na Categoria Júnior do Torneio Oficial de Inazuma Eleven GO 2."
-description.ja = "イナズマイレブンGO2公式大会\nジュニア部門に君臨した史上最強の王者。"
-description.zh_hans = "称霸闪电十一人GO2官方大赛\n少年组的史上最强王者。"
-description.zh_hant = "稱霸閃電十一人GO2官方大賽\n少年組的史上最強王者。"
+description = { all = """
+The most powerful ruler in history to reign over
+the Junior Category of the Official Inazuma Eleven GO 2 Tournament.""", es = """
+El gobernante más poderoso de la historia que reinó sobre
+la Categoría Junior del Torneo Oficial de Inazuma Eleven GO 2.""", fr = """
+Le souverain le plus puissant de l'histoire à avoir régné sur
+la Catégorie Junior du Tournoi Officiel Inazuma Eleven GO 2.""", de = """
+Der mächtigste Herrscher der Geschichte, der über
+die Junior-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte.""", it = """
+Il sovrano più potente della storia a regnare
+sulla Categoria Junior del Torneo Ufficiale di Inazuma Eleven GO 2.""", pt = """
+O governante mais poderoso da história a reinar sobre
+a Categoria Júnior do Torneio Oficial de Inazuma Eleven GO 2.""", ja = """
+イナズマイレブンGO2公式大会
+ジュニア部門に君臨した史上最強の王者。""", zh_hans = """
+称霸闪电十一人GO2官方大赛
+少年组的史上最强王者。""", zh_hant = """
+稱霸閃電十一人GO2官方大賽
+少年組的史上最強王者。""" }
+row = "c06037970"
 
 [add.base_row]
-id = 0xDFFA21BE
-name = "c06037970"
 name_text = 0x15A57235
 short_name_text = 0x12722213
 upper_name_text = 0x12722213
@@ -91,37 +97,58 @@ model = 0x46DD47FF
 description_text = 0x0FB82203
 
 [[add.cards]]
-id = 0xFFF7C505
-from = 0x85363312
+id = "market_galaxy_sugawara_kenta_card"
+from = "c01000100_5"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0xA9A7000B, level = 1 },
-    { move = 0x518BCA26, level = 13 },
-    { move = 0x3663DB4C, level = 20 },
-    { move = 0xE35B59DB, level = 30 },
-    { move = 0x41F3CDC2, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs01940 = 1  # Bouncing Bunny
+whs00030 = 13  # Fire Tornado
+whs00270 = 20  # Utter Gutsiness Bat
+whs02120 = 30  # Twin Sun Smash
+who00070 = 38  # Scorching Tackle
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037970"
+head = "_face/06_GO3/c06037970/c06037970.g4tx"
+hair = "#7E584B"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
 
 [[add]]
 id = "mecha_iriho"  # Mecha Iriho
-base = "c06037880"
+template = "nathan_adams"
 name = "Mecha Iriho"
 short = "Iriho"
-description.es = "El enigmático robot que reinó sobre la\nCategoría Maestra del Torneo Oficial de Inazuma Eleven GO 2."
-description.en = "The enigmatic robot that reigned over\nthe Master Category of the Official Inazuma Eleven GO 2 Tournament."
-description.fr = "Le robot énigmatique qui régnait sur la\nCatégorie Maître du Tournoi Officiel Inazuma Eleven GO 2."
-description.de = "Der rätselhafte Roboter, der über die\nMeister-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte."
-description.it = "Il robot enigmatico che regnava sulla\nCategoria Master del Torneo Ufficiale di Inazuma Eleven GO 2."
-description.pt = "O robô enigmático que reinava sobre a\nCategoria Mestre do Torneio Oficial de Inazuma Eleven GO 2."
-description.ja = "イナズマイレブンGO2公式大会\nマスター部門に君臨した謎のロボット。"
-description.zh_hans = "称霸闪电十一人GO2官方大赛\n大师组的神秘机器人。"
-description.zh_hant = "稱霸閃電十一人GO2官方大賽\n大師組的神秘機器人。"
+description = { all = """
+The enigmatic robot that reigned over
+the Master Category of the Official Inazuma Eleven GO 2 Tournament.""", es = """
+El enigmático robot que reinó sobre la
+Categoría Maestra del Torneo Oficial de Inazuma Eleven GO 2.""", fr = """
+Le robot énigmatique qui régnait sur la
+Catégorie Maître du Tournoi Officiel Inazuma Eleven GO 2.""", de = """
+Der rätselhafte Roboter, der über die
+Meister-Kategorie des offiziellen Inazuma Eleven GO 2-Turniers regierte.""", it = """
+Il robot enigmatico che regnava sulla
+Categoria Master del Torneo Ufficiale di Inazuma Eleven GO 2.""", pt = """
+O robô enigmático que reinava sobre a
+Categoria Mestre do Torneio Oficial de Inazuma Eleven GO 2.""", ja = """
+イナズマイレブンGO2公式大会
+マスター部門に君臨した謎のロボット。""", zh_hans = """
+称霸闪电十一人GO2官方大赛
+大师组的神秘机器人。""", zh_hant = """
+稱霸閃電十一人GO2官方大賽
+大師組的神秘機器人。""" }
+row = "c06037980"
 
 [add.base_row]
-id = 0x58623D71
-name = "c06037980"
 name_text = 0x0CCE451A
 short_name_text = 0x3EA5A962
 upper_name_text = 0x3EA5A962
@@ -129,37 +156,58 @@ model = 0xC1455B30
 description_text = 0x7C689C9C
 
 [[add.cards]]
-id = 0xFFF7C506
-from = 0x061964FB
+id = "market_galaxy_mecha_iriho_card"
+from = "c05028040"
 growth_pattern = 1
-cells = { c6 = 9, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x518BCA26, level = 1 },
-    { move = 0x4E22F64D, level = 13 },
-    { move = 0xED7B7A4F, level = 20 },
-    { move = 0x64CDCFB9, level = 30 },
-    { move = 0xF806D6C3, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+who00970 = 13  # Transporter Device
+whd01220 = 20  # Defence Equation
+who00840 = 30  # Rising Dragon
+whs02230 = 38  # Shell Burst
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037980"
+head = "_face/06_GO3/c06037980/c06037980.g4tx"
+hair = "#131D36"
+face = "#E7E7E7"
+iris = "#798CCE"
+skin = "#E7E7E7"
 
 [[add]]
 id = "kusaba_kenta"  # Kusaba Kenta
-base = "c06037880"
+template = "nathan_adams"
 name = "Kusaba Kenta"
 short = "Kusaken"
-description.es = "El gobernante absolutamente invencible que reinó sobre\nla Categoría Junior del Torneo Oficial de GO Strikers 2013."
-description.en = "The utterly invincible ruler who reigned over\nthe Junior Category of the Official GO Strikers 2013 Tournament."
-description.fr = "Le souverain absolument invincible qui a régné sur\nla Catégorie Junior du Tournoi Officiel GO Strikers 2013."
-description.de = "Der absolut unbesiegbare Herrscher, der über\ndie Junior-Kategorie des offiziellen GO Strikers 2013-Turniers regierte."
-description.it = "Il sovrano assolutamente invincibile che regnò\nsulla Categoria Junior del Torneo Ufficiale di GO Strikers 2013."
-description.pt = "O governante absolutamente invencível que reinou sobre\na Categoria Júnior do Torneio Oficial de GO Strikers 2013."
-description.ja = "GOストライカーズ2013公式大会\nジュニア部門に君臨した無敵の王者。"
-description.zh_hans = "称霸GO前锋2013官方大赛\n少年组的无敌王者。"
-description.zh_hant = "稱霸GO前鋒2013官方大賽\n少年組的無敵王者。"
+description = { all = """
+The utterly invincible ruler who reigned over
+the Junior Category of the Official GO Strikers 2013 Tournament.""", es = """
+El gobernante absolutamente invencible que reinó sobre
+la Categoría Junior del Torneo Oficial de GO Strikers 2013.""", fr = """
+Le souverain absolument invincible qui a régné sur
+la Catégorie Junior du Tournoi Officiel GO Strikers 2013.""", de = """
+Der absolut unbesiegbare Herrscher, der über
+die Junior-Kategorie des offiziellen GO Strikers 2013-Turniers regierte.""", it = """
+Il sovrano assolutamente invincibile che regnò
+sulla Categoria Junior del Torneo Ufficiale di GO Strikers 2013.""", pt = """
+O governante absolutamente invencível que reinou sobre
+a Categoria Júnior do Torneio Oficial de GO Strikers 2013.""", ja = """
+GOストライカーズ2013公式大会
+ジュニア部門に君臨した無敵の王者。""", zh_hans = """
+称霸GO前锋2013官方大赛
+少年组的无敌王者。""", zh_hant = """
+稱霸GO前鋒2013官方大賽
+少年組的無敵王者。""" }
+row = "c06037990"
 
 [add.base_row]
-id = 0x41790C30
-name = "c06037990"
 name_text = 0x79405036
 short_name_text = 0x0E757325
 upper_name_text = 0x0E757325
@@ -167,38 +215,59 @@ model = 0xD85E6A71
 description_text = 0x02B11A12
 
 [[add.cards]]
-id = 0xFFF7C507
-from = 0x3D9ED3F0
+id = "market_galaxy_kusaba_kenta_card"
+from = "c01000010_5"
 position = "df"
 sub_position = "mf"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x518BCA26, level = 1 },
-    { move = 0x7D6E9A87, level = 13 },
-    { move = 0x8917BF4B, level = 20 },
-    { move = 0x04941270, level = 30 },
-    { move = 0xA9A7000B, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whd00010 = 13  # The Wall
+whd01260 = 20  # Willy-Willy
+whd00640 = 30  # Vac Attack
+whs01940 = 38  # Bouncing Bunny
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06037990"
+head = "_face/06_GO3/c06037990/c06037990.g4tx"
+hair = "#2F351B"
+face = "#F8C89A"
+iris = "#D39B76"
+skin = "#F8C89A"
 
 [[add]]
 id = "tetchan"  # Tetchan
-base = "c06037880"
+template = "nathan_adams"
 name = "Tetchan"
-description.es = "El gobernante inigualable que reinó sobre la\nCategoría Maestra del Torneo Oficial de GO Strikers 2013."
-description.en = "The unrivaled ruler who reigned over the\nMaster Category of the Official GO Strikers 2013 Tournament."
-description.fr = "Le souverain inégalé qui a régné sur la\nCatégorie Maître du Tournoi Officiel GO Strikers 2013."
-description.de = "Der unvergleichliche Herrscher, der über die\nMeister-Kategorie des offiziellen GO Strikers 2013-Turniers regierte."
-description.it = "Il sovrano ineguagliabile che regnò sulla\nCategoria Master del Torneo Ufficiale di GO Strikers 2013."
-description.pt = "O governante inigualável que reinou sobre a\nCategoria Mestre do Torneio Oficial de GO Strikers 2013."
-description.ja = "GOストライカーズ2013公式大会\nマスター部門に君臨した無双の王者。"
-description.zh_hans = "称霸GO前锋2013官方大赛\n大师组的无双王者。"
-description.zh_hant = "稱霸GO前鋒2013官方大賽\n大師組的無雙王者。"
+description = { all = """
+The unrivaled ruler who reigned over the
+Master Category of the Official GO Strikers 2013 Tournament.""", es = """
+El gobernante inigualable que reinó sobre la
+Categoría Maestra del Torneo Oficial de GO Strikers 2013.""", fr = """
+Le souverain inégalé qui a régné sur la
+Catégorie Maître du Tournoi Officiel GO Strikers 2013.""", de = """
+Der unvergleichliche Herrscher, der über die
+Meister-Kategorie des offiziellen GO Strikers 2013-Turniers regierte.""", it = """
+Il sovrano ineguagliabile che regnò sulla
+Categoria Master del Torneo Ufficiale di GO Strikers 2013.""", pt = """
+O governante inigualável que reinou sobre a
+Categoria Mestre do Torneio Oficial de GO Strikers 2013.""", ja = """
+GOストライカーズ2013公式大会
+マスター部門に君臨した無双の王者。""", zh_hans = """
+称霸GO前锋2013官方大赛
+大师组的无双王者。""", zh_hant = """
+稱霸GO前鋒2013官方大賽
+大師組的無雙王者。""" }
+row = "c06038000"
 
 [add.base_row]
-id = 0xC7099CA0
-name = "c06038000"
 name_text = 0x0EEDB5EF
 short_name_text = 0x0EEDB5EF
 upper_name_text = 0x0EEDB5EF
@@ -206,71 +275,83 @@ model = 0x5E2EFAE1
 description_text = 0x79068B24
 
 [[add.cards]]
-id = 0xFFF7C508
-from = 0x3D9ED3F0
+id = "market_galaxy_tetchan_card"
+from = "c01000010_5"
 position = "df"
 sub_position = "mf"
 play_style = 1
-cells = { c6 = 9, flag_36 = 0, performance_genre = 0x09B3EED3 }
-moves = [
-    { move = 0x518BCA26, level = 1 },
-    { move = 0xA23AEC88, level = 13 },
-    { move = 0x4FE09C7A, level = 20 },
-    { move = 0x6BA49049, level = 30 },
-    { move = 0xA9A7000B, level = 38 },
-    { move = 0x62BE692D, level = 43 },
-  ]
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whs00030 = 1  # Fire Tornado
+whd01250 = 13  # Copy Cut
+who00870 = 20  # Acrobatic Keep
+whd00900 = 30  # Mystic Mist
+whs01940 = 38  # Bouncing Bunny
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c06038000"
+head = "_face/06_GO3/c06038000/c06038000.g4tx"
+hair = "#223949"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
 
 [[edit]]
 id = "c06039350"  # Circulus Corona
-base_row = { voice_bank = 0x11CA7196, flag_31 = 0 }
+base_row = { voice_bank = "c06033100", flag_31 = 0 }
 
 [[edit.cards]]
-id = 0xFFF7C517
-from = 0xB83E7FE4
+id = "market_galaxy_c06039350_card"
+from = "c06033100"
 rank = 3
 moves = [
-    { move = 0xDAC3A5F6, level = 1 },
-    { move = 0xCD391C9D, level = 13 },
-    { move = 0x7D536206, level = 20 },
-    { move = 0xFF0F7E1F, level = 30 },
-    { move = 0x0C08B663, level = 38 },
-    { move = 0x91CEE43D, level = 43 },
+    { move = "whs01110", level = 1 },
+    { move = "whs02610", level = 13 },
+    { move = "who01280", level = 20 },
+    { move = "whs02630", level = 30 },
+    { move = "whs01580", level = 38 },
+    { move = "whd01370", level = 43 },
     { move = 0x00000000, level = 0 },
-    { move = 0xBE333B90, level = 1 },
+    { move = "wso000310", level = 1 },
   ]
 
 [[edit]]
 id = "c06039360"  # Arculus Orbes
-base_row = { voice_bank = 0x124EA5F8, flag_31 = 0 }
+base_row = { voice_bank = "c06033300", flag_31 = 0 }
 
 [[edit.cards]]
-id = 0xFFF7C518
-from = 0xBBBAAB8A
+id = "market_galaxy_c06039360_card"
+from = "c06033300"
 rank = 3
 moves = [
-    { move = 0x6DAEF91C, level = 1 },
-    { move = 0xE6144F5E, level = 13 },
-    { move = 0x64485347, level = 20 },
-    { move = 0xFF0F7E1F, level = 30 },
-    { move = 0x828A53C8, level = 38 },
-    { move = 0x1656F8F2, level = 43 },
+    { move = "whs00810", level = 1 },
+    { move = "whs02620", level = 13 },
+    { move = "who01290", level = 20 },
+    { move = "whs02630", level = 30 },
+    { move = "whs01970", level = 38 },
+    { move = "whd01380", level = 43 },
     { move = 0x00000000, level = 0 },
-    { move = 0x7A21082E, level = 1 },
+    { move = "wss000350", level = 1 },
   ]
 
 [[edit]]
 id = "VictoryRoadDeluxe.sena_arata"
 
 [[edit.cards]]
-id = 0xFFF7C504
+id = "market_galaxy_sena_arata_card"
 stats = { kick = 325, control = 239, technique = 273, pressure = 162, physical = 198, intelligence = 186, agility = 154, freedom = 325 }
 
 [[edit]]
 id = "VictoryRoadDeluxe.sugawara_kenta"
 
 [[edit.cards]]
-id = 0xFFF7C505
+id = "market_galaxy_sugawara_kenta_card"
 growth = "normal"
 stats = { kick = 344, control = 254, technique = 258, pressure = 201, physical = 167, intelligence = 234, agility = 176, freedom = 217 }
 
@@ -278,7 +359,7 @@ stats = { kick = 344, control = 254, technique = 258, pressure = 201, physical =
 id = "VictoryRoadDeluxe.mecha_iriho"
 
 [[edit.cards]]
-id = 0xFFF7C506
+id = "market_galaxy_mecha_iriho_card"
 growth = "normal"
 stats = { kick = 273, control = 252, technique = 289, pressure = 209, physical = 165, intelligence = 266, agility = 182, freedom = 262 }
 
@@ -286,7 +367,7 @@ stats = { kick = 273, control = 252, technique = 289, pressure = 209, physical =
 id = "VictoryRoadDeluxe.kusaba_kenta"
 
 [[edit.cards]]
-id = 0xFFF7C507
+id = "market_galaxy_kusaba_kenta_card"
 growth = "normal"
 stats = { kick = 244, control = 198, technique = 213, pressure = 242, physical = 231, intelligence = 308, agility = 196, freedom = 255 }
 
@@ -294,6 +375,6 @@ stats = { kick = 244, control = 198, technique = 213, pressure = 242, physical =
 id = "VictoryRoadDeluxe.tetchan"
 
 [[edit.cards]]
-id = 0xFFF7C508
+id = "market_galaxy_tetchan_card"
 growth = "normal"
 stats = { kick = 205, control = 207, technique = 193, pressure = 227, physical = 234, intelligence = 292, agility = 174, freedom = 225 }

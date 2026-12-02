@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11749010"  # Altair Aldrin
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0x07D16DA0, level = 20 },                        # Inazuma-1
-  { move = 0xE0549BE6, level = 30 },                        # Easy Breezy Kid
-  { move = 0xA4B51923, level = 30 },                        # The Typhoon
-]
+id = "altair_aldrin"  # Altair Aldrin
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whs00050 = 20  # Inazuma-1
+who01060 = 30  # Easy Breezy Kid
+whs00990 = 30  # The Typhoon
 
 [[edit.cards]]
-id = 0x6972164E  # FW/MF · wind
+id = "c11749010"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Descolagem[C]\\nQuando um aliado de [CPASSIVE01]Cl
 description.ja = "[CPASSIVE01]リフトオフ[C]\\n[CPASSIVE01]宇宙研究会[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]升空[C]\\n[CPASSIVE01]宇宙研究会[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]升空[C]\\n[CPASSIVE01]宇宙研究會[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11749010"
+head = "_face/11_VICTORY/c11749010/c11749010.g4tx"
+hair = "#74A9B7"
+face = "#FFDCC9"
+iris = "#DCD57B"
+skin = "#FFDCC9"

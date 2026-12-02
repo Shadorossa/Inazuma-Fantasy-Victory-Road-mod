@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11500050"  # Rina Eastvale
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x7238D1B5, level = 20 },                        # Foil Formula
-  { move = 0x7DAF3139, level = 30 },                        # Emperor Penguin No. 2
-  { move = 0xF9C4BCF4, level = 38 },                        # Double Helix
-]
+id = "rina_eastvale"  # Rina Eastvale
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd10030 = 20  # Foil Formula
+whs00400 = 30  # Emperor Penguin No. 2
+whs02330 = 38  # Double Helix
 
 [[edit.cards]]
-id = 0xC85E9B0B  # MF/FW · forest
+id = "c11500050"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 243, technique = 262, pressure = 196, physical = 192, intelligence = 228, agility = 174, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Braço de ferro ganho[C]\\nQuando alguém da sua e
 description.ja = "[CPASSIVE01]勝ち取った競り合い[C]\\n自チームの選手のデュエル勝利時：\\n自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]赢下的较量[C]\\n己方球员赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]贏下的較量[C]\\n己方球員贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11500050"
+head = "_face/11_VICTORY/c11500050/c11500050.g4tx"
+hair = "#D9814B"
+face = "#FFD2B3"
+iris = "#395B88"
+skin = "#FFD2B3"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015140"  # Maude Erne
-moves = [
-  { move = 0xF6E75EE9, level = 12 },                        # Headbanger
-  { move = 0xB501FE5D, level = 24 },                        # Holy Roller
-  { move = 0xBBE07677, level = 30 },                        # Sidewinder
-  { move = 0x7D6E9A87, level = 66 },                        # The Wall
-]
+id = "maude_erne"  # Maude Erne
+
+[edit.moves]
+whs01520 = 12  # Headbanger
+whs02140 = 24  # Holy Roller
+whs01650 = 30  # Sidewinder
+whd00010 = 66  # The Wall
 
 [[edit.cards]]
-id = 0x1466A775  # FW/DF · forest
+id = "c04015140"  # FW/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 243, technique = 207, pressure = 174, physical = 207, intelligence = 189, agility = 228, freedom = 284 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Especialista em Ressalto[C]\\nPoder das supertécn
 description.ja = "[CPASSIVE01]リバウンドのスペシャリスト[C]\\nチーム全員の[CPASSIVE01]バウンサーラビット[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]反弹之专家[C]\\n全队[CPASSIVE01]弹跃之兔[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]反彈之專家[C]\\n全隊[CPASSIVE01]彈躍之兔[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015140"
+head = "_face/04_GO1/c04015140/c04015140.g4tx"
+hair = "#3B6959"
+face = "#E4A363"
+iris = "#A475A1"
+skin = "#E4A363"

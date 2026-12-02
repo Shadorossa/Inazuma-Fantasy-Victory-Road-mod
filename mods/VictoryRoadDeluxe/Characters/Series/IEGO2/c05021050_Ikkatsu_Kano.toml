@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05021050"  # Ikkatsu Kano
-moves = [
-  { move = 0xAF150D21, level = 1 },                         # Swallow Counter
-  { move = 0x530CDFC1, level = 16 },                        # Mystifying Mist
-  { move = 0x64CDCFB9, level = 38 },                        # Rising Dragon
-  { move = 0x141046AB, level = 39 },                        # Overnight Fortress
-]
+id = "ikkatsu_kano"  # Ikkatsu Kano
+
+[edit.moves]
+who01010 = 1  # Swallow Counter
+whd00720 = 16  # Mystifying Mist
+who00840 = 38  # Rising Dragon
+whd01080 = 39  # Overnight Fortress
 
 [[edit.cards]]
-id = 0x620A1A30  # MF/DF · mountain
+id = "c05021050"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fortaleza de uma noite[C]\\nCom um colega «Muralh
 description.ja = "[CPASSIVE01]一夜城[C]\\n「壁」の味方がピッチにいる間：リキャスト時間[CPASSIVE01]-15％[C]"
 description.zh_hans = "[CPASSIVE01]一夜城[C]\\n场上有「铁壁」的队友时：冷却时间[CPASSIVE01]-15%[C]"
 description.zh_hant = "[CPASSIVE01]一夜城[C]\\n場上有「鐵壁」的隊友時：冷卻時間[CPASSIVE01]-15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05021050"
+head = "_face/05_GO2/c05021050/c05021050.g4tx"
+hair = "#959967"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#F1B67C"

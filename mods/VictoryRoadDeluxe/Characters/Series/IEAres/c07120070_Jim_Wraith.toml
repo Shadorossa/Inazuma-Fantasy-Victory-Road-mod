@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07120070"  # Jim Wraith
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x55C71D2A, level = 20 },                        # About Face
-  { move = 0x592A96B4, level = 30 },                        # Afterimage
-  { move = 0xB5B7108F, level = 38 },                        # Shadow Stitch
-]
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00220 = 20  # About Face
+who00160 = 30  # Afterimage
+whd00090 = 38  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xB443DD5B  # DF/GK · forest
+id = "c07120070"  # DF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do plantel[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]チームの影[C]\\n[CPASSIVE01]雷門中[C]の味方のブロック成功時：\\n相手チームのテンション[CPASSIVE01]-1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]阵中之影[C]\\n[CPASSIVE01]雷门中学[C]的队友拦截成功时：对方的气势[CPASSIVE01]-1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]陣中之影[C]\\n[CPASSIVE01]雷門中學[C]的隊友攔截成功時：對方的氣勢[CPASSIVE01]-1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07120070"
+head = "_face/01_IE1/c01000040/c01000040.g4tx"
+hair = "#C6999C"
+face = "#F7BF8E"
+iris = ""
+skin = "#F6BF8E"

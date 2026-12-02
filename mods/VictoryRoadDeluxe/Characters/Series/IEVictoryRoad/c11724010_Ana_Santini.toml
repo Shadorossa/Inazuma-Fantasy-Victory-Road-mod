@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724010"  # Ana Santini
-moves = [
-  { move = 0x5DA7EA06, level = 13 },                        # Boomerang Bluff
-  { move = 0x52CEB5F6, level = 20 },                        # Iron Wall
-  { move = 0xC41097D5, level = 30 },                        # Acrobotics
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+id = "ana_santini"  # Ana Santini
+
+[edit.moves]
+who00760 = 13  # Boomerang Bluff
+whd00620 = 20  # Iron Wall
+whd01110 = 30  # Acrobotics
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x14583B33  # DF/MF · mountain
+id = "c11724010"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Esquerda acrobática[C]\\nPor cada aliado de [CPAS
 description.ja = "[CPASSIVE01]アクロバットバックハンド[C]\\nピッチ上の[CPASSIVE01]テニス部[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]杂技反手[C]\\n场上每有1名[CPASSIVE01]网球社[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]雜技反手[C]\\n場上每有1名[CPASSIVE01]網球社[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724010"
+head = "_face/11_VICTORY/c11724010/c11724010.g4tx"
+hair = "#492940"
+face = "#FEDACA"
+iris = "#3A7C7B"
+skin = "#FFDACA"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025990"  # Lana Service
-moves = [
-  { move = 0x039DBAAC, level = 24 },                        # Land of Ice
-  { move = 0xB4757AB8, level = 45 },                        # Divine Stamp
-  { move = 0x2C3D95DD, level = 53 },                        # Sleeping Dust
-  { move = 0xF1EEF635, level = 59 },                        # The Hurricane
-]
+id = "lana_service"  # Lana Service
+
+[edit.moves]
+whd00240 = 24  # Land of Ice
+whd00190 = 45  # Divine Stamp
+whd00470 = 53  # Sleeping Dust
+whs01120 = 59  # The Hurricane
 
 [[edit.cards]]
-id = 0x8BABC76A  # DF/FW · wind
+id = "c02025990"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 194, control = 189, technique = 194, pressure = 239, physical = 251, intelligence = 281, agility = 219, freedom = 209 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Contenção de rajada[C]\\nQuando um adversário �
 description.ja = "[CPASSIVE01]突風の封じ込め[C]\\n「トリックスター」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]阵风遏制[C]\\n「幻术师」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]陣風遏制[C]\\n「幻術師」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025990"
+head = "_face/02_IE2/c02025990/c02025990.g4tx"
+hair = "#965D12"
+face = "#ECB990"
+iris = "#609171"
+skin = "#ECB990"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000720"  # Cooper Nikos
-moves = [
-  { move = 0x822B79EA, level = 1 },                         # Somersault Stamp
-  { move = 0x8B31808E, level = 20 },                        # Wormhole
-  { move = 0xF08DB620, level = 30 },                        # Whirlwind
-  { move = 0xF2CB0879, level = 48 },                        # Mugen the Hand
-]
+id = "cooper_nikos"  # Cooper Nikos
+
+[edit.moves]
+whk00810 = 1  # Somersault Stamp
+whk00410 = 20  # Wormhole
+whk00140 = 30  # Whirlwind
+whk00240 = 48  # Mugen the Hand
 
 [[edit.cards]]
-id = 0x4C0FA5C3  # GK/MF · forest
+id = "c04000720"  # GK/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Defesa do rato de biblioteca[C]\\nNo último terç
 description.ja = "[CPASSIVE01]本の虫のセーブ[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]书虫的扑救[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]書蟲的撲救[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000720"
+head = "_face/04_GO1/c04000720/c04000720.g4tx"
+hair = "#8C4646"
+face = "#FFC792"
+iris = ""
+skin = "#FFC792"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711040"  # Roderick Sawsbury
-moves = [
-  { move = 0x46FA651E, level = 13 },                        # Water Veil
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0x41AEB4DF, level = 30 },                        # Crystal Barrier
-  { move = 0xF64674CB, level = 38 },                        # Fist of Justice
-]
+id = "roderick_sawsbury"  # Roderick Sawsbury
+
+[edit.moves]
+who00470 = 13  # Water Veil
+whk00610 = 20  # Galatyn
+whk00790 = 30  # Crystal Barrier
+whk00440 = 38  # Fist of Justice
 
 [[edit.cards]]
-id = 0x19514594  # GK/MF · wind
+id = "c11711040"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Punho da Ilusão[C]\\nPoder dos remates que sofre 
 description.ja = "[CPASSIVE01]幻影の拳[C]\\n「トリックスター」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
 description.zh_hans = "[CPASSIVE01]幻象之拳[C]\\n所受「幻术师」的对手射门的威力[CPASSIVE01]-6%[C]"
 description.zh_hant = "[CPASSIVE01]幻象之拳[C]\\n所受「幻術師」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711040"
+head = "_face/11_VICTORY/c11711040/c11711040.g4tx"
+hair = "#DCCFE0"
+face = "#FDC0A1"
+iris = "#59618F"
+skin = "#FDC0A1"

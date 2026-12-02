@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023100_5000"  # Dekih
-moves = [
-  { move = 0xF9C4BCF4, level = 1 },                         # Double Helix
-  { move = 0x5739C70C, level = 19 },                        # Guided Collide
-  { move = 0xA2BF7076, level = 30 },                        # Side Swipe
-  { move = 0xEDBAD1F1, level = 62 },                        # Brimstone Rain
-]
+
+[edit.moves]
+whs02330 = 1  # Double Helix
+who00960 = 19  # Guided Collide
+whd00880 = 30  # Side Swipe
+whs01630 = 62  # Brimstone Rain
 
 [[edit.cards]]
-id = 0x12DDC06A  # FW/MF · forest
+id = "c05023100_5000"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 281, control = 248, technique = 239, pressure = 203, physical = 163, intelligence = 216, agility = 189, freedom = 213 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023100_5000"
+head = "_face/05_GO2/c05023100/c05023100.g4tx"
+hair = "#B6A0DE"
+face = "#F7E6CC"
+iris = "#706587"
+skin = "#F7E6CC"

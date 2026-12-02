@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11180130"  # Nettie Neuralyn
-moves = [
-  { move = 0x2E7B2B84, level = 13 },                        # Thief's Eye
-  { move = 0x0710C61E, level = 20 },                        # Perimeter Zone
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "nettie_neuralyn"  # Nettie Neuralyn
+
+[edit.moves]
+whd00770 = 13  # Thief's Eye
+whd00440 = 20  # Perimeter Zone
+who00630 = 30  # Ultra Moon
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x34275F6D  # DF/MF · forest
+id = "c11180130"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Olho que Tudo Vê[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]全てを見通す眼[C]\\nピッチ上の[CPASSIVE01]英愛学園[C]の味方1人につき：テクニック[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]洞察一切的眼[C]\\n场上每有1名[CPASSIVE01]英爱学园[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]洞察一切的眼[C]\\n場上每有1名[CPASSIVE01]英愛學園[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11180130"
+head = "_face/11_VICTORY/c11180130/c11180130.g4tx"
+hair = "#FFD1A0"
+face = "#FEDACA"
+iris = "#424347"
+skin = "#FFDACA"

@@ -21,6 +21,10 @@ code = "parse_error"
 text = "fix the TOML syntax on that line: quotes, `=`, brackets, commas"
 
 [[hint]]
+code = "lua_syntax"
+text = "fix the Lua syntax on that line; scripts are Lua 5.2: no `&` `|` `~` `<<` `>>` `//` operators (bit32.band / bor / bxor / lshift / rshift, math.floor)"
+
+[[hint]]
 code = "no_schema"
 text = "put `schema = \"VRFW.<kind>/<version>\"` on its own line before any [table] (the legacy `VRFW.<kind>` is read too)"
 
@@ -51,6 +55,10 @@ text = "move the folder or file to the place the message names (docs/framework/m
 [[hint]]
 code = "not_installed"
 text = "install the mod, or remove its id from the enabled list (switch it off in the Mods panel)"
+
+[[hint]]
+code = "base_always_on"
+text = "nothing to do: the framework mod VRFW is always on; the off switch the message names is ignored"
 
 [[hint]]
 code = "migration_failed"

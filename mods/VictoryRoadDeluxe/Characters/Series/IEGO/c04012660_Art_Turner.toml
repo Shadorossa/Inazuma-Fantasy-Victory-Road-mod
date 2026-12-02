@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012660"  # Art Turner
-moves = [
-  { move = 0xF14FDC17, level = 16 },                        # Shot Pocket
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0x2E1BAA18, level = 37 },                        # Crocodile Crush
-  { move = 0x37009B59, level = 45 },                        # Burnout Burst
-]
+id = "art_turner"  # Art Turner
+
+[edit.moves]
+whk00040 = 16  # Shot Pocket
+whk00740 = 30  # Anchors Aweigh
+whk01200 = 37  # Crocodile Crush
+whk01210 = 45  # Burnout Burst
 
 [[edit.cards]]
-id = 0xBEC8EBCB  # GK/MF · forest
+id = "c04012660"  # GK/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 198, technique = 204, pressure = 189, physical = 279, intelligence = 180, agility = 197, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ferrolho[C]\\nSe estiver a ganhar: poder de [CPASS
 description.ja = "[CPASSIVE01]閂[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]门闩[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]門閂[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012660"
+head = "_face/04_GO1/c04012660/c04012660.g4tx"
+hair = "#A8CAD1"
+face = "#FFE1B1"
+iris = "#777F97"
+skin = "#FFE1B1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026630"  # Faythe Heeler
-moves = [
-  { move = 0xA37D1A41, level = 6 },                         # Hyper-Swiper
-  { move = 0xBBA44137, level = 37 },                        # Great Wall
-  { move = 0x6DD736DD, level = 37 },                        # Ribbon Shower
-  { move = 0xB0F8060A, level = 53 },                        # Ozone Flayer
-]
+id = "faythe_heeler"  # Faythe Heeler
+
+[edit.moves]
+whd00980 = 6  # Hyper-Swiper
+whd00890 = 37  # Great Wall
+who00440 = 37  # Ribbon Shower
+whd00790 = 53  # Ozone Flayer
 
 [[edit.cards]]
-id = 0xAD0AF9BD  # DF/MF · wind
+id = "c05026630"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 80, control = 201, technique = 188, pressure = 251, physical = 227, intelligence = 292, agility = 186, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Mão de kendo[C]\\nAo ganhar um bloqueio: remate [
 description.ja = "[CPASSIVE01]剣道の手[C]\\nブロック成功時：キック[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]剑道之手[C]\\n拦截成功时：踢力[CPASSIVE01]+4%[C]（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]劍道之手[C]\\n攔截成功時：踢力[CPASSIVE01]+4%[C]（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026630"
+head = "_face/05_GO2/c05026630/c05026630.g4tx"
+hair = "#6F626B"
+face = "#F0CFB0"
+iris = "#3A4565"
+skin = "#F0CFB0"

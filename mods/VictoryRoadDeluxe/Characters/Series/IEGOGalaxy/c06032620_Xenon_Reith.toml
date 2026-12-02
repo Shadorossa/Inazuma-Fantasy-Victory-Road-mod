@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032620"  # Xenon Reith
-moves = [
-  { move = 0xBAE3B7FE, level = 10 },                        # Stealth Step
-  { move = 0xC8FD1C4B, level = 18 },                        # Holograb
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x4E9A9232, level = 49 },                        # Spinning Cut
-]
+id = "xenon_reith"  # Xenon Reith
+
+[edit.moves]
+whd01340 = 10  # Stealth Step
+who01250 = 18  # Holograb
+whd00530 = 38  # Perfect Tower
+whd00130 = 49  # Spinning Cut
 
 [[edit.cards]]
-id = 0x37FB6C86  # DF/MF · wind
+id = "c06032620"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 212, technique = 208, pressure = 230, physical = 236, intelligence = 300, agility = 203, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passo furtivo[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]忍び足[C]\\nピッチ上の[CPASSIVE01]ファラム・ディーテ[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]潜行之步[C]\\n场上每有1名[CPASSIVE01]法拉姆狄斯[C]的队友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]潛行之步[C]\\n場上每有1名[CPASSIVE01]法拉姆狄斯[C]的隊友：敏捷[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032620"
+head = "_face/06_GO3/c06032620/c06032620.g4tx"
+hair = "#BFBFBF"
+face = "#F1B67C"
+iris = "#9B57A4"
+skin = "#F1B67C"

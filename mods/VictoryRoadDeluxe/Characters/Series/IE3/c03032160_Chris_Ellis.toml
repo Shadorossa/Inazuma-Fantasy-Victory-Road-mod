@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032160"  # Chris Ellis
-moves = [
-  { move = 0x520F1E48, level = 1 },                         # Psycho Shot
-  { move = 0x06D2AC29, level = 10 },                        # Diabolical Cut
-  { move = 0xAB6422AC, level = 13 },                        # Phantom Shot
-  { move = 0x514A6198, level = 45 },                        # Asteroid Belt
-]
+id = "chris_ellis"  # Chris Ellis
+
+[edit.moves]
+whs00230 = 1  # Psycho Shot
+whd00540 = 10  # Diabolical Cut
+whs00090 = 13  # Phantom Shot
+whd00420 = 45  # Asteroid Belt
 
 [[edit.cards]]
-id = 0x04E090A0  # DF/FW · wind
+id = "c03032160"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 178, control = 236, technique = 261, pressure = 182, physical = 189, intelligence = 300, agility = 155, freedom = 209 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Mente gélida[C]\\nNo seu meio-campo:\\ninteligên
 description.ja = "[CPASSIVE01]凍てつく精神[C]\\n自陣：相手チーム全員のインテリジェンス[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]冰封之心[C]\\n在己方半场：对方全队智力[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]冰封之心[C]\\n在己方半場：對方全隊智力[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032160"
+head = "_face/03_IE3/c03032160/c03032160.g4tx"
+hair = "#902C44"
+face = "#B47741"
+iris = "#2A4C55"
+skin = "#B47741"

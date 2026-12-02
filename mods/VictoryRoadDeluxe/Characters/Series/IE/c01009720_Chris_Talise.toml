@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009720"  # Chris Talise
-moves = [
-  { move = 0x19025F83, level = 14 },                        # Quick Draw
-  { move = 0x039DBAAC, level = 25 },                        # Land of Ice
-  { move = 0x4E9A9232, level = 34 },                        # Spinning Cut
-  { move = 0x50880BAF, level = 61 },                        # Frozen Steal
-]
+id = "chris_talise"  # Chris Talise
+
+[edit.moves]
+whd00050 = 14  # Quick Draw
+whd00240 = 25  # Land of Ice
+whd00130 = 34  # Spinning Cut
+whd00520 = 61  # Frozen Steal
 
 [[edit.cards]]
-id = 0x633FC5EE  # DF/MF · forest
+id = "c01009720"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 131, control = 178, technique = 139, pressure = 259, physical = 227, intelligence = 225, agility = 185, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça aguerrida[C]\\nAo ganhar um duelo:\\npode
 description.ja = "[CPASSIVE01]歴戦の鎧[C]\\nデュエル勝利時：[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]百战铠甲[C]\\n赢得对决时：[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]百戰鎧甲[C]\\n贏得對決時：[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009720"
+head = "_face/01_IE1/c01009720/c01009720.g4tx"
+hair = "#607667"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

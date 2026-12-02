@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026980"  # Vince Tinct
-moves = [
-  { move = 0xBFCC20E7, level = 15 },                        # Wood Chopper
-  { move = 0xC2BBD4A2, level = 23 },                        # Wild Claw
-  { move = 0x5E7E4775, level = 54 },                        # Table-Turner
-  { move = 0xF5C2A0A5, level = 54 },                        # Capoeira Grab
-]
+id = "vince_tinct"  # Vince Tinct
+
+[edit.moves]
+whk00130 = 15  # Wood Chopper
+whk00160 = 23  # Wild Claw
+whk00280 = 54  # Table-Turner
+whk00640 = 54  # Capoeira Grab
 
 [[edit.cards]]
-id = 0x800559C5  # GK/MF · wind
+id = "c02026980"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Atalaia do cata-vento[C]\\nPor cada colega de Vent
 description.ja = "[CPASSIVE01]風見鶏の物見櫓[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]风向标瞭望塔[C]\\n场上每有1名风属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]風向標瞭望塔[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026980"
+head = "_face/02_IE2/c02026980/c02026980.g4tx"
+hair = "#395464"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

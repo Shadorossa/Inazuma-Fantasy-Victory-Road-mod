@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038480"  # Tori Torrence
-moves = [
-  { move = 0x0CF4E55C, level = 21 },                        # Double Touch
-  { move = 0xAAA6489B, level = 30 },                        # Spiral Shot
-  { move = 0x627FC293, level = 35 },                        # Meteor Attack
-  { move = 0x65766A4F, level = 50 },                        # Meteor Blade
-]
+id = "tori_torrence"  # Tori Torrence
+
+[edit.moves]
+who00300 = 21  # Double Touch
+whs00190 = 30  # Spiral Shot
+whs00110 = 35  # Meteor Attack
+whs00510 = 50  # Meteor Blade
 
 [[edit.cards]]
-id = 0xF3159FA1  # FW/MF · mountain
+id = "c03038480"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 261, control = 242, technique = 217, pressure = 189, physical = 186, intelligence = 192, agility = 196, freedom = 305 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Trovão da montanha[C]\\nQuando um colega «Capit�
 description.ja = "[CPASSIVE01]山の雷鳴[C]\\n「キャプテン」の味方のシュート時：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之雷鸣[C]\\n「队长」的队友射门时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之雷鳴[C]\\n「隊長」的隊友射門時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038480"
+head = "_face/03_IE3/c03038480/c03038480.g4tx"
+hair = "#CBC45C"
+face = "#FFE1B1"
+iris = "#067CB2"
+skin = "#FFE1B1"

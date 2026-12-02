@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130110"  # Noctis Dunn
-moves = [
-  { move = 0x7C6D5B0E, level = 13 },                        # Astro Break
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0x6633159F, level = 38 },                        # Gravitation
-]
+id = "noctis_dunn"  # Noctis Dunn
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+whd00090 = 20  # Shadow Stitch
+who00220 = 30  # Dash Storm
+whd00300 = 38  # Gravitation
 
 [[edit.cards]]
-id = 0x71C10CFE  # MF/FW · forest
+id = "c11130110"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 238, control = 243, technique = 244, pressure = 189, physical = 205, intelligence = 220, agility = 178, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra entre os Postes[C]\\nAo recuperar a bola:\\
 description.ja = "[CPASSIVE01]街灯の間の影[C]\\nボール奪取時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]\\n（30秒間、最大2回累積）"
 description.zh_hans = "[CPASSIVE01]路灯间的暗影[C]\\n抢断成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（持续30秒，最多叠加2次）"
 description.zh_hant = "[CPASSIVE01]路燈間的暗影[C]\\n搶斷成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（持續30秒，最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130110"
+head = "_face/11_VICTORY/c11130110/c11130110.g4tx"
+hair = "#B0B0B0"
+face = "#FEDACA"
+iris = "#8C8CC2"
+skin = "#FFDACA"

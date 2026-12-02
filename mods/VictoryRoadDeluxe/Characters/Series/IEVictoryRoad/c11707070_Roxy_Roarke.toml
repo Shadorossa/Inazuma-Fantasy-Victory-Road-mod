@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11707070"  # Roxy Roarke
-moves = [
-  { move = 0xC2E6ADBF, level = 13 },                        # Log Roll
-  { move = 0x04941270, level = 20 },                        # Vac Attack
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+id = "roxy_roarke"  # Roxy Roarke
+
+[edit.moves]
+who00680 = 13  # Log Roll
+whd00640 = 20  # Vac Attack
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x2A77603B  # DF/MF · wind
+id = "c11707070"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Torre de Poemas[C]\\nPor cada colega defesa de Ven
 description.ja = "[CPASSIVE01]詩の塔[C]\\nピッチ上の風属性のDFの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]诗歌之塔[C]\\n场上每有1名风属性的后卫的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]詩歌之塔[C]\\n場上每有1名風屬性的後衛的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11707070"
+head = "_face/11_VICTORY/c11707070/c11707070.g4tx"
+hair = "#5284B7"
+face = "#F6C6A2"
+iris = "#D1997F"
+skin = "#F6C6A2"

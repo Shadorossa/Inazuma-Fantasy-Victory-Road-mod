@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001710"  # Nobby Naga
 moves = [
-  { move = 0xEFFC6FA8, level = 4 },                         # Warhead
-  { move = 0xC4D13C6B, level = 19 },                        # Katana Kick
-  { move = 0xC324C788, level = 37 },                        # Blast Mine
-  { move = 0x9FEEC7A9, level = 62 },                        # Gigaton Head
+  { move = "whs01530", level = 4 },                         # Warhead
+  { move = "whs01500", level = 19 },                        # Katana Kick
+  { move = "who00780", level = 37 },                        # Blast Mine
+  { move = "whs02070", level = 62 },                        # Gigaton Head
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4C472BA4, level = 1 },                         # wks00400
+  { move = "wks00400", level = 1 },                         # wks00400
 ]
 
 [[edit.cards]]
-id = 0xDF9E9165  # FW/MF · wind
+id = "c04001710"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Fome ancestral[C]\\nSe estiver a perder: poder de 
 description.ja = "[CPASSIVE01]太古の飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]远古之饥[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]遠古之飢[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001710"
+head = "_face/04_GO1/c04001710/c04001710.g4tx"
+hair = "#99343C"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

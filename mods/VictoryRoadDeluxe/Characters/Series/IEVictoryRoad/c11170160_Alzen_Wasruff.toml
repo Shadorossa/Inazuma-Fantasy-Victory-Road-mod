@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170160"  # Alzen Wasruff
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x6633159F, level = 30 },                        # Gravitation
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
-]
+id = "alzen_wasruff"  # Alzen Wasruff
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00300 = 30  # Gravitation
+who01030 = 38  # Sword of the King
+whd00840 = 38  # Spatial Portal
 
 [[edit.cards]]
-id = 0xCB003CF9  # DF/MF · mountain
+id = "c11170160"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Balança que Reparte Força[C]\\nFísico [CPASSIVE
 description.ja = "[CPASSIVE01]力を分かつ天秤[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]分享力量的天平[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]分享力量的天平[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170160"
+head = "_face/11_VICTORY/c11170160/c11170160.g4tx"
+hair = "#E0CBAE"
+face = "#FEE0D6"
+iris = "#DF5C48"
+skin = "#FDE0D6"

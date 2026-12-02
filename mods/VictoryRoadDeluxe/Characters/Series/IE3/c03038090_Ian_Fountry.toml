@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038090"  # Ian Fountry
-moves = [
-  { move = 0x33ED6677, level = 10 },                        # Doppelganger
-  { move = 0x1ECA5CE1, level = 24 },                        # Wrath Shot
-  { move = 0x105C91A7, level = 38 },                        # Slingshot
-  { move = 0x087999EE, level = 45 },                        # Heel Drop
-]
+id = "ian_fountry"  # Ian Fountry
+
+[edit.moves]
+whd00160 = 10  # Doppelganger
+whs00040 = 24  # Wrath Shot
+whs01290 = 38  # Slingshot
+who00500 = 45  # Heel Drop
 
 [[edit.cards]]
-id = 0xED07063C  # MF/FW · forest
+id = "c03038090"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 244, technique = 247, pressure = 198, physical = 162, intelligence = 225, agility = 189, freedom = 286 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Análise da floresta[C]\\nTécnica [CPASSIVE01]+2%
 description.ja = "[CPASSIVE01]森の分析[C]\\n自チームのMFのテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之分析[C]\\n己方中场的技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之分析[C]\\n己方中場的技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038090"
+head = "_face/03_IE3/c03038090/c03038090.g4tx"
+hair = "#ABB08C"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

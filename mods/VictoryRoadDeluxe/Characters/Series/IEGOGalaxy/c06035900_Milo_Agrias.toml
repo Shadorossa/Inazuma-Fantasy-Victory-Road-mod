@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035900"  # Milo Agrias
-moves = [
-  { move = 0x8B90AAAC, level = 1 },                         # Fortissimo
-  { move = 0x7C6D5B0E, level = 19 },                        # Astro Break
-  { move = 0xB4488239, level = 36 },                        # Look! UFO
-  { move = 0xBF6D0AC5, level = 50 },                        # Emperor Penguin No. 3
-]
+id = "milo_agrias"  # Milo Agrias
+
+[edit.moves]
+whs01570 = 1  # Fortissimo
+whs00500 = 19  # Astro Break
+who01300 = 36  # Look! UFO
+whs01050 = 50  # Emperor Penguin No. 3
 
 [[edit.cards]]
-id = 0x93467180  # FW/MF · forest
+id = "c06035900"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 292, control = 248, technique = 251, pressure = 194, physical = 192, intelligence = 212, agility = 184, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Faro de golo[C]\\nQuando um colega marca: poder de
 description.ja = "[CPASSIVE01]ゴールの嗅覚[C]\\n味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]进球嗅觉[C]\\n队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]進球嗅覺[C]\\n隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035900"
+head = "_face/06_GO3/c06035900/c06035900.g4tx"
+hair = "#625775"
+face = "#E7E7E7"
+iris = "#A6C949"
+skin = "#E7E7E7"

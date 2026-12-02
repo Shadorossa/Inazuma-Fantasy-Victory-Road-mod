@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038390"  # Chandler Spillane
-moves = [
-  { move = 0x73C5AF40, level = 9 },                         # Dash Accelerator
-  { move = 0xC66BD10D, level = 16 },                        # Zigzag Spark
-  { move = 0x5B6C28ED, level = 37 },                        # Invisible Fake
-  { move = 0x38094535, level = 50 },                        # Sub-Terfuge
-]
+id = "chandler_spillane"  # Chandler Spillane
+
+[edit.moves]
+who00050 = 9  # Dash Accelerator
+who00080 = 16  # Zigzag Spark
+who00260 = 37  # Invisible Fake
+who00620 = 50  # Sub-Terfuge
 
 [[edit.cards]]
-id = 0xEF41B865  # MF/DF · mountain
+id = "c03038390"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segundo fôlego da montanha[C]\\nRecuperação de 
 description.ja = "[CPASSIVE01]山のセカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]山之第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]山之第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038390"
+head = "_face/03_IE3/c03038390/c03038390.g4tx"
+hair = "#3C4359"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

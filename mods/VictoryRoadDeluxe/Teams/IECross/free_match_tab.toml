@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 
 [[VRFW.FreeMatchTab]]
 Id = "cross"
@@ -17,8 +17,20 @@ VRFW.Difficulties = [
   { Difficulty = 9 },
 ]
 
-[[VRFW.Season]]
-Id = "series_10"
-Text = "VictoryRoadDeluxe.CrossSeries"
-Icon = "#/menu/200_icon/16_icon_list_tab/icon_list_tab.g4tx:icon_list_tab_series10"
-Order = 100  # after Victory Road (series_09 = 90)
+[[VRFW.FreeMatchTab.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# crc32("VictoryRoadDeluxe.CrossSeries") = the tab / season name
+[[VRFW.FreeMatchTab.embed.add]]
+id = "VictoryRoadDeluxe.CrossSeries"
+text.en = "Inazuma Eleven Cross"
+text.ja = "イナズマイレブン クロス"
+text.zh_hans = "闪电十一人 Cross"
+text.zh_hant = "閃電十一人 Cross"
+text.es = "Inazuma Eleven Cross"
+text.fr = "Inazuma Eleven Cross"
+text.de = "Inazuma Eleven Cross"
+text.it = "Inazuma Eleven Cross"
+text.pt = "Inazuma Eleven Cross"

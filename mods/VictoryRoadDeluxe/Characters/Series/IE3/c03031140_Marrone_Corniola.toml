@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03031140"  # Marrone Corniola
-moves = [
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0x6C6C932B, level = 32 },                        # Megaton Head
-  { move = 0x592A96B4, level = 35 },                        # Afterimage
-  { move = 0x0710C61E, level = 38 },                        # Perimeter Zone
-]
+id = "marrone_corniola"  # Marrone Corniola
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whs00910 = 32  # Megaton Head
+who00160 = 35  # Afterimage
+whd00440 = 38  # Perimeter Zone
 
 [[edit.cards]]
-id = 0x24635DCC  # MF/DF · mountain
+id = "c03031140"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Eco de cada gol[C]\\nQuando a sua equipa marca: te
 description.ja = "[CPASSIVE01]全ゴールの残響[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]每个进球的回响[C]\\n己方进球时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]每個進球的迴響[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031140"
+head = "_face/03_IE3/c03031140/c03031140.g4tx"
+hair = "#DAD9B1"
+face = "#B47641"
+iris = "#486A2F"
+skin = "#B47641"

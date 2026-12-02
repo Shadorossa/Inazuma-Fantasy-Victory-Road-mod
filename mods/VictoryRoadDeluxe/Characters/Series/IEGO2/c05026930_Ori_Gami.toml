@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05026930"  # Ori Gami
-moves = [
-  { move = 0x6B1CF436, level = 5 },                         # Bewildered
-  { move = 0x141046AB, level = 20 },                        # Overnight Fortress
-  { move = 0x4031A7F5, level = 21 },                        # Mole Fake
-  { move = 0xDD0BA694, level = 43 },                        # Okehazama Ravine
-]
+id = "ori_gami"  # Ori Gami
+
+[edit.moves]
+who00140 = 5  # Bewildered
+whd01080 = 20  # Overnight Fortress
+who00170 = 21  # Mole Fake
+whd01100 = 43  # Okehazama Ravine
 
 [[edit.cards]]
-id = 0xA656BE80  # DF/MF · mountain
+id = "c05026930"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 104, control = 203, technique = 138, pressure = 212, physical = 220, intelligence = 250, agility = 213, freedom = 405 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Efeito dominó da montanha[C]\\nQuando um colega �
 description.ja = "[CPASSIVE01]山のドミノ効果[C]\\n「壁」の味方のブロック成功時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山之多米诺效应[C]\\n「铁壁」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山之骨牌效應[C]\\n「鐵壁」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05026930"
+head = "_face/05_GO2/c05026930/c05026930.g4tx"
+hair = "#3C4169"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010580"  # Otto Legge
-moves = [
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0xE546F47E, level = 12 },                        # Dust Devil
-  { move = 0xED1BFBD3, level = 32 },                        # Fingers of Gaia
-  { move = 0x536C5E5D, level = 40 },                        # Volcano Head
-]
+id = "otto_legge"  # Otto Legge
+
+[edit.moves]
+whk00780 = 12  # Whip Crack
+whk01080 = 12  # Dust Devil
+whk00750 = 32  # Fingers of Gaia
+whk01250 = 40  # Volcano Head
 
 [[edit.cards]]
-id = 0x8804B097  # GK/MF · fire
+id = "c04010580"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 211, technique = 189, pressure = 204, physical = 224, intelligence = 193, agility = 224, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Reflexos de Fogo[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]火の反射神経[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]火之反射[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]火之反射[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010580"
+head = "_face/04_GO1/c04010580/c04010580.g4tx"
+hair = "#A61E2E"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11010180"  # Lemmy Stretchen
-moves = [
-  { move = 0x6AE18AC3, level = 13 },                        # Dark Mist
-  { move = 0x0E0A3F7A, level = 20 },                        # Spatial Portal
-  { move = 0x06D2AC29, level = 30 },                        # Diabolical Cut
-  { move = 0xF94FAAA7, level = 38 },                        # Decoy Deploy
-]
+
+[edit.moves]
+whd10120 = 13  # Dark Mist
+whd00840 = 20  # Spatial Portal
+whd00540 = 30  # Diabolical Cut
+who01070 = 38  # Decoy Deploy
 
 [[edit.cards]]
-id = 0x119F3772  # DF/MF · fire
+id = "c11010180"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Névoa do Presságio[C]\\nPor cada colega de Fogo 
 description.ja = "[CPASSIVE01]予兆の霧[C]\\nピッチ上の火属性の味方1人につき：\\n相手チーム全員のコントロール[CPASSIVE01]-1％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]预兆之雾[C]\\n场上每有1名火属性的队友：对方全队控球[CPASSIVE01]-1%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]預兆之霧[C]\\n場上每有1名火屬性的隊友：對方全隊控球[CPASSIVE01]-1%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11010180"
+head = "_face/11_VICTORY/c11010180/c11010180.g4tx"
+hair = "#CABEAE"
+face = "#FEE0D6"
+iris = "#78789C"
+skin = "#FDE0D6"

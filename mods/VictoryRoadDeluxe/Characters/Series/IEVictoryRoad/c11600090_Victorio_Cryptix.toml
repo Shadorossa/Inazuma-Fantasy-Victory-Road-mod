@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11600090"  # Victorio Cryptix
-moves = [
-  { move = 0x00AF8010, level = 13 },                        # Splitting Hares
-  { move = 0xF806D6C3, level = 20 },                        # Shell Burst
-  { move = 0x7C1494CF, level = 30 },                        # Tornado Tunnel
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-]
+
+[edit.moves]
+whs02190 = 13  # Splitting Hares
+whs02230 = 20  # Shell Burst
+who00950 = 30  # Tornado Tunnel
+who00810 = 30  # Dance on Air
 
 [[edit.cards]]
-id = 0xE27FA6A9  # FW/DF · wind
+id = "c11600090"  # FW/DF · wind
 growth = "normal"
 stats = { kick = 338, control = 252, technique = 262, pressure = 198, physical = 194, intelligence = 235, agility = 167, freedom = 213 }
 cells = { rogue_rarity = 4 }
@@ -65,3 +65,15 @@ description.pt = "[CPASSIVE01]Segunda pele[C]\\nCom um colega «Místico» em ca
 description.ja = "[CPASSIVE01]第二の皮膚[C]\\n「神秘」の味方がピッチにいる間：アジリティ[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]第二层皮肤[C]\\n场上有「神秘」的队友时：敏捷[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]第二層皮膚[C]\\n場上有「神秘」的隊友時：敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11600090"
+head = "_face/11_VICTORY/c11600090/c11600090.g4tx"
+hair = "#F8EE7C"
+face = "#FECBB8"
+iris = "#FF6FF3"
+skin = "#FECBB8"

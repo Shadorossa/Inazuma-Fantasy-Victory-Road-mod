@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039250"  # Seraph Sharpe
-moves = [
-  { move = 0xA9E3374B, level = 1 },                         # Cyclone Sprint
-  { move = 0xA23AEC88, level = 14 },                        # Copy Cut
-  { move = 0xF88DC090, level = 26 },                        # Z Slash
-  { move = 0x141046AB, level = 35 },                        # Overnight Fortress
-]
+id = "seraph_sharpe"  # Seraph Sharpe
+
+[edit.moves]
+whd00780 = 1  # Cyclone Sprint
+whd01250 = 14  # Copy Cut
+who01170 = 26  # Z Slash
+whd01080 = 35  # Overnight Fortress
 
 [[edit.cards]]
-id = 0xA8B2D59C  # DF/MF · fire
+id = "c06039250"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 192, technique = 171, pressure = 176, physical = 244, intelligence = 211, agility = 213, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sprint ciclónico[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]サイクロンスプリント[C]\\nピッチ上の[CPASSIVE01]アースイレブン[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]旋风冲刺[C]\\n场上每有1名[CPASSIVE01]地球十一人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]旋風衝刺[C]\\n場上每有1名[CPASSIVE01]地球十一人[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039250"
+head = "_face/06_GO3/c06039250/c06039250.g4tx"
+hair = "#724710"
+face = "#F1B67C"
+iris = "#3B8769"
+skin = "#F1B67C"

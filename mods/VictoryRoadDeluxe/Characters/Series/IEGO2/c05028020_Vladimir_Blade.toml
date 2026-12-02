@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028020"  # Vladimir Blade
 moves = [
-  { move = 0xF4A1E0B0, level = 1 },                         # Entropic Arrows
-  { move = 0x3C843987, level = 2 },                         # Flurry Dash
-  { move = 0x0B011EBF, level = 39 },                        # Fireball Screw
-  { move = 0x19B4B151, level = 56 },                        # Great Blaster
+  { move = "whs01620", level = 1 },                         # Entropic Arrows
+  { move = "who00020", level = 2 },                         # Flurry Dash
+  { move = "whs01180", level = 39 },                        # Fireball Screw
+  { move = "whs02180", level = 56 },                        # Great Blaster
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x29E98497, level = 20 },                        # wks00540
+  { move = "wks00540", level = 20 },                        # wks00540
 ]
 
 [[edit.cards]]
-id = 0x5043C37D  # FW/MF · fire
+id = "c05028020"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 323, control = 275, technique = 243, pressure = 181, physical = 224, intelligence = 225, agility = 169, freedom = 221 }
 cells = { rogue_rarity = 4 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Impulso do irmão mais novo[C]\\nQuando um colega 
 description.ja = "[CPASSIVE01]弟の勢い[C]\\n「ルーキー」の味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]弟弟的冲劲[C]\\n「新人」的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]弟弟的衝勁[C]\\n「新人」的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028020"
+head = "_face/05_GO2/c05028020/c05028020.g4tx"
+hair = "#2A4771"
+face = "#F8C89A"
+iris = "#A3561E"
+skin = "#F8C89A"

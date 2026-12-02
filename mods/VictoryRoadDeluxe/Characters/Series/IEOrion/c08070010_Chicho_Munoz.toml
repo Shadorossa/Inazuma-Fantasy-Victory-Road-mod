@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070010"
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x41F3CDC2, level = 20 },                        # Scorching Tackle
-  { move = 0x066442FB, level = 30 },                        # Gusher Crusher
-  { move = 0x7207C577, level = 38 },                        # Boost Glider
-]
+id = "chicho_mu_oz"
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+who00070 = 20  # Scorching Tackle
+whs02490 = 30  # Gusher Crusher
+who00150 = 38  # Boost Glider
 
 [[edit.cards]]
-id = 0x17ED56E1  # MF/FW · fire
+id = "c08070010"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 238, technique = 255, pressure = 184, physical = 158, intelligence = 220, agility = 171, freedom = 221 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Cavalgada invencível[C]\\nQuando um aliado de [CP
 description.ja = "[CPASSIVE01]無敵の騎行[C]\\n[CPASSIVE01]無敵のジャイアント[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]无敌骑行[C]\\n[CPASSIVE01]无敌巨人[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]無敵騎行[C]\\n[CPASSIVE01]無敵巨人[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070010"
+head = "_face/08_ORION/c08070010/c08070010.g4tx"
+hair = "#DA5455"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

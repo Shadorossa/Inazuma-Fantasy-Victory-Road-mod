@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04003710"  # Yang
 moves = [
-  { move = 0x0C08B663, level = 7 },                         # Doom Dive Drive
-  { move = 0xDA3FF6C9, level = 27 },                        # Criss-Cross
-  { move = 0x19C3F43D, level = 55 },                        # Eternal Blizzard
-  { move = 0x3297683F, level = 56 },                        # Warp Step
+  { move = "whs01580", level = 7 },                         # Doom Dive Drive
+  { move = "who00790", level = 27 },                        # Criss-Cross
+  { move = "whs00440", level = 55 },                        # Eternal Blizzard
+  { move = "who00820", level = 56 },                        # Warp Step
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x4F025474, level = 20 },                        # wkd00210
+  { move = "wkd00210", level = 20 },                        # wkd00210
 ]
 
 [[edit.cards]]
-id = 0x759759EE  # FW/MF · mountain
+id = "c04003710"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 273, control = 267, technique = 227, pressure = 204, physical = 196, intelligence = 239, agility = 200, freedom = 267 }
@@ -84,3 +84,15 @@ description.pt = "[CPASSIVE01]Inimigo da luz[C]\\nQuando um adversário de [CPAS
 description.ja = "[CPASSIVE01]光の敵[C]\\n[CPASSIVE01]アンリミテッドシャイニング[C]の相手がボール保持中：\\nキック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]光之敌[C]\\n[CPASSIVE01]究极闪光[C]的对手持球时：踢力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]光之敵[C]\\n[CPASSIVE01]究極閃光[C]的對手持球時：踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003710"
+head = "_face/04_GO1/c04003710/c04003710.g4tx"
+hair = "#599095"
+face = "#F1B67C"
+iris = "#030303"
+skin = "#F1B67C"

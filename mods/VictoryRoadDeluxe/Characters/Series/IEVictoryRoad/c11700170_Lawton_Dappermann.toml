@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700170"  # Lawton Dappermann
-moves = [
-  { move = 0x39CB2F02, level = 13 },                        # Dragster
-  { move = 0x9349F1DA, level = 20 },                        # Zephyr Shot
-  { move = 0x3F00EDE9, level = 30 },                        # Dash Storm
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "lawton_dappermann"  # Lawton Dappermann
+
+[edit.moves]
+who00720 = 13  # Dragster
+whs01460 = 20  # Zephyr Shot
+who00220 = 30  # Dash Storm
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xB66232B5  # MF/FW · wind
+id = "c11700170"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 242, technique = 243, pressure = 186, physical = 193, intelligence = 213, agility = 181, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ronda de vigilância[C]\\nAo fazer um sprint:\\nve
 description.ja = "[CPASSIVE01]見回り[C]\\nダッシュ時：移動速度[CPASSIVE01]+3％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]巡逻[C]\\n冲刺时：移动速度[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]巡邏[C]\\n衝刺時：移動速度[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700170"
+head = "_face/11_VICTORY/c11700170/c11700170.g4tx"
+hair = "#7A706A"
+face = "#FFD5AF"
+iris = "#63424D"
+skin = "#FFD5AF"

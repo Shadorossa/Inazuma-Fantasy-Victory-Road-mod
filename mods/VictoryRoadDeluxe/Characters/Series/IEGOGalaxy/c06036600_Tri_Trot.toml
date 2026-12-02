@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036600"  # Tri & Trot
-moves = [
-  { move = 0x016DEA27, level = 1 },                         # Accelerator Gears
-  { move = 0x13D845C9, level = 15 },                        # Samba Strike
-  { move = 0x14D1ED15, level = 28 },                        # Jumping Jack
-  { move = 0x6C6C932B, level = 38 },                        # Megaton Head
-]
+id = "tri_trot"  # Tri & Trot
+
+[edit.moves]
+whs02090 = 1  # Accelerator Gears
+whs01090 = 15  # Samba Strike
+whs01490 = 28  # Jumping Jack
+whs00910 = 38  # Megaton Head
 
 [[edit.cards]]
-id = 0x8AAF9953  # FW/MF · mountain
+id = "c06036600"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 285, control = 244, technique = 217, pressure = 190, physical = 194, intelligence = 201, agility = 197, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Remate da montanha[C]\\nPoder de [CPASSIVE01]remat
 description.ja = "[CPASSIVE01]山のシュート[C]\\n山属性のFWの味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山之射门[C]\\n所有山属性的前锋的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山之射門[C]\\n所有山屬性的前鋒的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036600"
+head = "_face/06_GO3/c06036600/c06036600.g4tx"
+hair = "#E16C7F"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

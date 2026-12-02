@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160150"  # Horatio Tickner
-moves = [
-  { move = 0x737DCB3F, level = 13 },                        # Pancake Defence
-  { move = 0x2E7B2B84, level = 20 },                        # Thief's Eye
-  { move = 0x4A17EE80, level = 30 },                        # Hunter's Net
-  { move = 0x0E0A3F7A, level = 38 },                        # Spatial Portal
-]
+id = "horatio_tickner"  # Horatio Tickner
+
+[edit.moves]
+whd00810 = 13  # Pancake Defence
+whd00770 = 20  # Thief's Eye
+whd00730 = 30  # Hunter's Net
+whd00840 = 38  # Spatial Portal
 
 [[edit.cards]]
-id = 0xDD4D468A  # DF/MF · forest
+id = "c11160150"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Proteger a vantagem[C]\\nSe estiver a ganhar:\\npo
 description.ja = "[CPASSIVE01]リードを守れ[C]\\nリード中：チーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]守住领先[C]\\n领先时：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]守住領先[C]\\n領先時：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160150"
+head = "_face/11_VICTORY/c11160150/c11160150.g4tx"
+hair = "#2F7269"
+face = "#FEDACA"
+iris = "#12445D"
+skin = "#FFDACA"

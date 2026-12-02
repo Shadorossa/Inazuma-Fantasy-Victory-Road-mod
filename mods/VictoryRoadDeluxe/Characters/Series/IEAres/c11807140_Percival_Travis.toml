@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11807140"  # Percival Travis
 birthday = { month = 9, day = 1 }
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0xB5B7108F, level = 20 },                        # Shadow Stitch
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whd00090 = 20  # Shadow Stitch
+who00630 = 30  # Ultra Moon
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0xF1CEEB1A  # MF/DF · forest
+id = "c11807140"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 296, technique = 244, pressure = 217, physical = 144, intelligence = 305, agility = 193, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cruzeiro do Sul[C]\\nQuando um colega de Floresta 
 description.ja = "[CPASSIVE01]南十字星[C]\\n林属性の味方がボール保持中：テクニック[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]南十字星[C]\\n林属性的队友持球时：技术[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]南十字星[C]\\n林屬性的隊友持球時：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807140"
+head = "_face/11_VICTORY/c11807140/c11807140.g4tx"
+hair = "#69595C"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

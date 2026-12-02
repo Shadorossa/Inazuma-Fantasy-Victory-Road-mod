@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 32127595 カミナリシューズ, GO/Chrono Stone/Galaxy
+id = "thunder_boots"
+base = "eq_sh112901"
+category = "shoes"
+icon_key = "eq_sh9922136"
+icon_png = "eq_sh9922136_Thunder_Boots.png"
+key_id = true
+affinity_position = "none"
+name.es = "Botas trueno"
+name.en = "Thunder boots"
+name.fr = "Crampons éclair"
+name.de = "Blitzschuhe"
+name.it = "Scarpini fulminei"
+name.pt = "Chuteiras Trovão"
+name.ja = "カミナリシューズ"
+name.zh_hans = "雷鸣球鞋"
+name.zh_hant = "雷鳴球鞋"
+description.es = "Estas botas lucen el dibujo de un\nrelámpago."
+description.en = "These football boots are marked with\na lightning bolt."
+description.fr = "Des crampons au design particulièrement\nfrappant."
+description.de = "Mit einem feschen Blitz drauf!"
+description.it = "Scarpini da calcio contraddistinti da un\nfulmine."
+description.pt = "Estas chuteiras têm um raio\ndesenhado na lateral."
+description.ja = "稲妻のマークが入った\nサッカーシューズ。"
+description.zh_hans = "印有闪电标志的\n足球鞋。"
+description.zh_hant = "印有閃電標誌的\n足球鞋。"
+[add.scale_stats]
+kick = 0
+control = 0
+technique = 1.0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x4E6077DA"
+[[add.embed.edit.entry]]  # as eq_sh112901
+item = "VictoryRoadDeluxe.thunder_boots"
+costs = [{ currency = "tk_hr000001", count = 12 }, { currency = "tk_hr000004", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_sh112901
+item = "VictoryRoadDeluxe.thunder_boots"
+price = 10
+currency = "tk_bb000001"

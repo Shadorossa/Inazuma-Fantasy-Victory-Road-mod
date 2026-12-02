@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003670"  # Monty Patten
-moves = [
-  { move = 0x01DB04F5, level = 14 },                        # Defence Scan
-  { move = 0x322F0C40, level = 22 },                        # Spider Web
-  { move = 0x0710C61E, level = 43 },                        # Perimeter Zone
-  { move = 0x2AF65736, level = 50 },                        # Bamboo Pattern
-]
+id = "monty_patten"  # Monty Patten
+
+[edit.moves]
+whd00140 = 14  # Defence Scan
+whd00060 = 22  # Spider Web
+whd00440 = 43  # Perimeter Zone
+whd00170 = 50  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x7037BBF8  # DF/MF · forest
+id = "c01003670"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 201, technique = 204, pressure = 217, physical = 216, intelligence = 269, agility = 192, freedom = 317 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cerca implacável[C]\\nCom um colega defesa de Flo
 description.ja = "[CPASSIVE01]容赦なき柵[C]\\n林属性のDFの味方がピッチにいる間：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]无情栅栏[C]\\n场上有林属性的后卫的队友时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]無情柵欄[C]\\n場上有林屬性的後衛的隊友時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003670"
+head = "_face/01_IE1/c01003670/c01003670.g4tx"
+hair = "#403850"
+face = "#E7AE6B"
+iris = "#C78746"
+skin = "#E7AE6B"

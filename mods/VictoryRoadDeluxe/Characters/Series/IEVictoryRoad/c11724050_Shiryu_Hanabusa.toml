@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11724050"  # Shiryu Hanabusa
-moves = [
-  { move = 0x585098FC, level = 13 },                        # Slice and Dice
-  { move = 0xB8C5883B, level = 20 },                        # God Hand X
-  { move = 0xFF5C8DAF, level = 30 },                        # Shot Stopper
-  { move = 0x53E9C2A3, level = 38 },                        # Capable Hands
-]
+id = "shiryu_hanabusa"  # Shiryu Hanabusa
+
+[edit.moves]
+whd00820 = 13  # Slice and Dice
+whk00530 = 20  # God Hand X
+whk00840 = 30  # Shot Stopper
+whk00880 = 38  # Capable Hands
 
 [[edit.cards]]
-id = 0x7034FE37  # GK/DF · fire
+id = "c11724050"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ordem na defesa[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]最終ラインの秩序[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]后防有序[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]後防有序[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11724050"
+head = "_face/11_VICTORY/c11724050/c11724050.g4tx"
+hair = "#EDC1BE"
+face = "#FECAB8"
+iris = "#67B5B7"
+skin = "#FECBB8"

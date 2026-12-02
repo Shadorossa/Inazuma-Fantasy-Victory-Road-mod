@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150150"  # Cate Heckel
-moves = [
-  { move = 0x61FB16FD, level = 13 },                        # Divine Arrows
-  { move = 0x3B8D915B, level = 20 },                        # Meteor Shower
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x9D236FA3, level = 30 },                        # Sword of the King
-]
+id = "cate_heckel"  # Cate Heckel
+
+[edit.moves]
+whs00310 = 13  # Divine Arrows
+who00420 = 20  # Meteor Shower
+who00790 = 30  # Criss-Cross
+who01030 = 30  # Sword of the King
 
 [[edit.cards]]
-id = 0x9AED3C5A  # MF/FW · fire
+id = "c11150150"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 243, technique = 271, pressure = 196, physical = 200, intelligence = 239, agility = 169, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Chuva de estrelas[C]\\nAo ganhar com [CR]Chuva de 
 description.ja = "[CPASSIVE01]星の雨[C]\\n[CR]メテオシャワー[C]の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]星辰之雨[C]\\n[CR]陨石雨[C]成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]星辰之雨[C]\\n[CR]流星雨[C]成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150150"
+head = "_face/11_VICTORY/c11150150/c11150150.g4tx"
+hair = "#FCC2C1"
+face = "#D9936F"
+iris = "#D3333D"
+skin = "#D9936F"

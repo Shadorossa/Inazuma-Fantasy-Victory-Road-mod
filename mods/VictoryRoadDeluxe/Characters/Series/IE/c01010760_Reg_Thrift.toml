@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010760"  # Reg Thrift
-moves = [
-  { move = 0x4F58F805, level = 9 },                         # Coil Turn
-  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
-  { move = 0x41F3CDC2, level = 33 },                        # Scorching Tackle
-  { move = 0x3F00EDE9, level = 39 },                        # Dash Storm
-]
+id = "reg_thrift"  # Reg Thrift
+
+[edit.moves]
+whd00030 = 9  # Coil Turn
+whd00140 = 21  # Defence Scan
+who00070 = 33  # Scorching Tackle
+who00220 = 39  # Dash Storm
 
 [[edit.cards]]
-id = 0x473B66D0  # DF/MF · mountain
+id = "c01010760"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 146, control = 194, technique = 185, pressure = 240, physical = 211, intelligence = 265, agility = 197, freedom = 313 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fortaleza teimosa da montanha[C]\\nSe estiver a pe
 description.ja = "[CPASSIVE01]山の意地っ張りな要塞[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]山之倔强要塞[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]山之倔強要塞[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010760"
+head = "_face/01_IE1/c01010760/c01010760.g4tx"
+hair = "#937B3D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

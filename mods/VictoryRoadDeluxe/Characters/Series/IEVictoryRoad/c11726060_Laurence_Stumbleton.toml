@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726060"  # Laurence Stumbleton
-moves = [
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0xB60E3C60, level = 30 },                        # Plasma Cut
-  { move = 0xE0DF8DB5, level = 38 },                        # No Future
-  { move = 0x3A4FFB6C, level = 38 },                        # The Ikaros
-]
+id = "laurence_stumbleton"  # Laurence Stumbleton
+
+[edit.moves]
+who00500 = 20  # Heel Drop
+who01000 = 30  # Plasma Cut
+whs02320 = 38  # No Future
+who00520 = 38  # The Ikaros
 
 [[edit.cards]]
-id = 0xF110657F  # MF/FW · fire
+id = "c11726060"  # MF/FW · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Sem Futuro[C]\\nSe estiver a perder: poder de [CPA
 description.ja = "[CPASSIVE01]ノーフューチャー[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]没有未来[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]沒有未來[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726060"
+head = "_face/11_VICTORY/c11726060/c11726060.g4tx"
+hair = "#3C8D8E"
+face = "#FED7AC"
+iris = "#000000"
+skin = "#FED7AC"

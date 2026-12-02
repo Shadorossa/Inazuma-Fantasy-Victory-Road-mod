@@ -1,24 +1,24 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05028050"  # Gabriel Garcia
 moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x6BA49049, level = 21 },                        # Mystic Mist
-  { move = 0x2296A01A, level = 31 },                        # Southern Cross
-  { move = 0x2B8C597E, level = 41 },                        # Fugue Wave
+  { move = "whd00720", level = 1 },                         # Mystifying Mist
+  { move = "whd00900", level = 21 },                        # Mystic Mist
+  { move = "who00430", level = 31 },                        # Southern Cross
+  { move = "who00830", level = 41 },                        # Fugue Wave
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x2C6739AC, level = 20 },                        # wkd00650
+  { move = "wkd00650", level = 20 },                        # wkd00650
 ]
 celebrations = ["VictoryRoadDeluxe.cross_kirino"]
 celebration_auto = "VictoryRoadDeluxe.cross_kirino"
 
 [[edit.cards]]
-id = 0x1F0255BA  # DF/MF · forest
+id = "c05028050"  # DF/MF · forest
 growth_pattern = 1
 growth = "normal"
 stats = { kick = 165, control = 211, technique = 184, pressure = 244, physical = 200, intelligence = 297, agility = 180, freedom = 355 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Bruma da selva[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]密林の霧[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：プレッシャー[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]丛林薄雾[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：压迫[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]叢林薄霧[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：壓迫[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05028050"
+head = "_face/05_GO2/c05028050/c05028050.g4tx"
+hair = "#F2D4B0"
+face = "#F8C79C"
+iris = "#4D7664"
+skin = "#F8C79C"

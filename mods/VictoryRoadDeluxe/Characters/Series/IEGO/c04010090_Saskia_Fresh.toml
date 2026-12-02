@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010090"  # Saskia Fresh
-moves = [
-  { move = 0x3EC287DE, level = 2 },                         # Bubble Gum
-  { move = 0xD3A09353, level = 15 },                        # Hoopsie-Daisy
-  { move = 0x457EB170, level = 22 },                        # Pyrokinetic
-  { move = 0xBBE07677, level = 41 },                        # Sidewinder
-]
+id = "saskia_fresh"  # Saskia Fresh
+
+[edit.moves]
+who00320 = 2  # Bubble Gum
+who01140 = 15  # Hoopsie-Daisy
+who00670 = 22  # Pyrokinetic
+whs01650 = 41  # Sidewinder
 
 [[edit.cards]]
-id = 0x97D4433D  # MF/FW · wind
+id = "c04010090"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 252, technique = 265, pressure = 192, physical = 171, intelligence = 223, agility = 162, freedom = 251 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Roubo relâmpago[C]\\nAo ganhar um duelo: tensão 
 description.ja = "[CPASSIVE01]稲妻の奪取[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]"
 description.zh_hans = "[CPASSIVE01]闪电抢断[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]"
 description.zh_hant = "[CPASSIVE01]閃電搶斷[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010090"
+head = "_face/04_GO1/c04010090/c04010090.g4tx"
+hair = "#908A2A"
+face = "#FFE1B1"
+iris = "#CE4628"
+skin = "#FFE1B1"

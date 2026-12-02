@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11150140"  # Kenard Montemar
-moves = [
-  { move = 0xA8215D7C, level = 13 },                        # The Mountain
-  { move = 0xAD6E4BF9, level = 20 },                        # Harvest
-  { move = 0x72BFA108, level = 30 },                        # Wall of Atlantis
-  { move = 0x60F8D774, level = 38 },                        # Gravestone
-]
+id = "kenard_montemar"  # Kenard Montemar
+
+[edit.moves]
+whd00680 = 13  # The Mountain
+whd00180 = 20  # Harvest
+whd00910 = 30  # Wall of Atlantis
+whd00600 = 38  # Gravestone
 
 [[edit.cards]]
-id = 0x83F60D1B  # DF/FW · mountain
+id = "c11150140"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 247, control = 192, technique = 213, pressure = 235, physical = 271, intelligence = 288, agility = 185, freedom = 213 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Colheita divina[C]\\nPor cada colega de Montanha e
 description.ja = "[CPASSIVE01]神の収穫[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]神之丰收[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]神之豐收[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11150140"
+head = "_face/11_VICTORY/c11150140/c11150140.g4tx"
+hair = "#432656"
+face = "#FECBB8"
+iris = "#D1BE7A"
+skin = "#FDCBB8"

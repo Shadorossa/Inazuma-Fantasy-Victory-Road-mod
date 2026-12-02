@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003240"  # Spike Coiffs
-moves = [
-  { move = 0x7A67325B, level = 20 },                        # Flame Dance
-  { move = 0xB5B7108F, level = 26 },                        # Shadow Stitch
-  { move = 0x5B6C28ED, level = 36 },                        # Invisible Fake
-  { move = 0x427719AC, level = 48 },                        # Gale Dash
-]
+id = "spike_coiffs"  # Spike Coiffs
+
+[edit.moves]
+whd00410 = 20  # Flame Dance
+whd00090 = 26  # Shadow Stitch
+who00260 = 36  # Invisible Fake
+who00270 = 48  # Gale Dash
 
 [[edit.cards]]
-id = 0x5C1340E7  # DF/MF · wind
+id = "c01003240"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 113, control = 244, technique = 262, pressure = 159, physical = 243, intelligence = 274, agility = 174, freedom = 347 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque tenaz[C]\\nQuando um colega ganha um duelo:
 description.ja = "[CPASSIVE01]粘り強い技[C]\\n味方のデュエル勝利時：移動速度[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]顽强把戏[C]\\n队友赢得对决时：移动速度[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]頑強把戲[C]\\n隊友贏得對決時：移動速度[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003240"
+head = "_face/01_IE1/c01003240/c01003240.g4tx"
+hair = "#747239"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

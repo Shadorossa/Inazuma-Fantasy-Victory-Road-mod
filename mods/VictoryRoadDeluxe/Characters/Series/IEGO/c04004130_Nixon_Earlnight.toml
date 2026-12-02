@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04004130"  # Nixon Earlnight
-moves = [
-  { move = 0xA9E3374B, level = 18 },                        # Cyclone Sprint
-  { move = 0xB0F8060A, level = 20 },                        # Ozone Flayer
-  { move = 0x039DBAAC, level = 38 },                        # Land of Ice
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
+id = "nixon_earlnight"  # Nixon Earlnight
+
+[edit.moves]
+whd00780 = 18  # Cyclone Sprint
+whd00790 = 20  # Ozone Flayer
+whd00240 = 38  # Land of Ice
+whd00880 = 38  # Side Swipe
 
 [[edit.cards]]
-id = 0xDEFB7F67  # DF/MF · wind
+id = "c04004130"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Guardião da enseada[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]入り江の守護者[C]\\nDFの[CPASSIVE01]青葉学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]海湾守护者[C]\\n所有后卫的[CPASSIVE01]青叶学园[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]海灣守護者[C]\\n所有後衛的[CPASSIVE01]青葉學園[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04004130"
+head = "_face/04_GO1/c04004130/c04004130.g4tx"
+hair = "#DAD4BC"
+face = "#FFE1B3"
+iris = "#E47E0E"
+skin = "#FFE1B3"

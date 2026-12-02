@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726090"  # Nicolas Pirrant
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0xBBE07677, level = 20 },                        # Sidewinder
-  { move = 0x232D05EC, level = 30 },                        # Tiger Drive
-  { move = 0xB1FBC783, level = 38 },                        # Reflect Buster
-]
+id = "nicolas_pirrant"  # Nicolas Pirrant
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+whs01650 = 20  # Sidewinder
+whs00960 = 30  # Tiger Drive
+whs00280 = 38  # Reflect Buster
 
 [[edit.cards]]
-id = 0x768879B0  # FW/MF · mountain
+id = "c11726090"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Pernas Frescas no Final II[C]\\nNo último terço 
 description.ja = "[CPASSIVE01]終盤のフレッシュレッグ II[C]\\n各ハーフの最後の3分の1：チーム全員のキック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]末段的充沛腿力 II[C]\\n每个半场的最后三分之一：全队踢力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]末段的充沛腿力 II[C]\\n每個半場的最後三分之一：全隊踢力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726090"
+head = "_face/11_VICTORY/c11726090/c11726090.g4tx"
+hair = "#2E513B"
+face = "#B3775D"
+iris = "#438584"
+skin = "#B3775D"

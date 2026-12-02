@@ -1,29 +1,25 @@
 type = "VRFW.Character"
 read_order = "CrossSeries"
-schema = 2
+schema = 3
 language = "en"
 
 [[add]]
 id = "destin_billows_cross"  # Destin Billows (Cross)
-base = "c11010010"
+template = "c11010010"
 order = 81
+team = "cross_belong_team"  # crc32("cross_belong_team")
 
 [add.base_row]
-id = 0x7485C810  # crc32("c90000370")
-name = "c90000370"
-team_1 = 0x654AA7B3  # crc32("cross_belong_team")
-team_2 = 0xC05A9FA9  # the team_1 of c11010010 (the team of origin)
+team_2 = "the_team_1_of_c11010200"  # the team_1 of c11010010 (the team of origin)
 
 [add.new_model]
-id = 0x0E61B941  # crc32("c90000370_model")
-from = 0xF14C8E3F  # model of c11010010
+from = "c11010010"  # model of c11010010
 order = 89
 [add.new_model.cells]
 head_mesh_path = "_face/90_CROSS/c90000370/c90000370.g4md"
 
 [[add.cards]]
-id = 0x3485DC3A  # crc32("c90000370_card")
-from = 0xC19FE60C  # Destin Billows's first card (c11010010)
+from = "c11010010"  # Destin Billows's first card (c11010010)
 order = 86
 element = "forest"
 position = "mf"
@@ -60,3 +56,17 @@ on = ["face"]
 cards = ["c90000370_card"]
 staff = true
 priority = 20
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000370"  # destin_billows_cross
+id = "0x7485C810"
+head = "_face/90_CROSS/c90000370/c90000370.g4tx"
+hair = "#51FBDE"
+face = "#FECBB8"
+iris = "#213773"
+skin = "#FECBB8"
+zones = { face = "c90000370_face.png", hair = "c90000370_hair.png" }

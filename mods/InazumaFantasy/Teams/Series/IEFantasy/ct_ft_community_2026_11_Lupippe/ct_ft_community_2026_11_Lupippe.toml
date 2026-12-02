@@ -1,0 +1,29 @@
+type = "VRFW.Team"
+schema = 3
+# Lupippe: the community team of November 2026 (key evt_ct_ft_community_2026_11), sent by its owner as the file the
+# game's «Export» row wrote for his squad (BasicQOL's team dock), saved unchanged beside this file as
+# ct_ft_community_2026_11_Lupippe.vrtm. Its first team gives the formation (F-Raimon 4-3-3), the kit (Japanese
+# Resistance), the special tactics, the members with their slots, shirt numbers and captain, and each member's moves,
+# Spirit / Mix, move grades and level; nothing of it is written by hand here. The crest stays the team's own (below).
+
+[[add]]
+order = 4  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+stadium = "s74g001"  # s74g001 Camelot Castle
+roster = "exact"
+name = "Lupippe"
+emblem = "InazumaFantasy.ct_ft_community_2026_11"  # its crest, embedded below
+export = "Teams/Series/IEFantasy/ct_ft_community_2026_11_Lupippe/ct_ft_community_2026_11_Lupippe.vrtm"
+
+# The crest of Lupippe, worn by `emblem = "<mod>.<id>"` above; its picture is the PNG of the same name beside this file.
+# `key` is the team's key: the seed of the crest item's key and name text, kept from when the team declared the crest
+# (saves keep the items and their catalog numbers).
+[[add.embed]]
+type = "VRFW.Emblem"
+schema = 1
+
+[[add.embed.add]]
+id = "ct_ft_community_2026_11"
+key = "evt_ct_ft_community_2026_11"
+png = "ct_ft_community_2026_11_Lupippe.png"
+base = "em010001"
+name = "Lupippe"

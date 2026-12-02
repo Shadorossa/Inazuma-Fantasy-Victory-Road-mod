@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004500"  # Pete LeGume
-moves = [
-  { move = 0x73C5AF40, level = 8 },                         # Dash Accelerator
-  { move = 0x025FD09B, level = 32 },                        # Volcano Cut
-  { move = 0xDCF43422, level = 39 },                        # Aurora Dribble
-  { move = 0x31ABD82E, level = 54 },                        # Circus Block
-]
+id = "pete_legume"  # Pete LeGume
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+whd00340 = 32  # Volcano Cut
+who00290 = 39  # Aurora Dribble
+whd00260 = 54  # Circus Block
 
 [[edit.cards]]
-id = 0xA0E7ABDF  # DF/MF · fire
+id = "c01004500"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 205, control = 196, technique = 198, pressure = 224, physical = 251, intelligence = 270, agility = 204, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira constante[C]\\nSe estiver a perder: poder
 description.ja = "[CPASSIVE01]不断の防壁[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]不懈屏障[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]不懈屏障[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004500"
+head = "_face/01_IE1/c01004500/c01004500.g4tx"
+hair = "#506070"
+face = "#EFAD6B"
+iris = "#77AFA6"
+skin = "#EEAC6A"

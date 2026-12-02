@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028860"  # Fawn Blossom
-moves = [
-  { move = 0x6DD736DD, level = 7 },                         # Ribbon Shower
-  { move = 0x19025F83, level = 14 },                        # Quick Draw
-  { move = 0x039DBAAC, level = 27 },                        # Land of Ice
-  { move = 0x0D368F6B, level = 40 },                        # Heaven's Time
-]
+id = "fawn_blossom"  # Fawn Blossom
 VRFW.MoveGrades = [
   { Move = 0x6DD736DD, Grade = 1 },                         # Ribbon Shower
 ]
 
+[edit.moves]
+who00440 = 7  # Ribbon Shower
+whd00050 = 14  # Quick Draw
+whd00240 = 27  # Land of Ice
+who00200 = 40  # Heaven's Time
+
 [[edit.cards]]
-id = 0xFF9B694F  # DF/MF · mountain
+id = "c02028860"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 165, control = 223, technique = 216, pressure = 162, physical = 238, intelligence = 225, agility = 174, freedom = 389 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Cadeia do planalto[C]\\nAo ganhar um bloqueio: ten
 description.ja = "[CPASSIVE01]台地の連鎖[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]高原连锁[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]高原連鎖[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028860"
+head = "_face/02_IE2/c02028860/c02028860.g4tx"
+hair = "#C9CE46"
+face = "#F1B67B"
+iris = "#4C6389"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023640"  # Argie Bargie
-moves = [
-  { move = 0x7CACF0B0, level = 1 },                         # Horn Train
-  { move = 0x5643C944, level = 1 },                         # Killer Slide
-  { move = 0xB7F1AED6, level = 10 },                        # Double Cyclone
-  { move = 0x7BA5586C, level = 65 },                        # Mad Express
-]
+id = "argie_bargie"  # Argie Bargie
+
+[edit.moves]
+whd00110 = 1  # Horn Train
+whd00020 = 1  # Killer Slide
+whd00390 = 10  # Double Cyclone
+whd00510 = 65  # Mad Express
 
 [[edit.cards]]
-id = 0x1032A1C6  # DF/MF · forest
+id = "c02023640"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Investida desleal[C]\\nQuando um aliado de [CPASSI
 description.ja = "[CPASSIVE01]卑劣な突撃[C]\\n[CPASSIVE01]帝国学園[C]の味方のデュエル勝利時：\\n相手チームのテンション[CPASSIVE01]-2[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]卑劣冲撞[C]\\n[CPASSIVE01]帝国[C]的队友赢得对决时：对方的气势[CPASSIVE01]-2[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]卑劣衝撞[C]\\n[CPASSIVE01]帝國[C]的隊友贏得對決時：對方的氣勢[CPASSIVE01]-2[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023640"
+head = "_face/02_IE2/c02023640/c02023640.g4tx"
+hair = "#5D3C4A"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

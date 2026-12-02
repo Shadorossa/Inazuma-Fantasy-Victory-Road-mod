@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002130"  # Theakston Plank
-moves = [
-  { move = 0xAC6D8A70, level = 10 },                        # Rainbow Arc
-  { move = 0x259F08C6, level = 20 },                        # Whirlwind Twister
-  { move = 0x4E9A9232, level = 32 },                        # Spinning Cut
-  { move = 0xA8E0F6C2, level = 49 },                        # Kung Fu Header
-]
+id = "theakston_plank"  # Theakston Plank
+
+[edit.moves]
+whs00490 = 10  # Rainbow Arc
+who00030 = 20  # Whirlwind Twister
+whd00130 = 32  # Spinning Cut
+whs00290 = 49  # Kung Fu Header
 
 [[edit.cards]]
-id = 0xA9A80F1C  # FW/MF · wind
+id = "c01002130"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 255, technique = 193, pressure = 174, physical = 159, intelligence = 155, agility = 174, freedom = 355 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Cometa infantil[C]\\nPoder de [CR]Chute do Cometa[
 description.ja = "[CPASSIVE01]小さな彗星[C]\\nチーム全員の[CR]彗星シュート[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]孩童彗星[C]\\n全队[CR]彗星飞射[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]孩童彗星[C]\\n全隊[CR]彗星射門[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002130"
+head = "_face/01_IE1/c01002130/c01002130.g4tx"
+hair = "#CDB55F"
+face = "#E9B06D"
+iris = ""
+skin = "#E2AB6C"

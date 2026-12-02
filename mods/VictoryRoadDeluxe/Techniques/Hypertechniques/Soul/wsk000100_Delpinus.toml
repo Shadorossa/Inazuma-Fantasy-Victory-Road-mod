@@ -1,0 +1,21 @@
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+# The Delpinus soul (aura type 3) of the Spirit slot: its SP at every level, its level-up cost group and its 6 reel
+# slots (fields: Framework/Schemas/souls.toml), and its menu loop: the menus' 3D preview plays the `menu_std01`
+# clip of its Galaxy pack (Menus/Loops/galaxy_aura_packs/galaxy_a000100.g4pk) on its model.
+
+[[add]]
+id = "wsk000100"  # Delpinus
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+sp = [100, 120, 150, 200, 250]
+level_costs = "slow"
+roulette = ["catch_up:2", "miss", "catch_up:2", "catch_up:1", "numbness_minus:1", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+[[add.embed.add]]
+id = "a000100"
+model = "a000100"
+auras = ["wsk000100"]

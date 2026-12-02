@@ -1,0 +1,23 @@
+type = "VRFW.Framework.DeclSchema"
+# Schema of the starting grade switch: a mod that owns the move grades turns off the starting grades the cards declare
+# (`VRFW.MoveGrades`, Techniques/Grades/Scripts/move_grades.lua). Unknown keys or wrong types leave the declaration out with a warning.
+schema = 1
+
+[[add]]
+id = "VRFW.Hissatsu.StartingGrades"
+version = 1
+label = "Starting move grades"
+label_es = "Niveles iniciales de supertécnicas"
+doc = "Whether the starting grades the cards declare (VRFW.MoveGrades) raise saved players' moves; one declaration with `apply = false` turns them off."
+doc_es = "Si los niveles iniciales que declaran las cartas (VRFW.MoveGrades) suben las supertécnicas de los jugadores guardados; una declaración con `apply = false` los apaga."
+
+[add.entry.StartingGrades]
+doc = "the starting grade switch of one mod"
+apply = { type = "bool", required = true, doc = "false: the cards' starting grades never raise a move (the declaring mod owns the grades)" }
+when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
+
+[add.entry.StartingGrades.id]
+type = "name"
+required = true
+doc = "key <mod>.<name> (a-z 0-9 _)"
+v1_key = "name"

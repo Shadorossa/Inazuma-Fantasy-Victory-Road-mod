@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11130100"  # Drako Bonner
-moves = [
-  { move = 0x79E3E635, level = 13 },                        # Racing Flame
-  { move = 0x93885A64, level = 20 },                        # Fire Drill
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "drako_bonner"  # Drako Bonner
+
+[edit.moves]
+whd00610 = 13  # Racing Flame
+whd01070 = 20  # Fire Drill
+who00630 = 30  # Ultra Moon
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x68DA3DBF  # MF/DF · fire
+id = "c11130100"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 242, control = 238, technique = 219, pressure = 186, physical = 215, intelligence = 208, agility = 186, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Fumaça da Forja[C]\\nQuando um colega de Fogo gan
 description.ja = "[CPASSIVE01]鍛冶場の煙[C]\\n火属性の味方のデュエル勝利時：プレッシャー[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]锻炉之烟[C]\\n火属性的队友赢得对决时：压迫[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鍛爐之煙[C]\\n火屬性的隊友贏得對決時：壓迫[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11130100"
+head = "_face/11_VICTORY/c11130100/c11130100.g4tx"
+hair = "#35586E"
+face = "#FDC0A1"
+iris = "#000000"
+skin = "#FDC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006190"  # Ken Sewer
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0x4523C86D, level = 14 },                        # Killer Blade
-  { move = 0xEBD03938, level = 35 },                        # Utter Gutsiness Catch
-  { move = 0x47657634, level = 57 },                        # Flame Breath
-]
+id = "ken_sewer"  # Ken Sewer
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00190 = 14  # Killer Blade
+whk00250 = 35  # Utter Gutsiness Catch
+whk00290 = 57  # Flame Breath
 
 [[edit.cards]]
-id = 0xDC2570C1  # GK/DF · forest
+id = "c01006190"  # GK/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 162, control = 200, technique = 167, pressure = 269, physical = 184, intelligence = 217, agility = 251, freedom = 417 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Guarda desperta[C]\\nAo ganhar um duelo: poder de 
 description.ja = "[CPASSIVE01]目覚めた守り[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]清醒守卫[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]清醒守衛[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006190"
+head = "_face/01_IE1/c01006190/c01006190.g4tx"
+hair = "#F8D8AF"
+face = "#EFCE99"
+iris = "#000000"
+skin = "#EFCE99"

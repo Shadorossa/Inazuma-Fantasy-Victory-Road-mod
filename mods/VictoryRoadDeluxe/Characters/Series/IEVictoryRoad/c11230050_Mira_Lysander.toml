@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11230050"  # Mira Lysander
-moves = [
-  { move = 0xDF8CB373, level = 13 },                        # Sonic Shot
-  { move = 0x016DEA27, level = 20 },                        # Accelerator Gears
-  { move = 0x828A53C8, level = 30 },                        # Plasma Ball
-  { move = 0xAEEA9F97, level = 38 },                        # Sigma Zone
-]
+id = "mira_lysander"  # Mira Lysander
+
+[edit.moves]
+whs01610 = 13  # Sonic Shot
+whs02090 = 20  # Accelerator Gears
+whs01970 = 30  # Plasma Ball
+whd00380 = 38  # Sigma Zone
 
 [[edit.cards]]
-id = 0x92FBD163  # FW/DF · wind
+id = "c11230050"  # FW/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mais Rápida que Seu Eco[C]\\nVelocidade de movime
 description.ja = "[CPASSIVE01]こだまより速く[C]\\n「スピードスター」の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]快过回声[C]\\n所有「速度型」的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]快過回聲[C]\\n所有「速度型」的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11230050"
+head = "_face/11_VICTORY/c11230050/c11230050.g4tx"
+hair = "#3A4B53"
+face = "#D2A192"
+iris = "#7585A6"
+skin = "#D2A192"

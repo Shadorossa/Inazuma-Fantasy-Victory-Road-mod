@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07030050"  # Oleander Meadows
+id = "oleander_meadows"  # Oleander Meadows
 birthday = { month = 3, day = 5 }
-moves = [
-  { move = 0x8D9AC3F9, level = 13 },                        # Twister Trap
-  { move = 0x3C843987, level = 20 },                        # Flurry Dash
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-]
+
+[edit.moves]
+whd01460 = 13  # Twister Trap
+who00020 = 20  # Flurry Dash
+who00810 = 30  # Dance on Air
+whd00170 = 38  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0x704945CC  # DF/GK · mountain
+id = "c07030050"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Pradaria lunar[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]月の草原[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]月之草原[C]\\n场上每有1名山属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]月之草原[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030050"
+head = "_face/07_ARES/c07030050/c07030050.g4tx"
+hair = "#4C5260"
+face = "#FDC7A1"
+iris = "#2B2024"
+skin = "#FDC7A1"

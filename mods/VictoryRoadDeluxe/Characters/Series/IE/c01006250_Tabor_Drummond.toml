@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006250"  # Tabor Drummond
-moves = [
-  { move = 0x8DFA4265, level = 13 },                        # Toughness Block
-  { move = 0xC2BBD4A2, level = 18 },                        # Wild Claw
-  { move = 0xBFCC20E7, level = 30 },                        # Wood Chopper
-  { move = 0xF08DB620, level = 33 },                        # Whirlwind
-]
+id = "tabor_drummond"  # Tabor Drummond
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00160 = 18  # Wild Claw
+whk00130 = 30  # Wood Chopper
+whk00140 = 33  # Whirlwind
 
 [[edit.cards]]
-id = 0x72D68194  # GK/DF · mountain
+id = "c01006250"  # GK/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 140, control = 201, technique = 150, pressure = 236, physical = 213, intelligence = 161, agility = 221, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Ferrolho imperturbável[C]\\nCom um colega da sua 
 description.ja = "[CPASSIVE01]動じない閂[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「壁」の味方全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]沉稳门闩[C]\\n场上有同队的同属性的队友时：\\n所有「铁壁」的队友的[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]沉穩門閂[C]\\n場上有同隊的同屬性的隊友時：\\n所有「鐵壁」的隊友的[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006250"
+head = "_face/01_IE1/c01006250/c01006250.g4tx"
+hair = "#DAD7A0"
+face = "#EAB371"
+iris = "#000000"
+skin = "#EAB371"

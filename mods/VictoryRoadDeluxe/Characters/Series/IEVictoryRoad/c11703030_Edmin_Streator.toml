@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11703030"  # Edmin Streator
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x750E6DAB, level = 30 },                        # Matador Feint
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-]
+id = "edmin_streator"  # Edmin Streator
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+who00630 = 20  # Ultra Moon
+who00550 = 30  # Matador Feint
+who00480 = 38  # Field of Force
 
 [[edit.cards]]
-id = 0xC1793268  # MF/GK · forest
+id = "c11703030"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Parar e Verificar[C]\\nPor cada colega com uma sup
 description.ja = "[CPASSIVE01]ストップ・アンド・チェック[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]停下并检查[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：\\n对方全队技术[CPASSIVE01]-2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]停下並檢查[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：\\n對方全隊技術[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11703030"
+head = "_face/11_VICTORY/c11703030/c11703030.g4tx"
+hair = "#51435C"
+face = "#FEE0D6"
+iris = "#D7AFA7"
+skin = "#FEE0D6"

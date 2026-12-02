@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11711010"  # Barcley Dover
-moves = [
-  { move = 0x592A96B4, level = 13 },                        # Afterimage
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x4E5B398C, level = 30 },                        # Acrobat Bomber
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "barcley_dover"  # Barcley Dover
+
+[edit.moves]
+who00160 = 13  # Afterimage
+who00630 = 30  # Ultra Moon
+whs00520 = 30  # Acrobat Bomber
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x6426B1D1  # FW/MF · forest
+id = "c11711010"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Imagem Persistente[C]\\nPor cada colega «Ilusioni
 description.ja = "[CPASSIVE01]残像の幻[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]残留幻影[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]殘留幻影[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11711010"
+head = "_face/11_VICTORY/c11711010/c11711010.g4tx"
+hair = "#D1D4DD"
+face = "#FEE0D6"
+iris = "#E89758"
+skin = "#FDE0D6"

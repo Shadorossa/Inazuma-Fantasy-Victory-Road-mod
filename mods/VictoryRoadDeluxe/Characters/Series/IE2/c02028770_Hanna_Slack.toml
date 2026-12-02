@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028770"  # Hanna Slack
-moves = [
-  { move = 0x695A4A6F, level = 12 },                        # Magic
-  { move = 0x1F0836D6, level = 21 },                        # Comet Shot
-  { move = 0xC7A9BB3A, level = 29 },                        # Whirlwind Cut
-  { move = 0xC42D6F54, level = 52 },                        # Aikido
-]
+id = "hanna_slack"  # Hanna Slack
+
+[edit.moves]
+who00240 = 12  # Magic
+whs00140 = 21  # Comet Shot
+who00180 = 29  # Whirlwind Cut
+who00380 = 52  # Aikido
 
 [[edit.cards]]
-id = 0xEDDC1F33  # MF/FW · wind
+id = "c02028770"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 248, technique = 257, pressure = 190, physical = 174, intelligence = 225, agility = 182, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ligação ligeira[C]\\nQuando um colega da sua pr�
 description.ja = "[CPASSIVE01]軽やかな連携[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]轻盈联动[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]輕盈聯動[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028770"
+head = "_face/02_IE2/c02028770/c02028770.g4tx"
+hair = "#844C5F"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

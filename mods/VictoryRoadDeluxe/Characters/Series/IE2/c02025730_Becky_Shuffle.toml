@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025730"  # Becky Shuffle
-moves = [
-  { move = 0x4E5B398C, level = 34 },                        # Acrobat Bomber
-  { move = 0x70417B2E, level = 42 },                        # Deceptor Dribble
-  { move = 0x4890FB67, level = 42 },                        # Twin Boost
-  { move = 0x2C3D95DD, level = 54 },                        # Sleeping Dust
-]
+id = "becky_shuffle"  # Becky Shuffle
 VRFW.MoveGrades = [
   { Move = 0x4E5B398C, Grade = 1 },                         # Acrobat Bomber
 ]
 
+[edit.moves]
+whs00520 = 34  # Acrobat Bomber
+who00250 = 42  # Deceptor Dribble
+whs00020 = 42  # Twin Boost
+whd00470 = 54  # Sleeping Dust
+
 [[edit.cards]]
-id = 0x7BDA02EA  # FW/DF · forest
+id = "c02025730"  # FW/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Discurso do intervalo[C]\\nNo início de cada part
 description.ja = "[CPASSIVE01]ハーフタイムの檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]中场的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]中場的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025730"
+head = "_face/02_IE2/c02025730/c02025730.g4tx"
+hair = "#CFB641"
+face = "#ECB990"
+iris = "#495473"
+skin = "#ECB990"

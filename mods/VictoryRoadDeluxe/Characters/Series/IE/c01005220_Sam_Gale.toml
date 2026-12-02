@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01005220"  # Sam Gale
-moves = [
-  { move = 0xBE0E4AD0, level = 14 },                        # Fireball Knuckle
-  { move = 0xF14FDC17, level = 20 },                        # Shot Pocket
-  { move = 0xA6D711A6, level = 25 },                        # Full Power Shield
-  { move = 0xDCA94D3F, level = 52 },                        # Flash Upper
-]
+id = "sam_gale"  # Sam Gale
+
+[edit.moves]
+whk00030 = 14  # Fireball Knuckle
+whk00040 = 20  # Shot Pocket
+whk00120 = 25  # Full Power Shield
+whk00570 = 52  # Flash Upper
 
 [[edit.cards]]
-id = 0x2F22B8BD  # GK/MF · fire
+id = "c01005220"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça sólida[C]\\nAo ganhar um duelo: poder de
 description.ja = "[CPASSIVE01]堅牢な鎧[C]\\nデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]坚实铠甲[C]\\n赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]堅實鎧甲[C]\\n贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005220"
+head = "_face/01_IE1/c01005220/c01005220.g4tx"
+hair = "#43586D"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027420"  # Will Reynard
-moves = [
-  { move = 0xA3392D01, level = 14 },                        # Rainbow Bubble Burst
-  { move = 0x2A4E3349, level = 29 },                        # Heart Beat
-  { move = 0xFB8202AD, level = 48 },                        # Gaussian Goal
-  { move = 0xD32B8500, level = 63 },                        # Atomic Spin
-]
+id = "will_reynard"  # Will Reynard
+
+[edit.moves]
+whs01740 = 14  # Rainbow Bubble Burst
+who00930 = 29  # Heart Beat
+whs02030 = 48  # Gaussian Goal
+whs02200 = 63  # Atomic Spin
 
 [[edit.cards]]
-id = 0x0F297BF7  # FW/MF · forest
+id = "c05027420"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 329, control = 243, technique = 231, pressure = 196, physical = 178, intelligence = 215, agility = 170, freedom = 263 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Impulso de canhoneiro[C]\\nQuando um colega «Canh
 description.ja = "[CPASSIVE01]砲撃手の勢い[C]\\n「キャノン」の味方のシュート時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]重炮手的冲劲[C]\\n「重炮手」的队友射门时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]重砲手的衝勁[C]\\n「重砲手」的隊友射門時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027420"
+head = "_face/05_GO2/c05027420/c05027420.g4tx"
+hair = "#F0EBCB"
+face = "#FFE1B2"
+iris = "#6D8077"
+skin = "#FFE1B2"

@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001220_5000"  # Dracon Yale
-moves = [
-  { move = 0x1C4D4906, level = 1 },                         # Whirlpool
-  { move = 0xDA3FF6C9, level = 16 },                        # Criss-Cross
-  { move = 0x0DCADC54, level = 20 },                        # Emperor Penguin 7
-  { move = 0xA2BF7076, level = 60 },                        # Side Swipe
-]
+
+[edit.moves]
+whd00750 = 1  # Whirlpool
+who00790 = 16  # Criss-Cross
+whs01480 = 20  # Emperor Penguin 7
+whd00880 = 60  # Side Swipe
 
 [[edit.cards]]
-id = 0xBA6B6274  # DF/MF · wind
+id = "c04001220_5000"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 135, control = 220, technique = 142, pressure = 220, physical = 231, intelligence = 293, agility = 207, freedom = 393 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001220_5000"
+head = "_face/04_GO1/c04001221/c04001221.g4tx"
+hair = "#D5DABC"
+face = "#D6A05A"
+iris = "#8E6B93"
+skin = "#D6A05A"

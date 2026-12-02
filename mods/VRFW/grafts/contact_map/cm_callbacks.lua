@@ -141,7 +141,7 @@ function OnInit()
     VRFW.param.clear(KEY_SET)
   end
   if VRFW.recruit == nil then
-    Log("error", "VRFW.recruit missing (the menu part's lua\\_all\\62_recruit.lua did not run in this VM)")
+    Log("error", "VRFW.recruit missing (the menu part's lua\\_all\\062_recruit.lua did not run in this VM)")
     return
   end
   VRFW.recruit.refresh()                        -- the club counts of the element / position requirements, fresh
@@ -497,7 +497,6 @@ function Step()
   end
   -- Redraws when a texture came in, or when the last one finished loading.
   if ready and Kit.waiting then
-    Kit.settle()
     if tex_changed or not Kit.pending() then
       tex_changed = false
       DrawAll()

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11736080"  # Azure Marcet
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0xDCC9CCA3, level = 20 },                        # Tesla Coil
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "azure_marcet"  # Azure Marcet
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd01000 = 20  # Tesla Coil
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0x52F36141  # DF/MF · forest
+id = "c11736080"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Olho de Peixe[C]\\nQuando um colega «Cérebro» g
 description.ja = "[CPASSIVE01]魚の目[C]\\n「頭脳派」の味方のブロック成功時：コントロール[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]鱼眼[C]\\n「智将」的队友拦截成功时：控球[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]魚眼[C]\\n「智將」的隊友攔截成功時：控球[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11736080"
+head = "_face/11_VICTORY/c11736080/c11736080.g4tx"
+hair = "#2E447D"
+face = "#FEDACA"
+iris = "#162053"
+skin = "#FFDACA"

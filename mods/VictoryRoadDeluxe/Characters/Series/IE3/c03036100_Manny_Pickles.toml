@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036100"  # Manny Pickles
-moves = [
-  { move = 0x166B0073, level = 33 },                        # Super Armadillo
-  { move = 0x73C5AF40, level = 46 },                        # Dash Accelerator
-  { move = 0x79E3E635, level = 49 },                        # Racing Flame
-  { move = 0xA8215D7C, level = 54 },                        # The Mountain
-]
+id = "manny_pickles"  # Manny Pickles
+
+[edit.moves]
+who00110 = 33  # Super Armadillo
+who00050 = 46  # Dash Accelerator
+whd00610 = 49  # Racing Flame
+whd00680 = 54  # The Mountain
 
 [[edit.cards]]
-id = 0xDDD8A071  # DF/MF · forest
+id = "c03036100"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 120, control = 216, technique = 212, pressure = 167, physical = 234, intelligence = 231, agility = 153, freedom = 355 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Ferrolho da floresta[C]\\nPoder de [CPASSIVE01]blo
 description.ja = "[CPASSIVE01]森の閂[C]\\n「壁」の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]森林之门闩[C]\\n所有「铁壁」的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]森林之門閂[C]\\n所有「鐵壁」的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036100"
+head = "_face/03_IE3/c03036100/c03036100.g4tx"
+hair = "#604637"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

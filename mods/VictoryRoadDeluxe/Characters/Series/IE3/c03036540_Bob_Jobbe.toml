@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036540"  # Bob Jobbe
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x1D4E888F, level = 14 },                        # Condor Dive
-  { move = 0xAB6422AC, level = 24 },                        # Phantom Shot
-  { move = 0x31ABD82E, level = 58 },                        # Circus Block
-]
+id = "bob_jobbe"  # Bob Jobbe
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whs00240 = 14  # Condor Dive
+whs00090 = 24  # Phantom Shot
+whd00260 = 58  # Circus Block
 
 [[edit.cards]]
-id = 0xBEBDCDA9  # FW/DF · mountain
+id = "c03036540"  # FW/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 257, control = 243, technique = 209, pressure = 192, physical = 189, intelligence = 193, agility = 194, freedom = 297 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Rajada da montanha[C]\\nQuando um colega «Fera» 
 description.ja = "[CPASSIVE01]山のラッシュ[C]\\n「野獣」の味方がボール保持中：\\n[CR]ターザンキック[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]山之爆发[C]\\n「野兽」的队友持球时：[CR]泰山飞踢[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]山之爆發[C]\\n「野獸」的隊友持球時：[CR]泰山神踢[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036540"
+head = "_face/03_IE3/c03036540/c03036540.g4tx"
+hair = "#3B5061"
+face = "#C59349"
+iris = "#000000"
+skin = "#C59349"

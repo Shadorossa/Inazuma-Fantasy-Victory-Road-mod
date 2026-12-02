@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009990"  # Simon Stryker
-moves = [
-  { move = 0x44E1A25A, level = 12 },                        # Pressure Punch
-  { move = 0xD824318D, level = 13 },                        # Swan Dive
-  { move = 0x94E17324, level = 20 },                        # Tornado Catch
-  { move = 0xBD8A9EBE, level = 66 },                        # Infinite Wall
-]
+id = "simon_stryker"  # Simon Stryker
+
+[edit.moves]
+whk00090 = 12  # Pressure Punch
+whk00370 = 13  # Swan Dive
+whk00100 = 20  # Tornado Catch
+whk00230 = 66  # Infinite Wall
 
 [[edit.cards]]
-id = 0x8A55312F  # GK/DF · forest
+id = "c01009990"  # GK/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha vigilante da floresta[C]\\nCom um colega g
 description.ja = "[CPASSIVE01]森の警戒の城壁[C]\\n林属性のGKの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]森之警戒城墙[C]\\n场上有林属性的门将的队友时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]森之警戒城牆[C]\\n場上有林屬性的門將的隊友時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009990"
+head = "_face/01_IE1/c01009990/c01009990.g4tx"
+hair = "#635631"
+face = "#E7B06F"
+iris = "#7C7B52"
+skin = "#E7B06F"

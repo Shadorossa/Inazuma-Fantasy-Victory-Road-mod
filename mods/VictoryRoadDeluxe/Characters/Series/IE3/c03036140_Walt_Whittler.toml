@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036140"  # Walt Whittler
-moves = [
-  { move = 0x88B554E0, level = 20 },                        # Galatyn
-  { move = 0xD824318D, level = 36 },                        # Swan Dive
-  { move = 0x96A7CD7D, level = 38 },                        # Tsunami Wall
-  { move = 0xC7F4C227, level = 40 },                        # Shot Trap
-]
+id = "walt_whittler"  # Walt Whittler
+
+[edit.moves]
+whk00610 = 20  # Galatyn
+whk00370 = 36  # Swan Dive
+whk00200 = 38  # Tsunami Wall
+whk00660 = 40  # Shot Trap
 
 [[edit.cards]]
-id = 0xB9B46575  # GK/MF · wind
+id = "c03036140"  # GK/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Couraça do vento[C]\\nPor cada colega «Capitão�
 description.ja = "[CPASSIVE01]風の鎧[C]\\nピッチ上の「キャプテン」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之铠甲[C]\\n场上每有1名「队长」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之鎧甲[C]\\n場上每有1名「隊長」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036140"
+head = "_face/03_IE3/c03036140/c03036140.g4tx"
+hair = "#4C493C"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

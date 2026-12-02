@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010960"  # Sagaminator
-moves = [
-  { move = 0x73C5AF40, level = 6 },                         # Dash Accelerator
-  { move = 0xB1FBC783, level = 18 },                        # Reflect Buster
-  { move = 0x1162A8AF, level = 26 },                        # Bewilder Blast
-  { move = 0x2F78EA0D, level = 42 },                        # Triangle Z
-]
+id = "sagaminator"  # Sagaminator
+
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+whs00280 = 18  # Reflect Buster
+who00510 = 26  # Bewilder Blast
+whs00260 = 42  # Triangle Z
 
 [[edit.cards]]
-id = 0x4DA54BDA  # FW/MF · forest
+id = "c01010960"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 257, technique = 243, pressure = 192, physical = 170, intelligence = 205, agility = 177, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Faro voraz da floresta[C]\\nPor cada colega de [CP
 description.ja = "[CPASSIVE01]森の貪欲な嗅覚[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]森之贪婪嗅觉[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]森之貪婪嗅覺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010960"
+head = "_face/01_IE1/c01010960/c01010960.g4tx"
+hair = "#F1D647"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030510"  # Majdi Ismail
-moves = [
-  { move = 0xF7E49F60, level = 1 },                         # Magnetism
-  { move = 0x121A2FFE, level = 8 },                         # Mirage Shot
-  { move = 0x0455B9CE, level = 30 },                        # Run Ball Run
-  { move = 0x7C6D5B0E, level = 43 },                        # Astro Break
-]
+id = "majdi_ismail"  # Majdi Ismail
+
+[edit.moves]
+whd01030 = 1  # Magnetism
+whs01190 = 8  # Mirage Shot
+whs00250 = 30  # Run Ball Run
+whs00500 = 43  # Astro Break
 
 [[edit.cards]]
-id = 0xE6A16630  # FW/GK · forest
+id = "c03030510"  # FW/GK · forest
 rank = 3
 growth = "normal"
 stats = { kick = 279, control = 261, technique = 255, pressure = 177, physical = 228, intelligence = 212, agility = 182, freedom = 209 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pata de duna[C]\\nPor cada colega de Floresta em c
 description.ja = "[CPASSIVE01]砂丘の爪[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]沙丘之爪[C]\\n场上每有1名林属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]沙丘之爪[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030510"
+head = "_face/03_IE3/c03030510/c03030510.g4tx"
+hair = "#F5CCAB"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

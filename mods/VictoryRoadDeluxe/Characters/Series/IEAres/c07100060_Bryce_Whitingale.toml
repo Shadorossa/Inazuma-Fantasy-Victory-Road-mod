@@ -1,23 +1,23 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07100060"  # Bryce Whitingale
 birthday = { month = 4, day = 5 }
-moves = [
-  { move = 0x5E5AF1A9, level = 13 },                        # Northern Impact
-  { move = 0x46FA651E, level = 20 },                        # Water Veil
-  { move = 0x09C23C18, level = 30 },                        # Fire Blizzard
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
-]
 VRFW.MoveGrades = [
   { Move = 0x46FA651E, Grade = 1 },                         # Water Veil
 ]
 celebrations = ["VictoryRoadDeluxe.cross_gazel"]
 celebration_auto = "VictoryRoadDeluxe.cross_gazel"
 
+[edit.moves]
+whs00930 = 13  # Northern Impact
+who00470 = 20  # Water Veil
+whs00850 = 30  # Fire Blizzard
+whd00880 = 38  # Side Swipe
+
 [[edit.cards]]
-id = 0xD798BF7A  # FW/MF · wind
+id = "c07100060"  # FW/MF · wind
 growth = "normal"
 stats = { kick = 316, control = 244, technique = 259, pressure = 231, physical = 146, intelligence = 234, agility = 154, freedom = 275 }
 cells = { rogue_rarity = 4 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Última defesa[C]\\nNo último terço de cada part
 description.ja = "[CPASSIVE01]最後の守り[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100060"
+head = "_face/07_ARES/c07100060/c07100060.g4tx"
+hair = "#CFD8D3"
+face = "#FAD3C4"
+iris = "#599085"
+skin = "#FAD3C4"

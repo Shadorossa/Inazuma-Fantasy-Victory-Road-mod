@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007630"  # Jon Driedon
-moves = [
-  { move = 0x35E70F22, level = 11 },                        # Grenade Shot
-  { move = 0x0CF4E55C, level = 20 },                        # Double Touch
-  { move = 0xB5B7108F, level = 28 },                        # Shadow Stitch
-  { move = 0x1A472053, level = 40 },                        # Double Wrath Shot
-]
+id = "jon_driedon"  # Jon Driedon
+
+[edit.moves]
+whs00070 = 11  # Grenade Shot
+who00300 = 20  # Double Touch
+whd00090 = 28  # Shadow Stitch
+whs00640 = 40  # Double Wrath Shot
 
 [[edit.cards]]
-id = 0x9B39E9AB  # FW/MF · fire
+id = "c01007630"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 116, control = 258, technique = 238, pressure = 213, physical = 194, intelligence = 223, agility = 185, freedom = 293 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Artimanha letal[C]\\nAo ganhar um duelo: velocidad
 description.ja = "[CPASSIVE01]致命的な小細工[C]\\nデュエル勝利時：移動速度[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]致命诡计[C]\\n赢得对决时：移动速度[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]致命詭計[C]\\n贏得對決時：移動速度[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007630"
+head = "_face/01_IE1/c01007630/c01007630.g4tx"
+hair = "#6B949A"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

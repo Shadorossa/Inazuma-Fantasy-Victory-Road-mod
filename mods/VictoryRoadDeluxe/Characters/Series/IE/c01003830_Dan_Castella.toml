@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003830"  # Dan Castella
-moves = [
-  { move = 0x44E1A25A, level = 7 },                         # Pressure Punch
-  { move = 0xE9968761, level = 18 },                        # Rocket Kobushi
-  { move = 0xC2BBD4A2, level = 20 },                        # Wild Claw
-  { move = 0xC379BE95, level = 34 },                        # Counter Strike
-]
+id = "dan_castella"  # Dan Castella
+
+[edit.moves]
+whk00090 = 7  # Pressure Punch
+whk00150 = 18  # Rocket Kobushi
+whk00160 = 20  # Wild Claw
+whk00060 = 34  # Counter Strike
 
 [[edit.cards]]
-id = 0x1EC553F6  # GK/DF · mountain
+id = "c01003830"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião atento[C]\\nQuando a sua equipa marca:\\n
 description.ja = "[CPASSIVE01]油断なき要塞[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]警觉堡垒[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]警覺堡壘[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003830"
+head = "_face/01_IE1/c01003830/c01003830.g4tx"
+hair = "#4C482D"
+face = "#C19660"
+iris = "#000000"
+skin = "#C19660"

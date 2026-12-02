@@ -1,0 +1,318 @@
+type = "VRFW.Game.SpriteRedirect"
+read_order = "Chronicle"
+schema = 1
+
+[[add]]
+id = "chronicle_deluxe_icon_class"
+atlas = "#/menu/200_icon/06_icon_class/<LG>/icon_class.g4tx"
+own_atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+sprites = [
+    "chronicle_deluxe_deluxe_battle",
+    "chronicle_deluxe_legendary_battle",
+]
+
+# The Deluxe battle's class title (difficulty row 10, [defaults.match_difficulty] HeroicaPlus Badge in options.toml), one
+# picture per language like the game's own titles. The PNGs are frozen built art (scratch repo
+# research/scripts/deluxe_title_retail_letters.py for es, en, fr, de, it and pt: the retail title letters; deluxe_battle_art.py
+# for the default (ja), zh_hans and zh_hant; tools/VictoryRoadDeluxe/chronicle_frozen_assets.tsv).
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+size = [1360, 304]
+lang = ""
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+size = [680, 152]
+lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_default.png"
+lang = ""
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_en.png"
+lang = "en"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_es.png"
+lang = "es"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_fr.png"
+lang = "fr"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_de.png"
+lang = "de"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_it.png"
+lang = "it"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_pt.png"
+lang = "pt"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_zh_hans.png"
+lang = "zh_hans"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_deluxe_battle"
+texture = "chronicle_deluxe_deluxe_battle"
+x = 0
+y = 0
+png = "chronicle_deluxe_deluxe_battle_zh_hant.png"
+lang = "zh_hant"
+
+[[add.embed]]
+type = "VRFW.Image"
+schema = 1
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+size = [1024, 320]
+lang = ""
+
+[[add.embed.VRFW.ImageTexture]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+size = [512, 160]
+lang = ["en", "es", "fr", "de", "it", "pt", "zh_hans", "zh_hant"]
+
+# gtxt_class28 of the default (Japanese) file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_default_src"
+game = "#/menu/200_icon/06_icon_class/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [809, 234] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_default"
+canvas = [1024, 320]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_default_src", at = [107, 27] }]
+
+# gtxt_class28 of the en file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_en_src"
+game = "#/menu/200_icon/06_icon_class/en/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [417, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_en"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_en_src", at = [53, 10] }]
+
+# gtxt_class28 of the es file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_es_src"
+game = "#/menu/200_icon/06_icon_class/es/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [416, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_es"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_es_src", at = [55, 10] }]
+
+# gtxt_class28 of the fr file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_fr_src"
+game = "#/menu/200_icon/06_icon_class/fr/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [417, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_fr"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_fr_src", at = [53, 10] }]
+
+# gtxt_class28 of the de file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_de_src"
+game = "#/menu/200_icon/06_icon_class/de/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [417, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_de"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_de_src", at = [53, 10] }]
+
+# gtxt_class28 of the it file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_it_src"
+game = "#/menu/200_icon/06_icon_class/it/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [405, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_it"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_it_src", at = [60, 10] }]
+
+# gtxt_class28 of the pt file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_pt_src"
+game = "#/menu/200_icon/06_icon_class/pt/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [417, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_pt"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_pt_src", at = [53, 10] }]
+
+# gtxt_class28 of the zh_hans file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_zh_hans_src"
+game = "#/menu/200_icon/06_icon_class/zh_hans/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [405, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_zh_hans"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_zh_hans_src", at = [54, 10] }]
+
+# gtxt_class28 of the zh_hant file, its plate on gtxt_class01's
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_zh_hant_src"
+game = "#/menu/200_icon/06_icon_class/zh_hant/icon_class.g4tx"
+sprite = "gtxt_class28"
+ops = [{ op = "resize", size = [405, 119] }]
+
+[[add.embed.VRFW.ImageRecipe]]
+id = "chronicle_deluxe_legendary_battle_zh_hant"
+canvas = [512, 160]
+ops = [{ op = "paste", image = "chronicle_deluxe_legendary_battle_zh_hant_src", at = [54, 10] }]
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_default"
+lang = ""
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_en"
+lang = "en"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_es"
+lang = "es"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_fr"
+lang = "fr"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_de"
+lang = "de"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_it"
+lang = "it"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_pt"
+lang = "pt"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_zh_hans"
+lang = "zh_hans"
+
+[[add.embed.VRFW.ImageSprite]]
+atlas = "#/menu/200_icon/chronicle_deluxe_own/<LG>/chronicle_deluxe_icon_class.g4tx"
+id = "chronicle_deluxe_legendary_battle"
+texture = "chronicle_deluxe_legendary_battle"
+x = 0
+y = 0
+recipe = "chronicle_deluxe_legendary_battle_zh_hant"
+lang = "zh_hant"

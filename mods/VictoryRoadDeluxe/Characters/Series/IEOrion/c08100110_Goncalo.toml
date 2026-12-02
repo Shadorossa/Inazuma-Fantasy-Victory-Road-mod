@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100110"  # Gonçalo
-moves = [
-  { move = 0x30093385, level = 13 },                        # Marinara Barrier
-  { move = 0x4063C70A, level = 20 },                        # Sauced-up Marinara Barrier
-  { move = 0x44E1A25A, level = 30 },                        # Pressure Punch
-  { move = 0xF309624E, level = 38 },                        # Dual Smash
-]
+id = "gon_alo"  # Gonçalo
+
+[edit.moves]
+whk01610 = 13  # Marinara Barrier
+whk01615 = 20  # Sauced-up Marinara Barrier
+whk00090 = 30  # Pressure Punch
+whk00340 = 38  # Dual Smash
 
 [[edit.cards]]
-id = 0x6F533363  # GK/MF · fire
+id = "c08100110"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 234, control = 185, technique = 144, pressure = 230, physical = 207, intelligence = 198, agility = 254, freedom = 271 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Barreira de marinheiro[C]\\nPoder de [CPASSIVE01]b
 description.ja = "[CPASSIVE01]水夫の防壁[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]水手屏障[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]水手屏障[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100110"
+head = "_face/08_ORION/c08100110/c08100110.g4tx"
+hair = "#73386E"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

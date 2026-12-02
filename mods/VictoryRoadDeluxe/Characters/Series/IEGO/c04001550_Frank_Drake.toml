@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c04001550"  # Frank Drake
-moves = [
-  { move = 0xED7B7A4F, level = 19 },                        # Defence Equation
-  { move = 0xBBA44137, level = 22 },                        # Great Wall
-  { move = 0xBB21DDC9, level = 35 },                        # Trina Tumble
-  { move = 0x64CDCFB9, level = 48 },                        # Rising Dragon
-]
+
+[edit.moves]
+whd01220 = 19  # Defence Equation
+whd00890 = 22  # Great Wall
+whd01240 = 35  # Trina Tumble
+who00840 = 48  # Rising Dragon
 
 [[edit.cards]]
-id = 0xB876800F  # DF/MF · mountain
+id = "c04001550"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 151, control = 198, technique = 159, pressure = 200, physical = 279, intelligence = 225, agility = 165, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pirataria elegante[C]\\nPoder de [CPASSIVE01]bloqu
 description.ja = "[CPASSIVE01]優雅な海賊行為[C]\\nDFの[CPASSIVE01]海王学園[C]の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]优雅海盗[C]\\n所有后卫的[CPASSIVE01]海王[C]的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]優雅海盜[C]\\n所有後衛的[CPASSIVE01]海王[C]的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04001550"
+head = "_face/04_GO1/c04001550/c04001550.g4tx"
+hair = "#4A5036"
+face = "#FFE1B2"
+iris = ""
+skin = "#FFE1B2"

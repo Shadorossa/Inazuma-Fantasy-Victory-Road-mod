@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038950"  # Jen Miniver
-moves = [
-  { move = 0x15EFD41D, level = 12 },                        # Dual Pass
-  { move = 0x70417B2E, level = 13 },                        # Deceptor Dribble
-  { move = 0xADAFE047, level = 27 },                        # Dual Strike
-  { move = 0x1B854A64, level = 48 },                        # Cosmic Blast
-]
+id = "jen_miniver"  # Jen Miniver
+
+[edit.moves]
+who00310 = 12  # Dual Pass
+who00250 = 13  # Deceptor Dribble
+whs00590 = 27  # Dual Strike
+whs00740 = 48  # Cosmic Blast
 
 [[edit.cards]]
-id = 0x4E6372BF  # MF/FW · forest
+id = "c03038950"  # MF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 250, technique = 269, pressure = 198, physical = 174, intelligence = 243, agility = 190, freedom = 221 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Plano do matagal[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]茂みの作戦[C]\\n「アクロバット」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
 description.zh_hans = "[CPASSIVE01]密林之计划[C]\\n所有「杂技型」的队友的气势消耗[CPASSIVE01]-8%[C]"
 description.zh_hant = "[CPASSIVE01]密林之計劃[C]\\n所有「雜技型」的隊友的氣勢消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038950"
+head = "_face/03_IE3/c03038950/c03038950.g4tx"
+hair = "#574540"
+face = "#FFE1B1"
+iris = "#75A89B"
+skin = "#FFE1B1"

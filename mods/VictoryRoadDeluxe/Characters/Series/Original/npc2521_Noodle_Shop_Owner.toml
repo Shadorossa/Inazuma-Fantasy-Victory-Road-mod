@@ -1,18 +1,30 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "npc2521"  # npc2521
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0x2FB941B3, level = 20 },                        # Stone Prison
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-]
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whd00670 = 20  # Stone Prison
+whd00430 = 38  # Body Shield
+who01030 = 38  # Sword of the King
 
 [[edit.cards]]
-id = 0x866A1CA6  # DF/MF · mountain
+id = "npc2521"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
 stats = { kick = 186, control = 194, technique = 190, pressure = 227, physical = 235, intelligence = 262, agility = 197, freedom = 263 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "npc2521"
+head = "_face/11_VICTORY/c11120130/c11120130.g4tx"
+hair = "#644C45"
+face = "#FFC9A2"
+iris = "#37271B"
+skin = "#FFC9A2"

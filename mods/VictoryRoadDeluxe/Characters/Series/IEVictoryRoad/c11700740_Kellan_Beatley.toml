@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700740"  # Kellan Beatley
-moves = [
-  { move = 0xAEEA9F97, level = 13 },                        # Sigma Zone
-  { move = 0x21127474, level = 20 },                        # Ultra Moon
-  { move = 0x6BA49049, level = 30 },                        # Mystic Mist
-  { move = 0x7DD6FEF8, level = 38 },                        # Athena's Anthem
-]
+id = "kellan_beatley"  # Kellan Beatley
+
+[edit.moves]
+whd00380 = 13  # Sigma Zone
+who00630 = 20  # Ultra Moon
+whd00900 = 30  # Mystic Mist
+who00850 = 38  # Athena's Anthem
 
 [[edit.cards]]
-id = 0x99C21DC4  # MF/DF · forest
+id = "c11700740"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Concerto de câmara[C]\\nPor cada aliado de [CPASS
 description.ja = "[CPASSIVE01]室内楽コンサート[C]\\nピッチ上の[CPASSIVE01]吹奏楽部[C]の味方1人につき：\\nコントロール[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]室内乐音乐会[C]\\n场上每有1名[CPASSIVE01]管乐社[C]的队友：控球[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]室內樂音樂會[C]\\n場上每有1名[CPASSIVE01]管樂社[C]的隊友：控球[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700740"
+head = "_face/11_VICTORY/c11700740/c11700740.g4tx"
+hair = "#D8A973"
+face = "#C38C77"
+iris = "#85916B"
+skin = "#C38C77"

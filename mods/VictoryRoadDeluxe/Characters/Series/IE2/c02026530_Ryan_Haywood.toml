@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026530"  # Ryan Haywood
-moves = [
-  { move = 0x33ED6677, level = 24 },                        # Doppelganger
-  { move = 0x01DB04F5, level = 32 },                        # Defence Scan
-  { move = 0x17A96A44, level = 46 },                        # Clone Faker
-  { move = 0x4683AADF, level = 75 },                        # Space Penguin
-]
+id = "ryan_haywood"  # Ryan Haywood
+
+[edit.moves]
+whd00160 = 24  # Doppelganger
+whd00140 = 32  # Defence Scan
+who00010 = 46  # Clone Faker
+whs00820 = 75  # Space Penguin
 
 [[edit.cards]]
-id = 0x6AEB796A  # DF/MF · fire
+id = "c02026530"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 192, control = 200, technique = 186, pressure = 221, physical = 211, intelligence = 248, agility = 185, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fecho de brasa[C]\\nAo ganhar um bloqueio: tensão
 description.ja = "[CPASSIVE01]熾火の締め[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]炭火收尾[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]炭火收尾[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026530"
+head = "_face/02_IE2/c02026530/c02026530.g4tx"
+hair = "#9F9C87"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

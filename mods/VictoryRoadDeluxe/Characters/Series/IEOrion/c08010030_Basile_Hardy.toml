@@ -1,63 +1,48 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08010030"  # Basile Hardy
 birthday = { month = 7, day = 14 }
 
 [[edit.cards]]
-id = 0xAA9BC1C3  # FW/MF · fire
-moves = [
-    { move = 0xA897B3AE, level = 13 },                      # Fire Tornado A
-    { move = 0x1564C24E, level = 20 },                      # Brawl of the Wild
-    { move = 0x24D674A2, level = 30 },                      # Last Resort
-    { move = 0x41F3CDC2, level = 30 },                      # Scorching Tackle
-  ]
+id = "c08010030"  # FW/MF · fire
 growth = "normal"
 stats = { kick = 367, control = 246, technique = 235, pressure = 186, physical = 163, intelligence = 209, agility = 165, freedom = 213 }
 cells = { rogue_rarity = 5 }
 
-[[edit.cards]]
-id = 0x3DEB4ED5  # special card, list of card 0xAA9BC1C3
-moves = [
-    { move = 0xA897B3AE, level = 13 },                      # Fire Tornado A
-    { move = 0x1564C24E, level = 20 },                      # Brawl of the Wild
-    { move = 0x24D674A2, level = 30 },                      # Last Resort
-    { move = 0x41F3CDC2, level = 30 },                      # Scorching Tackle
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+[edit.cards.moves]
+whs02750 = 13  # Fire Tornado A
+whs03050 = 20  # Brawl of the Wild
+whs03270 = 30  # Last Resort
+who00070 = 30  # Scorching Tackle
 
 [[edit.cards]]
-id = 0x9383DF44  # special card, list of card 0xAA9BC1C3
-moves = [
-    { move = 0xA897B3AE, level = 13 },                      # Fire Tornado A
-    { move = 0x1564C24E, level = 20 },                      # Brawl of the Wild
-    { move = 0x24D674A2, level = 30 },                      # Last Resort
-    { move = 0x41F3CDC2, level = 30 },                      # Scorching Tackle
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010030@hero6"  # special card, list of card 0xAA9BC1C3
+
+[edit.cards.moves]
+whs02750 = 13  # Fire Tornado A
+whs03050 = 20  # Brawl of the Wild
+whs03270 = 30  # Last Resort
+who00070 = 30  # Scorching Tackle
 
 [[edit.cards]]
-id = 0x260F257E  # special card, list of card 0xAA9BC1C3
-moves = [
-    { move = 0xA897B3AE, level = 13 },                      # Fire Tornado A
-    { move = 0x1564C24E, level = 20 },                      # Brawl of the Wild
-    { move = 0x24D674A2, level = 30 },                      # Last Resort
-    { move = 0x41F3CDC2, level = 30 },                      # Scorching Tackle
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-    { move = 0, level = 0 },                                # (empty)
-  ]
+id = "c08010030@hero7"  # special card, list of card 0xAA9BC1C3
+
+[edit.cards.moves]
+whs02750 = 13  # Fire Tornado A
+whs03050 = 20  # Brawl of the Wild
+whs03270 = 30  # Last Resort
+who00070 = 30  # Scorching Tackle
+
+[[edit.cards]]
+id = "c08010030@fabled"  # special card, list of card 0xAA9BC1C3
+
+[edit.cards.moves]
+whs02750 = 13  # Fire Tornado A
+whs03050 = 20  # Brawl of the Wild
+whs03270 = 30  # Last Resort
+who00070 = 30  # Scorching Tackle
 
 [[edit.embed]]
 type = "VRFW.Passive"
@@ -108,3 +93,15 @@ description.pt = "[CPASSIVE01]Fogo da nação[C]\\nQuando um colega da sua saga 
 description.ja = "[CPASSIVE01]国の炎[C]\\n同じシリーズの味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]国家之火[C]\\n同系列的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]國家之火[C]\\n同系列的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08010030"
+head = "_face/08_ORION/c08010030/c08010030.g4tx"
+hair = "#45313A"
+face = "#E4A77B"
+iris = "#FFBE39"
+skin = "#E4A77B"

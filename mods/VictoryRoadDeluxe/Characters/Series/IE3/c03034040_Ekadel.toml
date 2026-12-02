@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03034040"  # Ekadel
-moves = [
-  { move = 0x6E53E2B3, level = 1 },                         # Angel Ball
-  { move = 0x1FC99D68, level = 52 },                        # Snow Angel
-  { move = 0x0AC37488, level = 58 },                        # Heavenly Drive
-  { move = 0x039DBAAC, level = 67 },                        # Land of Ice
-]
+id = "ekadel"  # Ekadel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00550 = 52  # Snow Angel
+whs01080 = 58  # Heavenly Drive
+whd00240 = 67  # Land of Ice
 
 [[edit.cards]]
-id = 0x127FC7C9  # DF/MF · wind
+id = "c03034040"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Nevasca angelical[C]\\nNa primeira parte:\\npoder 
 description.ja = "[CPASSIVE01]天使の降雪[C]\\n前半：[CR]スノーエンジェル[C]と[CR]エンゼルボール[C]の威力[CPASSIVE01]+12％[C]"
 description.zh_hans = "[CPASSIVE01]天使之雪[C]\\n上半场：[CR]冰雪天使[C]和[CR]天使球[C]的威力[CPASSIVE01]+12%[C]"
 description.zh_hant = "[CPASSIVE01]天使之雪[C]\\n上半場：[CR]雪天使[C]和[CR]天使之球[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034040"
+head = "_face/03_IE3/c03034040/c03034040.g4tx"
+hair = "#557CA5"
+face = "#DAC6A8"
+iris = "#2C557F"
+skin = "#DAC6A8"

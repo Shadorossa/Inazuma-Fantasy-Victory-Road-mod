@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035410"  # Piranu Rajelly
-moves = [
-  { move = 0x737DCB3F, level = 1 },                         # Pancake Defence
-  { move = 0x4E22F64D, level = 12 },                        # Transporter Device
-  { move = 0x179492C5, level = 37 },                        # Center Scythe Slice
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-]
+id = "piranu_rajelly"  # Piranu Rajelly
+
+[edit.moves]
+whd00810 = 1  # Pancake Defence
+who00970 = 12  # Transporter Device
+whd01280 = 37  # Center Scythe Slice
+whd01310 = 38  # Waterfall
 
 [[edit.cards]]
-id = 0x8285D392  # DF/MF · forest
+id = "c06035410"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Desarme limpo[C]\\nAo ganhar um bloqueio: tensão 
 description.ja = "[CPASSIVE01]クリーンタックル[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]干净铲断[C]\\n拦截成功时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]乾淨鏟斷[C]\\n攔截成功時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035410"
+head = "_face/06_GO3/c06035410/c06035410.g4tx"
+hair = "#A2D0B4"
+face = "#C0DBD2"
+iris = "#000000"
+skin = "#C0DBD2"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028190"  # Lee Screener
-moves = [
-  { move = 0x65B7C1F1, level = 8 },                         # Sumo Stomp
-  { move = 0x53CD747F, level = 15 },                        # Tarzan Kick
-  { move = 0x5405771D, level = 27 },                        # Supreme Spin
-  { move = 0x3BF45E9A, level = 36 },                        # Triple Boost
-]
+id = "lee_screener"  # Lee Screener
+
+[edit.moves]
+whd00100 = 8  # Sumo Stomp
+whs00330 = 15  # Tarzan Kick
+whd00320 = 27  # Supreme Spin
+whs00870 = 36  # Triple Boost
 
 [[edit.cards]]
-id = 0x77D24E0F  # DF/FW · forest
+id = "c02028190"  # DF/FW · forest
 rank = 3
 growth = "normal"
 stats = { kick = 153, control = 235, technique = 252, pressure = 161, physical = 220, intelligence = 269, agility = 171, freedom = 375 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança em bloco[C]\\nCusto de tensão [CPASSIVE
 description.ja = "[CPASSIVE01]一丸の節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]全队的节省[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]全隊的節省[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028190"
+head = "_face/02_IE2/c02028190/c02028190.g4tx"
+hair = "#699A56"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

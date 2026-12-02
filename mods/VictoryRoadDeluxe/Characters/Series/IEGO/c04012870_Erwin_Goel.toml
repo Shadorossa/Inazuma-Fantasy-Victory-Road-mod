@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012870"  # Erwin Goel
-moves = [
-  { move = 0xED7B7A4F, level = 18 },                        # Defence Equation
-  { move = 0x530CDFC1, level = 26 },                        # Mystifying Mist
-  { move = 0xD8794890, level = 27 },                        # Kangaroo Kick
-  { move = 0xDBFD9CFE, level = 47 },                        # Big Ball Trick
-]
+id = "erwin_goel"  # Erwin Goel
+
+[edit.moves]
+whd01220 = 18  # Defence Equation
+whd00720 = 26  # Mystifying Mist
+who00490 = 27  # Kangaroo Kick
+who00690 = 47  # Big Ball Trick
 
 [[edit.cards]]
-id = 0xAD4DF780  # DF/MF · mountain
+id = "c04012870"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Passe de mestre[C]\\nCom a bola:\\npoder de [CPASS
 description.ja = "[CPASSIVE01]名人のパス[C]\\nボール保持中：自チームのFWの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]大师传球[C]\\n持球时：己方前锋的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]大師傳球[C]\\n持球時：己方前鋒的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012870"
+head = "_face/04_GO1/c04012870/c04012870.g4tx"
+hair = "#3A5856"
+face = "#FFC988"
+iris = "#9CA64E"
+skin = "#FFC988"

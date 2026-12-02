@@ -1,6 +1,7 @@
 type = "VRFW.Script"
 read_order = "Spirit"
-# The scripts of the Spirit and Mix slots (docs/plans/mods/victoryroaddeluxe-spirit-port.md).
+# The scripts of the Spirit and Mix slots (docs/plans/mods/victoryroaddeluxe-spirit-port.md); the souls' levels and reel
+# run from Techniques/Hypertechniques/Soul/Scripts, right after these.
 # spirit.lua loads the slot, pairing, change and miximax scripts into one VM, since they call each other's tables.
 schema = 1
 
@@ -10,6 +11,3 @@ budget = 5000000
 
 [[add]]
 file = "spirit.lua"
-
-[[add]]
-file = "totems.lua"

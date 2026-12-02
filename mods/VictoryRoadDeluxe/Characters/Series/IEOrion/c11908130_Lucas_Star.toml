@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11908130"  # Lucas Star
 birthday = { month = 1, day = 23 }
-moves = [
-  { move = 0x01DB04F5, level = 13 },                        # Defence Scan
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0xD0AF516E, level = 38 },                        # Asteride
-  { move = 0x66F2BE21, level = 38 },                        # Leaping Thunder
-]
+
+[edit.moves]
+whd00140 = 13  # Defence Scan
+who00730 = 20  # Hey Presto
+whs02000 = 38  # Asteride
+whs00710 = 38  # Leaping Thunder
 
 [[edit.cards]]
-id = 0x2DB0BE2E  # MF/FW · wind
+id = "c11908130"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Faísca do irmão mais novo[C]\\nCom um colega «A
 description.ja = "[CPASSIVE01]弟の火花[C]\\n「星」のFWの同じチームの味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]弟弟的火花[C]\\n场上有「星辰」的前锋的同队的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]弟弟的火花[C]\\n場上有「星辰」的前鋒的同隊的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11908130"
+head = "_face/11_VICTORY/c11908130/c11908130.g4tx"
+hair = "#45506C"
+face = "#F7BB9F"
+iris = "#362E2C"
+skin = "#F7BB9F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06036320"  # Yolanda Umick
-moves = [
-  { move = 0xC2E6ADBF, level = 1 },                         # Log Roll
-  { move = 0x6A66FA7E, level = 12 },                        # Killer Whale
-  { move = 0xA4B51923, level = 24 },                        # The Typhoon
-  { move = 0xBAE3B7FE, level = 63 },                        # Stealth Step
-]
+id = "yolanda_umick"  # Yolanda Umick
+
+[edit.moves]
+who00680 = 1  # Log Roll
+whd00800 = 12  # Killer Whale
+whs00990 = 24  # The Typhoon
+whd01340 = 63  # Stealth Step
 
 [[edit.cards]]
-id = 0xBE52393A  # DF/MF · wind
+id = "c06036320"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sombra do avançado[C]\\nVelocidade de movimento [
 description.ja = "[CPASSIVE01]ストライカーの影[C]\\n3m以内の相手の移動速度[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]前锋之影[C]\\n3米内对手的移动速度[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]前鋒之影[C]\\n3米內對手的移動速度[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06036320"
+head = "_face/06_GO3/c06036320/c06036320.g4tx"
+hair = "#68E2D5"
+face = "#B7DCE5"
+iris = "#44878F"
+skin = "#B7DCE5"

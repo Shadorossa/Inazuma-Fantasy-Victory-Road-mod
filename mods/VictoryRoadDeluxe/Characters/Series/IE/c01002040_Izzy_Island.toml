@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002040"  # Izzy Island
-moves = [
-  { move = 0x259F08C6, level = 10 },                        # Whirlwind Twister
-  { move = 0x29B328E6, level = 16 },                        # Spectacle Crash
-  { move = 0x01DB04F5, level = 32 },                        # Defence Scan
-  { move = 0x2B343D01, level = 50 },                        # Cyclone
-]
+id = "izzy_island"  # Izzy Island
+
+[edit.moves]
+who00030 = 10  # Whirlwind Twister
+whs00760 = 16  # Spectacle Crash
+whd00140 = 32  # Defence Scan
+whd00070 = 50  # Cyclone
 
 [[edit.cards]]
-id = 0xE72BF3EC  # DF/MF · forest
+id = "c01002040"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Pequeno analista[C]\\nPor cada colega com [CR]Esc�
 description.ja = "[CPASSIVE01]ちびアナリスト[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\nインテリジェンス[CPASSIVE01]+3％[C]（最大4人）"
 description.zh_hans = "[CPASSIVE01]小小分析师[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：智力[CPASSIVE01]+3%[C]\\n（最多4名）"
 description.zh_hant = "[CPASSIVE01]小小分析師[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：智力[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002040"
+head = "_face/01_IE1/c01002040/c01002040.g4tx"
+hair = "#445A65"
+face = "#F2CD98"
+iris = "#6E752F"
+skin = "#F2CD98"

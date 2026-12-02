@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035480"  # Eli Mantary
-moves = [
-  { move = 0xD8794890, level = 1 },                         # Kangaroo Kick
-  { move = 0x039DBAAC, level = 15 },                        # Land of Ice
-  { move = 0x6DD736DD, level = 26 },                        # Ribbon Shower
-  { move = 0x0D0B77EA, level = 41 },                        # Floral Fiesta
-]
+id = "eli_mantary"  # Eli Mantary
+
+[edit.moves]
+who00490 = 1  # Kangaroo Kick
+whd00240 = 15  # Land of Ice
+who00440 = 26  # Ribbon Shower
+whd01090 = 41  # Floral Fiesta
 
 [[edit.cards]]
-id = 0x534768DB  # MF/DF · mountain
+id = "c06035480"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035480"
+head = "_face/06_GO3/c06035480/c06035480.g4tx"
+hair = "#326270"
+face = "#B7DCE5"
+iris = "#E1212C"
+skin = "#B7DCE5"

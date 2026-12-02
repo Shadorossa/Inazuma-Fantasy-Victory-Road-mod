@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001540"  # Rolf Howells
-moves = [
-  { move = 0x19025F83, level = 1 },                         # Quick Draw
-  { move = 0x55C71D2A, level = 22 },                        # About Face
-  { move = 0xDEB28A7B, level = 29 },                        # Monkey Turn
-  { move = 0xB7F1AED6, level = 45 },                        # Double Cyclone
-]
+id = "rolf_howells"  # Rolf Howells
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whd00220 = 22  # About Face
+who00190 = 29  # Monkey Turn
+whd00390 = 45  # Double Cyclone
 
 [[edit.cards]]
-id = 0xF3559EE9  # DF/MF · wind
+id = "c01001540"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 139, control = 181, technique = 177, pressure = 288, physical = 259, intelligence = 298, agility = 235, freedom = 217 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Faro de cão[C]\\nCom um aliado de [CPASSIVE01]Sen
 description.ja = "[CPASSIVE01]犬の嗅覚[C]\\n[CPASSIVE01]千羽山中[C]の味方がピッチにいる間：アジリティ[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]犬类嗅觉[C]\\n场上有[CPASSIVE01]千羽山[C]的队友时：敏捷[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]犬類嗅覺[C]\\n場上有[CPASSIVE01]千羽山[C]的隊友時：敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001540"
+head = "_face/01_IE1/c01001540/c01001540.g4tx"
+hair = "#5F5C31"
+face = "#EFAD6B"
+iris = ""
+skin = "#EFAD6B"

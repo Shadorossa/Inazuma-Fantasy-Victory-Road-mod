@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038640"  # Gunnar Boatwright
-moves = [
-  { move = 0x1F0836D6, level = 13 },                        # Comet Shot
-  { move = 0x5506B694, level = 25 },                        # Utter Gutsiness Club
-  { move = 0xAC6D8A70, level = 28 },                        # Rainbow Arc
-  { move = 0x3BF45E9A, level = 48 },                        # Triple Boost
-]
+id = "gunnar_boatwright"  # Gunnar Boatwright
+
+[edit.moves]
+whs00140 = 13  # Comet Shot
+whs00630 = 25  # Utter Gutsiness Club
+whs00490 = 28  # Rainbow Arc
+whs00870 = 48  # Triple Boost
 
 [[edit.cards]]
-id = 0x5C2404C3  # MF/FW · fire
+id = "c03038640"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 275, technique = 301, pressure = 174, physical = 173, intelligence = 243, agility = 189, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cálculo da brasa[C]\\nQuando um colega de Fogo te
 description.ja = "[CPASSIVE01]熾火の計算[C]\\n火属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]余烬之计算[C]\\n火属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]餘燼之計算[C]\\n火屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038640"
+head = "_face/03_IE3/c03038640/c03038640.g4tx"
+hair = "#684444"
+face = "#D6A05A"
+iris = ""
+skin = "#D6A05A"

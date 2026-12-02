@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08020010"  # Baek Bull-wo
+id = "baek_bull_wo"  # Baek Bull-wo
 birthday = { month = 8, day = 3 }
-moves = [
-  { move = 0x6B97E265, level = 13 },                        # Bull Rush
-  { move = 0x734EB913, level = 20 },                        # Bullseye Blaze
-  { move = 0x025FD09B, level = 30 },                        # Volcano Cut
-  { move = 0x7CACF0B0, level = 30 },                        # Horn Train
-]
+
+[edit.moves]
+whs03200 = 13  # Bull Rush
+whs03310 = 20  # Bullseye Blaze
+whd00340 = 30  # Volcano Cut
+whd00110 = 30  # Horn Train
 
 [[edit.cards]]
-id = 0xDF0DD991  # FW/DF · fire
+id = "c08020010"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -76,3 +76,15 @@ description.pt = "[CPASSIVE01]Estouro da manada[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]スタンピード[C]\\nピッチ上の[CPASSIVE01]レッドバイソン[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]狂奔[C]\\n场上每有1名[CPASSIVE01]赤红野牛[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]狂奔[C]\\n場上每有1名[CPASSIVE01]赤紅野牛[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08020010"
+head = "_face/08_ORION/c08020010/c08020010.g4tx"
+hair = "#A2010F"
+face = "#FDC7A1"
+iris = "#20475E"
+skin = "#FDC7A1"

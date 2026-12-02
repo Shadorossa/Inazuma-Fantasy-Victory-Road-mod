@@ -1,0 +1,13 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Showrooms: the declaration and the session memory of a «collection in rooms» screen (Interface/Showroom/Scripts/showroom.lua;
+# docs/framework/showroom.md §4). The maths are the Rust CMND_VRFW_SHOWROOM_* commands (crates/vrfw/game/services/src/services/showroom/).
+
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOWROOM_DECL"  # (crc32 of the key) -> the declaration, its packed places, its merged layout, the screen settings and the remembered filter and sort; nil when none
+handler = "VRFW.showrooms.declaration"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_SHOWROOM_REMEMBER"  # (key, filter, sort) -> true: the screen opens on them the next time in this session
+handler = "VRFW.showrooms.remember"

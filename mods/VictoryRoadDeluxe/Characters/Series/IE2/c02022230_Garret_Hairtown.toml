@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c02022230"  # Garret Hairtown
-moves = [
-  { move = 0x4E9A9232, level = 1 },                         # Spinning Cut
-  { move = 0xC7A9BB3A, level = 21 },                        # Whirlwind Cut
-  { move = 0x37A1B17B, level = 35 },                        # Fire Rooster
-  { move = 0x31ABD82E, level = 35 },                        # Circus Block
-]
+
+[edit.moves]
+whd00130 = 1  # Spinning Cut
+who00180 = 21  # Whirlwind Cut
+whs00370 = 35  # Fire Rooster
+whd00260 = 35  # Circus Block
 
 [[edit.cards]]
-id = 0xE0C6F8B8  # DF/FW · wind
+id = "c02022230"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 207, technique = 221, pressure = 250, physical = 248, intelligence = 312, agility = 204, freedom = 209 }
@@ -70,3 +70,15 @@ description.pt = "[CPASSIVE01]Primeira passada[C]\\nQuando um aliado de [CPASSIV
 description.ja = "[CPASSIVE01]最初の一歩[C]\\n[CPASSIVE01]ヤングイナズマ[C]の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]第一步[C]\\n[CPASSIVE01]少年闪电[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]第一步[C]\\n[CPASSIVE01]少年閃電[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022230"
+head = "_face/02_IE2/c02022230/c02022230.g4tx"
+hair = "#5C4B41"
+face = "#F1B67B"
+iris = "#CD8D60"
+skin = "#F1B67B"

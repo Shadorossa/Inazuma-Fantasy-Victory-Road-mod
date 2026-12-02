@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020460"  # Lima
 moves = [
-  { move = 0x650FA58E, level = 1 },                         # Spin Out
-  { move = 0x5739C70C, level = 20 },                        # Guided Collide
-  { move = 0x1C4D4906, level = 30 },                        # Whirlpool
-  { move = 0xBBE07677, level = 53 },                        # Sidewinder
+  { move = "who00940", level = 1 },                         # Spin Out
+  { move = "who00960", level = 20 },                        # Guided Collide
+  { move = "whd00750", level = 30 },                        # Whirlpool
+  { move = "whs01650", level = 53 },                        # Sidewinder
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xEE98FAD1, level = 43 },                        # wko00090
+  { move = "wko00090", level = 43 },                        # wko00090
 ]
 
 [[edit.cards]]
-id = 0xF692864A  # MF/FW · wind
+id = "c05020460"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Giro da alegria[C]\\nQuando a sua equipa marca: te
 description.ja = "[CPASSIVE01]歓喜のスピン[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]喜悦回旋[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]喜悅迴旋[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020460"
+head = "_face/05_GO2/c05020460/c05020460.g4tx"
+hair = "#403A56"
+face = "#DAC7A9"
+iris = "#B99A85"
+skin = "#DAC7A9"

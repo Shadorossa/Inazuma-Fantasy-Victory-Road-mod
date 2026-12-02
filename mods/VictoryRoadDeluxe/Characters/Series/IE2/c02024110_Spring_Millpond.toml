@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024110"  # Spring Millpond
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0xC66BD10D, level = 1 },                         # Zigzag Spark
-  { move = 0x60397CCA, level = 34 },                        # Cross Drive
-  { move = 0x4DDFEDE2, level = 49 },                        # Eagle Buster
-]
+id = "spring_millpond"  # Spring Millpond
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00080 = 1  # Zigzag Spark
+whs00210 = 34  # Cross Drive
+whs00720 = 49  # Eagle Buster
 
 [[edit.cards]]
-id = 0xF5DD7BBF  # FW/MF · wind
+id = "c02024110"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 293, control = 243, technique = 224, pressure = 208, physical = 186, intelligence = 213, agility = 192, freedom = 247 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lago de remates[C]\\nPor cada colega com [CR]Escâ
 description.ja = "[CPASSIVE01]シュートの池[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]射门之池[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]射門之池[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024110"
+head = "_face/02_IE2/c02024110/c02024110.g4tx"
+hair = "#585E93"
+face = "#D6A05A"
+iris = "#BF3746"
+skin = "#D6A05A"

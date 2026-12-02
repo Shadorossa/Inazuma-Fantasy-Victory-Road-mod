@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11170070"  # Dion Arbiter
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "dion_arbiter"  # Dion Arbiter
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+who00380 = 20  # Aikido
+whd00790 = 30  # Ozone Flayer
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xD3D9678F  # MF/DF · forest
+id = "c11170070"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 246, technique = 246, pressure = 182, physical = 211, intelligence = 221, agility = 185, freedom = 247 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Veredito para Todo o Time[C]\\nControlo [CPASSIVE0
 description.ja = "[CPASSIVE01]全員への判決[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队判决书[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊判決書[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11170070"
+head = "_face/11_VICTORY/c11170070/c11170070.g4tx"
+hair = "#3F3947"
+face = "#FECBB8"
+iris = "#6B7D87"
+skin = "#FDCBB8"

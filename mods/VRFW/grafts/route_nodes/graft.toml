@@ -54,13 +54,14 @@ stem = "vs_route_town_menu"
 '''
   crc = "none"
 
-  # Accept on a piece: a shown node is not refused for its locked difficulty 1 (Heroica-only nodes and chain "C" pieces
-  # have no Chronicle difficulty: the retail "beat the previous square's route-unlock battle" message came up instead of their menu)
+  # Accept on a piece: a route node is refused while it is not shown (its After not won), whatever its lock bits say,
+  # and a shown node is not refused for its locked difficulty 1 (Heroica-only nodes and chain "C" pieces have no
+  # Chronicle difficulty: the retail "beat the previous square's route-unlock battle" message came up instead of their menu)
   [[files.ops]]
   type = "replace"
   point = "vs_route_town_menu.OnEnter.RouteNodes"
   text = '''
-          local chronicle_lock_status = funcLuaCommand(3394595467 --[[CMND_GET_CHRONICLE_LOCK_STATUS]], ret3, 1) and not VRFW.route_nodes.enterable(ret3) -- VRFW route_nodes
+          local chronicle_lock_status = VRFW.route_nodes.refused(ret3, funcLuaCommand(3394595467 --[[CMND_GET_CHRONICLE_LOCK_STATUS]], ret3, 1)) -- VRFW route_nodes
 '''
   crc = "none"
 

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026870"  # Steve Squander
-moves = [
-  { move = 0x53CD747F, level = 12 },                        # Tarzan Kick
-  { move = 0x18019E0A, level = 33 },                        # Double Grenade
-  { move = 0xF1EEF635, level = 42 },                        # The Hurricane
-  { move = 0x74CC079C, level = 56 },                        # Big Fan
-]
+id = "steve_squander"  # Steve Squander
+
+[edit.moves]
+whs00330 = 12  # Tarzan Kick
+whs00540 = 33  # Double Grenade
+whs01120 = 42  # The Hurricane
+who00450 = 56  # Big Fan
 
 [[edit.cards]]
-id = 0x065F2F3D  # FW/MF · fire
+id = "c02026870"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Impulso da fogueira[C]\\nPor cada colega de Fogo e
 description.ja = "[CPASSIVE01]焚き火の勢い[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]篝火冲劲[C]\\n场上每有1名火属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]篝火衝勁[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026870"
+head = "_face/02_IE2/c02026870/c02026870.g4tx"
+hair = "#404551"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

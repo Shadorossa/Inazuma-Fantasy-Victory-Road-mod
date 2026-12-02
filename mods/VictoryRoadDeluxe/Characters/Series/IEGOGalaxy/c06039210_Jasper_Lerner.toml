@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06039210"  # Jasper Lerner
-moves = [
-  { move = 0x928B9BED, level = 1 },                         # Optimal Trajectory
-  { move = 0xBBE07677, level = 28 },                        # Sidewinder
-  { move = 0x1755397B, level = 30 },                        # Dark Energy Star
-  { move = 0xC4D13C6B, level = 38 },                        # Katana Kick
-]
+id = "jasper_lerner"  # Jasper Lerner
+
+[edit.moves]
+whs01560 = 1  # Optimal Trajectory
+whs01650 = 28  # Sidewinder
+whs01690 = 30  # Dark Energy Star
+whs01500 = 38  # Katana Kick
 
 [[edit.cards]]
-id = 0xCCDE1098  # FW/MF · forest
+id = "c06039210"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 209, control = 266, technique = 200, pressure = 227, physical = 185, intelligence = 244, agility = 205, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Estouro[C]\\nQuando a sua equipa marca: tensão da
 description.ja = "[CPASSIVE01]炸裂[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+2[C]"
 description.zh_hans = "[CPASSIVE01]迸发[C]\\n己方进球时：己方的气势[CPASSIVE01]+2[C]"
 description.zh_hant = "[CPASSIVE01]迸發[C]\\n己方進球時：己方的氣勢[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039210"
+head = "_face/06_GO3/c06039210/c06039210.g4tx"
+hair = "#806F77"
+face = "#F1B67C"
+iris = "#030303"
+skin = "#F1B67C"

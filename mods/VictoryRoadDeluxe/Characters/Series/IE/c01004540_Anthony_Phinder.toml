@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004540"  # Anthony Phinder
-moves = [
-  { move = 0x35E70F22, level = 9 },                         # Grenade Shot
-  { move = 0x4F58F805, level = 18 },                        # Coil Turn
-  { move = 0xDEB28A7B, level = 29 },                        # Monkey Turn
-  { move = 0x518BCA26, level = 40 },                        # Fire Tornado
-]
+id = "anthony_phinder"  # Anthony Phinder
+
+[edit.moves]
+whs00070 = 9  # Grenade Shot
+whd00030 = 18  # Coil Turn
+who00190 = 29  # Monkey Turn
+whs00030 = 40  # Fire Tornado
 
 [[edit.cards]]
-id = 0xC48B6EDB  # FW/MF · fire
+id = "c01004540"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 225, control = 251, technique = 224, pressure = 209, physical = 173, intelligence = 209, agility = 178, freedom = 335 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Garrada veloz[C]\\nPor cada colega «Goleador» em
 description.ja = "[CPASSIVE01]迅速な爪撃[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nその全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]迅捷爪击[C]\\n场上每有1名「射手」的队友：其中每人的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]迅捷爪擊[C]\\n場上每有1名「射手」的隊友：其中每人的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004540"
+head = "_face/01_IE1/c01004540/c01004540.g4tx"
+hair = "#E4E5C6"
+face = "#A68768"
+iris = "#6698A1"
+skin = "#A68768"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11902240"  # Kayson
-moves = [
-  { move = 0x28B0E96F, level = 1 },                         # Heavy Mettle
-  { move = 0x514A6198, level = 1 },                         # Asteroid Belt
-  { move = 0x09BBF3D9, level = 41 },                        # Dark Whirlwind
-  { move = 0x142DBE2A, level = 55 },                        # Foul Offence
-]
+
+[edit.moves]
+whd00270 = 1  # Heavy Mettle
+whd00420 = 1  # Asteroid Belt
+who00400 = 41  # Dark Whirlwind
+who00210 = 55  # Foul Offence
 
 [[edit.cards]]
-id = 0x0F0A76D4  # DF/MF · wind
+id = "c11902240"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 213, control = 198, technique = 212, pressure = 225, physical = 246, intelligence = 281, agility = 186, freedom = 230 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Sombra pesada[C]\\nNo seu meio-campo:\\npoder de [
 description.ja = "[CPASSIVE01]重い影[C]\\n自陣：相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]沉重之影[C]\\n在己方半场：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]沉重之影[C]\\n在己方半場：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902240"
+head = "_face/11_VICTORY/c11902240/c11902240.g4tx"
+hair = "#434D56"
+face = "#FFE1B2"
+iris = "#CE0000"
+skin = "#FFE1B2"

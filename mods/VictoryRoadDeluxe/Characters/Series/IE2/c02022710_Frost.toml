@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022710"  # Frost
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x5F989B9E, level = 33 },                        # Wyvern Crash
-  { move = 0x97C48D68, level = 59 },                        # Astro Gate
-  { move = 0x46FA651E, level = 68 },                        # Water Veil
-]
+id = "frost"  # Frost
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+whs00830 = 33  # Wyvern Crash
+whs01260 = 59  # Astro Gate
+who00470 = 68  # Water Veil
 
 [[edit.cards]]
-id = 0xD43B58D1  # FW/MF · mountain
+id = "c02022710"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Serpe gelada[C]\\nPoder das supertécnicas [CPASSI
 description.ja = "[CPASSIVE01]氷のワイバーン[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]冰霜飞龙[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]冰霜飛龍[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022710"
+head = "_face/02_IE2/c02022710/c02022710.g4tx"
+hair = "#1D7B7A"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

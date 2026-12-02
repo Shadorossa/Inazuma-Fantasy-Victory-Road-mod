@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03039150"  # Hans Popov
-moves = [
-  { move = 0x7A67325B, level = 13 },                        # Flame Dance
-  { move = 0x58E8FC83, level = 37 },                        # Rolling Hell
-  { move = 0x7D6E9A87, level = 54 },                        # The Wall
-  { move = 0x4BD584B7, level = 54 },                        # Power Charge
-]
+id = "hans_popov"  # Hans Popov
 VRFW.MoveGrades = [
   { Move = 0x7D6E9A87, Grade = 2 },                         # The Wall
 ]
 
+[edit.moves]
+whd00410 = 13  # Flame Dance
+who00060 = 37  # Rolling Hell
+whd00010 = 54  # The Wall
+whd00630 = 54  # Power Charge
+
 [[edit.cards]]
-id = 0xF8CC4462  # DF/MF · fire
+id = "c03039150"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 312, control = 157, technique = 122, pressure = 147, physical = 311, intelligence = 159, agility = 209, freedom = 242 }
@@ -69,3 +69,15 @@ description.pt = "[CPASSIVE01]Muralha das cinzas[C]\\nQuando um colega «Muralha
 description.ja = "[CPASSIVE01]残り火の城壁[C]\\n「壁」の味方がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]残烬之城墙[C]\\n「铁壁」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]殘燼之城牆[C]\\n「鐵壁」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039150"
+head = "_face/03_IE3/c03039150/c03039150.g4tx"
+hair = "#85827E"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

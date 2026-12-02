@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700570"  # Verica Nyman
-moves = [
-  { move = 0x141046AB, level = 13 },                        # Overnight Fortress
-  { move = 0x087999EE, level = 20 },                        # Heel Drop
-  { move = 0xDA3FF6C9, level = 30 },                        # Criss-Cross
-  { move = 0x485150D9, level = 38 },                        # Body Shield
-]
+id = "verica_nyman"  # Verica Nyman
+
+[edit.moves]
+whd01080 = 13  # Overnight Fortress
+who00500 = 20  # Heel Drop
+who00790 = 30  # Criss-Cross
+whd00430 = 38  # Body Shield
 
 [[edit.cards]]
-id = 0xB16B9A69  # MF/DF · fire
+id = "c11700570"  # MF/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurar a batuta[C]\\nCom a bola: técnica [CPASSI
 description.ja = "[CPASSIVE01]タクトを振る[C]\\nボール保持中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]执掌指挥棒[C]\\n持球时：全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]執掌指揮棒[C]\\n持球時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700570"
+head = "_face/11_VICTORY/c11700570/c11700570.g4tx"
+hair = "#646650"
+face = "#FEE0D6"
+iris = "#838B38"
+skin = "#FEE0D6"

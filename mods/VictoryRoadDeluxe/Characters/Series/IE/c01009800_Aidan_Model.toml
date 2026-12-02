@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009800"  # Aidan Model
-moves = [
-  { move = 0x34256515, level = 21 },                        # Dynamite Shot
-  { move = 0xA5777314, level = 33 },                        # Assault Shot
-  { move = 0x78E027BC, level = 45 },                        # Shine Drive
-  { move = 0x8C990270, level = 60 },                        # Gunshot
-]
+id = "aidan_model"  # Aidan Model
+
+[edit.moves]
+whs00170 = 21  # Dynamite Shot
+whs00890 = 33  # Assault Shot
+whs00300 = 45  # Shine Drive
+whs01170 = 60  # Gunshot
 
 [[edit.cards]]
-id = 0x5A55E051  # FW/MF · fire
+id = "c01009800"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 306, control = 225, technique = 177, pressure = 173, physical = 189, intelligence = 155, agility = 169, freedom = 373 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Sede faminta[C]\\nQuando a sua equipa marca:\\npod
 description.ja = "[CPASSIVE01]飢えた渇望[C]\\n自チームのゴール時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
 description.zh_hans = "[CPASSIVE01]饥渴渴望[C]\\n己方进球时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
 description.zh_hant = "[CPASSIVE01]飢渴渴望[C]\\n己方進球時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009800"
+head = "_face/01_IE1/c01009800/c01009800.g4tx"
+hair = "#608981"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7AF6F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03033280"  # Lucien Rarey
-moves = [
-  { move = 0x78E027BC, level = 1 },                         # Shine Drive
-  { move = 0xB633C4E1, level = 10 },                        # Photon Crash
-  { move = 0x43B5739B, level = 25 },                        # Lightning Bolt
-  { move = 0x1C8CE2B8, level = 55 },                        # God Knows
-]
+id = "lucien_rarey"  # Lucien Rarey
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+whd00290 = 10  # Photon Crash
+who00370 = 25  # Lightning Bolt
+whs00340 = 55  # God Knows
 
 [[edit.cards]]
-id = 0x20996412  # MF/FW · wind
+id = "c03033280"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 243, technique = 263, pressure = 200, physical = 176, intelligence = 236, agility = 190, freedom = 221 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Visão do vento[C]\\nTécnica [CPASSIVE01]+8%[C] p
 description.ja = "[CPASSIVE01]風の先見[C]\\n「キャプテン」の味方全員のテクニック[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]风之视野[C]\\n所有「队长」的队友的技术[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]風之視野[C]\\n所有「隊長」的隊友的技術[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033280"
+head = "_face/03_IE3/c03033280/c03033280.g4tx"
+hair = "#C1706C"
+face = "#F1B67B"
+iris = "#281817"
+skin = "#F1B67B"

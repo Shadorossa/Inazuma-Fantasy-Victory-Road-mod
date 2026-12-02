@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026300"  # Beck Hand
-moves = [
-  { move = 0xA8E0F6C2, level = 15 },                        # Kung Fu Header
-  { move = 0x4683AADF, level = 20 },                        # Space Penguin
-  { move = 0xA4B51923, level = 30 },                        # The Typhoon
-  { move = 0x574008CD, level = 32 },                        # Kung Fu Fighting
-]
+id = "beck_hand"  # Beck Hand
+
+[edit.moves]
+whs00290 = 15  # Kung Fu Header
+whs00820 = 20  # Space Penguin
+whs00990 = 30  # The Typhoon
+whs00530 = 32  # Kung Fu Fighting
 
 [[edit.cards]]
-id = 0x454B561B  # FW/GK · wind
+id = "c02026300"  # FW/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Chicotada de vendaval[C]\\nPor cada colega de Vent
 description.ja = "[CPASSIVE01]疾風の鞭打ち[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]狂风鞭击[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]狂風鞭擊[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026300"
+head = "_face/02_IE2/c02026300/c02026300.g4tx"
+hair = "#516F7A"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

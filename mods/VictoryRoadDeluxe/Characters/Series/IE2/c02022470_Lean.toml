@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02022470"  # Lean
-moves = [
-  { move = 0x7C6D5B0E, level = 1 },                         # Astro Break
-  { move = 0x41F3CDC2, level = 1 },                         # Scorching Tackle
-  { move = 0xBDAE2862, level = 25 },                        # Hellfire
-  { move = 0xEAB3792D, level = 75 },                        # Grand Fire
-]
+id = "lean"  # Lean
+
+[edit.moves]
+whs00500 = 1  # Astro Break
+who00070 = 1  # Scorching Tackle
+whs00980 = 25  # Hellfire
+whs01230 = 75  # Grand Fire
 
 [[edit.cards]]
-id = 0x8027410E  # MF/FW · fire
+id = "c02022470"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 251, technique = 263, pressure = 203, physical = 182, intelligence = 250, agility = 185, freedom = 252 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fogo total[C]\\nAo ganhar um duelo: remate [CPASSI
 description.ja = "[CPASSIVE01]全開の炎[C]\\nデュエル勝利時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]全力之火[C]\\n赢得对决时：踢力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]全力之火[C]\\n贏得對決時：踢力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022470"
+head = "_face/02_IE2/c02022470/c02022470.g4tx"
+hair = "#DF5F32"
+face = "#F1B67C"
+iris = "#115F8F"
+skin = "#F1B67C"

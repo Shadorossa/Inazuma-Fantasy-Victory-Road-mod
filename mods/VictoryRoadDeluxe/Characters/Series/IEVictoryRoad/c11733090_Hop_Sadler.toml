@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11733090"  # Hop Sadler
-moves = [
-  { move = 0x12E67CC1, level = 13 },                        # Future Eye
-  { move = 0x322F0C40, level = 20 },                        # Spider Web
-  { move = 0x0E0A3F7A, level = 30 },                        # Spatial Portal
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "hop_sadler"  # Hop Sadler
+
+[edit.moves]
+who00710 = 13  # Future Eye
+whd00060 = 20  # Spider Web
+whd00840 = 30  # Spatial Portal
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x7C36A032  # DF/MF · forest
+id = "c11733090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dançarino das sombras[C]\\nPor cada colega de Flo
 description.ja = "[CPASSIVE01]影のダンサー[C]\\nピッチ上の林属性の味方1人につき：アジリティ[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]暗影舞者[C]\\n场上每有1名林属性的队友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]暗影舞者[C]\\n場上每有1名林屬性的隊友：敏捷[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11733090"
+head = "_face/11_VICTORY/c11733090/c11733090.g4tx"
+hair = "#8488A1"
+face = "#BE8768"
+iris = "#C395DE"
+skin = "#BE8768"

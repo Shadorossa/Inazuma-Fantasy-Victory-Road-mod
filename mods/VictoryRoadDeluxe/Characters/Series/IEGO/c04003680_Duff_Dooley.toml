@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04003680"  # Duff Dooley
-moves = [
-  { move = 0x1876DB66, level = 1 },                         # Disaster Strike
-  { move = 0x19BA3BFC, level = 19 },                        # Dance on Air
-  { move = 0x24E5068E, level = 47 },                        # Fractal Repeller
-  { move = 0xF5A22139, level = 65 },                        # Bindweed
-]
+id = "duff_dooley"  # Duff Dooley
+
+[edit.moves]
+whs02080 = 1  # Disaster Strike
+who00810 = 19  # Dance on Air
+whd00970 = 47  # Fractal Repeller
+whd01330 = 65  # Bindweed
 
 [[edit.cards]]
-id = 0xA5978890  # MF/DF · mountain
+id = "c04003680"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 219, technique = 279, pressure = 216, physical = 198, intelligence = 217, agility = 173, freedom = 313 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Terremoto lento[C]\\nPor cada jogador «Fera» em 
 description.ja = "[CPASSIVE01]ゆるやかな地震[C]\\nピッチ上の「野獣」の選手1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]缓慢地震[C]\\n场上每有1名「野兽」的球员：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]緩慢地震[C]\\n場上每有1名「野獸」的球員：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04003680"
+head = "_face/04_GO1/c04003680/c04003680.g4tx"
+hair = "#98B980"
+face = "#DBC6A9"
+iris = "#544038"
+skin = "#DBC6A9"

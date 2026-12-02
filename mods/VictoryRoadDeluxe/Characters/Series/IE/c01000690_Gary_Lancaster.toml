@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01000690"  # Gary Lancaster
-moves = [
-  { move = 0x53CD747F, level = 1 },                         # Tarzan Kick
-  { move = 0x166B0073, level = 1 },                         # Super Armadillo
-  { move = 0x6B1CF436, level = 16 },                        # Bewildered
-  { move = 0x4BD584B7, level = 48 },                        # Power Charge
-]
+id = "gary_lancaster"  # Gary Lancaster
+
+[edit.moves]
+whs00330 = 1  # Tarzan Kick
+who00110 = 1  # Super Armadillo
+who00140 = 16  # Bewildered
+whd00630 = 48  # Power Charge
 
 [[edit.cards]]
-id = 0xFC013998  # FW/MF · mountain
+id = "c01000690"  # FW/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Rei da selva[C]\\nPoder de [CR]Chute Tarzan[C] [CP
 description.ja = "[CPASSIVE01]ジャングルの王[C]\\nチーム全員の[CR]ターザンキック[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]丛林之王[C]\\n全队[CR]泰山飞踢[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]叢林之王[C]\\n全隊[CR]泰山神踢[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000690"
+head = "_face/01_IE1/c01000690/c01000690.g4tx"
+hair = "#3E5979"
+face = "#BD7339"
+iris = "#000000"
+skin = "#BD7338"

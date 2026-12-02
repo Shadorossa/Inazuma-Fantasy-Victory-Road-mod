@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002010"  # Wolfe Whyte
-moves = [
-  { move = 0x41AEB4DF, level = 3 },                         # Crystal Barrier
-  { move = 0xC4701649, level = 20 },                        # Ice Block
-  { move = 0xD471DE6C, level = 38 },                        # Snakebite
-  { move = 0xCD6AEF2D, level = 58 },                        # All-Star
-]
+id = "wolfe_whyte"  # Wolfe Whyte
+
+[edit.moves]
+whk00790 = 3  # Crystal Barrier
+whk00460 = 20  # Ice Block
+whk00870 = 38  # Snakebite
+whk00860 = 58  # All-Star
 
 [[edit.cards]]
-id = 0xC864280E  # GK/MF · wind
+id = "c04002010"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 203, control = 235, technique = 208, pressure = 243, physical = 161, intelligence = 254, agility = 198, freedom = 393 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Peça-chave[C]\\nFísico [CPASSIVE01]+2%[C] para t
 description.ja = "[CPASSIVE01]定番の一着[C]\\nチーム全員のフィジカル[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]常备主力[C]\\n全队体格[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]常備主力[C]\\n全隊體格[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002010"
+head = "_face/04_GO1/c04002010/c04002010.g4tx"
+hair = "#785436"
+face = "#F1B77B"
+iris = "#40455C"
+skin = "#F1B67A"

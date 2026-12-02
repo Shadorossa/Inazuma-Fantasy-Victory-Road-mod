@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028510"  # Ted Autumn
-moves = [
-  { move = 0xC2BBD4A2, level = 1 },                         # Wild Claw
-  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
-  { move = 0xC379BE95, level = 46 },                        # Counter Strike
-  { move = 0xF7841EFC, level = 65 },                        # Fiend Hand
-]
+id = "ted_autumn"  # Ted Autumn
+
+[edit.moves]
+whk00160 = 1  # Wild Claw
+whk00210 = 1  # Blazing Knuckle
+whk00060 = 46  # Counter Strike
+whk00540 = 65  # Fiend Hand
 
 [[edit.cards]]
-id = 0xB8026CDB  # GK/MF · wind
+id = "c02028510"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 213, technique = 190, pressure = 232, physical = 216, intelligence = 242, agility = 266, freedom = 293 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Outono magnífico[C]\\nPor cada aliado de [CPASSIV
 description.ja = "[CPASSIVE01]華麗なる秋[C]\\nピッチ上の[CPASSIVE01]華麗なる四人[C]の味方1人につき：\\nアジリティ[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]华丽之秋[C]\\n场上每有1名[CPASSIVE01]华丽四人组[C]的队友：敏捷[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]華麗之秋[C]\\n場上每有1名[CPASSIVE01]華麗四人組[C]的隊友：敏捷[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028510"
+head = "_face/02_IE2/c02028510/c02028510.g4tx"
+hair = "#B6C5CC"
+face = "#FECA88"
+iris = "#D99C6A"
+skin = "#FFCA88"

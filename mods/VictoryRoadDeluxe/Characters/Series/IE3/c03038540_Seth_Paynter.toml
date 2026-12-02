@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03038540"  # Seth Paynter
-moves = [
-  { move = 0x49529150, level = 8 },                         # Snake Shot
-  { move = 0x695A4A6F, level = 19 },                        # Magic
-  { move = 0xACAC21CE, level = 29 },                        # Fake Ball
-  { move = 0x61FB16FD, level = 39 },                        # Divine Arrows
-]
+id = "seth_paynter"  # Seth Paynter
+
+[edit.moves]
+whs00120 = 8  # Snake Shot
+who00240 = 19  # Magic
+whd00080 = 29  # Fake Ball
+whs00310 = 39  # Divine Arrows
 
 [[edit.cards]]
-id = 0x5E62BA9A  # MF/DF · forest
+id = "c03038540"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano da floresta[C]\\nQuando um colega «Velocis
 description.ja = "[CPASSIVE01]森の欺き[C]\\n「スピードスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
 description.zh_hans = "[CPASSIVE01]森林之欺骗[C]\\n「速度型」的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
 description.zh_hant = "[CPASSIVE01]森林之欺騙[C]\\n「速度型」的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038540"
+head = "_face/03_IE3/c03038540/c03038540.g4tx"
+hair = "#D6B774"
+face = "#FFE7B9"
+iris = "#85461F"
+skin = "#FFE7B9"

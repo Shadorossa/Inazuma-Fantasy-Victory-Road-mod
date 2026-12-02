@@ -1,0 +1,64 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 586B1F35 レジェンドグローブ, Chrono Stone/Galaxy
+id = "champion_gloves"
+base = "eq_mi0102201"
+category = "gloves"
+icon_key = "eq_mi9603705"
+icon_png = "eq_mi9603705_Champion_Gloves.png"
+key_id = true
+affinity_position = "none"
+name.es = "Guantes I. J. Legendar."
+name.en = "Champion gloves"
+name.fr = "Gants Évolution"
+name.de = "Championhandschuhe"
+name.it = "Guanti campione"
+name.pt = "Luvas Lendas do Japão"
+name.ja = "レジェンドグローブ"
+name.zh_hans = "传说闪电日本手套"
+name.zh_hant = "傳說閃電日本手套"
+description.es = "Los guantes del Inazuma Japón\nLegendario evocan recuerdos del pasado."
+description.en = "Inazuma Legend National's gloves seem\nto cheer on the next generation of talent."
+description.fr = "Les gants d'Inazuma Japon Évolution\nencouragent les prochaines générations."
+description.de = "Die Handschuhe der Champions gehen\nauf Talentsuche für den Nachwuchs!"
+description.it = "I guanti della Inazuma Legend Japan sor-\nridono alle nuove generazioni di giocatori."
+description.pt = "As luvas da Inazuma Legend Nacional parecem\nincentivar a próxima geração de talentos."
+description.ja = "イナズマレジェンドのグローブは\n次世代の才能を応援している。"
+description.zh_hans = "雷电传奇的手套，\n仿佛在为下一代人才加油。"
+description.zh_hant = "雷電傳奇的手套，\n彷彿在為下一代人才加油。"
+[add.scale_stats]
+kick = 0
+control = 0.4286
+technique = 0.4286
+pressure = 0
+physical = -0.1429
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x1CF22DA7"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.champion_gloves"
+costs = [{ currency = "tk_si000003", count = 3 }, { currency = "tk_si000005", count = 2 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0102201
+item = "VictoryRoadDeluxe.champion_gloves"
+price = 1
+currency = "tk_bb000001"

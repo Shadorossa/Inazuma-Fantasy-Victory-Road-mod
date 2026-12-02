@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028000"  # Shirly Quirk
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0x18C035B4, level = 19 },                        # Ghost Pull
-  { move = 0x7C6D5B0E, level = 19 },                        # Astro Break
-  { move = 0xB5B7108F, level = 45 },                        # Shadow Stitch
-]
+id = "shirly_quirk"  # Shirly Quirk
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00150 = 19  # Ghost Pull
+whs00500 = 19  # Astro Break
+whd00090 = 45  # Shadow Stitch
 
 [[edit.cards]]
-id = 0xA7D29F71  # DF/FW · wind
+id = "c02028000"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 155, control = 196, technique = 170, pressure = 221, physical = 219, intelligence = 227, agility = 185, freedom = 385 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Retaguarda de vendaval[C]\\nQuando um adversário 
 description.ja = "[CPASSIVE01]疾風の後衛[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]狂风后卫[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]狂風後衛[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028000"
+head = "_face/02_IE2/c02028000/c02028000.g4tx"
+hair = "#7B484B"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

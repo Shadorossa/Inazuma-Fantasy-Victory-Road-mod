@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04000870"  # Cyber Dalekman
-moves = [
-  { move = 0x0BFD4D80, level = 1 },                         # Grand Slam
-  { move = 0x737DCB3F, level = 35 },                        # Pancake Defence
-  { move = 0xDCC9CCA3, level = 35 },                        # Tesla Coil
-  { move = 0x19BA3BFC, level = 43 },                        # Dance on Air
-]
+id = "cyber_dalekman"  # Cyber Dalekman
+
+[edit.moves]
+who00700 = 1  # Grand Slam
+whd00810 = 35  # Pancake Defence
+whd01000 = 35  # Tesla Coil
+who00810 = 43  # Dance on Air
 
 [[edit.cards]]
-id = 0x3A2416BB  # MF/DF · mountain
+id = "c04000870"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 177, control = 309, technique = 221, pressure = 200, physical = 138, intelligence = 271, agility = 132, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ordem e harmonia[C]\\nControlo [CPASSIVE01]+2%[C] 
 description.ja = "[CPASSIVE01]秩序と調和[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]秩序与和谐[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]秩序與和諧[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04000870"
+head = "_face/04_GO1/c04000870/c04000870.g4tx"
+hair = "#EBF0F3"
+face = "#BA8D6C"
+iris = ""
+skin = "#BA8D6C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120070"  # Alnitak
-moves = [
-  { move = 0xC79443BB, level = 13 },                        # Waterfall
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
-  { move = 0x2296A01A, level = 38 },                        # Southern Cross
-]
+id = "alnitak"  # Alnitak
+
+[edit.moves]
+whd01310 = 13  # Waterfall
+who00790 = 20  # Criss-Cross
+whs01710 = 30  # Snowstorm Leopard
+who00430 = 38  # Southern Cross
 
 [[edit.cards]]
-id = 0x420BADB2  # MF/DF · wind
+id = "c08120070"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Alinhamento celeste[C]\\nTécnica [CPASSIVE01]+2%[
 description.ja = "[CPASSIVE01]天の配列[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]天体连珠[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]天體連珠[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120070"
+head = "_face/08_ORION/c08120070/c08120070.g4tx"
+hair = "#7FB5C1"
+face = "#FEE5BD"
+iris = "#9180A8"
+skin = "#FEE5BD"

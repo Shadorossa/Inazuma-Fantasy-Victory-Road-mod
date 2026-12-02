@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027950"  # Drack Gorn
-moves = [
-  { move = 0x33ED6677, level = 1 },                         # Doppelganger
-  { move = 0x2CFC3E63, level = 33 },                        # Dragon Crash
-  { move = 0x62BE692D, level = 52 },                        # Whirlwind Force
-  { move = 0x8EDFBC29, level = 52 },                        # Double Jaw
-]
+id = "drack_gorn"  # Drack Gorn
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+whs00060 = 33  # Dragon Crash
+whd00500 = 52  # Whirlwind Force
+whs01270 = 52  # Double Jaw
 
 [[edit.cards]]
-id = 0x8D1740ED  # DF/FW · wind
+id = "c02027950"  # DF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 197, control = 200, technique = 198, pressure = 230, physical = 220, intelligence = 275, agility = 190, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corte de turbilhão[C]\\nPor cada colega de Vento 
 description.ja = "[CPASSIVE01]つむじ風の切り込み[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]旋风切入[C]\\n场上每有1名风属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]旋風切入[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027950"
+head = "_face/02_IE2/c02027950/c02027950.g4tx"
+hair = "#387179"
+face = "#88B4A5"
+iris = ""
+skin = "#88B4A5"

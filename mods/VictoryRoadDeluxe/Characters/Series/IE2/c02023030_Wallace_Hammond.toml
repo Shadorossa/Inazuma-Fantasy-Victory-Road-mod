@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02023030"  # Wallace Hammond
-moves = [
-  { move = 0x3C843987, level = 1 },                         # Flurry Dash
-  { move = 0x5B6C28ED, level = 1 },                         # Invisible Fake
-  { move = 0x0710C61E, level = 26 },                        # Perimeter Zone
-  { move = 0x43B5739B, level = 45 },                        # Lightning Bolt
-]
+id = "wallace_hammond"  # Wallace Hammond
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+who00260 = 1  # Invisible Fake
+whd00440 = 26  # Perimeter Zone
+who00370 = 45  # Lightning Bolt
 
 [[edit.cards]]
-id = 0x5BFE4BB3  # DF/MF · wind
+id = "c02023030"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 217, control = 216, technique = 230, pressure = 213, physical = 205, intelligence = 289, agility = 193, freedom = 271 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Perseguição[C]\\nAo fazer um sprint:\\npoder de 
 description.ja = "[CPASSIVE01]追跡[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]追击[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]追擊[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023030"
+head = "_face/02_IE2/c02023030/c02023030.g4tx"
+hair = "#677090"
+face = "#FFB75E"
+iris = "#000000"
+skin = "#FFB75E"

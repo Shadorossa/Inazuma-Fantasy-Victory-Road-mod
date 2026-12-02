@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02021910"  # Scaber Enoki
-moves = [
-  { move = 0x78E027BC, level = 25 },                        # Shine Drive
-  { move = 0x31ABD82E, level = 30 },                        # Circus Block
-  { move = 0xB37CD264, level = 50 },                        # Am-Bush
-  { move = 0xA9229CF5, level = 60 },                        # The Galaxy
-]
+id = "scaber_enoki"  # Scaber Enoki
+
+[edit.moves]
+whs00300 = 25  # Shine Drive
+whd00260 = 30  # Circus Block
+whd00590 = 50  # Am-Bush
+whs00390 = 60  # The Galaxy
 
 [[edit.cards]]
-id = 0xCC10DA35  # FW/DF · fire
+id = "c02021910"  # FW/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Remate galáctico da floresta[C]\\nCom um colega m
 description.ja = "[CPASSIVE01]森のギャラクシーシュート[C]\\n風属性のMFの味方がピッチにいる間：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]森林银河射门[C]\\n场上有风属性的中场的队友时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]森林銀河射門[C]\\n場上有風屬性的中場的隊友時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021910"
+head = "_face/02_IE2/c02021910/c02021910.g4tx"
+hair = "#C3BDA6"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

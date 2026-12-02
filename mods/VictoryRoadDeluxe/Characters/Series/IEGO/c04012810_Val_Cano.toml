@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012810"  # Val Cano
-moves = [
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0x9D236FA3, level = 38 },                        # Sword of the King
-  { move = 0x64CDCFB9, level = 40 },                        # Rising Dragon
-  { move = 0xC755E805, level = 63 },                        # Triple Threat
-]
+id = "val_cano"  # Val Cano
+
+[edit.moves]
+whs01940 = 13  # Bouncing Bunny
+who01030 = 38  # Sword of the King
+who00840 = 40  # Rising Dragon
+whs01700 = 63  # Triple Threat
 
 [[edit.cards]]
-id = 0xFB175006  # MF/FW · mountain
+id = "c04012810"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012810"
+head = "_face/04_GO1/c04012810/c04012810.g4tx"
+hair = "#D0E2EC"
+face = "#BA8D6C"
+iris = "#B64D76"
+skin = "#BA8D6C"

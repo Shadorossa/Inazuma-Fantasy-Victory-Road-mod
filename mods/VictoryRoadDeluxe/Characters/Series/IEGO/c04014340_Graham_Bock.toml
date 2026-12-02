@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014340"  # Graham Bock
-moves = [
-  { move = 0x20D01E43, level = 20 },                        # Hey Presto
-  { move = 0x56FBAD3B, level = 34 },                        # Seal Matrix
-  { move = 0xC324C788, level = 39 },                        # Blast Mine
-  { move = 0xF94FAAA7, level = 60 },                        # Decoy Deploy
-]
+id = "graham_bock"  # Graham Bock
+
+[edit.moves]
+who00730 = 20  # Hey Presto
+who00860 = 34  # Seal Matrix
+who00780 = 39  # Blast Mine
+who01070 = 60  # Decoy Deploy
 
 [[edit.cards]]
-id = 0xAF5E147E  # MF/DF · wind
+id = "c04014340"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014340"
+head = "_face/04_GO1/c04014340/c04014340.g4tx"
+hair = "#505358"
+face = "#F0CFB0"
+iris = "#000000"
+skin = "#F0CFB0"

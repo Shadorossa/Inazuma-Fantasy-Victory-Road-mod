@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006790"  # Art Teest
-moves = [
-  { move = 0xDF70E04C, level = 9 },                         # Rodeo Clown
-  { move = 0x6ADE9E01, level = 24 },                        # Illusory Ball
-  { move = 0x0710C61E, level = 42 },                        # Perimeter Zone
-  { move = 0x7207C577, level = 54 },                        # Boost Glider
-]
+id = "art_teest"  # Art Teest
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+who00040 = 24  # Illusory Ball
+whd00440 = 42  # Perimeter Zone
+who00150 = 54  # Boost Glider
 
 [[edit.cards]]
-id = 0xD8A80C73  # MF/DF · wind
+id = "c01006790"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Leitura fluida[C]\\nCom um colega médio de Vento 
 description.ja = "[CPASSIVE01]流れる読み[C]\\n風属性のMFの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]流畅读场[C]\\n场上有风属性的中场的队友时：获得的气势[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]流暢讀場[C]\\n場上有風屬性的中場的隊友時：獲得的氣勢[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006790"
+head = "_face/01_IE1/c01006790/c01006790.g4tx"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

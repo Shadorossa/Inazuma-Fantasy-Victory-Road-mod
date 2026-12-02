@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05022810"  # Bhufa
 moves = [
-  { move = 0x07704782, level = 12 },                        # Rejection
-  { move = 0xF14FDC17, level = 22 },                        # Shot Pocket
-  { move = 0xC7F4C227, level = 39 },                        # Shot Trap
-  { move = 0xCD6AEF2D, level = 53 },                        # All-Star
+  { move = "whk01130", level = 12 },                        # Rejection
+  { move = "whk00040", level = 22 },                        # Shot Pocket
+  { move = "whk00660", level = 39 },                        # Shot Trap
+  { move = "whk00860", level = 53 },                        # All-Star
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xF5980CD4, level = 43 },                        # wkk00460
+  { move = "wkk00460", level = 43 },                        # wkk00460
 ]
 
 [[edit.cards]]
-id = 0x1AC02162  # GK/MF · wind
+id = "c05022810"  # GK/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 239, control = 180, technique = 203, pressure = 257, physical = 215, intelligence = 217, agility = 255, freedom = 363 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Cortina de vento[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]風の帳[C]\\nピッチ上の[CPASSIVE01]ギル[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]风之帘幕[C]\\n场上每有1名[CPASSIVE01]基尔队[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]風之簾幕[C]\\n場上每有1名[CPASSIVE01]基爾隊[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05022810"
+head = "_face/05_GO2/c05022810/c05022810.g4tx"
+hair = "#858585"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

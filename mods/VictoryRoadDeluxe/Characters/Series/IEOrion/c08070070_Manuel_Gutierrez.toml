@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08070070"
-moves = [
-  { move = 0x8C58A9CE, level = 13 },                        # Formidable Fortress
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x2FB941B3, level = 30 },                        # Stone Prison
-  { move = 0x105C91A7, level = 30 },                        # Slingshot
-]
+id = "manuel_guti_rrez"
+
+[edit.moves]
+whd01560 = 13  # Formidable Fortress
+whd00260 = 20  # Circus Block
+whd00670 = 30  # Stone Prison
+whs01290 = 30  # Slingshot
 
 [[edit.cards]]
-id = 0x41B7F167  # DF/FW · mountain
+id = "c08070070"  # DF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 177, technique = 165, pressure = 239, physical = 223, intelligence = 255, agility = 203, freedom = 242 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pedra no caminho[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]道の岩[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]拦路之岩[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]攔路之岩[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08070070"
+head = "_face/08_ORION/c08070070/c08070070.g4tx"
+hair = "#83342D"
+face = "#DC9263"
+iris = "#3A3839"
+skin = "#DC9263"

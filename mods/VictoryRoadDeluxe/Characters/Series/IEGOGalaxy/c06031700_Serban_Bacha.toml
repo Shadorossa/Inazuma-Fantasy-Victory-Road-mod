@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031700"  # Serban Bacha
-moves = [
-  { move = 0xFD49C046, level = 6 },                         # Bubble Trouble
-  { move = 0x87BC8A8C, level = 12 },                        # Hydro Flow
-  { move = 0xC0A013E6, level = 30 },                        # Liar Shot
-  { move = 0xDE4ED944, level = 46 },                        # Snowstorm Leopard
-]
+id = "serban_bacha"  # Serban Bacha
+
+[edit.moves]
+whs02530 = 6  # Bubble Trouble
+who01220 = 12  # Hydro Flow
+who00580 = 30  # Liar Shot
+whs01710 = 46  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x16BACBDD  # FW/MF · wind
+id = "c06031700"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 275, control = 243, technique = 252, pressure = 182, physical = 211, intelligence = 196, agility = 185, freedom = 231 }
@@ -78,3 +78,15 @@ description.pt = "[CPASSIVE01]Leopardo da nevasca[C]\\nCom um colega «Místico�
 description.ja = "[CPASSIVE01]吹雪の豹[C]\\n「神秘」の味方がピッチにいる間：\\n[CR]パンサーブリザード[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]暴雪猎豹[C]\\n场上有「神秘」的队友时：[CR]猎豹冰风暴[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]暴雪獵豹[C]\\n場上有「神秘」的隊友時：[CR]獵豹冰風暴[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031700"
+head = "_face/06_GO3/c06031700/c06031700.g4tx"
+hair = "#7A7DA7"
+face = "#C0DBD2"
+iris = "#A9C965"
+skin = "#C0DBD2"

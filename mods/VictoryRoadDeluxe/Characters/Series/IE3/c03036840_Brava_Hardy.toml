@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03036840"  # Brava Hardy
-moves = [
-  { move = 0x0F703132, level = 1 },                         # Black Magic
-  { move = 0xB27F13ED, level = 30 },                        # Death Zone
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0xADAFE047, level = 65 },                        # Dual Strike
-]
+id = "brava_hardy"  # Brava Hardy
+
+[edit.moves]
+who00100 = 1  # Black Magic
+whs00080 = 30  # Death Zone
+whs00820 = 30  # Space Penguin
+whs00590 = 65  # Dual Strike
 
 [[edit.cards]]
-id = 0xB6655EFA  # FW/MF · wind
+id = "c03036840"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Finalização do vento[C]\\nNo último terço de c
 description.ja = "[CPASSIVE01]風のフィニッシュ[C]\\n各ハーフの最後の3分の1：\\n「スピードスター」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]风之终结一击[C]\\n每个半场的最后三分之一：\\n所有「速度型」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]風之終結一擊[C]\\n每個半場的最後三分之一：\\n所有「速度型」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036840"
+head = "_face/03_IE3/c03036840/c03036840.g4tx"
+hair = "#DABE00"
+face = "#ECB990"
+iris = "#6F98A2"
+skin = "#EABA8F"

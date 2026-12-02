@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035020"  # Lesath Tine
-moves = [
-  { move = 0x585098FC, level = 1 },                         # Slice and Dice
-  { move = 0x414BA9BD, level = 20 },                        # Pincer Pinch
-  { move = 0x93885A64, level = 35 },                        # Fire Drill
-  { move = 0x06D2AC29, level = 38 },                        # Diabolical Cut
-]
+id = "lesath_tine"  # Lesath Tine
+
+[edit.moves]
+whd00820 = 1  # Slice and Dice
+whd00830 = 20  # Pincer Pinch
+whd01070 = 35  # Fire Drill
+whd00540 = 38  # Diabolical Cut
 
 [[edit.cards]]
-id = 0xAEA1288D  # DF/MF · fire
+id = "c06035020"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha do fogo[C]\\nPor cada colega de Fogo em ca
 description.ja = "[CPASSIVE01]炎の城壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]火之城墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]火之城牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035020"
+head = "_face/06_GO3/c06035020/c06035020.g4tx"
+hair = "#3F4C54"
+face = "#DBC6A9"
+iris = "#6F9998"
+skin = "#DAC6A8"

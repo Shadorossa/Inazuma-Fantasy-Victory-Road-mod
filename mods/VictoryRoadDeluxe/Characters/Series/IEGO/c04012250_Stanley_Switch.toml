@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012250"  # Stanley Switch
-moves = [
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0xC4D13C6B, level = 15 },                        # Katana Kick
-  { move = 0xAF150D21, level = 36 },                        # Swallow Counter
-  { move = 0x56FBAD3B, level = 49 },                        # Seal Matrix
-]
+id = "stanley_switch"  # Stanley Switch
+
+[edit.moves]
+whs01610 = 4  # Sonic Shot
+whs01500 = 15  # Katana Kick
+who01010 = 36  # Swallow Counter
+who00860 = 49  # Seal Matrix
 
 [[edit.cards]]
-id = 0x92EC10D4  # MF/FW · fire
+id = "c04012250"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 263, control = 217, technique = 215, pressure = 189, physical = 203, intelligence = 174, agility = 192, freedom = 251 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Fome de gol[C]\\nSe estiver a perder: poder de [CP
 description.ja = "[CPASSIVE01]ゴールへの飢え[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]进球饥渴[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]進球飢渴[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012250"
+head = "_face/04_GO1/c04012250/c04012250.g4tx"
+hair = "#9F9C98"
+face = "#DAC6A8"
+iris = "#AF4A51"
+skin = "#DAC6A8"

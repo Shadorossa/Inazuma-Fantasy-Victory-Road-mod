@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010800"  # Bjorn Thiswey
-moves = [
-  { move = 0x322F0C40, level = 5 },                         # Spider Web
-  { move = 0xA9E3374B, level = 25 },                        # Cyclone Sprint
-  { move = 0x8917BF4B, level = 39 },                        # Willy-Willy
-  { move = 0xF4604B0E, level = 40 },                        # Fancy-Footwork
-]
+id = "bjorn_thiswey"  # Bjorn Thiswey
+
+[edit.moves]
+whd00060 = 5  # Spider Web
+whd00780 = 25  # Cyclone Sprint
+whd01260 = 39  # Willy-Willy
+whd01230 = 40  # Fancy-Footwork
 
 [[edit.cards]]
-id = 0x4805A9CC  # DF/MF · forest
+id = "c04010800"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Véu de Floresta[C]\\nPoder de [CPASSIVE01]bloquei
 description.ja = "[CPASSIVE01]林のヴェール[C]\\n林属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]林之面纱[C]\\n所有林属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]林之面紗[C]\\n所有林屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010800"
+head = "_face/04_GO1/c04010800/c04010800.g4tx"
+hair = "#8D7498"
+face = "#DAC6A8"
+iris = "#CD9B23"
+skin = "#DAC6A8"

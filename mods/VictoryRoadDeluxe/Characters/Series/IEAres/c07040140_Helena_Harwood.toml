@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07040140"  # Helena Harwood
-moves = [
-  { move = 0xC13F00CC, level = 13 },                        # Flower Power
-  { move = 0xED1BFBD3, level = 20 },                        # Fingers of Gaia
-  { move = 0xBD8A9EBE, level = 30 },                        # Infinite Wall
-  { move = 0x89773ED7, level = 38 },                        # Celestial Zone
-]
+id = "helena_harwood"  # Helena Harwood
+
+[edit.moves]
+whk00360 = 13  # Flower Power
+whk00750 = 20  # Fingers of Gaia
+whk00230 = 30  # Infinite Wall
+whk00710 = 38  # Celestial Zone
 
 [[edit.cards]]
-id = 0xDAB0C2AA  # GK/DF · wind
+id = "c07040140"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 182, control = 219, technique = 215, pressure = 192, physical = 225, intelligence = 204, agility = 236, freedom = 231 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Muro infinito[C]\\nPor cada aliado de [CPASSIVE01]
 description.ja = "[CPASSIVE01]無限の壁[C]\\nピッチ上の[CPASSIVE01]美濃道三中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]无限之墙[C]\\n场上每有1名[CPASSIVE01]美浓道三[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]無限之牆[C]\\n場上每有1名[CPASSIVE01]美濃道三[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040140"
+head = "_face/07_ARES/c07040140/c07040140.g4tx"
+hair = "#6E6965"
+face = "#FCC8A1"
+iris = "#F87E67"
+skin = "#FCC8A1"

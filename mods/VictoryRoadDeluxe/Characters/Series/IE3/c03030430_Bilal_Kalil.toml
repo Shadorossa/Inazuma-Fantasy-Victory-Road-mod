@@ -1,20 +1,20 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c03030430"  # Bilal Kalil
-moves = [
-  { move = 0x121A2FFE, level = 1 },                         # Mirage Shot
-  { move = 0x1162A8AF, level = 1 },                         # Bewilder Blast
-  { move = 0xAA67E325, level = 1 },                         # Desert Blast
-  { move = 0xBBE07677, level = 23 },                        # Sidewinder
-]
 VRFW.MoveGrades = [
   { Move = 0xAA67E325, Grade = 1 },                         # Desert Blast
 ]
 
+[edit.moves]
+whs01190 = 1  # Mirage Shot
+who00510 = 1  # Bewilder Blast
+whd00580 = 1  # Desert Blast
+whs01650 = 23  # Sidewinder
+
 [[edit.cards]]
-id = 0xD5556E85  # DF/FW · forest
+id = "c03030430"  # DF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Rei da matilha[C]\\nPor cada aliado de [CPASSIVE01
 description.ja = "[CPASSIVE01]群れの王[C]\\nピッチ上の[CPASSIVE01]デザートライオン[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]兽群之王[C]\\n场上每有1名[CPASSIVE01]沙漠之狮[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]獸群之王[C]\\n場上每有1名[CPASSIVE01]沙漠之獅[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030430"
+head = "_face/03_IE3/c03030430/c03030430.g4tx"
+hair = "#196364"
+face = "#BB8652"
+iris = "#92A54C"
+skin = "#BB8652"

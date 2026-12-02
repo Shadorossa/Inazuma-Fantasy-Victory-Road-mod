@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027160"  # Lou Fauntleroy
-moves = [
-  { move = 0x011AAF4B, level = 12 },                        # Gyro Head
-  { move = 0xD8794890, level = 21 },                        # Kangaroo Kick
-  { move = 0x5B6C28ED, level = 36 },                        # Invisible Fake
-  { move = 0x1E0BF75F, level = 44 },                        # Mega Wall
-]
+id = "lou_fauntleroy"  # Lou Fauntleroy
+
+[edit.moves]
+whs00550 = 12  # Gyro Head
+who00490 = 21  # Kangaroo Kick
+who00260 = 36  # Invisible Fake
+whd00450 = 44  # Mega Wall
 
 [[edit.cards]]
-id = 0xA8294296  # MF/FW · mountain
+id = "c02027160"  # MF/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 198, control = 254, technique = 267, pressure = 188, physical = 197, intelligence = 235, agility = 186, freedom = 271 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia do cume[C]\\nQuando um colega da sua pró
 description.ja = "[CPASSIVE01]山頂の同調[C]\\n同じチームの味方のパス成功時：コントロール[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]山巅共鸣[C]\\n同队的队友传球成功时：控球[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]山巔共鳴[C]\\n同隊的隊友傳球成功時：控球[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027160"
+head = "_face/02_IE2/c02027160/c02027160.g4tx"
+hair = "#E2A638"
+face = "#FFE1B2"
+iris = "#000000"
+skin = "#FFE1B2"

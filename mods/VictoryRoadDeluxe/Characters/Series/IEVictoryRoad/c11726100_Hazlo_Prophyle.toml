@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726100"  # Hazlo Prophyle
-moves = [
-  { move = 0xA9E3374B, level = 13 },                        # Cyclone Sprint
-  { move = 0x0D368F6B, level = 20 },                        # Heaven's Time
-  { move = 0xB7F1AED6, level = 30 },                        # Double Cyclone
-  { move = 0xD9BB22A7, level = 38 },                        # Air Ride
-]
+id = "hazlo_prophyle"  # Hazlo Prophyle
+
+[edit.moves]
+whd00780 = 13  # Cyclone Sprint
+who00200 = 20  # Heaven's Time
+whd00390 = 30  # Double Cyclone
+who00590 = 38  # Air Ride
 
 [[edit.cards]]
-id = 0xA688A8CE  # MF/DF · wind
+id = "c11726100"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe Aéreo[C]\\nQuando um colega de Vento tem a 
 description.ja = "[CPASSIVE01]エアリアルパス[C]\\n風属性の味方がボール保持中：テクニック[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]空中传球[C]\\n风属性的队友持球时：技术[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]空中傳球[C]\\n風屬性的隊友持球時：技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726100"
+head = "_face/11_VICTORY/c11726100/c11726100.g4tx"
+hair = "#556066"
+face = "#C38C77"
+iris = "#2B3347"
+skin = "#C38C77"

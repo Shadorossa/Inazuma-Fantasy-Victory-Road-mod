@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05020220"  # Jingo
-moves = [
-  { move = 0x6B1CF436, level = 13 },                        # Bewildered
-  { move = 0xA23AEC88, level = 20 },                        # Copy Cut
-  { move = 0x4031A7F5, level = 22 },                        # Mole Fake
-  { move = 0x56FBAD3B, level = 42 },                        # Seal Matrix
-]
+id = "jingo"  # Jingo
+
+[edit.moves]
+who00140 = 13  # Bewildered
+whd01250 = 20  # Copy Cut
+who00170 = 22  # Mole Fake
+who00860 = 42  # Seal Matrix
 
 [[edit.cards]]
-id = 0x96733FFC  # DF/MF · fire
+id = "c05020220"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dupla de falcoaria[C]\\nQuando um colega «Ilusion
 description.ja = "[CPASSIVE01]鷹狩りの二連[C]\\n「トリックスター」の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\nアジリティ[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]鹰猎双击[C]\\n「幻术师」的队友的[CPASSIVE01]盘带[C]技成功时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]鷹獵雙擊[C]\\n「幻術師」的隊友的[CPASSIVE01]盤帶[C]技成功時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020220"
+head = "_face/05_GO2/c05020220/c05020220.g4tx"
+hair = "#303032"
+face = "#FECA88"
+iris = "#555656"
+skin = "#FFCA88"

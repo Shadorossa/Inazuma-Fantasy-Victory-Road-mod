@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c07110110"  # Burleigh Carpenter
+id = "burleigh_carpenter"  # Burleigh Carpenter
 birthday = { month = 7, day = 2 }
-moves = [
-  { move = 0x166B0073, level = 13 },                        # Super Armadillo
-  { move = 0x68982058, level = 20 },                        # Armadillo Circus
-  { move = 0x1B44E1DA, level = 30 },                        # Stone Wall
-  { move = 0x2AF65736, level = 38 },                        # Bamboo Pattern
-]
+
+[edit.moves]
+who00110 = 13  # Super Armadillo
+who00340 = 20  # Armadillo Circus
+whd00350 = 30  # Stone Wall
+whd00170 = 38  # Bamboo Pattern
 
 [[edit.cards]]
-id = 0xA47B6A3A  # DF/MF · mountain
+id = "c07110110"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 167, control = 190, technique = 169, pressure = 225, physical = 258, intelligence = 254, agility = 215, freedom = 317 }
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Circo de tatus[C]\\nPor cada colega de Montanha em
 description.ja = "[CPASSIVE01]アルマジロサーカス[C]\\nピッチ上の山属性の味方1人につき：フィジカル[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]犰狳马戏团[C]\\n场上每有1名山属性的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]犰狳馬戲團[C]\\n場上每有1名山屬性的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07110110"
+head = "_face/07_ARES/c07110110/c07110110.g4tx"
+hair = "#45313A"
+face = "#E4A77B"
+iris = "#000000"
+skin = "#E4A77B"

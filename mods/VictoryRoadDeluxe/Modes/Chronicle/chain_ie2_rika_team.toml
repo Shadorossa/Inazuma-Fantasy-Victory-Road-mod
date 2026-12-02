@@ -1,6 +1,6 @@
 type = "VRFW.Team"
 read_order = "Chronicle"
-schema = 2
+schema = 3
 language = "en"
 
 # Suzette's mother's route (Rika, IE2): split back out of ie2_coach_routes (owner 2026-11-25), her own node, board, matches, chests and locks; the board's picture is the coach routes' stadium (Mary Times) until her own is rendered.
@@ -38,7 +38,7 @@ Radius = 2.5  # the talk input works this close to him
 Npc = "c11802060"  # the chain icon's character, in her own clothes
 NpcFacing = 180  # toward the walker's entry
 Board = "overhead"  # the chain board over the stadium seen from above (the 2D board's angle)
-BoardSpacing = 5.9  # metres per column: both pages side by side over the pitch
+BoardSpacing = 5.8  # metres per column: the board inside the visible area (owner 2026-12-01)
 View = [35.0, 45.0, 20.0, 82.0]  # the 2D board's angle from 82 m up: both pages above the team card, inside a 16:10 screen
 Picture = "#/menu/220_img/chronicle_deluxe_chain/chronicle_deluxe_chain_stadium_ie2_marytimes.g4tx:chronicle_deluxe_chain_stadium_ie2_marytimes"  # that view as the board's background (Images/chain_stadium)
 Enter = false  # the node opens its chain board at once: the walk is only this picture
@@ -106,7 +106,7 @@ Chance = 15
 Id = "rk_u02"
 Kind = "match"
 Pos = [5, 4]
-Links = ["rk_w_l_chest", "rk_l07"]
+Links = ["rk_l07"]
 Team = "tm_cro_legend_IE2_05"
 Level = 90
 [[VRFW.Chain.Tile.Drop]]  # «Shadow Stitch» (original drop)
@@ -186,7 +186,6 @@ Chance = 15
 Id = "rk_u05"
 Kind = "match"
 Pos = [6, 3]
-Links = ["rk_w_u_chest"]
 Team = "tm_cro_legend_IE2_06"
 Level = 95
 [[VRFW.Chain.Tile.Drop]]  # «Flame Breath» (a move this team plays)
@@ -237,7 +236,7 @@ Chance = 15
   # Upper end: Rika's double chest (wiki clear reward «Tsuutenkaku Shoot», S-clear reward «Shishido Sakichi»: no card)
 [[VRFW.Chain.Tile]]
 Id = "rk_u_chest"
-Kind = "dchest"
+Kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
 Pos = [10, 3]
 Links = ["rk_l_new1"]
 [[VRFW.Chain.Tile.Reward]]  # Steeple Shot (manual)
@@ -326,7 +325,6 @@ Chance = 15
 Id = "rk_l04"
 Kind = "match"
 Pos = [7, 4]
-Links = ["rk_w_l_chest"]
 Team = "VictoryRoadDeluxe.ie2_rika_l04"
 Level = 98
 Challenge = "VictoryRoadDeluxe.OnlyBoys"
@@ -430,10 +428,10 @@ Chance = 15
   # Lower end: Rika's double chest (wiki clear reward «Maize Spike»: not in VR, S-clear reward «Death Zone 2»)
 [[VRFW.Chain.Tile]]
 Id = "rk_l_chest"
-Kind = "dchest"
+Kind = "chest"  # a plain chest: it opens once a linked tile is won and gives every reward at once; the lock before it asks for rank S (owner 2026-12-01)
 Pos = [9, 3]
 Links = ["rk_l_new2"]
-[[VRFW.Chain.Tile.SReward]]  # Death Zone 2 (manual)
+[[VRFW.Chain.Tile.Reward]]  # Death Zone 2 (manual) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
 Item = 0x32EEA7FE
 
   # Upper 6: Glasses B / Gafitas B (warehouse Upper #3, wiki level 65, players without hissatsu: no VRFW filter)
@@ -521,7 +519,6 @@ Chance = 15
 Id = "rk_w_u05"
 Kind = "match"
 Pos = [6, 1]
-Links = ["rk_w_u_chest"]
 Team = "VictoryRoadDeluxe.ie2_rika_w_u05"
 Level = 100
 [[VRFW.Chain.Tile.Drop]]  # «Heaven's Time» (a usual drop of the same game)
@@ -546,17 +543,19 @@ Chance = 15
   # Upper middle: the warehouse's double chest (wiki clear reward «Rock Wall Dam», S-clear reward «Perfect Tower»)
 [[VRFW.Chain.Tile]]
 Id = "rk_w_u_chest"
-Kind = "dchest"
-Pos = [6, 2]
+Kind = "chest"  # a plain chest on the road: it opens once a linked tile is won and gives every reward at once (owner 2026-12-01)
+Pos = [6, 2]  # on the road between rk_u05 and rk_w_u05: its rank S lock rk_w_u_lock left (owner 2026-12-01: rank S only before a road's last chest)
+Links = ["rk_u05", "rk_w_u05"]
 [[VRFW.Chain.Tile.Reward]]  # Stone Wall (manual)
 Item = 0x1B44E1DA
-[[VRFW.Chain.Tile.SReward]]  # Perfect Tower (manual)
+[[VRFW.Chain.Tile.Reward]]  # Perfect Tower (manual) (was its rank S reward: a plain chest gives it at once, owner 2026-12-01)
 Item = 0x49933AEE
 
 [[VRFW.Chain.Tile]]
 Id = "rk_w_l_chest"
-Kind = "dchest"
-Pos = [6, 4]
+Kind = "chest"  # a plain chest on the road: it opens once a linked tile is won and gives every reward at once (owner 2026-12-01)
+Pos = [6, 4]  # on the road between rk_u02 and rk_l04: its rank S lock rk_w_l_lock left (owner 2026-12-01: rank S only before a road's last chest)
+Links = ["rk_u02", "rk_l04"]
 [[VRFW.Chain.Tile.Reward]]  # Emperor Penguin No. 1 (manual)
 Item = 0x6730D416
 
@@ -566,7 +565,7 @@ Id = "rk_l_new1"
 Kind = "blocked"
 Pos = [10, 2]
 [[VRFW.Chain.Tile.Requires]]
-Win = "tm_cro_legend_IE3_01"
+PreviousRank = "S"  # was Win = "tm_cro_legend_IE3_01": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
   # a new lock before the chest rk_l_chest: opens with a rival of another branch (rk_w_u05)
 [[VRFW.Chain.Tile]]
@@ -574,14 +573,13 @@ Id = "rk_l_new2"
 Kind = "blocked"
 Pos = [9, 2]
 [[VRFW.Chain.Tile.Requires]]
-Win = "VictoryRoadDeluxe.ie2_rika_w_u05"
+PreviousRank = "S"  # was Win = "VictoryRoadDeluxe.ie2_rika_w_u05": rank S on every earlier match of this board, derived from its roads (owner 2026-12-01)
 
   # the start («Inicio»)
 [[VRFW.Chain.Tile]]
 Id = "start"
 Kind = "start"
 Pos = [2, 2]
-
 
 [[VRFW.MatchChallenge]]
 Name = "VictoryRoadDeluxe.OnlyBoys"
@@ -591,6 +589,23 @@ UntilFirstClear = true
 Difficulties = [4]
 [[VRFW.MatchChallenge.Require]]
 Every = { Gender = "male" }
+
+[[VRFW.MatchChallenge.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.MatchChallenge.embed.add]]
+id = "chronicle_deluxe_mc_only_boys"
+text.en = "Boys only"
+text.es = "Solo chicos"
+text.fr = "Garçons seulement"
+text.de = "Nur Jungen"
+text.it = "Solo ragazzi"
+text.pt = "Só rapazes"
+text.ja = "男子選手のみ"
+text.zh_hans = "仅限男生球员"
+text.zh_hant = "僅限男生球員"
 
 # no in-match drops in this chain's matches (the rewards are the end-of-match win prizes above)
 [[VRFW.GameDrops]]

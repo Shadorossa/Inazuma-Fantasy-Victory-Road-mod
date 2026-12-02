@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01008250"  # Bob Shishker
-moves = [
-  { move = 0x1D4E888F, level = 16 },                        # Condor Dive
-  { move = 0x18019E0A, level = 19 },                        # Double Grenade
-  { move = 0xB4B4D106, level = 33 },                        # Dragon Cannon
-  { move = 0x2F78EA0D, level = 50 },                        # Triangle Z
-]
+id = "bob_shishker"  # Bob Shishker
+
+[edit.moves]
+whs00240 = 16  # Condor Dive
+whs00540 = 19  # Double Grenade
+whs00580 = 33  # Dragon Cannon
+whs00260 = 50  # Triangle Z
 
 [[edit.cards]]
-id = 0x9209F6A7  # FW/MF · fire
+id = "c01008250"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 184, control = 257, technique = 223, pressure = 204, physical = 151, intelligence = 201, agility = 185, freedom = 379 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa ambiciosa[C]\\nPor cada colega da sua saga e
 description.ja = "[CPASSIVE01]野心的な牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]野心獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]的气势消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]野心獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]的氣勢消耗[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008250"
+head = "_face/01_IE1/c01008250/c01008250.g4tx"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02026780"  # Shona Shopbell
-moves = [
-  { move = 0x4523C86D, level = 7 },                         # Killer Blade
-  { move = 0xBC48F489, level = 7 },                         # Claw Slash
-  { move = 0xC13F00CC, level = 12 },                        # Flower Power
-  { move = 0xA553C5C8, level = 47 },                        # Clone Block
-]
+id = "shona_shopbell"  # Shona Shopbell
+
+[edit.moves]
+whk00190 = 7  # Killer Blade
+whk00330 = 7  # Claw Slash
+whk00360 = 12  # Flower Power
+whk00320 = 47  # Clone Block
 
 [[edit.cards]]
-id = 0x8A9B74CF  # GK/DF · wind
+id = "c02026780"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 211, technique = 155, pressure = 230, physical = 154, intelligence = 217, agility = 234, freedom = 335 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ferrolho de rajada[C]\\nSe estiver a ganhar:\\ntem
 description.ja = "[CPASSIVE01]突風の閂[C]\\nリード中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-10％[C]"
 description.zh_hans = "[CPASSIVE01]阵风门闩[C]\\n领先时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-10%[C]"
 description.zh_hant = "[CPASSIVE01]陣風門閂[C]\\n領先時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026780"
+head = "_face/02_IE2/c02026780/c02026780.g4tx"
+hair = "#7C514B"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

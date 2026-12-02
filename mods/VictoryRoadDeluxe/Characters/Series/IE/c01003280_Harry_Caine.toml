@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01003280"  # Harry Caine
-moves = [
-  { move = 0x94E17324, level = 13 },                        # Tornado Catch
-  { move = 0xA7157B91, level = 17 },                        # Power Shield
-  { move = 0xD9E65BBA, level = 26 },                        # Aurora Curtain
-  { move = 0xC5B27C7E, level = 57 },                        # Storm Rider
-]
+id = "harry_caine"  # Harry Caine
+
+[edit.moves]
+whk00100 = 13  # Tornado Catch
+whk00020 = 17  # Power Shield
+whk00270 = 26  # Aurora Curtain
+whk00560 = 57  # Storm Rider
 
 [[edit.cards]]
-id = 0xF0A60FEB  # GK/DF · wind
+id = "c01003280"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 244, control = 204, technique = 196, pressure = 204, physical = 239, intelligence = 207, agility = 254, freedom = 267 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Poupança medida[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]計算された節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
 description.zh_hans = "[CPASSIVE01]有度节约[C]\\n全队气势消耗[CPASSIVE01]-2%[C]"
 description.zh_hant = "[CPASSIVE01]有度節約[C]\\n全隊氣勢消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003280"
+head = "_face/01_IE1/c01003280/c01003280.g4tx"
+hair = "#C9E5D7"
+face = "#E7AE6B"
+iris = "#827284"
+skin = "#E7AE6B"

@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05023620_5000"  # Ron Innwater
-moves = [
-  { move = 0x72BFA108, level = 1 },                         # Wall of Atlantis
-  { move = 0x4E22F64D, level = 47 },                        # Transporter Device
-  { move = 0x7F15DC5F, level = 52 },                        # Desert Drift
-  { move = 0xB0F8060A, level = 64 },                        # Ozone Flayer
-]
+
+[edit.moves]
+whd00910 = 1  # Wall of Atlantis
+who00970 = 47  # Transporter Device
+who01180 = 52  # Desert Drift
+whd00790 = 64  # Ozone Flayer
 
 [[edit.cards]]
-id = 0x8F87D85A  # DF/MF · mountain
+id = "c05023620_5000"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 207, technique = 161, pressure = 271, physical = 225, intelligence = 325, agility = 223, freedom = 221 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05023620_5000"
+head = "_face/05_GO2/c05023620/c05023620.g4tx"
+hair = "#D8CCE2"
+face = "#B98D6B"
+iris = "#2D3239"
+skin = "#B98D6B"

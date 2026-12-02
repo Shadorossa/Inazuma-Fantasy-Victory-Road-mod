@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014990"  # Cash Tempest
-moves = [
-  { move = 0xC66BD10D, level = 14 },                        # Zigzag Spark
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0xF626F557, level = 29 },                        # Electric Impedance
-  { move = 0x6ADE9E01, level = 51 },                        # Illusory Ball
-]
+id = "cash_tempest"  # Cash Tempest
+
+[edit.moves]
+who00080 = 14  # Zigzag Spark
+who00730 = 19  # Hey Presto
+whd01130 = 29  # Electric Impedance
+who00040 = 51  # Illusory Ball
 
 [[edit.cards]]
-id = 0x1767EFE5  # MF/DF · forest
+id = "c04014990"  # MF/DF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Engano de muro[C]\\nPor cada adversário «Muralha
 description.ja = "[CPASSIVE01]壁のフェイク[C]\\nピッチ上の「壁」の相手1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]铁壁佯装[C]\\n场上每有1名「铁壁」的对手：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]鐵壁佯裝[C]\\n場上每有1名「鐵壁」的對手：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014990"
+head = "_face/04_GO1/c04014990/c04014990.g4tx"
+hair = "#E7EFF1"
+face = "#FFC988"
+iris = "#000000"
+skin = "#FFC988"

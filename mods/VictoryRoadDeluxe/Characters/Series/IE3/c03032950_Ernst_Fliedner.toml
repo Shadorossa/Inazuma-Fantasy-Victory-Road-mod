@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03032950"  # Ernst Fliedner
-moves = [
-  { move = 0xB37CD264, level = 1 },                         # Am-Bush
-  { move = 0x79E3E635, level = 23 },                        # Racing Flame
-  { move = 0x47380F29, level = 39 },                        # Echo Ball
-  { move = 0x7DAF3139, level = 63 },                        # Emperor Penguin No. 2
-]
+id = "ernst_fliedner"  # Ernst Fliedner
+
+[edit.moves]
+whd00590 = 1  # Am-Bush
+whd00610 = 23  # Racing Flame
+who00570 = 39  # Echo Ball
+whs00400 = 63  # Emperor Penguin No. 2
 
 [[edit.cards]]
-id = 0x21DE92DB  # MF/DF · fire
+id = "c03032950"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 255, technique = 273, pressure = 198, physical = 188, intelligence = 247, agility = 216, freedom = 221 }
@@ -75,3 +75,15 @@ description.pt = "[CPASSIVE01]Disciplina prussiana[C]\\nNo último terço de cad
 description.ja = "[CPASSIVE01]プロイセンの規律[C]\\n各ハーフの最後の3分の1：\\n[CPASSIVE01]ブロッケンボーグ[C]の味方全員のプレッシャー[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]普鲁士纪律[C]\\n每个半场的最后三分之一：\\n所有[CPASSIVE01]布罗肯堡[C]的队友的压迫[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]普魯士紀律[C]\\n每個半場的最後三分之一：\\n所有[CPASSIVE01]布洛肯要塞[C]的隊友的壓迫[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032950"
+head = "_face/03_IE3/c03032950/c03032950.g4tx"
+hair = "#D5CD87"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

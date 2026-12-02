@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07050100"  # Toby Damian
-moves = [
-  { move = 0x261BDCA8, level = 13 },                        # Moonsault
-  { move = 0x4AD6453E, level = 20 },                        # Back Tornado
-  { move = 0xDF8CB373, level = 30 },                        # Sonic Shot
-  { move = 0x19025F83, level = 30 },                        # Quick Draw
-]
+
+[edit.moves]
+who00230 = 13  # Moonsault
+whs00320 = 20  # Back Tornado
+whs01610 = 30  # Sonic Shot
+whd00050 = 30  # Quick Draw
 
 [[edit.cards]]
-id = 0x83BC2E1E  # MF/FW · wind
+id = "c07050100"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 211, control = 250, technique = 251, pressure = 200, physical = 184, intelligence = 231, agility = 186, freedom = 267 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Lebre da montanha[C]\\nPor cada colega «Acrobata�
 description.ja = "[CPASSIVE01]山ウサギ[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n移動速度[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]山兔[C]\\n场上每有1名「杂技型」的队友：移动速度[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]山兔[C]\\n場上每有1名「雜技型」的隊友：移動速度[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07050100"
+head = "_face/01_IE1/c01001660/c01001660.g4tx"
+hair = "#484830"
+face = "#CE9754"
+iris = "#060503"
+skin = "#CE9754"

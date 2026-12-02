@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035780"  # Okai Cosmer
-moves = [
-  { move = 0x530CDFC1, level = 1 },                         # Mystifying Mist
-  { move = 0x900C8E0A, level = 24 },                        # Maestro's Call
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xB37CD264, level = 51 },                        # Am-Bush
-]
+id = "okai_cosmer"  # Okai Cosmer
+
+[edit.moves]
+whd00720 = 1  # Mystifying Mist
+whd01270 = 24  # Maestro's Call
+who00630 = 30  # Ultra Moon
+whd00590 = 51  # Am-Bush
 
 [[edit.cards]]
-id = 0x5101D682  # DF/MF · forest
+id = "c06035780"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha da floresta[C]\\nPor cada colega de Flores
 description.ja = "[CPASSIVE01]森の城壁[C]\\nピッチ上の林属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]森之城墙[C]\\n场上每有1名林属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]森之城牆[C]\\n場上每有1名林屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035780"
+head = "_face/06_GO3/c06035780/c06035780.g4tx"
+hair = "#F1EAD8"
+face = "#E7E7E7"
+iris = "#000000"
+skin = "#9DA1A7"

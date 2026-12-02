@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012290"  # Silas Andice
-moves = [
-  { move = 0xC7F4C227, level = 10 },                        # Shot Trap
-  { move = 0x58B5859E, level = 12 },                        # Whip Crack
-  { move = 0x37009B59, level = 16 },                        # Burnout Burst
-  { move = 0x2C5D1441, level = 50 },                        # Song of the Three Kingdoms
-]
+id = "silas_andice"  # Silas Andice
+
+[edit.moves]
+whk00660 = 10  # Shot Trap
+whk00780 = 12  # Whip Crack
+whk01210 = 16  # Burnout Burst
+whk01100 = 50  # Song of the Three Kingdoms
 
 [[edit.cards]]
-id = 0x3E595FD8  # GK/MF · fire
+id = "c04012290"  # GK/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 159, control = 220, technique = 232, pressure = 239, physical = 205, intelligence = 244, agility = 267, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Segurança debaixo das traves[C]\\nAo fazer uma de
 description.ja = "[CPASSIVE01]ゴール前の安心感[C]\\nセーブ時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]门前稳固[C]\\n扑救成功时：己方的气势[CPASSIVE01]+2[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]門前穩固[C]\\n撲救成功時：己方的氣勢[CPASSIVE01]+2[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012290"
+head = "_face/04_GO1/c04012290/c04012290.g4tx"
+hair = "#50515D"
+face = "#DAC6A8"
+iris = "#8B3345"
+skin = "#DAC6A8"

@@ -1,5 +1,5 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 language = "en"
 
 # Scarlet Love (亜風炉 朱芽, Afuro Akame), Byron Love's younger sister in the Fifth Sector era (owner 2026-11-23): the
@@ -13,70 +13,56 @@ language = "en"
 # God Alone Knows -> Orion's Shade), Dark Mist for her walk in the shadows; spirit Black Queen, whose own move Shadow Empress she does not learn.
 [[add]]
 id = "scarlet_love"
-base = "c05024920"  # template: Flora (voice, series)
+template = "c05024920"  # template: Flora (voice, series)
 order = 317
 gender = "female"
-name.ja = "亜風炉 朱芽"
-name.en = "Scarlet Love"
-name.zh_hans = "亚风炉 朱芽"
-name.zh_hant = "亞風爐 朱芽"
-name.es = "Scarlet Love"
-name.fr = "Scarlet Love"
-name.de = "Scarlet Love"
-name.it = "Scarlet Love"
-name.pt = "Scarlet Love"
-short.ja = "アカメ"
-short.en = "Scarlet"
-short.zh_hans = "朱芽"
-short.zh_hant = "朱芽"
-short.es = "Scarlet"
-short.fr = "Scarlet"
-short.de = "Scarlet"
-short.it = "Scarlet"
-short.pt = "Scarlet"
-upper.ja = "SCARLET LOVE"
-upper.en = "SCARLET LOVE"
-upper.zh_hans = "SCARLET LOVE"
-upper.zh_hant = "SCARLET LOVE"
-upper.es = "SCARLET LOVE"
-upper.fr = "SCARLET LOVE"
-upper.de = "SCARLET LOVE"
-upper.it = "SCARLET LOVE"
-upper.pt = "SCARLET LOVE"
-description.ja = "[亜風炉/あふろ] [照美/てるみ]の[妹/いもうと]。[兄/あに]の[影/かげ]で[育/そだ]ち、\nフィフスセクターの[暗/くら]い[時代/じだい]を\n[兄/あに]の[光/ひかり]が[届/とど]かない[場所/ばしょ]で[戦/たたか]う。"
-description.en = "Byron Love's younger sister, raised in his shadow.\nThrough the dark days of the Fifth Sector\nshe plays where his light never reaches."
-description.es = "La hermana pequeña de Byron Love, criada a su sombra.\nEn los días oscuros del Sector Quinto\njuega donde su luz nunca llega."
-description.fr = "La petite sœur de Byron Love, élevée dans son ombre.\nAux heures sombres du Cinquième Secteur,\nelle joue là où sa lumière n'arrive jamais."
-description.de = "Byron Loves jüngere Schwester, in seinem Schatten groß geworden.\nIn den dunklen Tagen des Fifth Sector\nspielt sie, wo sein Licht nie hinreicht."
-description.it = "La sorella minore di Byron Love, cresciuta nella sua ombra.\nNei giorni bui del Quinto Settore\ngioca dove la sua luce non arriva mai."
-description.pt = "A irmã mais nova de Byron Love, criada à sua sombra.\nNos dias sombrios do Quinto Setor,\njoga onde a luz dele nunca chega."
-description.zh_hans = "亚风炉照美的妹妹，在哥哥的阴影下长大。\n在第五条例的黑暗时代里，\n她在哥哥的光芒照不到的地方踢球。"
-description.zh_hant = "亞風爐照美的妹妹，在哥哥的陰影下長大。\n在第五條例的黑暗時代裡，\n她在哥哥的光芒照不到的地方踢球。"
+name = { all = "Scarlet Love", ja = "亜風炉 朱芽", zh_hans = "亚风炉 朱芽", zh_hant = "亞風爐 朱芽" }
+short = { all = "Scarlet", ja = "アカメ", zh = "朱芽" }
+upper = { all = "SCARLET LOVE" }
+description = { all = """
+Byron Love's younger sister, raised in his shadow.
+Through the dark days of the Fifth Sector
+she plays where his light never reaches.""", es = """
+La hermana pequeña de Byron Love, criada a su sombra.
+En los días oscuros del Sector Quinto
+juega donde su luz nunca llega.""", fr = """
+La petite sœur de Byron Love, élevée dans son ombre.
+Aux heures sombres du Cinquième Secteur,
+elle joue là où sa lumière n'arrive jamais.""", de = """
+Byron Loves jüngere Schwester, in seinem Schatten groß geworden.
+In den dunklen Tagen des Fifth Sector
+spielt sie, wo sein Licht nie hinreicht.""", it = """
+La sorella minore di Byron Love, cresciuta nella sua ombra.
+Nei giorni bui del Quinto Settore
+gioca dove la sua luce non arriva mai.""", pt = """
+A irmã mais nova de Byron Love, criada à sua sombra.
+Nos dias sombrios do Quinto Setor,
+joga onde a luz dele nunca chega.""", ja = """
+[亜風炉/あふろ] [照美/てるみ]の[妹/いもうと]。[兄/あに]の[影/かげ]で[育/そだ]ち、
+フィフスセクターの[暗/くら]い[時代/じだい]を
+[兄/あに]の[光/ひかり]が[届/とど]かない[場所/ばしょ]で[戦/たたか]う。""", zh_hans = """
+亚风炉照美的妹妹，在哥哥的阴影下长大。
+在第五条例的黑暗时代里，
+她在哥哥的光芒照不到的地方踢球。""", zh_hant = """
+亞風爐照美的妹妹，在哥哥的陰影下長大。
+在第五條例的黑暗時代裡，
+她在哥哥的光芒照不到的地方踢球。""" }
+team = 0
 
 [add.base_row]
-id = 0xE8B14B53  # crc32("c90810000")
-name = "c90810000"
-name_text = 0x629B89F9  # crc32("c90810000_name")
-short_name_text = 0xA216C7D8  # crc32("c90810000_short")
-upper_name_text = 0x436188E6  # crc32("c90810000_upper")
-description_text = 0x6D0F277B  # crc32("c90810000_description")
-  # album only: not on any team, so Flora's belong team is cleared
-team_1 = 0
 team_2 = 0
-team_3 = 0x5595D5FA  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
+team_3 = "evt_belong_team_fantasy"  # crc32("evt_belong_team_fantasy"): the bank's Fantasy tab
 
 # Byron Love's model row on the standard girl player body, with her own head.
 [add.new_model]
-id = 0xFAAB25A3  # crc32("c90810000_model")
 from = "c01001900"  # template: Byron Love
 [add.new_model.cells]
-body = 0xDF68296A  # body_female (skeleton c000101, the rig Byron's head is skinned to): the clothes and the match kit take its rows
+body = "body_female"  # body_female (skeleton c000101, the rig Byron's head is skinned to): the clothes and the match kit take its rows
 head_mesh_path = "_face/90_FANTASY/c90810000/c90810000.g4md"
-skin_color = 0xFFE1C6FF  # the skin of her face texture, so the body matches the face
+skin_color = "#FFE1C6"  # the skin of her face texture, so the body matches the face
 
 [[add.cards]]
-id = 0x2AAC6F2C  # crc32("c90810000_card")
-from = 0x9E23A289  # template: Byron Love's normal card (MF/FW, forest)
+from = "c01001900"  # template: Byron Love's normal card (MF/FW, forest)
 order = 317
 element = "forest"
 position = "fw"
@@ -95,3 +81,71 @@ moves = [
     { move = 0x00000000, level = 0 },                     # (empty, slot 8)
     { move = "wks00380", level = 20 },                    # slot 9, the aura slot: Black Queen (keshin)
   ]
+
+# His own passive and archetype tags: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Scarlet Love: In Her Brother's Shadow — with any Byron Love on the pitch (either team), the power of her techniques +20 %
+[[add.embed.add]]
+id = "c90810000_in_her_brothers_shadow"
+blocks = ["scarlet_love_present_byron_love_any", "scarlet_love_techniquepower_self_20", "scarlet_love_card_c90810000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.scarlet_love"
+passive = "c90810000_in_her_brothers_shadow"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+[[add.embed.VRFW.Present]]
+id = "scarlet_love_present_byron_love_any"
+trait = "scarlet_love_trait_byron_love"
+side = "any"
+min = 1
+others = true
+
+[[add.embed.VRFW.TechniquePower]]
+id = "scarlet_love_techniquepower_self_20"
+value = 20
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "scarlet_love_card_c90810000"
+passive = "own_c90810000"
+unlock = "always"
+
+# Scarlet Love: In Her Brother's Shadow (every Byron Love: the chara_base rows of that name, his Inazuma Eleven, GO and
+# Ares versions, and Inazuma Fantasy's Fire Dragon Byron)
+[[add.embed.VRFW.Trait]]
+id = "scarlet_love_trait_byron_love"
+characters = ["c01001900", "c05026590", "c07080010", "InazumaFantasy.byron_love_idol"]  # Byron Love
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90810000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]In Her Brother's Shadow[C]\\nWith [CR]Byron Love[C] on the pitch (either team):\\nher technique power [CPASSIVE01]+20%[C]"
+description.es = "[CPASSIVE01]A la sombra de su hermano[C]\\nCon [CR]Byron Love[C] en el campo (cualquier equipo):\\npoder de sus supertécnicas [CPASSIVE01]+20 %[C]"
+description.fr = "[CPASSIVE01]Dans l'ombre de son frère[C]\\nAvec [CR]Byron Love[C] sur le terrain (n'importe quelle équipe) :\\npuissance de ses supertechniques [CPASSIVE01]+20 %[C]"
+description.de = "[CPASSIVE01]Im Schatten ihres Bruders[C]\\nMit [CR]Byron Love[C] auf dem Platz (beliebiges Team):\\nStärke ihrer Supertechniken [CPASSIVE01]+20 %[C]"
+description.it = "[CPASSIVE01]All'ombra del fratello[C]\\nCon [CR]Byron Love[C] in campo (qualsiasi squadra):\\npotenza delle sue supertecniche [CPASSIVE01]+20%[C]"
+description.pt = "[CPASSIVE01]À sombra do irmão[C]\\nCom [CR]Byron Love[C] em campo (qualquer equipa):\\npoder das suas supertécnicas [CPASSIVE01]+20%[C]"
+description.ja = "[CPASSIVE01]兄の影[C]\\n[CR]亜風炉 照美[C]がフィールドにいる間（敵味方問わず）：\\n自身の必殺技の威力[CPASSIVE01]+20％[C]"
+description.zh_hans = "[CPASSIVE01]兄长的影子[C]\\n[CR]亚风炉 照美[C]在场上时（不论敌我）：\\n自身必杀技威力[CPASSIVE01]+20%[C]"
+description.zh_hant = "[CPASSIVE01]兄長的影子[C]\\n[CR]亞風爐 照美[C]在場上時（不論敵我）：\\n自身必殺技威力[CPASSIVE01]+20%[C]"

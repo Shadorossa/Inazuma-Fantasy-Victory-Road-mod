@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028780"  # Dom Poppy
-moves = [
-  { move = 0xD824318D, level = 1 },                         # Swan Dive
-  { move = 0xC2BBD4A2, level = 25 },                        # Wild Claw
-  { move = 0xEBD03938, level = 40 },                        # Utter Gutsiness Catch
-  { move = 0xDBA0E5E3, level = 64 },                        # Gigant Wall
-]
+id = "dom_poppy"  # Dom Poppy
+
+[edit.moves]
+whk00370 = 1  # Swan Dive
+whk00160 = 25  # Wild Claw
+whk00250 = 40  # Utter Gutsiness Catch
+whk00170 = 64  # Gigant Wall
 
 [[edit.cards]]
-id = 0x6A4403FC  # GK/DF · mountain
+id = "c02028780"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Barreira da encosta[C]\\nNo último terço de cada
 description.ja = "[CPASSIVE01]山腹の障壁[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]山坡屏障[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]山坡屏障[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028780"
+head = "_face/02_IE2/c02028780/c02028780.g4tx"
+hair = "#592605"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

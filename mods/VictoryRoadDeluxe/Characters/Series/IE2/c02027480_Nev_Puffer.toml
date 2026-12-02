@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02027480"  # Nev Puffer
-moves = [
-  { move = 0x01DB04F5, level = 20 },                        # Defence Scan
-  { move = 0x261BDCA8, level = 20 },                        # Moonsault
-  { move = 0xB7F1AED6, level = 56 },                        # Double Cyclone
-  { move = 0x8D5B6847, level = 56 },                        # Odin Sword
-]
+id = "nev_puffer"  # Nev Puffer
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+who00230 = 20  # Moonsault
+whd00390 = 56  # Double Cyclone
+whs01070 = 56  # Odin Sword
 
 [[edit.cards]]
-id = 0x3061ADF3  # DF/MF · forest
+id = "c02027480"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Trincheira de musgo[C]\\nQuando um adversário «C
 description.ja = "[CPASSIVE01]苔の塹壕[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]苔藓战壕[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]苔蘚戰壕[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027480"
+head = "_face/02_IE2/c02027480/c02027480.g4tx"
+hair = "#336475"
+face = "#F1B67C"
+iris = "#806085"
+skin = "#F1B67C"

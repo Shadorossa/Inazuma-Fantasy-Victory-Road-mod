@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007440"  # Cardin Hands
-moves = [
-  { move = 0x35E70F22, level = 12 },                        # Grenade Shot
-  { move = 0x520F1E48, level = 16 },                        # Psycho Shot
-  { move = 0x01DB04F5, level = 21 },                        # Defence Scan
-  { move = 0x316A7390, level = 48 },                        # Land Dragon
-]
+id = "cardin_hands"  # Cardin Hands
+
+[edit.moves]
+whs00070 = 12  # Grenade Shot
+whs00230 = 16  # Psycho Shot
+whd00140 = 21  # Defence Scan
+whs00670 = 48  # Land Dragon
 
 [[edit.cards]]
-id = 0xD7FCAB02  # FW/MF · forest
+id = "c01007440"  # FW/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 259, control = 236, technique = 205, pressure = 216, physical = 192, intelligence = 205, agility = 180, freedom = 350 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Finalização voraz[C]\\nAo ganhar um duelo: poder
 description.ja = "[CPASSIVE01]貪欲なフィニッシュ[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]贪婪终结[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]貪婪終結[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007440"
+head = "_face/01_IE1/c01007440/c01007440.g4tx"
+hair = "#DCD6A2"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

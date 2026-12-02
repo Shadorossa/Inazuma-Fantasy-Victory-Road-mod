@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08110160"  # Ruggiero Spinola
-moves = [
-  { move = 0x7F2824DE, level = 13 },                        # Dual Storm
-  { move = 0x433E65C8, level = 20 },                        # Off-Balance Pisa Kick
-  { move = 0x4CDC2C6B, level = 30 },                        # Shooting Star
-  { move = 0x15EFD41D, level = 38 },                        # Dual Pass
-]
+id = "ruggiero_spinola"  # Ruggiero Spinola
+
+[edit.moves]
+whd00310 = 13  # Dual Storm
+whs03030 = 20  # Off-Balance Pisa Kick
+whd00230 = 30  # Shooting Star
+who00310 = 38  # Dual Pass
 
 [[edit.cards]]
-id = 0x1D728C14  # DF/GK · mountain
+id = "c08110160"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 221, control = 159, technique = 123, pressure = 242, physical = 231, intelligence = 219, agility = 221, freedom = 313 }
@@ -80,3 +80,15 @@ description.pt = "[CPASSIVE01]Escudo da guarda[C]\\nCom um adversário guarda-re
 description.ja = "[CPASSIVE01]近衛の盾[C]\\nGKの[CPASSIVE01]ガーディアンズオブクイーン[C]系の相手がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]卫队之盾[C]\\n场上有门将的[CPASSIVE01]女王守护者[C]系的对手时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]衛隊之盾[C]\\n場上有門將的[CPASSIVE01]女王守護者[C]系的對手時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08110160"
+head = "_face/08_ORION/c08110160/c08110160.g4tx"
+hair = "#30303C"
+face = "#BA835A"
+iris = "#55589D"
+skin = "#BA835A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04014020"  # Drummond Bays
-moves = [
-  { move = 0xA2FB4736, level = 26 },                        # Flying Fish
-  { move = 0x066442FB, level = 40 },                        # Gusher Crusher
-  { move = 0x518BCA26, level = 55 },                        # Fire Tornado
-  { move = 0x7D536206, level = 56 },                        # Atlas Sword
-]
+id = "drummond_bays"  # Drummond Bays
+
+[edit.moves]
+whs01640 = 26  # Flying Fish
+whs02490 = 40  # Gusher Crusher
+whs00030 = 55  # Fire Tornado
+who01280 = 56  # Atlas Sword
 
 [[edit.cards]]
-id = 0xFB420DA1  # FW/MF · wind
+id = "c04014020"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 294, control = 261, technique = 251, pressure = 142, physical = 192, intelligence = 180, agility = 196, freedom = 325 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Herança do Tornado de Fogo[C]\\nPoder de [CR]Chut
 description.ja = "[CPASSIVE01]ファイアトルネードの継承[C]\\nチーム全員の[CR]オイルラッシュ[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]火焰龙卷风之传承[C]\\n全队[CR]石油冲袭[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]火焰龍捲風之傳承[C]\\n全隊[CR]石油衝進[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04014020"
+head = "_face/04_GO1/c04014020/c04014020.g4tx"
+hair = "#6F91AF"
+face = "#C9966B"
+iris = "#62BB99"
+skin = "#C9966B"

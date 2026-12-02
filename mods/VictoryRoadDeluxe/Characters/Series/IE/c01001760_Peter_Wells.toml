@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01001760"  # Peter Wells
-moves = [
-  { move = 0x4AD6453E, level = 1 },                         # Back Tornado
-  { move = 0x4E9A9232, level = 26 },                        # Spinning Cut
-  { move = 0x2B343D01, level = 40 },                        # Cyclone
-  { move = 0x07D16DA0, level = 57 },                        # Inazuma-1
-]
+id = "peter_wells"  # Peter Wells
+
+[edit.moves]
+whs00320 = 1  # Back Tornado
+whd00130 = 26  # Spinning Cut
+whd00070 = 40  # Cyclone
+whs00050 = 57  # Inazuma-1
 
 [[edit.cards]]
-id = 0xC2E72805  # DF/FW · wind
+id = "c01001760"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Ciclone de Kirkwood[C]\\nPoder de [CR]Ciclone[C] [
 description.ja = "[CPASSIVE01]カークウッドの旋風[C]\\nチーム全員の[CR]サイクロン[C]の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]柯克伍德旋风[C]\\n全队[CR]龙卷封锁[C]的威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]柯克伍德旋風[C]\\n全隊[CR]龍捲封鎖[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001760"
+head = "_face/01_IE1/c01001760/c01001760.g4tx"
+hair = "#55413A"
+face = "#E8B06F"
+iris = ""
+skin = "#E8B06F"

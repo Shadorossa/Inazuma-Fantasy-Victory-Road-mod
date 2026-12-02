@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004070"  # Manny Steele
-moves = [
-  { move = 0x65B7C1F1, level = 2 },                         # Sumo Stomp
-  { move = 0x7D6E9A87, level = 18 },                        # The Wall
-  { move = 0x52CEB5F6, level = 40 },                        # Iron Wall
-  { move = 0x58E8FC83, level = 65 },                        # Rolling Hell
-]
+id = "manny_steele"  # Manny Steele
+
+[edit.moves]
+whd00100 = 2  # Sumo Stomp
+whd00010 = 18  # The Wall
+whd00620 = 40  # Iron Wall
+who00060 = 65  # Rolling Hell
 
 [[edit.cards]]
-id = 0xE96DFFF3  # MF/DF · fire
+id = "c01004070"  # MF/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 217, technique = 189, pressure = 211, physical = 224, intelligence = 198, agility = 197, freedom = 301 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Pisada sutil[C]\\nPor cada colega «Muralha» em c
 description.ja = "[CPASSIVE01]巧妙な足運び[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]细腻步法[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]細膩步法[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004070"
+head = "_face/01_IE1/c01004070/c01004070.g4tx"
+hair = "#B97A71"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

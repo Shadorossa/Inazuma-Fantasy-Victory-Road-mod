@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012560"  # Ciril Trine
-moves = [
-  { move = 0x56FBAD3B, level = 11 },                        # Seal Matrix
-  { move = 0x20D01E43, level = 19 },                        # Hey Presto
-  { move = 0x7D6E9A87, level = 22 },                        # The Wall
-  { move = 0x9FEEC7A9, level = 61 },                        # Gigaton Head
-]
+id = "ciril_trine"  # Ciril Trine
+
+[edit.moves]
+who00860 = 11  # Seal Matrix
+who00730 = 19  # Hey Presto
+whd00010 = 22  # The Wall
+whs02070 = 61  # Gigaton Head
 
 [[edit.cards]]
-id = 0xBC8E5592  # DF/MF · mountain
+id = "c04012560"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 180, control = 192, technique = 200, pressure = 219, physical = 261, intelligence = 250, agility = 182, freedom = 234 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Truque de mãos[C]\\nQuando um colega «Ilusionist
 description.ja = "[CPASSIVE01]手品[C]\\n「トリックスター」の味方がボール保持中：\\n相手チーム全員のテンション消費[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]手上把戏[C]\\n「幻术师」的队友持球时：对方全队气势消耗[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]手上把戲[C]\\n「幻術師」的隊友持球時：對方全隊氣勢消耗[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012560"
+head = "_face/04_GO1/c04012560/c04012560.g4tx"
+hair = "#F1DC5E"
+face = "#E4A363"
+iris = ""
+skin = "#E4A363"

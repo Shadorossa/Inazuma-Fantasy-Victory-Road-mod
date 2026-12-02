@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070500"  # Wythers Moonridge
-moves = [
-  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
-  { move = 0x1A868BED, level = 20 },                        # Clone Defence
-  { move = 0x78218C02, level = 30 },                        # Duskfall
-  { move = 0x21127474, level = 38 },                        # Ultra Moon
-]
+id = "wythers_moonridge"  # Wythers Moonridge
+
+[edit.moves]
+who10070 = 13  # Ghoulish Glare
+whd00250 = 20  # Clone Defence
+whd00710 = 30  # Duskfall
+who00630 = 38  # Ultra Moon
 
 [[edit.cards]]
-id = 0x510FE006  # MF/DF · forest
+id = "c11070500"  # MF/DF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 231, control = 246, technique = 246, pressure = 186, physical = 205, intelligence = 221, agility = 190, freedom = 240 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Clones sobre a crista[C]\\nPoder das supertécnica
 description.ja = "[CPASSIVE01]尾根の分身[C]\\n[CPASSIVE01]分身[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]山脊上的分身[C]\\n[CPASSIVE01]分身[C]系必杀技威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]山脊上的分身[C]\\n[CPASSIVE01]分身[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070500"
+head = "_face/11_VICTORY/c11070500/c11070500.g4tx"
+hair = "#514859"
+face = "#F1C4A6"
+iris = "#888AB6"
+skin = "#F1C4A6"

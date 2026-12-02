@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c11040010"  # Kendrick Townsend
-moves = [
-  { move = 0x4F58F805, level = 13 },                        # Coil Turn
-  { move = 0xC42D6F54, level = 20 },                        # Aikido
-  { move = 0x0D368F6B, level = 30 },                        # Heaven's Time
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-]
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+who00380 = 20  # Aikido
+who00200 = 30  # Heaven's Time
+whd00530 = 38  # Perfect Tower
 
 [[edit.cards]]
-id = 0x097F697C  # MF/DF · wind
+id = "c11040010"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Toque de Berço II II[C]\\nControlo [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]ゆりかごのタッチ II II[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]摇篮之触 II II[C]\\n全队控球[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]搖籃之觸 II II[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11040010"
+head = "_face/11_VICTORY/c11040010/c11040010.g4tx"
+hair = "#984A3D"
+face = "#F6C8A6"
+iris = "#6594A4"
+skin = "#F6C8A6"

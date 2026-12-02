@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11714040"  # Draven Savager
-moves = [
-  { move = 0x43B5739B, level = 13 },                        # Lightning Bolt
-  { move = 0x8C990270, level = 20 },                        # Gunshot
-  { move = 0x0A3F27B7, level = 30 },                        # Foul Offence 3
-  { move = 0xB3BD79DA, level = 30 },                        # Patriot Shot
-]
+id = "draven_savager"  # Draven Savager
+
+[edit.moves]
+who00370 = 13  # Lightning Bolt
+whs01170 = 20  # Gunshot
+who00600 = 30  # Foul Offence 3
+whs00180 = 30  # Patriot Shot
 
 [[edit.cards]]
-id = 0x2E8FB5A6  # FW/MF · fire
+id = "c11714040"  # FW/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Golpe Relâmpago[C]\\nSe estiver a perder: poder d
 description.ja = "[CPASSIVE01]稲妻の一撃[C]\\nビハインド中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]闪电一击[C]\\n落后时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]閃電一擊[C]\\n落後時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11714040"
+head = "_face/11_VICTORY/c11714040/c11714040.g4tx"
+hair = "#4B426F"
+face = "#C38C77"
+iris = "#F57D15"
+skin = "#C38C77"

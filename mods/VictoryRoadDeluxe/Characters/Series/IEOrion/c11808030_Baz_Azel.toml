@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11808030"  # Baz Azel
-moves = [
-  { move = 0x5465F681, level = 13 },                        # Raiser Blade
-  { move = 0x2FD9C02F, level = 20 },                        # Bastion Block
-  { move = 0x34844F37, level = 30 },                        # White Hole
-  { move = 0xC5B27C7E, level = 38 },                        # Storm Rider
-]
+id = "baz_azel"  # Baz Azel
+
+[edit.moves]
+whk01650 = 13  # Raiser Blade
+whk01300 = 20  # Bastion Block
+whk01010 = 30  # White Hole
+whk00560 = 38  # Storm Rider
 
 [[edit.cards]]
-id = 0xE72E07BC  # GK/DF · mountain
+id = "c11808030"  # GK/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Bastião da última hora[C]\\nNo último terço de
 description.ja = "[CPASSIVE01]最後の砦[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]最后时刻的堡垒[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]最後時刻的堡壘[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11808030"
+head = "_face/11_VICTORY/c11808030/c11808030.g4tx"
+hair = "#4C6158"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

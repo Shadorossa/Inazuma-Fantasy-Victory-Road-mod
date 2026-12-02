@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04013910"  # Abel Bumpkin
-moves = [
-  { move = 0xE546F47E, level = 16 },                        # Dust Devil
-  { move = 0x50E88A33, level = 20 },                        # Fist Beam
-  { move = 0xF400CA92, level = 30 },                        # Anchors Aweigh
-  { move = 0xDF2D9951, level = 44 },                        # Close Counter
-]
+id = "abel_bumpkin"  # Abel Bumpkin
+
+[edit.moves]
+whk01080 = 16  # Dust Devil
+whk01050 = 20  # Fist Beam
+whk00740 = 30  # Anchors Aweigh
+whk00770 = 44  # Close Counter
 
 [[edit.cards]]
-id = 0x42695D54  # GK/MF · fire
+id = "c04013910"  # GK/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Última linha[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]最終ライン[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]最后防线[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]最後防線[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04013910"
+head = "_face/04_GO1/c04013910/c04013910.g4tx"
+hair = "#42505A"
+face = "#AC8864"
+iris = "#5D7B71"
+skin = "#AC8864"

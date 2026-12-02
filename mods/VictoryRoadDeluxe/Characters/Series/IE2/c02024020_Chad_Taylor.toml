@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02024020"  # Chad Taylor
-moves = [
-  { move = 0x4F58F805, level = 1 },                         # Coil Turn
-  { move = 0x46FA651E, level = 33 },                        # Water Veil
-  { move = 0x74CC079C, level = 38 },                        # Big Fan
-  { move = 0x4D1E465C, level = 43 },                        # Fake Bomber
-]
+id = "chad_taylor"  # Chad Taylor
+
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00470 = 33  # Water Veil
+who00450 = 38  # Big Fan
+whd00330 = 43  # Fake Bomber
 
 [[edit.cards]]
-id = 0xDF32424B  # DF/MF · wind
+id = "c02024020"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 232, control = 203, technique = 209, pressure = 193, physical = 262, intelligence = 258, agility = 176, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Ondulação de equipa[C]\\nVelocidade de movimento
 description.ja = "[CPASSIVE01]チームのうねり[C]\\nチーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]全队浪潮[C]\\n全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]全隊浪潮[C]\\n全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024020"
+head = "_face/02_IE2/c02024020/c02024020.g4tx"
+hair = "#473C38"
+face = ""
+iris = ""
+skin = "#BE8E68"

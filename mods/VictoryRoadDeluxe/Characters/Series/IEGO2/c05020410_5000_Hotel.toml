@@ -1,17 +1,29 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c05020410_5000"  # Hotel
-moves = [
-  { move = 0x4B3099D5, level = 1 },                         # Stomper Stopper
-  { move = 0x06B22DB5, level = 25 },                        # Gyro-Blocker
-  { move = 0xA6D711A6, level = 38 },                        # Full Power Shield
-  { move = 0xA7157B91, level = 56 },                        # Power Shield
-]
+
+[edit.moves]
+whk00990 = 1  # Stomper Stopper
+whk01030 = 25  # Gyro-Blocker
+whk00120 = 38  # Full Power Shield
+whk00020 = 56  # Power Shield
 
 [[edit.cards]]
-id = 0xC5C7F97F  # GK/FW · mountain
+id = "c05020410_5000"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 255, control = 205, technique = 242, pressure = 243, physical = 251, intelligence = 234, agility = 211, freedom = 375 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05020410_5000"
+head = "_face/05_GO2/c05020410/c05020410.g4tx"
+hair = "#005F75"
+face = "#F1B67C"
+iris = "#C05B53"
+skin = "#F1B67A"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11702040"  # Caellum Orison
-moves = [
-  { move = 0x06130797, level = 13 },                        # Rolling Kick
-  { move = 0xDBFD9CFE, level = 20 },                        # Big Ball Trick
-  { move = 0x74B5C85D, level = 30 },                        # Security Shot
-  { move = 0x7748D3F2, level = 38 },                        # Devil Ball
-]
+id = "caellum_orison"  # Caellum Orison
+
+[edit.moves]
+whs00150 = 13  # Rolling Kick
+who00690 = 20  # Big Ball Trick
+whs00800 = 30  # Security Shot
+who00650 = 38  # Devil Ball
 
 [[edit.cards]]
-id = 0x3684C3CA  # MF/FW · forest
+id = "c11702040"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Passe Enganoso[C]\\nQuando um colega «Cérebro» 
 description.ja = "[CPASSIVE01]欺きのパス[C]\\n「頭脳派」の味方がボール保持中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]欺骗传球[C]\\n「智将」的队友持球时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]欺騙傳球[C]\\n「智將」的隊友持球時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11702040"
+head = "_face/11_VICTORY/c11702040/c11702040.g4tx"
+hair = "#59806D"
+face = "#F2C5A6"
+iris = "#8B8BC1"
+skin = "#F2C5A6"

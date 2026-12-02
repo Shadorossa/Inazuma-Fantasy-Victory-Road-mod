@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01006090"  # Fry Vollity
-moves = [
-  { move = 0x5643C944, level = 8 },                         # Killer Slide
-  { move = 0x025FD09B, level = 25 },                        # Volcano Cut
-  { move = 0x142DBE2A, level = 30 },                        # Foul Offence
-  { move = 0x71831119, level = 70 },                        # Foul Offence 2
-]
+id = "fry_vollity"  # Fry Vollity
+
+[edit.moves]
+whd00020 = 8  # Killer Slide
+whd00340 = 25  # Volcano Cut
+who00210 = 30  # Foul Offence
+who00350 = 70  # Foul Offence 2
 
 [[edit.cards]]
-id = 0xDDE71AF6  # DF/MF · forest
+id = "c01006090"  # DF/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Escudo constante[C]\\nPor cada colega da sua saga 
 description.ja = "[CPASSIVE01]不変の盾[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]不变盾牌[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]不變盾牌[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006090"
+head = "_face/01_IE1/c01006090/c01006090.g4tx"
+hair = "#C1706C"
+face = "#E6B073"
+iris = "#000000"
+skin = "#E6B073"

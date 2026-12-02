@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04002460"  # Dave Coppfielder
-moves = [
-  { move = 0xDBFD9CFE, level = 1 },                         # Big Ball Trick
-  { move = 0xA37D1A41, level = 16 },                        # Hyper-Swiper
-  { move = 0xB58AE80E, level = 41 },                        # Silk Road
-  { move = 0xB0BC314A, level = 58 },                        # Spin Meister
-]
+id = "dave_coppfielder"  # Dave Coppfielder
+
+[edit.moves]
+who00690 = 1  # Big Ball Trick
+whd00980 = 16  # Hyper-Swiper
+who01200 = 41  # Silk Road
+whs01950 = 58  # Spin Meister
 
 [[edit.cards]]
-id = 0x802C1615  # MF/DF · wind
+id = "c04002460"  # MF/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 300, technique = 228, pressure = 242, physical = 136, intelligence = 309, agility = 134, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Troca de capa[C]\\nVelocidade de movimento [CPASSI
 description.ja = "[CPASSIVE01]マントの早替え[C]\\n風属性の味方全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]斗篷变换[C]\\n所有风属性的队友的移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]斗篷變換[C]\\n所有風屬性的隊友的移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04002460"
+head = "_face/04_GO1/c04002460/c04002460.g4tx"
+hair = "#49586D"
+face = "#CA966B"
+iris = "#71213E"
+skin = "#C9956B"

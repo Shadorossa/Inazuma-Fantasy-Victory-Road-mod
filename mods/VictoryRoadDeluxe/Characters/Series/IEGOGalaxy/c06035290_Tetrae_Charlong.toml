@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035290"  # Tetrae Charlong
-moves = [
-  { move = 0x6ADE9E01, level = 7 },                         # Illusory Ball
-  { move = 0x2C3D95DD, level = 37 },                        # Sleeping Dust
-  { move = 0xC79443BB, level = 38 },                        # Waterfall
-  { move = 0xC8FD1C4B, level = 50 },                        # Holograb
-]
+id = "tetrae_charlong"  # Tetrae Charlong
+
+[edit.moves]
+who00040 = 7  # Illusory Ball
+whd00470 = 37  # Sleeping Dust
+whd01310 = 38  # Waterfall
+who01250 = 50  # Holograb
 
 [[edit.cards]]
-id = 0x4ED12528  # MF/DF · mountain
+id = "c06035290"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Eixo do campo[C]\\nAo ganhar um duelo: tensão da 
 description.ja = "[CPASSIVE01]フィールドの要[C]\\nデュエル勝利時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]球场轴心[C]\\n赢得对决时：己方的气势[CPASSIVE01]+1[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]球場軸心[C]\\n贏得對決時：己方的氣勢[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035290"
+head = "_face/06_GO3/c06035290/c06035290.g4tx"
+hair = "#443D66"
+face = "#B7DCE5"
+iris = "#E38691"
+skin = "#B7DCE5"

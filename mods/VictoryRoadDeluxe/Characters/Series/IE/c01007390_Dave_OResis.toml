@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007390"  # Dave O'Resis
-moves = [
-  { move = 0x49529150, level = 11 },                        # Snake Shot
-  { move = 0xC66BD10D, level = 17 },                        # Zigzag Spark
-  { move = 0x039DBAAC, level = 24 },                        # Land of Ice
-  { move = 0x79224D8B, level = 39 },                        # Freeze Shot
-]
+id = "dave_o_resis"  # Dave O'Resis
+
+[edit.moves]
+whs00120 = 11  # Snake Shot
+who00080 = 17  # Zigzag Spark
+whd00240 = 24  # Land of Ice
+whs00200 = 39  # Freeze Shot
 
 [[edit.cards]]
-id = 0x671DC3CA  # MF/FW · forest
+id = "c01007390"  # MF/FW · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Artimanha astuta[C]\\nCom a bola, no meio-campo ad
 description.ja = "[CPASSIVE01]狡猾な小細工[C]\\nボール保持中、敵陣：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]狡黠诡计[C]\\n持球时、在对方半场：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]狡黠詭計[C]\\n持球時、在對方半場：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007390"
+head = "_face/01_IE1/c01007390/c01007390.g4tx"
+hair = "#D1B224"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

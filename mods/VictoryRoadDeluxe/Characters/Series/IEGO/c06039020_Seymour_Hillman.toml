@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039020"  # Seymour Hillman
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0x8FBCFC3C, level = 1 },                         # Blazing Knuckle
-  { move = 0xA491AFFF, level = 1 },                         # Majin the Hand
-  { move = 0xF64674CB, level = 40 },                        # Fist of Justice
-]
+
+[edit.moves]
+whk00010 = 1  # God Hand
+whk00210 = 1  # Blazing Knuckle
+whk00220 = 1  # Majin the Hand
+whk00440 = 40  # Fist of Justice
 
 [[edit.cards]]
-id = 0xE4779735  # GK/FW · mountain
+id = "c06039020"  # GK/FW · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 149, control = 216, technique = 225, pressure = 235, physical = 228, intelligence = 251, agility = 274, freedom = 217 }
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Teia de Hibiki[C]\\nPoder dos remates que sofre de
 description.ja = "[CPASSIVE01]響木の網[C]\\n「ストライカー」の相手から受けるシュートの威力[CPASSIVE01]-5％[C]"
 description.zh_hans = "[CPASSIVE01]响木之网[C]\\n所受「射手」的对手射门的威力[CPASSIVE01]-5%[C]"
 description.zh_hant = "[CPASSIVE01]響木之網[C]\\n所受「射手」的對手射門的威力[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039020"
+head = "_face/06_GO3/c06039020/c06039020.g4tx"
+hair = "#D7C89F"
+face = "#BA835A"
+iris = "#000000"
+skin = "#BA835A"

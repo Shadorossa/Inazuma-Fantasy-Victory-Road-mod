@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c03030860"  # Peter Cole
-moves = [
-  { move = 0x21127474, level = 1 },                         # Ultra Moon
-  { move = 0x01DB04F5, level = 17 },                        # Defence Scan
-  { move = 0x34256515, level = 37 },                        # Dynamite Shot
-  { move = 0x47380F29, level = 62 },                        # Echo Ball
-]
+id = "peter_cole"  # Peter Cole
+
+[edit.moves]
+who00630 = 1  # Ultra Moon
+whd00140 = 17  # Defence Scan
+whs00170 = 37  # Dynamite Shot
+who00570 = 62  # Echo Ball
 
 [[edit.cards]]
-id = 0xA13863A4  # MF/FW · fire
+id = "c03030860"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 173, control = 257, technique = 271, pressure = 173, physical = 240, intelligence = 224, agility = 193, freedom = 225 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Lua do torneio[C]\\nNo prolongamento e nos penált
 description.ja = "[CPASSIVE01]トーナメントの月[C]\\n延長戦とPK戦：[CR]ウルトラムーン[C]の威力[CPASSIVE01]+20％[C]"
 description.zh_hans = "[CPASSIVE01]比武之月[C]\\n加时赛和点球大战：[CR]至高之月[C]的威力[CPASSIVE01]+20%[C]"
 description.zh_hant = "[CPASSIVE01]比武之月[C]\\n加時賽和點球大戰：[CR]至高之月[C]的威力[CPASSIVE01]+20%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030860"
+head = "_face/03_IE3/c03030860/c03030860.g4tx"
+hair = "#743838"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

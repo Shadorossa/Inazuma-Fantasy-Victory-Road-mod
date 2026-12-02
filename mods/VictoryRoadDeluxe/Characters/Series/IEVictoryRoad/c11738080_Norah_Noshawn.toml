@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738080"  # Norah Noshawn
-moves = [
-  { move = 0x3C843987, level = 13 },                        # Flurry Dash
-  { move = 0x1C4D4906, level = 20 },                        # Whirlpool
-  { move = 0x613ABD43, level = 38 },                        # Dawnrise
-  { move = 0x6E53E2B3, level = 38 },                        # Angel Ball
-]
+id = "norah_noshawn"  # Norah Noshawn
+
+[edit.moves]
+who00020 = 13  # Flurry Dash
+whd00750 = 20  # Whirlpool
+whd00700 = 38  # Dawnrise
+who00640 = 38  # Angel Ball
 
 [[edit.cards]]
-id = 0xB22C1672  # DF/MF · wind
+id = "c11738080"  # DF/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gasto Contido II[C]\\nCusto de tensão [CPASSIVE01
 description.ja = "[CPASSIVE01]抑えた消費II[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]克制消耗II[C]\\n全队气势消耗[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]克制消耗II[C]\\n全隊氣勢消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738080"
+head = "_face/11_VICTORY/c11738080/c11738080.g4tx"
+hair = "#43395E"
+face = "#FEE0D6"
+iris = "#201A3E"
+skin = "#FEE0D6"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01002420"  # Tammy Fielding
-moves = [
-  { move = 0x0F703132, level = 24 },                        # Black Magic
-  { move = 0x592A96B4, level = 35 },                        # Afterimage
-  { move = 0xB5B7108F, level = 40 },                        # Shadow Stitch
-  { move = 0x637C031A, level = 52 },                        # No Escape
-]
+id = "tammy_fielding"  # Tammy Fielding
+
+[edit.moves]
+who00100 = 24  # Black Magic
+who00160 = 35  # Afterimage
+whd00090 = 40  # Shadow Stitch
+whd00400 = 52  # No Escape
 
 [[edit.cards]]
-id = 0xB678FCB6  # DF/MF · forest
+id = "c01002420"  # DF/MF · forest
 rank = 3
 growth = "normal"
 stats = { kick = 109, control = 221, technique = 232, pressure = 238, physical = 166, intelligence = 306, agility = 181, freedom = 217 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sabedoria da vovó[C]\\nRecuperação de fôlego [
 description.ja = "[CPASSIVE01]おばあちゃんの知恵[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]奶奶的智慧[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]奶奶的智慧[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002420"
+head = "_face/01_IE1/c01002420/c01002420.g4tx"
+hair = "#B18D75"
+face = "#EFCE98"
+iris = "#792C0B"
+skin = "#EFCE98"

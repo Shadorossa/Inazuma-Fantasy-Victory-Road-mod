@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08040130"  # Bhangra Makarov
-moves = [
-  { move = 0x7CACF0B0, level = 13 },                        # Horn Train
-  { move = 0x3EC287DE, level = 20 },                        # Bubble Gum
-  { move = 0xD9BB22A7, level = 30 },                        # Air Ride
-  { move = 0x56FBAD3B, level = 38 },                        # Seal Matrix
-]
+id = "bhangra_makarov"  # Bhangra Makarov
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+who00320 = 20  # Bubble Gum
+who00590 = 30  # Air Ride
+who00860 = 38  # Seal Matrix
 
 [[edit.cards]]
-id = 0x63B92484  # MF/GK · forest
+id = "c08040130"  # MF/GK · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Compasso de arranque[C]\\nNo início de cada parte
 description.ja = "[CPASSIVE01]始まりの拍子[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
 description.zh_hans = "[CPASSIVE01]起步节拍[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+5[C]"
 description.zh_hant = "[CPASSIVE01]起步節拍[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08040130"
+head = "_face/08_ORION/c08040130/c08040130.g4tx"
+hair = "#3A7768"
+face = "#BA835A"
+iris = "#5B8DA4"
+skin = "#BA835A"

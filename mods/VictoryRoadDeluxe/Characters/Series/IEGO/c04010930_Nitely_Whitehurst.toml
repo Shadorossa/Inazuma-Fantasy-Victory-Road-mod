@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010930"  # Nitely Whitehurst
-moves = [
-  { move = 0xDBFD9CFE, level = 51 },                        # Big Ball Trick
-  { move = 0x6F918884, level = 52 },                        # Easy Breezy
-  { move = 0x7E2BE557, level = 61 },                        # Legendary Wolf
-  { move = 0x1755397B, level = 82 },                        # Dark Energy Star
-]
+id = "nitely_whitehurst"  # Nitely Whitehurst
+
+[edit.moves]
+who00690 = 51  # Big Ball Trick
+who00740 = 52  # Easy Breezy
+whs00600 = 61  # Legendary Wolf
+whs01690 = 82  # Dark Energy Star
 
 [[edit.cards]]
-id = 0x62EA9038  # FW/MF · wind
+id = "c04010930"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 223, control = 258, technique = 228, pressure = 182, physical = 178, intelligence = 185, agility = 169, freedom = 284 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Especialista em Lobo[C]\\nCom um colega com mixima
 description.ja = "[CPASSIVE01]狼のスペシャリスト[C]\\nミキシマックスを持つの味方がピッチにいる間：\\n[CR]ウルフレジェンド[C]の威力[CPASSIVE01]+15％[C]"
 description.zh_hans = "[CPASSIVE01]狼之专家[C]\\n场上有拥有混合最大化的队友时：[CR]饿狼传说[C]的威力[CPASSIVE01]+15%[C]"
 description.zh_hant = "[CPASSIVE01]狼之專家[C]\\n場上有擁有混合最大化的隊友時：[CR]狼人傳奇[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010930"
+head = "_face/04_GO1/c04010930/c04010930.g4tx"
+hair = "#CFCFD5"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009200"  # Herc Bigsby
-moves = [
-  { move = 0x5405771D, level = 21 },                        # Supreme Spin
-  { move = 0x00196EC2, level = 29 },                        # Earthquake
-  { move = 0x65B7C1F1, level = 33 },                        # Sumo Stomp
-  { move = 0x4031A7F5, level = 38 },                        # Mole Fake
-]
+id = "herc_bigsby"  # Herc Bigsby
+
+[edit.moves]
+whd00320 = 21  # Supreme Spin
+whd00040 = 29  # Earthquake
+whd00100 = 33  # Sumo Stomp
+who00170 = 38  # Mole Fake
 
 [[edit.cards]]
-id = 0x57C26587  # DF/MF · mountain
+id = "c01009200"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Apito vivo[C]\\nNo início de cada parte: tensão 
 description.ja = "[CPASSIVE01]活き活きとした笛[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]鲜活哨声[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]鮮活哨聲[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009200"
+head = "_face/01_IE1/c01009200/c01009200.g4tx"
+hair = "#D1B224"
+face = "#C89151"
+iris = ""
+skin = "#C89151"

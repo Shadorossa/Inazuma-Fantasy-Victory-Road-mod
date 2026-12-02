@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11716050"  # Blendon Frugel
-moves = [
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0xB0F8060A, level = 30 },                        # Ozone Flayer
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0x6D2989A1, level = 48 },                        # Heavenly Thunder
-]
+id = "blendon_frugel"  # Blendon Frugel
+
+[edit.moves]
+whd00120 = 20  # Hurricane Arrows
+whd00790 = 30  # Ozone Flayer
+whd00530 = 38  # Perfect Tower
+whs10130 = 48  # Heavenly Thunder
 
 [[edit.cards]]
-id = 0x9D9D4C6C  # DF/GK · wind
+id = "c11716050"  # DF/GK · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Brisa do jardim[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]庭のそよ風[C]\\n風属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]"
 description.zh_hans = "[CPASSIVE01]庭院微风[C]\\n所有风属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]"
 description.zh_hant = "[CPASSIVE01]庭院微風[C]\\n所有風屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11716050"
+head = "_face/11_VICTORY/c11716050/c11716050.g4tx"
+hair = "#5E4E4F"
+face = "#FFDCC9"
+iris = "#DB47A5"
+skin = "#FFDCC9"

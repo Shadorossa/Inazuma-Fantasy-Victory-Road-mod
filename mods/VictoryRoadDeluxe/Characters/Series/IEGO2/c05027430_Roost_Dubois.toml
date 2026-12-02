@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c05027430"  # Roost Dubois
-moves = [
-  { move = 0x9B916289, level = 9 },                         # Jurassic Jaws
-  { move = 0xA9A7000B, level = 13 },                        # Bouncing Bunny
-  { move = 0xC6978232, level = 15 },                        # Dinosaur Roar
-  { move = 0xAE5C7145, level = 56 },                        # Fangtasmagoria
-]
+id = "roost_dubois"  # Roost Dubois
+
+[edit.moves]
+whs01960 = 9  # Jurassic Jaws
+whs01940 = 13  # Bouncing Bunny
+whs01600 = 15  # Dinosaur Roar
+whs02250 = 56  # Fangtasmagoria
 
 [[edit.cards]]
-id = 0x16324AB6  # FW/MF · mountain
+id = "c05027430"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 343, control = 200, technique = 221, pressure = 119, physical = 250, intelligence = 123, agility = 151, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Jogo de cintura II[C]\\nPoder de [CPASSIVE01]dribl
 description.ja = "[CPASSIVE01]腰のフェイント II[C]\\nチーム全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]腰部假动作 II[C]\\n全队[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]腰部假動作 II[C]\\n全隊[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c05027430"
+head = "_face/05_GO2/c05027430/c05027430.g4tx"
+hair = "#665E5A"
+face = "#F0CFB0"
+iris = "#568677"
+skin = "#F0CFB0"

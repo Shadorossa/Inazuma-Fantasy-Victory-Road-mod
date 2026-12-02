@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11070040"  # Blaine Westbrook
+id = "blaine_westbrook"  # Blaine Westbrook
 moves = [
-  { move = 0x7C93E472, level = 13 },                        # Ghoulish Glare
-  { move = 0x15138722, level = 30 },                        # Will-o'-the-Wisp Shot
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xA2BF7076, level = 38 },                        # Side Swipe
+  { move = "who10070", level = 13 },                        # Ghoulish Glare
+  { move = "whs01590", level = 30 },                        # Will-o'-the-Wisp Shot
+  { move = "who00480", level = 38 },                        # Field of Force
+  { move = "whd00880", level = 38 },                        # Side Swipe
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xD3712971, level = 20 },                        # wks02020
+  { move = "wks02020", level = 20 },                        # wks02020
 ]
 
 [[edit.cards]]
-id = 0x33A8E7E9  # FW/DF · wind
+id = "c11070040"  # FW/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 343, control = 248, technique = 244, pressure = 182, physical = 208, intelligence = 207, agility = 169, freedom = 221 }
@@ -71,3 +71,15 @@ description.pt = "[CPASSIVE01]Coelho no vidro[C]\\nCom um colega com keshin em c
 description.ja = "[CPASSIVE01]ガラスの中のウサギ[C]\\n化身を持つの味方がピッチにいる間：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]玻璃中的兔子[C]\\n场上有拥有化身的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]玻璃中的兔子[C]\\n場上有擁有化身的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11070040"
+head = "_face/11_VICTORY/c11070040/c11070040.g4tx"
+hair = "#9692B6"
+face = "#FBD4BD"
+iris = "#85776A"
+skin = "#FBD4BD"

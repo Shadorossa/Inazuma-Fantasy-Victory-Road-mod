@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011200"  # Will Lusion
-moves = [
-  { move = 0x2E7B2B84, level = 5 },                         # Thief's Eye
-  { move = 0x6ADE9E01, level = 47 },                        # Illusory Ball
-  { move = 0x8917BF4B, level = 47 },                        # Willy-Willy
-  { move = 0xB37CD264, level = 56 },                        # Am-Bush
-]
+id = "will_lusion"  # Will Lusion
+
+[edit.moves]
+whd00770 = 5  # Thief's Eye
+who00040 = 47  # Illusory Ball
+whd01260 = 47  # Willy-Willy
+whd00590 = 56  # Am-Bush
 
 [[edit.cards]]
-id = 0xFD2E4B7F  # DF/MF · fire
+id = "c04011200"  # DF/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 193, control = 213, technique = 176, pressure = 201, physical = 208, intelligence = 255, agility = 166, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Névoa de Fogo[C]\\nPoder de [CPASSIVE01]bloqueio[
 description.ja = "[CPASSIVE01]火の霧[C]\\n火属性のDFの味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]火之雾[C]\\n所有火属性的后卫的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]火之霧[C]\\n所有火屬性的後衛的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011200"
+head = "_face/04_GO1/c04011200/c04011200.g4tx"
+hair = "#804A5C"
+face = "#F7E5CB"
+iris = "#D3B19F"
+skin = "#F6E5CB"

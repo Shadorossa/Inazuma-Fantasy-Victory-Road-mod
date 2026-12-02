@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007990"  # Nick Savers
-moves = [
-  { move = 0x94E17324, level = 12 },                        # Tornado Catch
-  { move = 0xF08DB620, level = 24 },                        # Whirlwind
-  { move = 0xD9E65BBA, level = 24 },                        # Aurora Curtain
-  { move = 0x922AB1CF, level = 36 },                        # Safety First
-]
+id = "nick_savers"  # Nick Savers
+
+[edit.moves]
+whk00100 = 12  # Tornado Catch
+whk00140 = 24  # Whirlwind
+whk00270 = 24  # Aurora Curtain
+whk00400 = 36  # Safety First
 
 [[edit.cards]]
-id = 0x6A8A461C  # GK/DF · wind
+id = "c01007990"  # GK/DF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 224, control = 211, technique = 215, pressure = 211, physical = 257, intelligence = 227, agility = 250, freedom = 275 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Muralha serena[C]\\nPor cada colega «Muralha» em
 description.ja = "[CPASSIVE01]穏やかな城壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]平静城墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]平靜城牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007990"
+head = "_face/01_IE1/c01007990/c01007990.g4tx"
+hair = "#355F49"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04015120"  # Cloudy Forbes
-moves = [
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0x2A4E3349, level = 13 },                        # Heart Beat
-  { move = 0x5DA7EA06, level = 38 },                        # Boomerang Bluff
-  { move = 0x05567847, level = 48 },                        # Runaway Train
-]
+id = "cloudy_forbes"  # Cloudy Forbes
+
+[edit.moves]
+who00700 = 12  # Grand Slam
+who00930 = 13  # Heart Beat
+who00760 = 38  # Boomerang Bluff
+whd00740 = 48  # Runaway Train
 
 [[edit.cards]]
-id = 0x423C00F3  # DF/MF · fire
+id = "c04015120"  # DF/MF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Roubo ilusório[C]\\nAo ganhar um bloqueio:\\npode
 description.ja = "[CPASSIVE01]幻の奪取[C]\\nブロック成功時：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]\\n（60秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]虚幻抢断[C]\\n拦截成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]虛幻搶斷[C]\\n攔截成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04015120"
+head = "_face/04_GO1/c04015120/c04015120.g4tx"
+hair = "#BCB9B2"
+face = "#AC8864"
+iris = "#814D4F"
+skin = "#AC8864"

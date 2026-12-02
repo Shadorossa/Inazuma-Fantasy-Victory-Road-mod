@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01007290"  # Rory Polisher
-moves = [
-  { move = 0xBE0E4AD0, level = 8 },                         # Fireball Knuckle
-  { move = 0x8DFA4265, level = 9 },                         # Toughness Block
-  { move = 0xF14FDC17, level = 21 },                        # Shot Pocket
-  { move = 0x96A7CD7D, level = 69 },                        # Tsunami Wall
-]
+id = "rory_polisher"  # Rory Polisher
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00110 = 9  # Toughness Block
+whk00040 = 21  # Shot Pocket
+whk00200 = 69  # Tsunami Wall
 
 [[edit.cards]]
-id = 0x66DFA9FD  # GK/DF · fire
+id = "c01007290"  # GK/DF · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Cortina fechada[C]\\nPoder de [CPASSIVE01]bloqueio
 description.ja = "[CPASSIVE01]閉ざされた幕[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]封闭帷幕[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]封閉帷幕[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007290"
+head = "_face/01_IE1/c01007290/c01007290.g4tx"
+hair = "#DC9D8E"
+face = "#E7B06F"
+iris = "#9E8133"
+skin = "#E7B06F"

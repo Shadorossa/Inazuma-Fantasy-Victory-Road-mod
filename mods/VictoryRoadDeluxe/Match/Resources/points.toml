@@ -1,5 +1,6 @@
 type = "VRFW.Game.Code"
-# The keshin, armour and totem pools (Scripts/spirit_pools.lua): the game records they read, the free start, the HUD commands.
+# The keshin, armour and totem pools (Scripts/spirit_pools.lua): the game records they read and the HUD commands (the free
+# start of a pool aura is the plates' own: points_rules.toml start_gate_applies, docs/framework/extra-slot.md §9).
 schema = 2
 
 # The game's match actor and match unit records, as the game profile lays them out.
@@ -10,13 +11,6 @@ game = "MatchActor"
 [[VRFW.Struct]]
 name = "MatchUnit"
 game = "MatchUnit"
-
-# A pending aura start: one that runs on a pool skips the hyper gauge's pay (docs/framework/extra-slot.md, the free start).
-[[VRFW.Hook]]
-name = "PointsPendingPay"
-game = "Duel.ProcessPending"
-kind = "function"
-order = 20
 
 # (actor) -> ok, cur, max, active, armour, applies, source, totem: the pool of the form he runs now
 [[VRFW.Command]]

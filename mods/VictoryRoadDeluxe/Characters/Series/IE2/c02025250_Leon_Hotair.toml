@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02025250"  # Leon Hotair
-moves = [
-  { move = 0x3C843987, level = 11 },                        # Flurry Dash
-  { move = 0x011AAF4B, level = 21 },                        # Gyro Head
-  { move = 0xB3BD79DA, level = 35 },                        # Patriot Shot
-  { move = 0x61FB16FD, level = 67 },                        # Divine Arrows
-]
+id = "leon_hotair"  # Leon Hotair
+
+[edit.moves]
+who00020 = 11  # Flurry Dash
+whs00550 = 21  # Gyro Head
+whs00180 = 35  # Patriot Shot
+whs00310 = 67  # Divine Arrows
 
 [[edit.cards]]
-id = 0x2B4B6787  # FW/MF · wind
+id = "c02025250"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 228, control = 263, technique = 248, pressure = 212, physical = 161, intelligence = 227, agility = 188, freedom = 335 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Presa da corrente[C]\\nPor cada colega de Vento em
 description.ja = "[CPASSIVE01]流れの牙[C]\\nピッチ上の風属性の味方1人につき：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]激流之牙[C]\\n场上每有1名风属性的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]激流之牙[C]\\n場上每有1名風屬性的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025250"
+head = "_face/02_IE2/c02025250/c02025250.g4tx"
+hair = "#5F8A81"
+face = "#F1B67B"
+iris = "#80511B"
+skin = "#F1B67B"

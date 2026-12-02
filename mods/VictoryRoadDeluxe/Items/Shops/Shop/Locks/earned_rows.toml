@@ -4,17 +4,34 @@ type = "VRFW.Shop.Lock"
 # the text below as its name) until the save obtains its item in play (Chronicle, the Taisen Route: drops, prizes,
 # chests; VRFW.earned, docs/framework/earned-items.md) or wins a Chronicle battle / Taisen Route match whose drops can
 # give it, even without the drop (owner 2026-11-30, docs/framework/shop-locks.md). Bought items earn nothing. The cheat row
-# «Unlock all in shops» (options.toml unlock_all_shop) lifts the lock at once.
+# «Unlock all in shops» (options.toml unlock_all_shop, unlock_all.toml) opens every row at once.
 schema = 1
 
 [[VRFW.Shop.RowLock]]
 id = "earned_rows"
 all_shops = true
-# shot, dribble, block, catch (the mod's own moves too), the Talents, keshin, Mix-Max, totem, keshin tactic,
-# awakening, mode change (172 armours are sold nowhere)
-item_kinds = [161, 162, 163, 164, "VictoryRoadDeluxe.talent_manual", 171, 173, 174, 175, 176, 178]
-# the super tactics and the synergies (retail and the mod's)
-item_lists = ["ITEM_SPECIAL_TACTICS_INFO", "ITEM_SYNERGY_FLAG_INFO"]
+# Its items are the ones whose own record names it (`shop_lock = "VictoryRoadDeluxe.earned_rows"`, owner 2026-12-01):
+# the special moves' and keshin's records (Techniques/Rules/balance.toml, families.toml, the move and keshin folders),
+# the Mix-Max, change modes, awakenings and keshin tactic (Hypertechniques/Spirit/Hissatsu: miximax_carriers.toml,
+# change_mode.toml, generic_aura_effects.toml), the totems (Hypertechniques/Soul/<auraId>_<Name>.toml), the synergies
+# (Synergies/reworked_synergies.toml, Items/synergies.toml, the synergy items), the super tactics (Items/tactics.toml),
+# the mod's own moves, Talents and aura commands; a record without the field waits for nothing.
 unlock = "earned_or_won"
-lifted_when = { option = "VictoryRoadDeluxe.unlock_all_shop", equals = 1, default = 0 }
 text = "VictoryRoadDeluxe.shop_lock_earn_it"
+
+[[VRFW.Shop.RowLock.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[VRFW.Shop.RowLock.embed.add]]
+id = "VictoryRoadDeluxe.shop_lock_earn_it"
+text.en = "Earn it in Chronicle or on the Taisen Route"
+text.es = "Consíguelo en Crónica o en una cadena de partidos"
+text.fr = "Obtiens-le dans Chronique ou sur la Taisen Route"
+text.de = "Erhalte es in der Chronik oder auf der Taisen Route"
+text.it = "Ottienilo in Cronaca o sulla Taisen Route"
+text.pt = "Obtém-no na Crónica ou na Taisen Route"
+text.ja = "クロニクルか対戦ルートで手に入れよう"
+text.zh_hans = "在编年史或对战路线中获得"
+text.zh_hant = "在編年史或對戰路線中獲得"

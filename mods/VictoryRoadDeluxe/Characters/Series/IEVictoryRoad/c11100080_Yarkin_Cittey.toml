@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11100080"  # Yarkin Cittey
-moves = [
-  { move = 0xACAC21CE, level = 13 },                        # Fake Ball
-  { move = 0x4CDC2C6B, level = 20 },                        # Shooting Star
-  { move = 0x19BA3BFC, level = 30 },                        # Dance on Air
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+id = "yarkin_cittey"  # Yarkin Cittey
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whd00230 = 20  # Shooting Star
+who00810 = 30  # Dance on Air
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0xE661A750  # DF/GK · mountain
+id = "c11100080"  # DF/GK · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 207, control = 176, technique = 166, pressure = 225, physical = 298, intelligence = 236, agility = 205, freedom = 225 }
@@ -85,3 +85,15 @@ description.pt = "[CPASSIVE01]Muro Infinito[C]\\nPor cada colega «Muralha» em 
 description.ja = "[CPASSIVE01]果てなき土塀[C]\\nピッチ上の「壁」の味方1人につき：\\n[CR]無限の壁[C]の威力[CPASSIVE01]+3％[C]（最大5人）"
 description.zh_hans = "[CPASSIVE01]无尽之墙[C]\\n场上每有1名「铁壁」的队友：[CR]无限之壁[C]的威力[CPASSIVE01]+3%[C]\\n（最多5名）"
 description.zh_hant = "[CPASSIVE01]無盡之牆[C]\\n場上每有1名「鐵壁」的隊友：[CR]無限之壁[C]的威力[CPASSIVE01]+3%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11100080"
+head = "_face/11_VICTORY/c11100080/c11100080.g4tx"
+hair = "#9E716B"
+face = "#FEDACA"
+iris = "#D9A99E"
+skin = "#FFDACA"

@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06031470"  # K'aran
+id = "k_aran"  # K'aran
 moves = [
-  { move = 0xAC91D94F, level = 6 },                         # Major Miner
-  { move = 0xE452F107, level = 18 },                        # Dust Javelin
-  { move = 0xDE8F72FA, level = 41 },                        # Under Miner
-  { move = 0xC8760A18, level = 54 },                        # Falling Planet
+  { move = "who01210", level = 6 },                         # Major Miner
+  { move = "whs02520", level = 18 },                        # Dust Javelin
+  { move = "whd01300", level = 41 },                        # Under Miner
+  { move = "whs02110", level = 54 },                        # Falling Planet
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x49D5009B, level = 43 },                        # wss000270
+  { move = "wss000270", level = 43 },                        # wss000270
 ]
 
 [[edit.cards]]
-id = 0x5BBDE343  # MF/FW · mountain
+id = "c06031470"  # MF/FW · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Leitura coletiva[C]\\nInteligência [CPASSIVE01]+2
 description.ja = "[CPASSIVE01]全員の読み[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]集体预判[C]\\n全队智力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]集體預判[C]\\n全隊智力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06031470"
+head = "_face/06_GO3/c06031470/c06031470.g4tx"
+hair = "#B2A793"
+face = "#C77454"
+iris = "#752727"
+skin = "#C77454"

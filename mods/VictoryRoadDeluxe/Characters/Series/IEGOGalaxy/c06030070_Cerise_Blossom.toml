@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06030070"  # Cerise Blossom
 moves = [
-  { move = 0xD3A09353, level = 8 },                         # Hoopsie-Daisy
-  { move = 0xAAD10DF7, level = 15 },                        # Mermaid Smash
-  { move = 0x6DD736DD, level = 28 },                        # Ribbon Shower
-  { move = 0x54C4DCA3, level = 35 },                        # Butterfly Trance
+  { move = "who01140", level = 8 },                         # Hoopsie-Daisy
+  { move = "whs02450", level = 15 },                        # Mermaid Smash
+  { move = "who00440", level = 28 },                        # Ribbon Shower
+  { move = "whs00730", level = 35 },                        # Butterfly Trance
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0xC0C01BBB, level = 20 },                        # wso000140
+  { move = "wso000140", level = 20 },                        # wso000140
 ]
 
 [[edit.cards]]
-id = 0xE4082CFA  # MF/FW · wind
+id = "c06030070"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 266, control = 254, technique = 275, pressure = 204, physical = 171, intelligence = 265, agility = 189, freedom = 213 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Dança das fitas[C]\\nAo ganhar com uma supertécn
 description.ja = "[CPASSIVE01]リボンの舞[C]\\n[CPASSIVE01]ドリブル[C]技の成功時、[CPASSIVE01]アースイレブン[C]の味方がボール保持中：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]彩带之舞[C]\\n[CPASSIVE01]盘带[C]技成功时、[CPASSIVE01]地球十一人[C]的队友持球时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]彩帶之舞[C]\\n[CPASSIVE01]盤帶[C]技成功時、[CPASSIVE01]地球十一人[C]的隊友持球時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06030070"
+head = "_face/06_GO3/c06030070/c06030070.g4tx"
+hair = "#D48B96"
+face = "#EECAA8"
+iris = "#56A3AD"
+skin = "#EECAA8"

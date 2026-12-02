@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028900"  # Harpo Kendrick
-moves = [
-  { move = 0x34256515, level = 18 },                        # Dynamite Shot
-  { move = 0x142DBE2A, level = 29 },                        # Foul Offence
-  { move = 0x5B6C28ED, level = 42 },                        # Invisible Fake
-  { move = 0xA5777314, level = 51 },                        # Assault Shot
-]
+id = "harpo_kendrick"  # Harpo Kendrick
+
+[edit.moves]
+whs00170 = 18  # Dynamite Shot
+who00210 = 29  # Foul Offence
+who00260 = 42  # Invisible Fake
+whs00890 = 51  # Assault Shot
 
 [[edit.cards]]
-id = 0xA803A4FE  # FW/MF · fire
+id = "c02028900"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 262, technique = 257, pressure = 188, physical = 204, intelligence = 220, agility = 185, freedom = 417 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Sintonia do plantel[C]\\nTempo de recarga [CPASSIV
 description.ja = "[CPASSIVE01]チームの同調[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
 description.zh_hans = "[CPASSIVE01]阵容的共鸣[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
 description.zh_hant = "[CPASSIVE01]陣容的共鳴[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028900"
+head = "_face/02_IE2/c02028900/c02028900.g4tx"
+hair = "#F6C545"
+face = "#F1B67C"
+iris = "#567D62"
+skin = "#F1B67C"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11160100"  # Staton Folhard
-moves = [
-  { move = 0x750E6DAB, level = 13 },                        # Matador Feint
-  { move = 0x31ABD82E, level = 20 },                        # Circus Block
-  { move = 0x4683AADF, level = 30 },                        # Space Penguin
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "staton_folhard"  # Staton Folhard
+
+[edit.moves]
+who00550 = 13  # Matador Feint
+whd00260 = 20  # Circus Block
+whs00820 = 30  # Space Penguin
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0xA03AB2CF  # MF/FW · wind
+id = "c11160100"  # MF/FW · wind
 rank = 3
 growth = "normal"
 stats = { kick = 251, control = 243, technique = 251, pressure = 190, physical = 201, intelligence = 224, agility = 180, freedom = 221 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Pirueta da corte[C]\\nQuando um colega ganha com u
 description.ja = "[CPASSIVE01]宮廷のピルエット[C]\\n味方の[CPASSIVE01]ドリブル[C]技の成功時：移動速度[CPASSIVE01]+3％[C]\\n（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]宫廷旋转[C]\\n队友的[CPASSIVE01]盘带[C]技成功时：移动速度[CPASSIVE01]+3%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]宮廷旋轉[C]\\n隊友的[CPASSIVE01]盤帶[C]技成功時：移動速度[CPASSIVE01]+3%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11160100"
+head = "_face/11_VICTORY/c11160100/c11160100.g4tx"
+hair = "#304757"
+face = "#FDC0A1"
+iris = "#6762BC"
+skin = "#FDC0A1"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700780"  # Farran Corsa
-moves = [
-  { move = 0xAAA6489B, level = 13 },                        # Spiral Shot
-  { move = 0x5781A373, level = 20 },                        # Hurricane Arrows
-  { move = 0x49933AEE, level = 38 },                        # Perfect Tower
-  { move = 0xDE4ED944, level = 38 },                        # Snowstorm Leopard
-]
+id = "farran_corsa"  # Farran Corsa
+
+[edit.moves]
+whs00190 = 13  # Spiral Shot
+whd00120 = 20  # Hurricane Arrows
+whd00530 = 38  # Perfect Tower
+whs01710 = 38  # Snowstorm Leopard
 
 [[edit.cards]]
-id = 0x357752C8  # DF/FW · wind
+id = "c11700780"  # DF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Barreiras a toda a velocidade[C]\\nVelocidade de m
 description.ja = "[CPASSIVE01]全速力のハードル[C]\\n[CPASSIVE01]陸上部[C]の味方全員の移動速度[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]全速跨栏[C]\\n所有[CPASSIVE01]田径社[C]的队友的移动速度[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]全速跨欄[C]\\n所有[CPASSIVE01]田徑社[C]的隊友的移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700780"
+head = "_face/11_VICTORY/c11700780/c11700780.g4tx"
+hair = "#354E64"
+face = "#FEE0D6"
+iris = "#676767"
+skin = "#FDE0D6"

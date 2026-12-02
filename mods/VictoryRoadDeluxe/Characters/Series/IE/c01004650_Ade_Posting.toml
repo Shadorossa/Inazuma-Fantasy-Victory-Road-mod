@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01004650"  # Ade Posting
-moves = [
-  { move = 0x49529150, level = 10 },                        # Snake Shot
-  { move = 0x1D4E888F, level = 21 },                        # Condor Dive
-  { move = 0x74CC079C, level = 30 },                        # Big Fan
-  { move = 0x0455B9CE, level = 42 },                        # Run Ball Run
-]
+id = "ade_posting"  # Ade Posting
+
+[edit.moves]
+whs00120 = 10  # Snake Shot
+whs00240 = 21  # Condor Dive
+who00450 = 30  # Big Fan
+whs00250 = 42  # Run Ball Run
 
 [[edit.cards]]
-id = 0xDFD6E1C3  # FW/MF · wind
+id = "c01004650"  # FW/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 132, control = 254, technique = 212, pressure = 266, physical = 151, intelligence = 234, agility = 200, freedom = 397 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Corrida letal[C]\\nNo último terço de cada parte
 description.ja = "[CPASSIVE01]致命の疾走[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
 description.zh_hans = "[CPASSIVE01]致命疾跑[C]\\n每个半场的最后三分之一：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
 description.zh_hant = "[CPASSIVE01]致命疾跑[C]\\n每個半場的最後三分之一：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004650"
+head = "_face/01_IE1/c01004650/c01004650.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

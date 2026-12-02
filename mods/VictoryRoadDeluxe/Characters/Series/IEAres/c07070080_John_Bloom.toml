@@ -1,18 +1,18 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c07070080"  # John Bloom
 birthday = { month = 4, day = 3 }
-moves = [
-  { move = 0x5643C944, level = 13 },                        # Killer Slide
-  { move = 0x142DBE2A, level = 20 },                        # Foul Offence
-  { move = 0x1ECA5CE1, level = 30 },                        # Wrath Shot
-  { move = 0x0C08B663, level = 38 },                        # Doom Dive Drive
-]
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00210 = 20  # Foul Offence
+whs00040 = 30  # Wrath Shot
+whs01580 = 38  # Doom Dive Drive
 
 [[edit.cards]]
-id = 0x30679D41  # MF/FW · fire
+id = "c07070080"  # MF/FW · fire
 rank = 3
 growth = "normal"
 stats = { kick = 170, control = 271, technique = 297, pressure = 162, physical = 200, intelligence = 234, agility = 193, freedom = 217 }
@@ -77,3 +77,15 @@ description.pt = "[CPASSIVE01]Canhão de livre[C]\\nNas bolas paradas da sua equ
 description.ja = "[CPASSIVE01]フリーキック砲[C]\\n自チームのセットプレー：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
 description.zh_hans = "[CPASSIVE01]任意球重炮[C]\\n己方定位球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
 description.zh_hant = "[CPASSIVE01]任意球重砲[C]\\n己方定位球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07070080"
+head = "_face/01_IE1/c01000270/c01000270.g4tx"
+hair = "#7A8656"
+face = "#FDC7A1"
+iris = "#1A1A1C"
+skin = "#FDC7A1"

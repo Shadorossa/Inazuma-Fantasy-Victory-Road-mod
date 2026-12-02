@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02029050"  # Stan Treece
-moves = [
-  { move = 0x7EEA4EE9, level = 15 },                        # Blade Attack
-  { move = 0xC66BD10D, level = 20 },                        # Zigzag Spark
-  { move = 0x55C71D2A, level = 23 },                        # About Face
-  { move = 0x5E5AF1A9, level = 53 },                        # Northern Impact
-]
+id = "stan_treece"  # Stan Treece
+
+[edit.moves]
+whd00210 = 15  # Blade Attack
+who00080 = 20  # Zigzag Spark
+whd00220 = 23  # About Face
+whs00930 = 53  # Northern Impact
 
 [[edit.cards]]
-id = 0x62190C51  # MF/DF · wind
+id = "c02029050"  # MF/DF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leme de nortada[C]\\nPor cada colega de Vento em c
 description.ja = "[CPASSIVE01]北風の舵[C]\\nピッチ上の風属性の味方1人につき：テクニック[CPASSIVE01]+2％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]北风之舵[C]\\n场上每有1名风属性的队友：技术[CPASSIVE01]+2%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]北風之舵[C]\\n場上每有1名風屬性的隊友：技術[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029050"
+head = "_face/02_IE2/c02029050/c02029050.g4tx"
+hair = "#FFF8B3"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

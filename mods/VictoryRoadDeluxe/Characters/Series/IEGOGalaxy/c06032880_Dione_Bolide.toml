@@ -1,22 +1,22 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06032880"  # Dione Bolide
+id = "dione_bolide"  # Dione Bolide
 moves = [
-  { move = 0xFACB7EC9, level = 13 },                        # Shiny Feathers
-  { move = 0x39CB2F02, level = 26 },                        # Dragster
-  { move = 0xCB79C825, level = 41 },                        # In-Line Stampede
-  { move = 0xC9BAEA82, level = 53 },                        # Eye of the Storm
+  { move = "who01270", level = 13 },                        # Shiny Feathers
+  { move = "who00720", level = 26 },                        # Dragster
+  { move = "who01050", level = 41 },                        # In-Line Stampede
+  { move = "who00980", level = 53 },                        # Eye of the Storm
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
   { move = 0, level = 0 },                                  # (empty)
-  { move = 0x6E33EAEE, level = 20 },                        # wso000280
+  { move = "wso000280", level = 20 },                        # wso000280
 ]
 
 [[edit.cards]]
-id = 0xC78AA906  # MF/DF · mountain
+id = "c06032880"  # MF/DF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -79,3 +79,15 @@ description.pt = "[CPASSIVE01]Debandada em linha[C]\\nPor cada colega «Fera» e
 description.ja = "[CPASSIVE01]一列の暴走[C]\\nピッチ上の「野獣」の味方1人につき：フィジカル[CPASSIVE01]+3％[C]\\n（最大4人）"
 description.zh_hans = "[CPASSIVE01]列阵狂奔[C]\\n场上每有1名「野兽」的队友：体格[CPASSIVE01]+3%[C]（最多4名）"
 description.zh_hant = "[CPASSIVE01]列陣狂奔[C]\\n場上每有1名「野獸」的隊友：體格[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06032880"
+head = "_face/06_GO3/c06032880/c06032880.g4tx"
+hair = "#B3D2EE"
+face = "#E8E6E7"
+iris = "#030303"
+skin = "#E8E6E7"

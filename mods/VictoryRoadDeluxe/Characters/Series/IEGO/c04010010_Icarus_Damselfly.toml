@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04010010"  # Icarus Damselfly
-moves = [
-  { move = 0x9B916289, level = 3 },                         # Jurassic Jaws
-  { move = 0xDF8CB373, level = 4 },                         # Sonic Shot
-  { move = 0xF6E75EE9, level = 19 },                        # Headbanger
-  { move = 0xDDCA0D2A, level = 28 },                        # Bouncing Bomb
-]
+id = "icarus_damselfly"  # Icarus Damselfly
+
+[edit.moves]
+whs01960 = 3  # Jurassic Jaws
+whs01610 = 4  # Sonic Shot
+whs01520 = 19  # Headbanger
+whs01510 = 28  # Bouncing Bomb
 
 [[edit.cards]]
-id = 0x5F0DC935  # FW/MF · forest
+id = "c04010010"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Ar fresco[C]\\nNo último terço de cada parte:\\n
 description.ja = "[CPASSIVE01]新鮮な空気[C]\\n各ハーフの最後の3分の1：チーム全員の移動速度[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]新鲜空气[C]\\n每个半场的最后三分之一：全队移动速度[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]新鮮空氣[C]\\n每個半場的最後三分之一：全隊移動速度[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04010010"
+head = "_face/04_GO1/c04010010/c04010010.g4tx"
+hair = "#45887B"
+face = "#F1B67B"
+iris = "#E1CF59"
+skin = "#F1B67B"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c08130100"  # Ted Bryant
-moves = [
-  { move = 0x19025F83, level = 13 },                        # Quick Draw
-  { move = 0x7A67325B, level = 30 },                        # Flame Dance
-  { move = 0x21127474, level = 30 },                        # Ultra Moon
-  { move = 0xC19E2AEE, level = 38 },                        # Pegasus Shot
-]
+
+[edit.moves]
+whd00050 = 13  # Quick Draw
+whd00410 = 30  # Flame Dance
+who00630 = 30  # Ultra Moon
+whs01200 = 38  # Pegasus Shot
 
 [[edit.cards]]
-id = 0x31E878F2  # DF/MF · mountain
+id = "c08130100"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 176, control = 203, technique = 174, pressure = 171, physical = 192, intelligence = 190, agility = 161, freedom = 343 }
@@ -72,3 +72,15 @@ description.pt = "[CPASSIVE01]Carga de reserva[C]\\nNo último terço de cada pa
 description.ja = "[CPASSIVE01]控えの充電[C]\\n各ハーフの最後の3分の1：\\nチーム全員のスタミナ回復[CPASSIVE01]+4％[C]"
 description.zh_hans = "[CPASSIVE01]后备冲锋[C]\\n每个半场的最后三分之一：全队体力恢复[CPASSIVE01]+4%[C]"
 description.zh_hant = "[CPASSIVE01]後備衝鋒[C]\\n每個半場的最後三分之一：全隊體力恢復[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08130100"
+head = "_face/03_IE3/c03031420/c03031420.g4tx"
+hair = "#492B13"
+face = "#AE8066"
+iris = "#000000"
+skin = "#AE8066"

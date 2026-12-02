@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c02028140"  # Carys Chaparon
-moves = [
-  { move = 0x63BDA8A4, level = 16 },                        # Inazuma Drop
-  { move = 0x7EEA4EE9, level = 27 },                        # Blade Attack
-  { move = 0x27D9B69F, level = 44 },                        # Prima Donna
-  { move = 0x4E5B398C, level = 50 },                        # Acrobat Bomber
-]
+id = "carys_chaparon"  # Carys Chaparon
+
+[edit.moves]
+whs00010 = 16  # Inazuma Drop
+whd00210 = 27  # Blade Attack
+who00330 = 44  # Prima Donna
+whs00520 = 50  # Acrobat Bomber
 
 [[edit.cards]]
-id = 0xC27C3042  # FW/MF · wind
+id = "c02028140"  # FW/MF · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Discurso de treino[C]\\nNo início de cada parte: 
 description.ja = "[CPASSIVE01]練習の檄[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+3[C]"
 description.zh_hans = "[CPASSIVE01]训练的激励[C]\\n每个半场开始时：己方的气势[CPASSIVE01]+3[C]"
 description.zh_hant = "[CPASSIVE01]訓練的激勵[C]\\n每個半場開始時：己方的氣勢[CPASSIVE01]+3[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028140"
+head = "_face/02_IE2/c02028140/c02028140.g4tx"
+hair = "#B4577E"
+face = "#ECB990"
+iris = "#A96905"
+skin = "#ECB990"

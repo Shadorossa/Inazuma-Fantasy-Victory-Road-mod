@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08120060"  # Alnilam
-moves = [
-  { move = 0xC79443BB, level = 13 },                        # Waterfall
-  { move = 0xDA3FF6C9, level = 20 },                        # Criss-Cross
-  { move = 0xDE4ED944, level = 30 },                        # Snowstorm Leopard
-  { move = 0x3B8D915B, level = 38 },                        # Meteor Shower
-]
+id = "alnilam"  # Alnilam
+
+[edit.moves]
+whd01310 = 13  # Waterfall
+who00790 = 20  # Criss-Cross
+whs01710 = 30  # Snowstorm Leopard
+who00420 = 38  # Meteor Shower
 
 [[edit.cards]]
-id = 0x5B109CF3  # MF/FW · wind
+id = "c08120060"  # MF/FW · wind
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Cinturão de Órion[C]\\nQuando um aliado de [CPAS
 description.ja = "[CPASSIVE01]オリオンのベルト[C]\\n[CPASSIVE01]シャドウ・オブ・オリオン[C]の味方のダッシュ時：\\n移動速度[CPASSIVE01]+4％[C]（20秒間、最大3回累積）"
 description.zh_hans = "[CPASSIVE01]猎户座腰带[C]\\n[CPASSIVE01]俄里翁之影[C]的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]獵戶座腰帶[C]\\n[CPASSIVE01]獵戶座之影[C]的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08120060"
+head = "_face/08_ORION/c08120060/c08120060.g4tx"
+hair = "#63ADDC"
+face = "#FCD6BF"
+iris = "#F7D768"
+skin = "#FCD6BF"

@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01010050"  # Cal O'Rees
-moves = [
-  { move = 0x7EEA4EE9, level = 19 },                        # Blade Attack
-  { move = 0xC66BD10D, level = 27 },                        # Zigzag Spark
-  { move = 0x71831119, level = 36 },                        # Foul Offence 2
-  { move = 0x2B343D01, level = 48 },                        # Cyclone
-]
+id = "cal_o_rees"  # Cal O'Rees
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+who00080 = 27  # Zigzag Spark
+who00350 = 36  # Foul Offence 2
+whd00070 = 48  # Cyclone
 
 [[edit.cards]]
-id = 0x69592396  # DF/MF · mountain
+id = "c01010050"  # DF/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 166, control = 203, technique = 196, pressure = 198, physical = 266, intelligence = 242, agility = 197, freedom = 355 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Instinto constante[C]\\nAo ganhar um duelo: poder 
 description.ja = "[CPASSIVE01]不変の本能[C]\\nデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]不变本能[C]\\n赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]不變本能[C]\\n贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010050"
+head = "_face/01_IE1/c01010050/c01010050.g4tx"
+hair = "#5F8A81"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

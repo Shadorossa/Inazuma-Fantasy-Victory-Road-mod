@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06037470"  # Quetzalcoatlus
-moves = [
-  { move = 0xBA662B00, level = 1 },                         # Pterrordactyl Swoop
-  { move = 0xE0549BE6, level = 20 },                        # Easy Breezy Kid
-  { move = 0xAF150D21, level = 39 },                        # Swallow Counter
-  { move = 0xEEFFAE21, level = 59 },                        # Jungle Jam
-]
+
+[edit.moves]
+whd00990 = 1  # Pterrordactyl Swoop
+who01060 = 20  # Easy Breezy Kid
+who01010 = 39  # Swallow Counter
+whd01020 = 59  # Jungle Jam
 
 [[edit.cards]]
-id = 0x7ED6BC9F  # DF/MF · wind
+id = "c06037470"  # DF/MF · wind
 rank = 3
 growth = "normal"
 stats = { kick = 227, control = 211, technique = 184, pressure = 279, physical = 219, intelligence = 331, agility = 231, freedom = 225 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Voo do quetzal[C]\\nQuando um colega «Acrobata» 
 description.ja = "[CPASSIVE01]ケツァールの飛翔[C]\\n「アクロバット」の味方の必殺技の成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]格查尔鸟之翔[C]\\n「杂技型」的队友的必杀技成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]格查爾鳥之翔[C]\\n「雜技型」的隊友的必殺技成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06037470"
+head = "_face/06_GO3/c06037470/c06037470.g4tx"
+hair = "#C77454"
+face = "#C77454"
+iris = ""
+skin = "#C77454"

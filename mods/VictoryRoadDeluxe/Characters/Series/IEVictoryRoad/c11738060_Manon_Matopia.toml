@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11738060"  # Manon Matopia
-moves = [
-  { move = 0xB1FBC783, level = 1 },                         # Reflect Buster
-  { move = 0xDD0BA694, level = 20 },                        # Okehazama Ravine
-  { move = 0x637C031A, level = 30 },                        # No Escape
-  { move = 0x67F17FA8, level = 38 },                        # Mega Quake
-]
+id = "manon_matopia"  # Manon Matopia
+
+[edit.moves]
+whs00280 = 1  # Reflect Buster
+whd01100 = 20  # Okehazama Ravine
+whd00400 = 30  # No Escape
+whd00200 = 38  # Mega Quake
 
 [[edit.cards]]
-id = 0x2CAF3BFC  # DF/GK · mountain
+id = "c11738060"  # DF/GK · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Abismo da História[C]\\nPor cada colega «Muralha
 description.ja = "[CPASSIVE01]歴史の断崖[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]历史峡谷[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]歷史峽谷[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11738060"
+head = "_face/11_VICTORY/c11738060/c11738060.g4tx"
+hair = "#E39A3E"
+face = "#FEDACA"
+iris = "#739630"
+skin = "#FFDACA"

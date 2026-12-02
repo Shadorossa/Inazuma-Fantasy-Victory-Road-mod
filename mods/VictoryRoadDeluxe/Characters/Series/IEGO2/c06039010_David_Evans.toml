@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
 id = "c06039010"  # David Evans
-moves = [
-  { move = 0x8C382852, level = 1 },                         # God Hand
-  { move = 0xF2CB0879, level = 36 },                        # Mugen the Hand
-  { move = 0xFC5DC53F, level = 38 },                        # Double God Hand
-  { move = 0xB8C5883B, level = 62 },                        # God Hand X
-]
+
+[edit.moves]
+whk00010 = 1  # God Hand
+whk00240 = 36  # Mugen the Hand
+whk01090 = 38  # Double God Hand
+whk00530 = 62  # God Hand X
 
 [[edit.cards]]
-id = 0xCF5AC4F6  # GK/MF · mountain
+id = "c06039010"  # GK/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 212, control = 211, technique = 198, pressure = 221, physical = 240, intelligence = 227, agility = 262, freedom = 259 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Punho do herdeiro que reanima[C]\\nRecuperação d
 description.ja = "[CPASSIVE01]蘇らせる継承者の拳[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
 description.zh_hans = "[CPASSIVE01]唤醒继承者之拳[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
 description.zh_hant = "[CPASSIVE01]喚醒繼承者之拳[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06039010"
+head = "_face/06_GO3/c06039010/c06039010.g4tx"
+hair = "#B3AEAA"
+face = "#C9966B"
+iris = "#000000"
+skin = "#C9966B"

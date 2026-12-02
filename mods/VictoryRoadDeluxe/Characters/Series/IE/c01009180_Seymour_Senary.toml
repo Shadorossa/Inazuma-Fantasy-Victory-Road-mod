@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c01009180"  # Seymour Senary
-moves = [
-  { move = 0x2D3E5454, level = 21 },                        # Clone Shot
-  { move = 0xDEB28A7B, level = 21 },                        # Monkey Turn
-  { move = 0x34256515, level = 35 },                        # Dynamite Shot
-  { move = 0xAD6E4BF9, level = 39 },                        # Harvest
-]
+id = "seymour_senary"  # Seymour Senary
+
+[edit.moves]
+whs00160 = 21  # Clone Shot
+who00190 = 21  # Monkey Turn
+whs00170 = 35  # Dynamite Shot
+whd00180 = 39  # Harvest
 
 [[edit.cards]]
-id = 0x9D5D51D6  # FW/MF · fire
+id = "c01009180"  # FW/MF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 188, control = 248, technique = 216, pressure = 197, physical = 193, intelligence = 196, agility = 184, freedom = 309 }
@@ -66,3 +66,15 @@ description.pt = "[CPASSIVE01]Empurrão decisivo[C]\\nNo último terço de cada 
 description.ja = "[CPASSIVE01]決定的な押し込み[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]决定性猛推[C]\\n每个半场的最后三分之一：全队[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]決定性猛推[C]\\n每個半場的最後三分之一：全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009180"
+head = "_face/01_IE1/c01009180/c01009180.g4tx"
+hair = "#99C2BE"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

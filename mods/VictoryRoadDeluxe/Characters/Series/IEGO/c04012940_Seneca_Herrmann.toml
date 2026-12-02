@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04012940"  # Seneca Herrmann
-moves = [
-  { move = 0x8B90AAAC, level = 14 },                        # Fortissimo
-  { move = 0x4FE09C7A, level = 19 },                        # Acrobatic Keep
-  { move = 0x2B8C597E, level = 46 },                        # Fugue Wave
-  { move = 0xAC1ACF1C, level = 54 },                        # Flower Plower
-]
+id = "seneca_herrmann"  # Seneca Herrmann
+
+[edit.moves]
+whs01570 = 14  # Fortissimo
+who00870 = 19  # Acrobatic Keep
+who00830 = 46  # Fugue Wave
+whs02150 = 54  # Flower Plower
 
 [[edit.cards]]
-id = 0x87A2CE74  # FW/MF · mountain
+id = "c04012940"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 278, control = 225, technique = 208, pressure = 228, physical = 157, intelligence = 209, agility = 211, freedom = 263 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Leitura de jogo[C]\\nQuando alguém da sua equipa 
 description.ja = "[CPASSIVE01]試合を読む力[C]\\n自チームの選手のブロック成功時：\\n自チームのテンション[CPASSIVE01]+1[C]（ハーフごとに最大3回累積）"
 description.zh_hans = "[CPASSIVE01]比赛阅读[C]\\n己方球员拦截成功时：己方的气势[CPASSIVE01]+1[C]\\n（每半场最多叠加3次）"
 description.zh_hant = "[CPASSIVE01]比賽閱讀[C]\\n己方球員攔截成功時：己方的氣勢[CPASSIVE01]+1[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04012940"
+head = "_face/04_GO1/c04012940/c04012940.g4tx"
+hair = "#76587A"
+face = "#C9956B"
+iris = "#5F6BA8"
+skin = "#C9956B"

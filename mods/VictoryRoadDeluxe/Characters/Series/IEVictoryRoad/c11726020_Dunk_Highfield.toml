@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11726020"  # Dunk Highfield
-moves = [
-  { move = 0x65766A4F, level = 1 },                         # Meteor Blade
-  { move = 0x8A936B25, level = 20 },                        # Goopy Gloopy Goo
-  { move = 0x79E3E635, level = 30 },                        # Racing Flame
-  { move = 0x78218C02, level = 38 },                        # Duskfall
-]
+id = "dunk_highfield"  # Dunk Highfield
+
+[edit.moves]
+whs00510 = 1  # Meteor Blade
+whd01060 = 20  # Goopy Gloopy Goo
+whd00610 = 30  # Racing Flame
+whd00710 = 38  # Duskfall
 
 [[edit.cards]]
-id = 0x957CA07B  # DF/GK · fire
+id = "c11726020"  # DF/GK · fire
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Gelatina Defensiva[C]\\nPor cada colega de Fogo em
 description.ja = "[CPASSIVE01]ディフェンスゼリー[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]防御果冻[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]防禦果凍[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11726020"
+head = "_face/11_VICTORY/c11726020/c11726020.g4tx"
+hair = "#91740E"
+face = "#FECBB8"
+iris = "#DFB316"
+skin = "#FDCBB8"

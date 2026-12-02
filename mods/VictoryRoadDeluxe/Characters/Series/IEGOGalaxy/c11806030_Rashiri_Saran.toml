@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11806030"  # Rashiri Saran
-moves = [
-  { move = 0x47657634, level = 13 },                        # Flame Breath
-  { move = 0x58B5859E, level = 20 },                        # Whip Crack
-  { move = 0xA9062A29, level = 30 },                        # Ultrasonic
-  { move = 0xC13F00CC, level = 38 },                        # Flower Power
-]
+id = "rashiri_saran"  # Rashiri Saran
+
+[edit.moves]
+whk00290 = 13  # Flame Breath
+whk00780 = 20  # Whip Crack
+whk00820 = 30  # Ultrasonic
+whk00360 = 38  # Flower Power
 
 [[edit.cards]]
-id = 0x07F1708F  # GK/DF · fire
+id = "c11806030"  # GK/DF · fire
 rank = 3
 growth = "normal"
 stats = { kick = 219, control = 216, technique = 211, pressure = 186, physical = 232, intelligence = 207, agility = 257, freedom = 217 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Escola de jogo[C]\\nTécnica [CPASSIVE01]+2%[C] pa
 description.ja = "[CPASSIVE01]プレーの教え[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
 description.zh_hans = "[CPASSIVE01]球技学堂[C]\\n全队技术[CPASSIVE01]+2%[C]"
 description.zh_hant = "[CPASSIVE01]球技學堂[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11806030"
+head = "_face/11_VICTORY/c11806030/c11806030.g4tx"
+hair = "#453B2F"
+face = "#E4A363"
+iris = "#48967C"
+skin = "#E4A363"

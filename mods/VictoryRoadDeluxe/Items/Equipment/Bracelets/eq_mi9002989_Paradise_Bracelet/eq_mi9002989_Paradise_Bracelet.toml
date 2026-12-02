@@ -1,0 +1,65 @@
+type = "VRFW.Item"
+read_order = "Equipment"
+# A classic equipment item of GO, Chrono Stone or Galaxy that Victory Road lacks; its id is the crc32 of its
+# icon key. Its icon is the picture beside it (icon_png); its passive and its shop rows are embedded below.
+schema = 2
+language = "en"
+
+[[add]]  # 383A1ECB らくえんミサンガ, GO/Chrono Stone/Galaxy
+id = "paradise_bracelet"
+base = "eq_mi0105401"
+category = "bracelet"
+icon_key = "eq_mi9002989"
+icon_png = "eq_mi9002989_Paradise_Bracelet.png"
+key_id = true
+affinity_position = "none"
+luck = 0.6857
+name.es = "Pulsera paradisíaca"
+name.en = "Paradise bracelet"
+name.fr = "Bracelet paradis"
+name.de = "Paradiesarmband"
+name.it = "Fascia multicolore"
+name.pt = "Pulseira do Paraíso"
+name.ja = "らくえんミサンガ"
+name.zh_hans = "乐园手环"
+name.zh_hant = "樂園手環"
+description.es = "Una pulsera tan animada que te hará\nbailar, quieras o no."
+description.en = "This bracelet is so joyful you will want to\ndance - against your better judgement."
+description.fr = "Un bracelet empli de joie qui donne à son\nporteur une irrésistible envie de danser."
+description.de = "So farbenfroh, dass man gleich tanzen\nmöchte – am liebsten Rasen-Samba!"
+description.it = "Accessorio in grado di risollevare persino\nil morale più a terra."
+description.pt = "Esta pulseira é tão alegre que vais querer\ndançar, mesmo contra o bom senso."
+description.ja = "楽しすぎて、思わず\n踊りだしたくなるミサンガ。"
+description.zh_hans = "欢乐得让你忍不住\n想要跳舞的手环。"
+description.zh_hant = "歡樂得讓你忍不住\n想要跳舞的手環。"
+[add.scale_stats]
+kick = 0
+control = 0.3143
+technique = 0
+pressure = 0
+physical = 0
+intelligence = 0
+agility = 0
+
+# Sold in the retail shop of its closest retail item.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "0x019DF9C6"
+[[add.embed.edit.entry]]  # as eq_mi0105401
+item = "VictoryRoadDeluxe.paradise_bracelet"
+costs = [{ currency = "tk_si000001", count = 5 }, { currency = "tk_si000002", count = 12 }]
+
+# Sold in the Training Shop, priced in Passion Points.
+[[add.embed]]
+type = "VRFW.Shop"
+schema = 2
+
+[[add.embed.edit]]
+id = "VictoryRoadDeluxe.training_shop"
+[[add.embed.edit.entry]]  # as eq_mi0105401
+item = "VictoryRoadDeluxe.paradise_bracelet"
+price = 4
+currency = "tk_bb000001"

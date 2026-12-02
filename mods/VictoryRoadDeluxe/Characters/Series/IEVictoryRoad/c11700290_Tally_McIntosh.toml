@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c11700290"  # Tally McIntosh
-moves = [
-  { move = 0x6ADE9E01, level = 13 },                        # Illusory Ball
-  { move = 0x1B854A64, level = 20 },                        # Cosmic Blast
-  { move = 0xC16279D1, level = 38 },                        # Field of Force
-  { move = 0xE937AD43, level = 38 },                        # Dragon Slayer
-]
+id = "tally_mcintosh"  # Tally McIntosh
+
+[edit.moves]
+who00040 = 13  # Illusory Ball
+whs00740 = 20  # Cosmic Blast
+who00480 = 38  # Field of Force
+whs01030 = 38  # Dragon Slayer
 
 [[edit.cards]]
-id = 0x2AA7A162  # FW/MF · forest
+id = "c11700290"  # FW/MF · forest
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -73,3 +73,15 @@ description.pt = "[CPASSIVE01]Mata-Dragões Digital[C]\\nPoder das supertécnica
 description.ja = "[CPASSIVE01]デジタル・ドラゴンスレイヤー[C]\\nチーム全員の[CPASSIVE01]ドラゴンクラッシュ[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
 description.zh_hans = "[CPASSIVE01]数码屠龙者[C]\\n全队[CPASSIVE01]猛龙冲击[C]系必杀技威力[CPASSIVE01]+8%[C]"
 description.zh_hant = "[CPASSIVE01]數碼屠龍者[C]\\n全隊[CPASSIVE01]青龍咆哮[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11700290"
+head = "_face/11_VICTORY/c11700290/c11700290.g4tx"
+hair = "#7A8BB0"
+face = "#FEE0D6"
+iris = "#BE8868"
+skin = "#FEE0D6"

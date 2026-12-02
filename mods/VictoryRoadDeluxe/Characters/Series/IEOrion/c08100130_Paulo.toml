@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c08100130"  # Paulo
-moves = [
-  { move = 0x28B0E96F, level = 13 },                        # Heavy Mettle
-  { move = 0x2690CAFB, level = 20 },                        # Beyond the Sambadrome
-  { move = 0xB633C4E1, level = 30 },                        # Photon Crash
-  { move = 0x00196EC2, level = 38 },                        # Earthquake
-]
+id = "paulo"  # Paulo
+
+[edit.moves]
+whd00270 = 13  # Heavy Mettle
+whs03170 = 20  # Beyond the Sambadrome
+whd00290 = 30  # Photon Crash
+whd00040 = 38  # Earthquake
 
 [[edit.cards]]
-id = 0x5D6551E1  # MF/DF · mountain
+id = "c08100130"  # MF/DF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 246, control = 225, technique = 200, pressure = 184, physical = 174, intelligence = 190, agility = 193, freedom = 286 }
@@ -74,3 +74,15 @@ description.pt = "[CPASSIVE01]Passo de gigante[C]\\nPor cada aliado de [CPASSIVE
 description.ja = "[CPASSIVE01]巨人の歩み[C]\\nピッチ上の[CPASSIVE01]オーレ・デ・サンバ[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]巨人之步[C]\\n场上每有1名[CPASSIVE01]喝彩桑巴[C]的队友：体格[CPASSIVE01]+4%[C]（最多3名）"
 description.zh_hant = "[CPASSIVE01]巨人之步[C]\\n場上每有1名[CPASSIVE01]喝彩森巴[C]的隊友：體格[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c08100130"
+head = "_face/08_ORION/c08100130/c08100130.g4tx"
+hair = "#82A0B8"
+face = "#BA835A"
+iris = "#BA4D47"
+skin = "#BA835A"

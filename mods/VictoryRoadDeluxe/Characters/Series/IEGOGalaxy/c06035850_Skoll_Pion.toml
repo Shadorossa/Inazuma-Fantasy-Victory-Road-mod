@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c06035850"  # Skoll Pion
-moves = [
-  { move = 0x54C4DCA3, level = 11 },                        # Butterfly Trance
-  { move = 0xB0BC314A, level = 22 },                        # Spin Meister
-  { move = 0xF5A22139, level = 38 },                        # Bindweed
-  { move = 0xF88DC090, level = 43 },                        # Z Slash
-]
+id = "skoll_pion"  # Skoll Pion
+
+[edit.moves]
+whs00730 = 11  # Butterfly Trance
+whs01950 = 22  # Spin Meister
+whd01330 = 38  # Bindweed
+who01170 = 43  # Z Slash
 
 [[edit.cards]]
-id = 0xEFF3EFF2  # FW/MF · mountain
+id = "c06035850"  # FW/MF · mountain
 rank = 3
 growth = "normal"
 stats = { kick = 240, control = 224, technique = 250, pressure = 258, physical = 201, intelligence = 231, agility = 165, freedom = 231 }
@@ -67,3 +67,15 @@ description.pt = "[CPASSIVE01]Dupla ameaça[C]\\nPor cada colega «Goleador» em
 description.ja = "[CPASSIVE01]二重の脅威[C]\\nピッチ上の「ストライカー」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
 description.zh_hans = "[CPASSIVE01]双重威胁[C]\\n场上每有1名「射手」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]雙重威脅[C]\\n場上每有1名「射手」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c06035850"
+head = "_face/06_GO3/c06035850/c06035850.g4tx"
+hair = "#AA4646"
+face = "#F7E2F5"
+iris = "#FFAA01"
+skin = "#F6E2F5"

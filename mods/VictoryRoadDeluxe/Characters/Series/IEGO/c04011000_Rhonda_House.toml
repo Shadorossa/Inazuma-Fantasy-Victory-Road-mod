@@ -1,17 +1,17 @@
 type = "VRFW.Character"
-schema = 2
+schema = 3
 
 [[edit]]
-id = "c04011000"  # Rhonda House
-moves = [
-  { move = 0xC2E6ADBF, level = 10 },                        # Log Roll
-  { move = 0x0BFD4D80, level = 12 },                        # Grand Slam
-  { move = 0xAA67E325, level = 22 },                        # Desert Blast
-  { move = 0xDE8F72FA, level = 29 },                        # Under Miner
-]
+id = "rhonda_house"  # Rhonda House
+
+[edit.moves]
+who00680 = 10  # Log Roll
+who00700 = 12  # Grand Slam
+whd00580 = 22  # Desert Blast
+whd01300 = 29  # Under Miner
 
 [[edit.cards]]
-id = 0xFEAA9F11  # DF/MF · mountain
+id = "c04011000"  # DF/MF · mountain
 growth_pattern = 1
 rank = 3
 growth = "normal"
@@ -68,3 +68,15 @@ description.pt = "[CPASSIVE01]Muro firme[C]\\nPor cada colega «Muralha» em cam
 description.ja = "[CPASSIVE01]揺るぎない壁[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
 description.zh_hans = "[CPASSIVE01]坚定墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
 description.zh_hant = "[CPASSIVE01]堅定牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c04011000"
+head = "_face/04_GO1/c04011000/c04011000.g4tx"
+hair = "#514136"
+face = "#BA8D6C"
+iris = "#BD7743"
+skin = "#BA8D6C"

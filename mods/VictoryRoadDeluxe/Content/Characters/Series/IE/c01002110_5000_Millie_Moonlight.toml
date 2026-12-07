@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01002110_5000"  # Millie Moonlight
+
+moves = [
+  { move = "whs00140", level = 1 },                         # Comet Shot
+  { move = "who00090", level = 7 },                         # Rodeo Clown
+  { move = "who00430", level = 21 },                        # Southern Cross
+  { move = "whs00820", level = 60 },                        # Space Penguin
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00870", level = 1 },                         # Metis
+]
+
+[[edit.cards]]
+id = "c01002110_5000"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 163, control = 325, technique = 313, pressure = 140, physical = 138, intelligence = 208, agility = 142, freedom = 109 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002110_5000"
+tags = ["captain", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maddie Moonlight: Comeback Comet
+[[edit.embed.add]]
+id = "c01002110_5000_comeback_comet"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01002110_5000"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002110_5000"
+passive = "c01002110_5000_comeback_comet"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002110_5000"
+passive = "signature_c01002110_5000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002110_5000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Comeback Comet[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cometa de remontada[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Comète de la remontada[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Aufhol-Komet[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cometa della rimonta[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cometa da virada[C]\\nSe estiver perdendo:\\ntécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]逆転の彗星[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]逆转彗星[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]逆轉彗星[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002110_5000"
+hair = "#A27677"
+face = "#FDC7A1"
+iris = "#685D5B"
+skin = "#FDC7A1"

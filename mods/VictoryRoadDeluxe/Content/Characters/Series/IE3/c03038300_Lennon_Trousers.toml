@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lennon_trousers"  # Lennon Trousers
+
+[edit.moves]
+whs00110 = 17  # Meteor Attack
+who00240 = 30  # Magic
+whs00010 = 39  # Inazuma Drop
+whs01290 = 48  # Slingshot
+
+[[edit.cards]]
+id = "c03038300"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 204, control = 254, technique = 221, pressure = 177, physical = 158, intelligence = 184, agility = 161, freedom = 79 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038300"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038300_shrapnel_of_the_rock"
+blocks = ["ie3_holder_captain_team", "ie3_techniquepower_self_long_shoot_10", "ie3_card_c03038300"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038300"
+passive = "c03038300_shrapnel_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038300"
+passive = "signature_c03038300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shrapnel of the Rock[C]\\nWhile a «Captain» teammate has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Metralla de la roca[C]\\nCuando un compañero «Capitán» tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Mitraille du rocher[C]\\nQuand un coéquipier «Capitaine» a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Schrapnell des Felsens[C]\\nWenn ein «Kapitän»-Mitspieler den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Mitraglia della roccia[C]\\nQuando un compagno «Capitano» ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Metralha da rocha[C]\\nQuando um colega «Capitão» tem a bola:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]岩の散弾[C]\\n「キャプテン」の味方がボール保持中：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之霰弹[C]\\n「队长」的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之霰彈[C]\\n「隊長」的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038300"
+hair = "#513C1B"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67A"

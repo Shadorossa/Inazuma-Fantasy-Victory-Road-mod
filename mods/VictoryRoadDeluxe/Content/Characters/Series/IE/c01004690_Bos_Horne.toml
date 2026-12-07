@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bos_horne"  # Bos Horne
+
+[edit.moves]
+whd00110 = 10  # Horn Train
+whs00070 = 26  # Grenade Shot
+whd00070 = 33  # Cyclone
+whd00510 = 70  # Mad Express
+
+[[edit.cards]]
+id = "c01004690"  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 190, technique = 182, pressure = 208, physical = 262, intelligence = 239, agility = 192, freedom = 71 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004690"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bos Horne: Tenacious Ferocity
+[[edit.embed.add]]
+id = "c01004690_tenacious_ferocity"
+blocks = ["ie1_score_trailing", "ie1_stat_self_physical_6", "ie1_card_c01004690"]
+icon = "VictoryRoadDeluxe.passive_physical_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004690"
+passive = "c01004690_tenacious_ferocity"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004690"
+passive = "signature_c01004690"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004690"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tenacious Ferocity[C]\\nWhen losing: physical [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Fiereza tenaz[C]\\nSi va perdiendo: físico [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Férocité tenace[C]\\nSi son équipe est menée : physique [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Zähe Wildheit[C]\\nBei Rückstand: Physis [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Ferocia tenace[C]\\nSe è in svantaggio: fisico [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Ferocidade tenaz[C]\\nSe estiver perdendo: físico [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]粘り強い猛り[C]\\nビハインド中：フィジカル[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]顽强凶猛[C]\\n落后时：体格[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]頑強兇猛[C]\\n落後時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004690"
+hair = "#807482"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

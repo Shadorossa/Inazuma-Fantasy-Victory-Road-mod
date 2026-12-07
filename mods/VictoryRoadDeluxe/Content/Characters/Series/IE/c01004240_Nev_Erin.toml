@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nev_erin"  # Nev Erin
+
+[edit.moves]
+whs00430 = 29  # Dark Tornado
+who00290 = 33  # Aurora Dribble
+who00220 = 46  # Dash Storm
+whs00270 = 50  # Utter Gutsiness Bat
+
+[[edit.cards]]
+id = "c01004240"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 235, control = 261, technique = 254, pressure = 186, physical = 203, intelligence = 219, agility = 192, freedom = 29 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004240"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nev Erin: Ambitious Strike
+[[edit.embed.add]]
+id = "c01004240_ambitious_strike"
+blocks = ["ie1_count_trickster_team_max3", "ie1_techniquepower_self_shoot_4", "ie1_card_c01004240"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004240"
+passive = "c01004240_ambitious_strike"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004240"
+passive = "signature_c01004240"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004240"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ambitious Strike[C]\\nPer «Trickster» teammate on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Golpeo ambicioso[C]\\nPor cada compañero «Ilusionista» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Frappe ambitieuse[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Ehrgeiziger Schlag[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Colpo ambizioso[C]\\nPer ogni compagno «Illusionista» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Batida ambiciosa[C]\\nPor cada colega «Ilusionista» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]野心的な一撃[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]野心一击[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]野心一擊[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004240"
+hair = "#A74B1A"
+face = "#E7B06F"
+iris = "#8D9639"
+skin = "#E7B06F"

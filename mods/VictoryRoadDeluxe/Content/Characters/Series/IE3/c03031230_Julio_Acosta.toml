@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "julio_acosta"  # Julio Acosta
+
+[edit.moves]
+whd00080 = 1  # Fake Ball
+whd00690 = 15  # Zigzag Flame
+who00070 = 37  # Scorching Tackle
+whd00180 = 55  # Harvest
+
+[[edit.cards]]
+id = "c03031230"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 265, control = 163, technique = 146, pressure = 292, physical = 250, intelligence = 273, agility = 252, freedom = 46 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031230"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031230_pampas_harvest"
+blocks = ["ie3_present_the_empire_team", "ie3_stat_self_pressure_10", "ie3_card_c03031230"]
+icon = "VictoryRoadDeluxe.passive_pressure_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031230"
+passive = "c03031230_pampas_harvest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ie3_present_the_empire_team"
+trait = "ie3_trait_the_empire"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_self_pressure_10"
+value = 10
+mode = "percent"
+stats = ["pressure"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031230"
+passive = "signature_c03031230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pampas Harvest[C]\\nWith a teammate from [CPASSIVE01]The Empire[C] on the pitch:\\npressure [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Cosecha de la pampa[C]\\nCon un aliado de [CPASSIVE01]Los Emperadores[C] en el campo:\\npresión [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Récolte de la pampa[C]\\nAvec un allié d'[CPASSIVE01]Empereurs[C] sur le terrain :\\npression [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Ernte der Pampa[C]\\nMit einem Mitspieler von [CPASSIVE01]The Empire[C] auf dem Platz:\\nDruck [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Raccolto della pampa[C]\\nCon un alleato di [CPASSIVE01]L'Impero[C] in campo:\\npressione [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Colheita do pampa[C]\\nCom um aliado de [CPASSIVE01]O Império[C] em campo: pressão [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]パンパの収穫[C]\\n[CPASSIVE01]ジ・エンパイア[C]の味方がピッチにいる間：\\nプレッシャー[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]潘帕斯的收获[C]\\n场上有[CPASSIVE01]南美王者[C]的队友时：逼抢[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]潘帕斯的收穫[C]\\n場上有[CPASSIVE01]南美王者[C]的隊友時：逼搶[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031230"
+hair = "#DB7A2B"
+face = "#F0B77D"
+iris = "#CC8E61"
+skin = "#F0B77D"

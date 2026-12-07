@@ -17,7 +17,7 @@ max_links = 1000
 migrate = true
 # MB of existing files hashed and linked per game start (the rest goes on at the next start).
 migrate_mb_per_start = 4096
-# Each blob is compressed by Windows when written (WOF XPRESS8K, as `compact /c /exe:xpress8k`): links read the same
+# Each blob is compressed by Windows after the builds, in the background (WOF XPRESS8K, as `compact /c /exe:xpress8k`): links read the same
 # bytes, the disk holds less. Measured 2026-12-02: a 525 MB sample took 199 MB, warm reads ~1 GB/s. A start compresses
 # the blobs from before in the background (resumed at the next start); a volume without WOF keeps them as they are.
 compress = true

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "weldon_wrought"  # Weldon Wrought
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00070 = 24  # Scorching Tackle
+whs00530 = 40  # Kung Fu Fighting
+whd00620 = 46  # Iron Wall
+
+[[edit.cards]]
+id = "c01009170"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 119, control = 228, technique = 231, pressure = 167, physical = 235, intelligence = 248, agility = 171, freedom = 121 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009170"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Weldon Wrought: Tireless Strength
+[[edit.embed.add]]
+id = "c01009170_tireless_strength"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_self_block_5", "ie1_card_c01009170"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009170"
+passive = "c01009170_tireless_strength"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009170"
+passive = "signature_c01009170"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009170"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Strength[C]\\nWhen his team scores:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Fuerza incansable[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Force infatigable[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Unermüdliche Kraft[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Forza instancabile[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Força incansável[C]\\nQuando o seu time marca:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]疲れ知らずの力[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]不倦力量[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]不倦力量[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009170"
+hair = "#774F58"
+face = "#E6B16E"
+iris = "#000000"
+skin = "#E6B16E"

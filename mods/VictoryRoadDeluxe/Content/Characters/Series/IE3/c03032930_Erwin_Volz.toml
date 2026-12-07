@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "erwin_v_lz"  # Erwin Völz
+
+[edit.moves]
+whs01170 = 1  # Gunshot
+who00290 = 23  # Aurora Dribble
+whs00710 = 50  # Leaping Thunder
+whs01050 = 61  # Emperor Penguin No. 3
+
+[[edit.cards]]
+id = "c03032930"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 294, control = 263, technique = 262, pressure = 176, physical = 165, intelligence = 217, agility = 189, freedom = 27 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032930"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032930_rhine_penguin"
+blocks = ["ie3_family_penguin", "ie3_techniquepower_self_10", "ie3_card_c03032930"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032930"
+passive = "c03032930_rhine_penguin"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032930"
+passive = "signature_c03032930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rhine Penguin[C]\\n[CPASSIVE01]Emperor Penguin[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Pingüino del Rin[C]\\nPoder de supertécnica [CPASSIVE01]Pingüino emperador[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Pingouin du Rhin[C]\\nPuissance des techniques spéciales [CPASSIVE01]Manchot empereur[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Rhein-Pinguin[C]\\nStärke der [CPASSIVE01]Kaiserpinguin[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Pinguino del Reno[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Pinguino Imperatore[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Pinguim do Reno[C]\\nPoder das técnicas especiais [CPASSIVE01]Pinguins Imperiais[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]ラインのペンギン[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]莱茵企鹅[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]萊茵企鵝[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032930"
+hair = "#B5B184"
+face = "#ECB990"
+iris = "#A2462B"
+skin = "#ECB990"

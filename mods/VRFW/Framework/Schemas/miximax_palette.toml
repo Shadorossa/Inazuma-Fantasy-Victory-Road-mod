@@ -13,7 +13,7 @@ doc_es = "Los colores de un personaje: como compañero los cede a la base; como 
 doc = "one character's colour keys: as a partner he gives them to the base, as a base his own are replaced"
 character = { type = "string", ref = "character", required = true, doc = "the character: its game name (c01000010, c01000010_5000) or its id 0x…" }
 id = { type = "string", doc = "the character's id 0x… when it is not the crc32 of the name (a mod's character)" }
-head = { type = "string", doc = "the face texture recoloured (_face/<series>/<id>/<id>.g4tx); left out = an earlier mod's" }
+head = { type = "string", doc = "the face texture recoloured (_face/<series>/<id>/<id>.g4tx); left out = an earlier mod's, else the head texture of the model he wears" }
 hair = { type = "string", doc = "hair colour \"#RRGGBB\"; \"\" = no hair colour (bald, cap, hood): not recoloured" }
 face = { type = "string", doc = "face skin colour \"#RRGGBB\" (the face atlas); \"\" = not recoloured" }
 iris = { type = "string", doc = "eye colour \"#RRGGBB\"; \"\" = the eyes keep their colour" }

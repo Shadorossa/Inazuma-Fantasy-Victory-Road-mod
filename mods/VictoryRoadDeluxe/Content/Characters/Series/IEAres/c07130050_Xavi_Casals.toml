@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "xavi_casals"  # Xavi Casals
+
+[edit.moves]
+whd00700 = 13  # Dawnrise
+who00630 = 20  # Ultra Moon
+who00560 = 30  # Super Elastico
+whs00980 = 38  # Hellfire
+
+[[edit.cards]]
+id = "c07130050"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 254, technique = 271, pressure = 198, physical = 180, intelligence = 244, agility = 186, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130050"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Xavi Casals: Ultra Moon
+[[edit.embed.add]]
+id = "c07130050_ultra_moon"
+blocks = ["gx_ares_stat_team_technique_4_barcelona_orb", "gx_ares_card_c07130050"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130050"
+passive = "c07130050_ultra_moon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "gx_ares_stat_team_technique_4_barcelona_orb"
+value = 4
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "gx_ares_trait_barcelona_orb"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130050"
+passive = "signature_c07130050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ultra Moon[C]\\nTechnique [CPASSIVE01]+4%[C]\\nfor every teammate from [CPASSIVE01]Barcelona Orb[C]"
+description.es = "[CPASSIVE01]Luna ultra[C]\\nTécnica [CPASSIVE01]+4 %[C] para cada aliado de [CPASSIVE01]Barcelona Orb[C]"
+description.fr = "[CPASSIVE01]Ultra lune[C]\\nTechnique [CPASSIVE01]+4 %[C] pour chaque allié de [CPASSIVE01]Barcelona Orb[C]"
+description.de = "[CPASSIVE01]Ultramond[C]\\nTechnik [CPASSIVE01]+4 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Barcelona Orb[C]"
+description.it = "[CPASSIVE01]Ultra luna[C]\\nTecnica [CPASSIVE01]+4%[C] per ogni alleato di [CPASSIVE01]Barcelona Orb[C]"
+description.pt = "[CPASSIVE01]Ultra lua[C]\\nTécnica [CPASSIVE01]+4%[C] para cada aliado de [CPASSIVE01]Barcelona Global[C]"
+description.ja = "[CPASSIVE01]ウルトラムーン[C]\\n[CPASSIVE01]バルセロナ・オーブ[C]の味方全員のテクニック[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]极限之月[C]\\n所有[CPASSIVE01]巴塞罗那之珠[C]的队友的技术[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]極限之月[C]\\n所有[CPASSIVE01]巴塞隆納之珠[C]的隊友的技術[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130050"
+hair = "#57575F"
+face = "#FFDECD"
+iris = "#588491"
+skin = "#FFDECD"

@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "zoolan_rice"  # Zoolan Rice
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+whk00600 = 20  # Giant Spider
+whk00470 = 30  # Majin the Hand
+whk00240 = 38  # Mugen the Hand
+
+[[edit.cards]]
+id = "c11803090"  # GK/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 213, technique = 213, pressure = 201, physical = 215, intelligence = 211, agility = 247, freedom = 147 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11803090"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11803090_the_all_seeing_hand"
+blocks = ["ie3_move_whk00470", "ie3_techniquepower_self_10", "ie3_card_c11803090"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11803090"
+passive = "c11803090_the_all_seeing_hand"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whk00470"
+moves = ["whk00470"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c11803090"
+passive = "signature_c11803090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11803090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The All-Seeing Hand[C]\\nPower of [CR]Majin the Hand[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Mano que todo lo ve[C]\\nPoder de [CR]Mano mágica[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]La main qui voit tout[C]\\nPuissance de [CR]Main magique[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Die allsehende Hand[C]\\nStärke von [CR]Magische Hand[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]La mano che tutto vede[C]\\nPotenza di [CR]Mano del Colosso[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]A mão que tudo vê[C]\\nPoder de [CR]Mão Demoníaca[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]全てを見通す手[C]\\n[CR]マジン・ザ・ハンド[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]洞悉一切之手[C]\\n[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]洞悉一切之手[C]\\n[CR]魔神之手[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11803090"
+hair = "#473C66"
+face = "#B08467"
+iris = "#000000"
+skin = "#B08467"

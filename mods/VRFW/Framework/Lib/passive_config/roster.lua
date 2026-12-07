@@ -42,7 +42,7 @@ local function add_squad(out, squad, staff_wins)
   end
 end
 
--- the VRFW.State key of the team set the players wear (Teams/Docks/Features/team_loadout.toml; -1 = none)
+-- the VRFW.State key of the team set the players wear (Features/Docks/Code/team_loadout.toml; -1 = none)
 local WORN_SET_STATE = "VRFW.team_loadout.worn_set"
 
 -- The address of the squad in use: the team set the players wear (a lineup shows it, else the active one), else the

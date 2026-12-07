@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "marrone_corniola"  # Marrone Corniola
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+whs00910 = 32  # Megaton Head
+who00160 = 35  # Afterimage
+whd00440 = 38  # Perimeter Zone
+
+[[edit.cards]]
+id = "c03031140"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 242, technique = 234, pressure = 186, physical = 204, intelligence = 209, agility = 192, freedom = 99 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031140"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Marrone Corniola: Echo of Every Goal
+[[edit.embed.add]]
+id = "c03031140_echo_of_every_goal"
+blocks = ["ie3_when_goal_by_team", "ie3_stack_max3_0s_per_half", "ie3_tension_1", "ie3_card_c03031140"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031140"
+passive = "c03031140_echo_of_every_goal"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031140"
+passive = "signature_c03031140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Echo of Every Goal[C]\\nWhen his team scores: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Eco de cada gol[C]\\nCuando su equipo marca: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Écho de chaque but[C]\\nQuand son équipe marque : tension de son équipe [CPASSIVE01]+1[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Echo jedes Tors[C]\\nWenn sein Team ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Eco di ogni gol[C]\\nQuando la sua squadra segna:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Eco de cada gol[C]\\nQuando o seu time marca: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]全ゴールの残響[C]\\n自チームのゴール時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]每个进球的回响[C]\\n己方进球时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]每個進球的迴響[C]\\n己方進球時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031140"
+hair = "#DAD9B1"
+face = "#B47641"
+iris = "#486A2F"
+skin = "#B47641"

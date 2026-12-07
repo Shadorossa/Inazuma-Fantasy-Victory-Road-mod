@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "quint_hampton"  # Quint Hampton
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whd00230 = 10  # Shooting Star
+who00220 = 20  # Dash Storm
+whd00390 = 38  # Double Cyclone
+
+[[edit.cards]]
+id = "c03032260"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 242, technique = 258, pressure = 209, physical = 200, intelligence = 248, agility = 194, freedom = 5 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032260"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Quint Hampton: Shooting Star
+[[edit.embed.add]]
+id = "c03032260_shooting_star"
+blocks = ["ie3_score_level", "ie3_move_whd00230", "ie3_techniquepower_team_12", "ie3_card_c03032260"]
+icon = "VictoryRoadDeluxe.passive_fire_team_level"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032260"
+passive = "c03032260_shooting_star"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00230"
+moves = ["whd00230"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032260"
+passive = "signature_c03032260"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032260"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shooting Star[C]\\nWhen drawing:\\npower of [CR]Shooting Star[C] [CPASSIVE01]+12%[C] for the whole team"
+description.es = "[CPASSIVE01]Estrella fugaz[C]\\nSi va empatado:\\npoder de [CR]Estrella fugaz[C] [CPASSIVE01]+12 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Étoile filante[C]\\nEn cas d'égalité :\\npuissance de [CR]Étoile filante[C] [CPASSIVE01]+12 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sternschnuppe[C]\\nBei Gleichstand:\\nStärke von [CR]Sternschnuppe[C] [CPASSIVE01]+12 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Stella cadente[C]\\nSe è in parità:\\npotenza di [CR]Calcio Stellare[C] [CPASSIVE01]+12%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Estrela cadente[C]\\nSe estiver empatado:\\npoder de [CR]Estrela Cadente[C] [CPASSIVE01]+12%[C] para todo o time"
+description.ja = "[CPASSIVE01]流れ星[C]\\n同点時：\\nチーム全員の[CR]シューティングスター[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]流星[C]\\n平局时：全队[CR]流星抢断[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]流星[C]\\n平局時：全隊[CR]流星抄截[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032260"
+hair = "#41372B"
+face = "#B47641"
+iris = "#938510"
+skin = "#B47641"

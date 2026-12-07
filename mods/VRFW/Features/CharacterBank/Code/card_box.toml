@@ -1,0 +1,56 @@
+type = "VRFW.Game.Code"
+schema = 1
+
+# Hidden card box (docs/framework/card-box.md): the commands of the menus. The cards move at the slot's next read.
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_WANT"  # (rule, "h1,h2,...") -> how many card ids were noted, or why not
+handler = "VRFW.card_box.commands.want"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_LIST"  # () -> { {card_id, param, handle, level, rarity, reason, since, day, month}... }
+handler = "VRFW.card_box.commands.list"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_COUNT"  # () -> how many cards the box holds
+handler = "VRFW.card_box.commands.count"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_LAYOUT"  # () -> the box screen's [config.card_box.menu] and the team menu row's place (dock_row_after)
+handler = "VRFW.card_box.commands.layout"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_HIDE_WHEN_EMPTY"  # () -> true while an active mod's options.toml sets [config.card_box] hide_when_empty = true (the team menu row is left out while the box is empty)
+handler = "VRFW.card_box.commands.hide_when_empty"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_ACTIVE"  # () -> true while a slot the box works on is loaded (the team menu's «Banco oculto» row)
+handler = "VRFW.card_box.commands.active"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_SHEET"  # (card id) -> {level, experience, rarity, rarity_experience, trained, moves, equipment, worn_moves, passives}, or why not
+handler = "VRFW.card_box.commands.sheet"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_NOTICE"  # () -> number (0 = none), "bank_full", slot, cards waiting
+handler = "VRFW.card_box.commands.notice"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_NOTICE_TAKE"  # (number) -> true for the one menu that shows it
+handler = "VRFW.card_box.commands.take_notice"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_BANK_OPEN"  # () -> listed, waiting (past the reserved handles), or 0, 0, why: the game's bank lists the boxed cards as virtual characters (hidden bank mode, docs/framework/card-box.md §4b)
+handler = "VRFW.card_box.commands.bank_open"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_BANK_CLOSE"  # () -> how many boxed cards the game's bank listed (it lists its own cards again)
+handler = "VRFW.card_box.commands.bank_close"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_BANK_ACTIVE"  # () -> true while the game's bank lists boxed cards
+handler = "VRFW.card_box.commands.bank_active"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CARD_BOX_BANK_CARD"  # (handle) -> card id, param, level of a listed boxed card; nil for any other handle
+handler = "VRFW.card_box.commands.bank_card"

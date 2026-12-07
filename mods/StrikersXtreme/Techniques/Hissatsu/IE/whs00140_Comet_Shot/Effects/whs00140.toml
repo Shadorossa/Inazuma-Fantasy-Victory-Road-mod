@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Comet Shot: in-flight shot aura (the cut-in's swirling cyan orb on the ball, its rings and the blades streaming off
+# it); its object ev6014cs00 is built from the recipe ShotFxes/comet_shot.toml and served by the game files beside it.
+# Centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "comet_shot"
+base = "ega0075b"
+object = "ev6014cs00"
+
+[[VRFW.EffectShotAura]]
+id = "comet_shot"
+when = { techniques = ["whs00140"] }
+aura = "comet_shot"
+ball_offset = [0.0, -0.14, 0.0]

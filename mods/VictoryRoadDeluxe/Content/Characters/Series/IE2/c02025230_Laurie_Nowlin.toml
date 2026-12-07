@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "laurie_nowlin"  # Laurie Nowlin
+VRFW.MoveGrades = [
+  { Move = 0x0CF4E55C, Grade = 1 },                         # Double Touch
+]
+
+[edit.moves]
+who00300 = 16  # Double Touch
+whd00240 = 28  # Land of Ice
+whd00500 = 30  # Whirlwind Force
+whd00530 = 38  # Perfect Tower
+
+[[edit.cards]]
+id = "c02025230"  # DF/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 215, technique = 201, pressure = 185, physical = 238, intelligence = 230, agility = 176, freedom = 121 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025230"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Laurie Nowlin: Gale Marking
+[[edit.embed.add]]
+id = "c02025230_gale_marking"
+blocks = ["ie2_when_block_won_by_self", "ie2_stack_max4_0s_per_half", "ie2_tension_1", "ie2_card_c02025230"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025230"
+passive = "c02025230_gale_marking"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025230"
+passive = "signature_c02025230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gale Marking[C]\\nOn winning a block: team tension [CPASSIVE01]+1[C]\\n(stacks up to 4 times per half)"
+description.es = "[CPASSIVE01]Marca de vendaval[C]\\nAl ganar un bloqueo: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 4 veces por parte)"
+description.fr = "[CPASSIVE01]Marquage de la bourrasque[C]\\nEn remportant un blocage :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 4 fois par mi-temps)"
+description.de = "[CPASSIVE01]Sturmböen-Deckung[C]\\nBei gewonnenem Block: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 4× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Marcatura di burrasca[C]\\nQuando vince un blocco:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 4 volte per tempo)"
+description.pt = "[CPASSIVE01]Marcação de vendaval[C]\\nAo ganhar um bloqueio: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 4 vezes por tempo)"
+description.ja = "[CPASSIVE01]疾風のマーク[C]\\nブロック成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
+description.zh_hans = "[CPASSIVE01]狂风盯防[C]\\n拦截成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]狂風盯防[C]\\n攔截成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025230"
+hair = "#A22D0E"
+face = "#F1B67B"
+iris = "#4A696D"
+skin = "#EFAD6B"

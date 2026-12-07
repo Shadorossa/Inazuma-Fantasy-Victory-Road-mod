@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hattie_couture"  # Hattie Couture
+VRFW.MoveGrades = [
+  { Move = 0x78E027BC, Grade = 2 },                         # Shine Drive
+]
+
+[edit.moves]
+who00240 = 28  # Magic
+whd00470 = 34  # Sleeping Dust
+whs00300 = 35  # Shine Drive
+who00080 = 51  # Zigzag Spark
+
+[[edit.cards]]
+id = "c03038860"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 176, control = 275, technique = 301, pressure = 158, physical = 165, intelligence = 231, agility = 174, freedom = 24 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038860"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038860_mirage_of_the_fallen_leaves"
+blocks = ["ie3_present_brain_team", "ie3_techniquepower_self_dribble_8", "ie3_card_c03038860"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038860"
+passive = "c03038860_mirage_of_the_fallen_leaves"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038860"
+passive = "signature_c03038860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mirage of the Fallen Leaves[C]\\nWith a «Brain» teammate on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Espejismo de la hojarasca[C]\\nCon un compañero «Cerebro» en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Mirage des feuilles mortes[C]\\nAvec un coéquipier «Cerveau» sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Fata Morgana des Falllaubs[C]\\nMit einem «Stratege»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Miraggio delle foglie cadute[C]\\nCon un compagno «Cervello» in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Miragem das folhas caídas[C]\\nCom um colega «Cérebro» em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]落ち葉の蜃気楼[C]\\n「頭脳派」の味方がピッチにいる間：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]落叶之海市蜃楼[C]\\n场上有「智将」的队友时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]落葉之海市蜃樓[C]\\n場上有「智將」的隊友時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038860"
+hair = "#64B885"
+face = "#F7E5CB"
+iris = "#000000"
+skin = "#F7E5CB"

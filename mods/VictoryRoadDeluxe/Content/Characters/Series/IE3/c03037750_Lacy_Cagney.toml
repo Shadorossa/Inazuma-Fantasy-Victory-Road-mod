@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lacy_cagney"  # Lacy Cagney
+VRFW.MoveGrades = [
+  { Move = 0x2C3D95DD, Grade = 1 },                         # Sleeping Dust
+]
+
+[edit.moves]
+whd00470 = 20  # Sleeping Dust
+who00250 = 24  # Deceptor Dribble
+whd00440 = 44  # Perimeter Zone
+whs00800 = 48  # Security Shot
+
+[[edit.cards]]
+id = "c03037750"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 174, control = 201, technique = 198, pressure = 239, physical = 212, intelligence = 277, agility = 192, freedom = 55 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037750"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037750_calculation_of_the_gale"
+blocks = ["ie3_tensioncost_team_minus5_wind", "ie3_card_c03037750"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037750"
+passive = "c03037750_calculation_of_the_gale"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus5_wind"
+percent = -5
+target = "team"
+trait = "ie3_trait_wind"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037750"
+passive = "signature_c03037750"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037750"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calculation of the Gale[C]\\nTension cost [CPASSIVE01]-5%[C] for every Wind teammate"
+description.es = "[CPASSIVE01]Cálculo del vendaval[C]\\nCoste de tensión [CPASSIVE01]-5 %[C] para cada compañero de viento"
+description.fr = "[CPASSIVE01]Calcul de la bourrasque[C]\\nCoût de tension [CPASSIVE01]-5 %[C] pour chaque coéquipier Vent"
+description.de = "[CPASSIVE01]Kalkül des Sturms[C]\\nSpannungskosten [CPASSIVE01]-5 %[C] für jeden Wind-Mitspieler"
+description.it = "[CPASSIVE01]Calcolo della bufera[C]\\nCosto tensione [CPASSIVE01]-5%[C] per ogni compagno Vento"
+description.pt = "[CPASSIVE01]Cálculo da ventania[C]\\nCusto de tensão [CPASSIVE01]-5%[C] para cada colega de Vento"
+description.ja = "[CPASSIVE01]烈風の計算[C]\\n風属性の味方全員のテンション消費[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]烈风之计算[C]\\n所有风属性的队友的士气消耗[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]烈風之計算[C]\\n所有風屬性的隊友的士氣消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037750"
+hair = "#A49F5D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

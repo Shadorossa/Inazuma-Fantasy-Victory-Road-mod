@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "scott_tickle"  # Scott Tickle
+
+[edit.moves]
+whd00140 = 17  # Defence Scan
+who00230 = 27  # Moonsault
+who00340 = 32  # Armadillo Circus
+whs01040 = 44  # Gladius Arch
+
+[[edit.cards]]
+id = "c02027100"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 171, technique = 149, pressure = 244, physical = 270, intelligence = 235, agility = 228, freedom = 110 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027100"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027100_crag_armour"
+blocks = ["ie2_holder_beast_opponents", "ie2_move_whd00620", "ie2_techniquepower_self_15", "ie2_card_c02027100"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_ball"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027100"
+passive = "c02027100_crag_armour"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_whd00620"
+moves = ["whd00620"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027100"
+passive = "signature_c02027100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Crag Armour[C]\\nWhile a «Beast» opponent has the ball:\\npower of [CR]Iron Wall[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Coraza del risco[C]\\nCuando un rival «Bestia» tiene el balón:\\npoder de [CR]Muro de hierro[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Cuirasse de la falaise[C]\\nQuand un adversaire «Bête» a le ballon :\\npuissance de [CR]Mur de fer[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Klippenpanzer[C]\\nWenn ein «Bestie»-Gegner den Ball hat:\\nStärke von [CR]Eisenwall[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Corazza della rupe[C]\\nQuando un avversario «Bestia» ha palla:\\npotenza di [CR]Muro d'Acciaio[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Couraça do penhasco[C]\\nQuando um adversário «Fera» tem a bola:\\npoder de [CR]Muro de Ferro[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]崖の鎧[C]\\n「野獣」の相手がボール保持中：\\n[CR]アイアンウォール[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]悬崖铠甲[C]\\n「野兽」的对手持球时：[CR]铜墙铁壁[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]懸崖鎧甲[C]\\n「野獸」的對手持球時：[CR]銅牆鐵壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027100"
+hair = "#D0602A"
+face = "#F9EED8"
+iris = "#8DA55F"
+skin = "#AC8C75"

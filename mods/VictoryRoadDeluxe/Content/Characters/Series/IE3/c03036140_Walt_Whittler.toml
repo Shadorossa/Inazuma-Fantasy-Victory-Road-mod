@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "walt_whittler"  # Walt Whittler
+
+[edit.moves]
+whk00610 = 20  # Galatyn
+whk00370 = 36  # Swan Dive
+whk00200 = 38  # Tsunami Wall
+whk00660 = 40  # Shot Trap
+
+[[edit.cards]]
+id = "c03036140"  # GK/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 190, technique = 162, pressure = 232, physical = 215, intelligence = 194, agility = 274, freedom = 95 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036140"
+tags = ["wall", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036140_wind_armor"
+blocks = ["ie3_count_captain_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03036140"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036140"
+passive = "c03036140_wind_armor"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036140"
+passive = "signature_c03036140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind Armor[C]\\nPer «Captain» teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Coraza del viento[C]\\nPor cada compañero «Capitán» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Cuirasse du vent[C]\\nPar coéquipier «Capitaine» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Windpanzer[C]\\nPro «Kapitän»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Corazza del vento[C]\\nPer ogni compagno «Capitano» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Couraça do vento[C]\\nPor cada colega «Capitão» em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]風の鎧[C]\\nピッチ上の「キャプテン」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]风之铠甲[C]\\n场上每有1名「队长」的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]風之鎧甲[C]\\n場上每有1名「隊長」的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036140"
+hair = "#4C493C"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

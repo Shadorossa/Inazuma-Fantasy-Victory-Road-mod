@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01002660"  # Josh Nathaniel
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00270 = 1  # Utter Gutsiness Bat
+whd00210 = 34  # Blade Attack
+whd00410 = 34  # Flame Dance
+
+[[edit.cards]]
+id = "c01002660"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 247, technique = 270, pressure = 207, physical = 189, intelligence = 255, agility = 192, freedom = 15 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002660"
+tags = ["veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002660_fellowship"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01002660"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002660"
+passive = "c01002660_fellowship"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002660"
+passive = "signature_c01002660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fellowship[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Compañerismo[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Camaraderie[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kameradschaft[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cameratismo[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Companheirismo[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para todo o time"
+description.ja = "[CPASSIVE01]仲間意識[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]同袍情谊[C]\\n全队士气消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]同袍情誼[C]\\n全隊士氣消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002660"
+hair = "#404F48"
+face = "#FFB75E"
+iris = "#D98E4A"
+skin = "#FFB75E"

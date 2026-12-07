@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shawn_broker"  # Shawn Broker
+
+[edit.moves]
+whk00150 = 15  # Rocket Kobushi
+whk00110 = 16  # Toughness Block
+whk00210 = 30  # Blazing Knuckle
+whk00350 = 66  # Double Rocket
+
+[[edit.cards]]
+id = "c01004620"  # GK/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 115, control = 213, technique = 198, pressure = 184, physical = 278, intelligence = 190, agility = 239, freedom = 91 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004620"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Shawn Broker: Sealed Lockdown
+[[edit.embed.add]]
+id = "c01004620_sealed_lockdown"
+blocks = ["ie1_score_leading", "ie1_techniquepower_team_catch_block_2", "ie1_card_c01004620"]
+icon = "VictoryRoadDeluxe.passive_catch_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004620"
+passive = "c01004620_sealed_lockdown"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004620"
+passive = "signature_c01004620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sealed Lockdown[C]\\nWhen winning:\\n[CPASSIVE01]catch[C] and [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Cierre cerrado[C]\\nSi va ganando:\\npoder de [CPASSIVE01]parada[C] y [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Verrouillage verrouillé[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]arrêt[C] et [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Verriegelte Abriegelung[C]\\nBei Führung:\\n[CPASSIVE01]Fang[C] und [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Chiusura chiusa[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]parata[C] e [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fecho fechado[C]\\nSe estiver ganhando:\\npoder de [CPASSIVE01]defesa[C] e [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]閉ざされた封鎖[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]封闭封锁[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]封閉封鎖[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004620"
+hair = "#615269"
+face = "#E9AF6F"
+iris = "#000000"
+skin = "#E9AF6F"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "paul_rush"  # Paul Rush
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+who00030 = 5  # Whirlwind Twister
+who00370 = 38  # Lightning Bolt
+who00360 = 71  # Triple Dash
+
+[[edit.cards]]
+id = "c01010830"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 238, technique = 243, pressure = 212, physical = 194, intelligence = 238, agility = 203, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010830"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Paul Rush: Silent Gaze
+[[edit.embed.add]]
+id = "c01010830_silent_gaze"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_recasttime_self_minus3", "ie1_card_c01010830"]
+icon = "VictoryRoadDeluxe.passive_recast_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010830"
+passive = "c01010830_silent_gaze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010830"
+passive = "signature_c01010830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Silent Gaze[C]\\nOn winning a duel: recast time [CPASSIVE01]-3%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Mirada callada[C]\\nAl ganar un duelo: tiempo de recarga [CPASSIVE01]-3 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Regard silencieux[C]\\nEn gagnant un duel : temps de recharge [CPASSIVE01]-3 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Stiller Blick[C]\\nBei gewonnenem Duell: Abklingzeit [CPASSIVE01]-3 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Sguardo silenzioso[C]\\nQuando vince un duello: tempo di ricarica [CPASSIVE01]-3%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Olhar calado[C]\\nAo ganhar um duelo: tempo de recarga [CPASSIVE01]-3%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]静かなる眼差し[C]\\nデュエル勝利時：リキャスト時間[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]静默目光[C]\\n赢得对决时：冷却时间[CPASSIVE01]-3%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]靜默目光[C]\\n贏得對決時：冷卻時間[CPASSIVE01]-3%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010830"
+hair = "#573E5A"
+face = "#EDAE67"
+iris = "#000000"
+skin = "#EDAE67"

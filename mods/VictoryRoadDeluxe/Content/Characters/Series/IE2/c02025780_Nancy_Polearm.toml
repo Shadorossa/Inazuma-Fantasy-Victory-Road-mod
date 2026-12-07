@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nancy_polearm"  # Nancy Polearm
+
+[edit.moves]
+who00380 = 20  # Aikido
+who00250 = 27  # Deceptor Dribble
+whd00310 = 39  # Dual Storm
+whd00180 = 51  # Harvest
+
+[[edit.cards]]
+id = "c02025780"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 193, technique = 194, pressure = 230, physical = 263, intelligence = 273, agility = 207, freedom = 42 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025780"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nancy Polearm: Savings at the Whistle
+[[edit.embed.add]]
+id = "c02025780_savings_at_the_whistle"
+blocks = ["ie2_tensioncost_team_minus3", "ie2_card_c02025780"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025780"
+passive = "c02025780_savings_at_the_whistle"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025780"
+passive = "signature_c02025780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Savings at the Whistle[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro al silbato[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économies au coup de sifflet[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sparen beim Anpfiff[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio al fischio[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança ao apito[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]笛の合図の節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]哨响时的节省[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]哨響時的節省[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025780"
+hair = "#464C6B"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

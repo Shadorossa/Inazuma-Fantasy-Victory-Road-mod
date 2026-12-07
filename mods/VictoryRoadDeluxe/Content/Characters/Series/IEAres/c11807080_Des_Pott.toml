@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "des_pott"  # Des Pott
+
+[edit.moves]
+whs00180 = 20  # Patriot Shot
+whd01050 = 30  # La Flamme
+who00130 = 30  # Attack Scan
+whd00200 = 38  # Mega Quake
+
+[[edit.cards]]
+id = "c11807080"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 254, technique = 234, pressure = 186, physical = 181, intelligence = 220, agility = 192, freedom = 141 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11807080"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Des Pott: Twisted Flame
+[[edit.embed.add]]
+id = "c11807080_twisted_flame"
+blocks = ["gx_ares_when_foul_suffered_by_team", "gx_ares_stack_max1_20s", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c11807080"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11807080"
+passive = "c11807080_twisted_flame"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "gx_ares_when_foul_suffered_by_team"
+on = "match:foul_suffered"
+by = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11807080"
+passive = "signature_c11807080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11807080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Twisted Flame[C]\\nWhen anyone on his team is fouled:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] for 20 s"
+description.es = "[CPASSIVE01]Flama retorcida[C]\\nCuando alguien de su equipo recibe falta:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] durante 20 s"
+description.fr = "[CPASSIVE01]Flamme tordue[C]\\nQuand quelqu'un de son équipe subit une faute :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] pendant 20 s"
+description.de = "[CPASSIVE01]Verdrehte Flamme[C]\\nWenn jemand aus seinem Team gefoult wird:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] für 20 s"
+description.it = "[CPASSIVE01]Fiamma contorta[C]\\nQuando qualcuno della sua squadra subisce fallo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] per 20 s"
+description.pt = "[CPASSIVE01]Chama retorcida[C]\\nQuando alguém do seu time sofre falta:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] durante 20 s"
+description.ja = "[CPASSIVE01]ねじれた炎[C]\\n自チームの選手がファウルを受けた時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（20秒間）"
+description.zh_hans = "[CPASSIVE01]扭曲之焰[C]\\n己方球员被犯规时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（持续20秒）"
+description.zh_hant = "[CPASSIVE01]扭曲之焰[C]\\n己方球員被犯規時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（持續20秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807080"
+hair = "#7C8946"
+face = "#B68159"
+iris = "#000000"
+skin = "#B68159"

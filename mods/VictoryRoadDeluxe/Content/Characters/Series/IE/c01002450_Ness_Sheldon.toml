@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ness_sheldon"  # Ness Sheldon
+
+[edit.moves]
+whd00100 = 1  # Sumo Stomp
+who00510 = 1  # Bewilder Blast
+whs01600 = 1  # Dinosaur Roar
+whd00210 = 70  # Blade Attack
+
+[[edit.cards]]
+id = "c01002450"  # DF/GK · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 84, control = 217, technique = 236, pressure = 263, physical = 296, intelligence = 335, agility = 236, freedom = 7 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002450"
+tags = ["veteran", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002450_lumberjack_s_axe"
+blocks = ["ie1_count_sallys_team_max3", "ie1_techniquepower_self_block_5", "ie1_card_c01002450"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002450"
+passive = "c01002450_lumberjack_s_axe"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002450"
+passive = "signature_c01002450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lumberjack's Axe[C]\\nPer teammate from [CPASSIVE01]Street Sally's[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Hacha del leñador[C]\\nPor cada aliado de [CPASSIVE01]Sallys[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Hache du bûcheron[C]\\nPar allié de [CPASSIVE01]Street Sally's[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Axt des Holzfällers[C]\\nPro Mitspieler von [CPASSIVE01]Street Sally's[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Ascia del boscaiolo[C]\\nPer ogni alleato di [CPASSIVE01]Street Sally's[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Machado do lenhador[C]\\nPor cada aliado de [CPASSIVE01]Ichibangai Sally[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]きこりの斧[C]\\nピッチ上の[CPASSIVE01]一番街サリーズ[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]樵夫之斧[C]\\n场上每有1名[CPASSIVE01]一号街沙理队[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]樵夫之斧[C]\\n場上每有1名[CPASSIVE01]一號街沙理隊[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002450"
+hair = "#544C59"
+face = "#D6964F"
+iris = "#000000"
+skin = "#D6964F"

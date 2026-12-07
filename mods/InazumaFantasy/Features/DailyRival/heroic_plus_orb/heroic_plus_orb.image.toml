@@ -1,0 +1,30 @@
+type = "VRFW.Image"
+# The Daily Legendary Rival's clear orb (its VRFW.Difficulties Orb in Content/Teams/free_match_sections.toml): the
+# HEROIC BATTLE+ orb of the Chronicle board (vsroute01_06c clear_icon06), under its name in the list's clear-icon atlas
+# and in the class card atlas (Features/DailyRival/sprites.toml).
+schema = 1
+
+[[VRFW.ImageRecipe]]
+id = "inazuma_fantasy_heroic_plus_orb"
+game = "#/menu/30_vsroute/vsroute01/vsroute01_06c/vsroute01_06c.g4tx"
+sprite = "clear_icon06"
+
+# the orb in the list's clear-icon atlas vsroute01_06b
+[[VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/inazuma_fantasy_own/inazuma_fantasy_vsroute01_06b.g4tx"
+id = "inazuma_fantasy_vsroute01_06b"
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "inazuma_fantasy_heroic_plus_orb"
+recipe = "inazuma_fantasy_heroic_plus_orb"
+
+# the orb in the class card atlas vsroute01_21
+[[VRFW.ImageTexture]]
+atlas = "#/menu/30_vsroute/inazuma_fantasy_own/inazuma_fantasy_vsroute01_21.g4tx"
+id = "inazuma_fantasy_vsroute01_21"
+size = [32, 32]
+
+[[VRFW.ImageTexture.sprites]]
+id = "inazuma_fantasy_heroic_plus_orb"
+recipe = "inazuma_fantasy_heroic_plus_orb"

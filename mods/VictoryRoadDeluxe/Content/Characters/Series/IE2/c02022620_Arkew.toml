@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "arkew"  # Arkew
+
+[edit.moves]
+whd00520 = 1  # Frozen Steal
+whs00440 = 43  # Eternal Blizzard
+whd00140 = 62  # Defence Scan
+whs00930 = 62  # Northern Impact
+
+[[edit.cards]]
+id = "c02022620"  # DF/GK · wind
+rank = 3
+growth = "normal"
+stats = { kick = 213, control = 189, technique = 205, pressure = 248, physical = 240, intelligence = 290, agility = 200, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02022620"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Arkew: Polar Reading
+[[edit.embed.add]]
+id = "c02022620_polar_reading"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02022620"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02022620"
+passive = "c02022620_polar_reading"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02022620"
+passive = "signature_c02022620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02022620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Polar Reading[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Lectura polar[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Lecture polaire[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Polare Lektüre[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Lettura polare[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Leitura polar[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]極地の読み[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]极地解读[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]極地解讀[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022620"
+hair = "#4C5250"
+face = "#F8C89A"
+iris = "#000000"
+skin = "#F8C89A"

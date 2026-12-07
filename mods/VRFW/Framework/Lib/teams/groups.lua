@@ -32,7 +32,7 @@ end
 local POOLS = nil        -- "<mod>.<name>" -> pool
 local ANY_VERSION = nil  -- the mods whose [[VRFW.SynergyRules]] any_version = true (nil: none)
 
-local POOL_KEYS = { id = true, teams = true, series = true, role = true, gender = true, charas = true, exclude = true, exclude_cards = true, hint = true, show_candidates = true, captains_of = true, captains_of_teams = true, all_captains = true, captain_overrides = true, crest_eras = true, crests = true, rosters = true, same_person = true, extends = true }
+local POOL_KEYS = { id = true, teams = true, series = true, role = true, gender = true, charas = true, exclude = true, exclude_cards = true, hint = true, show_candidates = true, captains_of = true, captains_of_teams = true, all_captains = true, captain_overrides = true, crest_eras = true, crests = true, rosters = true, tags = true, same_person = true, extends = true }
 -- the keys of a pool that extends another one
 local EXTEND_KEYS = { extends = true, charas = true, same_person = true }
 -- the keys of a [[VRFW.SynergyRules]] record (equip is the synergy categories' rule, read by VRFW.synergy_categories)
@@ -164,6 +164,12 @@ local function read_pool(mod, file, p, i)
     if type(k) ~= "string" then return nil, where .. " " .. p.id .. ": rosters = [ \"<game team key>\" ]" end
     x.roster_keys[#x.roster_keys + 1] = k
   end
+  -- tags = [archetype tag names] ([[VRFW.Tag]] of the passive files): the characters tagged with any of them join the pool
+  x.tag_list = {}
+  for _, t in ipairs(list_of(p.tags)) do
+    if type(t) ~= "string" or not t:match("^[a-z0-9_]+$") then return nil, where .. " " .. p.id .. ": tags = [ \"<tag name>\" ]" end
+    x.tag_list[#x.tag_list + 1] = t
+  end
   x.captain_override = {}
   for _, o in ipairs(list_of(p.captain_overrides)) do
     local c = type(o) == "table" and chara_of(o.captain) or nil
@@ -180,8 +186,8 @@ local function read_pool(mod, file, p, i)
     x.captain_teams[#x.captain_teams + 1] = id
   end
   if not (x.any_team or x.any_series or x.role or x.gender or x.any_chara or #x.captain_teams > 0 or x.has_captain_keys
-      or x.all_captains or #x.roster_keys > 0) then
-    return nil, where .. " " .. p.id .. ": no criterion (teams, series, role, gender, charas, captains_of, captains_of_teams, all_captains, rosters): it would take everyone"
+      or x.all_captains or #x.roster_keys > 0 or #x.tag_list > 0) then
+    return nil, where .. " " .. p.id .. ": no criterion (teams, series, role, gender, charas, captains_of, captains_of_teams, all_captains, rosters, tags): it would take everyone"
   end
   return x
 end
@@ -262,6 +268,32 @@ local function roster_members(keys)
   return out
 end
 
+-- the characters tagged with any of the tag names `names` (the passive files' [[VRFW.CharacterTags]]), as a set
+local function tagged(names, key)
+  local out = {}
+  if #names == 0 then return out end
+  local want = {}
+  for _, t in ipairs(names) do want[t] = true end
+  local ok, d = pcall(VRFW.passives.tag_data, warn)
+  if not ok or type(d) ~= "table" then
+    warn(string.format("pool %s: the character tags are unreadable (%s): no tagged members", tostring(key), tostring(d)))
+    return out
+  end
+  local known = type(d.tags) == "table" and d.tags or {}
+  for _, t in ipairs(names) do
+    if known[t] == nil then warn(string.format("pool %s: no declared tag %s", tostring(key), t)) end
+  end
+  for _, e in ipairs(type(d.character_tags) == "table" and d.character_tags or {}) do
+    local hit = false
+    for _, t in ipairs(type(e.tags) == "table" and e.tags or {}) do
+      if want[t] then hit = true end
+    end
+    local id = hit and chara_of(e.character) or nil
+    if id then out[u32(id)] = true end
+  end
+  return out
+end
+
 -- any_version: the characters of `set` and every version of them, as a list
 local function with_versions(set)
   local out, seen = {}, {}
@@ -282,10 +314,11 @@ local function pool_members(p)
   local include = {}
   local captains = (#p.captain_teams > 0 or p.has_captain_keys or p.all_captains) and captains_of(p.captain_teams, p.captain_keys, p.captain_override, p.all_captains) or {}
   local roster = roster_members(p.roster_keys)
-  if p.any_chara or #captains > 0 or #roster > 0 then
+  if p.any_chara or #captains > 0 or #roster > 0 or #p.tag_list > 0 then
     local ids = with_versions(p.charas)
     for _, b in ipairs(captains) do ids[#ids + 1] = b end
     for _, b in ipairs(roster) do ids[#ids + 1] = b end
+    for _, b in ipairs(with_versions(tagged(p.tag_list, p.key))) do ids[#ids + 1] = b end
     include[#include + 1] = { characters = ids }
   end
   if p.any_team or p.any_series or p.role or p.gender then
@@ -459,6 +492,15 @@ end
 --- Internal: Fills the captain and roster tables from a cache when they are not loaded yet.
 function M.seed_teams(captains, rosters)
   if TEAM_CAPTAINS == nil and captains then TEAM_CAPTAINS, TEAM_ROSTERS = captains, rosters or {} end
+end
+
+-- the synergy table as the game reads it (the game's rows and every mod's)
+local SYNERGY_FLAG_FILE = "data/common/gamedata/skill/synergy_flag_config"
+
+--- Internal: The entries of lists `lists` of the served synergy table (synergy_flag_config: the game's rows and the
+--- mods'), in row order, each { name = list, [1] = first value, ... } (VRFW.table.entries).
+function M.synergy_flag_entries(lists)
+  return VRFW.table.entries(Rows.file_name(SYNERGY_FLAG_FILE), lists)
 end
 
 local GROUPS_OF = {}

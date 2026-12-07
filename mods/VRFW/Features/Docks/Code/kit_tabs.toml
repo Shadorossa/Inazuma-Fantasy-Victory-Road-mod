@@ -1,0 +1,23 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Kit picker tabs of the mods (logic Scripts/kit_tabs.lua, declarations of type VRFW.Menu.KitTab resolved by the item
+# build into VRFW.Menu.KitTabItems, docs/framework/kit-tabs.md). The list filter rides the hook VRFW.EquipPickerListBuilt
+# of Features/emblem_tabs.toml.
+
+# -> array of { key, mod, icon, icon_off, emblems } of the declared tabs, in bar order (icons as sprite ids; `emblems`
+# is the tab's kit count, the field VRFW.equip_grid reads for every mod tab)
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_TABS"
+handler = "KitTabs.List"
+
+# (key): the tab whose kits the picker's list keeps from its next rebuild on, "" for no tab -> the tab's kit count
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_TAB_SELECT"
+handler = "KitTabs.Select"
+
+# (on) -> the handle of the lead tile while on, 0 when off: from the picker's next rebuild on its list starts with one
+# lead tile, a tile of the screen's own (BasicQOL's kit combination) whose handle names no inventory item
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_LEAD_TILE"
+handler = "KitTabs.LeadTile"

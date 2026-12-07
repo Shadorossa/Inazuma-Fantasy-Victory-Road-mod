@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "amaranto_rubino"  # Amaranto Rubino
+
+[edit.moves]
+whs00540 = 1  # Double Grenade
+who00350 = 15  # Foul Offence 2
+whs00150 = 33  # Rolling Kick
+whs00770 = 50  # Twin Boost F
+
+[[edit.cards]]
+id = "c03031150"  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 188, technique = 150, pressure = 238, physical = 163, intelligence = 197, agility = 224, freedom = 86 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031150"
+tags = ["beast", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031150_amaranth_ruby"
+blocks = ["ie3_stat_team_kick_8_team_k", "ie3_card_c03031150"]
+icon = "VictoryRoadDeluxe.passive_kick_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031150"
+passive = "c03031150_amaranth_ruby"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_kick_8_team_k"
+value = 8
+mode = "percent"
+stats = ["kick"]
+target = "team"
+trait = "ie3_trait_team_k"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031150"
+passive = "signature_c03031150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Amaranth Ruby[C]\\nKick [CPASSIVE01]+8%[C] for every teammate from [CPASSIVE01]Team K[C]"
+description.es = "[CPASSIVE01]Rubí amaranto[C]\\nTiro [CPASSIVE01]+8 %[C] para cada aliado de [CPASSIVE01]Equipo K[C]"
+description.fr = "[CPASSIVE01]Rubis amarante[C]\\nTir [CPASSIVE01]+8 %[C] pour chaque allié d'[CPASSIVE01]Equipo K[C]"
+description.de = "[CPASSIVE01]Amarant-Rubin[C]\\nSchuss [CPASSIVE01]+8 %[C] für jeden Mitspieler von [CPASSIVE01]Equipo K[C]"
+description.it = "[CPASSIVE01]Rubino amaranto[C]\\nTiro [CPASSIVE01]+8%[C] per ogni alleato di [CPASSIVE01]Equipo K[C]"
+description.pt = "[CPASSIVE01]Rubi amaranto[C]\\nRemate [CPASSIVE01]+8%[C] para cada aliado de [CPASSIVE01]Equipo K[C]"
+description.ja = "[CPASSIVE01]アマランスのルビー[C]\\n[CPASSIVE01]チームＫ[C]の味方全員のキック[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]苋紫红宝石[C]\\n所有[CPASSIVE01]K小队[C]的队友的踢力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]莧紫紅寶石[C]\\n所有[CPASSIVE01]K小隊[C]的隊友的踢力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031150"
+hair = "#A02C2C"
+face = "#F1B67B"
+iris = "#575F66"
+skin = "#F1B67A"

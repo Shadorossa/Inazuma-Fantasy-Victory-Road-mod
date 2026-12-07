@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01000930"  # Patrick Stiller
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whs00110 = 27  # Meteor Attack
+whd00050 = 35  # Quick Draw
+whs00760 = 42  # Spectacle Crash
+
+[[edit.cards]]
+id = "c01000930"  # MF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 228, technique = 204, pressure = 205, physical = 134, intelligence = 203, agility = 167, freedom = 64 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000930"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000930_neural_link"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01000930"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000930"
+passive = "c01000930_neural_link"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000930"
+passive = "signature_c01000930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Neural Link[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Conexión neuronal[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Lien neuronal[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Neuronale Verbindung[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Connessione neurale[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Conexão neural[C]\\nSe estiver perdendo:\\ntécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]神経リンク[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]神经链接[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]神經連結[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000930"
+hair = "#5F5C31"
+face = "#FFB55A"
+iris = ""
+skin = "#FFB55A"

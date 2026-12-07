@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Megalodon: in-flight shot aura (the cut-in's water head round the ball, shark-snout shaped, and the spray off it);
+# its object ev6113mg00 is built from the recipe ShotFxes/megalodon.toml and served by the game files beside it. The
+# head is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "megalodon"
+base = "ega0075b"
+object = "ev6113mg00"
+
+[[VRFW.EffectShotAura]]
+id = "megalodon"
+when = { techniques = ["whs01130"] }
+aura = "megalodon"
+ball_offset = [0.0, -0.14, 0.0]

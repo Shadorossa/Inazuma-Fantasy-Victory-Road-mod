@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "amy_spires"  # Amy Spires
+
+[edit.moves]
+who00090 = 1  # Rodeo Clown
+whs00920 = 1  # Steeple Shot
+whd00470 = 36  # Sleeping Dust
+who00450 = 54  # Big Fan
+
+[[edit.cards]]
+id = "c02024530"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 201, technique = 201, pressure = 215, physical = 251, intelligence = 262, agility = 189, freedom = 13 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024530"
+tags = ["wall", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Amy Spires: Osaka Tower
+[[edit.embed.add]]
+id = "c02024530_osaka_tower"
+blocks = ["ie2_count_wall_team_max3", "ie2_techniquepower_self_block_4", "ie2_card_c02024530"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024530"
+passive = "c02024530_osaka_tower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_wall_team_max3"
+trait = "ie2_trait_wall"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024530"
+passive = "signature_c02024530"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024530"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Osaka Tower[C]\\nPer «Wall» teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+4%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Torre de Osaka[C]\\nPor cada compañero «Muro» en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Tour d'Osaka[C]\\nPar coéquipier «Mur» sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Osaka-Turm[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Torre di Osaka[C]\\nPer ogni compagno «Muro» in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Torre de Osaka[C]\\nPor cada colega «Muralha» em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]大阪タワー[C]\\nピッチ上の「壁」の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]大阪塔[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]大阪塔[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024530"
+hair = "#D6B764"
+face = "#FFE1B1"
+iris = "#429500"
+skin = "#FFE1B1"

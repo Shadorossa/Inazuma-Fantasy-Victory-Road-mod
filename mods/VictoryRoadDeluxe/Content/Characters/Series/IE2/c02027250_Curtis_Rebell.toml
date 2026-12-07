@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "curtis_rebell"  # Curtis Rebell
+
+[edit.moves]
+whs00040 = 18  # Wrath Shot
+whs00520 = 33  # Acrobat Bomber
+whs00580 = 42  # Dragon Cannon
+whd00450 = 52  # Mega Wall
+
+[[edit.cards]]
+id = "c02027250"  # FW/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 215, control = 269, technique = 266, pressure = 198, physical = 178, intelligence = 232, agility = 182, freedom = 64 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027250"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027250_red_hot_gunpowder"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_shoot_4", "ie2_card_c02027250"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027250"
+passive = "c02027250_red_hot_gunpowder"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027250"
+passive = "signature_c02027250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Red-Hot Gunpowder[C]\\nIn the last third of each half: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]"
+description.es = "[CPASSIVE01]Pólvora candente[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]"
+description.fr = "[CPASSIVE01]Poudre brûlante[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]"
+description.de = "[CPASSIVE01]Glühendes Schießpulver[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]"
+description.it = "[CPASSIVE01]Polvere da sparo rovente[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]"
+description.pt = "[CPASSIVE01]Pólvora escaldante[C]\\nNo último terço de cada tempo: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C]"
+description.ja = "[CPASSIVE01]灼熱の火薬[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]炽热火药[C]\\n每个半场的最后三分之一：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]熾熱火藥[C]\\n每個半場的最後三分之一：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027250"
+hair = "#665949"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

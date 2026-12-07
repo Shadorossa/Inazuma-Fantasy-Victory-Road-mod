@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "keenan_guru"  # Keenan Guru
+
+[edit.moves]
+whd00340 = 19  # Volcano Cut
+whd00690 = 20  # Zigzag Flame
+whs00170 = 24  # Dynamite Shot
+whd00290 = 40  # Photon Crash
+
+[[edit.cards]]
+id = "c03038150"  # DF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 174, control = 220, technique = 192, pressure = 201, physical = 217, intelligence = 221, agility = 180, freedom = 181 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038150"
+tags = ["wall", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038150_bastion_of_fire"
+blocks = ["ie3_holder_captain_team", "ie3_techniquepower_self_block_10", "ie3_card_c03038150"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038150"
+passive = "c03038150_bastion_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038150"
+passive = "signature_c03038150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bastion of Fire[C]\\nWhile a «Captain» teammate has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Bastión del fuego[C]\\nCuando un compañero «Capitán» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Bastion du feu[C]\\nQuand un coéquipier «Capitaine» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Bastei des Feuers[C]\\nWenn ein «Kapitän»-Mitspieler den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Bastione del fuoco[C]\\nQuando un compagno «Capitano» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Bastião do fogo[C]\\nQuando um colega «Capitão» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]炎の砦[C]\\n「キャプテン」の味方がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之堡垒[C]\\n「队长」的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之堡壘[C]\\n「隊長」的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038150"
+hair = "#AF6149"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFDEAD"

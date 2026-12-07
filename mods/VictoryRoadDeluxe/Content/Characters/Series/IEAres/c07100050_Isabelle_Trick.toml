@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "isabelle_trick"  # Isabelle Trick
+birthday = { month = 7, day = 16 }
+celebrations = ["VictoryRoadDeluxe.cross_ulvida"]
+celebration_auto = "VictoryRoadDeluxe.cross_ulvida"
+
+[edit.moves]
+whs00500 = 13  # Astro Break
+who00420 = 20  # Meteor Shower
+whs00820 = 30  # Space Penguin
+whs00810 = 38  # Supernova
+
+[[edit.cards]]
+id = "c07100050"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 286, control = 223, technique = 261, pressure = 203, physical = 149, intelligence = 212, agility = 171, freedom = 160 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07100050"
+tags = ["trickster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07100050_super_elastic"
+blocks = ["gx_ares_when_technique_result_won_by_self", "gx_ares_move_kind_dribble", "gx_ares_outcome_succeeds", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c07100050"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07100050"
+passive = "c07100050_super_elastic"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07100050"
+passive = "signature_c07100050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07100050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Super Elastic[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Súper elástico[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Super élastique[C]\\nEn gagnant avec une technique spéciale de [CPASSIVE01]dribble[C] :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Superelastisch[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Super elastico[C]\\nQuando vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Superelástico[C]\\nAo ganhar com uma técnica especial de [CPASSIVE01]drible[C]:\\ntensão do seu time [CPASSIVE01]+1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]スーパーエラスティック[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]超级弹性[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]超級彈性[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100050"
+hair = "#4284B4"
+face = "#FDC7A1"
+iris = "#BF7D66"
+skin = "#FCC79F"

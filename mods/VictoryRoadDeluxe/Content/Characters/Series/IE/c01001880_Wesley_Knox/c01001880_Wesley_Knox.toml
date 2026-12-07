@@ -1,0 +1,100 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001880"  # Wesley Knox
+birthday = { month = 7, day = 14 }
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+whd00130 = 1  # Spinning Cut
+whd00440 = 45  # Perimeter Zone
+whd00380 = 55  # Sigma Zone
+
+[[edit.cards]]
+id = "c01001880"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 236, technique = 262, pressure = 165, physical = 177, intelligence = 197, agility = 184, freedom = 156 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001880"
+tags = ["divine", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Wesley Knox: Athena's Strategy
+[[edit.embed.add]]
+id = "c01001880_athena_s_strategy"
+blocks = ["ie1_stat_team_technique_2", "ie1_card_c01001880"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001880"
+passive = "c01001880_athena_s_strategy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001880"
+passive = "signature_c01001880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Athena's Strategy[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Estrategia de Atenea[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Stratégie d'Athéna[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Strategie der Athene[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Strategia di Atena[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Estratégia de Atena[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]アテナの戦略[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]雅典娜的战略[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]雅典娜的戰略[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001880"
+hair = "#D2CB9D"
+face = "#F7C29E"
+iris = "#827485"
+skin = "#F6C39F"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

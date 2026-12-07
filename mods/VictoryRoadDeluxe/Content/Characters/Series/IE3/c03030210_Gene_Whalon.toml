@@ -1,0 +1,94 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "gene_whalon"  # Gene Whalon
+VRFW.MoveGrades = [
+  { Move = 0x422A60B1, Grade = 1 },                         # Barrier Reef
+]
+
+[edit.moves]
+whk00590 = 1  # Barrier Reef
+whk00740 = 38  # Anchors Aweigh
+whk00200 = 40  # Tsunami Wall
+who00490 = 51  # Kangaroo Kick
+
+[[edit.cards]]
+id = "c03030210"  # GK/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 209, control = 171, technique = 150, pressure = 258, physical = 225, intelligence = 211, agility = 297, freedom = 53 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030210"
+tags = ["wall", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Gene Whalon: Breakwater
+[[edit.embed.add]]
+id = "c03030210_breakwater"
+blocks = ["ie3_count_big_waves_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03030210"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030210"
+passive = "c03030210_breakwater"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_big_waves_team_max3"
+trait = "ie3_trait_big_waves"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030210"
+passive = "signature_c03030210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breakwater[C]\\nPer teammate from [CPASSIVE01]Big Waves[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Rompeolas[C]\\nPor cada aliado de [CPASSIVE01]Big Waves[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Brise-lames[C]\\nPar allié de [CPASSIVE01]Big Waves[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Wellenbrecher[C]\\nPro Mitspieler von [CPASSIVE01]Big Waves[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Frangiflutti[C]\\nPer ogni alleato di [CPASSIVE01]Big Waves[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Quebra-mar[C]\\nPor cada aliado de [CPASSIVE01]Grandes Ondas[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]防波堤[C]\\nピッチ上の[CPASSIVE01]ビッグウェイブス[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]防波堤[C]\\n场上每有1名[CPASSIVE01]蔚蓝巨浪[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]防波堤[C]\\n場上每有1名[CPASSIVE01]蔚藍巨浪[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030210"
+hair = "#CDB5B7"
+face = "#B47641"
+iris = "#38928B"
+skin = "#B47641"

@@ -191,4 +191,13 @@ function GT.shown_card_names(cards, lang)
   return names_of_cards(cards, text_of_card, GT.shown_chara_names(ids, lang))
 end
 
+--- VRFW.names.shown_card_name(card): the name the game shows now for card `card` in the game's language, "" when unknown. Call: in a handler.
+function GT.shown_card_name(card)
+  local ok, lang = pcall(VRFW.files.game_language)
+  if not ok or type(lang) ~= "string" or lang == "" then return "" end
+  local okn, names = pcall(GT.shown_card_names, { card }, lang)
+  local s = okn and type(names) == "table" and names[card] or nil
+  return type(s) == "string" and s or ""
+end
+
 return GT

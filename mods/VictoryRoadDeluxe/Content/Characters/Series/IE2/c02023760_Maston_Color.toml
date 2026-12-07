@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "maston_color"  # Maston Color
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00240 = 1  # Magic
+whd00360 = 31  # Super Sumo Stomp
+who00390 = 40  # Mole Shuffle
+
+[[edit.cards]]
+id = "c02023760"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 306, control = 221, technique = 215, pressure = 236, physical = 200, intelligence = 239, agility = 198, freedom = 27 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023760"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02023760_team_colours"
+blocks = ["ie2_tensioncost_team_minus3", "ie2_card_c02023760"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023760"
+passive = "c02023760_team_colours"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023760"
+passive = "signature_c02023760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Team Colours[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Colores del equipo[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Couleurs de l'équipe[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Teamfarben[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Colori della squadra[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cores do time[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]チームカラー[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]球队本色[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]球隊本色[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023760"
+hair = "#624E6B"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFE1B1"

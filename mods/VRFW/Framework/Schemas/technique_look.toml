@@ -13,7 +13,7 @@ doc = "The card look of the special moves of one move kind (plate, type icon, po
 doc_es = "El aspecto de las supertécnicas de un tipo (placa, icono de tipo, poder y tensión) y si suben de nivel."
 
 [add.entry.TechniqueLook]
-doc = "the look of every move of kind `kind`: the move plates (move lists, skill board rows and panel) and the move detail card (team menu, Special Moves shop, skill board) draw it after the game's own fill (Techniques/Skills/Scripts/technique_look.lua, CMND_VRFW_TECHNIQUE_LOOK)"
+doc = "the look of every move of kind `kind`: the move plates (move lists, skill board rows and panel) and the move detail card (team menu, Special Moves shop, skill board) draw it after the game's own fill (Features/Skills/Scripts/technique_look.lua, CMND_VRFW_TECHNIQUE_LOOK)"
 kind = { type = "string", required = true, doc = "a move kind word of [move_kinds] (passive block schema: shoot, long_shoot, chain_shoot, dribble, block, shoot_block, catch, punch, passive); a move takes the look of its most precise kind that has one, the later mod in load order winning per kind" }
 card_plate = { type = "string", default = "", doc = "a sprite of #/menu/102_team/team02/team02_02/<LG>/team02_02.g4tx drawn as the band of the move detail card (empty = the game's band)" }
 row_plate = { type = "string", default = "", doc = "a sprite of #/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx drawn as the plate of a move row (empty = the game's plate)" }

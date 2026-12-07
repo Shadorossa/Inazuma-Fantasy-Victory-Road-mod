@@ -26,7 +26,7 @@ function OnInit()
     table.sort(plain)
     Log("art: plain fallback (vrfw_plain) for", #plain, "role(s):", table.concat(plain, " "))
   end
-  ready, open_guard, SET, MAP, mode = false, 20, nil, nil, "list"
+  ready, open_guard, SET, MAP, mode = false, VRFW.key_repeat.wait(20), nil, nil, "list"
   for layer in pairs(BUST.key) do
     VRFW.face_icon.forget(layer)   -- the busts are built again from scratch
   end
@@ -316,7 +316,7 @@ end
 function OnDecideFocus(a1, a2)
   KEYS.cb.ENTER = KEYS.frame
   KEYS.note_seen("ENTER")
-  if vrfw_co ~= nil or not ready or open_guard > 0 or Ptr.owns() then
+  if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return
   end
   StartCo(Decide)
@@ -327,10 +327,21 @@ function KEYS.shop()
   if true then                      -- the shelf is not offered from the contact map
     return
   end
-  if open_guard <= 0 and MAP ~= nil and (mode == "grid" or mode == "network" or mode == "zones") then
+  if open_guard:over() and MAP ~= nil and (mode == "grid" or mode == "network" or mode == "zones") then
     funcLuaCommand(C.SE, SE_DECIDE)
     OpenShop()
   end
+end
+
+-- The repeat beat of key `name` (VRFW.key_repeat: real time, the pace REPEAT_FIRST / REPEAT frames gave at 60 fps).
+function KEYS.beat(name)
+  local beat = KEYS.beats[name]
+  if beat == nil then
+    local R = VRFW.key_repeat
+    beat = R.new(R.frames_ms(KEYS.REPEAT_FIRST), R.frames_ms(KEYS.REPEAT))
+    KEYS.beats[name] = beat
+  end
+  return beat
 end
 
 -- Polls the pad (Step).
@@ -345,12 +356,12 @@ function KEYS.poll(free)
       KEYS.press[name], KEYS.owned[name] = nil, false
     end
     KEYS.held[name] = on
+    local beat = KEYS.beat(name):beat(on or nil, KEYS.DIR[name] ~= nil)
     local p = KEYS.press[name]
     local act = false
     if p ~= nil and not KEYS.owned[name] and KEYS.frame - p >= 2 then
       if (KEYS.cb[name] or -100) < p - 2 and free then
         KEYS.owned[name] = true
-        KEYS.next_rep[name] = KEYS.frame + KEYS.REPEAT_FIRST
         act = true
         if KEYS.logs < 5 then
           KEYS.logs = KEYS.logs + 1
@@ -359,8 +370,7 @@ function KEYS.poll(free)
       else
         KEYS.press[name] = nil
       end
-    elseif p ~= nil and KEYS.owned[name] and free and KEYS.DIR[name] ~= nil and KEYS.frame >= KEYS.next_rep[name] then
-      KEYS.next_rep[name] = KEYS.frame + KEYS.REPEAT
+    elseif p ~= nil and KEYS.owned[name] and free and beat ~= nil and beat > 0 then
       act = true
     end
     if act then
@@ -428,7 +438,7 @@ end
 
 function OnBack(a1)
   KEYS.back_cb = KEYS.frame
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return 1
   end
   funcLuaCommand(C.SE, SE_BACK)
@@ -486,8 +496,8 @@ function Step()
       end
     end
   end
-  if ready and open_guard > 0 then
-    open_guard = open_guard - 1
+  if ready then
+    open_guard:start()              -- the opening guard runs in real time (VRFW.key_repeat.wait)
   end
   if not ready and SET ~= nil then
     KEYS.wait = (KEYS.wait or 0) + 1
@@ -511,7 +521,7 @@ function Step()
       Model.place()
     end
     KEYS.frame = KEYS.frame + 1
-    local free = vrfw_co == nil and open_guard <= 0 and funcLuaCommand(C.MSG_BUSY) ~= true
+    local free = vrfw_co == nil and open_guard:over() and funcLuaCommand(C.MSG_BUSY) ~= true
     if KEYS.co_was and vrfw_co == nil and not KEYS.free_off then
       KEYS.free(true, true)     -- a question / message window may have switched the free cursor off
     end

@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Double Helix: in-flight shot aura (the cut-in's two green helix springs coiling round the ball's way and their
+# light); its object ev6233dh00 is built from the recipe ShotFxes/double_helix.toml and served by the game files beside
+# it. Centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "double_helix"
+base = "ega0075d"
+object = "ev6233dh00"
+
+[[VRFW.EffectShotAura]]
+id = "double_helix"
+when = { techniques = ["whs02330"] }
+aura = "double_helix"
+ball_offset = [0.0, -0.14, 0.0]

@@ -105,6 +105,24 @@ function M.members(squad, team)
   return out
 end
 
+--- Advanced: The address of team `kind` (0..2) of stored team set `set` (its physical index, as the match setup reads
+--- it: VRFW.ai.team_set) in `party` (the party block when nil); nil when unreadable.
+function M.stored_team(set, kind, party)
+  local L = M.layout()
+  party = party or M.party()
+  if L == nil or not Memory.is_pointer(party) or type(set) ~= "number" or type(kind) ~= "number" then
+    return nil
+  end
+  if set < 0 or set >= L.set_count or kind < 0 or (kind + 1) * L.team_size > L.set_size then
+    return nil
+  end
+  local data = Memory.read_pointer(party + L.sets)
+  if not Memory.is_pointer(data) then
+    return nil
+  end
+  return data + set * L.set_size + kind * L.team_size
+end
+
 --- Advanced: The party block from the built-in game root (the block every squad lives in); nil when unreadable.
 function M.party()
   local root, at = VRFW.game.global(GAME_ROOT), VRFW.game.field(ROOT_PARTY)

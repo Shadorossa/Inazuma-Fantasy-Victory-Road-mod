@@ -13,7 +13,7 @@ local OWNER = "VRFW"
 
 -- Text keys.
 local T = {
-  REQ_SIGN = 2161724870, REQ_GET = 2154068131,   -- vrfw_cm_req_sign "Sign %s" / vrfw_cm_req_get "Get %s"
+  REQ_SIGN = 2161724870, REQ_GET = 2154068131,   -- vrfw_cm_req_sign "Sign {1}" / vrfw_cm_req_get "Get {1}"
   SHOP_BTN = 3501672787, COUNT = 3593287085, LEVEL_PRICE = 3823326167, REQ_PLAYER = 14895046, REQ_ITEM = 12384550,
   NO_REQ = 1749383623, STATE_READY = 435451300, STATE_MISSING = 2934530415, STATE_DONE = 525534213,
   STATE_LOCKED = 2100392169, GATE = 4291389286, GATE_DONE = 4040265050, OPEN_TILE = 919875809, START = 3431801920,
@@ -205,7 +205,9 @@ local PIN = {PLATE = 92, FACE = 72, COLS = 4, X0 = 245, DX = 250, Y0 = 250, DY =
 local NET = {S0 = 1.9, S = 1.9, T = 1.9, PLATE0 = 44, SMALL0 = 26, LINE0 = 8,
              PLATE = 44, SMALL = 26, LINE = 8, FIT = 1, MAX = 3.0, cx = 0, cy = 0, drag = nil,
              WHEEL = 1.25, ZOOM_RATE = 2.2, EASE = 0.12, DT = 1 / 60, PAN = 18, DEAD = 0.2, CAP = 150,
-             FACE_IN = 1 - 2 * 5 / 96, START = 1.4, HOLD = 8}
+             FACE_IN = 1 - 2 * 5 / 96, START = 1.4, HOLD = 8,
+             DT_MAX = 0.1,      -- the longest frame time (s) zoom, ease and pan take: a long frame does not jump
+             last_ms = nil}     -- the clock (ms) of the last moving frame (nil while the view stands still)
 NET.FACE0, NET.FACE = NET.PLATE0 * NET.FACE_IN, NET.PLATE0 * NET.FACE_IN
 local VIEW = {X0 = 40, X1 = 1240, Y0 = 110, Y1 = 1010, CX = 640, CY = 560, MARGIN = 70}
 -- COUNT_PAD / COUNT_CH (the count right-aligned)
@@ -229,7 +231,7 @@ local acquired, opened = {}, {}   -- network state
 local VIEW_ALL = {on = false, real = {}}
 local pos = {}          -- item -> {x, y, hw, hh} on screen (hit areas; the cursor's place)
 local tex_changed = false
-local ready, open_guard, vrfw_co = false, 20, nil
+local ready, open_guard, vrfw_co = false, VRFW.key_repeat.wait(20), nil   -- open_guard: 20 frames at 60 fps
 
 local Log                       -- set in OnInit
 

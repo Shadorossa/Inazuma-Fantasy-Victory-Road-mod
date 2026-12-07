@@ -85,7 +85,7 @@ local cards = {}
 local sel, first = 1, 1 -- the selection (count + 1 = the skip), the first card in view
 local zones = {}        -- id -> {x, y, hw, hh}: the hit areas of the last drawing
 local used = {plate = 0, text = 0, face = 0, plate_was = 0, text_was = 0, face_was = 0}
-local ready, open_guard, vrfw_co, closing = false, 20, nil, nil
+local ready, open_guard, vrfw_co, closing = false, VRFW.key_repeat.wait(20), nil, nil   -- open_guard: 20 frames at 60 fps
 
 local Log                       -- set in OnInit
 
@@ -228,20 +228,10 @@ local function Load()
       c = {kind = "text", title = "?"}
     end
     c.lines = type(c.lines) == "table" and c.lines or {}
-    -- Handles a player card.
-    if Int(c.card) ~= 0 then
+    -- A player card without a title shows the card's name.
+    if Int(c.card) ~= 0 and (c.title == nil or c.title == "") then
       local _, name = Call(CMD_CHARA_INFO, c.card, 0)
-      name = type(name) == "string" and name or ""
-      if c.title == nil or c.title == "" then
-        c.title = name
-      end
-      local function fill(v)
-        return type(v) == "string" and (v:gsub("{name}", function() return name end)) or v
-      end
-      c.title, c.subtitle, c.desc, c.badge = fill(c.title), fill(c.subtitle), fill(c.desc), fill(c.badge)
-      for k, l in ipairs(c.lines) do
-        c.lines[k] = fill(l)
-      end
+      c.title = type(name) == "string" and name or ""
     end
     cards[i] = c
   end
@@ -500,7 +490,7 @@ end
 
 local function PollPointer()
   local ev = Kit.poll_pointer(zones)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   if type(ev.hover) == "number" and ev.hover ~= sel then
@@ -526,7 +516,7 @@ function OnInit()
   for _, path in ipairs(VRFW.screen_art.atlases(ART_SCREEN)) do
     Kit.texture(path)
   end
-  ready, open_guard, closing, zones = false, 20, nil, {}
+  ready, open_guard, closing, zones = false, VRFW.key_repeat.wait(20), nil, {}
   used = {plate = 0, text = 0, face = 0, plate_was = N.PLATE, text_was = N.TEXT, face_was = N.FACE}
   if VRFW.face_icon ~= nil then
     VRFW.face_icon.forget(L_FACE)
@@ -599,7 +589,7 @@ end
 
 function OnDecideFocus(a1, a2)
   Kit.key_reported("ENTER")
-  if vrfw_co ~= nil or not ready or open_guard > 0 or Ptr.owns() then
+  if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return
   end
   Decide()
@@ -634,7 +624,7 @@ end
 
 function OnBack(a1)
   Kit.key_reported("BACK")
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return 1
   end
   Back()
@@ -650,9 +640,7 @@ function Step()
   if not ready then
     return
   end
-  if open_guard > 0 then
-    open_guard = open_guard - 1
-  end
+  open_guard:start()                -- the opening guard runs in real time (VRFW.key_repeat.wait)
   -- Redraws once every texture being waited for finished loading.
   if Kit.waiting then
     if not Kit.pending() then
@@ -660,6 +648,6 @@ function Step()
     end
   end
   PollPointer()
-  local free = vrfw_co == nil and open_guard <= 0 and funcLuaCommand(C.MSG_BUSY) ~= true
+  local free = vrfw_co == nil and open_guard:over() and funcLuaCommand(C.MSG_BUSY) ~= true
   Kit.poll_keys(NAV_KEYS, Act, {enabled = free})
 end

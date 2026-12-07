@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "snowy_bergman"  # Snowy Bergman
+
+[edit.moves]
+whs00640 = 18  # Double Wrath Shot
+whd00240 = 35  # Land of Ice
+whs00200 = 36  # Freeze Shot
+whd00070 = 65  # Cyclone
+
+[[edit.cards]]
+id = "c03039120"  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 320, control = 251, technique = 236, pressure = 193, physical = 165, intelligence = 211, agility = 185, freedom = 44 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03039120"
+tags = ["striker", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03039120_thirst_of_the_foliage"
+blocks = ["ie3_techniquepower_team_shoot_2_3", "ie3_card_c03039120"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03039120"
+passive = "c03039120_thirst_of_the_foliage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_shoot_2_3"
+value = 2
+kinds = ["shoot"]
+target = "team"
+positions = ["df"]
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03039120"
+passive = "signature_c03039120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03039120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thirst of the Foliage[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+2%[C] for his team's DFs"
+description.es = "[CPASSIVE01]Sed del follaje[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] para los defensas de su equipo"
+description.fr = "[CPASSIVE01]Soif du feuillage[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C]\\npour les défenseurs de son équipe"
+description.de = "[CPASSIVE01]Durst des Blätterwerks[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C]\\nfür die Verteidiger seines Teams"
+description.it = "[CPASSIVE01]Sete del fogliame[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C]\\nper i difensori della sua squadra"
+description.pt = "[CPASSIVE01]Sede da folhagem[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] para os defesas do seu time"
+description.ja = "[CPASSIVE01]木の葉の渇望[C]\\n自チームのDFの[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]枝叶之渴望[C]\\n己方后卫的[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]枝葉之渴望[C]\\n己方後衛的[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039120"
+hair = "#EAD668"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

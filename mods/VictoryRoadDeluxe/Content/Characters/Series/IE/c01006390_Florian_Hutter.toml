@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "florian_hutter"  # Florian Hutter
+
+[edit.moves]
+who00090 = 8  # Rodeo Clown
+who00020 = 17  # Flurry Dash
+whs00420 = 26  # Baby Corodragon
+whs00350 = 67  # Dragon Tornado
+
+[[edit.cards]]
+id = "c01006390"  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 212, control = 242, technique = 230, pressure = 192, physical = 185, intelligence = 208, agility = 173, freedom = 88 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006390"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Florian Hutter: Balanced Tactics Board
+[[edit.embed.add]]
+id = "c01006390_balanced_tactics_board"
+blocks = ["ie1_holds_ball", "ie1_zone_opponent_half", "ie1_stat_self_technique_5", "ie1_card_c01006390"]
+icon = "VictoryRoadDeluxe.passive_technique_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006390"
+passive = "c01006390_balanced_tactics_board"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006390"
+passive = "signature_c01006390"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006390"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Balanced Tactics Board[C]\\nWith the ball, in the opponent's half:\\ntechnique [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Pizarra equilibrada[C]\\nCon el balón, en campo rival: técnica [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Tableau tactique équilibré[C]\\nAvec le ballon, dans le camp adverse :\\ntechnique [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Ausgewogene Taktiktafel[C]\\nMit Ball, in der gegnerischen Hälfte: Technik [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Lavagna tattica equilibrata[C]\\nCon la palla, nella metà campo avversaria:\\ntecnica [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Prancheta equilibrada[C]\\nCom a bola, no meio-campo adversário: técnica [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]均衡の作戦盤[C]\\nボール保持中、敵陣：テクニック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]均衡战术板[C]\\n持球时、在对方半场：技术[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]均衡戰術板[C]\\n持球時、在對方半場：技術[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006390"
+hair = "#D1B868"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

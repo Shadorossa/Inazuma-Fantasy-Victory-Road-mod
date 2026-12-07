@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Teleport Shot: in-flight shot aura (the cut-in's purple fireball round the ball and its glow); its object ev6022ts00
+# is built from the recipe ShotFxes/teleport_shot.toml and served by the game files beside it. The fireball is centred
+# on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "teleport_shot"
+base = "ega0075a"
+object = "ev6022ts00"
+
+[[VRFW.EffectShotAura]]
+id = "teleport_shot"
+when = { techniques = ["whs00220"] }
+aura = "teleport_shot"
+ball_offset = [0.0, -0.14, 0.0]

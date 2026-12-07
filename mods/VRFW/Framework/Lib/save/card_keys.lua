@@ -25,6 +25,17 @@ function Keys.handle(card_id)
   return ok and h or nil
 end
 
+--- VRFW.save.card_keys.handles_of(keys): card id -> live handle of the bank cards whose ids are the keys of table `keys` (a store's map keyed by card id; the values are not read), one walk of the bank in Rust: for a store of a few cards, instead of handles() (a text for each of the club's thousands of cards). Call: in a handler (not while the script loads).
+function Keys.handles_of(keys)
+  local ids = {}
+  for k in pairs(type(keys) == "table" and keys or {}) do
+    if type(k) == "string" then ids[#ids + 1] = k end
+  end
+  if #ids == 0 then return {} end
+  local ok, live = pcall(VRFW.character.card_handles, ids)
+  return ok and type(live) == "table" and live or {}
+end
+
 --- VRFW.save.card_keys.handles(): card id -> live handle of every bank card, read once for a whole publish (empty while the bank cannot be read). Call: in a handler (not while the script loads).
 function Keys.handles()
   local ok, ids = pcall(VRFW.character.bank_card_ids)

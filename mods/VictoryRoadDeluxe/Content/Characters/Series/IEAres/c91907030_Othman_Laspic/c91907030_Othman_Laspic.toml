@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_019"  # index number 19, retail row c11907030_notplayer
+template = "stan_proud"
+row = "c91907030"
+voice = "none"
+
+[add.base_row]
+name_text = 0xA115F47F
+short_name_text = 0
+upper_name_text = 0
+model = "c11907030_notplayer"
+description_text = 0
+
+# Othman Laspic (es «Deimos Fobos», ja 御堂院 宗忠), the man behind the Ares system of Inazuma Eleven Ares, on his
+# retail model (his own clothes u11907030, the VictoryRoadDeluxe outfit «Othman Laspic»). No game gives him stats or
+# moves, so his card is cloned from the Ares card of Heath Moore (c07030010, FW / DF, fire), the player his Ares system
+# shaped, with Heath Moore's Ares moves; own stats of his own design in Characters/Roster/chronicle.toml. The album signs him.
+[[add.cards]]
+id = "npc_faces_npc_face_019_card"
+from = "c07030010"  # Heath Moore's Ares card (c07030010)
+rank = 3
+element = "fire"
+position = "fw"
+sub_position = "df"
+
+[add.cards.moves]
+whs02890 = 13  # Royal Lancer
+who00810 = 20  # Dance on Air
+whs00510 = 30  # Meteor Blade
+who00730 = 38  # Hey Presto
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91907030"  # npc_face_019
+hair = "#C2C5BA"
+face = "#BA835A"
+iris = ""
+skin = "#BA835A"
+zones = { face = "c11907030_face.png", hair = "c11907030_hair.png" }
+
+# Othman Laspic (npc_face_019): own stats of his own design (his card template is the Ares card of Heath Moore, c07030010)
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_019"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_019_card"
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 296, control = 228, technique = 220, pressure = 256, physical = 222, intelligence = 262, agility = 156, freedom = 138 }  # own design, total 1820 (rank 3 VRD cards: median 1777, upper quartile 1822): the Ares system's creator, a FW / DF hybrid (shot, pressure, body, a schemer's intelligence)
+
+# own passive Desert Mirage (owner 2026-12-03): in the opponent's half: his shot power +6 %
+[edit.passive]
+id = "desert_mirage"
+name.en = "Desert Mirage"
+name.es = "Espejismo del desierto"
+name.fr = "Mirage du désert"
+name.de = "Wüstenspiegelung"
+name.it = "Miraggio del deserto"
+name.pt = "Miragem do deserto"
+name.ja = "砂漠の蜃気楼"
+name.zh_hans = "沙漠蜃景"
+name.zh_hant = "沙漠蜃景"
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+when = "opponent_half"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_019"
+tags = ["striker"]

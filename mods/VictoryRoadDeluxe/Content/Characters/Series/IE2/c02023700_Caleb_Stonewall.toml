@@ -1,0 +1,113 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02023700"  # Caleb Stonewall
+birthday = { month = 2, day = 8 }
+VRFW.MoveGrades = [
+  { Move = 0x5643C944, Grade = 1 },                         # Killer Slide
+]
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 279, control = 251, technique = 271, pressure = 198, physical = 184, intelligence = 252, agility = 197, freedom = 141 }
+celebrations = ["VictoryRoadDeluxe.cross_fudou"]
+celebration_auto = "VictoryRoadDeluxe.cross_fudou"
+cells = { rogue_rarity = 5 }
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00350 = 1  # Foul Offence 2
+who00480 = 1  # Field of Force
+whs01050 = 50  # Emperor Penguin No. 3
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023700"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Caleb Stonewall: Lone Wolf
+[[edit.embed.add]]
+id = "c02023700_lone_wolf"
+blocks = ["ie2_absent_teammate_within_10m", "ie2_count_opponents_within_8m_max4", "ie2_stat_self_all_5", "ie2_card_c02023700"]
+icon = "VictoryRoadDeluxe.passive_all_stats_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023700"
+passive = "c02023700_lone_wolf"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trait]]
+id = "ie2_trait_anyone"
+
+# tunable: «alone» = no teammate within this many metres of him
+[[edit.embed.VRFW.Absent]]
+id = "ie2_absent_teammate_within_10m"
+trait = "ie2_trait_anyone"
+side = "team"
+metres = 10.0
+
+# tunable: the opponents within this many metres of him count, up to `max` (read again every half second)
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_opponents_within_8m_max4"
+trait = "ie2_trait_anyone"
+side = "opponents"
+metres = 8.0
+max = 4
+
+# tunable: the step per opponent (max 4 x 5 % = x 1.2)
+[[edit.embed.VRFW.Stat]]
+id = "ie2_stat_self_all_5"
+value = 5
+mode = "percent"
+stats = ["kick", "control", "technique", "pressure", "physical", "agility", "intelligence"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023700"
+passive = "signature_c02023700"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023700"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lone Wolf[C]\\nWith no teammate near him, per opponent around him:\\nall parameters [CPASSIVE01]+5%[C] (max 4)"
+description.es = "[CPASSIVE01]Lobo solitario[C]\\nSin compañeros cerca, por cada rival a su alrededor:\\ntodos los parámetros [CPASSIVE01]+5 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Loup solitaire[C]\\nSans coéquipier près de lui, par adversaire autour :\\ntous les paramètres [CPASSIVE01]+5 %[C] (max 4)"
+description.de = "[CPASSIVE01]Einsamer Wolf[C]\\nOhne Mitspieler in der Nähe, pro Gegner um ihn herum:\\nAlle Werte [CPASSIVE01]+5 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Lupo solitario[C]\\nSenza compagni vicini, per ogni avversario intorno:\\ntutti i parametri [CPASSIVE01]+5%[C] (max 4)"
+description.pt = "[CPASSIVE01]Lobo solitário[C]\\nSem colegas por perto, por cada adversário à volta:\\ntodos os parâmetros [CPASSIVE01]+5%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]一匹狼[C]\\n近くに味方がいない時、周りの相手1人につき：\\n全パラメータ[CPASSIVE01]+5％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]孤狼[C]\\n身边没有队友时，周围每有1名对手：\\n全部参数[CPASSIVE01]+5%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]孤狼[C]\\n身邊沒有隊友時，周圍每有1名對手：\\n全部參數[CPASSIVE01]+5%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023700"
+hair = "#52412F"
+face = "#F1CE98"
+iris = "#3D5E4D"
+skin = "#F1CE98"

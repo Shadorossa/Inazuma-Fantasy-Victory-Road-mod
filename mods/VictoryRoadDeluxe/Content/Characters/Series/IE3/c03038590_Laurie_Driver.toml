@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "laurie_driver"  # Laurie Driver
+
+[edit.moves]
+whk00210 = 20  # Blazing Knuckle
+whk00150 = 37  # Rocket Kobushi
+whk00120 = 45  # Full Power Shield
+whk00660 = 55  # Shot Trap
+
+[[edit.cards]]
+id = "c03038590"  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 213, technique = 207, pressure = 215, physical = 212, intelligence = 217, agility = 236, freedom = 88 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038590"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038590_energy_saving_of_fire"
+blocks = ["ie3_tensioncost_team_minus3", "ie3_card_c03038590"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038590"
+passive = "c03038590_energy_saving_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038590"
+passive = "signature_c03038590"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038590"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Energy Saving of Fire[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro de energía del fuego[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie d'énergie du feu[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Energiesparen des Feuers[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio energetico del fuoco[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Economia de energia do fogo[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]炎の省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之节能[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之節能[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038590"
+hair = "#86A563"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "philippa_konik"  # Philippa Konik
+
+[edit.moves]
+who00300 = 17  # Double Touch
+who00330 = 25  # Prima Donna
+whs01200 = 36  # Pegasus Shot
+whs01210 = 57  # Unicorn Boost
+
+[[edit.cards]]
+id = "c02025760"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 209, technique = 271, pressure = 230, physical = 150, intelligence = 228, agility = 197, freedom = 172 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025760"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Philippa Konik: Green Bridge
+[[edit.embed.add]]
+id = "c02025760_green_bridge"
+blocks = ["ie2_holder_beast_team", "ie2_recasttime_self_minus10", "ie2_card_c02025760"]
+icon = "VictoryRoadDeluxe.passive_recast_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025760"
+passive = "c02025760_green_bridge"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025760"
+passive = "signature_c02025760"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025760"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Green Bridge[C]\\nWhile a «Beast» teammate has the ball:\\nrecast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Puente verde[C]\\nCuando un compañero «Bestia» tiene el balón:\\ntiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Pont vert[C]\\nQuand un coéquipier «Bête» a le ballon :\\ntemps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Grüne Brücke[C]\\nWenn ein «Bestie»-Mitspieler den Ball hat:\\nAbklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Ponte verde[C]\\nQuando un compagno «Bestia» ha palla:\\ntempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Ponte verde[C]\\nQuando um colega «Fera» tem a bola:\\ntempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]緑の橋[C]\\n「野獣」の味方がボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]绿色之桥[C]\\n「野兽」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]綠色之橋[C]\\n「野獸」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025760"
+hair = "#643B3F"
+face = "#F8C89A"
+iris = "#C97419"
+skin = "#F8C89A"

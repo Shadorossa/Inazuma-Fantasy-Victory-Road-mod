@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dex_territy"  # Dex Territy
+
+[edit.moves]
+whk00190 = 10  # Killer Blade
+whk00130 = 10  # Wood Chopper
+whk00040 = 20  # Shot Pocket
+whk00210 = 45  # Blazing Knuckle
+
+[[edit.cards]]
+id = "c01003860"  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 221, technique = 208, pressure = 185, physical = 205, intelligence = 197, agility = 211, freedom = 102 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003860"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dex Territy: Watchful Shield
+[[edit.embed.add]]
+id = "c01003860_watchful_shield"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_tensiongain_self_5", "ie1_card_c01003860"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003860"
+passive = "c01003860_watchful_shield"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003860"
+passive = "signature_c01003860"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003860"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Watchful Shield[C]\\nWhen his team scores:\\ntension earned [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Escudo vigilante[C]\\nCuando su equipo marca:\\ntensión ganada [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Bouclier vigilant[C]\\nQuand son équipe marque :\\ntension gagnée [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Wachsamer Schild[C]\\nWenn sein Team ein Tor schießt:\\nGewonnene Spannung [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Scudo vigile[C]\\nQuando la sua squadra segna:\\ntensione guadagnata [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Escudo vigilante[C]\\nQuando o seu time marca:\\ntensão ganha [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]見張りの盾[C]\\n自チームのゴール時：獲得テンション[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]戒备盾牌[C]\\n己方进球时：获得的士气[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]戒備盾牌[C]\\n己方進球時：獲得的士氣[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003860"
+hair = "#C8B8A1"
+face = "#EEAC6A"
+iris = "#4D492C"
+skin = "#EEAC6A"

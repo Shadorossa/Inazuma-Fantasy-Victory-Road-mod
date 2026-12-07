@@ -1,0 +1,49 @@
+type = "VRFW.ShotFx"
+# Bubble Trouble: the in-flight aura made from the cut-in's shot cut (c0400, frames 340-370 looped, x1): the water
+# bubble round the ball (two shells and two inner layers), its foam rings turned to the camera, the small bubbles on it
+# and the steam on its top. The long steam trails and the shock waves stay out (metres away from the ball). Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "bubble_trouble"
+title = "Bubble Trouble"
+techniques = ["whs02530"]
+event = "ev60_02530"
+source = "ev60025300"
+object = "ev6253bt00"
+cut = "c0400"
+parts = ["_310_ball_base_01", "_310_ball_base_02", "_320_ball_base_02", "_320_ball_base_03", "_330_c_awa_sc_01", "_340_c_awa_sc_02", "_350_c_awa_sc_03", "_550_c_awa_sc_04", "_360_e_ball_awa_05", "_360_e_ball_awa_06", "_360_e_ball_awa_07", "_370_d_ball_awa_01", "_370_d_ball_awa_03", "_380_d_ball_awa_02", "_380_d_ball_awa_04", "_390_e_ball_awa_01", "_390_e_ball_awa_03", "_400_e_ball_awa_02", "_400_e_ball_awa_04", "_600_j_top_steam_01", "_610_j_top_steam_02", "_620_j_top_steam_03"]
+kick_frame = 340
+hold_frame = 370
+ball_slot = "s01"
+flight = [340, 370]
+from_start = true
+billboard = ["_330_c_awa_sc_01", "_340_c_awa_sc_02", "_350_c_awa_sc_03", "_550_c_awa_sc_04"]
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_310_ball_base_01", first = 340, last = 370 },
+  { part = "_310_ball_base_02", first = 340, last = 370 },
+  { part = "_320_ball_base_02", first = 340, last = 370 },
+  { part = "_320_ball_base_03", first = 340, last = 370 },
+  { part = "_330_c_awa_sc_01", first = 340, last = 370 },
+  { part = "_340_c_awa_sc_02", first = 340, last = 370 },
+  { part = "_350_c_awa_sc_03", first = 340, last = 370 },
+  { part = "_550_c_awa_sc_04", first = 340, last = 370 },
+  { part = "_360_e_ball_awa_05", first = 340, last = 370 },
+  { part = "_360_e_ball_awa_06", first = 340, last = 370 },
+  { part = "_360_e_ball_awa_07", first = 340, last = 370 },
+  { part = "_370_d_ball_awa_01", first = 340, last = 370 },
+  { part = "_370_d_ball_awa_03", first = 340, last = 370 },
+  { part = "_380_d_ball_awa_02", first = 340, last = 370 },
+  { part = "_380_d_ball_awa_04", first = 340, last = 370 },
+  { part = "_390_e_ball_awa_01", first = 340, last = 370 },
+  { part = "_390_e_ball_awa_03", first = 340, last = 370 },
+  { part = "_400_e_ball_awa_02", first = 340, last = 370 },
+  { part = "_400_e_ball_awa_04", first = 340, last = 370 },
+  { part = "_600_j_top_steam_01", first = 340, last = 370 },
+  { part = "_610_j_top_steam_02", first = 340, last = 370 },
+  { part = "_620_j_top_steam_03", first = 340, last = 370 },
+]

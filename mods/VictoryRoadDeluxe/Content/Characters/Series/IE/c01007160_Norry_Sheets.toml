@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "norry_sheets"  # Norry Sheets
+
+[edit.moves]
+whk00030 = 13  # Fireball Knuckle
+whk00020 = 14  # Power Shield
+whk00150 = 19  # Rocket Kobushi
+whk00350 = 31  # Double Rocket
+
+[[edit.cards]]
+id = "c01007160"  # GK/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 198, control = 177, technique = 146, pressure = 235, physical = 250, intelligence = 188, agility = 274, freedom = 71 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007160"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Norry Sheets: Secure Bulwark
+[[edit.embed.add]]
+id = "c01007160_secure_bulwark"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_catch_3", "ie1_card_c01007160"]
+icon = "VictoryRoadDeluxe.passive_catch_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007160"
+passive = "c01007160_secure_bulwark"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007160"
+passive = "signature_c01007160"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007160"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Secure Bulwark[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Baluarte seguro[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Rempart sûr[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Sicheres Bollwerk[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Baluardo sicuro[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Baluarte seguro[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]確かな砦[C]\\n味方のデュエル勝利時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]稳固堡垒[C]\\n队友赢得对决时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]穩固堡壘[C]\\n隊友贏得對決時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007160"
+hair = "#5F8A81"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

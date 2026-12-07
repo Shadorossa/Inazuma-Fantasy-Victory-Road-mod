@@ -123,9 +123,30 @@ end
 function NET.zoom(f)                -- the target only: NET.ease shows it
   NET.T = math.max(NET.FIT, math.min(NET.MAX, (NET.T or NET.S) * f))
 end
-function NET.ease()
+-- True while the shown scale is still easing toward the target.
+function NET.easing()
   local t = NET.T or NET.S
-  if math.abs(t - NET.S) <= t * 0.0015 then
+  return math.abs(t - NET.S) > t * 0.0015
+end
+-- The time this moving frame took (s): the framework clock since the last moving frame, at most NET.DT_MAX so a long
+-- frame does not jump; NET.DT on the first moving frame. The clock is read only while the view moves.
+function NET.frame_dt(moving)
+  if not moving then
+    NET.last_ms = nil
+    return NET.DT
+  end
+  local now = VRFW.host.command(VRFW.commands.VRFW_CLOCK_MS)
+  local last = NET.last_ms
+  NET.last_ms = type(now) == "number" and now or nil
+  if last == nil or NET.last_ms == nil then
+    return NET.DT
+  end
+  return math.min(math.max(NET.last_ms - last, 0) / 1000, NET.DT_MAX)
+end
+-- Eases the shown scale toward the target over `dt` seconds.
+function NET.ease(dt)
+  local t = NET.T or NET.S
+  if not NET.easing() then
     if t ~= NET.S then
       SetScale(t)
       ClampCamera()
@@ -134,7 +155,7 @@ function NET.ease()
     end
     return
   end
-  local a = 1 - math.exp(-NET.DT / NET.EASE)
+  local a = 1 - math.exp(-dt / NET.EASE)
   SetScale(NET.S + (t - NET.S) * a)
   ClampCamera()
   KeepFocusInView()
@@ -151,30 +172,30 @@ function NET.pan(dx, dy)            -- screen px
 end
 function NET.view_step(free)
   if mode ~= "network" or MAP == nil or not free then
-    NET.drag = nil
+    NET.drag, NET.last_ms = nil, nil
     return
   end
-  -- Returns whether LT or RT is held.
+  -- Returns whether LT or RT is held: seen held, or seen within NET.HOLD frames' time at 60 fps (VRFW.key_repeat.wait,
+  -- real time: the same latch at any frame rate).
   local function Held(name, cmds)
     for _, c in ipairs(cmds) do
       if Kit.key_pressed(c) then
-        NET[name] = KEYS.frame + NET.HOLD
-        break
+        NET[name] = VRFW.key_repeat.wait(NET.HOLD)
+        NET[name]:start()
+        return true
       end
     end
-    return (NET[name] or -1) >= KEYS.frame
+    return NET[name] ~= nil and not NET[name]:over()
   end
-  if Held("lt", {3833829418 --[[CMD_FUNCL2_ON]], 1520574355 --[[CMD_FUNCL2_REPEAT]], 1970176280 --[[CMD_FUNCL2]]}) then
-    NET.zoom(NET.ZOOM_RATE ^ -NET.DT)
-  elseif Held("rt", {995340745 --[[CMD_FUNCR2_ON]], 1050707568 --[[CMD_FUNCR2_REPEAT]], 2704260807 --[[CMD_FUNCR2]]}) then
-    NET.zoom(NET.ZOOM_RATE ^ NET.DT)
-  end
-  NET.ease()
+  local zoom = Held("lt", {3833829418 --[[CMD_FUNCL2_ON]], 1520574355 --[[CMD_FUNCL2_REPEAT]], 1970176280 --[[CMD_FUNCL2]]}) and -1
+    or Held("rt", {995340745 --[[CMD_FUNCR2_ON]], 1050707568 --[[CMD_FUNCR2_REPEAT]], 2704260807 --[[CMD_FUNCR2]]}) and 1
+    or 0
   -- Reads the right stick (CMND_GET_ANALOG_VALUE 2 and 3, y above 0 means up).
   local okx, x = pcall(funcLuaCommand, KEYS.ANALOG, 2)
   local oky, y = pcall(funcLuaCommand, KEYS.ANALOG, 3)
   x = (okx and type(x) == "number") and x or 0
   y = (oky and type(y) == "number") and y or 0
+  -- the stick's pan speed (screen px a 1/60 s, NET.PAN at full tilt)
   local function speed(v)
     local a = math.abs(v)
     if a <= NET.DEAD then
@@ -184,8 +205,16 @@ function NET.view_step(free)
     return (v > 0 and 1 or -1) * NET.PAN * f * f
   end
   local px_, py_ = speed(x), -speed(y)
-  if px_ ~= 0 or py_ ~= 0 then
-    NET.pan(px_, py_)
+  local panning = px_ ~= 0 or py_ ~= 0
+  -- zoom, ease and pan follow the real time of the frame (NET.frame_dt), not a fixed 1/60 s: the same speed at any
+  -- frame rate
+  local dt = NET.frame_dt(zoom ~= 0 or panning or NET.easing())
+  if zoom ~= 0 then
+    NET.zoom(NET.ZOOM_RATE ^ (zoom * dt))
+  end
+  NET.ease(dt)
+  if panning then
+    NET.pan(px_ * dt / NET.DT, py_ * dt / NET.DT)
   end
   -- Handles the mouse drag (left button held on empty space).
   local held = Kit.key_pressed(749879980 --[[CMD_VRFW_MOUSE_LEFT]])
@@ -207,7 +236,7 @@ end
 
 local function PollPointer()
   local ev = Kit.poll_pointer(pos)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   if type(ev.hover) == "number" and ev.hover ~= focus[mode] and NET.drag == nil then

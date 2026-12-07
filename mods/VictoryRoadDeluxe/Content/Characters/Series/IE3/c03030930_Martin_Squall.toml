@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "martin_squall"  # Martin Squall
+
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+who00630 = 15  # Ultra Moon
+whd00330 = 27  # Fake Bomber
+whs01210 = 68  # Unicorn Boost
+
+[[edit.cards]]
+id = "c03030930"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 162, control = 232, technique = 254, pressure = 215, physical = 143, intelligence = 313, agility = 166, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030930"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030930_unicorn_gallop"
+blocks = ["ie3_when_dash_by_team", "ie3_by_knights_of_queen", "ie3_stack_max3_20s", "ie3_stat_self_agility_5", "ie3_card_c03030930"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030930"
+passive = "c03030930_unicorn_gallop"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030930"
+passive = "signature_c03030930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unicorn Gallop[C]\\nWhen a teammate from [CPASSIVE01]Queen's Knights[C] sprints:\\nagility [CPASSIVE01]+5%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Galope de unicornio[C]\\nCuando un aliado de [CPASSIVE01]Knights of Queen[C] esprinta:\\nagilidad [CPASSIVE01]+5 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Galop de licorne[C]\\nQuand un allié de [CPASSIVE01]Knights of Queen[C] sprinte :\\nagilité [CPASSIVE01]+5 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Einhorn-Galopp[C]\\nWenn ein Mitspieler von [CPASSIVE01]Queen's Knights[C] sprintet:\\nAgilität [CPASSIVE01]+5 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Galoppo di unicorno[C]\\nQuando un alleato di [CPASSIVE01]Cavalieri della Regina[C] scatta:\\nagilità [CPASSIVE01]+5%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Galope de unicórnio[C]\\nQuando um aliado de [CPASSIVE01]Cavaleiros da Rainha[C] faz um sprint:\\nagilidade [CPASSIVE01]+5%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]ユニコーンギャロップ[C]\\n[CPASSIVE01]ナイツオブクィーン[C]の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+5％[C]（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]独角兽疾驰[C]\\n[CPASSIVE01]女王骑士[C]的队友冲刺时：敏捷[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]獨角獸疾馳[C]\\n[CPASSIVE01]女王騎士[C]的隊友衝刺時：敏捷[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030930"
+hair = "#B44737"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

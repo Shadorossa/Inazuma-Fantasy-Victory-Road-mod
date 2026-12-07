@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Dark Matter (forest): the swirling head of the dark column round the ball and the column behind it; the ball sits on
+# the head's axis, so the aura is raised by the ball's radius onto the match ball.
+schema = 1
+
+[[add]]
+id = "dark_matter"
+base = "ega0075d"
+object = "ev6013dm00"
+
+[[VRFW.EffectShotAura]]
+id = "dark_matter"
+when = { techniques = ["whs01350"] }
+aura = "dark_matter"
+ball_offset = [0.0, -0.14, 0.0]

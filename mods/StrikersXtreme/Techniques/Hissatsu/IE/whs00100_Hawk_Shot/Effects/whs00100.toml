@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Hawk Shot: in-flight shot aura (the cut-in's white glowing orb round the ball and its yellow streaks); its object
+# ev6010hs00 is built from the recipe ShotFxes/hawk_shot.toml and served by the game files beside it. Centred on the
+# ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "hawk_shot"
+base = "ega0075b"
+object = "ev6010hs00"
+
+[[VRFW.EffectShotAura]]
+id = "hawk_shot"
+when = { techniques = ["whs00100"] }
+aura = "hawk_shot"
+ball_offset = [0.0, -0.14, 0.0]

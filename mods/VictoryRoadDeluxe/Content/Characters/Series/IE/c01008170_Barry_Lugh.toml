@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "barry_lugh"  # Barry Lugh
+
+[edit.moves]
+whs00130 = 10  # Spinning Shot
+whd00290 = 27  # Photon Crash
+whs00300 = 30  # Shine Drive
+whs00020 = 38  # Twin Boost
+
+[[edit.cards]]
+id = "c01008170"  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 162, control = 261, technique = 239, pressure = 185, physical = 201, intelligence = 201, agility = 178, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008170"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Barry Lugh: Daring Spell
+[[edit.embed.add]]
+id = "c01008170_daring_spell"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_movespeed_self_3", "ie1_card_c01008170"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008170"
+passive = "c01008170_daring_spell"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008170"
+passive = "signature_c01008170"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008170"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Daring Spell[C]\\nWhen a teammate wins a duel:\\nmove speed [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Hechizo atrevido[C]\\nCuando un compañero gana un duelo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Sortilège audacieux[C]\\nQuand un coéquipier gagne un duel :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Kühner Zauber[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Incantesimo audace[C]\\nQuando un compagno vince un duello:\\nvelocità di movimento [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Feitiço ousado[C]\\nQuando um colega ganha um duelo:\\nvelocidade de movimento [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]大胆な呪文[C]\\n味方のデュエル勝利時：移動速度[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]大胆咒语[C]\\n队友赢得对决时：移动速度[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]大膽咒語[C]\\n隊友贏得對決時：移動速度[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008170"
+hair = "#D17920"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

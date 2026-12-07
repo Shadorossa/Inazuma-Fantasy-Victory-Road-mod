@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "steve_ingham"  # Steve Ingham
+
+[edit.moves]
+whs00220 = 1  # Teleport Shot
+who00500 = 30  # Heel Drop
+whs00100 = 35  # Hawk Shot
+whs00140 = 39  # Comet Shot
+
+[[edit.cards]]
+id = "c01000360"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 305, control = 266, technique = 251, pressure = 178, physical = 170, intelligence = 207, agility = 169, freedom = 121 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000360"
+tags = ["beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000360_rock_strength"
+blocks = ["ie1_stat_team_physical_5_royal_academy", "ie1_card_c01000360"]
+icon = "VictoryRoadDeluxe.passive_physical_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000360"
+passive = "c01000360_rock_strength"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_team_physical_5_royal_academy"
+value = 5
+mode = "percent"
+stats = ["physical"]
+target = "team"
+trait = "ie1_trait_royal_academy"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000360"
+passive = "signature_c01000360"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000360"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rock Strength[C]\\nPhysical [CPASSIVE01]+5%[C] for every teammate from [CPASSIVE01]Royal Academy[C]"
+description.es = "[CPASSIVE01]Fuerza de la roca[C]\\nFísico [CPASSIVE01]+5 %[C] para cada aliado de [CPASSIVE01]Royal Academy[C]"
+description.fr = "[CPASSIVE01]Force du roc[C]\\nPhysique [CPASSIVE01]+5 %[C] pour chaque allié de [CPASSIVE01]Royal Academy[C]"
+description.de = "[CPASSIVE01]Felsenkraft[C]\\nPhysis [CPASSIVE01]+5 %[C] für jeden Mitspieler von [CPASSIVE01]Royal Academy[C]"
+description.it = "[CPASSIVE01]Forza della roccia[C]\\nFisico [CPASSIVE01]+5%[C] per ogni alleato di [CPASSIVE01]Royal Academy[C]"
+description.pt = "[CPASSIVE01]Força da rocha[C]\\nFísico [CPASSIVE01]+5%[C] para cada aliado de [CPASSIVE01]Instituto Imperial[C]"
+description.ja = "[CPASSIVE01]岩の力[C]\\n[CPASSIVE01]帝国学園[C]の味方全員のフィジカル[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之力[C]\\n所有[CPASSIVE01]帝国[C]的队友的体格[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之力[C]\\n所有[CPASSIVE01]帝國[C]的隊友的體格[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000360"
+hair = "#82653D"
+face = "#FEDAB8"
+iris = "#E67F80"
+skin = "#FEDAB8"

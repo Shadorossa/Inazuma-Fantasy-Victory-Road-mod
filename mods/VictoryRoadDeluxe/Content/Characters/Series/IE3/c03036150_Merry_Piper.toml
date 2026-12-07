@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "merry_piper"  # Merry Piper
+
+[edit.moves]
+whs00400 = 1  # Emperor Penguin No. 2
+who00240 = 8  # Magic
+whs00100 = 13  # Hawk Shot
+whd00250 = 30  # Clone Defence
+
+[[edit.cards]]
+id = "c03036150"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 285, control = 220, technique = 185, pressure = 230, physical = 181, intelligence = 203, agility = 219, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036150"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036150_thrust_of_the_mountain"
+blocks = ["ie3_family_penguin", "ie3_techniquepower_self_10", "ie3_card_c03036150"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036150"
+passive = "c03036150_thrust_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036150"
+passive = "signature_c03036150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thrust of the Mountain[C]\\n[CPASSIVE01]Emperor Penguin[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Estocada de la montaña[C]\\nPoder de supertécnica [CPASSIVE01]Pingüino emperador[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Estocade de la montagne[C]\\nPuissance des techniques spéciales [CPASSIVE01]Manchot empereur[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Stoß des Berges[C]\\nStärke der [CPASSIVE01]Kaiserpinguin[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Stoccata della montagna[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Pinguino Imperatore[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Estocada da montanha[C]\\nPoder das técnicas especiais [CPASSIVE01]Pinguins Imperiais[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]山の突き[C]\\n[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]山之突刺[C]\\n[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]山之突刺[C]\\n[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036150"
+hair = "#A88B28"
+face = "#784004"
+iris = ""
+skin = "#784004"

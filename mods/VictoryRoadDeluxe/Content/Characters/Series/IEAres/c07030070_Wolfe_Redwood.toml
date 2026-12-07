@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "wolfe_redwood"  # Wolfe Redwood
+birthday = { month = 7, day = 4 }
+
+[edit.moves]
+who00810 = 13  # Dance on Air
+who00050 = 20  # Dash Accelerator
+whd00260 = 30  # Circus Block
+who00630 = 38  # Ultra Moon
+
+[[edit.cards]]
+id = "c07030070"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 248, technique = 274, pressure = 198, physical = 192, intelligence = 242, agility = 186, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07030070"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07030070_midair_dance"
+blocks = ["gx_ares_count_acrobat_team_max4", "gx_ares_movespeed_self_3", "gx_ares_card_c07030070"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07030070"
+passive = "c07030070_midair_dance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_acrobat_team_max4"
+trait = "gx_ares_trait_acrobat"
+side = "team"
+max = 4
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07030070"
+passive = "signature_c07030070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07030070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Midair Dance[C]\\nPer «Acrobat» teammate on the pitch:\\nmove speed [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Danza en el aire[C]\\nPor cada compañero «Acróbata» en el campo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Danse aérienne[C]\\nPar coéquipier «Acrobate» sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Tanz in der Luft[C]\\nPro «Akrobat»-Mitspieler auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Danza a mezz'aria[C]\\nPer ogni compagno «Acrobata» in campo:\\nvelocità di movimento [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Dança no ar[C]\\nPor cada colega «Acrobata» em campo:\\nvelocidade de movimento [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]空中の舞[C]\\nピッチ上の「アクロバット」の味方1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]空中之舞[C]\\n场上每有1名「杂技型」的队友：移动速度[CPASSIVE01]+3%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]空中之舞[C]\\n場上每有1名「雜技型」的隊友：移動速度[CPASSIVE01]+3%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030070"
+hair = "#B8AB9A"
+face = "#9F7D73"
+iris = "#067EFF"
+skin = "#9F7D73"

@@ -1,0 +1,9 @@
+type = "VRFW.Effect"
+schema = 1
+
+# Trick Fall: its event ev62_92002 (made from ev62_00710, same cuts) loads no banner; it shows its own
+# (trick_fall, Telops/trick_fall.toml) when ev62_00710 shows its.
+[[VRFW.EffectEventBanner]]
+event = "ev62_92002"
+telop = "trick_fall"
+from = "ev62_00710"

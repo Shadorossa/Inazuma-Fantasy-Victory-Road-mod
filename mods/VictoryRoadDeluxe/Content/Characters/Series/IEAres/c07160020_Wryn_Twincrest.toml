@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "wryn_twincrest"  # Wryn Twincrest
+
+[edit.moves]
+whk00510 = 20  # Hammer of Fury
+whk01100 = 30  # Song of the Three Kingdoms
+whs01960 = 30  # Jurassic Jaws
+whk00870 = 38  # Snakebite
+
+[[edit.cards]]
+id = "c07160020"  # GK/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 204, technique = 207, pressure = 232, physical = 240, intelligence = 231, agility = 258, freedom = 145 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07160020"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07160020_song_of_the_three_kingdoms"
+blocks = ["gx_ares_count_green_hill_ares_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c07160020"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07160020"
+passive = "c07160020_song_of_the_three_kingdoms"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07160020"
+passive = "signature_c07160020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07160020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Song of the Three Kingdoms[C]\\nPer teammate from [CPASSIVE01]Green Hill[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Canción de los tres reinos[C]\\nPor cada aliado de [CPASSIVE01]Colina Verde[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Chant des trois royaumes[C]\\nPar allié de [CPASSIVE01]Colline verte[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Lied der drei Reiche[C]\\nPro Mitspieler von [CPASSIVE01]Green Hill[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Canto dei tre regni[C]\\nPer ogni alleato di [CPASSIVE01]Collina Verde[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Canção dos três reinos[C]\\nPor cada aliado de [CPASSIVE01]Midorigaoka[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]三国の歌[C]\\nピッチ上の[CPASSIVE01]緑ヶ丘中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]三国之歌[C]\\n场上每有1名[CPASSIVE01]绿丘中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]三國之歌[C]\\n場上每有1名[CPASSIVE01]綠丘中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160020"
+hair = "#594638"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

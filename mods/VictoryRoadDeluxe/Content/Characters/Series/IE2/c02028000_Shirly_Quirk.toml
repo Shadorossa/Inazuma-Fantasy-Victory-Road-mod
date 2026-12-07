@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shirly_quirk"  # Shirly Quirk
+
+[edit.moves]
+whd00030 = 13  # Coil Turn
+whd00150 = 19  # Ghost Pull
+whs00500 = 19  # Astro Break
+whd00090 = 45  # Shadow Stitch
+
+[[edit.cards]]
+id = "c02028000"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 155, control = 196, technique = 170, pressure = 221, physical = 219, intelligence = 227, agility = 185, freedom = 130 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028000"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02028000_gale_rearguard"
+blocks = ["ie2_holder_acrobat_opponents", "ie2_techniquepower_self_block_6", "ie2_card_c02028000"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028000"
+passive = "c02028000_gale_rearguard"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028000"
+passive = "signature_c02028000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gale Rearguard[C]\\nWhile a «Acrobat» opponent has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Retaguardia de vendaval[C]\\nCuando un rival «Acróbata» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Arrière-garde de la bourrasque[C]\\nQuand un adversaire «Acrobate» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Sturm-Nachhut[C]\\nWenn ein «Akrobat»-Gegner den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Retroguardia di burrasca[C]\\nQuando un avversario «Acrobata» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Retaguarda de vendaval[C]\\nQuando um adversário «Acrobata» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]疾風の後衛[C]\\n「アクロバット」の相手がボール保持中：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]狂风后卫[C]\\n「杂技型」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]狂風後衛[C]\\n「雜技型」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028000"
+hair = "#7B484B"
+face = "#FFE1B1"
+iris = ""
+skin = "#FFE1B1"

@@ -1,0 +1,103 @@
+type = "VRFW.Game.TableEdit"
+read_order = "SDSeries"
+schema = 1
+game_path = "common/gamedata/character/chara_base"
+table = "character/chara_base"
+# One body per SD figure and pedestal model (figures.toml, pedestals.toml), copied from the retail totem body a000010: the menus' 3D model
+# layers show it with SET_MODEL_CHARA. Written by write_model_charas.py.
+
+[[add]]
+id = 0x1C3193BC  # crc32("sd490000100")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490000100" }, model = 0x5182B0B2 }
+
+[[add]]
+id = 0xEC2AB7DF  # crc32("sd490214800")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490214800" }, model = 0xA19994D1 }
+
+[[add]]
+id = 0x3BCA7060  # crc32("sd490223200")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490223200" }, model = 0x7679536E }
+
+[[add]]
+id = 0xE1EF2F3A  # crc32("sd_pedestal_a")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_a" }, model = 0xDD0B3E75 }
+
+[[add]]
+id = 0x78E67E80  # crc32("sd_pedestal_b")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_b" }, model = 0x44026FCF }
+
+[[add]]
+id = 0x0FE14E16  # crc32("sd_pedestal_c")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_c" }, model = 0x33055F59 }
+
+[[add]]
+id = 0x9185DBB5  # crc32("sd_pedestal_d")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_d" }, model = 0xAD61CAFA }
+
+[[add]]
+id = 0xE682EB23  # crc32("sd_pedestal_e")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_e" }, model = 0xDA66FA6C }
+
+[[add]]
+id = 0x12565E72  # crc32("sd_pedestal_s")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_s" }, model = 0x2EB24F3D }
+
+[[add]]
+id = 0xA5178945  # crc32("sd_pedestal_ss")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_ss" }, model = 0x43483155 }
+
+[[add]]
+id = 0x1D1D6D9D  # crc32("sd_pedestal_sss")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_pedestal_sss" }, model = 0x004C2241 }
+
+[[add]]
+id = 0xDBD4B365  # crc32("sd490204600")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490204600" }, model = 0x9667906B }
+
+[[add]]
+id = 0x2DFFFF1F  # crc32("sd490118200")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490118200" }, model = 0x604CDC11 }
+
+[[add]]
+id = 0x2B0CB54F  # crc32("sd490048500")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490048500" }, model = 0x66BF9641 }
+
+[[add]]
+id = 0xAC62256D  # crc32("sd490218600")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490218600" }, model = 0xE1D10663 }
+
+[[add]]
+id = 0x948CAE6E  # crc32("sd490221500")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490221500" }, model = 0xD93F8D60 }
+
+[[add]]
+id = 0x91020CDD  # crc32("sd490208600")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490208600" }, model = 0xDCB12FD3 }
+
+[[add]]
+id = 0x02F1273B  # crc32("sd490016400")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd490016400" }, model = 0x4F420435 }
+
+# Destin Billows (sd_destin_billows.toml, a .glb figure built on sd490016400): added by hand, same rule.
+[[add]]
+id = 0x936E9F0A  # crc32("sd_destin_billows")
+from = 0x21320D2B  # a000010
+cells = { name = { text = "sd_destin_billows" }, model = 0x58805449 }

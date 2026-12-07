@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tim_bergoods"  # Tim Bergoods
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whd00240 = 29  # Land of Ice
+whs00200 = 36  # Freeze Shot
+whd00390 = 59  # Double Cyclone
+
+[[edit.cards]]
+id = "c01008580"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 273, technique = 282, pressure = 171, physical = 135, intelligence = 224, agility = 158, freedom = 64 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008580"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tim Bergoods: Prudent Pulse
+[[edit.embed.add]]
+id = "c01008580_prudent_pulse"
+blocks = ["ie1_tensioncost_team_minus3", "ie1_card_c01008580"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008580"
+passive = "c01008580_prudent_pulse"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008580"
+passive = "signature_c01008580"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008580"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Prudent Pulse[C]\\nTension cost [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso prudente[C]\\nCoste de tensión [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls prudent[C]\\nCoût de tension [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Umsichtiger Puls[C]\\nSpannungskosten [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Polso prudente[C]\\nCosto tensione [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso prudente[C]\\nCusto de tensão [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]慎重な脈動[C]\\nチーム全員のテンション消費[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]谨慎脉搏[C]\\n全队士气消耗[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]謹慎脈搏[C]\\n全隊士氣消耗[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008580"
+hair = "#77934F"
+face = "#E7AF71"
+iris = "#000000"
+skin = "#E7AF71"

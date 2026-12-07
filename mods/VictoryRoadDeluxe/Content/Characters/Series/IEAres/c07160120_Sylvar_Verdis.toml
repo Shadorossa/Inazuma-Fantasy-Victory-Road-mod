@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sylvar_verdis"  # Sylvar Verdis
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+who00630 = 30  # Ultra Moon
+whd00540 = 38  # Diabolical Cut
+who00650 = 38  # Devil Ball
+
+[[edit.cards]]
+id = "c07160120"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 171, control = 197, technique = 205, pressure = 228, physical = 230, intelligence = 271, agility = 209, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07160120"
+tags = ["mystic", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07160120_phantom_burst"
+blocks = ["gx_ares_when_possession_change_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_minus1", "gx_ares_card_c07160120"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07160120"
+passive = "c07160120_phantom_burst"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07160120"
+passive = "signature_c07160120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07160120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Phantom Burst[C]\\nOn stealing the ball: rival team tension [CPASSIVE01]-1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Tirón fantasma[C]\\nAl robar el balón: tensión del rival [CPASSIVE01]-1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Accélération fantôme[C]\\nEn récupérant le ballon :\\ntension de l'équipe adverse [CPASSIVE01]-1[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Phantomsprint[C]\\nBei Balleroberung:\\nSpannung des gegnerischen Teams [CPASSIVE01]-1[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Scatto fantasma[C]\\nQuando recupera palla:\\ntensione della squadra avversaria [CPASSIVE01]-1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Arranque fantasma[C]\\nAo recuperar a bola:\\ntensão do time adversário [CPASSIVE01]-1[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]幻の加速[C]\\nボール奪取時：相手チームのテンション[CPASSIVE01]-1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]幽灵加速[C]\\n抢断成功时：对方的士气[CPASSIVE01]-1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]幽靈加速[C]\\n搶斷成功時：對方的士氣[CPASSIVE01]-1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07160120"
+hair = "#6B865B"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

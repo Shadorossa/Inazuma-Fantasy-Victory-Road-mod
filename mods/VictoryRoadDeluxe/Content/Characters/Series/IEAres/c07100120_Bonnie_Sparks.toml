@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bonnie_sparks"  # Bonnie Sparks
+birthday = { month = 8, day = 11 }
+
+[edit.moves]
+whd00480 = 13  # Ignited Steal
+whd00140 = 30  # Defence Scan
+who00420 = 38  # Meteor Shower
+whd00690 = 38  # Zigzag Flame
+
+[[edit.cards]]
+id = "c07100120"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 174, control = 177, technique = 192, pressure = 262, physical = 239, intelligence = 263, agility = 158, freedom = 162 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07100120"
+tags = ["rebel", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bonnie Sparks: Blazing Step
+[[edit.embed.add]]
+id = "c07100120_blazing_step"
+blocks = ["gx_ares_when_possession_change_by_self", "gx_ares_stack_max3_0s_per_half", "gx_ares_tension_1", "gx_ares_card_c07100120"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07100120"
+passive = "c07100120_blazing_step"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07100120"
+passive = "signature_c07100120"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07100120"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blazing Step[C]\\nOn stealing the ball: team tension [CPASSIVE01]+1[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Paso en llamas[C]\\nAl robar el balón: tensión del equipo [CPASSIVE01]+1[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Pas enflammé[C]\\nEn récupérant le ballon : tension de son équipe [CPASSIVE01]+1[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Flammenschritt[C]\\nBei Balleroberung: Spannung seines Teams [CPASSIVE01]+1[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Passo in fiamme[C]\\nQuando recupera palla:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Passo em chamas[C]\\nAo recuperar a bola: tensão do seu time [CPASSIVE01]+1[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]炎の一歩[C]\\nボール奪取時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]烈焰之步[C]\\n抢断成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]烈焰之步[C]\\n搶斷成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07100120"
+hair = "#73517F"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

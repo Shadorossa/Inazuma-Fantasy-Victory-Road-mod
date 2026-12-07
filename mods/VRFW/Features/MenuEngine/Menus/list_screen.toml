@@ -1,0 +1,51 @@
+type = "VRFW.Menu"
+schema = 2
+
+# The list screen preset (docs/framework/list-screen.md): the setting VRFW's card box and list panel and a mod's own list
+# screens share. A [[VRFW.MenuScreen]] with preset = "VRFW.list_screen" starts from it: the save list screen's frame
+# (input anchor save01_02_list_item, header, guide line, cursor, button guide), its own pools in [rows] pools (plates of
+# vrfw_pc_plate, text lines of save01_02_list_item, cards ...) laid after the background, and its own commands and
+# resources. Its script builds on VRFW.list_screen (Features/MenuEngine/Patches/all/096_list_screen.lua).
+[[VRFW.MenuScreenPreset]]
+id = "VRFW.list_screen"
+like = "language_option_menu"
+# input priority 240: above the menu it opens over, under the question / message windows
+set = { priority = 240 }
+base = "savedata_management_menu"
+pool_after = "mainmenu90_00_background"
+# a pool with its own object: anchored left, rate 0.2 (the window keeps its places at 16:9 and 21:9); its group row
+# loads it with the screen's own group
+pool = { align = [1, 8], scale = 0.20000000298023224, flags = [0, 0, 0, 0, 1, 0], group_flags = [1] }
+
+[VRFW.MenuScreenPreset.rows]
+layer = [
+    { layer = "save01_01_list_attach_base", object = "vrfw_pr_rows" },
+    { layer = "save01_02_list_item", count = 1 },
+    { layer = "mainmenu90_00_background" },
+    { layer = "mainmenu90_01_header" },
+    { layer = "mainmenu90_05_content_guide_line01" },
+    { layer = "cmn05_01_cursor" },
+    { layer = "mainmenu01_10_return_arrow_button_guide" },
+    { layer = "mainmenu01_06_base_button_guide" },
+    { layer = "mainmenu01_07_button_guide" },
+]
+group_base = [
+    { layer = "mainmenu90_00_background", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "mainmenu90_01_header", flags = [0, 1, 1, 0, 1, 0] },
+    { layer = "cmn05_01_cursor", flags = [0, 0, 1, 0, 1, 0] },
+    { layer = "save01_01_list_attach_base", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "save01_02_list_item", flags = [1, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu90_05_content_guide_line01", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_10_return_arrow_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_06_base_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+    { layer = "mainmenu01_07_button_guide", flags = [0, 1, 0, 0, 1, 0] },
+]
+# the shared group; the screen's own group (named as the screen) follows over the other group_base rows
+group = [
+    { group = "common", slice = [0, 3] },
+]
+focus_group = [
+    { layer = "save01_02_list_item", flags = [0, 0, 0], slice = [0, 1] },
+]
+shift_base = []
+shift = []

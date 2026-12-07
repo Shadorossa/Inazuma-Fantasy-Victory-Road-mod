@@ -1,0 +1,235 @@
+-- Kit combination (docs/framework/kit-combination.md): a team set whose players wear four kits of the player's choice,
+-- one per look: the field players and the keepers, at home and away (each kit in its row of that side). The choice is
+-- kept per team set in the save; the card look run time (crates/vrfw/game/scripts/src/scripts/native/card_look.rs)
+-- dresses the match models, the menu models, the face icons and the substitution refresh of the players this script
+-- lists in one native table. A preview (a picker) shows a combination, or none, for the team set in use without saving
+-- it. The table is written at a choice, a preview, a roster signal and a match start: nothing is read per frame. Look
+-- only: no gameplay data.
+
+KitCombination = KitCombination or {}
+
+local LookPlayers = require "lib/team_loadout/look_players"
+
+local info, warn = VRFW.logger("kit_combination")
+
+-- the save document of the choices: { version, sets = { [team set] = { field_home, keeper_home, field_away,
+-- keeper_away } } } (kit uniform ids, 0 = the team's kit)
+local BLOB = "vrfw_kit_combination.json"
+local FILE_VERSION = 1
+-- The keeper kit choices this document replaces ({ version, sets = { [team set] = keeper kit } }, 2026-12-07): read
+-- into the document of their slot (players in the team's kit, keepers in the chosen kit), then set aside. A Lua step:
+-- the team's kit lives only in the game's memory, so a combination keeps 0 there.
+local FORMER_BLOB = "vrfw_keeper_kit.json"
+
+-- The four looks, in the order of the native table's look key (card_look.rs `combination_look`).
+local LOOKS = { "field_home", "keeper_home", "field_away", "keeper_away" }
+
+-- The native table the card look run time reads: { kind, id, look } of the team set's players
+-- (lib/team_loadout/look_players) -> the kit of that look.
+local TABLE = "KitCombination"
+
+local ROSTER_SIGNAL = "script:signal:VRFW.team_roster"
+
+local function set_key(set)
+  return tostring(math.floor(set))
+end
+
+-- A kit uniform id given by a caller: a whole number from 0 (0 = the team's kit), else nil.
+local function kit_of(value)
+  if type(value) ~= "number" or value < 0 or value ~= math.floor(value) then return nil end
+  return value
+end
+
+-- A combination given by a caller or read from the save (the four kits by look name or in LOOKS order): its saved
+-- form, nil when a kit is not a kit or every kit is the team's.
+local function combination_of(value)
+  if type(value) ~= "table" then return nil end
+  local c, any = {}, false
+  for i, look in ipairs(LOOKS) do
+    local given = value[look]
+    if given == nil then given = value[i] end
+    local kit = kit_of(given)
+    if kit == nil then return nil end
+    c[look] = kit
+    any = any or kit ~= 0
+  end
+  return any and c or nil
+end
+
+local function combination_text(c)
+  local words = {}
+  for i, look in ipairs(LOOKS) do
+    words[i] = string.format("0x%08X", c[look])
+  end
+  return table.concat(words, "/")
+end
+
+-- The former keeper kit choices of `slot` as combinations; nil when that slot has none.
+local function former_sets(slot)
+  local text, why = VRFW.save.doc.read_text(FORMER_BLOB, slot)
+  if text == nil or text == "" then
+    if why ~= nil then warn(string.format("slot %s: %s not read (%s): not converted", tostring(slot), FORMER_BLOB, tostring(why))) end
+    return nil
+  end
+  local ok, f = pcall(VRFW.json.decode, text)
+  if not ok or type(f) ~= "table" or type(f.sets) ~= "table" then
+    warn(string.format("slot %s: %s is not a keeper kit document: not converted", tostring(slot), FORMER_BLOB))
+    return nil
+  end
+  local sets = {}
+  for key, kit in pairs(f.sets) do
+    local c = combination_of({ 0, kit, 0, kit })
+    if c ~= nil then sets[tostring(key)] = c end
+  end
+  return sets
+end
+
+local STORE
+STORE = VRFW.save.doc.new(BLOB, {
+  aside = false,
+  pretty = true,
+  log = "kit combination",
+  default = function(slot)
+    local sets = slot ~= nil and former_sets(slot) or nil
+    return { version = FILE_VERSION, sets = sets or {}, from_former = sets ~= nil }
+  end,
+  decode = function(f)
+    local sets = {}
+    for key, value in pairs(type(f.sets) == "table" and f.sets or {}) do
+      sets[tostring(key)] = combination_of(value)
+    end
+    f.sets, f.version = sets, FILE_VERSION
+    return f
+  end,
+  -- a slot's first read with a former keeper kit document: the converted choices are written, the former file set aside
+  loaded = function(doc, slot, state)
+    if state ~= "new" or doc.from_former ~= true then return end
+    doc.from_former = nil
+    local okl, locked = pcall(VRFW.slots.locked)
+    if okl and locked == slot then return end
+    local ok, where = STORE:put(doc, slot, true)
+    if not ok then
+      warn(string.format("slot %s: the keeper kit choices were not converted (%s)", tostring(slot), tostring(where)))
+      return
+    end
+    local aside, note = VRFW.save.doc.set_aside(FORMER_BLOB, slot)
+    info(string.format("slot %s: keeper kit choices converted to kit combinations -> %s; %s %s", tostring(slot),
+      tostring(where), FORMER_BLOB, aside and ("set aside: " .. tostring(note)) or ("not set aside: " .. tostring(note))))
+  end,
+})
+
+-- the entries last written to the table, as text (an unchanged list is not written again)
+local published = nil
+-- the combination a picker shows for a team set, not saved: { set, combination } (combination nil = none)
+local preview = nil
+
+-- The combination the players of team set `set` wear now: the preview's, else the saved one; nil = none.
+local function shown(set)
+  if preview ~= nil and preview.set == set then return preview.combination end
+  local f = STORE:get()
+  return type(f) == "table" and f.sets[set_key(set)] or nil
+end
+
+-- The players of the team set in use with its combination (none without one) into the native table.
+local function publish(why)
+  local set = LookPlayers.worn_set()
+  local c = set >= 0 and shown(set) or nil
+  local entries, words = {}, {}
+  if c ~= nil then
+    local keys, listed = LookPlayers.member_keys(set)
+    if keys == nil then
+      warn(string.format("%s: the members of team set %d are not readable (%s): no kit combination", why, set, tostring(listed)))
+    else
+      words = listed
+      for _, key in ipairs(keys) do
+        for i, look in ipairs(LOOKS) do
+          if c[look] ~= 0 then entries[#entries + 1] = { { key[1], key[2], i }, c[look] } end
+        end
+      end
+    end
+  end
+  local text = ""
+  if #words > 0 then text = string.format("%s:%s:%s", set_key(set), combination_text(c), table.concat(words, ",")) end
+  if text == published then return end
+  local ok, e = pcall(VRFW.native.table_replace, TABLE, nil, entries)
+  if not ok then
+    warn(string.format("%s: the kit combination players were not written (%s)", why, tostring(e)))
+    return
+  end
+  published = text
+  info(string.format("%s: %s", why, #words > 0
+    and string.format("team set %d wears %s (%d player(s) listed)", set, combination_text(c), #words) or "no kit combination"))
+end
+
+-- The combination a caller gives as one table or as the four kits in LOOKS order (a menu script passes numbers).
+local function given(combination, ...)
+  if type(combination) == "number" then return { combination, ... } end
+  return combination
+end
+
+--- CMND_VRFW_KIT_COMBINATION (team set[, combination]) -> true and the four kits field_home, keeper_home, field_away,
+--- keeper_away (0 = the team's kit), false when the team set has none; with `combination` (the four kits, by name or in
+--- that order, or as four arguments) it is saved first, `false` clears it. A combination that is not one is refused:
+--- false.
+function KitCombination.Choice(set, ...)
+  if type(set) ~= "number" or set < 0 then return false end
+  local combination = given(...)
+  local f = STORE:get()
+  if type(f) ~= "table" then return false end
+  local key = set_key(set)
+  if combination ~= nil then
+    local want = nil
+    if combination ~= false then
+      want = combination_of(combination)
+      if want == nil then
+        warn(string.format("team set %s: not a kit combination: not saved", key))
+        return false
+      end
+    end
+    f.sets[key] = want
+    local ok, where = STORE:put(f, nil, true)
+    if ok then
+      info(string.format("team set %s: kit combination %s -> %s", key, want and combination_text(want) or "none", tostring(where)))
+    else
+      warn(string.format("team set %s: kit combination not saved (%s)", key, tostring(where)))
+    end
+    publish("choice")
+  end
+  local c = f.sets[key]
+  if c == nil then return false end
+  return true, c.field_home, c.keeper_home, c.field_away, c.keeper_away
+end
+
+--- CMND_VRFW_KIT_COMBINATION_PREVIEW (team set[, combination]) -> true when shown: the team set's players show
+--- `combination` (a table or four arguments, as CMND_VRFW_KIT_COMBINATION) without saving it, `false` shows none (a
+--- whole kit's preview); with no combination the preview ends and the saved combination shows again.
+function KitCombination.Preview(set, ...)
+  if type(set) ~= "number" or set < 0 then return false end
+  local combination = given(...)
+  if combination == nil then
+    preview = nil
+  elseif combination == false then
+    preview = { set = set }
+  else
+    local c = combination_of(combination)
+    if c == nil then return false end
+    preview = { set = set, combination = c }
+  end
+  publish(combination == nil and "preview end" or "preview")
+  return true
+end
+
+VRFW.on(ROSTER_SIGNAL, function()
+  publish("roster")
+end)
+
+-- A slot load only forgets the last list and the preview: the team loadout script (order 980, after this one) publishes
+-- the new slot's worn team set at its own slot load and sends the roster signal, which writes the list.
+VRFW.on("save:slot_load", function()
+  published, preview = nil, nil
+end)
+
+VRFW.on("match:start_request", function()
+  preview = nil
+  publish("match start")
+end)

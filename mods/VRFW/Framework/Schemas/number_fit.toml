@@ -13,7 +13,7 @@ doc_es = "Una capa de menú cuyos números se comprimen para caber en un número
 
 [add.entry.NumberFit]
 doc = "A menu layer whose numbers are squeezed to the width of `digits` digits when they have more"
-layer = { type = "string", required = true, doc = "the layer's name in its menu setting (the name the game's set number command gets)" }
+layer = { type = "string", doc = "the layer's name in its menu setting (the name the game's set number command gets); left out with `node` and `number`: every layer that draws that number (copies of its menu object included)" }
 digits = { type = "int", default = 3, min = 1, max = 9, doc = "digits the layout was designed for: a value with more is drawn at that width" }
 shrink = { type = "string", default = "width", doc = "\"width\" (only narrower: same height and baseline) or \"both\" (smaller in both directions)" }
 node = { type = "string", doc = "a joint of the layer's layout that holds one number: only that joint is squeezed, around its own origin, and the rest of the layer keeps its size (needs `number`)" }

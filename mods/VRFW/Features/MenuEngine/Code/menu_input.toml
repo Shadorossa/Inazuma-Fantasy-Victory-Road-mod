@@ -1,0 +1,45 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Menu diagnostics: menu object states, the menu controller's event lists and a list row's decide.
+
+# Menu controller singleton.
+[[VRFW.Global]]
+name = "menu_controller"
+game = "Menu.Controller"
+
+# CMenu* MenuFind(u32 nameCrc): the open menu object of that name, or null.
+[[VRFW.Function]]
+name = "MenuFind"
+game = "Menu.Find"
+arguments = ["u32"]
+returns = "ptr"
+
+# (menu crc32) -> "state S build_only B open_held H open_phase P load_group G opening <layers>" | "gone": where an open
+# menu object's update stands (MenuObject in the game profile's structs.toml); the match load trail reads it.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_OBJECT_STATE"
+handler = "MenuInput.ObjectState"
+needs = ["MenuFind"]
+
+# TEMP (careerteam, 2026-12-06): () -> "params_pending P resources R script S script+8 S8 | <object state>" | "gone":
+# the sub_window object and the gates of its Step (the team page's sub window trace, 139_sub_window_trace.lua)
+[[VRFW.Command]]
+name = "CMND_VRFW_TRACE_SUB_WINDOW"
+handler = "MenuInput.SubWindowTrace"
+needs = ["MenuFind"]
+
+# (menu crc32, layer crc32, row) -> true | false, why: the game's own decide of a list row (the menu object's
+# DecideFocus slot): OnDecideFocus runs in the menu's callback coroutine, as after the player's Accept
+# (docs/framework/modes-hub.md §56; VRFW.direct_row presses its rows with it)
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_DECIDE"
+handler = "MenuInput.Decide"
+needs = ["MenuFind"]
+
+# (menu crc32) -> "queue N [event/arg ...] deferred M [...] busy B": the menu controller's event lists, the records of
+# that menu (docs/framework/diagnostics.md «Match load trail»)
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_EVENTS"
+handler = "MenuInput.Events"
+needs = ["menu_controller"]

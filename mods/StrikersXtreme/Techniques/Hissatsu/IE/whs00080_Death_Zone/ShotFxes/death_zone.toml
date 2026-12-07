@@ -1,0 +1,37 @@
+type = "VRFW.ShotFx"
+# Death Zone: the in-flight aura made from the cut-in's shot cut (c0040, frames 612-646 looped, x1): the purple energy
+# sphere round the ball (core glow, purple and pink rings, aura shell), every card turned to the camera so it reads round
+# from any side. Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this
+# recipe (no step outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "death_zone"
+title = "Death Zone"
+techniques = ["whs00080"]
+event = "ev60_00080"
+source = "ev60000800"
+object = "ev6008dz00"
+cut = "c0040"
+parts = ["_828__15g01_ball_tama_m_Z", "_829_ball_center_Light", "_830_ball_ring_purple_Z", "_831__15g05_ball_tama_ringB_Z", "_854_ball_aura_Z", "_854_ball_aura_side_Z1", "_860_ball_ring_pink_Z", "_870_ball_ring_pink_Line_Z1"]
+kick_frame = 612
+hold_frame = 646
+flight = [612, 646]
+from_start = true
+hold_single_tracks = true
+reveal = []
+tail_fade = 0.0
+side_dist = 4.0
+side_back = 0.5
+billboard = ["_828__15g01_ball_tama_m_Z", "_829_ball_center_Light", "_830_ball_ring_purple_Z", "_831__15g05_ball_tama_ringB_Z", "_854_ball_aura_Z", "_854_ball_aura_side_Z1", "_860_ball_ring_pink_Z", "_870_ball_ring_pink_Line_Z1"]
+cycle = [
+  { part = "_828__15g01_ball_tama_m_Z", first = 612, last = 646 },
+  { part = "_829_ball_center_Light", first = 612, last = 646 },
+  { part = "_830_ball_ring_purple_Z", first = 612, last = 646 },
+  { part = "_831__15g05_ball_tama_ringB_Z", first = 612, last = 646 },
+  { part = "_854_ball_aura_Z", first = 612, last = 646 },
+  { part = "_854_ball_aura_side_Z1", first = 612, last = 646 },
+  { part = "_860_ball_ring_pink_Z", first = 612, last = 646 },
+  { part = "_870_ball_ring_pink_Line_Z1", first = 612, last = 646 },
+  { part = "main_new_scl", first = 612, last = 646 },
+]

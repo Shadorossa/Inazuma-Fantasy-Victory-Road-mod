@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11801050"  # Hekyll Jyde
+
+[edit.moves]
+whd00150 = 13  # Ghost Pull
+whs00020 = 30  # Twin Boost
+whd00090 = 30  # Shadow Stitch
+who00160 = 38  # Afterimage
+
+[[edit.cards]]
+id = "c11801050"  # DF/FW · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 192, technique = 185, pressure = 211, physical = 251, intelligence = 236, agility = 194, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11801050"
+tags = ["mystic", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11801050_protective_calm"
+blocks = ["ie1_score_leading", "ie1_techniquepower_team_catch_block_2", "ie1_card_c11801050"]
+icon = "VictoryRoadDeluxe.passive_catch_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11801050"
+passive = "c11801050_protective_calm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c11801050"
+passive = "signature_c11801050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11801050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Protective Calm[C]\\nWhen winning:\\n[CPASSIVE01]catch[C] and [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Calma que protege[C]\\nSi va ganando:\\npoder de [CPASSIVE01]parada[C] y [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calme protecteur[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]arrêt[C] et [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Schützende Ruhe[C]\\nBei Führung:\\n[CPASSIVE01]Fang[C] und [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calma protettiva[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]parata[C] e [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Calma que protege[C]\\nSe estiver ganhando:\\npoder de [CPASSIVE01]defesa[C] e [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]守る静寂[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]守护的沉静[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]守護的沉靜[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801050"
+hair = "#858D85"
+face = "#DECDBA"
+iris = "#5E5E5E"
+skin = "#DECDBA"

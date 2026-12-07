@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "meowlinda_purrsival"  # Meowlinda Purrsival
+
+[edit.moves]
+who00100 = 13  # Black Magic
+who00500 = 25  # Heel Drop
+who00420 = 29  # Meteor Shower
+whd00540 = 58  # Diabolical Cut
+
+[[edit.cards]]
+id = "c03037350"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 190, technique = 182, pressure = 225, physical = 232, intelligence = 251, agility = 207, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037350"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037350_bastion_of_the_rock"
+blocks = ["ie3_when_block_won_by_team", "ie3_by_captain", "ie3_stack_max3_60s", "ie3_techniquepower_self_block_5", "ie3_card_c03037350"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037350"
+passive = "c03037350_bastion_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037350"
+passive = "signature_c03037350"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037350"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bastion of the Rock[C]\\nWhen a «Captain» teammate wins a block:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Bastión de la roca[C]\\nCuando un compañero «Capitán» gana un bloqueo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Bastion du roc[C]\\nQuand un coéquipier «Capitaine» remporte un blocage :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Bastei des Felsens[C]\\nWenn ein «Kapitän»-Mitspieler einen Block gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Bastione della roccia[C]\\nQuando un compagno «Capitano» vince un blocco:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Bastião da rocha[C]\\nQuando um colega «Capitão» ganha um bloqueio:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]岩の砦[C]\\n「キャプテン」の味方のブロック成功時：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]岩之堡垒[C]\\n「队长」的队友拦截成功时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]岩之堡壘[C]\\n「隊長」的隊友攔截成功時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037350"
+hair = "#A2300D"
+face = "#ECB990"
+iris = "#0075A9"
+skin = "#ECB990"

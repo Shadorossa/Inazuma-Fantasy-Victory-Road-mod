@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "roger_pialat"  # Roger Pialat
+
+[edit.moves]
+whk00650 = 1  # The Stinger
+whk00480 = 13  # God Hand
+whk00610 = 55  # Galatyn
+whk00550 = 60  # God Catch
+
+[[edit.cards]]
+id = "c03032410"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 138, control = 227, technique = 236, pressure = 240, physical = 240, intelligence = 259, agility = 281, freedom = 35 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032410"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Roger Pialat: Elegance Between the Posts
+[[edit.embed.add]]
+id = "c03032410_elegance_between_the_posts"
+blocks = ["ie3_count_rose_griffons_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03032410"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032410"
+passive = "c03032410_elegance_between_the_posts"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_rose_griffons_team_max3"
+trait = "ie3_trait_rose_griffons"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032410"
+passive = "signature_c03032410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Elegance Between the Posts[C]\\nPer teammate from [CPASSIVE01]Rose Griffons[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Elegancia bajo palos[C]\\nPor cada aliado de [CPASSIVE01]Grifos de Rosa[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Élégance entre les poteaux[C]\\nPar allié de [CPASSIVE01]Roses Griffons[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Eleganz zwischen den Pfosten[C]\\nPro Mitspieler von [CPASSIVE01]Rosane Greifen[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Eleganza tra i pali[C]\\nPer ogni alleato di [CPASSIVE01]Grifoni della Rosa[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Elegância sob as traves[C]\\nPor cada aliado de [CPASSIVE01]Grifo das Rosas[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]ゴール前の優雅[C]\\nピッチ上の[CPASSIVE01]ローズグリフォン[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]门前的优雅[C]\\n场上每有1名[CPASSIVE01]玫瑰狮鹫[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]門前的優雅[C]\\n場上每有1名[CPASSIVE01]玫瑰葛利芬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032410"
+hair = "#7E7961"
+face = "#ECB990"
+iris = "#B64B39"
+skin = "#ECB990"

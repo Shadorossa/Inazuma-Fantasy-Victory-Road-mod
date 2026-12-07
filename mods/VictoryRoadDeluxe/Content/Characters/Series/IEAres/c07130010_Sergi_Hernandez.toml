@@ -1,0 +1,129 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sergi_hern_ndez"  # 
+birthday = { month = 9, day = 11 }
+growth_pattern = 1
+rank = 3
+growth = "normal"
+
+[[edit.cards]]
+id = "c07130010"  # MF/FW · mountain
+stats = { kick = 284, control = 259, technique = 289, pressure = 190, physical = 193, intelligence = 259, agility = 166, freedom = 138 }
+cells = { rogue_rarity = 5 }
+
+[edit.cards.moves]
+whs03000 = 13  # Diamond Ray
+whs03140 = 20  # Diamond Cutter
+whd01560 = 30  # Formidable Fortress
+whs03240 = 38  # Perseus Strike
+
+[[edit.cards]]
+id = "c07130010_2"  # DF/FW · forest
+stats = { kick = 246, control = 204, technique = 220, pressure = 228, physical = 248, intelligence = 305, agility = 180, freedom = 138 }
+
+[edit.cards.moves]
+whs03000 = 13  # Diamond Ray
+whs03140 = 20  # Diamond Cutter
+whd01560 = 30  # Formidable Fortress
+whs03240 = 38  # Perseus Strike
+
+[[edit.cards]]
+id = "c07130010@hero5"  # special card, list of card 0xDF79536D
+
+[edit.cards.moves]
+whs03000 = 13  # Diamond Ray
+whs03140 = 20  # Diamond Cutter
+whd01560 = 30  # Formidable Fortress
+whs03240 = 38  # Perseus Strike
+
+[[edit.cards]]
+id = "c07130010@hero6"  # special card, list of card 0xDF79536D
+
+[edit.cards.moves]
+whs03000 = 13  # Diamond Ray
+whs03140 = 20  # Diamond Cutter
+whd01560 = 30  # Formidable Fortress
+whs03240 = 38  # Perseus Strike
+
+[[edit.cards]]
+id = "c07130010@fabled"  # special card, list of card 0xDF79536D
+
+[edit.cards.moves]
+whs03000 = 13  # Diamond Ray
+whs03140 = 20  # Diamond Cutter
+whd01560 = 30  # Formidable Fortress
+whs03240 = 38  # Perseus Strike
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130010"
+tags = ["captain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07130010_formidable_fortress"
+blocks = ["gx_ares_count_los_invencibles_team_max3", "gx_ares_techniquepower_self_block_5", "gx_ares_card_c07130010"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130010"
+passive = "c07130010_formidable_fortress"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_los_invencibles_team_max3"
+trait = "gx_ares_trait_los_invencibles"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130010"
+passive = "signature_c07130010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Formidable Fortress[C]\\nPer teammate from [CPASSIVE01]Los Invencibles[C] on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Fortaleza formidable[C]\\nPor cada aliado de [CPASSIVE01]Gigantes Invencibles[C] en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Forteresse redoutable[C]\\nPar allié de [CPASSIVE01]Los Invencibles[C] sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gewaltige Festung[C]\\nPro Mitspieler von [CPASSIVE01]Los Invencibles[C] auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Fortezza formidabile[C]\\nPer ogni alleato di [CPASSIVE01]Giganti Invincibili[C] in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Fortaleza formidável[C]\\nPor cada aliado de [CPASSIVE01]Colossos Invencíveis[C] em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鉄壁の要塞[C]\\nピッチ上の[CPASSIVE01]無敵のジャイアント[C]の味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]坚不可摧的堡垒[C]\\n场上每有1名[CPASSIVE01]无敌巨人[C]的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]堅不可摧的堡壘[C]\\n場上每有1名[CPASSIVE01]無敵巨人[C]的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130010"
+hair = "#866866"
+face = "#FDC7A1"
+iris = "#373634"
+skin = "#FDC7A1"

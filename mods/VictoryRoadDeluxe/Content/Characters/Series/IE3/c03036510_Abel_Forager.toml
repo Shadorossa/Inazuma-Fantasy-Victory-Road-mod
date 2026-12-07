@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "abel_forager"  # Abel Forager
+
+[edit.moves]
+whk00460 = 13  # Ice Block
+whk00610 = 34  # Galatyn
+whk00190 = 37  # Killer Blade
+whk00200 = 38  # Tsunami Wall
+
+[[edit.cards]]
+id = "c03036510"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 155, control = 212, technique = 174, pressure = 248, physical = 189, intelligence = 204, agility = 235, freedom = 194 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036510"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036510_delicate_touch_of_the_wind"
+blocks = ["ie3_stat_team_technique_2", "ie3_card_c03036510"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036510"
+passive = "c03036510_delicate_touch_of_the_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036510"
+passive = "signature_c03036510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Delicate Touch of the Wind[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque fino del viento[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher délicat du vent[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feines Gespür des Windes[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco fine del vento[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque fino do vento[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]風の繊細な手さばき[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之精妙触感[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之精妙觸感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036510"
+hair = "#6B4B54"
+face = "#FABC71"
+iris = "#D70202"
+skin = "#FABC71"

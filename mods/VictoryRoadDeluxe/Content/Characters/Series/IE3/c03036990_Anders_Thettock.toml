@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "anders_thettock"  # Anders Thettock
+
+[edit.moves]
+whs00750 = 13  # Gaia Break
+whs00280 = 22  # Reflect Buster
+whs00320 = 32  # Back Tornado
+whs01210 = 55  # Unicorn Boost
+
+[[edit.cards]]
+id = "c03036990"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 289, control = 242, technique = 207, pressure = 181, physical = 185, intelligence = 180, agility = 190, freedom = 95 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036990"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036990_freedom_of_play_of_the_rock"
+blocks = ["ie3_stat_team_agility_2", "ie3_card_c03036990"]
+icon = "VictoryRoadDeluxe.passive_agility_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036990"
+passive = "c03036990_freedom_of_play_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036990"
+passive = "signature_c03036990"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036990"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Freedom of Play of the Rock[C]\\nAgility [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Libertad de juego de la roca[C]\\nAgilidad [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Liberté de jeu du rocher[C]\\nAgilité [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Spielfreiheit des Felsens[C]\\nAgilität [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Libertà di gioco della roccia[C]\\nAgilità [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Liberdade de jogo da rocha[C]\\nAgilidade [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]岩の自由なプレー[C]\\nチーム全員のアジリティ[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之自由发挥[C]\\n全队敏捷[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之自由發揮[C]\\n全隊敏捷[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036990"
+hair = "#A99D97"
+face = "#ECB990"
+iris = "#B25B69"
+skin = "#ECB990"

@@ -29,12 +29,23 @@ M.LAYOUTS = { M.LAYOUT_PLAYER, M.LAYOUT_STAFF, M.LAYOUT_CARD, M.LAYOUT_NONE }
 --- Advanced: Unlock rules: only configured slots work, or every non-empty slot of a configurable player.
 M.UNLOCK_CONFIGURED, M.UNLOCK_ALL = "configured", "all"
 
--- the editor list's rows are pseudo character handles LIST_HANDLE_BASE + row index (at most LIST_HANDLE_MAX)
-local LIST_HANDLE_BASE, LIST_HANDLE_MAX = 0xE000, 0x0FFF
+-- the editor list's rows are pseudo character handles from + row index, at most to: VRFW's options.toml
+-- [config.passive_config] list_handles = [from, to], the one source (the CommandFilter answers rule reads it too)
+local LIST_HANDLES = "passive_config.list_handles"
+local list_from, list_to
+
+local function list_range()
+  if list_from == nil then
+    local r = VRFW.config(LIST_HANDLES, {}, nil, nil, "VRFW")
+    list_from, list_to = tonumber(r[1]) or -1, tonumber(r[2]) or -2
+  end
+  return list_from, list_to
+end
 
 --- Advanced: The 0-based row of an editor list row handle, nil for any other handle.
 function M.list_index(hdl)
-  if bit32.band(hdl, bit32.bnot(LIST_HANDLE_MAX)) == LIST_HANDLE_BASE then return bit32.band(hdl, LIST_HANDLE_MAX) end
+  local from, to = list_range()
+  if hdl >= from and hdl <= to then return hdl - from end
   return nil
 end
 

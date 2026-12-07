@@ -1,0 +1,34 @@
+type = "VRFW.ShotFx"
+# Dark Matter: the swirling head of the dark column with the ball inside it (centre_tip from the head's joint: the shot
+# cut has no ball), the column's bands and their long white glows coming out of the kick point behind it, the disc's
+# two glows collapsed (they share the kept glows' material), the loop's texture flows in whole periods (whole_flows).
+# Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step
+# outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "dark_matter"
+title = "Dark Matter"
+techniques = ["whs01350"]
+event = "ev60_01350"
+source = "ev60013500"
+object = "ev6013dm00"
+cut = "c0030"
+parts = ["_709_shoot_obi_top_uzu_ALP1", "_710_shoot_obi_top_uzu_ALP2", "_580_shoot_obi_uzu_ALP2", "_580_shoot_obi_uzu_ALP3", "_581_shoot_obi_uzu_ALP3", "_707_shoot_obi_uzu_ALP1", "_707_shoot_obi_uzu_ALP2", "_708_shoot_obi_uzu_ALP2", "_600_ball_white_tama_ALP12", "_603_ball_white_tama_ALP11", "_601_ball_white_tama_ALP14", "_604_ball_white_tama_ALP13"]
+kick_frame = 320
+hold_frame = 322
+axis = [0.0, 0.0, 1.0]
+align_to = ["_580_shoot_obi_uzu_ALP2", "_581_shoot_obi_uzu_ALP3", "_707_shoot_obi_uzu_ALP1", "_708_shoot_obi_uzu_ALP2"]
+scale = 0.55
+from_start = true
+hold_single_tracks = true
+side_dist = 12.0
+side_back = 1.5
+centre_tip = ["_709_shoot_obi_top_uzu_ALP1", "_710_shoot_obi_top_uzu_ALP2"]
+tip_radius = 0.25
+tip_back = 0.1
+reveal = ["_580_shoot_obi_uzu_ALP2", "_580_shoot_obi_uzu_ALP3", "_581_shoot_obi_uzu_ALP3", "_707_shoot_obi_uzu_ALP1", "_707_shoot_obi_uzu_ALP2", "_708_shoot_obi_uzu_ALP2", "_600_ball_white_tama_ALP12", "_603_ball_white_tama_ALP11"]
+tail_fade = 0.4
+collapse = ["_602_ball_white_tama_ALP8", "_605_ball_white_tama_ALP7"]
+whole_flows = true
+centre_joint = "_709_shoot_obi_top_uzu_ALP1"

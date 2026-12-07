@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shona_shopbell"  # Shona Shopbell
+
+[edit.moves]
+whk00190 = 7  # Killer Blade
+whk00330 = 7  # Claw Slash
+whk00360 = 12  # Flower Power
+whk00320 = 47  # Clone Block
+
+[[edit.cards]]
+id = "c02026780"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 211, technique = 155, pressure = 230, physical = 154, intelligence = 217, agility = 234, freedom = 162 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02026780"
+tags = ["wall", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02026780_gust_bolt"
+blocks = ["ie2_score_leading", "ie2_recasttime_self_catch_minus10", "ie2_card_c02026780"]
+icon = "VictoryRoadDeluxe.passive_recast_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02026780"
+passive = "c02026780_gust_bolt"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.RecastTime]]
+id = "ie2_recasttime_self_catch_minus10"
+percent = -10
+kinds = ["catch"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02026780"
+passive = "signature_c02026780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02026780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gust Bolt[C]\\nWhen winning: recast time of [CPASSIVE01]catch[C] moves [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Cerrojo de ráfaga[C]\\nSi va ganando: tiempo de recarga de [CPASSIVE01]parada[C] [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Verrou de rafale[C]\\nSi son équipe mène :\\ntemps de recharge de [CPASSIVE01]arrêt[C] [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Böenriegel[C]\\nBei Führung: Abklingzeit von [CPASSIVE01]Fang[C] [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Chiavistello di raffica[C]\\nSe è in vantaggio:\\ntempo di ricarica di [CPASSIVE01]parata[C] [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Ferrolho de rajada[C]\\nSe estiver ganhando:\\ntempo de recarga de [CPASSIVE01]defesa[C] [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]突風の閂[C]\\nリード中：[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]阵风门闩[C]\\n领先时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]陣風門閂[C]\\n領先時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026780"
+hair = "#7C514B"
+face = "#FECA88"
+iris = "#000000"
+skin = "#FFCA88"

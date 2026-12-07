@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "reed_harpen"  # Reed Harpen
+
+[edit.moves]
+whd00080 = 26  # Fake Ball
+whs00090 = 32  # Phantom Shot
+whs00800 = 48  # Security Shot
+whd00540 = 55  # Diabolical Cut
+
+[[edit.cards]]
+id = "c02025600"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 250, control = 238, technique = 234, pressure = 217, physical = 185, intelligence = 234, agility = 185, freedom = 49 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025600"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025600_root_gear"
+blocks = ["ie2_holder_striker_team", "ie2_recasttime_self_minus10", "ie2_card_c02025600"]
+icon = "VictoryRoadDeluxe.passive_recast_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025600"
+passive = "c02025600_root_gear"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025600"
+passive = "signature_c02025600"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025600"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Root Gear[C]\\nWhile a «Striker» teammate has the ball:\\nrecast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Engranaje de raíz[C]\\nCuando un compañero «Goleador» tiene el balón:\\ntiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Engrenage de racine[C]\\nQuand un coéquipier «Buteur» a le ballon :\\ntemps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Wurzelgetriebe[C]\\nWenn ein «Torjäger»-Mitspieler den Ball hat:\\nAbklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Ingranaggio di radice[C]\\nQuando un compagno «Bomber» ha palla:\\ntempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Engrenagem de raiz[C]\\nQuando um colega «Goleador» tem a bola:\\ntempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]根の歯車[C]\\n「ストライカー」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]树根齿轮[C]\\n「射手」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]樹根齒輪[C]\\n「射手」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025600"
+hair = "#7E8C53"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

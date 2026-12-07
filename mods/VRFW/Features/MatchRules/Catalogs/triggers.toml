@@ -1,0 +1,911 @@
+type = "VRFW.Rule.Catalog"
+schema = 1
+# Vocabulary of the behaviour rules: every trigger (`on`), effect (`do`) and condition (`when`) and what each allows.
+
+[[VRFW.RuleTrigger]]
+id = "frame:tick"
+number = 1
+fired_by = "hook bus unit_tick, once per frame of the actor loop (matches only)"
+
+[[VRFW.RuleTrigger]]
+id = "match:actor_tick"
+number = 2
+actor = true
+fired_by = "hook bus unit_tick, every actor on the pitch, every frame"
+
+[[VRFW.RuleTrigger]]
+id = "match:move_power"
+number = 3
+actor = true
+move = true
+fired_by = "Technique.Power post (0x14FB670)"
+
+[[VRFW.RuleTrigger]]
+id = "match:move_check"
+number = 4
+actor = true
+move = true
+fired_by = "Stamina.AuraCostCheck post (0x16A5F90): the HUD / input / AI availability of a slot"
+
+[[VRFW.RuleTrigger]]
+id = "match:block_battle"
+number = 5
+actor = true
+move = true
+fired_by = "hook bus battle_build pre, field-block types (profile Battle.FieldBlockTypeFirst..Last, 0xF-0x14 on v7.2.1): a field player's block against a shot in flight (basic block or block move) is built; the blocker and his block move, the rival = the shot"
+
+[[VRFW.RuleTrigger]]
+id = "mode:enter"
+number = 6
+fired_by = "current-mode service: the current key changes (the key entered: on = \"mode:enter:<key>\" or when.mode)"
+
+[[VRFW.RuleTrigger]]
+id = "mode:leave"
+number = 7
+fired_by = "current-mode service: the current key changes (the key left)"
+
+[[VRFW.RuleTrigger]]
+id = "match:start"
+number = 8
+fired_by = "current-mode service: in_match 0 -> 1"
+
+[[VRFW.RuleTrigger]]
+id = "match:end"
+number = 9
+fired_by = "current-mode service: in_match 1 -> 0"
+
+[[VRFW.RuleTrigger]]
+id = "script:signal"
+number = 10
+actor = true
+move = true
+fired_by = "a rule's do.signal, the Lua CMND_VRFW_RULE_SIGNAL, the export vrfw_rule_signal (actor / move as sent)"
+
+[[VRFW.RuleTrigger]]
+id = "match:dash"
+number = 11
+actor = true
+fired_by = "TeamDashStart pre (0x15EAFC0); arg = the dash type (1 dash, 2 dash attack)"
+
+[[VRFW.RuleTrigger]]
+id = "match:move_speed"
+number = 12
+actor = true
+fired_by = "GetUnitMoveSpeedRate post (0x1573BB0, own trampoline)"
+
+[[VRFW.RuleTrigger]]
+id = "match:aura_start"
+number = 13
+actor = true
+fired_by = "CanUseAuraSkill post (0x1579B70); arg = the aura attribute bit (1 keshin, 2 armour, 4 miximax, 8 soul, 16 bond, 64 mode change)"
+
+[[VRFW.RuleTrigger]]
+id = "match:tension_pay"
+number = 14
+actor = true
+move = true
+fired_by = "TensionPay pre (0x16FE5A0); arg = skill / concede / the kind number"
+
+[[VRFW.RuleTrigger]]
+id = "match:event_build"
+number = 15
+actor = true
+move = true
+fired_by = "Battle.CommandEventBuild pre (0x14DA3C0): the player and the move the command's scene shows, read as the game reads them (the keeper or the blocker for the keeper battles and the field blocks); arg = the command type (22 = aura exec)"
+
+[[VRFW.RuleTrigger]]
+id = "match:zone_check"
+number = 16
+actor = true
+fired_by = "CanStartZone post (0x1555850): the zone start check"
+
+[[VRFW.RuleTrigger]]
+id = "match:recast"
+number = 17
+actor = true
+move = true
+fired_by = "MatchSkillInstall post (0x16353A0): kick-off and in-match slot changes"
+
+[[VRFW.RuleTrigger]]
+id = "input:press"
+number = 18
+actor = true
+fired_by = "InputCmdOn post (0x4C9800): the first frame the game answers on; arg (required) = the input command (CMD_SHOOT …)"
+
+[[VRFW.RuleTrigger]]
+id = "input:hold"
+number = 19
+actor = true
+fired_by = "InputCmdOn post (0x4C9800): every frame the command is on; arg (required) = the input command"
+
+[[VRFW.RuleTrigger]]
+id = "input:release"
+number = 20
+actor = true
+fired_by = "frame poll: the command was on the frame before and is not now; arg (required) = the input command"
+
+[[VRFW.RuleTrigger]]
+id = "input:select"
+number = 21
+actor = true
+args = ["user", "rival", "team0", "team1"]
+fired_by = "frame poll of the controlled player: the side that switched"
+
+[[VRFW.RuleTrigger]]
+id = "match:clock"
+number = 22
+fired_by = "frame poll of the half's clock; arg (required) = the mark it fires at, once per half: game seconds (120) or a fraction of the period's regular length (2/3, mi + 0x1C); the rules' and the mod scripts' marks"
+
+[[VRFW.RuleTrigger]]
+id = "match:goal"
+number = 23
+actor = true
+args = ["user", "rival", "team0", "team1"]
+fired_by = "frame poll of the score: the side that scored, the scorer"
+
+[[VRFW.RuleTrigger]]
+id = "match:possession"
+number = 24
+actor = true
+args = ["change", "keep"]
+fired_by = "frame poll of the ball owner: the new owner"
+
+[[VRFW.RuleTrigger]]
+id = "match:foul"
+number = 25
+actor = true
+args = ["none", "card", "red"]
+fired_by = "frame poll of the current restart: the offender"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_save"
+number = 26
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "KeeperStageEvent post (0x14F11B0), saved set: the keeper and his move"
+
+[[VRFW.RuleTrigger]]
+id = "match:set_piece"
+number = 27
+actor = true
+fired_by = "frame poll of the current restart: a new restart, its kicker; arg = throw_in, corner, goal_kick, free_kick, offside, penalty (or 1-6)"
+
+[[VRFW.RuleTrigger]]
+id = "match:state_enter"
+number = 28
+fired_by = "frame poll of g_soccerState; arg = the state id (9 InPlay, 10 Restart, 11 HalfTime, 13 Goal, 14 FocusBtl …)"
+
+[[VRFW.RuleTrigger]]
+id = "match:state_leave"
+number = 29
+fired_by = "frame poll of g_soccerState; arg = the state id"
+
+[[VRFW.RuleTrigger]]
+id = "match:cutin_start"
+number = 30
+fired_by = "match events service: a scripted event starts playing; arg = its group (content\\defaults\\match_events.toml)"
+
+[[VRFW.RuleTrigger]]
+id = "match:cutin_end"
+number = 31
+fired_by = "match events service: that event stops playing; arg = the group"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_scene"
+number = 32
+actor = true
+move = true
+args = ["saved", "beaten"]
+fired_by = "match events service: the keeper battle's outcome scene is set up"
+
+[[VRFW.RuleTrigger]]
+id = "match:shot_start"
+number = 33
+actor = true
+move = true
+fired_by = "match events service: the ball enters the shot state; the actor = the shooter (the ball's last shot record)"
+
+[[VRFW.RuleTrigger]]
+id = "match:shot_end"
+number = 34
+actor = true
+move = true
+fired_by = "match events service: the ball leaves the shot state; the actor = the shooter (the ball's last shot record)"
+
+[[VRFW.RuleTrigger]]
+id = "match:duel_won"
+number = 35
+actor = true
+args = ["power_charge", "power_block", "move", "line", "duel"]
+fired_by = "match events service: FocusBattle_ExecResult post, the winner"
+
+[[VRFW.RuleTrigger]]
+id = "match:duel_lost"
+number = 36
+actor = true
+args = ["power_charge", "power_block", "move", "line", "duel"]
+fired_by = "match events service: FocusBattle_ExecResult post, the loser"
+
+[[VRFW.RuleTrigger]]
+id = "match:block_won"
+number = 37
+actor = true
+args = ["power_charge", "power_block", "move", "line", "duel"]
+fired_by = "match events service: FocusBattle_ExecResult post, the defender who won"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_beaten"
+number = 38
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "match events service: the keeper's scene with the shot winning (KeeperStageEvent)"
+
+[[VRFW.RuleTrigger]]
+id = "match:chain_window_start"
+number = 39
+args = ["user", "rival"]
+fired_by = "match events service: a shot can be chained now"
+
+[[VRFW.RuleTrigger]]
+id = "match:chain_window_end"
+number = 40
+args = ["user", "rival"]
+fired_by = "match events service: the chain window is over"
+
+[[VRFW.RuleTrigger]]
+id = "match:resource"
+number = 41
+actor = true
+fired_by = "framework services' events (match resources); arg = <key>:<event>"
+
+[[VRFW.RuleTrigger]]
+id = "match:extra_slot"
+number = 42
+actor = true
+fired_by = "framework services' events (extra slots); arg = <key>:<event>"
+
+[[VRFW.RuleTrigger]]
+id = "match:transform"
+number = 43
+actor = true
+fired_by = "framework services' events (transformations); arg = <key>:<event>"
+
+[[VRFW.RuleTrigger]]
+id = "match:field_mode"
+number = 44
+fired_by = "framework services' events (field mode); arg = <key>:<event>"
+
+[[VRFW.RuleTrigger]]
+id = "match:keeper_duel"
+number = 45
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "hook bus battle_build pre, keeper battle types 10 / 11 / 14 (KeeperBattleRequestBuild 0x14F1480): every shot that reaches the keeper; the keeper and his move; power_mult / power_add change the shot's power for that battle; gauge_damage_mult scales the damage the shot does to his gauge (the shot's power untouched)"
+
+[[VRFW.RuleTrigger]]
+id = "match:hissatsu_result"
+number = 46
+actor = true
+move = true
+args = ["won", "lost"]
+fired_by = "the outcome of a special move: the move its player executed last (its execution opened, within 8 s) and the focus duel that decided it (match events duel_won / duel_lost), or the keeper's move in a keeper battle (keeper_scene: saved = won)"
+
+[[VRFW.RuleTrigger]]
+id = "match:time_up"
+number = 47
+args = ["regular", "end"]
+fired_by = "frame poll of the period's clock in a timed period: regular = 2 game s before the period length (mi+0x1C), end = 2 game s before the period length + the added time (mi+0x2C00, where InPlay whistles); once per half each (end again after the added time grew)"
+
+[[VRFW.RuleTrigger]]
+id = "match:shot_through"
+number = 48
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "Shot.FieldBlockCommit post (0x14E7890): a shot beats a field player's block (battle types 0xF-0x14); the blocker and his block move, the rival = the shot; power_mult changes the ball's power left"
+
+[[VRFW.RuleTrigger]]
+id = "match:knockdown"
+number = 49
+actor = true
+move = true
+args = ["move", "basic"]
+fired_by = "Status.AddEx pre (0x15D3740) inside Duel.ExecResult (0x150D3F0): the focus duel's loser gets his loss status; the winner and his move, the rival = the loser; down_mult scales the status time"
+
+[[VRFW.RuleTrigger]]
+id = "match:crit_check"
+number = 50
+actor = true
+move = true
+fired_by = "Battle.CommandEventBuild pre (0x14DA3C0), the same hook as event_build: the command of a special move (the game's own command types: profile Battle.MoveCommandTypes; never an aura command) that no rule refused, once per execution, for the player its scene shows (user and CPU), the rival = the battle's other side (the focus duel's other side, the command's other slot); its rules answer crit_chance / crit_cap / crit_mult, one roll decides, a hit multiplies that player's move_power of that move while the execution is open (until its command finishes; a shot: until the shot ends)"
+
+[[VRFW.RuleTrigger]]
+id = "match:crit"
+number = 51
+actor = true
+move = true
+fired_by = "the crit_check roll hit (right after it): the player and his move"
+
+[[VRFW.RuleTrigger]]
+id = "match:ball_stopped"
+number = 52
+actor = true
+move = true
+args = ["keeper", "block"]
+fired_by = "the player stopped a shot by any means: keeper = a save (KeeperStageEvent post, saved set: catch or punch, with or without a move), block = a field block the shot does not win (Shot.FieldBlockCommit post, battle types 0xF-0x14)"
+
+[[VRFW.RuleTrigger]]
+id = "match:tension_gain"
+number = 53
+actor = true
+fired_by = "Tension.GainRequest pre (0x16FDE20): a team earns tension from play (a duel / scramble won or lost, a keeper battle, set plays…): the player who earned it (req +0; none for a team-wide gain: the actor then has only the team), arg = the gain kind (req +0x10); gain_mult scales the amount before the team's own gain rate (0xEBFA40) and the game's rounding to whole points"
+
+[[VRFW.RuleTrigger]]
+id = "match:foul_suffered"
+number = 54
+actor = true
+args = ["none", "card"]
+fired_by = "Match.FoulRestartBuild post (0x16CEE80): the pending foul (match info +0x2BE0, no offside) became its restart; the fouled player (+0x2BE8), the rival = the offender (+0x2BE4); card = the foul gave a card"
+
+[[VRFW.RuleTrigger]]
+id = "match:card_shown"
+number = 55
+actor = true
+args = ["yellow", "red"]
+fired_by = "Match.AddCard (0x1572670): the card bit the game just set on the member; red = sent off (the second card)"
+
+[[VRFW.RuleTrigger]]
+id = "match:duel_power"
+number = 56
+actor = true
+args = ["attack", "defense"]
+fired_by = "hook bus focus_update pre, once per focus duel when its battle runs (focus manager sub-state 2..8): each duel player (attack = the offense team's, defense = the other), the rival = the other duel player; power_mult scales his basic duel value (focus manager AT / DF, read by the line judge and its roll)"
+
+[[VRFW.RuleTrigger]]
+id = "match:catch_check"
+number = 57
+actor = true
+fired_by = "Keeper.CriticalCatchRateMult post (0x14D4AE0): the game reads a player's «Tasa de Parada» multiplier (the critical catch roll at the shot launch, 0x14F9EF0, and its previews); catch_mult scales his rate: criticalCatchPercentage x (1 + game multipliers + (catch_mult - 1)) + the additive part"
+
+[[VRFW.RuleTrigger]]
+id = "match:hissatsu_performed"
+number = 58
+actor = true
+move = true
+fired_by = "a special move is performed, once per use: its execution opens (CmdEventBuild of a move command, or Duel.ResolveMoveBattle of a focus duel; the same move again within 3 s is the same use); a power the game only asks (Technique.Power) is no use; its result, when a duel decides it, is match:hissatsu_result"
+
+[[VRFW.RuleTrigger]]
+id = "match:timed_event"
+number = 59
+fired_by = "a timed event of a [[timed_set]] starts or ends (docs/framework/timed-events.md): the argument is <flag>:start / <flag>:end, <flag> = <mod>.<set>.<event>; a match's end ends the running ones"
+
+[[VRFW.RuleTrigger]]
+id = "match:element_affinity"
+number = 60
+actor = true
+move = true
+args = ["attack", "defense", "element"]
+fired_by = "whether a player's element effects count. attack / defense: hook bus element_advantage post (Technique.ElementAdvantage 0x16A6210), each player of a battle with his move, the rival = the other player; block = true leaves the battle with no element advantage (flag 0, both rates 1.0). element: asked (rules only, no gates, kept 1 s) for his own element effects; block = true takes the game's same-element bonus out of his moves and makes every element condition about him fail"
+
+[[VRFW.RuleTrigger]]
+id = "match:kizuna_gain"
+number = 61
+actor = true
+fired_by = "Match.PassKizunaGain post (0x16DE410): a completed pass added its kizuna (bond) gain to the receiver's team; the actor = the player who passed (the first argument), the rival = the receiver; kizuna_add adds kizuna points to the team that gained, kept within 0..maxKizunaPower"
+
+[[VRFW.RuleTrigger]]
+id = "match:dribble_won"
+number = 62
+actor = true
+args = ["power_charge", "power_block", "move", "line", "duel"]
+fired_by = "match events service: FocusBattle_ExecResult post, the winner when he is the side that had the ball (a dribble past his rival, with a special move or not); the rival = the player he beat; arg = the duel kind, as duel_won"
+
+[[VRFW.RuleTrigger]]
+id = "match:geoglyph_effect"
+number = 63
+actor = true
+fired_by = "Match.SpecialTacticsApply (0x1581520, game::SoccerCommandEffectSpecialTactics slot 4): a team's active special tactic (its geoglyph) runs its effects on the players it reaches, every frame; the actor = the team only (no player), asked at most every 250 ms per team; geoglyph_mult scales what the tactic adds to those players' modifiers"
+
+[[VRFW.RuleTrigger]]
+id = "match:foul_chance"
+number = 64
+actor = true
+fired_by = "Match.FoulRate (0x169A310): the chance (0..1) that a contact is a foul, asked by Match.FoulJudge for every contact it judges; the actor = the offender (FoulRequest +4); foul_mult scales the chance the game and every mod's own hook of the function answered (the rule engine's subscriber runs outside them, order 100), so his cards (rolled only after a foul) drop by the same factor; arg = the contact: a focus duel (duel, line, move = a special move at its own foul rate, power_action = a power charge or power block), a shoot zone contact, a sprint charge or a slide judged by its angle"
+args = ["duel", "line", "move", "power_action", "zone", "charge", "slide"]
+
+[[VRFW.RuleTrigger]]
+id = "match:tactic_recharge"
+number = 65
+actor = true
+move = true
+fired_by = "Match.TacticRechargeStart post (0x1700FA0): a team's special tactic slot starts its recharge after the tactic was used; the actor = the team only (no player); move = the tactic id (crc32 of its wht##### key); tactic_recharge_mult scales the recharge time the game wrote (the row's base, SPECIAL_TACTICS_INFO column 5, x the team's cooldown rates)"
+
+[[VRFW.RuleTrigger]]
+id = "match:exp_gain"
+number = 66
+actor = true
+fired_by = "MatchExp.Result (Match.EndPrizes 0x1687800 post, VRFW scripts\\match_exp.lua): a finished match wrote each player's EXP in its result; asked once per player of the user's team, after the game and the [[VRFW.MatchExp]] rules; the actor = the player (his match handle); exp_percent raises the EXP the result screen shows and the game adds"
+
+[[VRFW.RuleTrigger]]
+id = "match:aura_duel"
+number = 67
+actor = true
+move = true
+fired_by = "aura duel service (VRFW.Match.AuraDuel, docs/framework/aura-duel.md): a focus duel of two auras after its result; arg = <key>:<event> (won, lost, draw for each side, then dismissed for a side whose aura pool emptied); the actor = that side's player, the move = his special move"
+
+[[VRFW.RuleTrigger]]
+id = "match:aura_change"
+number = 68
+actor = true
+args = ["keshin", "armour", "miximax", "totem", "mode_change"]
+fired_by = "aura change service (vrfw_gameplay events/aura_change.rs): a player's unit gains an aura kind (its aura bits, unit + 0x2B4, read every unit tick), however it started; arg = <kind>:<from>, from = the kind he held just before (keshin, armour, miximax, totem, mode_change or none), e.g. armour:keshin = an armour put on over his running keshin"
+
+[[VRFW.RuleTrigger]]
+id = "match:contact_duel"
+number = 69
+actor = true
+fired_by = "contact duel service (VRFW.Match.ContactDuel, docs/framework/contact-duel.md): a plain contact on the pitch (a sliding tackle) after the duel of the two players' stats decided it (a decisive difference only); arg = <key>:<event> (won, lost for each player); the actor = that player (the carrier first, then the opponent)"
+
+[[VRFW.RuleTrigger]]
+id = "match:pass_scramble"
+number = 70
+actor = true
+fired_by = "pass scramble service (VRFW.Match.PassScramble, docs/framework/pass-scramble.md): a contested pass decided by the option its side chose in the flight (no pause, no slow motion); arg = <key>:<option>:<event> (won, lost); the actor = the receiver, then the rival"
+
+[[VRFW.RuleTrigger]]
+id = "match:skill_move"
+number = 71
+actor = true
+fired_by = "skill move service (VRFW.Match.SkillMove, docs/framework/skill-move.md): the user's ball carrier started a skill move in open play; arg = <key>:<event>: won / lost / even (not decisive) / free (no opponent in reach) on the carrier, beaten / read on the defender of a decided move; the actor = that player"
+
+[[VRFW.RuleTrigger]]
+id = "match:tackle"
+number = 72
+actor = true
+args = ["carrier", "opponent", "both", "dash"]
+fired_by = "contact service (Match.ContactOutcome post 0x169C740, docs/framework/contact-duel.md section 5): every contact between the ball carrier and an opponent the game rules (a sliding tackle, a charge), once per opponent action, with the final ruling (after a contact duel): carrier = he keeps the ball, opponent = the opponent takes it, both = both fall, dash = the opponent takes it as a dash attacker; arg = the ruling; the actor = the carrier, the rival = the opponent"
+
+# [[effect]]: a `do` key.
+
+[[VRFW.RuleEffect]]
+id = "power_mult"
+on = ["match:move_power", "match:keeper_duel", "match:shot_through", "match:duel_power"]
+min = 0.0
+summary = "the move's power (keeper_duel: the shot's power against the keeper; shot_through: the ball's power left after the block; duel_power: the player's basic focus duel AT / DF) × the product of every rule's power_mult"
+
+[[VRFW.RuleEffect]]
+id = "power_add"
+on = ["match:move_power", "match:keeper_duel"]
+summary = "+ the sum of the power_adds (after the multipliers)"
+
+[[VRFW.RuleEffect]]
+id = "block"
+on = ["match:move_check", "match:block_battle", "match:dash", "match:aura_start", "match:event_build", "match:zone_check", "match:element_affinity", "input:press", "input:hold"]
+summary = "true refuses what the trigger is about (false takes back an earlier rule's true; the last rule wins)"
+
+[[VRFW.RuleEffect]]
+id = "speed_mult"
+on = ["match:move_speed"]
+min = 0.0
+summary = "the player's move speed rate × the product of the speed_mults"
+
+[[VRFW.RuleEffect]]
+id = "cost_mult"
+on = ["match:tension_pay"]
+min = 0.0
+summary = "the tension cost paid × the product of the cost_mults"
+
+[[VRFW.RuleEffect]]
+id = "recast_mult"
+on = ["match:recast"]
+min = 0.0
+summary = "the move's recast time × the product of the recast_mults (rounded down)"
+
+[[VRFW.RuleEffect]]
+id = "down_mult"
+on = ["match:knockdown"]
+min = 0.0
+summary = "the beaten player's down / stun status time × the product of the down_mults"
+
+[[VRFW.RuleEffect]]
+id = "gain_mult"
+on = ["match:tension_gain"]
+min = 0.0
+summary = "the tension the team gains × the product of the gain_mults (before the team's own gain rate)"
+
+[[VRFW.RuleEffect]]
+id = "gain_set"
+on = ["match:tension_gain"]
+summary = "the gain's base in tension points instead of the game's amount (the last rule that fires with it wins); the gain_mults and the team's gain rate still apply"
+
+[[VRFW.RuleEffect]]
+id = "duel_winner_gain"
+on = ["match:duel_won"]
+summary = "tension points the winner's team earns through the game's own gain request (gain kind 2 had the ball, 3 defended), sent on the next unit tick: tension_gain rules and passives apply and the HUD shows it"
+
+[[VRFW.RuleEffect]]
+id = "geoglyph_mult"
+on = ["match:geoglyph_effect"]
+min = 0.0
+summary = "the modifiers the team's special tactics (geoglyphs) add to the players they reach × the product of the geoglyph_mults"
+
+[[VRFW.RuleEffect]]
+id = "foul_mult"
+on = ["match:foul_chance"]
+min = 0.0
+summary = "the chance that the actor's contact is a foul × the product of the foul_mults (multiplicative with every other foul modifier; kept within 0..1)"
+
+[[VRFW.RuleEffect]]
+id = "gauge_damage_mult"
+on = ["match:keeper_duel"]
+min = 0.0
+summary = "the damage this shot does to the keeper's gauge (the save rule's damage term) x the product of the gauge_damage_mults; the shot's power, the save comparison and the gauge's minimum damage are the game's (a lower damage leaves him more gauge, so he saves longer)"
+
+[[VRFW.RuleEffect]]
+id = "tactic_recharge_mult"
+on = ["match:tactic_recharge"]
+min = 0.0
+summary = "the recharge time of the special tactic the team just used x the product of the tactic_recharge_mults (multiplicative with the game's own cooldown rates)"
+
+[[VRFW.RuleEffect]]
+id = "advantage_mult"
+on = ["match:element_affinity"]
+min = 0.0
+summary = "the battle's element advantage the actor wins (attack / defense) x the product of the advantage_mults: its extra over no advantage, on both of the game's rates"
+
+[[VRFW.RuleEffect]]
+id = "disadvantage_mult"
+on = ["match:element_affinity"]
+min = 0.0
+summary = "the element advantage the actor's rival wins over him in this battle (attack / defense) x the product of the disadvantage_mults: he takes that much more"
+
+[[VRFW.RuleEffect]]
+id = "kizuna_add"
+on = ["match:kizuna_gain"]
+summary = "kizuna points (the gauge's percent) added to the gain of the pass (negative takes them away); the sum is added after the game's own gain, within 0..maxKizunaPower"
+
+[[VRFW.RuleEffect]]
+id = "exp_percent"
+on = ["match:exp_gain"]
+summary = "percent added to the player's EXP of this match (negative lowers it); his EXP × (1 + the sum / 100), never below 0 nor above the result's EXP cap"
+
+[[VRFW.RuleEffect]]
+id = "crit_chance"
+on = ["match:crit_check"]
+summary = "percentage points added to the critical chance of this execution (negative lowers it); the sum is kept within 0..the lowest crit_cap"
+
+[[VRFW.RuleEffect]]
+id = "crit_mult"
+on = ["match:crit_check"]
+min = 0.0
+summary = "on a critical hit the move's power × the product of the crit_mults (after the move_power rules)"
+
+[[VRFW.RuleEffect]]
+id = "catch_mult"
+on = ["match:catch_check"]
+min = 0.0
+summary = "the player's «Tasa de Parada» (critical catch chance) x the product of the catch_mults, added to the game's own multipliers"
+
+[[VRFW.RuleEffect]]
+id = "crit_cap"
+on = ["match:crit_check"]
+min = 0.0
+summary = "the highest critical chance in percent (the lowest cap of every rule wins; none = 100)"
+
+[[VRFW.RuleEffect]]
+id = "crit_chance_mult"
+on = ["match:crit_check"]
+min = 0.0
+summary = "the summed critical chance × the product of the crit_chance_mults, before the cap (1.5 = half as likely again)"
+
+[[VRFW.RuleEffect]]
+id = "crit_miss_mult"
+on = ["match:crit_check"]
+min = 0.0
+summary = "when the roll misses, the move's power × the product of the crit_miss_mults for that execution (0.5 = a move that is not critical has half its power)"
+
+[[VRFW.RuleEffect]]
+id = "add_tension"
+summary = "tension points (the HUD's units; negative takes them away), applied on the next unit tick"
+
+[[VRFW.RuleEffect]]
+id = "add_tension_max"
+summary = "the tension gauge maximum in tension points (negative lowers it) for the rest of the match, never below a third of the team's starting maximum; applied on the next unit tick"
+
+[[VRFW.RuleEffect]]
+id = "add_tension_max_percent"
+summary = "the tension gauge maximum moved by this percent of the maximum the team started the match with (negative lowers it; several add, never compound) for the rest of the match, never below a third of that start; applied on the next unit tick"
+
+[[VRFW.RuleEffect]]
+id = "tension_max_ceiling"
+summary = "with add_tension_max / add_tension_max_percent: the gauge maximum it never raises above, in tension points (a maximum already above it stays; none or 0 = no ceiling)"
+
+[[VRFW.RuleEffect]]
+id = "tension_team"
+words = ["actor", "opponent", "user", "rival"]
+summary = "whose tension add_tension / add_tension_max / add_tension_max_percent change"
+
+[[VRFW.RuleEffect]]
+id = "set_flag"
+summary = "rule flags set to 1"
+
+[[VRFW.RuleEffect]]
+id = "clear_flag"
+summary = "rule flags cleared"
+
+[[VRFW.RuleEffect]]
+id = "signal"
+summary = "fires the signal rules of that name (same actor and move; at most 4 deep)"
+
+[[VRFW.RuleEffect]]
+id = "log"
+summary = "the rule's log line gets this text"
+
+[[VRFW.RuleEffect]]
+id = "set_stat"
+sink = true
+summary = "built-in sink: a player's stat"
+
+[[VRFW.RuleEffect]]
+id = "swap_effect"
+sink = true
+summary = "built-in sink: a move's effect swapped"
+
+[[VRFW.RuleEffect]]
+id = "play_scene"
+sink = true
+summary = "built-in sink: a field clip on a player"
+
+[[VRFW.RuleEffect]]
+id = "set_camera"
+sink = true
+summary = "built-in sink: a camera preset"
+
+[[VRFW.RuleEffect]]
+id = "use_move"
+sink = true
+summary = "built-in sink: the player uses a move of his slots (a technique named by key is resolved at compile)"
+
+[[VRFW.RuleEffect]]
+id = "char_effect"
+sink = true
+summary = "built-in sink: an effect held on players for a while"
+
+[[VRFW.RuleEffect]]
+id = "zone_area"
+sink = true
+summary = "built-in sink: the shot zone's area"
+
+[[VRFW.RuleEffect]]
+id = "ai_rate"
+sink = true
+summary = "built-in sink: match AI knob values on a team (docs/framework/match-ai.md)"
+
+[[VRFW.RuleEffect]]
+id = "duel_choice"
+sink = true
+summary = "built-in sink: the duel choice service, armed on match_start (setup) or a side choice in a focus battle (docs/framework/duel-choice.md)"
+
+[[VRFW.RuleEffect]]
+id = "ball_walls"
+sink = true
+summary = "built-in sink: on = true makes every kick bounce at the touchlines and goal lines (the goal mouth still lets the ball in) while its source holds it"
+
+[[VRFW.RuleEffect]]
+id = "game_param"
+sink = true
+summary = "built-in sink: a live write of a game property member (class + member named as the game names them), held for a while and put back (docs/framework/rules.md 5.1)"
+
+[[VRFW.RuleEffect]]
+id = "end_period"
+sink = true
+summary = "built-in sink: true ends the running period once its clock is past the regular length (the retail added-time end)"
+
+[[VRFW.RuleEffect]]
+id = "clock_rate"
+sink = true
+summary = "built-in sink: the match clock's rate (rate > 0), reset = true puts the game rate back; refused in a synced match"
+
+[[VRFW.RuleEffect]]
+id = "golden_goal"
+sink = true
+summary = "built-in sink: on = true arms the retail V-goal flag (the next goal ends the match) while its source holds it"
+
+# [[condition]]: a `when` key.
+
+[[VRFW.RuleCondition]]
+id = "mode"
+summary = "the current-mode service holds one of these keys"
+
+[[VRFW.RuleCondition]]
+id = "not_mode"
+summary = "it holds none of these keys"
+
+[[VRFW.RuleCondition]]
+id = "in_match"
+summary = "the mode service's in_match"
+
+[[VRFW.RuleCondition]]
+id = "state"
+summary = "game / loader / mode state keys compared"
+
+[[VRFW.RuleCondition]]
+id = "flag"
+summary = "rule flags all set"
+
+[[VRFW.RuleCondition]]
+id = "not_flag"
+summary = "rule flags none set"
+
+[[VRFW.RuleCondition]]
+id = "soccer_state"
+summary = "the soccer scene state id"
+
+[[VRFW.RuleCondition]]
+id = "half"
+summary = "the current half (1-2; 3-4 extra time; 5 shootout)"
+
+[[VRFW.RuleCondition]]
+id = "clock"
+summary = "the half's clock in game seconds"
+
+[[VRFW.RuleCondition]]
+id = "score"
+summary = "leading / level / trailing (the actor's team, or the user's without an actor)"
+
+[[VRFW.RuleCondition]]
+id = "actor"
+needs = "actor"
+summary = "the actor's character or card"
+
+[[VRFW.RuleCondition]]
+id = "element"
+needs = "actor"
+summary = "the element of the actor's card"
+
+[[VRFW.RuleCondition]]
+id = "team"
+needs = "actor"
+summary = "the actor's side: user / rival"
+
+[[VRFW.RuleCondition]]
+id = "has_ball"
+needs = "actor"
+summary = "the actor holds the ball"
+
+[[VRFW.RuleCondition]]
+id = "zone"
+needs = "actor"
+summary = "the actor stands in that pitch area"
+
+[[VRFW.RuleCondition]]
+id = "wears"
+needs = "actor"
+summary = "the actor wears one of these equipment items (the user's own players)"
+
+[[VRFW.RuleCondition]]
+id = "wears_set"
+needs = "actor"
+summary = "the actor wears an equipment set ([[VRFW.EquipmentSet]]) with at least that many pieces"
+
+[[VRFW.RuleCondition]]
+id = "technique"
+needs = "move"
+summary = "the move"
+
+[[VRFW.RuleCondition]]
+id = "move_family"
+needs = "move"
+summary = "the move belongs to one of these technique families ([[VRFW.TechniqueFamily]])"
+
+[[VRFW.RuleCondition]]
+id = "move_kind"
+needs = "move"
+summary = "the move is of one of these technique kinds, from the final game tables: its category (shoot, dribble, block, catch, passive) or the type of an aura command that brings it (keshin, armour, miximax, totem, bond_transform, awakening_power, mode_change, awakening_change)"
+
+[[VRFW.RuleCondition]]
+id = "not_move_kind"
+needs = "move"
+summary = "the move is of none of these technique kinds (the words of move_kind)"
+
+[[VRFW.RuleCondition]]
+id = "move_element"
+needs = "move"
+summary = "the move's element"
+
+[[VRFW.RuleCondition]]
+id = "score_margin"
+summary = "the actor's team's goals minus the other team's (or the user's team without an actor)"
+
+[[VRFW.RuleCondition]]
+id = "near"
+needs = "actor"
+summary = "how many teammates / opponents stand within a radius of the actor"
+
+[[VRFW.RuleCondition]]
+id = "team_family"
+needs = "actor"
+summary = "how many of the actor's teammates carry a move of a technique family in their move slots"
+
+[[VRFW.RuleCondition]]
+id = "carries"
+needs = "actor"
+summary = "the actor carries one of these moves in his move slots (a move that acts as a passive while it is equipped)"
+
+[[VRFW.RuleCondition]]
+id = "team_carries"
+needs = "actor"
+summary = "a player of the actor's team on the pitch, the actor included, carries one of these moves in his move slots (a team-wide passive: it holds once however many carry it)"
+
+[[VRFW.RuleCondition]]
+id = "goals"
+needs = "actor"
+summary = "how many goals the actor scored in this match (own goals do not count)"
+
+[[VRFW.RuleCondition]]
+id = "shot_zone"
+needs = "actor"
+summary = "the actor stands in a shot zone as the game's zone test answers (Shot.IsInZoneArea, a mod's zone rule included): \"attacking\" = the zone his team shoots from (before the goal it attacks), \"defending\" = the zone the other team shoots from (before his own goal)"
+
+[[VRFW.RuleCondition]]
+id = "uses"
+needs = "move"
+summary = "how many times the actor already finished this move (its technique results) in the match or the half; scope, result (any / won / lost), count"
+
+[[VRFW.RuleCondition]]
+id = "chain"
+needs = "move"
+summary = "the shot chain this execution continues: chained, after_team (teammate / own / rival), after_element, after_same_element, after_family, links (move_power)"
+
+[[VRFW.RuleCondition]]
+id = "rival"
+needs = "move"
+summary = "the other side of this battle (move_power: the power request's opponent; keeper_duel: the shot; duel_power: the other duel player): his move (technique, element, family, move_kind, not_move_kind, special, chained, long: only these need a move) and the player himself (carries, aura, running, larger, zone: any trigger with a rival)"
+
+[[VRFW.RuleCondition]]
+id = "ball_height"
+summary = "the ball's height above the pitch in metres (min / max) when the trigger fires"
+
+[[VRFW.RuleCondition]]
+id = "partners"
+needs = "actor"
+summary = "the move's partners (the count teammates nearest to the actor): within radius_m, distinct_elements"
+
+[[VRFW.RuleCondition]]
+id = "grade"
+needs = "move"
+summary = "the grade of the move in the actor's move slots (1 = the base grade, 6 = the last one); never holds while the trigger has no player on the pitch"
+
+[[VRFW.RuleCondition]]
+id = "aura"
+needs = "actor"
+summary = "the actor has an aura out (true: any aura bit of his unit) or none (false), or one of these aura kinds out (keshin, armour, miximax, soul = a totem, bond, mode_change)"
+
+[[VRFW.RuleCondition]]
+id = "running"
+needs = "actor"
+summary = "the actor runs one of these aura commands now (ids, \"0x…\" or aura keys): the aura of his summon or metamorphosis machine, e.g. one awakening and not the others"
+
+[[VRFW.RuleCondition]]
+id = "critical"
+needs = "move"
+summary = "the open execution of the actor's move (\"actor\") or of the opponent's move in this battle (\"rival\": the shot of block_battle, keeper_duel and shot_through) is a critical hit"
+
+[[VRFW.RuleCondition]]
+id = "half_fraction_from"
+summary = "the part of the current half played (clock / the half's real length) is at least this fraction (\"2/3\" or 0.66)"
+
+[[VRFW.RuleCondition]]
+id = "half_fraction_to"
+summary = "the part of the half played is below this fraction (\"1\" = to the end, added time included)"
+
+[[VRFW.RuleCondition]]
+id = "duel"
+summary = "the focus duel the event comes from was decided this way (the duel kind words of match:duel_won); the duel triggers, and tension_gain while the game applies a focus result"
+
+[[VRFW.RuleCondition]]
+id = "chance"
+summary = "probability 0-1 that the rule fires"

@@ -119,7 +119,7 @@ local focus, count, lang = 1, 0, 0
 local place = 1         -- the focused place of a shelf entry (entry.places)
 local pos = {}          -- entry -> {x, y, hw, hh} (hit areas)
 local used = {plate = 0, text = 0, plate_was = 0, text_was = 0}
-local ready, open_guard, vrfw_co = false, 20, nil
+local ready, open_guard, vrfw_co = false, VRFW.key_repeat.wait(20), nil   -- open_guard: 20 frames at 60 fps
 local models = {}       -- slot -> VRFW.chara_model.new
 local shown = {}        -- slot -> card wanted there
 local settle = nil      -- frames until every slot follows the focus (layout `settle_frames`)
@@ -157,13 +157,7 @@ local function Str(v)
   elseif type(v) == "table" then
     local s = type(v.id) == "number" and Kit.text(v.id) or tostring(v.text or "")
     if type(v.args) == "table" and #v.args > 0 then
-      local ok, f = pcall(string.format, s, table.unpack(v.args))
-      if ok then s = f end
-    end
-    if type(v.vars) == "table" then
-      for k, x in pairs(v.vars) do
-        s = s:gsub("{" .. tostring(k) .. "}", (tostring(x):gsub("%%", "%%%%")))
-      end
+      s = VRFW.text_fold.fill_template(s, table.unpack(v.args))
     end
     return s
   end
@@ -595,8 +589,7 @@ function NP.draw(Lo)
   Line(more ~= "" and (info .. "   ·   " .. more) or info, Pi.x or 730, Pi.y or 205, Pi.scale or 0.8, false)
   local list, pages = NP.page_rows(r)
   if pages > 1 then
-    local ok, ptxt = pcall(string.format, Kit.text(DECL.page), NP.page, pages)
-    Line(ok and ptxt or (NP.page .. " / " .. pages), Pg.x or 1650, Pg.y or 205, Pg.scale or 0.7, false)
+    Line(Kit.format(DECL.page, NP.page, pages), Pg.x or 1650, Pg.y or 205, Pg.scale or 0.7, false)
   end
   NP.player_rows(Lo, list)
 end
@@ -649,42 +642,6 @@ NP.LU = {
       3397635553, 570644301, 3137996535}},
   named = {}, logged = {},
 }
-NP.LU.NAMES = {
-  {"text_charaname", "_text_chr01"}, {"locator_base_pos_L", "_pos_base01"}, {"locator_base_pos_S", "_pos_base02"},
-  {"numprim_level_L", "num_chr_l01"}, {"numprim_level_S", "num_chr_s01"},
-  {"numprim_level_q_L", "num_chr_l01_q"}, {"numprim_level_q_S", "num_chr_s01_q"},
-  {"numprim_level_gray_L", "num_chr_l01_gray"}, {"numprim_level_gray_S", "num_chr_s01_gray"},
-  {"numprim_level_cap_L", "num_chr_l01_cup"}, {"numprim_level_cap_S", "num_chr_s01_cup"},
-  {"numprim_level_basara_L", "num_chr_l01_basara"}, {"numprim_level_basara_S", "num_chr_s01_basara"},
-  {"rate_anim_exp", "exp_gauge01"}, {"rate_group_exp", "bar"},
-  {"locator_gp_gauge_L", "_pos_gauge_gp_l01"}, {"locator_gp_gauge_S", "_pos_gauge_gp_s01"},
-  {"rate_anim_gp", "gp_gauge01"}, {"rate_group_gp", "bar"},
-  {"locator_kp_gauge_L", "_pos_gauge_kp_l01"}, {"locator_kp_gauge_S", "_pos_gauge_kp_s01"},
-  {"rate_anim_kp", "kp_gauge01"}, {"rate_group_kp", "bar"},
-  {"tex_chara_face_L", "icon_chr_dmy_l01"}, {"tex_chara_face_S", "icon_chr_dmy_s01"},
-  {"mesh_chara_face_L", "_icon_chr_dmy_l01"}, {"mesh_chara_face_S", "_icon_chr_dmy_s01"},
-  {"mesh_icon_element_L", "_icon_chr_type_dmy_l01"}, {"mesh_icon_element_S", "_icon_chr_type_dmy_s01"},
-  {"mesh_base_element_L", "_icon_base_l01"}, {"mesh_base_element_S", "_icon_base_s01"},
-  {"tex_element_L", "icon_chr_type_dmy_l01"}, {"tex_element_S", "icon_chr_type_dmy_s01"},
-  {"tex_file_element", "#/menu/200_icon/15_icon_common/icon_common.g4tx"},
-  {"mesh_icon_position_L", "_icon_chr_position_dmy_l01"}, {"mesh_icon_position_S", "_icon_chr_position_dmy_s01"},
-  {"tex_position_L", "icon_chr_position_dmy_l01"}, {"tex_position_S", "icon_chr_position_dmy_s01"},
-  {"tex_file_position", "#/menu/200_icon/15_icon_common2/<LG>/icon_common2.g4tx"},
-  {"tex_file_rarity", "#/menu/102_team/team00/team00_01/<LG>/team00_01.g4tx"},
-  {"mesh_base_rarity_L", "_icon_chr_base_l01"}, {"mesh_base_rarity_S", "_icon_chr_base_s01"},
-  {"tex_base_rarity_L", "icon_chr_base01_l01"}, {"tex_base_rarity_S", "icon_chr_base01_s01"},
-  {"mesh_color_rarity_L", "_icon_chr_dmy_l01"}, {"mesh_color_rarity_S", "_icon_chr_dmy_s01"},
-  {"tex_color_rarity_L", "icon_chr_color01_l01"}, {"tex_color_rarity_S", "icon_chr_color01_s01"},
-  {"tex_gradation_rarity_L", "icon_chr_gradation_l01"}, {"tex_gradation_rarity_S", "icon_chr_gradation_s01"},
-  {"mesh_captain_L", "_icon_captain01"}, {"mesh_captain_S", "_icon_captain02"},
-  {"mesh_seasonal_flame_L", "_seasonal_frame_l01"}, {"mesh_seasonal_flame_S", "_seasonal_frame_s01"},
-  {"mesh_ai_role_setting_icon_L", "_icon_ai_role_dmy01"}, {"mesh_ai_role_setting_icon_S", "_icon_ai_role_dmy02"},
-  {"tex_ai_role_setting_icon_L", "icon_ai_role_dmy01"}, {"tex_ai_role_setting_icon_S", "icon_ai_role_dmy01"},
-  {"tex_file_ai_role", "#/menu/200_icon/15_icon_common/<LG>/icon_common.g4tx"},
-  {"pos_leader_L", "_pos_leader01"}, {"pos_leader_S", "_pos_leader02"},
-  {"pos_gauge_exp_L", "_pos_gauge_exp_l01"}, {"pos_gauge_exp_S", "_pos_gauge_exp_s01"},
-  {"hidden_exp_gauge", "true"}, {"material_rarity_color", "rarity_color"},
-}
 
 function NP.name_card(slot)
   local U = NP.LU
@@ -694,7 +651,7 @@ function NP.name_card(slot)
   U.named[slot] = true
   pcall(function()
     MENU_DEF.NameSettingBegin(L_CARD, slot)
-    for _, e in ipairs(U.NAMES) do
+    for _, e in ipairs(VRFW.player_card.NAMES) do
       MENU_DEF.AddName(e[1], e[2])
     end
     MENU_DEF.NameSettingEnd()
@@ -1938,7 +1895,7 @@ end
 
 local function PollPointer()
   local ev = Kit.poll_pointer(pos)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   -- a shelf or a carousel: the hit areas are the focused entry's places
@@ -1992,7 +1949,7 @@ function OnInit()
   for _, path in ipairs(VRFW.screen_art.atlases(ART_SCREEN)) do
     Kit.texture(path)
   end
-  ready, open_guard, DECL, HEAD, rows, cards, focus, count, place = false, 20, nil, nil, {}, {}, 1, 0, 1
+  ready, open_guard, DECL, HEAD, rows, cards, focus, count, place = false, VRFW.key_repeat.wait(20), nil, nil, {}, {}, 1, 0, 1
   SH.first, SH.centre, SH.shown, SH.cam_kept = 1, 0, 0, nil
   CA.col0, CA.shown, CA.rotated, CA.turn, CA.guide_shown = 1, 0, {}, nil, nil
   NP.first, NP.kits, NP.LU.named, NP.LU.logged = nil, {}, {}, {}
@@ -2206,7 +2163,7 @@ end
 
 function OnDecideFocus(a1, a2)
   Kit.key_reported("ENTER")
-  if vrfw_co ~= nil or not ready or open_guard > 0 or Ptr.owns() then
+  if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return
   end
   Decide()
@@ -2230,7 +2187,7 @@ function OnFunction(a1, a2)
     if id == FN.UP or id == FN.DOWN then
       Kit.key_reported(id == FN.UP and "UP" or "DOWN")
     end
-    if vrfw_co == nil and ready and open_guard <= 0 then   -- LEFT / RIGHT columns, UP / DOWN rows, L1 / R1 categories
+    if vrfw_co == nil and ready and open_guard:over() then   -- LEFT / RIGHT columns, UP / DOWN rows, L1 / R1 categories
       Ptr.key_step()
       if id == FN.LEFT or id == FN.RIGHT then
         CA.move(id == FN.LEFT and -1 or 1, 0)
@@ -2248,7 +2205,7 @@ function OnFunction(a1, a2)
     if id == FN.UP or id == FN.DOWN then
       Kit.key_reported(id == FN.UP and "UP" or "DOWN")
     end
-    if vrfw_co == nil and ready and open_guard <= 0 and SH.zoom.want == 0 then   -- LEFT / RIGHT along a row, UP / DOWN rows, L1 / R1 categories
+    if vrfw_co == nil and ready and open_guard:over() and SH.zoom.want == 0 then   -- LEFT / RIGHT along a row, UP / DOWN rows, L1 / R1 categories
       Ptr.key_step()
       if id == FN.LEFT or id == FN.RIGHT then
         SelectPlace(id == FN.LEFT and -1 or 1)
@@ -2261,7 +2218,7 @@ function OnFunction(a1, a2)
     return 1
   end
   if id == FN.PREV or id == FN.NEXT or id == FN.EXTRA then
-    if vrfw_co ~= nil or not ready or open_guard > 0 or DECL == nil then
+    if vrfw_co ~= nil or not ready or not open_guard:over() or DECL == nil then
       return 1
     end
     if id == FN.EXTRA then
@@ -2298,7 +2255,7 @@ end
 
 function OnBack(a1)
   Kit.key_reported("BACK")
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return 1
   end
   Back()
@@ -2325,9 +2282,7 @@ function Step()
   if not ready then
     return
   end
-  if open_guard > 0 then
-    open_guard = open_guard - 1
-  end
+  open_guard:start()                -- the opening guard runs in real time (VRFW.key_repeat.wait)
   -- Redraws once every texture being waited for finished loading.
   if Kit.waiting then
     if not Kit.pending() then
@@ -2354,11 +2309,11 @@ function Step()
   elseif DECL ~= nil and DECL.style == "carousel" then
     CA.step()
   end
-  if turntable ~= nil and vrfw_co == nil and open_guard <= 0 then
+  if turntable ~= nil and vrfw_co == nil and open_guard:over() then
     turntable.step()
   end
   PollPointer()
-  local free = vrfw_co == nil and open_guard <= 0 and funcLuaCommand(C.MSG_BUSY) ~= true
+  local free = vrfw_co == nil and open_guard:over() and funcLuaCommand(C.MSG_BUSY) ~= true
   NAV_KEYS = NAV_KEYS or {UP = VRFW.keys.UP, DOWN = VRFW.keys.DOWN, ENTER = VRFW.keys.ENTER, BACK = VRFW.keys.BACK}
   Kit.poll_keys(NAV_KEYS, Act, {enabled = free, repeat_keys = REPEATING_KEYS})
 end

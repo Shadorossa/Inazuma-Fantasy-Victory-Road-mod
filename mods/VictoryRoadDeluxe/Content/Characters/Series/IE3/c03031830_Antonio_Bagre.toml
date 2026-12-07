@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "antonio_bagre"  # Antonio Bagre
+
+[edit.moves]
+whd00310 = 1  # Dual Storm
+whs00520 = 1  # Acrobat Bomber
+whd00390 = 13  # Double Cyclone
+whd00180 = 44  # Harvest
+
+[[edit.cards]]
+id = "c03031830"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 131, control = 194, technique = 198, pressure = 257, physical = 250, intelligence = 296, agility = 215, freedom = 16 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031830"
+tags = ["acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Antonio Bagre: Catfish Tail Slap
+[[edit.embed.add]]
+id = "c03031830_catfish_tail_slap"
+blocks = ["ie3_count_ares_opponents_max3", "ie3_techniquepower_opponents_shoot_minus3", "ie3_card_c03031830"]
+icon = "VictoryRoadDeluxe.passive_shoot_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031830"
+passive = "c03031830_catfish_tail_slap"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_ares_opponents_max3"
+trait = "ie3_trait_ares"
+side = "opponents"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031830"
+passive = "signature_c03031830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Catfish Tail Slap[C]\\nPer opponent of the Ares saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]-3%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Coletazo de bagre[C]\\nPor cada rival de la saga Ares en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]-3 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Coup de queue du poisson-chat[C]\\nPar adversaire de la saga Ares sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]-3 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Schwanzschlag des Welses[C]\\nPro Gegner der Saga Ares auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]-3 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Colpo di coda del pesce gatto[C]\\nPer ogni avversario della saga Ares in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]-3%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Rabanada de bagre[C]\\nPor cada adversário da saga Ares em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]-3%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]ナマズの尾打ち[C]\\nピッチ上のAresシリーズの相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]鲶鱼摆尾[C]\\n场上每有1名Ares系列的对手：\\n对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]鯰魚擺尾[C]\\n場上每有1名Ares系列的對手：\\n對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-3%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031830"
+hair = "#465238"
+face = "#B47641"
+iris = "#0E0E0E"
+skin = "#AE723E"

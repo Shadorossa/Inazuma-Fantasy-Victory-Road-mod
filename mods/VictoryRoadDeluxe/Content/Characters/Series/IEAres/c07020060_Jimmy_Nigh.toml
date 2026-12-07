@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jimmy_nigh"  # Jimmy Nigh
+birthday = { month = 6, day = 14 }
+
+[edit.moves]
+who00210 = 13  # Foul Offence
+whd01490 = 20  # Containment Field
+whd00540 = 38  # Diabolical Cut
+whd00230 = 38  # Shooting Star
+
+[[edit.cards]]
+id = "c07020060"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 219, control = 255, technique = 267, pressure = 208, physical = 177, intelligence = 251, agility = 186, freedom = 139 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07020060"
+tags = ["rebel", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jimmy Nigh: Calculated Foul
+[[edit.embed.add]]
+id = "c07020060_calculated_foul"
+blocks = ["gx_ares_when_foul_by_self", "gx_ares_stack_max2_0s_per_half", "gx_ares_tension_2", "gx_ares_card_c07020060"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07020060"
+passive = "c07020060_calculated_foul"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07020060"
+passive = "signature_c07020060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07020060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calculated Foul[C]\\nOn committing a foul: team tension [CPASSIVE01]+2[C]\\n(stacks up to 2 times per half)"
+description.es = "[CPASSIVE01]Falta calculada[C]\\nAl cometer falta: tensión del equipo [CPASSIVE01]+2[C]\\n(acumulable hasta 2 veces por parte)"
+description.fr = "[CPASSIVE01]Faute calculée[C]\\nEn commettant une faute : tension de son équipe [CPASSIVE01]+2[C]\\n(cumulable jusqu'à 2 fois par mi-temps)"
+description.de = "[CPASSIVE01]Kalkuliertes Foul[C]\\nBei eigenem Foul: Spannung seines Teams [CPASSIVE01]+2[C]\\n(bis zu 2× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Fallo calcolato[C]\\nQuando commette fallo:\\ntensione della sua squadra [CPASSIVE01]+2[C] (cumulabile fino a 2 volte per tempo)"
+description.pt = "[CPASSIVE01]Falta calculada[C]\\nAo cometer falta: tensão do seu time [CPASSIVE01]+2[C]\\n(acumulável até 2 vezes por tempo)"
+description.ja = "[CPASSIVE01]計算されたファウル[C]\\nファウル時：自チームのテンション[CPASSIVE01]+2[C]\\n（ハーフごとに最大2回累積）"
+description.zh_hans = "[CPASSIVE01]算计犯规[C]\\n犯规时：己方的士气[CPASSIVE01]+2[C]（每半场最多叠加2次）"
+description.zh_hant = "[CPASSIVE01]算計犯規[C]\\n犯規時：己方的士氣[CPASSIVE01]+2[C]（每半場最多疊加2次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020060"
+hair = "#897B70"
+face = "#F6C9A0"
+iris = "#020106"
+skin = "#F6C9A0"

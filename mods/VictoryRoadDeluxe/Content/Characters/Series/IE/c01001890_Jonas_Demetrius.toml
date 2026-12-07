@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001890"  # Jonas Demetrius
+birthday = { month = 6, day = 26 }
+
+[edit.moves]
+who00220 = 1  # Dash Storm
+who00410 = 1  # Warp Drive
+whs00280 = 10  # Reflect Buster
+whs00310 = 58  # Divine Arrows
+
+[[edit.cards]]
+id = "c01001890"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 258, technique = 235, pressure = 167, physical = 159, intelligence = 190, agility = 196, freedom = 166 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001890"
+tags = ["divine", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001890_demeter_s_harvest"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_by_divine", "ie1_stack_max1_15s", "ie1_techniquepower_self_shoot_8", "ie1_card_c01001890"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001890"
+passive = "c01001890_demeter_s_harvest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie1_by_divine"
+trait = "ie1_trait_divine"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001890"
+passive = "signature_c01001890"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001890"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Demeter's Harvest[C]\\nWhen a «Divine» teammate wins a duel:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C] for 15 s"
+description.es = "[CPASSIVE01]Cosecha de Deméter[C]\\nCuando un compañero «Divino» gana un duelo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C] durante 15 s"
+description.fr = "[CPASSIVE01]Récolte de Déméter[C]\\nQuand un coéquipier «Divin» gagne un duel :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C] pendant 15 s"
+description.de = "[CPASSIVE01]Demeters Ernte[C]\\nWenn ein «Göttlich»-Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C] für 15 s"
+description.it = "[CPASSIVE01]Raccolto di Demetra[C]\\nQuando un compagno «Divino» vince un duello:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C] per 15 s"
+description.pt = "[CPASSIVE01]Colheita de Deméter[C]\\nQuando um colega «Divino» ganha um duelo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C] durante 15 s"
+description.ja = "[CPASSIVE01]デメテルの実り[C]\\n「神」の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]\\n（15秒間）"
+description.zh_hans = "[CPASSIVE01]德墨忒尔的收获[C]\\n「神圣」的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]\\n（持续15秒）"
+description.zh_hant = "[CPASSIVE01]狄蜜特的收穫[C]\\n「神聖」的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]\\n（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001890"
+hair = "#797272"
+face = "#FDC7A1"
+iris = "#624855"
+skin = "#FDC7A1"

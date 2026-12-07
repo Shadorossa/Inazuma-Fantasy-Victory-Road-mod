@@ -1,0 +1,97 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "russell_walk"  # Russell Walk
+
+[edit.moves]
+whd00150 = 1  # Ghost Pull
+whs00090 = 15  # Phantom Shot
+who00100 = 30  # Black Magic
+whs01040 = 55  # Gladius Arch
+
+[[edit.cards]]
+id = "c01000420"  # DF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 211, control = 242, technique = 262, pressure = 200, physical = 221, intelligence = 305, agility = 161, freedom = 49 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000420"
+tags = ["mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000420_charon_s_boat"
+blocks = ["ie1_count_mystic_team_max5", "ie1_stat_opponents_agility_minus1", "ie1_card_c01000420"]
+icon = "VictoryRoadDeluxe.passive_agility_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000420"
+passive = "c01000420_charon_s_boat"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie1_count_mystic_team_max5"
+trait = "ie1_trait_mystic"
+side = "team"
+max = 5
+others = true
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_opponents_agility_minus1"
+value = -1
+mode = "percent"
+stats = ["agility"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000420"
+passive = "signature_c01000420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Charon's Boat[C]\\nPer «Mystic» teammate on the pitch:\\nagility [CPASSIVE01]-1%[C] for the whole rival team (max 5)"
+description.es = "[CPASSIVE01]Barca de Caronte[C]\\nPor cada compañero «Místico» en el campo:\\nagilidad [CPASSIVE01]-1 %[C] para todo el equipo rival (máx. 5)"
+description.fr = "[CPASSIVE01]Barque de Charon[C]\\nPar coéquipier «Mystique» sur le terrain :\\nagilité [CPASSIVE01]-1 %[C] pour toute l'équipe adverse (max 5)"
+description.de = "[CPASSIVE01]Charons Barke[C]\\nPro «Mystiker»-Mitspieler auf dem Platz:\\nAgilität [CPASSIVE01]-1 %[C] für das ganze gegnerische Team (max. 5)"
+description.it = "[CPASSIVE01]Barca di Caronte[C]\\nPer ogni compagno «Mistico» in campo:\\nagilità [CPASSIVE01]-1%[C] per tutta la squadra avversaria (max 5)"
+description.pt = "[CPASSIVE01]Barca de Caronte[C]\\nPor cada colega «Místico» em campo:\\nagilidade [CPASSIVE01]-1%[C] para todo o time adversário (máx. 5)"
+description.ja = "[CPASSIVE01]カロンの舟[C]\\nピッチ上の「神秘」の味方1人につき：\\n相手チーム全員のアジリティ[CPASSIVE01]-1％[C]（最大5人）"
+description.zh_hans = "[CPASSIVE01]卡戎之舟[C]\\n场上每有1名「神秘」的队友：对方全队敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+description.zh_hant = "[CPASSIVE01]卡戎之舟[C]\\n場上每有1名「神秘」的隊友：對方全隊敏捷[CPASSIVE01]-1%[C]\\n（最多5名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000420"
+hair = "#7C8B90"
+face = "#DCCBB4"
+iris = "#000000"
+skin = "#DCCBB4"

@@ -1,0 +1,73 @@
+type = "VRFW.Model"
+read_order = "SDSeries"
+# Destin Billows' SD figure (owner pick 2026-12-03: his VR head in SD proportions on the SD body, South Cirrus kit
+# 601600010 recoloured, pose sd_figure_490016400): a static posed prop (option a), built at install from a .glb on
+# the native figure sd490016400 (figures.toml). The .glb holds the baked, scaled (0.126) meshes only; every texture is
+# a PNG of sd_destin_billows/textures/ (git-ignored, rows in `_frozen_assets.tsv` beside the files (family `sd_figures`)).
+# sd_destin_billows_face.png (2048 x 1024 RGBA, the VR face atlas c11010010_10, cell 0 = top-left 512 x 512) is the
+# owner's to paint (his eyes): the face and mouth meshes both read it, so the painted file replaces it with no other
+# change (then refresh its frozen row). Built by the scratch folder Agents/Scratch/characters/sdbillows (make_mod.py).
+# No achievement gives it yet (owner to decide): an achievement row's `figure = "VictoryRoadDeluxe.sd_destin_billows"`.
+schema = 1
+
+[[add]]
+id = "sd_destin_billows"
+sub_kind = "prop"
+target = "chr/_waza/sd_destin_billows/sd_destin_billows.g4pkm"
+template = "chr/_waza/sd490016400/sd490016400.g4pkm"
+glb = "sd_destin_billows/sd_destin_billows.glb"
+reuse_unchanged = false
+kind = "prop"
+
+# a static statue: its rigid meshes hang from joints named after them, at the origin
+[add.skeleton]
+mode = "own"
+
+[[add.material]]
+name = "billows_body"
+from = "sd490016400_0_M"
+rename = "sd_destin_billows_0_M"
+textures = ["sd_destin_billows_body", "sd_destin_billows_line", "sd_destin_billows_oc", "sd_destin_billows_nml", "sd_destin_billows_sp", "sd_destin_billows_spm"]
+
+[[add.material]]
+name = "billows_hair"
+from = "sd490016400_1_M"
+rename = "sd_destin_billows_1_M"
+textures = ["sd_destin_billows_hair", "sd_destin_billows_line", "sd_destin_billows_oc", "sd_destin_billows_nml", "sd_destin_billows_sp", "sd_destin_billows_spm"]
+
+[[add.material]]
+name = "billows_face"
+from = "sd490016400_1_M"
+rename = "sd_destin_billows_2_M"
+textures = ["sd_destin_billows_face", "sd_destin_billows_line", "sd_destin_billows_oc", "sd_destin_billows_nml", "sd_destin_billows_sp", "sd_destin_billows_spm"]
+
+[[add.material]]
+name = "billows_mouth"
+from = "sd490016400_1_M"
+rename = "sd_destin_billows_3_M"
+textures = ["sd_destin_billows_face", "sd_destin_billows_line", "sd_destin_billows_oc", "sd_destin_billows_nml", "sd_destin_billows_sp", "sd_destin_billows_spm"]
+
+[[add.texture]]
+name = "sd_destin_billows_body"
+png = "sd_destin_billows/textures/sd_destin_billows_body.png"
+[[add.texture]]
+name = "sd_destin_billows_hair"
+png = "sd_destin_billows/textures/sd_destin_billows_hair.png"
+[[add.texture]]
+name = "sd_destin_billows_face"
+png = "sd_destin_billows/textures/sd_destin_billows_face.png"
+[[add.texture]]
+name = "sd_destin_billows_line"
+png = "sd_destin_billows/textures/sd_destin_billows_line.png"
+[[add.texture]]
+name = "sd_destin_billows_oc"
+png = "sd_destin_billows/textures/sd_destin_billows_line.png"
+[[add.texture]]
+name = "sd_destin_billows_nml"
+png = "sd_destin_billows/textures/sd_destin_billows_nml.png"
+[[add.texture]]
+name = "sd_destin_billows_sp"
+png = "sd_destin_billows/textures/sd_destin_billows_sp.png"
+[[add.texture]]
+name = "sd_destin_billows_spm"
+png = "sd_destin_billows/textures/sd_destin_billows_sp.png"

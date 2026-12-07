@@ -1,6 +1,6 @@
 type = "VRFW.Framework.DeclSchema"
 # Declaration schema of the stand-in rivals (docs/framework/stand-in-rival.md): a free-match game whose rival is a slot
-# team that stands in, at each match, for a team drawn from a pool; read by mods/VRFW/Teams/Docks/Scripts/stand_in_rivals.lua and the
+# team that stands in, at each match, for a team drawn from a pool; read by mods/VRFW/Features/Docks/Scripts/stand_in_rivals.lua and the
 # menu parts VRFW.stand_in_rival (menu/_all/071_stand_in_rival.lua). Unknown keys, wrong types or out-of-range values
 # leave the declaration out with a warning.
 schema = 1
@@ -28,9 +28,9 @@ hide_players = { type = "bool", default = false, doc = "the free-match list show
 signal = { type = "string", doc = "a script signal sent once per period, at the first win of `game` at `class` (`script:signal:<signal>`, e.g. an achievement's `on`)" }
 reward_item = { type = "string", doc = "an item given once per period after that win (its key or id), on the next visit of the free-match list" }
 reward_count = { type = "int", min = 0, max = 999, default = 0, doc = "how many of `reward_item` (0 = no reward)" }
-guide_text = { type = "string", ref = "text_key", doc = "the guide line under the list while the game's row is focused: a text row id of the declaring mod with {hours}, {minutes} (the time left in the period, two digits) and {state} (the open or beaten text)" }
-open_text = { type = "string", ref = "text_key", doc = "the {state} of guide_text while the period is not beaten; {count} = reward_count" }
-beaten_text = { type = "string", ref = "text_key", doc = "the {state} of guide_text once the period is beaten; {count} = reward_count" }
+guide_text = { type = "string", ref = "text_key", doc = "the guide line under the list while the game's row is focused: a text row id of the declaring mod with {1} = hours, {2} = minutes (the time left in the period, two digits) and {3} = the state (the open or beaten text)" }
+open_text = { type = "string", ref = "text_key", doc = "the state ({3}) of guide_text while the period is not beaten; {1} = reward_count" }
+beaten_text = { type = "string", ref = "text_key", doc = "the state ({3}) of guide_text once the period is beaten; {1} = reward_count" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.StandInRival.id]

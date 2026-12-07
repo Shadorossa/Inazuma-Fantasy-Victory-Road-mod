@@ -142,9 +142,14 @@ function M.open(name, opts)
     -- A document with no change since it was read or written is what the slot holds: it is kept aside, and the next read
     -- of the slot takes it back when the slot's text is still that one (Book:document), instead of decoding thousands
     -- of entries again. A document with changes not saved is dropped: the load gives the slot's saved book back.
-    self.kept = nil
-    if self.file and not self.dirty and self.print then
-      self.kept = { file = self.file, slot = self.slot, size = self.print.size, crc = self.print.crc }
+    -- With no document read since the last load (a return to the title, then the apply's rebuild) the kept one stays:
+    -- until 2026-12-03 that second load dropped it and the rebuild decoded the whole book again (`skill_board.lua on
+    -- chara:moves_rebuilt took 82.2 ms … (script memory 8569 -> 15420 KB …)`, issues.log 2026-12-03 13:46:34).
+    if self.file then
+      self.kept = nil
+      if not self.dirty and self.print then
+        self.kept = { file = self.file, slot = self.slot, size = self.print.size, crc = self.print.crc }
+      end
     end
     self.slot, self.file, self.print, self.pending, self.pass, self.dirty, self.waiting = nil, nil, nil, true, nil, false, {}
     VRFW.card_moves.release_all()
@@ -172,7 +177,11 @@ function M.open(name, opts)
   -- When the slot's book is the document kept from before the apply (the same slot loaded again, nothing changed since
   -- it was read or written), the game's service gives back in one call the lists it put aside at the apply, to each
   -- player who still has the card; the walk then only starts and holds the players left (a new player). Until 2026-11-25
-  -- the walk held every saved player again from Lua at every apply (3608 players: 53 to 183 ms a load).
+  -- the walk held every saved player again from Lua at every apply (3608 players: 53 to 183 ms a load). The same holds
+  -- when the book never dropped its document (a straight reset keeps the game and the book): the lists put aside at the
+  -- apply came from that very document. Until 2026-12-03 only a document taken back from the kept one restored, so the
+  -- straight reset walked all 3626 players from Lua (`skill board: slot 2: 0 player(s) started, 3626 list(s) held, 0
+  -- refused, in 49 ms`, loader.log 2026-12-03 13:47:56).
   VRFW.on("chara:moves_rebuilt", function()
     self.after_reset = false
     if self.menu_since_rebuild then
@@ -181,8 +190,9 @@ function M.open(name, opts)
       self.load_walked = true
     end
     if writable_slot() then
-      self:document()
-      if self.reused then VRFW.card_moves.restore() end
+      local before = self.file
+      local f = self:document()
+      if self.reused or (before ~= nil and f == before) then VRFW.card_moves.restore() end
     end
     self:hold_at_load("save apply")
     return nil
@@ -239,7 +249,8 @@ function Book:document()
   local slot = VRFW.save.doc.slot()
   if self.file and self.slot == slot then return self.file end
   local kept = self.kept
-  self.kept = nil
+  -- a read of another slot (slot 1 at the title) leaves the kept document for its own slot's next read
+  if kept and kept.slot == slot then self.kept = nil end
   -- the kept document is taken back when the slot's text has its fingerprint: the text itself is read only when it
   -- differs (until 2026-11-30 every take-back read the whole document into the script and hashed it there: part of
   -- `skill_board.lua on chara:moves_rebuilt took 40.1 ms`, loader.log 2026-11-30 00:57:22)
@@ -553,7 +564,9 @@ local LOAD_BUDGET_KEPT_SHARE = 0.05
 -- it is another card's) is upgraded and held. `card` and `level` are a reading of his record; a card that differs from
 -- the entry's is read again from the live record, so an entry is never replaced from an old reading. Answers "held",
 -- "started" (a new entry, held), "refused" (the hold was refused), or nil (no saved player, no record or no entry).
-local function bring_in(book, f, hdl, card, level)
+-- The entry of saved player `hdl` ready to be held (started first when he has none) and whether it was started; nil
+-- when he has none to hold. Book:hold_next holds a whole stretch of them in one VRFW.card_moves.hold_many call.
+local function entry_to_hold(book, f, hdl, card, level)
   if not is_saved(hdl) then return nil end
   local key = player_key(hdl)
   local e = stored_entry(f, key)
@@ -571,6 +584,12 @@ local function bring_in(book, f, hdl, card, level)
   end
   if not e or e.card ~= card then return nil end
   upgrade(book, hdl, e, level)
+  return e, started
+end
+
+local function bring_in(book, f, hdl, card, level)
+  local e, started = entry_to_hold(book, f, hdl, card, level)
+  if not e then return nil end
   if not VRFW.card_moves.hold(hdl, e.moves) then return "refused" end
   return started and "started" or "held"
 end
@@ -681,15 +700,35 @@ function Book:hold_next(kept_share)
   local f = self:document()
   local kept = VRFW.budget_left() * (kept_share or BUDGET_KEPT_SHARE)
   local held, n, count = 0, walk.next, #columns.handle
+  -- the players of this stretch are held in one call (until 2026-12-05 one VRFW.card_moves.hold call each: 3626 at the
+  -- first load of a session, `skill_board.lua on chara:moves_rebuilt took 46.8 ms`, loader.log 02:58:28)
+  local hdls, lists, started = {}, {}, {}
   -- One player at least is walked per call, so the walk always goes on.
   while n <= count and (n == walk.next or VRFW.budget_left() > kept) do
     local hdl = u32(columns.handle[n])
     if not VRFW.card_moves.is_held(hdl) then
-      local result = bring_in(self, f, hdl, u32(columns.param[n]), tonumber(columns.level[n]) or 0)
-      if result == "started" then walk.started = walk.started + 1 end
-      if result == "held" or result == "started" then held = held + 1 elseif result == "refused" then walk.failed = walk.failed + 1 end
+      local e, new = entry_to_hold(self, f, hdl, u32(columns.param[n]), tonumber(columns.level[n]) or 0)
+      if e then
+        hdls[#hdls + 1], lists[#lists + 1], started[#hdls + 1] = hdl, e.moves, new
+      end
     end
     n = n + 1
+  end
+  if #hdls > 0 then
+    local ok, count_held, refused = pcall(VRFW.card_moves.hold_many, hdls, lists)
+    if not ok or type(refused) ~= "table" then
+      self.warn("the walk's players not held (" .. tostring(count_held) .. ")")
+      refused = {}
+      for i = 1, #hdls do refused[i] = "error" end
+    end
+    for i = 1, #hdls do
+      if refused[i] then
+        walk.failed = walk.failed + 1
+      else
+        held = held + 1
+        if started[i] then walk.started = walk.started + 1 end
+      end
+    end
   end
   -- the players started so far go into the slot with the game's next save, even when the walk ends later
   if walk.started > walk.saved then

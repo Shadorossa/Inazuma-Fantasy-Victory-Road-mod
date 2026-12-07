@@ -1,0 +1,24 @@
+type = "VRFW.Menu"
+schema = 2
+
+# A crest picture only: the retail icon's `cursor` attach (NullLayerName -> cmn05_01_cursor 0) is removed. Its trace is
+# on by default, so every open tile pulled the screen's pointer onto itself (the lineup's 36 synergy crests left it at the
+# screen corner instead of on the selected card); no screen places the pointer on a tile.
+[[VRFW.MenuObject]]
+name = "vrfw_emblem_tile"
+from = "vs01_43_enjoy_team_select_emblem_icon"
+priority = 700
+remove = [
+    { parameter = "NullLayerName" },
+]
+
+# The tile's label: the list card's name text, in the centred twin of its retail style (fs_28_w_lc_2d2_001_nr_sclw,
+# left-aligned: a text drew from the box's left edge, so names sat left of their tile and a number placed left of a
+# tile landed on the tile before it, owner 2026-12-06). VRFW.emblem_grid places every line by its centre.
+[[VRFW.MenuObject]]
+name = "vrfw_tile_label"
+from = "team00_01_chara_card_for_list"
+priority = 702
+set = [
+    { parameter = "_text_chr01", values = { 1 = { crc = "fs_28_w_cc_2d2_001_nr_sclw" } } },
+]

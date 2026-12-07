@@ -1,0 +1,38 @@
+type = "VRFW.Menu"
+schema = 2
+# The banner's layers sit in the command menu's group with the default flags: the menu opens and closes them, the
+# patch (110_match_challenge.lua) hides each at its setup and shows it once drawn (VRFW.paint.hidden / show). Opened by
+# hand they stayed outside the menu's close and could hold it closing (2026-12-04).
+
+[[VRFW.MenuObject]]
+name = "vrfw_mc_label"
+from = "vsroute01_16_sub_list"
+remove_block = ["MenuCollisionSetting"]
+remove = [
+    { parameter = "NullLayerName", match = { 1 = 0xC57F6A8E } },
+    { parameter = "NullLayerName", match = { 1 = 0x42790313 } },
+    { parameter = "NullLayerIndexName", match = { 1 = 0x878F9B0E } },
+]
+
+# the required starters' faces after the label (VRFW.face_icon.card): a copy of the retail VS route character card, shown as its portrait only
+[[VRFW.MenuObject]]
+name = "vrfw_mc_face"
+from = "team00_01_chara_card_for_vsroute"
+remove_block = ["MenuCollisionSetting", "CMenuAttachLocator"]
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "vrfw_mc_text", object = "vrfw_mc_label", count = 1, after = "vsroute01_18_legend_telop", groups = [{ group = "vs_route_town_command_select_menu", after = "vsroute01_18_legend_telop" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "vrfw_mc_face", object = "vrfw_mc_face", count = 2, after = "vrfw_mc_text", groups = [{ group = "vs_route_town_command_select_menu", after = "vrfw_mc_text" }] }
+
+# the series icons inline in the label (CMND_VRFW_SERIES_ICON): a cmn01_10 quad whose sprite is the series' list-tab icon
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+add_layer = { name = "vrfw_mc_series", object = "cmn01_10_new_icon", count = 2, after = "vrfw_mc_face", groups = [{ group = "vs_route_town_command_select_menu", after = "vrfw_mc_face" }] }
+
+[[VRFW.MenuPatch]]
+menu = "vs_route_town_command_select_menu"
+resources = ["#/menu/200_icon/16_icon_list_tab/<LG>/icon_list_tab.g4tx"]

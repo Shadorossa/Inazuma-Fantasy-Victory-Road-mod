@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "harry_overton"  # Harry Overton
+
+[edit.moves]
+whk00050 = 19  # Warp Space
+whk00150 = 28  # Rocket Kobushi
+whk00210 = 39  # Blazing Knuckle
+whk00350 = 53  # Double Rocket
+
+[[edit.cards]]
+id = "c01009540"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 184, technique = 154, pressure = 232, physical = 257, intelligence = 190, agility = 275, freedom = 51 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009540"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Harry Overton: Secure Wall
+[[edit.embed.add]]
+id = "c01009540_secure_wall"
+blocks = ["ie1_score_leading", "ie1_techniquepower_team_catch_block_2", "ie1_card_c01009540"]
+icon = "VictoryRoadDeluxe.passive_catch_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009540"
+passive = "c01009540_secure_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009540"
+passive = "signature_c01009540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Secure Wall[C]\\nWhen winning:\\n[CPASSIVE01]catch[C] and [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Muro seguro[C]\\nSi va ganando:\\npoder de [CPASSIVE01]parada[C] y [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mur sûr[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]arrêt[C] et [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sichere Wand[C]\\nBei Führung:\\n[CPASSIVE01]Fang[C] und [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Muro sicuro[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]parata[C] e [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Muro seguro[C]\\nSe estiver ganhando:\\npoder de [CPASSIVE01]defesa[C] e [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]確かな壁[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]稳固墙[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]穩固牆[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009540"
+hair = "#928C72"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

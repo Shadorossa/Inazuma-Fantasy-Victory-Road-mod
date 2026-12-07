@@ -1,0 +1,82 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Kyryn Totem: a new fire totem, Kyryn (Celestial) of Yo-kai Watch 4++ on its OWN Yo-kai Watch 4
+# skeleton (model a900040, Content/Techniques/Hypertechniques/Soul/a900040_Kyryn/Models, row Content/Characters/move_models.toml), posed by its own Yo-kai Watch 4 battle clips.
+# It plays in the events of the Serow totem (wso000140, model a000140): the summon cut of ev83_00010
+# (its anger roar) and its move's cut-in ev61_01360
+# (c0100 charge; c0200 special; c0400 its loop; c0500 its return),
+# each clip fitted to its cut's length, at the Serow totem's place in the event (its body's travel;
+# Content/Techniques/Hypertechniques/Soul/a900040_Kyryn/Event/ev83_00010, Content/Techniques/Hissatsu/IEGOGalaxy/kyryn_blaze_Kyryn_Blaze/Event/ev61_01360). Built by tools/InazumaFantasy/yw4/celestial_totems.py of the scratch
+# repo (outputs frozen: `_frozen_assets.tsv` beside the files (family `release_assets`)). Owner to confirm: element, the move and its names, offensive totem.
+
+[[add]]
+id = "kyryn_blaze"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "who01360"  # the Serow totem's move: the same cut-in, power and TP
+users = 1
+element = "fire"
+name.es = "Llama de Kyryn"
+name.en = "Kyryn Blaze"
+name.fr = "Flamme de Kyryn"
+name.de = "Kyryn-Flamme"
+name.it = "Fiamma di Kyryn"
+name.pt = "Chama de Kyryn"
+name.ja = "キリン・ブレイズ"
+name.zh_hans = "麒麟烈焰"
+name.zh_hant = "麒麟烈焰"
+description.es = "Kyryn se alza envuelto en llamas\ny arrolla al rival con su carga."
+description.en = "Kyryn rises wrapped in flames\nand runs the rival down with its charge."
+description.fr = "Kyryn se dresse enveloppé de flammes\net renverse l'adversaire de sa charge."
+description.de = "Kyryn bäumt sich in Flammen auf\nund überrennt den Gegner mit seinem Ansturm."
+description.it = "Kyryn si erge avvolto dalle fiamme\ne travolge l'avversario con la sua carica."
+description.pt = "Kyryn ergue-se envolto em chamas\ne derruba o adversário com a sua investida."
+description.ja = "キリンが炎をまとって立ち上がり\n突進で相手をけちらす！"
+description.zh_hans = "麒麟身披烈焰腾起，\n以冲锋将对手撞翻。"
+description.zh_hant = "麒麟身披烈焰騰起，\n以衝鋒將對手撞翻。"
+  # The whole cut-in with Kyryn's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev61_01360"
+id = "ev61_91360"
+telop = "kyryn_blaze"  # its own banner (Telops/kyryn_blaze.toml)
+assigned = ["a900040"]
+
+# The totem: a copy of the Serow totem's command with its own model, name, element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes/kyrynftsy.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900040"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+from = "wso000140"
+manual = true
+technique = "kyryn_blaze"
+name.es = "Tótem Kyryn"
+name.en = "Kyryn Totem"
+name.fr = "Totem Kyryn"
+name.de = "Kyryn-Totem"
+name.it = "Totem di Kyryn"
+name.pt = "Totem: Kyryn"
+name.ja = "ソウル・キリン"
+name.zh_hans = "魂兽·麒麟"
+name.zh_hant = "魂獸·麒麟"
+description.es = "Una bestia celestial de fuego que guarda el centro.\nSus pasos nunca queman la hierba."
+description.en = "A celestial beast of fire that guards the centre.\nIts steps never burn the grass."
+description.fr = "Une bête céleste de feu qui garde le centre.\nSes pas ne brûlent jamais l'herbe."
+description.de = "Ein himmlisches Feuertier, das die Mitte bewacht.\nSeine Schritte versengen nie das Gras."
+description.it = "Una bestia celeste di fuoco che protegge il centro.\nI suoi passi non bruciano mai l'erba."
+description.pt = "Uma besta celeste de fogo que guarda o centro.\nOs seus passos nunca queimam a grama."
+description.ja = "中央を守る炎の霊獣。\nその歩みは草一本焦がさない。"
+description.zh_hans = "守护中央的火焰神兽。\n它的脚步从不灼伤青草。"
+description.zh_hant = "守護中央的火焰神獸。\n牠的腳步從不灼傷青草。"
+# aura_chara = its model; element 3 = fire; order after the Serow totem.
+cells = { aura_chara = { crc = "a900040" }, element = 3, order = 2091 }
+
+# The cut-in's totem is the performer's own Kyryn, whose packs the event ships; its cries are the Serow
+# totem's sounds (the game's sound groups name a sound set per totem model, and a900040 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev61_91360"
+tag_words = { set = { a900040 = "a900040" } }
+snd_tag_words = { set = { a900040 = "a000140" } }
+
+# The totem summon (ev83_00010_1): a900040 plays its own pack (Content/Techniques/Hypertechniques/Soul/a900040_Kyryn/Event/ev83_00010); its sounds as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900040 = "a000140" } }

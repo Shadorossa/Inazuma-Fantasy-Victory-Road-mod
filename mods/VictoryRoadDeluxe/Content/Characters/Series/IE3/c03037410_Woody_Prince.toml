@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "woody_prince"  # Woody Prince
+
+[edit.moves]
+whd00030 = 12  # Coil Turn
+whs00230 = 48  # Psycho Shot
+whd00160 = 51  # Doppelganger
+whs00400 = 54  # Emperor Penguin No. 2
+
+[[edit.cards]]
+id = "c03037410"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 151, control = 188, technique = 171, pressure = 257, physical = 238, intelligence = 262, agility = 219, freedom = 117 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037410"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037410_mask_of_the_wind"
+blocks = ["ie3_count_trickster_team_max4", "ie3_techniquepower_self_dribble_4", "ie3_card_c03037410"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037410"
+passive = "c03037410_mask_of_the_wind"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037410"
+passive = "signature_c03037410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mask of the Wind[C]\\nPer «Trickster» teammate on the pitch:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+4%[C] (max 4)"
+description.es = "[CPASSIVE01]Máscara del viento[C]\\nPor cada compañero «Ilusionista» en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+4 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Masque du vent[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+4 %[C] (max 4)"
+description.de = "[CPASSIVE01]Maske des Windes[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+4 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Maschera del vento[C]\\nPer ogni compagno «Illusionista» in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+4%[C] (max 4)"
+description.pt = "[CPASSIVE01]Máscara do vento[C]\\nPor cada colega «Ilusionista» em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+4%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]風の仮面[C]\\nピッチ上の「トリックスター」の味方1人につき：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+4％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]风之面具[C]\\n场上每有1名「幻术师」的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]風之面具[C]\\n場上每有1名「幻術師」的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+4%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037410"
+hair = "#86C4C4"
+face = "#F1B67B"
+iris = "#103E5A"
+skin = "#F1B67C"

@@ -583,7 +583,7 @@ function VRFW_ContactMapPages.trial()
   if not Ask(Kit.format(T.TRIAL_ASK, VRFW_ContactMapPages.trial_text(r))) then
     return
   end
-  local ok, started = pcall(funcLuaCommand, C.MENU_CALL, HUB.menu or 0, "VRFW_recruit_trial", r.friendly, r.game,
+  local ok, started = pcall(funcLuaCommand, C.MENU_CALL, HUB.menu or 0, "VRFW.recruit_trial", r.friendly, r.game,
     r.difficulty or 1, r.tag or 0, r.sub or 0, r.objective or 0, r.friendly_team or "")
   Log("trial", tostring(r.friendly), r.game, r.tag, r.sub, tostring(ok), tostring(started))
   if not ok or started == false then

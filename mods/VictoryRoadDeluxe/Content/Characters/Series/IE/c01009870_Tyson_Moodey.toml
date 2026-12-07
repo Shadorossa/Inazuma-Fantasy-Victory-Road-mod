@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tyson_moodey"  # Tyson Moodey
+
+[edit.moves]
+whk00090 = 15  # Pressure Punch
+whk00020 = 19  # Power Shield
+whk00120 = 33  # Full Power Shield
+whk00340 = 45  # Dual Smash
+
+[[edit.cards]]
+id = "c01009870"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 116, control = 230, technique = 220, pressure = 196, physical = 227, intelligence = 212, agility = 224, freedom = 100 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009870"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tyson Moodey: Tireless Stamina
+[[edit.embed.add]]
+id = "c01009870_tireless_stamina"
+blocks = ["ie1_staminarecovery_team_5", "ie1_card_c01009870"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009870"
+passive = "c01009870_tireless_stamina"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009870"
+passive = "signature_c01009870"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009870"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Stamina[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Fondo incansable[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Endurance infatigable[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Unermüdliche Ausdauer[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fondo instancabile[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Resistência incansável[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]疲れ知らずの持久力[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]不倦耐力[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]不倦耐力[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009870"
+hair = "#817384"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -16,7 +16,10 @@ doc_es = "Una tienda nueva de un mod tiene una barra arriba del menú Mercado, c
 doc = "a bar at the top of the Market menu that opens a mod's new shop; its art is the bar of the `art` shop (default the shop's `based_on`) and its title the shop's name"
 shop = { type = "string", required = true, doc = "the shop: a mod's new shop key (<mod>.<name>), a [[add]] of VRFW.Shop or a shop of VRFW.Shop.Merge" }
 art = { type = "string", doc = "the game shop whose Market bar art the bar shows: a SHOP_INFO id (0x…); default the shop's `based_on`" }
+background = { type = "string", doc = "the sprite the bar's background shows instead of the art shop's: a sprite name of the Market list's atlas shop01_21.g4tx (a mod adds its own there with a VRFW.Image sprite)" }
+icon = { type = "string", doc = "the sprite the bar's icon shows instead of the art shop's: a sprite name of shop01_21.g4tx, as `background`" }
 order = { type = "int", default = 0, doc = "the bar's place among the declared bars (lower first; ties keep the load order)" }
+lock = { type = "table", doc = "the bar is listed but locked while the declaring mod has no folder `needs_folder`: a press shows the text `text` instead of opening the shop", fields = { needs_folder = { type = "string", required = true, doc = "a folder of the declaring mod, as a path from the mod's folder (Modes/SuperVictoryRoad)" }, text = { type = "string", required = true, doc = "the text key of the message a press on the locked bar shows" } } }
 
 [add.entry.ShopMarketBar.id]
 type = "name"

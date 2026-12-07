@@ -1,0 +1,9 @@
+type = "VRFW.Game.Code"
+# Team dock tactic rows: `[limits] dock_tactic_rows`, the maximum over the framework and the active mods
+# (Features/Docks/Scripts/dock_tactics.lua, docs/framework/limits.md «Team dock tactic rows»).
+schema = 2
+
+# () -> tactic rows the dock shows, rows that can be edited (the rest are drawn locked), the retail rows
+[[VRFW.Command]]
+name = "CMND_VRFW_DOCK_TACTIC_ROWS"
+handler = "VRFW.dock_tactics.rows"

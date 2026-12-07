@@ -1,0 +1,26 @@
+type = "VRFW.Menu"
+schema = 2
+# Technique power numbers show up to 999999 (6 digit slots, Features/MenuEngine/Tables/menu_graphic_number_config.toml):
+# the move row's power (retail display maximum 999) and the move detail card's power (retail 9999), so a player's own
+# power of a move past 9999 (docs/framework/static-move-power.md) is drawn in full, squeezed into the 4-digit width by
+# the number fit (Features/MenuEngine/Menus/number_fit.toml). Every move plate or card copied from these objects (move
+# cards, skill board rows and detail, the Spirit page) starts from this edit (docs/framework/number-fit.md,
+# "Technique power").
+
+[[VRFW.MenuObjectSet]]
+object = "soccer11_09_formation_chara_skill"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = { crc = "num_at_cmd01" } }, values = { 2 = 999999 } },  # the move row's power
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team02_02_skill_detail_info"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x84823C25 }, values = { 2 = 999999 } },  # the move detail card's power
+]
+
+[[VRFW.MenuObjectSet]]
+object = "team02_02_override_skill_info"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x84823C25 }, values = { 2 = 999999 } },  # the override move card's power
+]

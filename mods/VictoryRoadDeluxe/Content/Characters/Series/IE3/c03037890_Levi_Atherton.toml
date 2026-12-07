@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "levi_atherton"  # Levi Atherton
+
+[edit.moves]
+whs00520 = 21  # Acrobat Bomber
+whd00230 = 47  # Shooting Star
+whd00630 = 49  # Power Charge
+whs01130 = 50  # Megalodon
+
+[[edit.cards]]
+id = "c03037890"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 194, technique = 201, pressure = 235, physical = 224, intelligence = 284, agility = 208, freedom = 20 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037890"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037890_pirouette_of_the_breeze"
+blocks = ["ie3_own_set_piece", "ie3_move_whs00520", "ie3_techniquepower_team_12", "ie3_card_c03037890"]
+icon = "VictoryRoadDeluxe.passive_forest_team_event"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037890"
+passive = "c03037890_pirouette_of_the_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whs00520"
+moves = ["whs00520"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037890"
+passive = "signature_c03037890"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037890"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pirouette of the Breeze[C]\\nOn his team's set pieces:\\npower of [CR]Acrobat Bomber[C] [CPASSIVE01]+12%[C] for the whole team"
+description.es = "[CPASSIVE01]Pirueta de la brisa[C]\\nEn los balones parados de su equipo:\\npoder de [CR]Bomba acrobática[C] [CPASSIVE01]+12 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pirouette de la brise[C]\\nSur les coups de pied arrêtés de son équipe :\\npuissance de [CR]Artilleur acrobatique[C] [CPASSIVE01]+12 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Pirouette der Brise[C]\\nBei Standards seines Teams:\\nStärke von [CR]Turnerbombe[C] [CPASSIVE01]+12 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Piroetta della brezza[C]\\nSui calci piazzati della sua squadra:\\npotenza di [CR]Colpo di Frusta[C] [CPASSIVE01]+12%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pirueta da brisa[C]\\nNas bolas paradas do seu time:\\npoder de [CR]Super Ataque Bomba[C] [CPASSIVE01]+12%[C] para todo o time"
+description.ja = "[CPASSIVE01]微風のピルエット[C]\\n自チームのセットプレー：\\nチーム全員の[CR]トカチェフボンバー[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]微风之回旋[C]\\n己方定位球时：全队[CR]特卡切夫大腾旋[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]微風之回旋[C]\\n己方定位球時：全隊[CR]杜卡契夫大迴旋[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037890"
+hair = "#44415B"
+face = "#FABC71"
+iris = "#6192A9"
+skin = "#FABC71"

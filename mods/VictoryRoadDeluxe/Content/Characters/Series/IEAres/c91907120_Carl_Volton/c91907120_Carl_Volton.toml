@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_021"  # index number 21, retail row c11907120_notplayer
+template = "stan_proud"
+row = "c91907120"
+voice = "none"
+
+[add.base_row]
+name_text = 0xB9CCAF09
+short_name_text = 0
+upper_name_text = 0
+model = "c11907120_notplayer"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_021_card"
+from = "c01000010_5"
+rank = 3
+element = "mountain"
+position = "gk"
+sub_position = "gk"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91907120"  # npc_face_021
+hair = "#878787"
+face = "#E4A77B"
+iris = "#634B2F"
+skin = "#E4A77A"
+zones = { face = "c11907120_face.png" }
+
+# Carl Volton: own stats and own passive Voltage Save (owner 2026-12-03): 2nd half: his catch power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_021"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_021_card"
+growth = "normal"
+stats = { kick = 239, control = 216, technique = 155, pressure = 201, physical = 266, intelligence = 228, agility = 277, freedom = 139 }  # own stats: the VRD stats of its template card c01000010_5 with its own shift (+8 physical, +8 agility, -8 kick, -8 technique)
+
+[edit.passive]
+id = "voltage_save"
+name.en = "Voltage Save"
+name.es = "Parada de voltaje"
+name.fr = "Arrêt survolté"
+name.de = "Hochspannungsparade"
+name.it = "Parata ad alta tensione"
+name.pt = "Defesa de alta voltagem"
+name.ja = "ボルテージセーブ"
+name.zh_hans = "高压扑救"
+name.zh_hant = "高壓撲救"
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+when = "second_half"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_021"
+tags = ["wall"]

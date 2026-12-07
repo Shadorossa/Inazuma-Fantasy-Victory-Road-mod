@@ -1,0 +1,9 @@
+type = "VRFW.Effect"
+schema = 1
+
+# Hasty Lightning: its event ev60_90005 (made from ev60_02970, same cuts) loads no banner; it shows its own
+# (hasty_lightning, Telops/hasty_lightning.toml) when ev60_02970 shows its.
+[[VRFW.EffectEventBanner]]
+event = "ev60_90005"
+telop = "hasty_lightning"
+from = "ev60_02970"

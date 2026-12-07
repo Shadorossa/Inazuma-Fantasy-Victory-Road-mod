@@ -1,0 +1,184 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001900"  # Byron Love
+birthday = { month = 5, day = 17 }
+growth_pattern = 1
+growth = "normal"
+celebrations = ["VictoryRoadDeluxe.cross_afuro"]
+celebration_auto = "VictoryRoadDeluxe.cross_afuro"
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c01001900"  # MF/FW · forest
+stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, freedom = 101 }
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c01001900_2"  # FW/MF · forest
+stats = { kick = 356, control = 252, technique = 246, pressure = 211, physical = 151, intelligence = 235, agility = 166, freedom = 101 }
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c01001900_3"  # MF/FW · forest
+stats = { kick = 294, control = 254, technique = 274, pressure = 211, physical = 153, intelligence = 263, agility = 166, freedom = 101 }
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c01001900@hero7"  # special card, list of card 0x9E23A289
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c01001900@hero5"  # special card, list of card 0x9E23A289
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.cards]]
+id = "c01001900@fabled"  # special card, list of card 0x9E23A289
+
+[edit.cards.moves]
+who00200 = 1  # Heaven's Time
+whs00340 = 1  # God Knows
+whs00900 = 50  # God Break
+who00520 = 66  # The Ikaros
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001900"
+tags = ["captain", "divine", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Byron Love: Divine Dribble
+[[edit.embed.add]]
+id = "c01001900_divine_dribble"
+blocks = ["ie1_when_dribble_won_by_self", "ie1_stack_per_dribble", "ie1_reset_possession_by_teammate", "ie1_reset_possession_by_opponent", "ie1_techniquepower_self_shoot_2", "ie1_card_c01001900"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001900"
+passive = "c01001900_divine_dribble"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "ie1_when_dribble_won_by_self"
+on = "match:dribble_won"
+by = "self"
+
+[[edit.embed.VRFW.Stack]]
+id = "ie1_stack_per_dribble"
+max = 0  # tunable: the most stacks (0 = no cap)
+
+# tunable: the possession ends when a teammate or an opponent gets the ball (his shot included: the ball leaves him)
+[[edit.embed.VRFW.Reset]]
+id = "ie1_reset_possession_by_teammate"
+on = "match:possession"
+by = "teammate"
+
+[[edit.embed.VRFW.Reset]]
+id = "ie1_reset_possession_by_opponent"
+on = "match:possession"
+by = "opponent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001900"
+passive = "signature_c01001900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Divine Dribble[C]\\nPer player he dribbles past: [CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C]\\n(until the ball leaves him)"
+description.es = "[CPASSIVE01]Regate divino[C]\\nPor cada jugador regateado aumenta su potencia de\\n[CPASSIVE01]tiro[C] en un [CPASSIVE01]2 %[C] (hasta que suelta el balón)"
+description.fr = "[CPASSIVE01]Dribble divin[C]\\nPar joueur dribblé : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C]\\n(jusqu'à ce qu'il perde le ballon)"
+description.de = "[CPASSIVE01]Göttliches Dribbling[C]\\nPro ausgedribbeltem Spieler: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C]\\n(bis er den Ball abgibt)"
+description.it = "[CPASSIVE01]Dribbling divino[C]\\nPer ogni giocatore dribblato: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C]\\n(finché non lascia il pallone)"
+description.pt = "[CPASSIVE01]Drible divino[C]\\nPor cada jogador driblado: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C]\\n(até largar a bola)"
+description.ja = "[CPASSIVE01]神の突破[C]\\nドリブルで抜いた選手1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（ボールを離すまで）"
+description.zh_hans = "[CPASSIVE01]神之突破[C]\\n每盘带突破1名球员：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]\\n（直到球离开他为止）"
+description.zh_hant = "[CPASSIVE01]神之突破[C]\\n每盤帶突破1名球員：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]\\n（直到球離開他為止）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001900"
+hair = "#CACB92"
+face = "#F6D5AA"
+iris = "#C44000"
+skin = "#F6D5AA"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross lines that the cards of this person play (one file, every bank that plays it).
+
+[[edit.embed.edit]]
+kind = "voice"
+bank = "c01001900"  # Byron Love
+cue = "whs95020"
+lang = "ja"
+file = "Voices/c01001900_whs95020.hca"
+
+[[edit.embed.edit]]
+kind = "voice"
+bank = "c05026590"  # Byron Love
+cue = "whs95020"
+lang = "ja"
+file = "Voices/c01001900_whs95020.hca"
+
+[[edit.embed.edit]]
+kind = "voice"
+bank = "c07080010"  # Byron Love
+cue = "whs95020"
+lang = "ja"
+file = "Voices/c01001900_whs95020.hca"

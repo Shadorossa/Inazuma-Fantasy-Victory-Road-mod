@@ -1,0 +1,35 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Angel Flight: a wind shot built on Firebird Flight (whs02360) with its own event ev60_90236 (Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Event/ev60_90236, effect object
+# Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Models/ev60902360), its own ball auras (colour row 13 of skill_config.toml, Content/Techniques/Hissatsu/IEGO2/whs90236_Angel_Flight/Models/rw90236a / b / c) and its
+# banner in Telops/. Ported from the scratch repository for Syanna Storm. Its key is fixed: saves keep it.
+# Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
+
+[[add]]
+id = "angel_flight"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+key = "whs90236"
+base = "whs02360"
+event = "ev60_90236"
+element = "wind"
+tp = 50
+effect_flags = 4
+cells = { colorIdx = 13 }
+name.es = "Vuelo angelical"
+name.en = "Angel Flight"
+name.fr = "Vol angélique"
+name.de = "Engelsflug"
+name.it = "Volo angelico"
+name.pt = "Voo angelical"
+name.ja = "エンジェルフライト"
+name.zh_hans = "天使飞翔"
+name.zh_hant = "天使飛翔"
+description.es = "Envuelve el balón en un aura celestial y\nlánzalo como un ángel contra la portería."
+description.en = "Wrap the ball in a heavenly aura and\nfly at the goal like an angel."
+description.fr = "Enveloppe le ballon d'une aura céleste\net lance-le tel un ange vers le but."
+description.de = "Hülle den Ball in eine himmlische Aura\nund schieß ihn wie ein Engel aufs Tor."
+description.it = "Avvolgi il pallone in un'aura celeste\ne scaglialo come un angelo verso la porta."
+description.pt = "Envolve a bola numa aura celestial e\na lança como um anjo contra o gol."
+description.ja = "ボールを天上のオーラで包み\n天使のようにゴールへ放つ！"
+description.zh_hans = "以天界灵气包裹足球，\n如天使般射向球门。"
+description.zh_hant = "以天界靈氣包裹足球，\n如天使般射向球門。"

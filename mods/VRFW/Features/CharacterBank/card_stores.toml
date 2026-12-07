@@ -1,0 +1,14 @@
+type = "VRFW.Framework.CardStore"
+# The card skins (Rust vrfw_saves::card_skins) keep each card's unlocked and worn looks and the grants it gave under its
+# card id: a folded card's looks join the card it became (that card keeps the look it wears; an entry with a value of its
+# own stays in `orphans`, docs/framework/card-id.md «Stores that follow a fold»).
+schema = 1
+
+[[add]]
+id = "card_skins"
+file = "{saves}/slot*/VRFW/card_skins.json"
+format = "json"
+maps = [
+    { at = "cards", clash = "merge", orphans = "orphans" },
+    { at = "granted", clash = "merge" },
+]

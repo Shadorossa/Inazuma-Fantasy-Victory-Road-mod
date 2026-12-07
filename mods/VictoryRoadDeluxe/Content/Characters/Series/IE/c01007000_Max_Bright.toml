@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "max_bright"  # Max Bright
+
+[edit.moves]
+whd00290 = 11  # Photon Crash
+whs00300 = 25  # Shine Drive
+whd00210 = 34  # Blade Attack
+who00270 = 47  # Gale Dash
+
+[[edit.cards]]
+id = "c01007000"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 235, technique = 200, pressure = 211, physical = 155, intelligence = 198, agility = 170, freedom = 124 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007000"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Max Bright: Balanced Play
+[[edit.embed.add]]
+id = "c01007000_balanced_play"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_stat_self_technique_5", "ie1_card_c01007000"]
+icon = "VictoryRoadDeluxe.passive_technique_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007000"
+passive = "c01007000_balanced_play"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007000"
+passive = "signature_c01007000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Balanced Play[C]\\nWhen his team scores:\\ntechnique [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Jugada equilibrada[C]\\nCuando su equipo marca:\\ntécnica [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Action équilibrée[C]\\nQuand son équipe marque :\\ntechnique [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Ausgewogener Spielzug[C]\\nWenn sein Team ein Tor schießt:\\nTechnik [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Giocata equilibrata[C]\\nQuando la sua squadra segna:\\ntecnica [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Jogada equilibrada[C]\\nQuando o seu time marca:\\ntécnica [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]均衡のプレー[C]\\n自チームのゴール時：テクニック[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]均衡打法[C]\\n己方进球时：技术[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]均衡打法[C]\\n己方進球時：技術[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007000"
+hair = "#589864"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

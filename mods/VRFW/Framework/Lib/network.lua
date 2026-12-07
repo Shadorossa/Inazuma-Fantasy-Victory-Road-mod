@@ -1,4 +1,4 @@
---- Library: whether the game has a network session up (hook Flow.IsNetworkSession of Interface/ModOptions/Features/flow.toml). Call: in a handler (not while the script loads).
+--- Library: whether the game has a network session up (hook Flow.IsNetworkSession of Features/ModOptions/Code/flow.toml). Call: in a handler (not while the script loads).
 local M = {}
 
 --- The game's bool function that answers whether a network session (online or local) is up.

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001660"  # Toby Damian
+
+[edit.moves]
+who00230 = 1  # Moonsault
+whs00320 = 1  # Back Tornado
+whd00230 = 48  # Shooting Star
+whs00130 = 56  # Spinning Shot
+
+[[edit.cards]]
+id = "c01001660"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 211, control = 250, technique = 251, pressure = 200, physical = 184, intelligence = 231, agility = 186, freedom = 53 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001660"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Toby Damian: Hare Leap
+[[edit.embed.add]]
+id = "c01001660_hare_leap"
+blocks = ["ie1_count_speedster_opponents_max3", "ie1_movespeed_self_3", "ie1_card_c01001660"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001660"
+passive = "c01001660_hare_leap"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001660"
+passive = "signature_c01001660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hare Leap[C]\\nPer «Speedster» opponent on the pitch:\\nmove speed [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Salto de liebre[C]\\nPor cada rival «Velocista» en el campo:\\nvelocidad de movimiento [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Bond de lièvre[C]\\nPar adversaire «Sprinteur» sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Hasensprung[C]\\nPro «Sprinter»-Gegner auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Balzo di lepre[C]\\nPer ogni avversario «Velocista» in campo:\\nvelocità di movimento [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Salto de lebre[C]\\nPor cada adversário «Velocista» em campo:\\nvelocidade de movimento [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]野ウサギの跳躍[C]\\nピッチ上の「スピードスター」の相手1人につき：\\n移動速度[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]野兔跳[C]\\n场上每有1名「速度型」的对手：移动速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]野兔跳[C]\\n場上每有1名「速度型」的對手：移動速度[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001660"
+hair = "#484830"
+face = "#CE9754"
+iris = "#060503"
+skin = "#CE9754"

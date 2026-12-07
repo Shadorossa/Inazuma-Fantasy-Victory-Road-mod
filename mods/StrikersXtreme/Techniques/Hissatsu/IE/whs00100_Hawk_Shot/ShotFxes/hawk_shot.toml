@@ -1,0 +1,30 @@
+type = "VRFW.ShotFx"
+# Hawk Shot: the in-flight aura made from the cut-in's shot cut (c0500, frames 322-348 looped, x1): the white orb round
+# the ball (_500/_920_BallAura_01) and the yellow streaks off it (_169__70_sc_17/18, _376__75_sin_21). The wings' cards
+# and the wave rings farther out stay out. Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch
+# replay pipeline from this recipe (no step outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "hawk_shot"
+title = "Hawk Shot"
+techniques = ["whs00100"]
+event = "ev60_00100"
+source = "ev60001000"
+object = "ev6010hs00"
+cut = "c0500"
+parts = ["_376__75_sin_21", "_169__70_sc_17", "_169__70_sc_18", "_500_BallAura_01", "_920_BallAura_01"]
+kick_frame = 322
+hold_frame = 348
+ball_slot = "s00"
+flight = [322, 348]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_376__75_sin_21", first = 322, last = 348 },
+  { part = "_169__70_sc_17", first = 322, last = 348 },
+  { part = "_169__70_sc_18", first = 322, last = 348 },
+  { part = "_500_BallAura_01", first = 322, last = 348 },
+  { part = "_920_BallAura_01", first = 322, last = 348 },
+]

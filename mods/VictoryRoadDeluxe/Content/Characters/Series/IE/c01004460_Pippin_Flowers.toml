@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pippin_flowers"  # Pippin Flowers
+
+[edit.moves]
+whs00070 = 8  # Grenade Shot
+who00080 = 26  # Zigzag Spark
+whs00540 = 35  # Double Grenade
+whs00890 = 40  # Assault Shot
+
+[[edit.cards]]
+id = "c01004460"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 267, control = 231, technique = 200, pressure = 201, physical = 193, intelligence = 193, agility = 207, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004460"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01004460_calm_economy"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01004460"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004460"
+passive = "c01004460_calm_economy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004460"
+passive = "signature_c01004460"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004460"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calm Economy[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Economía tranquila[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie tranquille[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gelassener Sparkurs[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Economia tranquilla[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Economia tranquila[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para todo o time"
+description.ja = "[CPASSIVE01]穏やかな省エネ[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]从容节能[C]\\n全队士气消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]從容節能[C]\\n全隊士氣消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004460"
+hair = "#C97129"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -155,7 +155,7 @@ local mslot_of = {}    -- match tile -> pool instance (tag / pill; orbs from msl
 local page_arrows = {} -- the page arrows drawn: {x, y, tile beyond it}
 local ready = false
 -- the input that opened this screen (Accept on the board) must not reach it.
-local open_guard = 20
+local open_guard = VRFW.key_repeat.wait(20)   -- 20 frames at 60 fps of real time (VRFW.key_repeat.wait)
 local vrfw_co = nil
 local help_open = false
 local pay_check = nil  -- the board whose late chest payouts were already looked for (Step)
@@ -1734,7 +1734,7 @@ end
 -- Polls the pointer (zones declared by DeclareZones on each redraw).
 local function PollPointer()
   local ev = Ptr.poll()
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return
   end
   if mode == "list" then
@@ -1790,7 +1790,7 @@ function OnInit()
     Kit.texture(path)
   end
   ready = false
-  open_guard = 20
+  open_guard = VRFW.key_repeat.wait(20)
   B = nil
   pay_check = nil
   local i = -1
@@ -2044,7 +2044,7 @@ function OnOpenLayer(a1, a2)
 end
 
 function OnDecideFocus(a1, a2)
-  if vrfw_co ~= nil or not ready or open_guard > 0 or Ptr.owns() then
+  if vrfw_co ~= nil or not ready or not open_guard:over() or Ptr.owns() then
     return                      -- a pointer click is the pointer's (PollPointer)
   end
   if help_open then
@@ -2105,7 +2105,7 @@ function OnFunction(a1, a2)
   elseif id == FN.PAGE_NEXT or id == FN.PAGE_PREV then
     PageStep(id == FN.PAGE_NEXT and 1 or -1)
   elseif id == FN.HELP then
-    if open_guard <= 0 then
+    if open_guard:over() then
       funcLuaCommand(C.SE, SE_DECIDE)
       SetHelp(true)
     end
@@ -2123,7 +2123,7 @@ function OnEnter(a1, a2)
 end
 
 function OnBack(a1)
-  if vrfw_co ~= nil or not ready or open_guard > 0 then
+  if vrfw_co ~= nil or not ready or not open_guard:over() then
     return 1
   end
   funcLuaCommand(C.SE, SE_BACK)
@@ -2165,11 +2165,11 @@ function Step()
       end
     end
   end
-  if ready and open_guard > 0 then
-    open_guard = open_guard - 1
+  if ready then
+    open_guard:start()
   end
   -- Pays chests that were opened but never paid (VRFW.chain.unpaid).
-  if ready and open_guard <= 0 and vrfw_co == nil and mode == "board" and B ~= nil and pay_check ~= B then
+  if ready and open_guard:over() and vrfw_co == nil and mode == "board" and B ~= nil and pay_check ~= B then
     pay_check = B
     local rank_due = VRFW.chain.news ~= nil and (#VRFW.chain.news(B) > 0 or #VRFW.chain.rank_unpaid(B) > 0)
     if (VRFW.chain.unpaid ~= nil and #VRFW.chain.unpaid(B) > 0) or rank_due then

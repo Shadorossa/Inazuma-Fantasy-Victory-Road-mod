@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "walter_mountain"  # Walter Mountain
+
+[edit.moves]
+who00390 = 1  # Mole Shuffle
+whd00890 = 15  # Great Wall
+whd00570 = 25  # Ground Quake
+whd00010 = 62  # The Wall
+
+[[edit.cards]]
+id = "c03032230"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 190, technique = 151, pressure = 257, physical = 279, intelligence = 293, agility = 203, freedom = 166 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032230"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032230_pocket_mountain"
+blocks = ["ie3_count_mountain_team_max3", "ie3_move_whd00680", "ie3_techniquepower_self_5", "ie3_card_c03032230"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_count"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032230"
+passive = "c03032230_pocket_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00680"
+moves = ["whd00680"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032230"
+passive = "signature_c03032230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pocket Mountain[C]\\nPer Mountain teammate on the pitch:\\npower of [CR]The Mountain[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Montaña de bolsillo[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CR]La montaña[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Montagne de poche[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CR]La Montagne[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Taschenberg[C]\\nPro Berg-Mitspieler auf dem Platz:\\nStärke von [CR]Der Berg[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Montagna tascabile[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CR]Montagna di Roccia[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Montanha de bolso[C]\\nPor cada colega de Montanha em campo:\\npoder de [CR]A Montanha[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]ポケットマウンテン[C]\\nピッチ上の山属性の味方1人につき：\\n[CR]ザ・マウンテン[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]口袋山岳[C]\\n场上每有1名山属性的队友：[CR]大岩山[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]口袋山嶽[C]\\n場上每有1名山屬性的隊友：[CR]大岩山[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032230"
+hair = "#7E2C1E"
+face = "#BB8652"
+iris = "#000000"
+skin = "#BB8652"

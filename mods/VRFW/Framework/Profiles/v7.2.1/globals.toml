@@ -82,6 +82,12 @@ anchor = { class = "game::EnjoySelectTeamMenu" }
 rva = 0x1A0B668
 
 [[global]]
+name = "Match.SummonInfoVtable"
+anchor = { class = "game::SoccerCharaAuraSummonInfo" }
+rva = 0x1A537A8
+doc = "The summon machine's vtable: +0x8 reset, +0x18 running (state 2 or 3), +0x28 start(machine, request), +0x30 end(machine, request)"
+
+[[global]]
 name = "Duel.StateVtable"
 anchor = { class = "game::soccerscene::FocusBtlState" }
 rva = 0x1A46F30
@@ -444,6 +450,14 @@ site_rva = 0xC85920
 disp_off = 0x1C
 next_ip_off = 0x20
 rva = 0x220D5E8
+
+[[global]]
+name = "Photo.Store"
+site = "Photo.StoreUpdate"
+site_rva = 0x143C230
+disp_off = 0x2D
+next_ip_off = 0x31
+rva = 0x220D640
 
 [[global]]
 name = "Chronicle.ReserveManager"
@@ -1081,6 +1095,11 @@ value = 0x1E0
 doc = "ptr of the party block ([g_gameRoot] + Game.RootParty): the two match teams, each [struct.PartyMatchTeam]"
 
 [[offset]]
+name = "Card.SpiritListCapacity"
+value = 0xA000
+doc = "rows a spirit list's store holds ([struct.SpiritList]): 0xA0A0 row pointers, the row area ends at about 0xA072 rows (list + 0x1B9D88 follows)"
+
+[[offset]]
 name = "Card.BankListCapacity"
 value = 0x1772
 doc = "rows a character bank list holds ([struct.CardBankList] Rows / Store)"
@@ -1149,6 +1168,11 @@ doc = "member records of a team of a team set ([struct.TeamInfo] Members, each [
 name = "Party.TeamAuraSlotCount"
 value = 4
 doc = "team aura slots of a team of a team set ([struct.TeamInfo] AuraSlots, each [struct.TeamAuraSlot]; the save's auraSkillSlotInfoList)"
+
+[[offset]]
+name = "Party.TeamSynergySlotCount"
+value = 2
+doc = "equipped synergy slots of a team of a team set ([struct.TeamInfo] Synergies, each [struct.TeamSynergySlot])"
 
 [[offset]]
 name = "Match.ActorCount"
@@ -1292,6 +1316,15 @@ disp_off = 0x23
 next_ip_off = 0x27
 rva = 0x23D6D50
 doc = "The render system static ([struct.RenderSystem]): the `lea rax` of its static getter"
+
+[[global]]
+name = "Render.TaaJitterTable"
+site = "Render.TaaPass"
+site_rva = 0x1334190
+disp_off = 0xAC
+next_ip_off = 0xB0
+rva = 0x19877A0
+doc = "f32[8][2] Halton(2,3) in [0, 1): the TAA jitter phases (frame & 7), read by Render.TaaPass (`lea r8` at +0xA9) and Render.PrepareFrame"
 
 [[global]]
 name = "Render.Settings"
@@ -1588,6 +1621,11 @@ doc = "docs/game/engine/scene-chara-faces.md: ptr: the object's model link (mode
 name = "Object.ModelLinkBack"
 value = 0x60
 doc = "docs/game/engine/scene-chara-faces.md: the model's offset before its link"
+
+[[offset]]
+name = "Model.AnimSpeed"
+value = 0x3B4
+doc = "a model (gmdCObjModelComponent, Scene object_model) + this: f32 animation speed, 1.0 at its build (ctor 0x7E9D0); the gmdCAnimation update 0x4FFCE0 multiplies its frame step by it (docs/framework/model-card.md §4b)"
 
 [[offset]]
 name = "Model.LodDistances"
@@ -2467,6 +2505,26 @@ value = 2
 doc = "the play mode (Game.PlayMode) whose items carry Inventory.ItemModeBits = 1; in any other mode the filler skips them"
 
 [[offset]]
+name = "Item.EquipRoleBit.GK"
+value = 0x10
+doc = "bit of Item.CharaEquipRole's answer (formation slot, else the card's position): the filler scores items for a keeper: physical + agility"
+
+[[offset]]
+name = "Item.EquipRoleBit.DF"
+value = 0x20
+doc = "bit of Item.CharaEquipRole's answer (formation slot, else the card's position): the filler scores items for a defender: pressure + physical + intelligence + agility"
+
+[[offset]]
+name = "Item.EquipRoleBit.MF"
+value = 0x40
+doc = "bit of Item.CharaEquipRole's answer (formation slot, else the card's position): the filler scores items for a midfielder: kick + 2 x control + technique"
+
+[[offset]]
+name = "Item.EquipRoleBit.FW"
+value = 0x80
+doc = "bit of Item.CharaEquipRole's answer (formation slot, else the card's position): the filler scores items for a forward: kick + control"
+
+[[offset]]
 name = "Game.RootGalleryTable"
 value = 0x818
 doc = "[g_gameRoot] + this = the gallery table (gallery_config m_GalleryInfoList: rows +0x50 of 0x14 bytes, row count +0x58; row: u32 galleryId +0, u16 flgNo +0xE)"
@@ -2490,6 +2548,11 @@ doc = "move slots of one match unit, the first at MatchUnit.S0 (MatchSkillInstal
 name = "Chara.SkillListSlots"
 value = 6
 doc = "entries of a saved character's skill_list at CharaData.TechniqueList (BuildSkillListFromBoard 0xD83370 fills at most this many)"
+
+[[offset]]
+name = "Chara.TeamPassiveEntries"
+value = 5
+doc = "team passive entries of a saved character at CharaData.TeamPassives (TeamPassiveEntry each; RefreshChara 0xD8B450 loops over this many; teamPassiveInfo[5] in the save)"
 
 [[offset]]
 name = "Chara.BoardSlots"
@@ -2696,3 +2759,289 @@ disp_off = 0x2A
 next_ip_off = 0x2E
 rva = 0x220DCD0
 doc = "the match field's state: +0x579 u8 = a small match (line2), written by Field.VisualSetup"
+
+[[global]]
+name = "Render.Surfaces"
+site = "Render.CopyPostTarget"
+site_rva = 0x134B260
+disp_off = 0x7F
+next_ip_off = 0x83
+rva = 0x220E000
+doc = "the render surface manager (a pointer to it): its vtable slot Render.SurfacesGetSlot returns surface `id` ([struct.RenderSurface]); the `mov rcx` of Render.CopyPostTarget's destination lookup"
+
+[[global]]
+name = "Image.TextureManager"
+site = "Image.TextureLoadByPath"
+site_rva = 0x51E650
+disp_off = 0x58
+next_ip_off = 0x5C
+rva = 0x22E0AD8
+doc = "the global texture manager (a pointer to it): every loaded texture file's record by the crc32 of its path (Image.TextureFind); the `mov r14` of Image.TextureLoadByPath at 0x51E6A5"
+
+[[offset]]
+name = "Render.SurfacesGetSlot"
+value = 0xD8
+doc = "the vtable byte offset of the surface manager's `RenderTarget *get(manager, id)` (Render.Surfaces)"
+
+[[offset]]
+name = "Render.SamplerSlots"
+value = 0x10
+doc = "the sampler slots of a draw context (RenderContext.SamplerKeys)"
+
+[[offset]]
+name = "Render.SamplerKeySize"
+value = 0xF
+doc = "the bytes of one sampler key (Render.SamplerCreate)"
+
+[[offset]]
+name = "Render.SamplerKeyMipBias"
+value = 0x9
+doc = "the sampler key byte of the mip LOD bias: i8 in tenths (Render.SamplerCreate: MipLODBias = (i8) key[9] x 0.1)"
+
+[[offset]]
+name = "Render.SamplerKeyBits"
+value = 0x7FFE
+doc = "the RenderContext.SamplerDirty bits 0x4A46D0 reads: key bytes 1..14"
+
+[[offset]]
+name = "Render.StateDirtySamplers"
+value = 0x8
+doc = "the RenderContext.StateDirty bit 0x4A46D0 needs to look at the sampler slots"
+
+[[offset]]
+name = "Render.SurfacesQueueSlot"
+value = 0x60
+doc = "the vtable byte offset of the surface manager's `queue(manager, fn, arg, param)` (Render.Surfaces): the main thread queues a render command; the draw context that records its list calls `fn(draw context, arg, param)` in queue order (Render.EnqueueAaPass queues Render.TaaPass so, param 0)"
+
+[[offset]]
+name = "Render.SurfaceSceneFirst"
+value = 0x1
+doc = "the first scene surface the upscaler's render scale shrinks: ids 1..9 = RT_Prev, RT_Main, RT_PreRender, RT_Temp, RT_Half, RT_OneThird, RT_Quarter, RT_OneEighth, RT_OneSixteenth (the RT_INFO COMMON order; Render.ResizeSurfaces sizes 0..9 relative to surface 0 = RT_Post, which stays at the display size)"
+
+[[offset]]
+name = "Render.SurfaceSceneLast"
+value = 0x9
+doc = "the last scene surface of the render scale (Render.SurfaceSceneFirst)"
+
+[[offset]]
+name = "Render.SurfaceNameSize"
+value = 0x20
+doc = "the bytes of a render surface's name ([struct.RenderSurface] +0, NUL-terminated, 0x4A5460 copies at most 0x1F)"
+
+[[offset]]
+name = "Render.HeapAllocSlot"
+value = 0x28
+doc = "the vtable byte offset of an engine allocator's `void *alloc(allocator, {u64 size, u64 alignment} *)` (the game heaps, RenderContext.Allocator)"
+
+[[offset]]
+name = "Render.CommandNodeAlign"
+value = 0x10
+doc = "the alignment 0x4A6680 asks for a [struct.CommandNode]"
+
+[[offset]]
+name = "Render.SurfacePost"
+value = 0x0
+doc = "the render surface id of RT_Post (the display-size surface the 2D layers draw on; it holds the swap chain block)"
+
+[[offset]]
+name = "Render.SurfaceMain"
+value = 0x2
+doc = "the render surface id of RT_Main (common/system/app_config RT_INFO order: 0 RT_Post, 1 RT_Prev, 2 RT_Main), Render.CopyPostTarget's destination `param >> 16`"
+
+[[offset]]
+name = "Render.SurfacePrev"
+value = 0x1
+doc = "the render surface id of RT_Prev, the TAA history the TAA pass writes after its output"
+
+[[offset]]
+name = "Render.PostTargetOut"
+value = 0x0
+doc = "the post target index of RT_Main slot 0, the AA pass's output (RenderSystem.PostMainOut)"
+
+[[offset]]
+name = "Render.PostTargetColour"
+value = 0x1
+doc = "the post target index of RT_Main slot 1, the scene colour the AA pass reads (RenderSystem.PostMainColour)"
+
+[[offset]]
+name = "Render.PostTargetVelocity"
+value = 0x2
+doc = "the post target index of RT_Main slot 2, the motion vectors in UV units, prev_uv = uv - velocity (RenderSystem.PostMainVelocity)"
+
+[[global]]
+name = "Option.PresetParam"
+site = "Option.ApplyGraphicsSettings"
+site_rva = 0xDCA5B0
+disp_off = 0x48
+next_ip_off = 0x4C
+rva = 0x1E7A300
+doc = "COptionPresetParam (option_preset.cfg.bin): per quality level the numbers the graphics apply reads; +0x18 + lvl*0xC texture block (mipFilter i32, +4 texAnisoParam i8, +9 baseMipLevel i8), +0x3C shadowSize i32[3], +0x48 + lvl*0x24 SSAO / blur / SSR"
+
+[[offset]]
+name = "Game.RootKizunaBoards"
+value = 0x6AD8
+doc = "[g_gameRoot] + this = the Kizuna boards (save block 0x11): 13 boards of 128 items; FUN_140d9cbf0 walks them"
+
+[[offset]]
+name = "Photo.Slots"
+value = 0x40
+doc = "the game's photo files kizuna/pixel_data_<i>.dat and their flag words (every photo loop runs below 0x40)"
+
+[[offset]]
+name = "Photo.Flags"
+value = 0x2CA0D0
+doc = "PlayData: u16 flag word per photo slot (m_photoHeaderDynamicData): byte 0 protected (blocks the delete), byte 1 seen (0 = the new icon); writer 0x1770610"
+
+[[offset]]
+name = "Photo.Copies"
+value = 0x4550
+doc = "PlayData: the photo copies the boards keep (m_photoDataList)"
+
+[[offset]]
+name = "Photo.CopyCount"
+value = 0x8
+doc = "the photo copies of PlayData"
+
+[[offset]]
+name = "Photo.CopyStride"
+value = 0x58B70
+doc = "one photo copy of PlayData"
+
+[[offset]]
+name = "Photo.CopyIndex"
+value = 0x4
+doc = "a photo copy: u32 capture index"
+
+[[offset]]
+name = "Photo.CopyItem"
+value = 0x58B6C
+doc = "a photo copy: u32 id of the board item it belongs to (0 = unused)"
+
+[[offset]]
+name = "KizunaBoard.Boards"
+value = 0x8
+doc = "the Kizuna boards: the first board"
+
+[[offset]]
+name = "KizunaBoard.BoardCount"
+value = 0xD
+doc = "the Kizuna boards: their count (+8 .. +0x10CC4)"
+
+[[offset]]
+name = "KizunaBoard.BoardStride"
+value = 0x14AC
+doc = "one Kizuna board"
+
+[[offset]]
+name = "KizunaBoard.BoardItems"
+value = 0x80
+doc = "the items of one Kizuna board (at the board's start)"
+
+[[offset]]
+name = "KizunaBoard.ItemStride"
+value = 0x28
+doc = "one Kizuna board item: u32 id (0 = unused) at +0"
+
+[[offset]]
+name = "KizunaBoard.ItemType"
+value = 0xC
+doc = "a Kizuna board item: u32 type"
+
+[[offset]]
+name = "KizunaBoard.ItemTypePhoto"
+value = 0x2
+doc = "the Kizuna board item type of a photo"
+
+[[offset]]
+name = "KizunaBoard.ItemPhotoIndex"
+value = 0x20
+doc = "a Kizuna board item: u32 capture index of its photo"
+
+[[offset]]
+name = "Photo.StorePool"
+value = 0x8
+doc = "the photo store (global Photo.Store): its record pool (records, then nodes at Photo.StoreNodes)"
+
+[[offset]]
+name = "Photo.StoreFirst"
+value = 0x10
+doc = "the photo store: u16 index of the first used record"
+
+[[offset]]
+name = "Photo.StoreNodes"
+value = 0x1C
+doc = "the photo store: u32 offset of the node list in the pool"
+
+[[offset]]
+name = "Photo.StoreBound"
+value = 0x24
+doc = "the photo store: u16 record count (an index at or past it ends the list)"
+
+[[offset]]
+name = "Photo.StorePreloadCursor"
+value = 0x65
+doc = "the photo store: u8 next photo slot the preload queues"
+
+[[offset]]
+name = "Photo.StorePreload"
+value = 0x66
+doc = "the photo store: u8 preload on (the photo menu's constructor 0x115D4F0 sets it)"
+
+[[offset]]
+name = "Photo.RecordSize"
+value = 0x40
+doc = "one photo store record"
+
+[[offset]]
+name = "Photo.RecordHeader"
+value = 0x10
+doc = "a photo store record: pointer to its load header"
+
+[[offset]]
+name = "Photo.HeaderIndex"
+value = 0x4
+doc = "a photo load header: u32 capture index"
+
+[[offset]]
+name = "Photo.RecordState"
+value = 0x24
+doc = "a photo store record: u32 state"
+
+[[offset]]
+name = "Photo.StateLoaded"
+value = 0x1
+doc = "photo store record state: loaded"
+
+[[offset]]
+name = "Photo.StateRelease"
+value = 0x3
+doc = "photo store record state: to free (the frame update 0x176D310 frees it)"
+
+[[offset]]
+name = "Photo.NodeSize"
+value = 0x6
+doc = "one photo store node"
+
+[[offset]]
+name = "Photo.NodeNext"
+value = 0x2
+doc = "a photo store node: u16 index of the next used record"
+
+[[global]]
+name = "Scene.HideLevels"
+site = "Scene.ObjectHideRead"
+site_rva = 0x18139F0
+disp_off = 0x13
+next_ip_off = 0x17
+rva = 0x22C7010
+doc = "the show test's hide levels (the object update 0x1813910 clears a character object's shown bit while one hides its category): 7 levels of {u8 on, pad 3, u32 group mask} from +0; level 3 = the playing event's (its env row +0x56/+0x57/+0x5E, spares categories 0x10 and 0x20000), level 4 = the menus' hide-all (spares category 0x400 only); a mask of 0 hides every category the level does not spare"
+
+[[offset]]
+name = "Scene.HideLevelMenus"
+value = 0x20
+doc = "Scene.HideLevels + this: the menus' level (4): u8 on, u32 group mask at +4; set to (1, 0) by the menu scene, the title and Chronicle's menu states, cleared by menuvsroute::EventState 0x14633A0 while its SceneEvent plays and set again after it (state 2 / state 5)"
+
+[[offset]]
+name = "Scene.CharaObjectCategory"
+value = 0x1B0
+doc = "a character object + this: u32 category bits the hide levels test (Scene.HideLevels): 0x400 = a menu's model, 0x10 = an event's own object (LOAD_ACTOR_RESOURCE 0xF44770, made event characters 0xF43960)"

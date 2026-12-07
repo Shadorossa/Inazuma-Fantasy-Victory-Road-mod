@@ -1,0 +1,120 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c07030010"  # Heath Moore
+birthday = { month = 4, day = 2 }
+
+[[edit.cards]]
+id = "c07030010"  # FW/DF · fire
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 331, control = 265, technique = 255, pressure = 186, physical = 185, intelligence = 232, agility = 178, freedom = 135 }
+cells = { rogue_rarity = 5 }
+
+[edit.cards.moves]
+whs02890 = 13  # Royal Lancer
+who00810 = 20  # Dance on Air
+whs00510 = 30  # Meteor Blade
+who00730 = 38  # Hey Presto
+
+[[edit.cards]]
+id = "c07030010@hero5"  # special card, list of card 0x142580C8
+
+[edit.cards.moves]
+whs02890 = 13  # Royal Lancer
+who00810 = 20  # Dance on Air
+whs00510 = 30  # Meteor Blade
+who00730 = 38  # Hey Presto
+
+[[edit.cards]]
+id = "c07030010@hero7"  # special card, list of card 0x142580C8
+
+[edit.cards.moves]
+whs02890 = 13  # Royal Lancer
+who00810 = 20  # Dance on Air
+whs00510 = 30  # Meteor Blade
+who00730 = 38  # Hey Presto
+
+[[edit.cards]]
+id = "c07030010@fabled"  # special card, list of card 0x142580C8
+
+[edit.cards.moves]
+whs02890 = 13  # Royal Lancer
+who00810 = 20  # Dance on Air
+whs00510 = 30  # Meteor Blade
+who00730 = 38  # Hey Presto
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07030010"
+tags = ["captain", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Heath Moore: Royal Lance
+[[edit.embed.add]]
+id = "c07030010_royal_lance"
+blocks = ["gx_ares_techniquepower_team_shoot_4_lunar_prime_academy", "gx_ares_card_c07030010"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07030010"
+passive = "c07030010_royal_lance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_team_shoot_4_lunar_prime_academy"
+value = 4
+kinds = ["shoot"]
+target = "team"
+trait = "gx_ares_trait_lunar_prime_academy"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07030010"
+passive = "signature_c07030010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07030010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Royal Lance[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+4%[C]\\nfor every teammate from [CPASSIVE01]Lunar Prime Academy[C]"
+description.es = "[CPASSIVE01]Lanza real[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]\\npara cada aliado de [CPASSIVE01]Academia Plenilunio[C]"
+description.fr = "[CPASSIVE01]Lance royale[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]\\npour chaque allié de [CPASSIVE01]Collège Sélène[C]"
+description.de = "[CPASSIVE01]Königslanze[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Lunar Prime Academy[C]"
+description.it = "[CPASSIVE01]Lancia reale[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]\\nper ogni alleato di [CPASSIVE01]Collegio Altaluna[C]"
+description.pt = "[CPASSIVE01]Lança real[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C]\\npara cada aliado de [CPASSIVE01]Academia Lua Nova[C]"
+description.ja = "[CPASSIVE01]王家の槍[C]\\n[CPASSIVE01]王帝月ノ宮中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]皇家长枪[C]\\n所有[CPASSIVE01]王帝月之宫[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]皇家長槍[C]\\n所有[CPASSIVE01]王帝月之宮[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07030010"
+hair = "#CB6178"
+face = "#FEDAB8"
+iris = "#757575"
+skin = "#FEDAB8"

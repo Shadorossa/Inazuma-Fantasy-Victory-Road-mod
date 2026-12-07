@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ollie_tuckney"  # Ollie Tuckney
+
+[edit.moves]
+whs00550 = 15  # Gyro Head
+whs00460 = 26  # Tsunami Boost
+who00290 = 33  # Aurora Dribble
+who00590 = 58  # Air Ride
+
+[[edit.cards]]
+id = "c02025430"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 174, control = 274, technique = 297, pressure = 174, physical = 177, intelligence = 240, agility = 170, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025430"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025430_half_time_inspiration"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02025430"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025430"
+passive = "c02025430_half_time_inspiration"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025430"
+passive = "signature_c02025430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Half-Time Inspiration[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Inspiración de media parte[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Inspiration de mi-temps[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Halbzeit-Inspiration[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ispirazione dell'intervallo[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Inspiração do intervalo[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]ハーフタイムの閃き[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]中场的灵感[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]中場的靈感[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025430"
+hair = "#A6928C"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

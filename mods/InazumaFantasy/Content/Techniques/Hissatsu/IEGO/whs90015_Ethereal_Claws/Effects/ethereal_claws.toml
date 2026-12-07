@@ -1,0 +1,17 @@
+type = "VRFW.Effect"
+schema = 1
+# The aura status the event of Ethereal Claws attaches: a recoloured copy of a game aura
+# (colour keys: [time, r, g, b, a]).
+
+# Ethereal Claws: the navy ball aura of its event ev60_90015.
+[[VRFW.EffectRecolor]]
+aura = "ball_aura_raging_crow"
+copy = "ball_aura_navy_90015"
+color = [[0.0, 0.0627451, 0.1372549, 0.3607843, 0.0]]
+
+# Ethereal Claws: its event ev60_90015 (made from ev60_01840, same cuts) loads no banner; it shows its own
+# (ethereal_claws, Telops/ethereal_claws.toml) when ev60_01840 shows its.
+[[VRFW.EffectEventBanner]]
+event = "ev60_90015"
+telop = "ethereal_claws"
+from = "ev60_01840"

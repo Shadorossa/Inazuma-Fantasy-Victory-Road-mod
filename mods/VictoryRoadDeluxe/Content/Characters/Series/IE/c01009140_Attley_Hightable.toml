@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "attley_hightable"  # Attley Hightable
+
+[edit.moves]
+whk00100 = 10  # Tornado Catch
+whk00190 = 19  # Killer Blade
+whk00180 = 26  # Mistral
+whk00620 = 48  # Colosseum Guard
+
+[[edit.cards]]
+id = "c01009140"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 146, control = 246, technique = 252, pressure = 166, physical = 235, intelligence = 219, agility = 225, freedom = 106 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009140"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009140_alert_armor_of_the_forest"
+blocks = ["ie1_count_own_group_team_max4", "ie1_techniquepower_self_catch_3", "ie1_card_c01009140"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009140"
+passive = "c01009140_alert_armor_of_the_forest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009140"
+passive = "signature_c01009140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Alert Armor of the Forest[C]\\nPer teammate from [CPASSIVE01]Unaffiliated[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C] (max 4)"
+description.es = "[CPASSIVE01]Coraza atenta del bosque[C]\\nPor cada compañero del equipo [CPASSIVE01]No afiliados[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Cuirasse attentive de la forêt[C]\\nPar coéquipier de [CPASSIVE01]Non-affilié[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Aufmerksamer Panzer des Waldes[C]\\nPro Mitspieler aus [CPASSIVE01]Unbeteiligt[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Corazza attenta del bosco[C]\\nPer ogni compagno di [CPASSIVE01]Non affiliati[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Couraça atenta da floresta[C]\\nPor cada colega de [CPASSIVE01]Sem Afiliação[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]森の油断なき鎧[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]森之警觉铠甲[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]森之警覺鎧甲[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009140"
+hair = "#506070"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

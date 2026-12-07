@@ -11,6 +11,31 @@ arguments = ["ptr"]
 doc = "CMenuListViewAbility::BuildItems(view): the rows of the tab shown, at view + 0x19F10 (16 bytes each, item id at +4), count at view + 0x26710"
 
 [[function]]
+name = "Technique.ListSortItems"
+pattern = "48 83 EC 28 4C 8B D9 C7 44 24 30 00 00 00 00 66 C7 44 24 34 00 00 E8 ?? ?? ?? ?? 8B D0 49 8D 8B E0 01 00 00 4C 8D 4C 24 30"
+rva = 0x100C860
+steal = 0xF
+arguments = ["ptr"]
+returns = "void"
+doc = "SortItems(view): sorts the ability list view's held-item collection (view + 0x1E0) with the sort in force (0x100C760, then 0xD9AE30); called only by Transform.AbilityListBuildItems, between the fill (Item.TeamItemListFill) and the rows copy"
+
+[[function]]
+name = "Item.RecordOf"
+pattern = "48 89 5C 24 10 55 56 57 41 56 41 57 48 8B EC 48 83 EC 20 4C 8D B1 A8 00 00 00 49 8B F8 45 8B 00 48 8B DA 48 8B F1 48 8D 55 30"
+rva = 0xE0A3C0
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "RecordOf(items [[g_gameRoot]+0x248], ItemRecord** out, const u32* item): the item's record in any item table (+0x3C its kind: 0x1E / 0x28 / 0x32 / 0x3C special moves, 0xA0 auras); *out = 0 when unknown"
+
+[[function]]
+name = "Item.SkillItemRecordOf"
+pattern = "40 53 55 56 48 83 EC 20 45 8B 00 48 8D A9 A8 02 00 00 48 8B F2 48 8B CD 48 8D 54 24 40 E8 ?? ?? ?? ?? 48 8B 44 24 40 48 85 C0"
+rva = 0xE0B3A0
+arguments = ["ptr", "ptr", "ptr"]
+returns = "ptr"
+doc = "SkillItemRecordOf(items [[g_gameRoot]+0x248], Record** out, const u32* item): the item's row of the manuals table (items + 0x2A8, 0x58 bytes: +0x3C kind, +0x3E sub kind, +0x50 the aura); *out = 0 when unknown"
+
+[[function]]
 name = "Render.MenuModelSetChara"
 pattern = "48 89 5C 24 10 56 48 83 EC 20 4C 8B 89 18 01 00 00 48 8B F2 48 8B D9 4D 85 C9 0F 84 ?? ?? ?? ?? 44 3B 81 ?? ?? ?? ?? 0F 83 ?? ?? ?? ?? 8B 0A 41 8B C0 48 89 7C 24 ?? 48 8D 3C 40 33 C0 48 C1 E7 07 42 81 64 0F ?? 00 00 FF FF 66 42 89 44 0F ?? 42 89 4C 0F ?? 42 89 44 0F ??"
 rva = 0x10481A0
@@ -145,6 +170,26 @@ rva = 0x111DF50
 steal = 0x13
 
 [[function]]
+name = "Photo.StoreUpdate"
+pattern = "40 53 48 83 EC 70 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 1D ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 48 8B CB E8 ?? ?? ?? ?? 80 7B 66 00 0F 84 ?? ?? ?? ?? 0F B6 43 65"
+rva = 0x143C230
+doc = "the photo store's frame update: frees the records in release state, then queues a load of each photo file while the store's preload is on (reads global Photo.Store)"
+
+[[function]]
+name = "Photo.FileExists"
+pattern = "48 89 5C 24 08 48 89 74 24 18 57 48 81 EC 60 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 50 01 00 00 8B DA 33 D2 41 B8 00 01 00 00 48 8D 4C 24 50 E8 ?? ?? ?? ?? 48 8D 05 ?? ?? ?? ?? 48 89 44 24 30 89 5C 24 28"
+rva = 0x176D220
+steal = 0x12
+doc = "u8 (store, u32 index): 1 when the photo file kizuna/pixel_data_<index> exists (the capture check AlbumTakePhoto takes the first index it answers 0 for)"
+
+[[function]]
+name = "Photo.Count"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 81 EC 60 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 50 01 00 00 33 ED 45 32 F6 4C 8D 3D ?? ?? ?? ?? 4C 8D 25"
+rva = 0x1770F60
+steal = 0x14
+doc = "u32 (): the photo files that exist among the 64 indexes; AlbumTakePhoto opens the gallery-full message when it answers more than 63"
+
+[[function]]
 name = "Field.ReserveCurrentVsRoute"
 pattern = "40 53 48 83 EC 50 E8 ?? ?? ?? ?? 33 DB 48 89 5C 24 28 66 89 5C 24 40 E8 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 48 8D 54 24 20 89 44 24 20 89 5C 24 24 C7 44 24 34 01 00 00 00 48 C7 44 24 38 49 DD AB 09"
 rva = 0x1126280
@@ -202,6 +247,12 @@ name = "Item.DropRateListBuildTab"
 pattern = "40 55 41 57 48 8D AC 24 18 FF FF FF 48 81 EC E8 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 A0 00 00 00 80 B9 38 C7 0E 00 00 4C 8B F9 44 8B CA 48 89 4C 24 60 74 0C C6 81 38 C7 0E 00 00 E8 ?? ?? ?? ?? 41 8B 87 20 C7 0E 00 83 F8 0B 0F 87 ?? ?? ?? ?? 41 83 F9 05 0F 83 ?? ?? ?? ?? 48 89 BC 24 D8 01 00 00 49 8D 0C 81 48 03 C8 4C 89 B4 24 C0 01 00 00 48 69 F9 04 3F 00 00"
 rva = 0x1229A10
 steal = 0x13
+
+[[function]]
+name = "Item.ResultListFill"
+pattern = "48 89 5C 24 10 57 48 83 EC 20 48 8B D9 48 85 D2 74 49 81 7A 4C D2 0C 0D B5 75 0A C7 81 00 10 00 00 00 00 00 00 81 7A 4C 70 72 77 6D 75 2D C7 81 00 10 00 00 01 00 00 00 8B 89 1C 01 00 00 E8 ?? ?? ?? ?? 45 33 C0 C7 44 24 30 70 72 77 6D 48 8D 54 24 30 48 8B C8 E8 ?? ?? ?? ?? 8B 83 00 10 00 00 C7 83 E8 01 00 00 00 00 00 00 85 C0 75 07 BA 01 00 00 00 EB 0A 83 F8 01 75 11 BA 02 00 00 00 48 8D 8B E0 01 00 00 E8 ?? ?? ?? ?? 48 8D 8B E0 01 00 00 E8 ?? ?? ?? ?? 8B 83 E8 01 00 00 89 83 FC 0F 00 00"
+rva = 0x11A1D80
+steal = 0xD
 
 [[function]]
 name = "Item.SpiritMayDrop"
@@ -452,6 +503,13 @@ rva = 0x14B0250
 steal = 0x10
 
 [[function]]
+name = "Ball.ApplyOwner"
+# ApplyOwner(ball, change): the only writer of the ball owner +0x1494 (change +4 new owner, +8 kicker); ball_keep pre-hooks it.
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 50 44 8B 91 94 14 00 00 BE A0 14 00 00 44 8B 42 08"
+rva = 0x14B4CA0
+steal = 0xF
+
+[[function]]
 name = "Ball.FieldWallSet"
 # FieldWallSet(mover): turns the free-ball mover's wall box on, sized to the pitch plus the ball radius (retail, no callers); rule_api ball_walls calls it.
 pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 48 8B F9 48 85 DB"
@@ -662,12 +720,37 @@ returns = "ptr"
 doc = "called, not hooked: ResolveMoveBattle 0x15056C0 passes each side's PowerCalc power through it (out = own, or other when own >= other and the player's capped state is set: the unit table entry +0x2950 is negative)"
 
 [[function]]
+name = "Keeper.CommandApply"
+# 16 = mov rax, rsp; mov [rax+10h], rbx; mov [rax+18h], rsi; mov [rax+20h], rdi; push rbp (no rip-relative byte)
+pattern = "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D A8 D8 F9 FF FF 48 81 EC 00 07 00 00"
+rva = 0x14E8BC0
+steal = 0x10
+arguments = ["ptr"]
+doc = "void KeeperCommandApply(cmd): the battle command dispatcher 0x14F60B0 runs it for the keeper commands 0x0A / 0x0B / 0x0E (cmd = the shot request); it subtracts the shot's keeper gauge damage (request +0x164) from the keeper's gauge (team record +0x106C) directly at 0x14E99CD (clamped at 0, no Keeper.HpSet call), offline too. keeper_recovery post-hooks it: a lower gauge of a team after it is a hit"
+
+[[function]]
 name = "Keeper.GaugeNow"
 pattern = "48 89 5C 24 08 57 48 83 EC 20 44 0F B6 52 04 4C 8B DA 48 8B D9 41 80 FA FF 0F 84 ?? ?? ?? ?? 41 80 FA 02"
 rva = 0xEC6A50
 arguments = ["ptr", "ptr"]
 returns = "bool"
 doc = "called, not hooked: out i32[2] = the keeper gauge now (team record +0x106C) and its max (the base max +0x1070 x the team's gauge rate), both floored, for req {u32 keeper handle (0 = the team's keeper), u8 team, u8 0}; the scoreboard's keeper bar is now / max; the keeper battle request builder 0x16CB120 writes both (the max x Keeper.MinDamageRate is the minimum damage)"
+
+[[function]]
+name = "Keeper.HpSet"
+pattern = "48 83 EC 28 48 8B 05 ?? ?? ?? ?? 0F 28 E1 48 8B 90 60 6A 00 00 80 F9 01 77 3A"
+rva = 0xEC73A0
+arguments = ["u8", "f32"]
+doc = "called, not hooked: KeeperHpSet(team, hp) writes the keeper gauge now (team record +0x106C) = clamp(hp, 0, base max +0x1070 x the team's gauge rate). Callers: the handler of CMND_SET_SOCCER_KEEPER_HP (0xC2E880, story scripts) and Match.TeamEventApply kind 1 (sets the gauge to the event's value); a shot's damage does not go through it (Keeper.CommandApply writes the gauge directly); keeper_recovery calls it to give the recoverable damage back"
+
+[[function]]
+name = "Match.TeamEventApply"
+# 18 = mov [rsp+20h], rbx; push rdi; sub rsp, 30h; movzx edx, byte [rcx+1Dh]; movzx ebx, byte [rcx+1Eh] (no rip-relative byte)
+pattern = "48 89 5C 24 20 57 48 83 EC 30 0F B6 51 1D 0F B6 59 1E 85 D2 0F 84 ?? ?? ?? ?? 83 EA 01 0F 84"
+rva = 0x1676A90
+steal = 0x12
+arguments = ["ptr"]
+doc = "applies one replicated match team event (ev +0x1D kind, +0x1E team): kind 0 = a goal of team (then the other team's keeper gauge is refilled, 0xEBF500), kind 1 = Keeper.HpSet(team, the event's value: ev +4, type ev +8), never the shot's damage itself (the gauge is already lower: Keeper.CommandApply wrote it; loader.log 2026-12-05 showed no lower gauge across kind 1 in a whole offline match); called offline too (4 callers + a function table). keeper_recovery post-hooks kind 0"
 
 [[function]]
 name = "Duel.Duel"
@@ -704,6 +787,13 @@ relocs = [{ at = 0x10, next = 0x14 }]
 arguments = ["ptr", "u8"]
 returns = "u8"
 doc = "bool PostScramble(Record* record, u8 queue): starts a scramble from a complete start record (the 0xE0-byte record of Scramble.FindCandidates). queue 1 = post it to the soccer message queue (caller Duel.ExecResult 0x150D3F0 for the focus result kind 7: a duel left the ball loose); queue 0 = the queue handler 0x123F330 converts it (0x1525E10) into the scramble manager's request (copy 0x3A0CE0, refused while manager +0x6D4 bit 2). Scramble.Check 0x16D06F0 posts its own record inline, not through here; docs/framework/pass-scramble.md section 2"
+
+[[function]]
+name = "Match.SetGameSpeed"
+pattern = "48 83 EC 58 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 48 4C 8B 15 ?? ?? ?? ?? 4C 8B C1 4D 85 D2 0F 84 ?? ?? ?? ?? 4C 8B 1D ?? ?? ?? ?? 4D 85 DB 74 ?? 41 80 BB 90 05 00 00 05"
+rva = 0x16E1D40
+arguments = ["ptr"]
+doc = "void SetGameSpeed(Request* r): the match's game speed (slow motion) request, copied to [CSceneSoccer 0x220D768] +0x4A0..+0x4B3: r +0x0 f32 start scale (< 0 = the current one), +0x4 f32 target scale (1 = normal), +0x8 f32 seconds to reach it, +0xC f32 / +0x10 u32 0 for the game's own requests; nothing without a scene, nor in the online phase 5 with a player object state 3. Callers: the scramble (0x14490B0 at state 15's entry with SoccerScrambleGlobalParam judgeSlowStepScale, 1.0 at its exit), the zone shot (Shot.ZoneStepScale), the duels and the cut-ins. Local to each PC (no message)"
 
 [[function]]
 name = "Scramble.Kick"
@@ -820,6 +910,24 @@ name = "Shot.Request"
 pattern = "48 89 5C 24 10 55 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 D9 48 81 EC C0 00 00 00 48 83 3D ?? ?? ?? ?? 00 44 0F B6 DA"
 rva = 0x1554020
 doc = "(args, u8 flag, char* out): the kick request of a shot; the AI's zone shot executor calls it with flag 1"
+
+[[function]]
+name = "Shot.ChainDefer"
+pattern = "48 89 5C 24 08 48 89 74 24 18 57 48 81 EC 00 01 00 00 48 8B 1D ?? ?? ?? ?? 48 8B FA 45 84 C0 0F 84 ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B F0 48 85 C0"
+rva = 0x1538DF0
+# 18 = mov [rsp+8], rbx; mov [rsp+18h], rsi; push rdi; sub rsp, 100h (the next instruction reads rip + x)
+steal = 0x12
+arguments = ["ptr", "ptr", "u8"]
+returns = "u8"
+doc = "bool (zone, ShotChainRequest* req, u8 post): the shot chain onto a long shot (zone +0x380 its steps). req +0x50 kind: 1 = the chain partner (+0 his handle), 2 = the chaining shot (Shot.Request's +0x2D path: +0 target vec4 left (0, 0, 0), +0x20 kicker, +0x24 move); post 1 = sent as a command, 0 = kept at zone +0x320 and launched at step 5 through 0x153C110, whose goal clamp 0x169F780 takes the goal on the target z's side (z <= 0: the -z goal)"
+
+[[function]]
+name = "Shot.GoalPoint"
+pattern = "40 53 48 83 EC 20 48 8B D9 0F B6 CA E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 0F 28 E8 48 85 C0 74 46 48 8B 00 48 85 C0 74 3E 80 B8 92 BF 07 00 00 74"
+rva = 0x14C0AD0
+arguments = ["ptr", "u8"]
+returns = "ptr"
+doc = "vec4* (vec4* out, u8 team): the middle of team's own goal mouth (x the pitch centre, z its goal line from its attack sign at match info team +0x1102); Shot.Request aims a goal shot (target kind 0) at GoalPoint(the other team)"
 
 [[function]]
 name = "Ai.ShotDecision"
@@ -1083,6 +1191,70 @@ rva = 0x15DF970
 steal = 0xE
 
 [[function]]
+name = "Match.AuraUserAdd"
+pattern = "48 85 C9 0F 84 ?? ?? ?? ?? 57 48 83 EC 20 8B 81 94 00 00 00 48 8B FA 85 C0 0F 84 ?? ?? ?? ?? 44 0F B6 91 D0 00 00 00"
+rva = 0x15720B0
+# 14 = test rcx, rcx; je rel32; push rdi; sub rsp, 20h
+steal = 0xE
+relocs = [{ at = 0x5, next = 0x9 }]
+arguments = ["ptr", "ptr"]
+doc = "AuraUserAdd(actor, request): puts the player on his team's aura user list; every summon start path calls it right after it wrote the skill id at actor + 0x358"
+
+[[function]]
+name = "Match.AuraSyncApply"
+pattern = "40 55 53 56 57 41 54 41 55 41 56 41 57 48 8D 6C 24 E1 48 81 EC C8 00 00 00 8B 02 4C 8B F9 85 C0 0F 84 ?? ?? ?? ?? 48 8D 72 0C"
+rva = 0x16759C0
+# 18 = push rbp; push rbx; push rsi; push rdi; push r12-r15; lea rbp, [rsp-1Fh]
+steal = 0x12
+arguments = ["ptr", "ptr"]
+doc = "AuraSyncApply(list, players): sets every player's aura forms back to an aura sync list (online state sync, replays): ends the forms of listed players without an entry, restarts a player whose aura bits share none with his entry's (summon or metamorphosis start), sets his time (MatchAuraTime 0x15D9BA0)"
+
+[[function]]
+name = "Match.AuraSyncCapture"
+pattern = "48 8B C4 55 41 57 48 83 EC 78 48 89 58 08 48 8B E9 48 89 70 18 45 33 FF 48 89 78 20 4C 89 60 E8"
+rva = 0x167B090
+# 14 = mov rax, rsp; push rbp; push r15; sub rsp, 78h; mov [rax+8], rbx
+steal = 0xE
+arguments = ["ptr"]
+doc = "AuraSyncCapture(list): writes the aura sync list (u32 count, 4 entries of 0x18: handle, skill, time left, slot record, metamorphosis slot word, u8 aura bits +0x14, u8 slot +0x15), one entry per player with an aura: his summon machine's form when one of the summon family runs, else his metamorphosis machine's"
+
+[[function]]
+name = "Technique.AuraSkillState"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 20 48 8B F2 48 8B D9 B2 FF E8 ?? ?? ?? ?? 33 FF 84 C0"
+rva = 0x15D8870
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "u8 AuraSkillState(actor, &skill): 8 when the skill runs on one of his two aura machines, otherwise the skill's unit slot state"
+
+[[function]]
+name = "Technique.AuraSlotState"
+pattern = "48 89 5C 24 18 56 48 83 EC 20 80 7A 08 03 48 8D 42 04 48 8B D9 48 0F 45 C2 8B 30 75"
+rva = 0x15DA610
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u8"
+doc = "u8 AuraSlotState(actor, request): as Technique.AuraSkillState for a request { skill, alt skill, u8 kind at +8 } (kind 3 asks another table)"
+
+[[function]]
+name = "Technique.AuraSlotSwap"
+pattern = "48 89 4C 24 08 53 55 56 57 41 56 48 83 EC 50 0F B6 EA 33 DB 48 8B 15 ?? ?? ?? ?? 49 8B F8 4C 8B F1 40 B6 06"
+rva = 0x15DC3A0
+# 15 = mov [rsp+8], rcx; push rbx; push rbp; push rsi; push rdi; push r14; sub rsp, 50h
+steal = 0xF
+arguments = ["ptr", "u8", "ptr"]
+doc = "AuraSlotSwap(actor, u8 new slot, &skill): moves skill to the new slot and that slot's move to the old one (unit move slot, else the running summon / metamorphosis machine's slot), the unit's slot data and a running machine's slot (+0x369 / +0x391) follow"
+
+[[function]]
+name = "Match.SummonTick"
+pattern = "40 55 53 56 48 8D AC 24 10 FC FF FF 48 81 EC F0 04 00 00 0F 29 B4 24 D0 04 00 00 48 8B 05 ?? ?? ?? ??"
+rva = 0x15E1980
+# 19 = push rbp; push rbx; push rsi; lea rbp, [rsp-3F0h]; sub rsp, 4F0h
+steal = 0x13
+arguments = ["ptr", "f32"]
+doc = "SummonTick(actor, dt): one frame of the summon machine at actor + 0x350: state 1 start effects, 2 time drains (0 = the end command), 4 end effects then reset"
+
+[[function]]
 name = "Match.UnitTick"
 pattern = "40 56 48 83 EC 50 44 0F 29 44 24 20 48 8B F1 44 0F 28 C1"
 rva = 0x15E07C0
@@ -1293,7 +1465,8 @@ doc = "void(closure*, u32 model handle): a match model gets its keeper flag at a
 name = "Render.RefreshActorLook"
 pattern = "44 88 44 24 18 88 54 24 10 53 55 56 57 48 83 EC 48 0F B6 81 D0 00 00 00 48 8B F1 8B 89 94 00 00 00 88 44 24 70 E8"
 rva = 0x157A4E0
-doc = "void(soccer actor, u8 keeper, u8 coach): the one caller of Render.RefreshMatchCharaLook (a substitution or position change): builds its closure [&keeper, &coach, &team (actor+0xD0), &member (team record + (0xEBE3D0(actor+0x94) + 1) * 0x80)], refreshes the main model (actor+0x98) and the 6 variant models (actor+0x3AC, stride 0x10), then zeroes actor+0x18..0x40 (kit dirt, docs/framework/kit-dirt.md)"
+steal = 0x11
+doc = "void(soccer actor, u8 keeper, u8 coach): the one caller of Render.RefreshMatchCharaLook (a substitution or position change): builds its closure [&keeper, &coach, &team (actor+0xD0), &member (team record + (0xEBE3D0(actor+0x94) + 1) * 0x80)], refreshes the main model (actor+0x98) and the 6 variant models (actor+0x3AC, stride 0x10), then zeroes actor+0x18..0x40 (kit dirt, docs/framework/kit-dirt.md); steal 0x11 = mov [rsp+18h],r8b; mov [rsp+10h],dl; push rbx, rbp, rsi, rdi; sub rsp,48h (the keeper swap hook, docs/framework/keeper-swap.md)"
 
 [[function]]
 name = "Match.BuildTeamRecord"
@@ -1301,6 +1474,52 @@ pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 70 FE FF 
 rva = 0x16B15F0
 steal = 0x10
 doc = "v7.2.1: TeamRecordBuild(team record, params) found through its caller 0x16AFA60; the same 16-byte prologue, params +4 = the team"
+
+[[function]]
+name = "Match.SpecialTacticsButtons"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 5E DA 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07"
+rva = 0x1599530
+arguments = ["ptr", "ptr", "ptr"]
+doc = "v7.2.1: player-input vtable +0x150 getter(this, out table, out count): the special tactic buttons CMD_SPECIAL_TACTICS_RUN_01..03 (Match.SpecialTacticsButtonTable, 16-byte entries {u32 command crc, u32 0, u8 slot, u8 0, u16 0xFFFF, u8 3, u8 4, u16 0} in .data, the direct table right after it, count 3 as an immediate at +0x36); lazy init of the crcs on first call. Read by 0x15A1BF0 (special tactic button) when the pad layout byte [0x220DCB0]+0x78 bit 6 is set. The super tactic button sits in its own one-entry table (Match.SuperTacticsButtons). The getter reads no `this`: VRFW calls it with 0. docs/plans/tactic-slot-normal.md"
+
+[[function]]
+name = "Match.SpecialTacticsDirectButtons"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 02 DB 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07"
+rva = 0x1599490
+arguments = ["ptr", "ptr", "ptr"]
+doc = "v7.2.1: player-input vtable +0x158 getter: as Match.SpecialTacticsButtons for CMD_SPECIAL_TACTICS_DIRECT_RUN_01..03 (the other pad layout). The super tactic's direct button: Match.SuperTacticsDirectButtons"
+
+[[function]]
+name = "Match.SetupFromRequest"
+pattern = "48 89 5C 24 18 55 56 57 41 54 41 55 41 56 41 57 48 8D AC 24 B0 ED FF FF B8 50 13 00 00 E8"
+rva = 0x16AFA60
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "v7.2.1: MatchSetup(u32* match info being built, request): called by 0x16B2470 when PhaseStatus.MatchSetupFromSnapshot is 0, the result copied to [[g_gameRoot] + Game.RootMatch] (0x2C68 bytes); builds both team records (Match.BuildTeamRecord) and writes the rule word *arg1: bit 0x100000 = super tactics drawn at kick-off and won in mini battles (set for match types 10 and 7 unless arg1[0xAFD] bit 0x1000000); steal 0xE = mov [rsp+18h],rbx; push rbp, rsi, rdi, r12, r13, r14"
+
+[[function]]
+name = "Match.SetupFromRetry"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 54 41 55 41 56 41 57 48 8D A8 28 FF FF FF 48 81 EC A0 01 00 00 0F 29 70 B8"
+rva = 0x16AE8C0
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "v7.2.1: the retry setup of 0x16B2470 (PhaseStatus.MatchSetupFromSnapshot non-zero): copies the team blocks of Match.RetryBuffer and writes the rule word *arg1 again (bit 0x100000 = super tactics, as Match.SetupFromRequest); steal 0xE = mov rax,rsp; mov [rax+18h],rbx; push rbp, rsi, rdi, r12, r13"
+
+[[function]]
+name = "Match.SuperTacticsButtons"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 86 DB 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 C7 03 01 00 00 00"
+rva = 0x1599410
+arguments = ["ptr", "ptr", "ptr"]
+doc = "v7.2.1: player-input vtable +0x160 getter(this, out table, out count): the one-entry table of the super tactic button CMD_SUPER_TACTICS_RUN_01 (slot byte 0; played through vtable +0xB0 0x159C920 while the match record holds a super tactic at +0x1010), the layout of Match.SpecialTacticsButtons; no `this` read"
+
+[[function]]
+name = "Match.SuperTacticsDirectButtons"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 0A DC 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 C7 03 01 00 00 00"
+rva = 0x1599390
+arguments = ["ptr", "ptr", "ptr"]
+doc = "v7.2.1: player-input vtable +0x168 getter: as Match.SuperTacticsButtons for CMD_SUPER_TACTICS_DIRECT_RUN_01 (the pad layout of Match.SpecialTacticsDirectButtons)"
 
 [[function]]
 name = "Item.GoalDropRoll"
@@ -1392,6 +1611,50 @@ arguments = ["ptr", "ptr"]
 doc = "tests the ball carrier against the opponents; on a contact writes the scene's contact record +0x414 carrier, +0x418 opponent, +0x41C kind (1, 9, 0xB in range; 0xC a marked player). Called only with an empty record"
 
 [[function]]
+name = "Net.KickEventSend"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 40 48 8B 05 ?? ?? ?? ?? 48 8B EA 48 8B F9 48 85 C0 74 0D 80 B8 90 05 00 00 05 0F 84 EB 00 00 00 48 8B 49 20 48 8D 54 24 20 45 33 F6 48 C7 44 24 20 38 00 00 00 4C 89 74 24 28 48 8B 01 FF 50 28 48 89 44 24 78 48 8B D8 48 85 C0 74 3C 0F 57 C0 0F 11 00 0F 11 40 10 0F 11 40 20 4C 89 73 08 48 8D 05 ?? ?? ?? ?? 48 89 03 4C 89 73 10 4C 89 73 18 66 C7 43 20 00 FF C7 43 28 00 01 00 00 66 44 89 73 2C 4C 89 73 30 EB 03 49 8B DE 48 8B 4F 20 48 8D 54 24 30 41 BF 20 00"
+rva = 0x37D150
+steal = 0x10
+arguments = ["ptr", "ptr"]
+doc = "(member event list from Match.EventSender 0x124B410, payload*) -> u8: appends a 0x20-byte multiplay event of key 0x103 (kick request) to the list; skipped while the match phase [0x220DCF0]+0x590 is 5. Callers: the pass request 0x1482A80 (payload u32 kicker +0xF0, f32x2 +0xF4, f32x3 target, u32 handle +0x1B4, u8 0xFF), 0x159B250, 0x15AB080, 0x15AB590; only online (no sender offline)"
+
+[[function]]
+name = "Input.KickPress"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 56 41 57 48 83 EC 20 8B 9A 80 00 00 00 B8 FF"
+rva = 0x15A86E0
+# 16 = mov [rsp+10h], rbx; mov [rsp+18h], rbp; mov [rsp+20h], rsi; push rdi (no relative operand)
+steal = 0x10
+arguments = ["ptr", "ptr"]
+doc = "(ctrl, ctx) -> u8: the open-play kick button press (table 0x1A52C18: CMD_KICK_01 kind 1, CMD_KICK_02 kind 2) arms the charged kick: ctrl +0x354 = 1 holding, +0x357 kind, +0x348 / +0x34C hold min / max (ctrlCharaBallKickHoldTimeMin/Max); 1 = armed. No busy check: called each frame by Input.KickTick while ctx (= [g_ctrlChara] + 0x28) bit 33 or 42 is set"
+
+[[function]]
+name = "Input.KickRelease"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 48 89 74 24 20 57 41 54 41 55 41 56 41 57 48 83 EC 20 8B 9A 80 00"
+rva = 0x15A8490
+# 16 = mov [rsp+10h], rbx; mov [rsp+18h], rbp; mov [rsp+20h], rsi; push rdi (no relative operand)
+steal = 0x10
+arguments = ["ptr", "ptr", "ptr", "ptr"]
+doc = "(ctrl, ctx, u32* handle (ctx +0x80), vec4* stick point (ctx +0xE0)) -> u8: while a charged kick is armed, the release of its button (table 0x1A52D60 CMD_KICK_RELEASE_01/02) writes the kick request (ctrl +0x1F0 stick point, +0x1FC hold time from +0x344, +0x200 handle, +0x204 kind, +0x210 = 1) and answers 1; its held command (0x1A52D80 CMD_KICK_HOLD_01/02) answers 0; neither cancels the charge (+0x354 = 0)"
+
+[[function]]
+name = "Input.KickTick"
+pattern = "48 89 5C 24 18 48 89 74 24 20 55 57 41 56 48 8D 6C 24 D0 48 81 EC 30 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 45 F0 45 33 F6 48 8D 72 40 80 B9 57"
+rva = 0x15AACA0
+# 19 = mov [rsp+18h], rbx; mov [rsp+20h], rsi; push rbp; push rdi; push r14; lea rbp, [rsp-30h] (no relative operand)
+steal = 0x13
+arguments = ["ptr", "ptr"]
+doc = "(ctrl, ctx) -> u8: each frame of the in-play control while ctx bit 33 or 42 is set: the charged kick: Input.KickPress, then while armed the hold time +0x344 grows and Input.KickRelease is asked; a written request (+0x210 = 1) is built (0x15A7FD0) and played (Input.KickExecute), then the ctrl is reset (0x15ABED0)"
+
+[[function]]
+name = "Input.KickExecute"
+pattern = "48 8B C4 48 89 58 08 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D A8 98 FE FF FF 48 81 EC 40 02 00 00 0F 29 78 B8"
+rva = 0x159ACF0
+# 16 = mov rax, rsp; mov [rax+8], rbx; mov [rax+18h], rsi; mov [rax+20h], rdi; push rbp (no relative operand)
+steal = 0x10
+arguments = ["ptr", "ptr"]
+doc = "(unused, kick record*) -> bool: plays a charged kick: record +0x00 start, +0x10 target, +0x20 kicker handle, +0x24 second handle, +0x28 action 0x76C6E50F, +0x2C hold term, +0x38 path kind, +0x39 flags (0x8 = high: CMD_KICK_01); builds the ball motion (0x14C9D90 / 0x14C9B20) and posts the player action event 0x104 (0x36EDF0); false at once when Match.EventSender answers null"
+
+[[function]]
 name = "Match.ContactOutcome"
 pattern = "40 55 56 41 54 41 56 48 83 EC 48 4C 8B E1 33 F6 48 8B 0D ?? ?? ?? ?? 4C 8B F2"
 rva = 0x169C740
@@ -1406,6 +1669,24 @@ rva = 0x1492490
 steal = 0x10
 arguments = ["ptr", "ptr", "u64"]
 doc = "the AI carrier's dodge of a slide, rolled per AI frame from allCourtJustAvoidRate; true fills out with the carrier and the slider"
+
+[[function]]
+name = "Ai.PressCheckA"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 57 48 83 EC 20 33 DB 48 8B EA 48 8B F9 39 5A 74"
+rva = 0x14A0A90
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "(const u32* chara, ctx): press check of score table kind 0x10: 9 = he may press (a free slot under uPressCharaNumMax at TeamAI +0xC098, or he is in the list +0xC06C), else 0"
+
+[[function]]
+name = "Ai.PressCheckB"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 33 DB 4C 8B C2 48 8B F9 39 5A 74"
+rva = 0x14A0D30
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "u64"
+doc = "(const u32* chara, ctx): press check of score table kind 0xF: 9 = he may press (a free slot under uPressCharaNumMax at TeamAI +0xC068, or he is in the list +0xC03C), else 0"
 
 [[function]]
 name = "Actor.ActionIs"
@@ -1665,6 +1946,15 @@ steal = 0xF
 doc = "void(render context, i32 stage, u32 slot, texture record, sampler): caches a texture record for stage/slot (ctx + (stage*0x20 + slot + 0x1F6)*0x18, raw flag +8 = 0) and marks the slot dirty (ctx+0x3E20 + stage*4); stage 2 = pixel"
 
 [[function]]
+name = "Render.MaterialBind"
+pattern = "48 89 5C 24 08 4C 89 4C 24 20 55 56 57 41 54 41 55 41 56 41 57 48 81 EC 80 00 00 00 41 0F B7 71 2C 4C 8B F1 41 0F B7 49 28"
+rva = 0x594AB0
+steal = 0xF
+arguments = ["ptr", "ptr", "ptr", "ptr", "ptr", "ptr"]
+returns = "u64"
+doc = "u64(renderer, render context, pass (+8 kind: 0 main), draw item (+0x18 model instance, +0x28 u16 material set, +0x2C u16 mesh), block out (+0 the b4 block), block cache (+0 block, +8 upload, +0x11 bit 4 = filled)): a mesh draw's material: shader (context +0x21C0 / +0x21C8 library entry), textures, the 480-byte b4 block made per draw by 0x594710 and uploaded by 0x4A23A0 unless context +0x21B0 bit 4 and the cache's bit 4 reuse it; a model with an alias (+0x108) uses the alias's sets. Called by the mesh draw command 0x597120 on the render workers (docs/plans/framework/kit-dirt-mask.md §3b)"
+
+[[function]]
 name = "Render.SetResource"
 pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 41 54 41 56 41 57 48 83 EC 20 48 63 F2 4D 8B F1 4C 8B D6"
 rva = 0x4A2560
@@ -1686,6 +1976,14 @@ name = "Camera.UpdateView"
 pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 20 8B 81 08 03 00 00 BE FF 03 00 00"
 rva = 0x4C7890
 steal = 0x10
+
+[[function]]
+name = "Input.PassCommandClear"
+pattern = "33 C0 0F 57 C0 0F 11 81 F0 01 00 00 0F 11 81 00 02 00 00 C6 81 10 02 00 00 00 C6 81 20 02 00 00"
+rva = 0x159E7B0
+arguments = ["ptr"]
+returns = "void"
+doc = "void (mode): clears the pass command of a CharaCtrl mode object ([g_ctrlChara] + mode index x 8): +0x1F0..+0x282, the buffered flag +0x220 off, the command state +0x27C = 3 (none). The game calls it when a buffered press outlives CSoccerGlobalParam passPreBufferingInputTime (0x15A1F30: state +0x27C < 3, timer +0x278) and when the command ends"
 
 [[function]]
 name = "Input.CommandOn"
@@ -1732,11 +2030,26 @@ returns = "ptr"
 doc = "layer LayerFind(menu, const u32 *layer_name_hash, instance): binary search of the menu's layer instances (menu +0x30 base, +0x3C count, +0x48 sorted index, entries 0x178 bytes, name hash at +0x4C); null when the menu has no such instance. The menu commands' common lookup (CMND_SET_LAYER_LOCAL_SCALE 0xD12B50, CMND_SET_LAYER_LOCAL_POS 0xD13300, CMND_SET_PRIM_ALPHA 0xCFEA70)"
 
 [[function]]
+name = "Menu.LayerHideBit"
+pattern = "48 89 74 24 10 57 48 83 EC 20 4C 8B D1 BF 01 00 00 00 41 0F B6 C9 D3 E7 41 8B 82 34 01 00 00 84 D2 74 06 F7 D7 23 F8 EB"
+rva = 0x5583F0
+arguments = ["ptr", "u8", "u8", "u8"]
+doc = "void LayerHideBit(layer, visible, children, bit): clears (visible) or sets bit `bit` of the layer's hide mask (MenuLayer.HideMask +0x134), then the draw flag (bit 2 of +0x7C) of its node (+0x10) and, with children, of every child node is «mask == 0»; children walks the node unchecked, so only a loaded layer (Object set) may take it. CMND_SET_LAYER_VISIBLE 0xCEBCA0 and LAYER_VISIBLE_ALL 0xCEBA60 call it with bit 7; VRFW's menu veil with its own bit"
+
+[[function]]
 name = "Menu.LayerSetScale"
 pattern = "48 89 5C 24 08 57 48 83 EC 30 48 8B 59 40 48 8B FA 48 85 DB 0F 84 ?? ?? ?? ?? 48 8B 4B 08 48 85 C9 0F 84 ?? ?? ?? ?? F6 41 7C 08"
 rva = 0x55AA70
 arguments = ["ptr", "ptr"]
 doc = "void LayerSetScale(layer, const f32 v[4] (16 aligned: x, y, z, 0)): the layer's local scale, as CMND_SET_LAYER_LOCAL_SCALE 0xD12B50 sets it (layer +0x40 animated node or +0x10 node; skipped while node +0x7C bit 3 is set)"
+
+[[function]]
+name = "Menu.ScrollBarKnobPlace"
+pattern = "40 53 48 83 EC 20 44 8B 41 68 48 8B D9 8B 51 64 8B 49 60 E8 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 40 10 48 85 C0 0F 84 A0"
+rva = 0x56B170
+steal = 0x10
+arguments = ["ptr"]
+doc = "void ScrollBarKnobPlace(bar): moves a list scroll bar's knob joint (bar +0xC4) between its end positions (+0xD8 / +0xDC) by the knob fraction 0x56B600: bar +0xE8 while the byte +0xE4 is set, else (top +0x7C + +0x6C) x lines +0x74 / (items +0x70 - lines x view +0x78). The list's focus update (0x140543D5C, after it sets the focused row list +0x128) and the bar's setup call it"
 
 [[function]]
 name = "Duel.FocusStartTick"
@@ -1776,6 +2089,24 @@ pattern = "48 89 5C 24 10 55 56 41 54 41 56 41 57 48 81 EC E0 00 00 00 48 8B 05 
 rva = 0x51E650
 
 [[function]]
+name = "Image.TextureFind"
+pattern = "48 89 5C 24 08 44 88 44 24 18 57 48 83 EC 20 B8 01 00 00 00 48 8B FA 87 41 48 48 8B D9 85 C0 74 12 FF 15 ?? ?? ?? ?? B8 01 00 00 00 87 43 48 85 C0 75 EE 8B 07 48 8D 54 24 40 41 B0 01 89 44 24 40 48 8B CB E8 ?? ?? ?? ?? 48 8B D0 48 85 C0 74 41 8B 4B 1C 48 B8 AB AA AA AA AA AA AA 2A 4C 8B 43 08 48 2B D1 49 2B D0 48 F7 EA 48 8B C2 48 C1 E8 3F 48 03 D0 0F B7 C2 48 8D 0C C0 49 8D 04 C8"
+rva = 0x9A960
+doc = "(texture manager [Image.TextureManager], const u32* path crc32, u8 unused) -> texture record or 0: finds a record by key under the manager's spinlock (+0x48), takes no reference. The u8 is never read: the function stores r8b in its home slot (+0x18) and overwrites that slot with the key before it calls 0x9B170 with its own r8b = 1; Image.TextureLoadByPath sets no r8 before its call at 0x51E6CC (any value works). Records are 0x48 bytes: +0x08 crc key, +0x0C refcount (CMND_LOAD_MENU_RES_TEXTURE 0x10E8BC0 adds one per menu pair, the list node release 0x2CF050 drops it, the sweep 0x2CC530 frees a record at 0). Image.TextureLoadByPath calls it first. docs/internal/types/image.md"
+
+[[function]]
+name = "Effect.StatusAdd"
+# StatusAdd(status manager, u32* out handle, const u32* row crc, u8, u8) -> u32* handle: puts an effect_status_define row (a tint) on a model; Ball.EffectState adds the ball's tint with (1, 1).
+pattern = "48 89 5C 24 18 55 56 57 41 56 41 57 48 83 EC 30 41 0F B6 E9 4D 8B F0 48 8B F2 48 8B D9 41 8B 00 89 44 24 60 C7 44 24 28 FF FF FF FF"
+rva = 0xF0BA50
+
+[[function]]
+name = "Effect.StatusRemove"
+# StatusRemove(status manager, const u32* handle): takes a status StatusAdd put off the model.
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 83 EC 20 48 8B F2 48 8B E9 48 8B 41 08 48 8B B8 C8 00 00 00 48 85 FF 74 ?? 41 BE 04 00 00 00"
+rva = 0xF0B8D0
+
+[[function]]
 name = "Effect.Stop"
 pattern = "48 89 5C 24 20 57 41 56 41 57 48 83 EC 30 48 8B 1D ?? ?? ?? ?? 45 33 FF"
 rva = 0x5246B0
@@ -1784,6 +2115,9 @@ rva = 0x5246B0
 name = "Effect.ClipStart"
 pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 54 41 56 41 57 48 81 EC 70 01 00 00 0F 29 B4 24 60 01 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 50 01 00 00 0F 28 F2 48 8B F1 0F B6 81 C5 00 00 00"
 rva = 0x523F80
+arguments = ["ptr", "bool", "f32"]
+returns = "bool"
+doc = "bool ClipStart(CEffectObjComponent*, bool again, f32 at): starts the component's clip number +0xC5 (0 in, 1 loop, 2 out) from its clip table +0x7C (crc, loop byte +0x80, flags +0x84): no current play (+0xC0 = 0) -> a new play (0x500C10), else a transition (0x501060) once one of the 5 banks (anim +0x16C..0x17C) has the clip, none -> false; at > 0 seeks every play of the clip to start + (end - start) x at (at in xmm2: give it, 0.0 = the first frame)"
 
 [[function]]
 name = "Anim.PoseEvaluate"
@@ -2199,6 +2533,17 @@ rva = 0xD6B1F0
 steal = 0xE
 arguments = ["ptr", "u32", "u8"]
 
+
+[[function]]
+name = "Card.SpiritListSort"
+# the spirit list's sort (store, sort type, 1, 6): store = list + 0x1E8 ([struct.SpiritList]); the summon list
+# (soccer_summon_menu, class CMenuListViewSoccerSummon) calls it in each rebuild (0x11ABEE0: build 0xD7B9E0, the
+# used flags, this sort), then counts the rows into list + 0x3743D8 and sends UpdateItemNum. Another list class
+# (0x11A39B0 / 0x11A3B40) sorts with it too: a post hook acts only while its own view is open.
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 41 54 41 55 41 56 41 57 48 8D AC 24 C0 FE FF FF 48 81 EC 40 02 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 85 30 01 00 00 88 54 24 20 48 8B F9 C6 44 24 28 01 8B 41 08"
+rva = 0xD77DB0
+steal = 0xF
+arguments = ["ptr", "u8", "u8", "u8"]
 [[function]]
 name = "Board.FindCharaRecord"
 pattern = "40 53 48 83 EC 20 44 8B 0A 48 8B DA 45 85 C9 74 39 48 8B 01 41 8B D1 81 E2 FF 0F 00 00 4C 8B 40 40"
@@ -2343,6 +2688,7 @@ name = "Option.ApplyGraphicsSettings"
 pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 41 56 41 57 48 83 EC 20 0F B6 41 24 40 32 F6 0F B6 51 25 40 32 ED"
 rva = 0xDCA5B0
 steal = 0xF
+doc = "void(settings): applies the graphics settings object to the renderer: preset +0x24 (< 3: its row of the 7-byte preset table 0x141E7A300), texture +0x25, shadows +0x26, AA +0x27 (< 7: Render.Settings AaType and +0xD0), AO +0x2A (< 3: Render.Settings +0xD1), +0x28 / +0x29 (Render.Settings +0xD4 / +0x2D8 / +0xD5 / +0x2C4), then sets render system +0x50AE. Leaves AaEnabled and the TAA jitter sizes alone and resizes nothing (the surfaces follow only Renderer.SurfacesResized in Render.GraphicsApply). Callers: 0xDCAF10 (the preset table rewrite, from 0xD4DBB0) and 0x1190E60 (while its object's flag +0x73DC is set, from 0x1194D10; taken to be the options menu's apply, to confirm in game)"
 
 [[function]]
 name = "Option.LoadDeviceLocalSettings"
@@ -3304,7 +3650,7 @@ pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 55 48 8D AC 24 90 FE FF 
 rva = 0x14F8C40
 arguments = ["ptr", "u8"]
 returns = "u8"
-doc = "issues a team's special tactic command {u8 team, u32 slot +4, u8 1 +8, u8 1 +9, u8 1 +0xA} as the game Lua's ReserveSpecialTactics does (CMND 0xF521859F, handler 0xC2C210); answers true when the command was queued"
+doc = "issues a team's special tactic command {u8 team, u32 slot +4, u8 force +8, u8 +9, u8 +0xA}: the CPU (0x147D040) sends force 0, +9 1, +0xA 0 and the command check 0x14EFB60 runs the use check; the game Lua's ReserveSpecialTactics (CMND 0xF521859F, handler 0xC2C210) sends 1, 1, 1 and skips it; answers true when the command was queued"
 
 [[function]]
 name = "Duel.RequestAction"
@@ -3380,6 +3726,123 @@ steal = 0x13
 arguments = ["ptr"]
 returns = "u8"
 doc = "bool (render system): releases and rebinds the post render targets from the render surfaces (target 0 = render system +0x3398, its texture +0x33A0, from surface 2); the && chain ends at the first failed bind, leaving that target unbound. Callers: the graphics apply 0xF9F610 (after the swap-chain resize flag device +0x734, set by Present 0x49D2C0) and the shader load 0x13444D0"
+
+[[function]]
+name = "Render.ResizeSurfaces"
+pattern = "40 55 56 48 81 EC 88 00 00 00 0F B6 15 ?? ?? ?? ?? 8B CA 84 D2 74"
+rva = 0xF9FC40
+doc = "void(): sizes every screen-relative render surface from the current display mode (height clamped to 9/22..5/8 of the width): surfaces 0..9 relative to surface 0, then 0x14, 0x15, 0x12, 0x18 and the scene-capture set; only caller the graphics apply 0xF9F610 on the swap-chain resize flag device +0x734. Not hookable by `hook` (a rip-relative read in the first 17 bytes): resize decisions go through Render.SurfaceResize"
+
+[[function]]
+name = "Render.GraphicsApply"
+pattern = "48 89 5C 24 10 48 89 74 24 18 48 89 4C 24 08 57 48 83 EC 20 0F B6 05 ??"
+rva = 0xF9F610
+steal = 0xF
+arguments = ["ptr"]
+returns = "u64"
+doc = "the graphics settings apply (once a frame, main thread, from 0xF9E990): with the renderer's surfaces-resized flag (Renderer +0x734, set by Render.Present after a swap-chain resize, cleared by the next Present) it runs Render.ResizeSurfaces, Render.BindPostTargets and sets render system +0x50AC; then the shadow surfaces 10..0x11 at the shadow quality size"
+
+[[function]]
+name = "Render.SurfaceResize"
+pattern = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 56 48 81 EC A0 00 00 00 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 84 24 90 00 00 00 48"
+rva = 0x4A6360
+steal = 0xE
+arguments = ["ptr", "u16", "u16"]
+returns = "bool"
+doc = "bool(render surface [struct.RenderSurface], u16 width, u16 height): nothing when the size is unchanged; else stores +0x3A/+0x3C, recreates every colour texture/view (stride 0x20 at +0x20, count +0x46) and depth, and rebinds the linked post target (+0x58)"
+
+[[function]]
+name = "Render.EnqueueAaPass"
+pattern = "40 53 48 83 EC 20 48 8B D9 48 8D 15 ?? ?? ?? ?? 48 8B 0D ?? ?? ?? ?? 45 33 C9 4C 8B C3 48 8B 01 FF 50 60 E8"
+rva = 0x1348220
+# 9 = push rbx; sub rsp, 20h; mov rbx, rcx (the lea after it is rip-relative): a relocated entry with no displacement
+steal = 0x9
+relocs = []
+arguments = ["ptr"]
+returns = "void"
+doc = "void(render system), main thread: the AA step, first of the post chain 0xF9BDB0. With the AA switch (Render.Settings +0x15D) and rate (+0x280) > 0: AaType 1 TAA Render.TaaPass, 2 FXAA 0x1333ED0, 3/4 SMAA 1x/T2x 0x1332E20; else the plain copy Render.CopyPostTarget(0x20001). Then queues 0x496790 on surface 2"
+
+[[function]]
+name = "Render.FxaaPass"
+pattern = "48 89 5C 24 18 48 89 6C 24 20 56 57 41 56 48 81 EC B0 00 00 00 0F 29 B4 24 A0 00 00"
+rva = 0x1333ED0
+# 0xE = mov [rsp+18h], rbx; mov [rsp+20h], rbp; push rsi; push rdi; push r14
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "void(render context, render system), render worker: the FXAA pass of the AA slot (AaType 2, the cut-in cameras' changeCameraPostEffectAA 2). Reads post target +0x3400 (RT_Main slot 1, the scene colour), writes surface 2 slot 0 (the AA output); no history"
+
+[[function]]
+name = "Render.TaaPass"
+pattern = "48 8B C4 48 89 58 18 55 56 57 41 56 41 57 48 81 EC 00 01 00"
+rva = 0x1334190
+steal = 0xE
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "void(render context, render system), render worker: TAA resolve. Reads post targets +0x3400 (RT_Main slot 1, HDR colour), +0x4510 (history), +0x3468 (RT_Main slot 2, velocity: prev_uv = uv - v.xy); writes surface 2 slot 0, then copies into surface 1 (RT_Prev). System +0x50AD set = history reset (technique one_frame)"
+
+[[function]]
+name = "Render.PrepareFrame"
+pattern = "48 8B C4 48 89 58 10 48 89 70 18 48 89 78 20 55 41 54 41 55 41 56 41 57 48 8D A8 58 FE FF FF 48 81 EC 80 02 00 00 0F 29 70 C8 0F 29 78 B8 44 0F 29 40 A8 44 0F 29 48 98 44 0F 29 50 88 44 0F 29 98 78 FF FF FF 44 0F 29 A0 68 FF FF FF 44 0F 29 A8 58 FF FF FF 44 0F 29"
+rva = 0x13486D0
+steal = 0xF
+doc = "The render system's per-frame setup: camera matrices; with AaType 1 the projection gets Halton(2,3)[frame & 7] (Render.TaaJitterTable) * taaJitterSize.x / width; SMAA T2x +-0.25 px; copies Render.Settings +0x4..+0x34 to system +0xC04..+0xC34"
+
+[[function]]
+name = "Render.CopyPostTarget"
+pattern = "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 57 48 83 EC 30 0F B6 81 93"
+rva = 0x134B260
+steal = 0xF
+arguments = ["ptr", "ptr", "u64"]
+returns = "void"
+doc = "void(render context, render system, u64 what): full-screen copy; what >> 16 = destination surface, target mask 1 << ((what >> 8) & 0xFF), source post target (what & 0xFF) (system + (n + 0x7F) * 0x68). 0x20001 = RT_Main slot 1 -> slot 0 (AA off)"
+
+[[function]]
+name = "Render.ComposeSceneToPost"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 0F B6 81 93 3E"
+rva = 0x132F7C0
+steal = 0xF
+arguments = ["ptr", "ptr"]
+returns = "void"
+doc = "void(render context, render system): the last 3D step (queued by 0x132F250 from step 0xF9E120): copies post target +0x3398 (RT_Main slot 0) into surface 0 (RT_Post); the 2D layers follow"
+
+[[function]]
+name = "Render.TargetPush"
+pattern = "48 89 5C 24 08 48 89 74 24 10 48 89 7C 24 18 41 56 48 83 EC 30 48 8B D9 0F B6 89 90"
+rva = 0x4A2E70
+steal = 0xF
+arguments = ["ptr", "ptr", "u16", "u8"]
+returns = "bool"
+doc = "bool(render context, render surface [struct.RenderSurface], u16 colour slot mask, u8 with depth): pushes the surface on the context's output stack (at most 4: entry i at ctx+0x2210 + i*8 and its mask at ctx+0x3E72 + i*2 for i = 1..4, the count byte at ctx+0x3E90) and binds it lazily: the viewport is the surface size (+0x3A/+0x3C), the views are read from the surface at the next draw (0x4A6B50). Popped by 0x4A2F40, which binds the entry below again. Every post pass pushes its output surface here (Render.TaaPass, Render.ComposeSceneToPost)"
+
+[[function]]
+name = "Render.TargetSet"
+pattern = "48 89 5C 24 08 57 48 83 EC 30 41 0F B6 F9 B8 FF"
+rva = 0x4A2D00
+steal = 0xE
+arguments = ["ptr", "ptr", "u16", "u8"]
+returns = "bool"
+doc = "bool(render context, render surface, u16 colour slot mask, u8 with depth): like Render.TargetPush but replaces the top entry of the output stack instead of pushing"
+
+[[function]]
+name = "Render.SamplerCreate"
+pattern = "48 89 5C 24 18 56 57 41 56 48 83 EC 70 48 8B 05 ?? ?? ?? ?? 48 33 C4 48 89 44 24 60 45 0F B6 51 05 45 33 C0 45 0F B6 59 04 41 80 FA 01"
+rva = 0x4A7560
+# 13 = mov [rsp+18h], rbx; push rsi; push rdi; push r14; sub rsp, 70h (the cookie load after it is rip-relative)
+steal = 0xD
+relocs = []
+arguments = ["ptr", "u32", "u8", "ptr", "ptr"]
+returns = "void"
+doc = "void(render context, slot, _, sampler key, dirty mask), render worker: makes the D3D11 sampler of one slot from its 15-byte key (RenderContext.SamplerKeys) with Renderer.Device CreateSamplerState (vtable +0xB8, the call at 0x4A771B: the game's only one) and binds it on the pixel, vertex, geometry and compute stages (context vtable +0x50/+0xD0/+0x100/+0x230), then releases its own reference. Key bytes: +1/+2/+3 address U/V/W, +4/+5 min/mag filter, +6 anisotropy, +7/+8 min/max LOD x0.1, +9 Render.SamplerKeyMipBias, +0xA comparison, +0xB..+0xE border x1/255. Called only by 0x4A46D0 (before a draw: each slot whose key bytes differ from RenderContext.SamplersApplied)"
+
+[[function]]
+name = "Render.ContextBegin"
+pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 48 8B F9 48 8B 89 E8 10 00"
+rva = 0x4A03D0
+steal = 0xF
+arguments = ["ptr"]
+returns = "void"
+doc = "void(render context): the start of one command list on a draw context (its render worker 0x4A4910, or 0x4A4A40 in place): ClearState on the context's D3D11 context, every cached state reset, surface 0 pushed as the output. A frame's queued render commands are cut into command lists at the device unit's split (vtable +0x68, run at the start of step 30_MapAfter 0xF9C7A0 and at the frame end 0xFA23A0): one list per draw context, recorded in parallel, executed in order on the immediate context (0x4B24B0)"
 
 [[function]]
 name = "Render.ReleasePostTargets"
@@ -3715,11 +4178,27 @@ returns = "void"
 doc = "adds (or, negative, takes) money, capped"
 
 [[function]]
+name = "Chara.RaritySlotsRefresh"
+pattern = "48 85 D2 0F 84 ?? ?? ?? ?? 41 54 41 56 41 57 48 83 EC 60 48 89 7C 24 50 45 0F B6 E1 48 8B 79 08"
+rva = 0xD85780
+steal = 0x9
+relocs = [{ at = 0x5, next = 0x9 }]
+arguments = ["ptr", "ptr", "u8", "u8"]
+doc = "RaritySlotsRefresh(chara object*, chara_param row*, u8 reset, u8 force): rebuilds the record's ([obj+8]) 5 team passive entries (+0xEC, {id, effectValue, unlocked}) from the list builder 0x1692F10 for the record's rarity (+0x10). Called by Chara.SetLevel and the match builders (0x1634620, 0xC46130, 0xC72230, 0xC76A20, 0xE64870, 0xEB01C0); arg 2 null = nothing done"
+
+[[function]]
 name = "Chara.RefreshByHandle"
 pattern = "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 30 8B 01 41 0F B6 D9 41 0F B6 F8 0F B6 F2 4C 8B D1 85 C0 74 4F"
 rva = 0xE86F90
 arguments = ["ptr", "u8", "u8", "u8"]
 doc = "RefreshChara by handle (u32* handle, a, b, c): finds the character (Board.FindCharaRecord) and runs Board.IdolRefreshChara(chara, _, a, b, c), which recomputes his status and his 5 team passive entries (the load runs it with 0, 0, 0; the ability board's commit 0x10027F0 with 1, 0, 0)"
+
+[[function]]
+name = "Chara.SetEquipTitle"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 8B C1 8B FA C1 E8 0C 8B D9 83 E0 0F 83 F8 0D 73 ?? 44 8B C0 48 8B 05 ?? ?? ?? ?? 48 8B 88 E0 69 00 00 4A 8B 4C C1 08 48 85 C9 74 ?? 85 DB 74 ?? 48 8B 01 8B D3 81 E2 FF 0F 00 00 4C 8B 40 40 8B C3 C1 E8 10 25 ?? ?? ?? ?? 0F BA E3 0B 0F 42 D0 41 FF D0 48 85 C0 74 ?? 48 8B 40 08 8B 08 85 C9 74 ?? 3B CB 75 ?? 89 B8 F0 01 00 00"
+rva = 0xE87280
+arguments = ["u32", "u32"]
+doc = "SetEquipTitle(handle, title): writes the title a card wears (CharaData +0x1F0, CHARA_STATUS 10; 0 = none) when the handle names a live card. The title list's decide (AbilityListMenu 0x100AA40) calls it: the same title again with 0. The slot mask immediate is wildcarded (Chara.HandleSlotMask)"
 
 [[function]]
 name = "Chara.SetLevel"

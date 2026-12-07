@@ -1,0 +1,181 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Shogunyan, the Legendary samurai cat Yo-kai, Jibanyan's ancestor: his own body (model row with force_kit 1: no team kit replaces
+# his own clothes), built as Jibanyan from the owner's Yo-kai Watch 4 dump (y02170000) on Jibanyan's skeleton and tail cloth.
+# Owner 2026-12-07: element fire, fire moves with Katana crisantemo (Chrysanthemum Katana, Soji Okita's retail move), own passive
+# Ancestral Blade as is. PROVISIONAL (owner to confirm): position, stats, the other moves and archetype tags. Proposal: defender
+# (Yo-kai Watch 4 Tank role), Komashura's card total (1837, the other Legendary of the tab), defence-led.
+[[add]]
+id = "shogunyan"
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
+order = 217
+name = { all = "Shogunyan", ja = "将軍ニャン", zh_hans = "将军喵", zh_hant = "將軍喵" }
+short = { all = "Shogunyan", ja = "将軍ニャン", zh_hans = "将军喵", zh_hant = "將軍喵" }
+upper = "SHOGUNYAN"
+description = { all = """
+A Legendary samurai cat Yo-kai,
+Jibanyan's ancestor.""", es = """
+Un yo-kai legendario, gato samurái
+y antepasado de Jibanyan.""", fr = """
+Un Yo-kai légendaire, chat samouraï
+et ancêtre de Jibanyan.""", de = """
+Ein legendärer Samurai-Katzen-Yo-kai,
+Jibanyans Vorfahr.""", it = """
+Uno Yo-kai leggendario, gatto samurai
+e antenato di Jibanyan.""", pt = """
+Um Yo-kai lendário, gato samurai
+e ancestral de Jibanyan.""", ja = """
+ジバニャンの[先祖/せんぞ]で
+[伝説/でんせつ]の[侍/さむらい][猫/ねこ][妖怪/ようかい]。""", zh_hans = """
+吉胖喵的祖先，
+传说中的武士猫妖怪。""", zh_hant = """
+吉胖喵的祖先，
+傳說中的武士貓妖怪。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 29  # Yo-kai Watch 4 Ukiukipedia No. 29 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90820000/c90820000.objbin"
+body = "c90820000_body"  # crc32("c90820000_body"), Content/Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90820000/c90820000.g4md"
+clothes = "u90820000_10"  # crc32("u90820000_10"), Content/Characters/Series/IEYokaiWatch/c90820000_Shogunyan/c90820000_Shogunyan.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+skin_color = "#F4EFD6"  # his cream face: the colour the menu tints the neck of the kit bust.
+
+[[add.cards]]
+from = "c05029720"  # template: Luke Triton's card
+order = 217
+element = "fire"
+position = "df"  # PROVISIONAL
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 260, technique = 255, pressure = 320, physical = 340, intelligence = 190, agility = 152, luck = 90, freedom = 0 }  # PROVISIONAL
+moves = [  # PROVISIONAL except Katana crisantemo
+    { move = "whd00340", level = 1 },                     # Volcano Cut (block, fire, 360)
+    { move = "whd00410", level = 20 },                    # Flame Dance (block, fire, 440)
+    { move = "whd01080", level = 38 },                    # Overnight Fortress (block, fire, 540)
+    { move = "whs02220", level = 60 },                    # Chrysanthemum Katana / Katana crisantemo (shot, fire, 540): owner 2026-12-07
+  ]
+
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+
+[[add.embed.VRFW.CharacterTags]]
+character = "InazumaFantasy.shogunyan"
+tags = ["wall", "noble"]  # PROVISIONAL
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01); his archetype tags above are always read (owner 2026-12-03).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Shogunyan: Ancestral Blade (owner 2026-12-07) — with Jibanyan on his team on the pitch, his block and shot technique power +6 %
+[[add.embed.add]]
+id = "c90820000_ancestral_blade"
+blocks = ["shogunyan_jibanyan_present", "shogunyan_techniquepower_self_block_shoot_6", "shogunyan_card_c90820000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "InazumaFantasy.shogunyan"
+passive = "c90820000_ancestral_blade"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+[[add.embed.VRFW.Present]]
+id = "shogunyan_jibanyan_present"
+trait = "shogunyan_trait_jibanyan"
+side = "team"
+
+[[add.embed.VRFW.TechniquePower]]
+id = "shogunyan_techniquepower_self_block_shoot_6"
+value = 6
+kinds = ["block", "shoot"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "shogunyan_card_c90820000"
+passive = "own_c90820000"
+unlock = "always"
+
+# Shogunyan: Ancestral Blade
+[[add.embed.VRFW.Trait]]
+id = "shogunyan_trait_jibanyan"
+characters = ["c90620000"]
+
+# Shogunyan's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them
+# (measured by the rip_small_body build). His cream face is his hair colour on the head and on the face patches alike;
+# his navy eye ovals are his iris. The helmet, crescent, navy fur and bell are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90820000"
+head = "_face/90_FANTASY/c90820000/c90820000.g4tx"
+hair = "#F4EFD6"
+face = "#F4EFD6"
+iris = "#445594"
+skin = "#F4EFD6"
+# The painted zones of his head: the cream fur only, as the hair colour on both textures, so the face patches match the head.
+zones = { face = "c90820000_face.png", hair = "c90820000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90820000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ancestral Blade[C]\\nWith Jibanyan on his team:\\n[CPASSIVE01]block[C] and [CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Espada ancestral[C]\\nCon Jibanyan en su equipo:\\npoder de [CPASSIVE01]bloqueo[C] y [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Lame ancestrale[C]\\nAvec Jibanyan dans son équipe :\\npuissance de [CPASSIVE01]blocage[C] et de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Ahnenklinge[C]\\nMit Jibanyan im Team:\\n[CPASSIVE01]Block[C]- und [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Lama ancestrale[C]\\nCon Jibanyan in squadra:\\npotenza di [CPASSIVE01]blocco[C] e [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Lâmina ancestral[C]\\nCom Jibanyan no time:\\npoder de [CPASSIVE01]bloqueio[C] e [CPASSIVE01]chute[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]先祖の太刀[C]\\nジバニャンが味方にいる間：\\n[CPASSIVE01]ブロック[C]・[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]先祖之刃[C]\\n吉胖喵在己方场上时：\\n[CPASSIVE01]拦截[C]和[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]先祖之刃[C]\\n吉胖喵在己方場上時：\\n[CPASSIVE01]攔截[C]和[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+# Shogunyan: the human hip height of any animation (matches, cut-ins) mapped to his short legs (his skeleton is Jibanyan's, so the map is Jibanyan's): small sway scaled, a crouch
+# stays above the floor, big jumps keep their full height. The spine bends half as much so his round body does not fold.
+# The marker is a joint that only his skeleton has.
+[[add.embed]]
+type = "VRFW.Character.PoseRemap"
+schema = 1
+
+[[add.embed.add]]
+id = "shogunyan"
+skeleton_joint = "c90820000_anchor"
+
+[[add.embed.add.joint]]
+name = "c_c_1_0"
+translation_y = [[-0.3, 0.4558], [-0.233, 0.4564], [-0.166, 0.4573], [-0.099, 0.4585], [-0.032, 0.4599], [0.035, 0.4618], [0.102, 0.4643], [0.169, 0.4674], [0.236, 0.4715], [0.303, 0.4767], [0.369, 0.4834], [0.436, 0.4921], [0.503, 0.5033], [0.553, 0.5128], [0.603, 0.5223], [0.653, 0.5318], [0.703, 0.5413], [0.753, 0.5511], [0.803, 0.5624], [0.853, 0.5764], [0.903, 0.5942], [0.953, 0.6165], [1.003, 0.6437], [1.053, 0.676], [1.103, 0.7131], [1.153, 0.7547], [1.203, 0.8001], [1.253, 0.8483], [1.303, 0.898], [1.353, 0.948], [1.403, 0.998], [1.453, 1.048], [1.503, 1.098], [1.553, 1.148], [1.603, 1.198], [1.653, 1.248], [1.703, 1.298], [2.503, 2.098], [4.503, 4.098], [8.503, 8.0981]]
+
+[[add.embed.add.joint]]
+name = "c_c_1_1"
+rotation_keep = 0.5
+rest_rotation = [-0.0235733, -0.0, 0.0, 0.9997221]

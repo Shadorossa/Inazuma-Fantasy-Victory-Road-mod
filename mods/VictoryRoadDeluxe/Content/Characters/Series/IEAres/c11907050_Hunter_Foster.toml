@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11907050"  # Hunter Foster
+birthday = { month = 9, day = 16 }
+VRFW.MoveGrades = [
+  { Move = 0x65766A4F, Grade = 1 },                         # Meteor Blade
+]
+
+[edit.moves]
+whs00510 = 13  # Meteor Blade
+who00430 = 20  # Southern Cross
+whs00810 = 38  # Supernova
+whd00380 = 38  # Sigma Zone
+
+[[edit.cards]]
+id = "c11907050"  # FW/DF · fire
+growth = "normal"
+stats = { kick = 320, control = 255, technique = 262, pressure = 205, physical = 171, intelligence = 231, agility = 174, freedom = 139 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11907050"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c11907050_breathing_down_their_neck"
+blocks = ["gx_ares_stat_team_pressure_2", "gx_ares_card_c11907050"]
+icon = "VictoryRoadDeluxe.passive_pressure_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11907050"
+passive = "c11907050_breathing_down_their_neck"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11907050"
+passive = "signature_c11907050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11907050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breathing Down Their Neck[C]\\nPressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Aliento en la nuca[C]\\nPresión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle dans la nuque[C]\\nPression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Im Nacken[C]\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Fiato sul collo[C]\\nPressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bafo na nuca[C]\\nPressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]背後に迫る息[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]紧追不舍[C]\\n全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]緊追不捨[C]\\n全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907050"
+hair = "#B8493E"
+face = "#FEDAB8"
+iris = "#49AB92"
+skin = "#FDDAB8"

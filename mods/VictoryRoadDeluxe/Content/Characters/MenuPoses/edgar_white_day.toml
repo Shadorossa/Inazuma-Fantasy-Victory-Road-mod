@@ -1,0 +1,14 @@
+type = "VRFW.Character.MenuPose"
+schema = 1
+# Edgar Partinus's «Inazuma Eleven SD» White Day card stands in the pose of his SD figure 490201700 in the menus
+# (Level-5-derived, legal review pending): the figure's own clip solved with the SD avatar's muscle limits, not mirrored,
+# as the figure (owner 2026-11-23), retargeted onto his c000301 body with a breathing loop. No bouquet (owner 2026-12-06):
+# the figure's bouquet and the left prop joint l_wph_1_0 scale key that unfolded it are gone. Scratch repo
+# research/scripts/vrd_sd_edgar_build.py. The .glb is git-ignored: `_frozen_assets.tsv` beside the files (family `edgar_white_day`).
+# Only this card: the game's Edgar keeps his own pose (namesakes = false).
+[[add]]
+id = "edgar_white_day"
+glb = "./edgar_white_day.glb"
+action = "edgar_white_day_pose"
+characters = ["c90030900"]
+namesakes = false

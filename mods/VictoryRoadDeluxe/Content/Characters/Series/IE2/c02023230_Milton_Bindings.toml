@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02023230"  # Milton Bindings
+birthday = { month = 2, day = 13 }
+
+[edit.moves]
+whd00080 = 13  # Fake Ball
+whd00240 = 25  # Land of Ice
+whs00250 = 31  # Run Ball Run
+whd00520 = 45  # Frozen Steal
+
+[[edit.cards]]
+id = "c02023230"  # DF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 170, control = 190, technique = 186, pressure = 208, physical = 271, intelligence = 247, agility = 205, freedom = 35 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023230"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Milton Bindings: Defensive Skating
+[[edit.embed.add]]
+id = "c02023230_defensive_skating"
+blocks = ["ie2_when_technique_result_won_by_self", "ie2_move_whd00520", "ie2_outcome_succeeds", "ie2_stack_max3_30s", "ie2_movespeed_self_4", "ie2_card_c02023230"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023230"
+passive = "c02023230_defensive_skating"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_whd00520"
+moves = ["whd00520"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023230"
+passive = "signature_c02023230"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023230"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Defensive Skating[C]\\nOn winning with [CR]Frozen Steal[C]:\\nmove speed [CPASSIVE01]+4%[C] for 30 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Patinaje defensivo[C]\\nAl ganar con [CR]Rompehielos[C]:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 30 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Patinage défensif[C]\\nEn gagnant avec [CR]Tacle glacial[C] :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 30 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Defensives Eislaufen[C]\\nBei Sieg mit [CR]Eisgrätsche[C]:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 30 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Pattinaggio difensivo[C]\\nQuando vince con [CR]Scivolata di Ghiaccio[C]:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 30 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Patinagem defensiva[C]\\nAo ganhar com [CR]Roubo Congelado[C]:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 30 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]守りのスケーティング[C]\\n[CR]フローズンスティール[C]の成功時：移動速度[CPASSIVE01]+4％[C]\\n（30秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]防守滑冰[C]\\n[CR]冰霜抢断[C]成功时：移动速度[CPASSIVE01]+4%[C]\\n（持续30秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]防守滑冰[C]\\n[CR]冰霜抄截[C]成功時：移動速度[CPASSIVE01]+4%[C]\\n（持續30秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023230"
+hair = "#F29700"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

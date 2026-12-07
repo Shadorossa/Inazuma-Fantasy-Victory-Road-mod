@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jerry_fulton"  # Jerry Fulton
+
+[edit.moves]
+whd00160 = 1  # Doppelganger
+whs00090 = 12  # Phantom Shot
+who00410 = 44  # Warp Drive
+whd00090 = 50  # Shadow Stitch
+
+[[edit.cards]]
+id = "c01000450"  # DF/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 192, technique = 192, pressure = 239, physical = 297, intelligence = 275, agility = 207, freedom = 46 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000450"
+tags = ["mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jerry Fulton: Lifeless Body
+[[edit.embed.add]]
+id = "c01000450_lifeless_body"
+blocks = ["ie1_when_technique_result_won_by_teammate", "ie1_move_whd00160", "ie1_outcome_succeeds", "ie1_tension_2", "ie1_card_c01000450"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000450"
+passive = "c01000450_lifeless_body"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000450"
+passive = "signature_c01000450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lifeless Body[C]\\nWhen a teammate wins with [CR]Doppelganger[C]:\\nteam tension [CPASSIVE01]+2[C]"
+description.es = "[CPASSIVE01]Cuerpo sin vida[C]\\nCuando un compañero gana con [CR]Doppelgänger[C]:\\ntensión del equipo [CPASSIVE01]+2[C]"
+description.fr = "[CPASSIVE01]Corps sans vie[C]\\nQuand un coéquipier gagne avec [CR]Sosie[C] :\\ntension de son équipe [CPASSIVE01]+2[C]"
+description.de = "[CPASSIVE01]Lebloser Körper[C]\\nWenn ein Mitspieler mit [CR]Doppelgänger[C] gewinnt:\\nSpannung seines Teams [CPASSIVE01]+2[C]"
+description.it = "[CPASSIVE01]Corpo senza vita[C]\\nQuando un compagno vince con [CR]Doppione[C]:\\ntensione della sua squadra [CPASSIVE01]+2[C]"
+description.pt = "[CPASSIVE01]Corpo sem vida[C]\\nQuando um colega ganha com [CR]Doppelganger[C]:\\ntensão do seu time [CPASSIVE01]+2[C]"
+description.ja = "[CPASSIVE01]生なき肉体[C]\\n味方の[CR]ドッペルゲンガー[C]の成功時：\\n自チームのテンション[CPASSIVE01]+2[C]"
+description.zh_hans = "[CPASSIVE01]无生命之躯[C]\\n队友的[CR]二象乱影[C]成功时：己方的士气[CPASSIVE01]+2[C]"
+description.zh_hant = "[CPASSIVE01]無生命之軀[C]\\n隊友的[CR]二象亂影[C]成功時：己方的士氣[CPASSIVE01]+2[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000450"
+hair = "#CFB674"
+face = "#CDB48C"
+iris = "#5B0906"
+skin = "#CDB48C"

@@ -1,0 +1,49 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11902320"
+
+[[edit.cards]]
+id = "market_ie3_c11902320_card"
+growth = "normal"
+stats = { kick = 273, control = 250, technique = 220, pressure = 185, physical = 169, intelligence = 205, agility = 178, freedom = 145 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902320"
+hair = "#63A6AC"
+face = "#AC8C75"
+iris = "#191923"
+skin = "#AC8C75"
+
+# own passive Hartland Heart (owner 2026-12-03): when he wins a duel: tension +2 (3 times per half)
+[edit.passive]
+id = "hartland_heart"
+name.en = "Hartland Heart"
+name.es = "Corazón de Hartland"
+name.fr = "Cœur de Hartland"
+name.de = "Hartlands Herz"
+name.it = "Cuore di Hartland"
+name.pt = "Coração de Hartland"
+name.ja = "ハートランドの心"
+name.zh_hans = "哈特兰之心"
+name.zh_hant = "哈特蘭之心"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "duel_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11902320"
+tags = ["striker"]

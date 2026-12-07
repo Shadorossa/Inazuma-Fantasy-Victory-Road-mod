@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "meina_maiden"  # Meina Maiden
+
+[edit.moves]
+whs00590 = 13  # Dual Strike
+whd00910 = 20  # Wall of Atlantis
+whd00470 = 30  # Sleeping Dust
+whd00380 = 38  # Sigma Zone
+
+[[edit.cards]]
+id = "c11801090"  # DF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 170, control = 204, technique = 190, pressure = 217, physical = 224, intelligence = 262, agility = 190, freedom = 143 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11801090"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Meina Maiden: Intoxicating Perfume
+[[edit.embed.add]]
+id = "c11801090_intoxicating_perfume"
+blocks = ["ie1_holder_otaku_team", "ie1_techniquepower_self_block_5", "ie1_card_c11801090"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11801090"
+passive = "c11801090_intoxicating_perfume"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie1_holder_otaku_team"
+trait = "ie1_trait_otaku"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c11801090"
+passive = "signature_c11801090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11801090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Intoxicating Perfume[C]\\nWhile a teammate from [CPASSIVE01]Otaku[C] has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Perfume embriagador[C]\\nCuando un aliado de [CPASSIVE01]Otaku[C] tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Parfum enivrant[C]\\nQuand un allié d'[CPASSIVE01]Otaku[C] a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Berauschendes Parfüm[C]\\nWenn ein Mitspieler von [CPASSIVE01]Otaku[C] den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Profumo inebriante[C]\\nQuando un alleato di [CPASSIVE01]Otaku[C] ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Perfume inebriante[C]\\nQuando um aliado de [CPASSIVE01]Colégio de Otakus[C] tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]酔わせる香り[C]\\n[CPASSIVE01]秋葉名戸学園[C]の味方がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]醉人香气[C]\\n[CPASSIVE01]秋叶名户[C]的队友持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]醉人香氣[C]\\n[CPASSIVE01]秋葉名戶[C]的隊友持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11801090"
+hair = "#533630"
+face = "#F0CCAA"
+iris = "#000000"
+skin = "#F0CCAA"

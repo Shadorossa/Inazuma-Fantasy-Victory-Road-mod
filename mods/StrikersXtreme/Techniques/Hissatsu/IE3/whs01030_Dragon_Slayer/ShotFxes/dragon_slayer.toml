@@ -1,0 +1,29 @@
+type = "VRFW.ShotFx"
+# Dragon Slayer: the blue orb on the ball (its glows, waves and white core, two-sided) and the dragon's breath beam
+# fixed behind it on the ball's line, straightened and coming out of the kick point; the breath fan narrowed across to
+# 0.18 of its width, its length kept (joint_scale per axis on BeamSet2), its front 3 m tapered into the orb and turned
+# blue there (taper); the loop's texture flows in whole periods (whole_flows). Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "dragon_slayer"
+title = "Dragon Slayer"
+techniques = ["whs01030"]
+event = "ev60_01030"
+source = "ev60010300"
+object = "ev6103ds00"
+cut = "c0200"
+parts = ["_100_fakePar_03", "_800_shoot_blue_sq", "_810_shoot_wave", "_830_shoot_wave", "_850_shoot_blue_sq1", "_850_shoot_blue_sq2", "_870_shoot_blue_sq4", "_870_shoot_blue_sq5", "_870_shoot_blue_sq6", "_900_shoot_white", "_600_Base1", "_620_Base2", "_650_Base4", "_680_Base3"]
+kick_frame = 309
+hold_frame = 345
+flight = [313, 345]
+from_start = true
+hold_single_tracks = true
+tail_fade = 0.3
+beam = { joint = "BeamSet2", meshes = ["_600_Base1", "_620_Base2", "_650_Base4", "_680_Base3"], body_joint = "SmokePos1", head_y = 22.1, axis = "+Y", tail_y = 0.12, tail_fade = 0.3, around = 2, straighten = true, pin_head = true, on_ball_line = true, wrap_only = true, hold_single_keys = true, clip = true }
+joint_scale = [{ joint = "BeamSet2", factor = [0.18, 1.0, 0.18] }]
+two_sided = ["_100_fakePar_03", "_800_shoot_blue_sq", "_810_shoot_wave", "_830_shoot_wave", "_850_shoot_blue_sq1", "_850_shoot_blue_sq2", "_870_shoot_blue_sq4", "_870_shoot_blue_sq5", "_870_shoot_blue_sq6", "_900_shoot_white"]
+whole_flows = true
+taper = { length = 3.0, min = 0.3, rgb = [90, 170, 255], tint = 0.6, alpha = 0.35 }

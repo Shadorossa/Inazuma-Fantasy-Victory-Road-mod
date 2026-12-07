@@ -1,7 +1,7 @@
 --- Advanced: Library: the Chronicle board's clear rules (docs/framework/route-board.md §4, unlimited-copies.md §2):
 --- where a board piece save slot keeps its clear and lock bits, which pieces count for a completed Chronicle and when an
 --- unlimited-copies rule holds. Pure: every read is a function the caller gives, so the framework's route progress
---- script (Modes/Chronicle/Scripts/chronicle.lua) and the tests answer the same way.
+--- script (Features/Chronicle/Scripts/chronicle.lua) and the tests answer the same way.
 
 local M = {}
 

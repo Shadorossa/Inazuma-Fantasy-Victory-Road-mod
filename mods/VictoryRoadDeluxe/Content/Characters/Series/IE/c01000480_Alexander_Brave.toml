@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "alexander_brave"  # Alexander Brave
+
+[edit.moves]
+who00100 = 1  # Black Magic
+whd00090 = 36  # Shadow Stitch
+whd00120 = 40  # Hurricane Arrows
+who00180 = 51  # Whirlwind Cut
+
+[[edit.cards]]
+id = "c01000480"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 258, technique = 271, pressure = 166, physical = 205, intelligence = 220, agility = 193, freedom = 35 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000480"
+tags = ["mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000480_witching_hour"
+blocks = ["ie1_clock_last_third", "ie1_tensioncost_team_minus8_mystic", "ie1_card_c01000480"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000480"
+passive = "c01000480_witching_hour"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie1_tensioncost_team_minus8_mystic"
+percent = -8
+target = "team"
+trait = "ie1_trait_mystic"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000480"
+passive = "signature_c01000480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Witching Hour[C]\\nIn the last third of each half:\\ntension cost [CPASSIVE01]-8%[C] for every «Mystic» teammate"
+description.es = "[CPASSIVE01]Hora bruja[C]\\nEn el último tercio de cada parte:\\ncoste de tensión [CPASSIVE01]-8 %[C] para cada compañero «Místico»"
+description.fr = "[CPASSIVE01]Heure des sorcières[C]\\nDans le dernier tiers de chaque mi-temps :\\ncoût de tension [CPASSIVE01]-8 %[C] pour chaque coéquipier «Mystique»"
+description.de = "[CPASSIVE01]Geisterstunde[C]\\nIm letzten Drittel jeder Halbzeit:\\nSpannungskosten [CPASSIVE01]-8 %[C] für jeden «Mystiker»-Mitspieler"
+description.it = "[CPASSIVE01]Ora delle streghe[C]\\nNell'ultimo terzo di ogni tempo:\\ncosto tensione [CPASSIVE01]-8%[C] per ogni compagno «Mistico»"
+description.pt = "[CPASSIVE01]Hora das bruxas[C]\\nNo último terço de cada tempo:\\ncusto de tensão [CPASSIVE01]-8%[C] para cada colega «Místico»"
+description.ja = "[CPASSIVE01]魔女の刻[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]魔女时刻[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]魔女時刻[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000480"
+hair = "#4F4756"
+face = "#FEDEAD"
+iris = "#8E2C1A"
+skin = "#FEDEAD"

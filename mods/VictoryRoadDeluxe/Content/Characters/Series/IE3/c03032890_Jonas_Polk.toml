@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jonas_polk"  # Jonas Polk
+
+[edit.moves]
+whs01170 = 4  # Gunshot
+who00290 = 13  # Aurora Dribble
+whd00300 = 16  # Gravitation
+whs00390 = 47  # The Galaxy
+
+[[edit.cards]]
+id = "c03032890"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 278, control = 252, technique = 274, pressure = 176, physical = 205, intelligence = 234, agility = 184, freedom = 24 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032890"
+tags = ["cannon", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jonas Polk: Steel Galaxy
+[[edit.embed.add]]
+id = "c03032890_steel_galaxy"
+blocks = ["ie3_clock_last_third", "ie3_move_whs00390", "ie3_techniquepower_team_12", "ie3_card_c03032890"]
+icon = "VictoryRoadDeluxe.passive_fire_team_clock"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032890"
+passive = "c03032890_steel_galaxy"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whs00390"
+moves = ["whs00390"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032890"
+passive = "signature_c03032890"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032890"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steel Galaxy[C]\\nIn the last third of each half:\\npower of [CR]The Galaxy[C] [CPASSIVE01]+12%[C] for the whole team"
+description.es = "[CPASSIVE01]Galaxia de acero[C]\\nEn el último tercio de cada parte:\\npoder de [CR]Tiro galáctico[C] [CPASSIVE01]+12 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Galaxie d'acier[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CR]Tir galactique[C] [CPASSIVE01]+12 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Stahlgalaxie[C]\\nIm letzten Drittel jeder Halbzeit:\\nStärke von [CR]Galaxie-Schuss[C] [CPASSIVE01]+12 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Galassia d'acciaio[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CR]La Galassia[C] [CPASSIVE01]+12%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Galáxia de aço[C]\\nNo último terço de cada tempo:\\npoder de [CR]Chute Galáctico[C] [CPASSIVE01]+12%[C] para todo o time"
+description.ja = "[CPASSIVE01]鋼の銀河[C]\\n各ハーフの最後の3分の1：\\nチーム全員の[CR]ザ・ギャラクシー[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]钢铁银河[C]\\n每个半场的最后三分之一：全队[CR]银河坠击[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]鋼鐵銀河[C]\\n每個半場的最後三分之一：全隊[CR]銀河墜擊[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032890"
+hair = "#14333C"
+face = "#F1B67B"
+iris = "#454109"
+skin = "#F1B67A"

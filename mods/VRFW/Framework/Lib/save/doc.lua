@@ -153,9 +153,12 @@ end
 
 --- Reads the document of `slot`: document, "ok" / "new" / "migrated" / "bad" / "waiting" (a card-keyed store whose
 --- migration waits for the slot's cards: a new document, never cached nor written).
-function Store:load(slot)
+--- `read` (optional): the answer of VRFW.save.blob already asked ({ ok, text, why }). A third value on "ok": the text
+--- the document was decoded from.
+function Store:load(slot, read)
   if not self.global then slot = slot or Doc.slot() end
-  local ok, text, why = pcall(VRFW.save.blob, self.name, scope_of(self, slot))
+  local ok, text, why
+  if read ~= nil then ok, text, why = read[1], read[2], read[3] else ok, text, why = pcall(VRFW.save.blob, self.name, scope_of(self, slot)) end
   if not ok then return self:reject(text, slot) end
   if text == nil and why ~= nil then return self:reject(why, slot) end
   if text == nil or text == "" then return self:new_doc(slot), "new" end
@@ -163,7 +166,7 @@ function Store:load(slot)
     local okd, d, derr = pcall(self.opts.decode, text, slot)
     if not okd then return self:reject(d, slot) end
     if d == nil then return self:reject(derr or "unusable", slot) end
-    return d, "ok"
+    return d, "ok", text
   end
   local okj, j, jerr = pcall(VRFW.json.decode, text)
   if not okj then return self:reject(j, slot) end
@@ -188,7 +191,7 @@ function Store:load(slot)
       self.global and "" or ("slot " .. tostring(slot) .. ": "), self.name, reclaimed))
     state = "migrated"
   end
-  return j, state
+  return j, state, state == "ok" and text or nil
 end
 
 --- The text form of `doc`.
@@ -213,13 +216,18 @@ function Store:write(doc, slot, now)
   end
   local ok, text = pcall(self.text_of, self, doc, slot)
   if not ok then return false, "cannot encode: " .. tostring(text) end
+  self.text = nil
   if self.opts.stage and not now and not self.global and Doc.ready() then
     local oks, staged, where = pcall(VRFW.save.blob_stage, self.name, text, slot)
-    if oks and staged then return true, where, true end
+    if oks and staged then
+      self.text = text
+      return true, where, true
+    end
     self:log_warn("stage failed (" .. tostring(oks and where or staged) .. "): written now")
   end
   local okw, written, where = pcall(VRFW.save.blob_write, self.name, text, scope_of(self, slot))
   if not okw then return false, tostring(written) end
+  if written == true then self.text = text end
   return written == true, where, false
 end
 
@@ -250,10 +258,19 @@ end
 function Store:get(slot)
   if not self.global then check_events() end
   local key = self.global and "global" or (slot or Doc.slot())
-  if self.doc ~= nil and self.key == key then return self.doc, key end
+  local read = nil
+  if self.doc ~= nil and self.key == key then
+    if not self.recheck then return self.doc, key end
+    -- a slot load of a store that keeps its document (opts.keep_unchanged): the file the load holds is the text the
+    -- kept document was read from or last written as, so the document is that file already and is not decoded again
+    self.recheck = false
+    read = { pcall(VRFW.save.blob, self.name, scope_of(self, key ~= "global" and key or nil)) }
+    if read[1] and self.text ~= nil and read[2] == self.text then return self.doc, key end
+    self.doc, self.key, self.state, self.text = nil, nil, nil, nil
+  end
   -- a file waiting for the slot's cards is read again only once they are in memory
   if self.waiting == key and not cards_ready() then return self:new_doc(key ~= "global" and key or nil), key end
-  local doc, state = self:load(key ~= "global" and key or nil)
+  local doc, state, text = self:load(key ~= "global" and key or nil, read)
   if state == "waiting" then
     self.waiting = key
     return doc, key
@@ -263,7 +280,7 @@ function Store:get(slot)
     local ok, where = self:write(doc, key ~= "global" and key or nil, true)
     if not ok then self:log_warn(string.format("%s: migrated document not written yet (%s)", self.name, tostring(where))) end
   end
-  self.doc, self.key, self.state = doc, key, state
+  self.doc, self.key, self.state, self.text = doc, key, state, text
   if self.opts.loaded then self.opts.loaded(doc, key, state) end
   return doc, key
 end
@@ -277,7 +294,7 @@ end
 
 --- Drops the kept document.
 function Store:forget()
-  self.doc, self.key, self.state, self.waiting = nil, nil, nil, nil
+  self.doc, self.key, self.state, self.waiting, self.text, self.recheck = nil, nil, nil, nil, nil, false
 end
 
 --- True while the document of `slot` (the active one when nil) waits for the slot's cards to be migrated.
@@ -286,7 +303,7 @@ function Store:is_waiting(slot)
   return self.waiting ~= nil and self.waiting == key
 end
 
---- VRFW.save.doc.new(name, opts): a store for document `name`; opts gives its version, codec and scope, and `card_keys = true` for a store keyed by card id whose migration reads the slot's cards, with `orphans = function(doc)` naming where it keeps its orphans so each read gives back those a personal avatar now names (docs/framework/card-id.md). Call: at load or in a handler.
+--- VRFW.save.doc.new(name, opts): a store for document `name`; opts gives its version, codec and scope, `keep_unchanged = true` for a store whose every change of its document goes through put (a slot load then keeps the decoded document when the slot's file is the text it was read from or last written as), and `card_keys = true` for a store keyed by card id whose migration reads the slot's cards, with `orphans = function(doc)` naming where it keeps its orphans so each read gives back those a personal avatar now names (docs/framework/card-id.md). Call: at load or in a handler.
 function Doc.new(name, opts)
   opts = opts or {}
   local self = setmetatable({ name = name, opts = opts, global = opts.scope == "global", tag = opts.log or name }, Store)
@@ -304,7 +321,12 @@ end
 
 pcall(VRFW.on, "save:slot_load", function(ev)
   if ev and ev.after_load then return nil end
-  return forget_slot_documents()
+  for _, s in ipairs(stores) do
+    if not s.global then
+      if s.opts.keep_unchanged and s.doc ~= nil and s.text ~= nil then s.recheck = true else s:forget() end
+    end
+  end
+  return nil
 end)
 
 -- a game reset: the cached documents are read again (the stage keeps what a reset that keeps the game in memory

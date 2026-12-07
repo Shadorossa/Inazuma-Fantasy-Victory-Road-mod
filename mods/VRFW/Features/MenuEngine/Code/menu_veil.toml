@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+schema = 1
+
+# Menu veil (docs/framework/menu-veil.md; Lua side Features/MenuEngine/Patches/all/008_menu_veil.lua): every layer
+# instance of a menu off the screen, or back, in one call, each instance's own shown / hidden state kept.
+
+# (menu name hash, on 1 | 0) -> layer records touched; -1 when the menu is not open.
+[[VRFW.Command]]
+name = "CMND_VRFW_MENU_VEIL"
+builtin = "menu_veil"

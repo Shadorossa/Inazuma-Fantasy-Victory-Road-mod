@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "keth_claus"  # Keth Claus
+
+[edit.moves]
+who00050 = 7  # Dash Accelerator
+whd00020 = 15  # Killer Slide
+whd00210 = 37  # Blade Attack
+whs00460 = 62  # Tsunami Boost
+
+[[edit.cards]]
+id = "c01002020"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 117, control = 243, technique = 219, pressure = 188, physical = 209, intelligence = 212, agility = 182, freedom = 164 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002020"
+tags = ["rookie", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002020_follow_the_captain"
+blocks = ["ie1_count_inazuma_kids_fc_team_max3", "ie1_movespeed_self_5", "ie1_card_c01002020"]
+icon = "VictoryRoadDeluxe.passive_speed_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002020"
+passive = "c01002020_follow_the_captain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002020"
+passive = "signature_c01002020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Follow the Captain[C]\\nPer teammate from [CPASSIVE01]Inazuma Kids FC[C] on the pitch:\\nmove speed [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Seguir a la capitana[C]\\nPor cada aliado de [CPASSIVE01]Inazuma Kids FC[C] en el campo:\\nvelocidad de movimiento [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Suivre la capitaine[C]\\nPar allié d'[CPASSIVE01]Inazuma KFT[C] sur le terrain :\\nvitesse de déplacement [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Der Kapitänin folgen[C]\\nPro Mitspieler von [CPASSIVE01]Inazuma Kids FC[C] auf dem Platz:\\nLaufgeschwindigkeit [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Seguire la capitana[C]\\nPer ogni alleato di [CPASSIVE01]Inazuma Kids FC[C] in campo:\\nvelocità di movimento [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Seguir a capitã[C]\\nPor cada aliado de [CPASSIVE01]Super Onze Mirim FC[C] em campo:\\nvelocidade de movimento [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]キャプテンに続け[C]\\nピッチ上の[CPASSIVE01]稲妻ＫＦＣ[C]の味方1人につき：移動速度[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]追随队长[C]\\n场上每有1名[CPASSIVE01]闪电KFC[C]的队友：移动速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]追隨隊長[C]\\n場上每有1名[CPASSIVE01]閃電KFC[C]的隊友：移動速度[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002020"
+hair = "#5F5C31"
+face = "#E7B06F"
+iris = "#806B58"
+skin = "#E7B06F"

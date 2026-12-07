@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sigmund_wayfinder"  # Sigmund Wayfinder
+
+[edit.moves]
+whs00190 = 25  # Spiral Shot
+who00020 = 31  # Flurry Dash
+whs00460 = 45  # Tsunami Boost
+who00620 = 51  # Sub-Terfuge
+
+[[edit.cards]]
+id = "c03038650"  # FW/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 316, control = 234, technique = 209, pressure = 243, physical = 153, intelligence = 227, agility = 197, freedom = 88 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038650"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038650_fine_touch_of_the_breeze"
+blocks = ["ie3_stat_team_technique_2", "ie3_card_c03038650"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038650"
+passive = "c03038650_fine_touch_of_the_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038650"
+passive = "signature_c03038650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fine Touch of the Breeze[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque fino de la brisa[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher fin de la brise[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feingefühl der Brise[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco fine della brezza[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque refinado da brisa[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]そよ風の繊細なタッチ[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]微风之细腻触球[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]微風之細膩觸球[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038650"
+hair = "#7A3B12"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

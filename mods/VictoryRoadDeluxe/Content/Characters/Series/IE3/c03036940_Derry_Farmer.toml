@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "derry_farmer"  # Derry Farmer
+
+[edit.moves]
+whd00110 = 1  # Horn Train
+who00290 = 24  # Aurora Dribble
+who00030 = 33  # Whirlwind Twister
+whs00760 = 54  # Spectacle Crash
+
+[[edit.cards]]
+id = "c03036940"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 266, technique = 258, pressure = 177, physical = 162, intelligence = 209, agility = 158, freedom = 75 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036940"
+tags = ["brain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036940_tactics_of_the_foliage"
+blocks = ["ie3_tensioncost_team_minus8_striker", "ie3_card_c03036940"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036940"
+passive = "c03036940_tactics_of_the_foliage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus8_striker"
+percent = -8
+target = "team"
+trait = "ie3_trait_striker"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036940"
+passive = "signature_c03036940"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036940"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tactics of the Foliage[C]\\nTension cost [CPASSIVE01]-8%[C] for every «Striker» teammate"
+description.es = "[CPASSIVE01]Táctica del follaje[C]\\nCoste de tensión [CPASSIVE01]-8 %[C]\\npara cada compañero «Goleador»"
+description.fr = "[CPASSIVE01]Tactique du feuillage[C]\\nCoût de tension [CPASSIVE01]-8 %[C]\\npour chaque coéquipier «Buteur»"
+description.de = "[CPASSIVE01]Taktik des Laubs[C]\\nSpannungskosten [CPASSIVE01]-8 %[C]\\nfür jeden «Torjäger»-Mitspieler"
+description.it = "[CPASSIVE01]Tattica del fogliame[C]\\nCosto tensione [CPASSIVE01]-8%[C] per ogni compagno «Bomber»"
+description.pt = "[CPASSIVE01]Tática da folhagem[C]\\nCusto de tensão [CPASSIVE01]-8%[C] para cada colega «Goleador»"
+description.ja = "[CPASSIVE01]木の葉の戦術[C]\\n「ストライカー」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]树叶之战术[C]\\n所有「射手」的队友的士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]樹葉之戰術[C]\\n所有「射手」的隊友的士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036940"
+hair = "#6C6D30"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

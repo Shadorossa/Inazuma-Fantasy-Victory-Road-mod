@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cal_trops"  # Cal Trops
+
+[edit.moves]
+whs00520 = 1  # Acrobat Bomber
+whs00020 = 42  # Twin Boost
+whd00180 = 65  # Harvest
+who00060 = 79  # Rolling Hell
+
+[[edit.cards]]
+id = "c01001340"  # MF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 271, technique = 300, pressure = 177, physical = 188, intelligence = 246, agility = 181, freedom = 15 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001340"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cal Trops: Caltrops
+[[edit.embed.add]]
+id = "c01001340_caltrops"
+blocks = ["ie1_move_whd00180", "ie1_techniquepower_team_8", "ie1_card_c01001340"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001340"
+passive = "c01001340_caltrops"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whd00180"
+moves = ["whd00180"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001340"
+passive = "signature_c01001340"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Caltrops[C]\\nPower of [CR]Harvest[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Abrojos[C]\\nPoder de [CR]Segadora[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Chausse-trappes[C]\\nPuissance de [CR]Fauchage[C] [CPASSIVE01]+8 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Krähenfüße[C]\\nStärke von [CR]Ballernte[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Triboli[C]\\nPotenza di [CR]Falciata Brutale[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Abrolhos[C]\\nPoder de [CR]Colheita[C] [CPASSIVE01]+8%[C] para todo o time"
+description.ja = "[CPASSIVE01]まきびし[C]\\nチーム全員の[CR]ハーヴェスト[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]铁蒺藜[C]\\n全队[CR]收割滑铲[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]鐵蒺藜[C]\\n全隊[CR]收割鏟球[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001340"
+hair = "#5F5C31"
+face = "#EEAC6A"
+iris = "#000000"
+skin = "#EEAC6A"

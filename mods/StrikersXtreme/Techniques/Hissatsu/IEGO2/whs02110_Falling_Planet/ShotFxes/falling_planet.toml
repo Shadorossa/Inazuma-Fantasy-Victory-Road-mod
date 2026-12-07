@@ -1,0 +1,45 @@
+type = "VRFW.ShotFx"
+# Falling Planet: the in-flight aura made from the cut-in's shot cut (c0300, frames 310-360 looped, x1): the planet
+# round the ball (its two sphere shells and glows), the crescent ring round it and the fire on the shell. Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "falling_planet"
+title = "Falling Planet"
+techniques = ["whs02110"]
+event = "ev60_02110"
+source = "ev60021100"
+object = "ev6211fp00"
+cut = "c0300"
+parts = ["_200_light_2", "_210_light_1", "_210_light_2", "_220_engetsurin_1", "_220_sc_1", "_230_fireB_1", "_250_sc_3", "_260_fireC_1", "_310_fire_1", "_320_sphere_1", "_320_sphere_2", "_330_sc_2", "_450_sc_1", "_460_fireB_1", "_460_fireC_1"]
+kick_frame = 310
+hold_frame = 360
+ball_slot = "s01"
+flight = [310, 360]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_200_light_2", first = 310, last = 360 },
+  { part = "_210_light_1", first = 310, last = 360 },
+  { part = "_210_light_2", first = 310, last = 360 },
+  { part = "_220_engetsurin_1", first = 310, last = 360 },
+  { part = "_220_sc_1", first = 310, last = 360 },
+  { part = "_230_fireB_1", first = 310, last = 360 },
+  { part = "_250_sc_3", first = 310, last = 360 },
+  { part = "_260_fireC_1", first = 310, last = 360 },
+  { part = "_310_fire_1", first = 310, last = 360 },
+  { part = "_320_sphere_1", first = 310, last = 360 },
+  { part = "_320_sphere_2", first = 310, last = 360 },
+  { part = "_330_sc_2", first = 310, last = 360 },
+  { part = "_450_sc_1", first = 310, last = 360 },
+  { part = "_460_fireB_1", first = 310, last = 360 },
+  { part = "_460_fireC_1", first = 310, last = 360 },
+  { part = "_200_ball_cons", first = 310, last = 360 },
+  { part = "_200_billboard_null", first = 310, last = 360 },
+  { part = "_210_rot_null", first = 310, last = 360 },
+  { part = "_450_rot_null", first = 310, last = 360 },
+  { part = "bal_cons", first = 310, last = 360 },
+]

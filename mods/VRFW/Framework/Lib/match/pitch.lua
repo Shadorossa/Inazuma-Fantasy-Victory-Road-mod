@@ -14,6 +14,10 @@ local LAYOUT_NAMES = {
 
 local rd = VRFW.memory.read
 
+-- the shared framework global of the field record pointer (Framework/Lib/shared.toml) and the built-in game root with
+-- its match info member: names that resolve in every mod's VM, since this library runs in the VM that reads it
+local FIELD_GLOBAL, GAME_ROOT, ROOT_MATCH = "Match.Field", "game_root", "Game.RootMatch"
+
 local LAYOUT = nil
 local function layout()
   if LAYOUT == nil then
@@ -62,7 +66,8 @@ end
 
 --- VRFW.match.pitch.field(): the pitch of the running match { half_z, centre_z, boxes = { 4 x { x0, z0, x1, z1, cz } } } (penalty boxes 1-2, goal areas 3-4), or nil outside a match. Call: in a handler (not while the script loads).
 function Pitch.field()
-  local f = VRFW.game.global("shot_zone_field")
+  local holder = VRFW.game.global(FIELD_GLOBAL)
+  local f = holder and VRFW.memory.read_pointer(holder)
   local L = layout()
   if not f or not L or (rd("u8", f + L.valid) or 0) == 0 then return nil end
   local get = field_values(f, L) or function(at) return rd("f32", at) end
@@ -81,7 +86,8 @@ end
 --- VRFW.match.pitch.attack_sign(team): the direction team 0 / 1 attacks along z (1 / -1; 0 = unknown). Call: in a handler (not while the script loads).
 function Pitch.attack_sign(team)
   local L = layout()
-  local mi = VRFW.game.global("shot_zone_match_info")
+  local root, member = VRFW.game.global(GAME_ROOT), VRFW.game.field(ROOT_MATCH)
+  local mi = root and type(member) == "number" and VRFW.memory.read_pointer(root + member) or nil
   if not mi or not L then return 0 end
   return rd("i8", mi + L.teams + team * L.team + L.team_sign) or 0
 end

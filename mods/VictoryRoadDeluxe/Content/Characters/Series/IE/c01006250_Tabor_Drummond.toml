@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tabor_drummond"  # Tabor Drummond
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00160 = 18  # Wild Claw
+whk00130 = 30  # Wood Chopper
+whk00140 = 33  # Whirlwind
+
+[[edit.cards]]
+id = "c01006250"  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 140, control = 201, technique = 150, pressure = 236, physical = 213, intelligence = 161, agility = 221, freedom = 159 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006250"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01006250_unruffled_bolt"
+blocks = ["ie1_present_own_team_own_element_team", "ie1_techniquepower_team_catch_4_wall", "ie1_card_c01006250"]
+icon = "VictoryRoadDeluxe.passive_catch_team_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006250"
+passive = "c01006250_unruffled_bolt"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006250"
+passive = "signature_c01006250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Unruffled Bolt[C]\\nWith a teammate from his own team of his element on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] for every «Wall» teammate"
+description.es = "[CPASSIVE01]Cerrojo imperturbable[C]\\nCon un compañero de su mismo equipo de su elemento en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] para cada compañero «Muro»"
+description.fr = "[CPASSIVE01]Verrou imperturbable[C]\\nAvec un coéquipier de sa propre équipe de son élément sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] pour chaque coéquipier «Mur»"
+description.de = "[CPASSIVE01]Unerschütterlicher Riegel[C]\\nMit einem Mitspieler aus seinem eigenen Team seines Elements auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] für jeden «Mauer»-Mitspieler"
+description.it = "[CPASSIVE01]Chiavistello imperturbabile[C]\\nCon un compagno della sua squadra del suo elemento in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] per ogni compagno «Muro»"
+description.pt = "[CPASSIVE01]Ferrolho imperturbável[C]\\nCom um colega do seu próprio time do seu elemento em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] para cada colega «Muralha»"
+description.ja = "[CPASSIVE01]動じない閂[C]\\n同じチームの同じ属性の味方がピッチにいる間：\\n「壁」の味方全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]沉稳门闩[C]\\n场上有同队的同属性的队友时：\\n所有「铁壁」的队友的[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]沉穩門閂[C]\\n場上有同隊的同屬性的隊友時：\\n所有「鐵壁」的隊友的[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006250"
+hair = "#DAD7A0"
+face = "#EAB371"
+iris = "#000000"
+skin = "#EAB371"

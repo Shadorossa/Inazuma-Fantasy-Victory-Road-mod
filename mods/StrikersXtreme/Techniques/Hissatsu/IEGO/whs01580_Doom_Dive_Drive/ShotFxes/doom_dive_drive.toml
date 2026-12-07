@@ -1,0 +1,88 @@
+type = "VRFW.ShotFx"
+# Doom Dive Drive (owner, through main 2026-12-05: the orb wraps the ball and shows, like God Knows; the ball is never
+# hidden): the red orb grown x3 round its own joint, the inner orb and its rings x2 (joint_scale), the orb's cards
+# turned to the camera; the lightning stays at the aura's scale. Plan: docs/plans/mods/strikersxtreme-round-auras.md.
+# Built by the scratch replay pipeline from this recipe (no step outside it); the object is the game files beside this
+# file.
+schema = 1
+
+[[add]]
+id = "doom_dive_drive"
+title = "Doom Dive Drive"
+techniques = ["whs01580", "whs01580_mm"]
+event = "ev60_01580"
+source = "ev60015800"
+object = "ev6158dd00"
+cut = "c0500"
+parts = ["_800_c27_tama_a1_new", "_751_c25b_ball_tama_red", "_450_c08_ball_tama_sky", "_550_c12_ball_tama_blue1", "_600_c14_ball_tama_black1", "_700_c23_aura_a1_new1", "_701_c23_aura_a2_new1", "_702_c24_aura_b1_new1", "_703_c24_aura_b2_new1", "_990_fakeParB_06", "_503_1_ball_ina_a1_new_sub", "_503_1_ina_a01_new_sub1", "_503_1_ina_a03_new_sub", "_503_1_ina_a0_4_new_sub", "_503_1_ina_a05_new_sub", "_503_1_ina_a06_new_sub", "_503_1_ina_a07_new_sub", "_503_1_ina_a08_new_sub", "_650_2_ina_a01_new_main", "_652_2_ina_a03_new_main", "_653_2_ina_a04_new_main", "_654_2_ina_a05_new_main", "_655_2_ina_a06_new_main", "_656_2_ina_a07_new_main", "_657_2_ina_a08_new_main", "_750_2_ball_ina_a1_new_main"]
+kick_frame = 331
+hold_frame = 397
+flight = [331, 397]
+scale = 0.726
+from_start = true
+billboard = ["_751_c25b_ball_tama_red", "_450_c08_ball_tama_sky", "_550_c12_ball_tama_blue1", "_600_c14_ball_tama_black1"]
+soft_edges = ["_503_1_ina_a0_4_new_sub", "_653_2_ina_a04_new_main"]
+joint_scale = [
+  { joint = "ball_tama_red_offset_scl", factor = 3.0 },
+  { joint = "_800_c27_tama_a1_new", factor = 2.0 },
+  { joint = "aura", factor = 2.0 },
+]
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_800_c27_tama_a1_new", first = 331, last = 397 },
+  { part = "_751_c25b_ball_tama_red", first = 331, last = 397 },
+  { part = "_450_c08_ball_tama_sky", first = 331, last = 397 },
+  { part = "_550_c12_ball_tama_blue1", first = 331, last = 397 },
+  { part = "_600_c14_ball_tama_black1", first = 331, last = 397 },
+  { part = "_700_c23_aura_a1_new1", first = 331, last = 397 },
+  { part = "_701_c23_aura_a2_new1", first = 331, last = 397 },
+  { part = "_702_c24_aura_b1_new1", first = 331, last = 397 },
+  { part = "_703_c24_aura_b2_new1", first = 331, last = 397 },
+  { part = "_990_fakeParB_06", first = 331, last = 397 },
+  { part = "_503_1_ball_ina_a1_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a01_new_sub1", first = 331, last = 397 },
+  { part = "_503_1_ina_a03_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a0_4_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a05_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a06_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a07_new_sub", first = 331, last = 397 },
+  { part = "_503_1_ina_a08_new_sub", first = 331, last = 397 },
+  { part = "_650_2_ina_a01_new_main", first = 331, last = 397 },
+  { part = "_652_2_ina_a03_new_main", first = 331, last = 397 },
+  { part = "_653_2_ina_a04_new_main", first = 331, last = 397 },
+  { part = "_654_2_ina_a05_new_main", first = 331, last = 397 },
+  { part = "_655_2_ina_a06_new_main", first = 331, last = 397 },
+  { part = "_656_2_ina_a07_new_main", first = 331, last = 397 },
+  { part = "_657_2_ina_a08_new_main", first = 331, last = 397 },
+  { part = "_750_2_ball_ina_a1_new_main", first = 331, last = 397 },
+  { part = "aura", first = 331, last = 397 },
+  { part = "aura_b1", first = 331, last = 397 },
+  { part = "ball_ina_set", first = 331, last = 397 },
+  { part = "ball_pos2", first = 331, last = 397 },
+  { part = "ball_pos3", first = 331, last = 397 },
+  { part = "ball_pos4", first = 331, last = 397 },
+  { part = "ball_pos5", first = 331, last = 397 },
+  { part = "ball_pos6", first = 331, last = 397 },
+  { part = "ball_pos7", first = 331, last = 397 },
+  { part = "ball_pos9", first = 331, last = 397 },
+  { part = "ball_pos10", first = 331, last = 397 },
+  { part = "ball_pos11", first = 331, last = 397 },
+  { part = "ball_tama_red_offset_scl", first = 331, last = 397 },
+  { part = "hit_wave", first = 331, last = 397 },
+  { part = "ina_set", first = 331, last = 397 },
+  { part = "locator3", first = 331, last = 397 },
+  { part = "locator5", first = 331, last = 397 },
+  { part = "null6", first = 331, last = 397 },
+  { part = "null7", first = 331, last = 397 },
+  { part = "null8", first = 331, last = 397 },
+  { part = "null9", first = 331, last = 397 },
+  { part = "null10", first = 331, last = 397 },
+  { part = "null12", first = 331, last = 397 },
+  { part = "null13", first = 331, last = 397 },
+  { part = "null14", first = 331, last = 397 },
+  { part = "null15", first = 331, last = 397 },
+  { part = "null16", first = 331, last = 397 },
+  { part = "null32", first = 331, last = 397 },
+  { part = "null33", first = 331, last = 397 },
+]

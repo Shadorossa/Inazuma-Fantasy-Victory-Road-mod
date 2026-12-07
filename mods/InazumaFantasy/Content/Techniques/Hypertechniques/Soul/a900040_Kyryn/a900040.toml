@@ -1,0 +1,72 @@
+type = "VRFW.Model"
+schema = 1
+# Kyryn's totem: its model (the built files in Models/) and, embedded in its record, its menu row and its Victory
+# Road Deluxe Spirit values; its summon banner is Telops/a900040.toml; its own game files are the [[VRFW.Game.File]] records at the end: its menu portrait (Portraits/),
+# its summon pack (Event/ev83_00010/), its soul effect picture (Effects/) and its menu loop pack (Animations/) (docs/framework/mod-layout-v2.md section 1.2, Souls).
+
+[[add]]
+id = "a900040"
+# Kyryn's totem: the Yo-kai Watch 4++ model of Kyryn (Celestial) on its own Yo-kai
+# Watch 4 skeleton (w00130000), scaled to the Serow totem's size; row Content/Characters/MoveModels/move_models.toml.
+format = "native"
+files = "Models"
+game_path = "chr/_waza/a900040"
+kind = "prop"
+
+[[add.embed]]
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/menu/chara_menu_resource"
+
+# Kyryn's totem: a copy of the Serow totem's row with its own portrait and soul effect.
+[[add.embed.VRFW.Game.TableKeyed]]
+table = "menu/chara_menu_resource_info"
+[[add.embed.VRFW.Game.TableKeyed.add]]
+key = "a900040"
+from = "a000140"
+cells = { c14 = "200_icon/10_icon_chr/aura_soul/a900040.g4tx", c15 = "200_icon/10_icon_chr/aura_soul/a900040_l.g4tx", c16 = "220_img/soul_effect/ef_wso_fantasy_a900040.g4tx" }
+
+[[add.embed]]
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+# its SP per level, its level-up cost group (that of the Galaxy soul it copies) and its six reel slots
+
+[[add.embed.add]]
+id = "wso_fantasy_a900040"  # Kyryn: the values of the Serow totem, whose events it uses
+sp = [120, 130, 150, 170, 220]
+level_costs = "fast"
+roulette = ["knockdown:2", "dribble_up:1", "miss", "knockdown:1", "dribble_up:1", "miss"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+# Its menu loop (owner 2026-12-06: each Yo-kai totem plays the motion that suits it best on the «Habilidades» totem
+# tab, Victory Road Deluxe's keshin_skill_model): its own Yo-kai Watch 4 battle stand loop (`戦1立ち1L` of w00130000, 121 frames), on its
+# own skeleton at its model's scale: tail raised, flames moving. Built by the scratch script
+# tools/InazumaFantasy/yw4/totem_menu_loops.py (scratch repo); its pack is Animations/ (record at the end).
+[[add.embed.add]]
+id = "a900040"
+model = "a900040"
+auras = ["wso_fantasy_a900040"]
+clip = "menu_std01"
+pack = "common/anims/fantasy_totems/menu_a900040.g4pk"
+
+# Its own game files: the menu portrait (the chara_menu_resource row's c15), the summon pack of the totem event
+# ev83_00010 (every totem's summon), the soul effect picture (c16) and the menu loop pack (its VRFW.Menu.Loop above).
+[[VRFW.Game.File]]
+folder = "Portraits"
+game_path = "menu/200_icon/10_icon_chr/aura_soul"
+
+[[VRFW.Game.File]]
+folder = "Event/ev83_00010"
+game_path = "event/ev83/ev83_00010"
+
+[[VRFW.Game.File]]
+folder = "Effects"
+game_path = "menu/220_img/soul_effect"
+
+[[VRFW.Game.File]]
+folder = "Animations"
+game_path = "anims/fantasy_totems"

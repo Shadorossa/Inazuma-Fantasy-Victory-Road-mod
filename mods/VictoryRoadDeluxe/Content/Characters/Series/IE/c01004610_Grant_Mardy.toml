@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "grant_mardy"  # Grant Mardy
+
+[edit.moves]
+whd00130 = 15  # Spinning Cut
+who00180 = 39  # Whirlwind Cut
+who00570 = 48  # Echo Ball
+whs01090 = 54  # Samba Strike
+
+[[edit.cards]]
+id = "c01004610"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 184, technique = 155, pressure = 174, physical = 244, intelligence = 182, agility = 178, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004610"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Grant Mardy: Relentless Strength
+[[edit.embed.add]]
+id = "c01004610_relentless_strength"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_stat_self_physical_5", "ie1_card_c01004610"]
+icon = "VictoryRoadDeluxe.passive_physical_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004610"
+passive = "c01004610_relentless_strength"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004610"
+passive = "signature_c01004610"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004610"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Relentless Strength[C]\\nWhen his team scores:\\nphysical [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Fuerza implacable[C]\\nCuando su equipo marca:\\nfísico [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Force implacable[C]\\nQuand son équipe marque :\\nphysique [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Unerbittliche Kraft[C]\\nWenn sein Team ein Tor schießt:\\nPhysis [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Forza implacabile[C]\\nQuando la sua squadra segna:\\nfisico [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Força implacável[C]\\nQuando o seu time marca:\\nfísico [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]容赦なき剛力[C]\\n自チームのゴール時：フィジカル[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]无情力量[C]\\n己方进球时：体格[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]無情力量[C]\\n己方進球時：體格[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004610"
+hair = "#928C72"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

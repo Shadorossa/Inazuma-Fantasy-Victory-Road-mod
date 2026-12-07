@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "vince_bull"  # Vince Bull
+
+[edit.moves]
+whd00150 = 10  # Ghost Pull
+whs00090 = 12  # Phantom Shot
+who00100 = 14  # Black Magic
+whs00630 = 26  # Utter Gutsiness Club
+
+[[edit.cards]]
+id = "c01005670"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 236, technique = 224, pressure = 205, physical = 189, intelligence = 217, agility = 182, freedom = 64 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005670"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Vince Bull: Prudent Thrift
+[[edit.embed.add]]
+id = "c01005670_prudent_thrift"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01005670"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005670"
+passive = "c01005670_prudent_thrift"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005670"
+passive = "signature_c01005670"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005670"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Prudent Thrift[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro prudente[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie prudente[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Besonnene Sparsamkeit[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio prudente[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Poupança prudente[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para todo o time"
+description.ja = "[CPASSIVE01]慎重な節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]谨慎节约[C]\\n全队士气消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]謹慎節約[C]\\n全隊士氣消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005670"
+hair = "#DBCCB5"
+face = "#C1975D"
+iris = ""
+skin = "#C1975D"

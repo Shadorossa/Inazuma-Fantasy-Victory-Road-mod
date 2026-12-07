@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "al_mannack"  # Al Mannack
+
+[edit.moves]
+whd00210 = 19  # Blade Attack
+who00030 = 22  # Whirlwind Twister
+whd00130 = 34  # Spinning Cut
+whd00070 = 40  # Cyclone
+
+[[edit.cards]]
+id = "c01009970"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 111, control = 211, technique = 213, pressure = 236, physical = 230, intelligence = 288, agility = 194, freedom = 111 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009970"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Al Mannack: Tenacious Fortress
+[[edit.embed.add]]
+id = "c01009970_tenacious_fortress"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_block_3", "ie1_card_c01009970"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009970"
+passive = "c01009970_tenacious_fortress"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009970"
+passive = "signature_c01009970"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009970"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tenacious Fortress[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Fortaleza tenaz[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Forteresse tenace[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Zähe Festung[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Fortezza tenace[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Fortaleza tenaz[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]粘り強い要塞[C]\\n味方のデュエル勝利時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]顽强要塞[C]\\n队友赢得对决时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]頑強要塞[C]\\n隊友贏得對決時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009970"
+hair = "#74934B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

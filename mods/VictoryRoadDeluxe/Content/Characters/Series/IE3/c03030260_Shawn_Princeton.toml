@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shawn_princeton"  # Shawn Princeton
+
+[edit.moves]
+who00470 = 5  # Water Veil
+who00230 = 20  # Moonsault
+whd00600 = 36  # Gravestone
+whd00670 = 61  # Stone Prison
+
+[[edit.cards]]
+id = "c03030260"  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 147, control = 263, technique = 284, pressure = 188, physical = 194, intelligence = 243, agility = 204, freedom = 57 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030260"
+tags = ["noble", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030260_prince_s_calm"
+blocks = ["ie3_staminarecovery_team_5", "ie3_card_c03030260"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030260"
+passive = "c03030260_prince_s_calm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030260"
+passive = "signature_c03030260"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030260"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Prince's Calm[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Calma de príncipe[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Calme du prince[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Ruhe des Prinzen[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Calma del principe[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Calma de príncipe[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]王子の落ち着き[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]王子的沉着[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]王子的沉著[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030260"
+hair = "#49685D"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

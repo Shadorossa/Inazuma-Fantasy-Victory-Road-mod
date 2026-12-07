@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01001670"  # York Nashmith
+
+[edit.moves]
+who00190 = 1  # Monkey Turn
+whs00560 = 32  # Revolution V
+whs00320 = 50  # Back Tornado
+who00150 = 54  # Boost Glider
+
+[[edit.cards]]
+id = "c01001670"  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 247, technique = 255, pressure = 221, physical = 180, intelligence = 251, agility = 209, freedom = 55 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001670"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001670_captain_s_support"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01001670"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001670"
+passive = "c01001670_captain_s_support"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001670"
+passive = "signature_c01001670"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001670"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Captain's Support[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Apoyo al capitán[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Soutien au capitaine[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Unterstützung des Kapitäns[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sostegno al capitano[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Apoio ao capitão[C]\\nSe estiver perdendo:\\ntécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]キャプテンの支援[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]支援队长[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]支援隊長[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001670"
+hair = "#43541E"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

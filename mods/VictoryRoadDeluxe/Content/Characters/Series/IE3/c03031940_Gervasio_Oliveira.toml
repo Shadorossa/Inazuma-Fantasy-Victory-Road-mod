@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "gervasio_oliveira"  # Gervasio Oliveira
+
+[edit.moves]
+whd00250 = 1  # Clone Defence
+whd00290 = 1  # Photon Crash
+whd00660 = 38  # Rolling Slide
+whd00190 = 53  # Divine Stamp
+
+[[edit.cards]]
+id = "c03031940"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 243, control = 203, technique = 221, pressure = 230, physical = 180, intelligence = 300, agility = 196, freedom = 24 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031940"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031940_rio_sun"
+blocks = ["ie3_techniquepower_team_block_2_fire", "ie3_card_c03031940"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031940"
+passive = "c03031940_rio_sun"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031940"
+passive = "signature_c03031940"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031940"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rio Sun[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for every Fire teammate"
+description.es = "[CPASSIVE01]Sol de Río[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para cada compañero de fuego"
+description.fr = "[CPASSIVE01]Soleil de Rio[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C]\\npour chaque coéquipier Feu"
+description.de = "[CPASSIVE01]Sonne von Rio[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für jeden Feuer-Mitspieler"
+description.it = "[CPASSIVE01]Sole di Rio[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per ogni compagno Fuoco"
+description.pt = "[CPASSIVE01]Sol do Rio[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para cada colega de Fogo"
+description.ja = "[CPASSIVE01]リオの太陽[C]\\n火属性の味方全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]里约之阳[C]\\n所有火属性的队友的[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]里約之陽[C]\\n所有火屬性的隊友的[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031940"
+hair = "#7D3838"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

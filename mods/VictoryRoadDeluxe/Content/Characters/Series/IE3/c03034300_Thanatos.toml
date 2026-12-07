@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "thanatos"  # Thanatos
+
+[edit.moves]
+whs01350 = 1  # Dark Matter
+whd00560 = 37  # Barbarian Shield
+who00400 = 43  # Dark Whirlwind
+whs00860 = 60  # Dark Phoenix
+
+[[edit.cards]]
+id = "c03034300"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 308, control = 207, technique = 255, pressure = 176, physical = 208, intelligence = 154, agility = 143, freedom = 125 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034300"
+tags = ["mystic", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03034300_ash_phoenix"
+blocks = ["ie3_family_phoenix", "ie3_techniquepower_self_10", "ie3_card_c03034300"]
+icon = "VictoryRoadDeluxe.passive_shoot_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034300"
+passive = "c03034300_ash_phoenix"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034300"
+passive = "signature_c03034300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ash Phoenix[C]\\n[CPASSIVE01]The Phoenix[C] technique power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Fénix de ceniza[C]\\nPoder de supertécnica [CPASSIVE01]fénix[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Phénix de cendre[C]\\nPuissance des techniques spéciales [CPASSIVE01]Phénix[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Aschephönix[C]\\nStärke der [CPASSIVE01]Phönix[C]-Supertechniken [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Fenice di cenere[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Volo della Fenice[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Fênix de cinzas[C]\\nPoder das técnicas especiais [CPASSIVE01]A Fênix[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]灰の不死鳥[C]\\n[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]灰烬凤凰[C]\\n[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]灰燼鳳凰[C]\\n[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034300"
+hair = "#5F2B85"
+face = "#DAC6A8"
+iris = "#000000"
+skin = "#DAC6A8"

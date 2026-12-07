@@ -1,0 +1,47 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02024320"
+birthday = { month = 2, day = 1 }
+
+[[edit.cards]]
+id = "market_ie2_c02024320_card"
+growth = "normal"
+stats = { kick = 344, control = 277, technique = 281, pressure = 178, physical = 186, intelligence = 228, agility = 178, freedom = 188 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024320"
+hair = "#6C9398"
+face = "#EFC096"
+iris = "#9E5230"
+skin = "#EFC096"
+
+# own passive Swift Current (owner 2026-12-03): with a wind teammate: his move speed +6 %
+[edit.passive]
+id = "swift_current"
+name.en = "Swift Current"
+name.es = "Corriente veloz"
+name.fr = "Courant rapide"
+name.de = "Schnelle Strömung"
+name.it = "Corrente rapida"
+name.pt = "Corrente veloz"
+name.ja = "疾風の流れ"
+name.zh_hans = "迅疾之流"
+name.zh_hant = "迅疾之流"
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+when = "with:wind"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024320"
+tags = ["speedster"]

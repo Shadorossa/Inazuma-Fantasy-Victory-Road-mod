@@ -1,0 +1,42 @@
+type = "VRFW.Hissatsu"
+if_mod = "VictoryRoadDeluxe"
+schema = 3
+# Abel Eden's mode change into his form «Divinity Unleashed» (Content/Characters/Series/IECommunity/c90800170_Abel_Eden__divinity_unleashed),
+# built like the game's own mode changes and like VictoryRoadDeluxe's Dvalin: its card pair is Content/Techniques/Hypertechniques/Spirit/chara_change.toml,
+# its shop row Content/Items/Shops/mode_changes.toml (owner 2026-12-04).
+
+[[VRFW.HissatsuAuraCommand]]
+id = "mode_change_inazumafantasy_c90800160"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+from = "mode_change_c02023520"
+manual = true
+cells = { name_text = 0x8AB64989, desc_text = 0xDF209BDB, linked_skill = 0x5D80B404, order = 7014 }  # crc32 of the id + "_name" / "_desc", and of the id
+charas = [[0x8249AF52]]  # c90800160, Abel Eden: the owner the game shows and the only player who may equip it
+
+[[VRFW.HissatsuText]]
+id = 0x8AB64989  # crc32("mode_change_inazumafantasy_c90800160_name")
+kind = "noun"
+add = true
+ja = "神性解放"
+en = "Divinity Unleashed"
+es = "Divinidad desatada"
+fr = "Divinité libérée"
+de = "Entfesselte Göttlichkeit"
+it = "Divinità scatenata"
+pt = "Divindade Libertada"
+zh_hans = "神性解放"
+zh_hant = "神性解放"
+
+[[VRFW.HissatsuText]]
+id = 0xDF209BDB  # crc32("mode_change_inazumafantasy_c90800160_desc")
+kind = "text"
+add = true
+ja = "アベル・エデンが神性を解き放ち\n真の天使の姿となる。"
+en = "Abel Eden unleashes his divinity\nand takes his true angelic form."
+es = "Abel Eden desata su divinidad\ny adopta su verdadera forma angelical."
+fr = "Abel Eden libère sa divinité\net prend sa véritable forme angélique."
+de = "Abel Eden entfesselt seine Göttlichkeit\nund nimmt seine wahre Engelsgestalt an."
+it = "Abel Eden scatena la sua divinità\ne assume la sua vera forma angelica."
+pt = "Abel Eden libera a sua divindade\ne assume a sua verdadeira forma angelical."
+zh_hans = "亚伯·伊甸解放神性，\n化为真正的天使之姿。"
+zh_hant = "亞伯·伊甸解放神性，\n化為真正的天使之姿。"

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pablo_castillo"  # Pablo Castillo
+
+[edit.moves]
+whs00100 = 1  # Hawk Shot
+whs00720 = 13  # Eagle Buster
+whd00690 = 15  # Zigzag Flame
+whs00260 = 58  # Triangle Z
+
+[[edit.cards]]
+id = "c03031290"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 308, control = 204, technique = 186, pressure = 213, physical = 194, intelligence = 207, agility = 219, freedom = 27 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031290"
+tags = ["brain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03031290_pampas_triangles"
+blocks = ["ie3_stat_team_control_2", "ie3_card_c03031290"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031290"
+passive = "c03031290_pampas_triangles"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031290"
+passive = "signature_c03031290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pampas Triangles[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Triángulos de la pampa[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Triangles de la pampa[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Dreiecke der Pampa[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Triangoli della pampa[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Triângulos do pampa[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]パンパのトライアングル[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]潘帕斯三角[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]潘帕斯三角[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031290"
+hair = "#7EA89C"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

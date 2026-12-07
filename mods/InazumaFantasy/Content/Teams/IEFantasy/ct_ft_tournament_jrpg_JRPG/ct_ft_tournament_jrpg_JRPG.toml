@@ -1,0 +1,18 @@
+type = "VRFW.Team"
+schema = 3
+# JRPG, by Zlimy: the winner (rank 1) of the community's Discord team vote, listed first in the «Team Tournament»
+# free-match section (Content/Teams/free_match_sections.toml). Team level 2.
+#
+# DATA SLOT: the team itself comes from the file the game's «Export» row wrote for it (BasicQOL's team dock, a .vrtm
+# file): save that file, unchanged, as Content/Teams/IEFantasy/ct_ft_tournament_jrpg_JRPG/ct_ft_tournament_jrpg_JRPG.vrtm. It gives the formation (4-3-3 F-Omni), the kit,
+# the crest, the coach, the special tactics (Lanzas laterales, Monte Fuji, Maelstrom Omega 2.0) and the members with
+# their slots, shirt numbers and captain; nothing of it is written by hand here. Until the file is there the build
+# leaves this team, its section row and the «Team Tournament» tab out (an INFO line in loader.log, no WARN).
+
+[[add]]
+order = 9  # creation order of this mod's new teams (Battle Bay grid, member rows): the order the files had before the series folders
+name = "JRPG"
+level = 2
+roster = "exact"
+flags = { author = "Zlimy" }
+export = "Content/Teams/IEFantasy/ct_ft_tournament_jrpg_JRPG/ct_ft_tournament_jrpg_JRPG.vrtm"

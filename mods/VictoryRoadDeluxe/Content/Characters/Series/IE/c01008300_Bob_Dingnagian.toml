@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bob_dingnagian"  # Bob Dingnagian
+
+[edit.moves]
+whd00100 = 5  # Sumo Stomp
+who00110 = 20  # Super Armadillo
+whd00040 = 30  # Earthquake
+who00320 = 40  # Bubble Gum
+
+[[edit.cards]]
+id = "c01008300"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 149, control = 255, technique = 257, pressure = 204, physical = 184, intelligence = 235, agility = 181, freedom = 84 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008300"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01008300_precise_deception"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_team_dribble_2_trickster", "ie1_card_c01008300"]
+icon = "VictoryRoadDeluxe.passive_dribble_team_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008300"
+passive = "c01008300_precise_deception"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie1_techniquepower_team_dribble_2_trickster"
+value = 2
+kinds = ["dribble"]
+target = "team"
+trait = "ie1_trait_trickster"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008300"
+passive = "signature_c01008300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Precise Deception[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+2%[C] for every «Trickster» teammate for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Engaño preciso[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+2 %[C] para cada compañero «Ilusionista» durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Tromperie précise[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+2 %[C] pour chaque coéquipier «Illusionniste» pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Präzise Täuschung[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+2 %[C] für jeden «Trickser»-Mitspieler für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Inganno preciso[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+2%[C] per ogni compagno «Illusionista» per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Engano preciso[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+2%[C] para cada colega «Ilusionista» durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]正確な欺き[C]\\n味方のデュエル勝利時：\\n「トリックスター」の味方全員の[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+2％[C]（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]精准欺骗[C]\\n队友赢得对决时：所有「幻术师」的队友的[CPASSIVE01]盘带[C]威力[CPASSIVE01]+2%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]精準欺騙[C]\\n隊友贏得對決時：所有「幻術師」的隊友的[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+2%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008300"
+hair = "#938C70"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mildford_scott"  # Mildford Scott
+
+[edit.moves]
+whd00140 = 19  # Defence Scan
+who00240 = 28  # Magic
+whd00080 = 39  # Fake Ball
+whs01200 = 70  # Pegasus Shot
+
+[[edit.cards]]
+id = "c01002280"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 177, control = 248, technique = 244, pressure = 194, physical = 184, intelligence = 220, agility = 193, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002280"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002280_storm_scanner"
+blocks = ["ie1_count_who00130_whd00140_team_max3", "ie1_stat_opponents_technique_minus2", "ie1_card_c01002280"]
+icon = "VictoryRoadDeluxe.passive_technique_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002280"
+passive = "c01002280_storm_scanner"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_opponents_technique_minus2"
+value = -2
+mode = "percent"
+stats = ["technique"]
+target = "opponents"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002280"
+passive = "signature_c01002280"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002280"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Storm Scanner[C]\\nPer teammate carrying [CR]Attack Scan[C] and [CR]Defence Scan[C] on the pitch:\\ntechnique [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Escáner de tormenta[C]\\nPor cada compañero con [CR]Escáner ataque[C] y [CR]Escáner defensa[C] en el campo:\\ntécnica [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Scanner de tempête[C]\\nPar coéquipier avec [CR]Scanner attaque[C] et [CR]Scanner défense[C] sur le terrain :\\ntechnique [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Sturmscanner[C]\\nPro Mitspieler mit [CR]Superscan[C] und [CR]Superscan[C] auf dem Platz:\\nTechnik [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Scanner della tempesta[C]\\nPer ogni compagno con [CR]Scan Offensivo[C] e [CR]Scan Difensivo[C] in campo:\\ntecnica [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Scanner da tempestade[C]\\nPor cada colega com [CR]Escâner Ofensivo[C] e [CR]Escâner Defensivo[C] em campo:\\ntécnica [CPASSIVE01]-2%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]嵐のスキャナー[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n相手チーム全員のテクニック[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]风暴扫描[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n对方全队技术[CPASSIVE01]-2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]風暴掃描[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n對方全隊技術[CPASSIVE01]-2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002280"
+hair = "#78390E"
+face = "#EFAF6E"
+iris = "#000000"
+skin = "#EFAF6E"

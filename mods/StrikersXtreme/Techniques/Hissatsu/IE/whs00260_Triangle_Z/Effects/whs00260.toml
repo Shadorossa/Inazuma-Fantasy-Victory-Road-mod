@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Triangle Z (fire): the fire burst round the ball and its trail laid straight behind it; the burst is centred on the
+# cut-in ball, so it is raised by the ball's radius onto the match ball.
+schema = 1
+
+[[add]]
+id = "triangle_z"
+base = "ega0075c"
+object = "ev6026tz00"
+
+[[VRFW.EffectShotAura]]
+id = "triangle_z"
+when = { techniques = ["whs00260"] }
+aura = "triangle_z"
+ball_offset = [0.0, -0.14, 0.0]

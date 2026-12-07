@@ -16,8 +16,8 @@ doc_es = "Una acción del partido que depende de una estadística: su recuadro e
 doc = "one box under a stat: «this match action depends on stat X, one point adds this much»"
 stat = { type = "string", required = true, doc = "the stat: a word of VRFW.character.stats.INDEX (kick ... agility, speed, luck); another word leaves the declaration out" }
 name = { type = "string", required = true, doc = "the menu_text row id of the action's short name (the box title: «Regate»)" }
-rule = { type = "string", default = "vrfw_stat_use_rule", doc = "the menu_text row id of the box's rule line; <VALUE> is the figure of one point (default «×<VALUE>»)" }
-amount = { type = "string", default = "vrfw_stat_use_amount", doc = "the menu_text row id of the box's amount; <VALUE> is the figure times the stat's total (default «+<VALUE>»)" }
+rule = { type = "string", default = "vrfw_stat_use_rule", doc = "the menu_text row id of the box's rule line; {1} is the figure of one point (default «×{1}»)" }
+amount = { type = "string", default = "vrfw_stat_use_amount", doc = "the menu_text row id of the box's amount; {1} is the figure times the stat's total (default «+{1}»)" }
 colour = { type = "string", required = true, doc = "the action's colour #RRGGBB: the box's amount is written in it (the move category's: shot red, dribble green, block blue, keeper orange)" }
 per_point = { type = "number", doc = "what one point of the stat adds to the action (the game's own formula); give exactly one of per_point, per_point_config and per_point_param" }
 per_point_config = { type = "string", doc = "instead of per_point: the `section.key` of the declaring mod's [config] that holds the figure (one value, one source)" }

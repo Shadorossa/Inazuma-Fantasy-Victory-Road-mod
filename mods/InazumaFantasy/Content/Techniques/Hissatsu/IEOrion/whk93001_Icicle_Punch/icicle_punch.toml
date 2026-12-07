@@ -1,0 +1,37 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Icicle Punch: a wind punch built on its base move (whk01550) with its own event ev63_93001 (Content/Techniques/Hissatsu/IEOrion/whk93001_Icicle_Punch/Event/ev63_93001, effect object
+# Content/Techniques/Hissatsu/IEOrion/whk93001_Icicle_Punch/Models/ev63930010) and its banners in Telops/ (English: its own picture).
+# Built assets: `_frozen_assets.tsv` beside the files (family `release_assets`).
+
+[[add]]
+id = "icicle_punch"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+key = "whk93001"
+base = "whk01550"
+event = "ev63_93001_1"
+fail_event = "ev63_93001_2"
+element = "wind"
+color = 1
+name.es = "Despeje helado"
+name.en = "Icicle Punch"
+name.fr = "Dégagement glacé"
+name.de = "Eisige Abwehr"
+name.it = "Respinta gelata"
+name.pt = "Afastamento gelado"
+name.ja = "アイシクルパンチ"
+name.zh_hans = "冰霜解围"
+name.zh_hant = "冰霜解圍"
+description.es = "Golpea el balón con un puño de hielo\ny lo despeja lejos de la portería."
+description.en = "Punches the ball with a fist of ice\nand clears it far from goal."
+description.fr = "Frappe le ballon d'un poing de glace\net le dégage loin du but."
+description.de = "Schlägt den Ball mit einer Eisfaust\nweit vom Tor weg."
+description.it = "Colpisce la palla con un pugno di ghiaccio\ne la respinge lontano dalla porta."
+description.pt = "Soca a bola com um punho de gelo\ne a afasta para longe do gol."
+description.ja = "氷の拳でボールを殴り\nゴールから遠くへ弾く！"
+description.zh_hans = "用寒冰之拳击球，\n将其远远解围。"
+description.zh_hant = "用寒冰之拳擊球，\n將其遠遠解圍。"
+
+[[VRFW.HissatsuEventEnv]]
+event = "ev63_93001_2"
+from = "ev63_01550_2"

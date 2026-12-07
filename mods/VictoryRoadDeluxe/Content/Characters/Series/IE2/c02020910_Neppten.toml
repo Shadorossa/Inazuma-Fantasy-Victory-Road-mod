@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "neppten"  # Neppten
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 248, technique = 246, pressure = 215, physical = 181, intelligence = 228, agility = 180, freedom = 111 }
+
+[edit.moves]
+whs00700 = 1  # Ganymede Ray
+whs00770 = 1  # Twin Boost F
+who00460 = 1  # Flame Veil
+whs00790 = 50  # Atomic Flare
+
+[[edit.cards]]
+id = "c02020910"  # a game card Victory Road Deluxe does not change: its INAROGUE tier
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02020910"
+tags = ["captain", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02020910_incandescent_neptune"
+blocks = ["ie2_move_whs00790", "ie2_techniquepower_team_8_cosmic", "ie2_card_c02020910"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02020910"
+passive = "c02020910_incandescent_neptune"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie2_techniquepower_team_8_cosmic"
+value = 8
+target = "team"
+trait = "ie2_trait_cosmic"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02020910"
+passive = "signature_c02020910"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02020910"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Incandescent Neptune[C]\\nPower of [CR]Atomic Flare[C] [CPASSIVE01]+8%[C]\\nfor every «Cosmic» teammate"
+description.es = "[CPASSIVE01]Neptuno incandescente[C]\\nPoder de [CR]Llamarada atómica[C] [CPASSIVE01]+8 %[C]\\npara cada compañero «Cósmico»"
+description.fr = "[CPASSIVE01]Neptune incandescent[C]\\nPuissance de [CR]Éruption solaire[C] [CPASSIVE01]+8 %[C]\\npour chaque coéquipier «Cosmique»"
+description.de = "[CPASSIVE01]Glühender Neptun[C]\\nStärke von [CR]Sonnenwind[C] [CPASSIVE01]+8 %[C]\\nfür jeden «Kosmisch»-Mitspieler"
+description.it = "[CPASSIVE01]Nettuno incandescente[C]\\nPotenza di [CR]Palla di Fuoco[C] [CPASSIVE01]+8%[C]\\nper ogni compagno «Cosmico»"
+description.pt = "[CPASSIVE01]Neptuno incandescente[C]\\nPoder de [CR]Brilho Atômico[C] [CPASSIVE01]+8%[C]\\npara cada colega «Cósmico»"
+description.ja = "[CPASSIVE01]灼熱のネプチューン[C]\\n「宇宙」の味方全員の[CR]アトミックフレア[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]炽热海王星[C]\\n所有「宇宙」的队友的[CR]原子风暴[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]熾熱海王星[C]\\n所有「宇宙」的隊友的[CR]原子風暴[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020910"
+hair = "#766619"
+face = "#FDC7A1"
+iris = "#20486C"
+skin = "#FCC7A1"

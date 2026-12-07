@@ -1,0 +1,103 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Hammer of Fury in the forest God Hand blue: Hammer of Fury's numbers, name and text, forest element, and Hammer of
+# Fury's cut-ins with a blue effect object (a copy of ev63005100) and a blue majin (a copy of the yellow Majin The Hand
+# model ev63_00220). `[add.recolor]` derives the event copies, the object copies and the repointed loads at build.
+# Hues and saturation / value as god_hand_ev_forest (VictoryRoadDeluxe Effects/hissatsu_evolved_moves.toml).
+
+[[add]]
+id = "fist_of_fury_blue"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "whk00510"
+manual = true
+element = "forest"
+name_text = "base"
+description_text = "base"
+
+[add.recolor]
+telop = "fist_of_fury_blue"  # its own banner in its element, forest (Telops/fist_of_fury_blue.toml)
+
+# ---- the effect object ev63005100
+[[add.recolor.rule]]
+object = "ev63005100"
+hue = 191.6
+mode = "set"
+textures = ["Jump_01", "Jump_02", "Jump_03", "w103510_ef_01", "w103510_ef_05", "w103510_ef_21", "w103510_ef_22"]
+[add.recolor.rule.per_texture.Jump_01]
+hue = 191.6
+mode = "set"
+saturation = 0.973
+value = 0.965
+[add.recolor.rule.per_texture.Jump_02]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[add.recolor.rule.per_texture.Jump_03]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[add.recolor.rule.per_texture.w103510_ef_01]
+hue = 192.5
+mode = "set"
+saturation = 0.808
+value = 0.984
+[add.recolor.rule.per_texture.w103510_ef_05]
+hue = 205.2
+mode = "set"
+saturation = 1.0
+value = 1.0
+[add.recolor.rule.per_texture.w103510_ef_21]
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+[add.recolor.rule.per_texture.w103510_ef_22]
+hue = 191.6
+mode = "set"
+saturation = 0.973
+value = 0.965
+
+[[add.recolor.rule]]
+object = "ev63005100"
+textures = ["w103510_ef_47"]
+hue = 211.1
+mode = "set"
+saturation = 1.0
+value = 0.718
+mask_hue = [0, 45]
+
+[[add.recolor.rule]]
+object = "ev63005100"
+textures = ["w103510_ef_47"]
+hue = 178.3
+mode = "set"
+saturation = 0.978
+value = 0.995
+mask_hue = [45, 90]
+
+[[add.recolor.rule]]
+object = "ev63005100"
+textures = "none"
+hue = 213.4
+mode = "set"
+vertex_colors = ["_700_hand_light_1_1"]
+
+[[add.recolor.rule]]
+object = "ev63005100"
+textures = "none"
+hue = 184.7
+mode = "set"
+vertex_colors = ["_710_hand_light_1_2"]
+
+# ---- the majin ev63_00220: its colour map, metal map and yellow diffuse tint (0.93, 0.91, 0.67) take the blue of
+# god_hand_ev_forest's hand_06, else the tint turns the blue texture teal.
+[[add.recolor.rule]]
+object = "ev63_00220"
+hue = 187.4
+mode = "set"
+saturation = 1.0
+value = 1.0
+textures = ["ev63_00220_10", "ev63_00220_10spm"]
+materials = ["ev63_00220_10M"]

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "archy_seago"  # Archy Seago
+
+[edit.moves]
+whs00200 = 13  # Freeze Shot
+whs00400 = 28  # Emperor Penguin No. 2
+whd00240 = 42  # Land of Ice
+whs01050 = 75  # Emperor Penguin No. 3
+
+[[edit.cards]]
+id = "c02027520"  # FW/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 262, control = 273, technique = 274, pressure = 177, physical = 178, intelligence = 223, agility = 177, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027520"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027520_swirl_flash"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_acrobat", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_4", "ie2_card_c02027520"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027520"
+passive = "c02027520_swirl_flash"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027520"
+passive = "signature_c02027520"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027520"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swirl Flash[C]\\nWhen a «Acrobat» teammate scores: kick [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Fogonazo de remolino[C]\\nCuando un compañero «Acróbata» marca: tiro [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Éclair du remous[C]\\nQuand un coéquipier «Acrobate» marque : tir [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Strudelblitz[C]\\nWenn ein «Akrobat»-Mitspieler ein Tor schießt:\\nSchuss [CPASSIVE01]+4 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Lampo del mulinello[C]\\nQuando un compagno «Acrobata» segna: tiro [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Clarão de redemoinho[C]\\nQuando um colega «Acrobata» marca: chute [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]渦の閃光[C]\\n「アクロバット」の味方のゴール時：キック[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]漩涡闪光[C]\\n「杂技型」的队友进球时：脚力[CPASSIVE01]+4%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]漩渦閃光[C]\\n「雜技型」的隊友進球時：腳力[CPASSIVE01]+4%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027520"
+hair = "#39717B"
+face = "#ECB990"
+iris = "#5E9EAA"
+skin = "#ECB990"

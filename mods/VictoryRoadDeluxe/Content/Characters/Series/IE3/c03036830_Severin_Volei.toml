@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "severin_volei"  # Severin Volei
+
+[edit.moves]
+whs01650 = 4  # Sidewinder
+who00870 = 17  # Acrobatic Keep
+whs00960 = 39  # Tiger Drive
+whs01090 = 43  # Samba Strike
+
+[[edit.cards]]
+id = "c03036830"  # FW/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 262, control = 242, technique = 216, pressure = 192, physical = 185, intelligence = 193, agility = 194, freedom = 202 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036830"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036830_lively_pace_of_the_rock"
+blocks = ["ie3_recasttime_team_minus3", "ie3_card_c03036830"]
+icon = "VictoryRoadDeluxe.passive_recast_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036830"
+passive = "c03036830_lively_pace_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036830"
+passive = "signature_c03036830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Lively Pace of the Rock[C]\\nRecast time [CPASSIVE01]-3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ritmo vivo de la roca[C]\\nTiempo de recarga [CPASSIVE01]-3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Rythme vif du rocher[C]\\nTemps de recharge [CPASSIVE01]-3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Lebhaftes Tempo des Felsens[C]\\nAbklingzeit [CPASSIVE01]-3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ritmo vivace della roccia[C]\\nTempo di ricarica [CPASSIVE01]-3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ritmo vivo da rocha[C]\\nTempo de recarga [CPASSIVE01]-3%[C] para todo o time"
+description.ja = "[CPASSIVE01]岩の軽快なリズム[C]\\nチーム全員のリキャスト時間[CPASSIVE01]-3％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之轻快节奏[C]\\n全队冷却时间[CPASSIVE01]-3%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之輕快節奏[C]\\n全隊冷卻時間[CPASSIVE01]-3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036830"
+hair = "#3B4956"
+face = "#C9966B"
+iris = "#6B6732"
+skin = "#C9966B"

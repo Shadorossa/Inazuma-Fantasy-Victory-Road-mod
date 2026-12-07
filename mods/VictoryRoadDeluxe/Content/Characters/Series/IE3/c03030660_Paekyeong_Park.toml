@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "paekyeong_park"  # Paekyeong Park
+VRFW.MoveGrades = [
+  { Move = 0x79E3E635, Grade = 1 },                         # Racing Flame
+]
+
+[edit.moves]
+whd00610 = 1  # Racing Flame
+who00460 = 1  # Flame Veil
+who00070 = 20  # Scorching Tackle
+whd00480 = 30  # Ignited Steal
+
+[[edit.cards]]
+id = "c03030660"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 230, technique = 227, pressure = 261, physical = 208, intelligence = 282, agility = 239, freedom = 9 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030660"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030660_black_belt"
+blocks = ["ie3_count_fire_dragon_team_max3", "ie3_stat_self_technique_5", "ie3_card_c03030660"]
+icon = "VictoryRoadDeluxe.passive_technique_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030660"
+passive = "c03030660_black_belt"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_fire_dragon_team_max3"
+trait = "ie3_trait_fire_dragon"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030660"
+passive = "signature_c03030660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Black Belt[C]\\nPer teammate from [CPASSIVE01]Fire Dragon[C] on the pitch:\\ntechnique [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Cinturón negro[C]\\nPor cada aliado de [CPASSIVE01]Dragones de Fuego[C] en el campo:\\ntécnica [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Ceinture noire[C]\\nPar allié de [CPASSIVE01]Dragons de feu[C] sur le terrain :\\ntechnique [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schwarzer Gürtel[C]\\nPro Mitspieler von [CPASSIVE01]Fire Dragon[C] auf dem Platz:\\nTechnik [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Cintura nera[C]\\nPer ogni alleato di [CPASSIVE01]Fire Dragon[C] in campo:\\ntecnica [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Faixa preta[C]\\nPor cada aliado de [CPASSIVE01]Dragões do Fogo[C] em campo:\\ntécnica [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]黒帯[C]\\nピッチ上の[CPASSIVE01]ファイアードラゴン[C]の味方1人につき：\\nテクニック[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]黑带[C]\\n场上每有1名[CPASSIVE01]火焰神龙[C]的队友：技术[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]黑帶[C]\\n場上每有1名[CPASSIVE01]火焰神龍[C]的隊友：技術[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030660"
+hair = "#7C6C58"
+face = "#B47641"
+iris = ""
+skin = "#B47641"

@@ -7,7 +7,7 @@
 # class (the retail menu used the game's first row's team): the real level (a mod gives the number 3 digits). With no mod rule the menu
 # is the retail one (4 classes, marks, locks).
 # The list half is the menu part's host handler
-# mods/VRFW/Interface/MenuEngine/soccer_vs_cpu_list_menu/110_free_match_difficulty.lua (VRFW.free_match).
+# mods/VRFW/Features/MenuEngine/soccer_vs_cpu_list_menu/110_free_match_difficulty.lua (VRFW.free_match).
 # Built by `vrfw build --mod VRFW` into the save part's Lua root (vrfw pack). Nothing else
 # patches this script.
 name = "vrfw_free_match"
@@ -84,7 +84,7 @@ stem = "soccer_vs_cpu_class_select_menu"
   type = "replace"
   point = "soccer_vs_cpu_class_select_menu.OnOpenLayer.VrfwFreeMatch"
   text = '''
-    funcLuaMenuCommand(3252599449, a1, #VRFW.free_match_classes.list(n2))                   -- VRFW one item per offered class
+    funcLuaMenuCommand(VRFW.commands.FOCUS_COUNT, a1, #VRFW.free_match_classes.list(n2))               -- VRFW one item per offered class
 '''
   crc = "none"
 

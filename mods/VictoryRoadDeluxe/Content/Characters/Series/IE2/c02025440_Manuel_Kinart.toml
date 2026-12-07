@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "manuel_kinart"  # Manuel Kinart
+
+[edit.moves]
+who00220 = 20  # Dash Storm
+who00160 = 24  # Afterimage
+whd00090 = 27  # Shadow Stitch
+who00010 = 35  # Clone Faker
+
+[[edit.cards]]
+id = "c02025440"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 176, control = 235, technique = 223, pressure = 213, physical = 198, intelligence = 223, agility = 200, freedom = 58 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025440"
+tags = ["brain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Manuel Kinart: West-Wind Baton
+[[edit.embed.add]]
+id = "c02025440_west_wind_baton"
+blocks = ["ie2_holder_speedster_team", "ie2_recasttime_self_minus10", "ie2_card_c02025440"]
+icon = "VictoryRoadDeluxe.passive_recast_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025440"
+passive = "c02025440_west_wind_baton"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025440"
+passive = "signature_c02025440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]West-Wind Baton[C]\\nWhile a «Speedster» teammate has the ball:\\nrecast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Batuta de poniente[C]\\nCuando un compañero «Velocista» tiene el balón:\\ntiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Baguette du couchant[C]\\nQuand un coéquipier «Sprinteur» a le ballon :\\ntemps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Taktstock des Westwinds[C]\\nWenn ein «Sprinter»-Mitspieler den Ball hat:\\nAbklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Bacchetta di ponente[C]\\nQuando un compagno «Velocista» ha palla:\\ntempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Batuta do poente[C]\\nQuando um colega «Velocista» tem a bola:\\ntempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]西風のタクト[C]\\n「スピードスター」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]西风指挥棒[C]\\n「速度型」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]西風指揮棒[C]\\n「速度型」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025440"
+hair = "#516F7A"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

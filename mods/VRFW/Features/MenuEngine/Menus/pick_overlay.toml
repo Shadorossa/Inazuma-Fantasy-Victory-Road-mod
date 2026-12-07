@@ -1,0 +1,78 @@
+type = "VRFW.Menu"
+# The pick overlay of the general window (Features/MenuEngine/Patches/general_window/140_pick_overlay.lua, docs/framework/level-picker.md
+# section 7): the retail move plate the retail fill draws the technique card on, two cmn01_10 quads for the icons of the
+# items spent on and two text labels (the retail corner button's text in the window's text style) for each item's cost beside its icon.
+# Their atlases are the menu resources below; positions, sizes and draw priorities are options.toml [config.pick_overlay].
+# Every layer here joins the window's layer group with the default flags: the window opens and closes it, the overlay
+# script hides it at its setup and shows it for a pick message (a layer opened by hand stayed outside the window's close
+# and could hold it closing for ever, docs/framework/paint.md §5, 2026-12-04).
+schema = 2
+
+# The icon quads carry the retail item icon component (CMenuIconSwapComponent, an empty block, as on the retail item
+# plates such as soccer11_08_formation_chara_equip_item): the game's item icon command (CMND_SET_ITEM_ICON, nie.exe
+# 0x140D052B0 -> 0x140D056C0) paints through that component of the instance's object and answers false without drawing
+# when the object has none. The retail cmn01_10_new_icon has none: the level dialog's two cost icons stayed blank and
+# every request answered false (owner 2026-11-25 and 2026-12-05).
+[[VRFW.MenuObject]]
+name = "vrfw_pick_overlay"
+from = "cmn01_10_new_icon"
+set = [{ parameter = "m_drawPriority", match = { 1 = 999 }, values = { 1 = 886 } }]
+add_block = [{ block = "CMenuIconSwapComponent", after = "CMenuAnimation" }]
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_overlay", object = "vrfw_pick_overlay", count = 2, align = [1, 8], scale = 0.2, after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card", groups = [{ group = "general_window", after = "team00_01_p5_avatar_unlock_basara_ring_for_chara_card" }] }
+
+# The texts beside the quads: instance i the cost of item i + 1. The label is the retail corner button's text
+# (vrfw_mp_label's object) in the window's own text style fs_win01 (win04_01_general_win's lines): dark ink on the
+# light window, and every UI theme recolours it as it recolours the window's lines. The button's white style read as
+# white on white in the light theme (owner 2026-12-05).
+[[VRFW.MenuObject]]
+name = "vrfw_pick_cost_label"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [{ parameter = "_text_cmd_back01", values = { 1 = { crc = "fs_win01" } } }]
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_overlay_text", object = "vrfw_pick_cost_label", count = 2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
+
+# The technique card: the retail move plate (the skill board's and the technique lists' row) without its attach and
+# touch blocks, filled by the retail fill (VRFW.ui_plates.move_plate.row).
+[[VRFW.MenuObject]]
+name = "vrfw_pick_card"
+from = "soccer11_09_formation_chara_skill"
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_pick_card", object = "vrfw_pick_card", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_pick_overlay", groups = [{ group = "general_window", after = "vrfw_pick_overlay" }] }
+
+# The card's badge strip (VRFW move badges, Features/MenuEngine/Menus/MoveBadges/move_badge_slots.toml): slots 2 and 3 left of its badge
+# quad, hung on the card's _pos_base01 and registered for the card by the graft vrfw_move_badges.
+[[VRFW.MenuObjectSet]]
+object = "vrfw_pick_card"
+add_block = [{ block = "CMenuAttachLocator" }]
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_pick_card" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_pick_card" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_badge_slot2_pick_card", object = "vrfw_badge_slot2_plate", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_pick_card", groups = [{ group = "general_window", after = "vrfw_pick_card" }] }
+
+[[VRFW.MenuPatch]]
+menu = "general_window"
+add_layer = { name = "vrfw_badge_slot3_pick_card", object = "vrfw_badge_slot3_plate", count = 1, align = [1, 8], scale = 0.2, after = "vrfw_badge_slot2_pick_card", groups = [{ group = "general_window", after = "vrfw_badge_slot2_pick_card" }] }
+
+# the move plate's sprites (soccer11_09, localised), its category icons (icon_common), the retail item icons
+# (icon_item01) and the plain blank quad the item icon command paints on (vrfw_plain)
+[[VRFW.MenuPatch]]
+menu = "general_window"
+resources = [
+    "#/menu/00_soccer/soccer11/soccer11_09/<LG>/soccer11_09.g4tx",
+    "#/menu/200_icon/15_icon_common/icon_common.g4tx",
+    "#/menu/200_icon/02_icon_item/icon_item01.g4tx",
+    "#/menu/220_img/vrfw_plain/vrfw_plain.g4tx",
+]

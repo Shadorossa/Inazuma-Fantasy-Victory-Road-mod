@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pezi_miste"  # Pezi Miste
+
+[edit.moves]
+who00050 = 22  # Dash Accelerator
+whd00110 = 31  # Horn Train
+whd00250 = 48  # Clone Defence
+whs00920 = 55  # Steeple Shot
+
+[[edit.cards]]
+id = "c03038250"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 188, control = 200, technique = 196, pressure = 207, physical = 221, intelligence = 250, agility = 197, freedom = 102 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038250"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038250_gallop_of_the_foliage"
+blocks = ["ie3_when_dash_by_team", "ie3_by_trickster", "ie3_stack_max4_0s_per_half", "ie3_stat_self_agility_4", "ie3_card_c03038250"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038250"
+passive = "c03038250_gallop_of_the_foliage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038250"
+passive = "signature_c03038250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gallop of the Foliage[C]\\nWhen a «Trickster» teammate sprints: agility [CPASSIVE01]+4%[C]\\n(stacks up to 4 times per half)"
+description.es = "[CPASSIVE01]Galope del follaje[C]\\nCuando un compañero «Ilusionista» esprinta:\\nagilidad [CPASSIVE01]+4 %[C] (acumulable hasta 4 veces por parte)"
+description.fr = "[CPASSIVE01]Galop du feuillage[C]\\nQuand un coéquipier «Illusionniste» sprinte :\\nagilité [CPASSIVE01]+4 %[C] (cumulable jusqu'à 4 fois par mi-temps)"
+description.de = "[CPASSIVE01]Galopp des Laubs[C]\\nWenn ein «Trickser»-Mitspieler sprintet:\\nAgilität [CPASSIVE01]+4 %[C] (bis zu 4× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Galoppo del fogliame[C]\\nQuando un compagno «Illusionista» scatta:\\nagilità [CPASSIVE01]+4%[C] (cumulabile fino a 4 volte per tempo)"
+description.pt = "[CPASSIVE01]Galope da folhagem[C]\\nQuando um colega «Ilusionista» faz um sprint:\\nagilidade [CPASSIVE01]+4%[C] (acumulável até 4 vezes por tempo)"
+description.ja = "[CPASSIVE01]木の葉の疾駆[C]\\n「トリックスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（ハーフごとに最大4回累積）"
+description.zh_hans = "[CPASSIVE01]树叶之飞奔[C]\\n「幻术师」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（每半场最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]樹葉之飛奔[C]\\n「幻術師」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038250"
+hair = ""
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

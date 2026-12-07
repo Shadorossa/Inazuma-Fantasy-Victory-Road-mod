@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ken_furan"  # Ken Furan
+
+[edit.moves]
+whd00040 = 13  # Earthquake
+whd00150 = 20  # Ghost Pull
+whd00200 = 30  # Mega Quake
+whd00400 = 38  # No Escape
+
+[[edit.cards]]
+id = "c01000440"  # DF/GK · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 163, technique = 144, pressure = 285, physical = 288, intelligence = 263, agility = 248, freedom = 42 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000440"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ken Furan: Stitched Monster
+[[edit.embed.add]]
+id = "c01000440_stitched_monster"
+blocks = ["ie1_count_occult_team_max3", "ie1_stat_self_physical_5", "ie1_card_c01000440"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000440"
+passive = "c01000440_stitched_monster"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000440"
+passive = "signature_c01000440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Stitched Monster[C]\\nPer teammate from [CPASSIVE01]Occult[C] on the pitch:\\nphysical [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Monstruo cosido[C]\\nPor cada aliado de [CPASSIVE01]Occult[C] en el campo: físico [CPASSIVE01]+5 %[C]\\n(máx. 3)"
+description.fr = "[CPASSIVE01]Monstre rapiécé[C]\\nPar allié d'[CPASSIVE01]Occulte[C] sur le terrain : physique [CPASSIVE01]+5 %[C]\\n(max 3)"
+description.de = "[CPASSIVE01]Zusammengenähtes Monster[C]\\nPro Mitspieler von [CPASSIVE01]Occult[C] auf dem Platz:\\nPhysis [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Mostro cucito[C]\\nPer ogni alleato di [CPASSIVE01]Occult[C] in campo: fisico [CPASSIVE01]+5%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Monstro costurado[C]\\nPor cada aliado de [CPASSIVE01]Escola Sobrenatural[C] em campo:\\nfísico [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]縫い合わせの怪物[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：フィジカル[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]缝合怪物[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]縫合怪物[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000440"
+hair = "#3A3635"
+face = "#BB7338"
+iris = "#000000"
+skin = "#BD7338"

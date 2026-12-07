@@ -1,0 +1,74 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail character head that no retail row or mod uses: a character on the head's own chara_model row.
+
+[[add]]
+id = "face_28"  # sheet number 28, head c11807071
+template = "stan_proud"
+row = "c11807071"
+voice = "none"
+
+[add.base_row]
+description_text = 0
+
+[add.new_model]
+from = "c11807070"  # row of a sibling of the head's family
+[add.new_model.cells]
+head_mesh_path = "_face/11_VICTORY/c11807071/c11807071.g4md"
+
+[[add.cards]]
+id = "unused_faces_face_28_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c11807071"  # face_28
+hair = "#B88D55"
+face = "#71C4FC"
+iris = ""
+skin = "#F8C89A"
+zones = { face = "c11807071_face.png", hair = "c11807071_hair.png" }
+
+# Jethro Mackin: own stats and own passive Opening Whistle (owner 2026-12-03): first third of each half: team tension gain +3 %
+[[edit]]
+id = "VictoryRoadDeluxe.face_28"
+
+[[edit.cards]]
+id = "unused_faces_face_28_card"
+growth = "normal"
+stats = { kick = 232, control = 252, technique = 252, pressure = 204, physical = 159, intelligence = 242, agility = 185, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 intelligence, +8 control, -8 physical, -8 kick)
+
+[edit.passive]
+id = "opening_whistle"
+name.en = "Opening Whistle"
+name.es = "Silbato inicial"
+name.fr = "Coup d'envoi"
+name.de = "Anpfiff"
+name.it = "Fischio d'inizio"
+name.pt = "Apito inicial"
+name.ja = "キックオフの合図"
+name.zh_hans = "开场哨音"
+name.zh_hant = "開場哨音"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "first_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.face_28"
+tags = ["brain", "captain"]

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bully_thrower"  # Bully Thrower
+
+[edit.moves]
+who00020 = 8  # Flurry Dash
+whs00070 = 12  # Grenade Shot
+whd00130 = 24  # Spinning Cut
+who00290 = 37  # Aurora Dribble
+
+[[edit.cards]]
+id = "c01007880"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 178, control = 298, technique = 290, pressure = 138, physical = 173, intelligence = 198, agility = 150, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007880"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bully Thrower: Deadly Mirage
+[[edit.embed.add]]
+id = "c01007880_deadly_mirage"
+blocks = ["ie1_score_trailing", "ie1_movespeed_self_6", "ie1_card_c01007880"]
+icon = "VictoryRoadDeluxe.passive_speed_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007880"
+passive = "c01007880_deadly_mirage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007880"
+passive = "signature_c01007880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Deadly Mirage[C]\\nWhen losing: move speed [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Espejismo letal[C]\\nSi va perdiendo: velocidad de movimiento [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Mirage mortel[C]\\nSi son équipe est menée :\\nvitesse de déplacement [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Tödliches Trugbild[C]\\nBei Rückstand: Laufgeschwindigkeit [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Miraggio letale[C]\\nSe è in svantaggio: velocità di movimento [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Miragem letal[C]\\nSe estiver perdendo: velocidade de movimento [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]致命的な蜃気楼[C]\\nビハインド中：移動速度[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]致命海市蜃楼[C]\\n落后时：移动速度[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]致命海市蜃樓[C]\\n落後時：移動速度[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007880"
+hair = "#B89B9D"
+face = "#E7B06F"
+iris = "#5C7966"
+skin = "#E7B06F"

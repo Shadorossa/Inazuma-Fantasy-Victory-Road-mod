@@ -16,7 +16,7 @@ do
     VRFW.item_transform.logger(...)
   end
 
-  -- The declaring mod's text for the refusal, {item} = the item's name.
+  -- The declaring mod's text for the refusal, {1} = the item's name.
   function VRFW.item_transform.text(textId, item)
     if type(textId) ~= "number" or textId == 0 then
       return nil
@@ -29,7 +29,7 @@ do
     if type(name) ~= "string" then
       name = ""
     end
-    return (string.gsub(s, "{item}", (string.gsub(name, "%%", "%%%%"))))
+    return VRFW.text_fold.fill_template(s, name)
   end
 
   function VRFW.item_transform.refused()

@@ -1,0 +1,42 @@
+type = "VRFW.ShotFx"
+# Heavenly Thunder: the in-flight aura made from the cut-in's shot cut (c0200, 330-363 looped, x0.35): the lightning
+# core on the ball (its orange, yellow and white glows and spikes turned to the camera, its lightning). The 6 m storm
+# shell round it stays out (it would hide the way). Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the
+# scratch replay pipeline from this recipe (no step outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "heavenly_thunder"
+title = "Heavenly Thunder"
+techniques = ["whs10130"]
+event = "ev60_10130"
+source = "ev60101300"
+object = "ev6113ht00"
+cut = "c0200"
+parts = ["_210_ball_light_orange", "_220_ball_light_yellow", "_220_ball_toge_yellow", "_225_ball_wave_yellow", "_250_ball_light_white", "_250_ball_toge_white", "_450_ball_thunder_1", "_450_main_thunder_in_thunder_1", "_450_main_thunder_in_thunder_6", "_800_fakePar_A_03"]
+kick_frame = 330
+hold_frame = 363
+flight = [330, 363]
+scale = 0.35
+from_start = true
+billboard = ["_210_ball_light_orange", "_220_ball_light_yellow", "_220_ball_toge_yellow", "_225_ball_wave_yellow", "_250_ball_light_white", "_250_ball_toge_white"]
+hold_single_tracks = true
+reveal = []
+tail_fade = 0.0
+whole_flows = true
+cycle = [
+  { part = "_210_ball_light_orange", first = 330, last = 363 },
+  { part = "_220_ball_light_yellow", first = 330, last = 363 },
+  { part = "_220_ball_toge_yellow", first = 330, last = 363 },
+  { part = "_225_ball_wave_yellow", first = 330, last = 363 },
+  { part = "_250_ball_light_white", first = 330, last = 363 },
+  { part = "_250_ball_toge_white", first = 330, last = 363 },
+  { part = "_450_ball_thunder_1", first = 330, last = 363 },
+  { part = "_450_main_thunder_in_thunder_1", first = 330, last = 363 },
+  { part = "_450_main_thunder_in_thunder_6", first = 330, last = 363 },
+  { part = "_800_fakePar_A_03", first = 330, last = 363 },
+  { part = "ball_light_orange_scl", first = 330, last = 363 },
+  { part = "ball_toge_Set", first = 330, last = 363 },
+  { part = "fakePar_A_pos_scl", first = 330, last = 363 },
+  { part = "main_thunder_back_light_scl", first = 330, last = 363 },
+]

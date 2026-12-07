@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "yasir_haddad"  # Yasir Haddad
+
+[edit.moves]
+who00340 = 1  # Armadillo Circus
+whs00550 = 10  # Gyro Head
+whs00530 = 25  # Kung Fu Fighting
+whs00590 = 52  # Dual Strike
+
+[[edit.cards]]
+id = "c03032270"  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 234, control = 250, technique = 266, pressure = 194, physical = 180, intelligence = 242, agility = 209, freedom = 47 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032270"
+tags = ["acrobat", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032270_spin_that_commands"
+blocks = ["ie3_stat_team_control_2", "ie3_card_c03032270"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032270"
+passive = "c03032270_spin_that_commands"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032270"
+passive = "signature_c03032270"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032270"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spin That Commands[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Giro que ordena[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pirouette qui ordonne[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Drehung, die ordnet[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Giro che mette ordine[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Giro que ordena[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]秩序を生む回転[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]整队之旋[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]整隊之旋[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032270"
+hair = "#5B6B3F"
+face = "#B57446"
+iris = "#000000"
+skin = "#B57446"

@@ -11,7 +11,7 @@ local CURVE_TYPE = "VRFW.Character.StatCurve"
 --- The engine order of the stats: the index of each stat name (the chara_param column of a stat is `stat_<name>`).
 M.INDEX = { kick = 0, control = 1, technique = 2, pressure = 3, physical = 4, intelligence = 5, agility = 6, speed = 7, luck = 8 }
 
---- The native tables the framework's chara_stats script publishes the own stats in (Characters/Stats/Features/chara_stats.toml):
+--- The native tables the framework's chara_stats script publishes the own stats in (Features/Stats/Code/chara_stats.toml):
 --- card (card: growth, multiplier, agility_rank), value (card, stat index: reference-level value), factor (level: one
 --- field per growth type), plain (level), curve (1: top, highest, run_speed_band, plain and the growth fields at the top).
 M.TABLES = {

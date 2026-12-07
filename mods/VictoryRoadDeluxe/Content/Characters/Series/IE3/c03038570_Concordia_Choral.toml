@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "concordia_choral"  # Concordia Choral
+
+[edit.moves]
+whs00190 = 12  # Spiral Shot
+whs01140 = 23  # Paladin Strike
+who00290 = 47  # Aurora Dribble
+whd00660 = 52  # Rolling Slide
+
+[[edit.cards]]
+id = "c03038570"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 190, control = 262, technique = 223, pressure = 170, physical = 188, intelligence = 174, agility = 192, freedom = 198 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038570"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038570_streak_of_the_mountain"
+blocks = ["ie3_when_dash_by_team", "ie3_by_speedster", "ie3_stack_max4_60s", "ie3_stat_self_agility_4", "ie3_card_c03038570"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038570"
+passive = "c03038570_streak_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038570"
+passive = "signature_c03038570"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038570"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Streak of the Mountain[C]\\nWhen a «Speedster» teammate sprints:\\nagility [CPASSIVE01]+4%[C] for 60 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Racha de la montaña[C]\\nCuando un compañero «Velocista» esprinta:\\nagilidad [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Série de la montagne[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\nagilité [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Serie des Berges[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nAgilität [CPASSIVE01]+4 %[C] für 60 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Serie della montagna[C]\\nQuando un compagno «Velocista» scatta:\\nagilità [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Sequência da montanha[C]\\nQuando um colega «Velocista» faz um sprint:\\nagilidade [CPASSIVE01]+4%[C] durante 60 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]山の快進撃[C]\\n「スピードスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]山之势头[C]\\n「速度型」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]山之勢頭[C]\\n「速度型」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038570"
+hair = "#C47F55"
+face = "#FFE1B2"
+iris = "#903E1E"
+skin = "#FFE1B2"

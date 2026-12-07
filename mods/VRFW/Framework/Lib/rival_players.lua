@@ -1,4 +1,4 @@
---- Advanced: Library: what the rival players rule (Teams/Docks/Scripts/rival_players.lua) set up for the current match, for the mods
+--- Advanced: Library: what the rival players rule (Features/Docks/Scripts/rival_players.lua) set up for the current match, for the mods
 --- that train those rivals. Each script runs in its own Lua state, so the rule answers through flags and a signal, and
 --- these functions read and write them from any script.
 

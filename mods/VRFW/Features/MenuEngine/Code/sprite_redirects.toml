@@ -1,0 +1,52 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Sprite redirects (scripts/sprite_redirects.lua; declarations: content/sprite_redirects/*.toml, the VRFW.Game.SpriteRedirect type, schema 1).
+
+[[VRFW.Hook]]
+name = "SpriteRedirects.SetLayerSprite"
+game = "Menu.SetLayerSprite"
+kind = "function"
+arguments = ["ptr", "u32", "u32", "u32", "u32", "u8"]
+returns = "u64"
+apply = "script"
+
+# args[1] = the layer instance (0x5354A0): name crc at +0x4C.
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.SpriteRedirect.Layer"
+key = ["[args[1] + 0x4C]:u32", "args[2]", "args[3]"]
+write = "args[2]"
+
+[[VRFW.Hook.answer]]
+phase = "pre"
+table = "VRFW.SpriteRedirect"
+key = ["args[2]", "args[3]"]
+write = "args[2]"
+
+# (0) -> n; (i) -> path of the i-th own atlas; (-2) -> every own atlas in one text, a line "<path>\t<id>,<id>" each:
+# menu scripts load them (Features/MenuEngine/Patches/all/009_image_spill.lua); (-4, count, menu) the framework now
+# holds `count` more of them (info line); (-3, count, menu) a menu loaded `count` copies it could not hold (warning).
+# (-5, layer, atlas, sprite) -> the own atlas path that sprite is redirected to, or false (a sprite call waits on it).
+[[VRFW.Command]]
+name = "CMND_VRFW_SPRITE_REDIRECT_ATLASES"
+handler = "SpriteRedirects.Atlases"
+
+# (texture crc, take) -> 0 not held / 1 held and ready / 2 held and still loading: the framework's own reference on an
+# own atlas's texture record (texture_pin), so the atlas stays resident after the first menu that loaded it closes and
+# no later menu loads a copy.
+[[VRFW.Command]]
+name = "CMND_VRFW_TEXTURE_PIN"
+builtin = "texture_pin"
+
+# (texture crc) -> true while the record exists and is not ready to draw: the paint wait's predicate for own atlases.
+[[VRFW.Command]]
+name = "CMND_VRFW_TEXTURE_PENDING"
+builtin = "texture_pending"
+
+# (own atlas paths, one per line) -> one digit per path, in order: the CMND_VRFW_TEXTURE_PIN answer of each without
+# taking a reference. A menu learns at its open which own atlases the framework already holds ready, in one command
+# instead of a pin and a held check per atlas (152 + 152 in one frame, owner log 2026-12-07).
+[[VRFW.Command]]
+name = "CMND_VRFW_TEXTURE_PIN_STATES"
+builtin = "texture_pin_states"

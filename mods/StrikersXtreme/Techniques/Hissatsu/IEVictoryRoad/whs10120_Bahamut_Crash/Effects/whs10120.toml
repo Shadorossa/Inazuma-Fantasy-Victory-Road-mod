@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Bahamut Crash (forest): the green orb on the ball and the dragon's breath behind it; the orb is centred on the cut-in
+# ball, so the aura is raised by the ball's radius onto the match ball.
+schema = 1
+
+[[add]]
+id = "bahamut_crash"
+base = "ega0075d"
+object = "ev6112bc00"
+
+[[VRFW.EffectShotAura]]
+id = "bahamut_crash"
+when = { techniques = ["whs10120"] }
+aura = "bahamut_crash"
+ball_offset = [0.0, -0.14, 0.0]

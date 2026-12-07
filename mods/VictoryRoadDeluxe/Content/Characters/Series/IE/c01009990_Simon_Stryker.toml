@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "simon_stryker"  # Simon Stryker
+
+[edit.moves]
+whk00090 = 12  # Pressure Punch
+whk00370 = 13  # Swan Dive
+whk00100 = 20  # Tornado Catch
+whk00230 = 66  # Infinite Wall
+
+[[edit.cards]]
+id = "c01009990"  # GK/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 151, control = 230, technique = 220, pressure = 166, physical = 239, intelligence = 193, agility = 224, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009990"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009990_watchful_rampart_of_the_forest"
+blocks = ["ie1_present_forest_gk_team", "ie1_tensiongain_self_6", "ie1_card_c01009990"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009990"
+passive = "c01009990_watchful_rampart_of_the_forest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009990"
+passive = "signature_c01009990"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009990"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Watchful Rampart of the Forest[C]\\nWith a Forest GK teammate on the pitch:\\ntension earned [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Muralla vigilante del bosque[C]\\nCon un compañero portero de bosque en el campo:\\ntensión ganada [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Muraille vigilante de la forêt[C]\\nAvec un coéquipier gardien Forêt sur le terrain :\\ntension gagnée [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Wachsame Mauer des Waldes[C]\\nMit einem Wald-Torhüter-Mitspieler auf dem Platz:\\nGewonnene Spannung [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Muraglia vigile del bosco[C]\\nCon un compagno portiere Foresta in campo:\\ntensione guadagnata [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Muralha vigilante da floresta[C]\\nCom um colega goleiro de Floresta em campo:\\ntensão ganha [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]森の警戒の城壁[C]\\n林属性のGKの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]森之警戒城墙[C]\\n场上有林属性的门将的队友时：获得的士气[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]森之警戒城牆[C]\\n場上有林屬性的門將的隊友時：獲得的士氣[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009990"
+hair = "#635631"
+face = "#E7B06F"
+iris = "#7C7B52"
+skin = "#E7B06F"

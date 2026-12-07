@@ -1,0 +1,153 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02023380"  # Shawn Froste
+birthday = { month = 12, day = 22 }
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 111 }
+celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
+celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c02023380_2"
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380_4"
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380_3"
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380"
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380_5"
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380@hero6"  # special card, list of card 0xBA4C2C21
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380@hero5"  # special card, list of card 0xBA4C2C21
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.cards]]
+id = "c02023380@fabled"  # special card, list of card 0xBA4C2C21
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023380"
+tags = ["brain", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02023380_voice_of_the_snow"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_alpine", "ie2_stack_max3_0s_per_half", "ie2_tension_3", "ie2_card_c02023380"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023380"
+passive = "c02023380_voice_of_the_snow"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie2_by_alpine"
+trait = "ie2_trait_alpine"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023380"
+passive = "signature_c02023380"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023380"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Voice of the Snow[C]\\nWhen a teammate from [CPASSIVE01]Alpine[C] scores:\\nteam tension [CPASSIVE01]+3[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Voz de la nieve[C]\\nCuando un aliado de [CPASSIVE01]Alpino[C] marca:\\ntensión del equipo [CPASSIVE01]+3[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Voix de la neige[C]\\nQuand un allié d'[CPASSIVE01]Alpin[C] marque :\\ntension de son équipe [CPASSIVE01]+3[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Stimme des Schnees[C]\\nWenn ein Mitspieler von [CPASSIVE01]Alpine[C] ein Tor schießt:\\nSpannung seines Teams [CPASSIVE01]+3[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Voce della neve[C]\\nQuando un alleato di [CPASSIVE01]Alpine[C] segna:\\ntensione della sua squadra [CPASSIVE01]+3[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Voz da neve[C]\\nQuando um aliado de [CPASSIVE01]Escola Hakuren[C] marca:\\ntensão do seu time [CPASSIVE01]+3[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]雪の声[C]\\n[CPASSIVE01]白恋中[C]の味方のゴール時：自チームのテンション[CPASSIVE01]+3[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]雪之声[C]\\n[CPASSIVE01]白恋[C]的队友进球时：己方的士气[CPASSIVE01]+3[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]雪之聲[C]\\n[CPASSIVE01]白戀[C]的隊友進球時：己方的士氣[CPASSIVE01]+3[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023380"
+hair = "#C7C1CD"
+face = "#FFE0B1"
+iris = "#5C7572"
+skin = "#FFE0B1"

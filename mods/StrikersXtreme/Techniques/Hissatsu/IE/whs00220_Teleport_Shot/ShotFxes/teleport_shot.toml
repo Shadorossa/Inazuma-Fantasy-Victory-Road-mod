@@ -1,0 +1,28 @@
+type = "VRFW.ShotFx"
+# Teleport Shot: the in-flight aura made from the cut-in's shot cut (c0500, frames 301-331 looped, x1): the purple
+# flame ball round the ball (_840_shoot_A_wave1) and its light (_600_ball_light). The two long beams behind it
+# (_100/_200_shoot_Line2) and the distortion stay out (not round, they hide the way). Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "teleport_shot"
+title = "Teleport Shot"
+techniques = ["whs00220"]
+event = "ev60_00220"
+source = "ev60002200"
+object = "ev6022ts00"
+cut = "c0500"
+parts = ["_840_shoot_A_wave1", "_600_ball_light"]
+kick_frame = 301
+hold_frame = 331
+ball_slot = "s00"
+flight = [301, 331]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_840_shoot_A_wave1", first = 301, last = 331 },
+  { part = "_600_ball_light", first = 301, last = 331 },
+]

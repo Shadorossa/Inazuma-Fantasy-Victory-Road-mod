@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "judge_jury"  # Judge Jury
+VRFW.MoveGrades = [
+  { Move = 0x66F2BE21, Grade = 2 },                         # Leaping Thunder
+]
+
+[edit.moves]
+whs00710 = 1  # Leaping Thunder
+who00300 = 13  # Double Touch
+who00270 = 41  # Gale Dash
+whs01140 = 42  # Paladin Strike
+
+[[edit.cards]]
+id = "c03038010"  # MF/FW · fire
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 246, technique = 259, pressure = 200, physical = 159, intelligence = 240, agility = 203, freedom = 89 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038010"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038010_analysis_of_fire"
+blocks = ["ie3_when_duel_won_by_team", "ie3_by_striker", "ie3_stack_max4_20s", "ie3_stat_self_technique_4", "ie3_card_c03038010"]
+icon = "VictoryRoadDeluxe.passive_technique_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038010"
+passive = "c03038010_analysis_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038010"
+passive = "signature_c03038010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Analysis of Fire[C]\\nWhen a «Striker» teammate wins a duel:\\ntechnique [CPASSIVE01]+4%[C] for 20 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Análisis del fuego[C]\\nCuando un compañero «Goleador» gana un duelo:\\ntécnica [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Analyse du feu[C]\\nQuand un coéquipier «Buteur» gagne un duel :\\ntechnique [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Analyse des Feuers[C]\\nWenn ein «Torjäger»-Mitspieler ein Duell gewinnt:\\nTechnik [CPASSIVE01]+4 %[C] für 20 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Analisi del fuoco[C]\\nQuando un compagno «Bomber» vince un duello:\\ntecnica [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Análise do fogo[C]\\nQuando um colega «Goleador» ganha um duelo:\\ntécnica [CPASSIVE01]+4%[C] durante 20 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]炎の分析[C]\\n「ストライカー」の味方のデュエル勝利時：\\nテクニック[CPASSIVE01]+4％[C]（20秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]火焰之分析[C]\\n「射手」的队友赢得对决时：技术[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]火焰之分析[C]\\n「射手」的隊友贏得對決時：技術[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038010"
+hair = "#314F8D"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "newt_perfect"  # Newt Perfect
+
+[edit.moves]
+whs00760 = 12  # Spectacle Crash
+who00060 = 29  # Rolling Hell
+whs00330 = 32  # Tarzan Kick
+who00360 = 57  # Triple Dash
+
+[[edit.cards]]
+id = "c03038700"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 279, control = 240, technique = 208, pressure = 198, physical = 181, intelligence = 193, agility = 190, freedom = 91 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038700"
+tags = ["striker", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038700_flight_of_fire"
+blocks = ["ie3_when_shot_start_by_team", "ie3_by_acrobat", "ie3_move_kind_chain_shoot", "ie3_stack_max4_60s", "ie3_techniquepower_self_chain_shoot_4", "ie3_card_c03038700"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038700"
+passive = "c03038700_flight_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038700"
+passive = "signature_c03038700"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038700"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flight of Fire[C]\\nWhen a «Acrobat» teammate makes a chain shot:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+4%[C] for 60 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Vuelo del fuego[C]\\nCuando un compañero «Acróbata» encadena un tiro:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Envol du feu[C]\\nQuand un coéquipier «Acrobate» enchaîne un tir :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Flug des Feuers[C]\\nWenn ein «Akrobat»-Mitspieler einen Kettenschuss ausführt:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+4 %[C] für 60 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Volo del fuoco[C]\\nQuando un compagno «Acrobata» concatena un tiro:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Voo do fogo[C]\\nQuando um colega «Acrobata» encadeia um chute:\\npoder de [CPASSIVE01]chute encadeado[C] [CPASSIVE01]+4%[C] durante 60 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]炎の飛翔[C]\\n「アクロバット」の味方のチェインシュート時：\\n[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]火焰之飞翔[C]\\n「杂技型」的队友连锁射门时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]火焰之飛翔[C]\\n「雜技型」的隊友連鎖射門時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038700"
+hair = "#6B512E"
+face = "#ECB279"
+iris = ""
+skin = "#ECB279"

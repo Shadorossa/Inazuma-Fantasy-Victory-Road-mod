@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "curtis_croon"  # Curtis Croon
+
+[edit.moves]
+whd00210 = 20  # Blade Attack
+who00160 = 26  # Afterimage
+whd00070 = 34  # Cyclone
+who00270 = 45  # Gale Dash
+
+[[edit.cards]]
+id = "c02025010"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 188, technique = 176, pressure = 242, physical = 248, intelligence = 258, agility = 197, freedom = 128 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025010"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Curtis Croon: Red-Hot Barricade
+[[edit.embed.add]]
+id = "c02025010_red_hot_barricade"
+blocks = ["ie2_count_fire_team_max3", "ie2_techniquepower_self_block_2", "ie2_card_c02025010"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025010"
+passive = "c02025010_red_hot_barricade"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025010"
+passive = "signature_c02025010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Red-Hot Barricade[C]\\nPer Fire teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Barricada candente[C]\\nPor cada compañero de fuego en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Barricade brûlante[C]\\nPar coéquipier Feu sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Glühende Barrikade[C]\\nPro Feuer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Barricata rovente[C]\\nPer ogni compagno Fuoco in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Barricada escaldante[C]\\nPor cada colega de Fogo em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]灼熱のバリケード[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]炽热路障[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]熾熱路障[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025010"
+hair = "#C97F7C"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

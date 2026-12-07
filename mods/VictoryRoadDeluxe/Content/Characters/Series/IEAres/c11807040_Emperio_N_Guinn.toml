@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "emperio_n_guinn"  # Emperio N. Guinn
+
+[edit.moves]
+whd00020 = 13  # Killer Slide
+who00210 = 20  # Foul Offence
+whd00070 = 30  # Cyclone
+whd00790 = 38  # Ozone Flayer
+
+[[edit.cards]]
+id = "c11807040"  # DF/GK · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 188, technique = 185, pressure = 247, physical = 236, intelligence = 275, agility = 209, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11807040"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Emperio N.
+[[edit.embed.add]]
+id = "c11807040_ozone_curtain"
+blocks = ["gx_ares_score_leading", "gx_ares_techniquepower_self_block_8", "gx_ares_card_c11807040"]
+icon = "VictoryRoadDeluxe.passive_block_self_leading"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11807040"
+passive = "c11807040_ozone_curtain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11807040"
+passive = "signature_c11807040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11807040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Ozone Curtain[C]\\nWhen winning: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Cortina de ozono[C]\\nSi va ganando: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Rideau d'ozone[C]\\nSi son équipe mène : puissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Ozonvorhang[C]\\nBei Führung: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Cortina di ozono[C]\\nSe è in vantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Cortina de ozono[C]\\nSe estiver ganhando: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]オゾンのカーテン[C]\\nリード中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]臭氧帷幕[C]\\n领先时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]臭氧帷幕[C]\\n領先時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11807040"
+hair = "#303030"
+face = "#FDC0A1"
+iris = "#3C3F6C"
+skin = "#FDC0A1"

@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Bubble Trouble: in-flight shot aura (the cut-in's water bubble round the ball, its foam rings and small bubbles, the
+# steam on top); its object ev6253bt00 is built from the recipe ShotFxes/bubble_trouble.toml and served by the game
+# files beside it. The bubble is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "bubble_trouble"
+base = "ega0075b"
+object = "ev6253bt00"
+
+[[VRFW.EffectShotAura]]
+id = "bubble_trouble"
+when = { techniques = ["whs02530"] }
+aura = "bubble_trouble"
+ball_offset = [0.0, -0.14, 0.0]

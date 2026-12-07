@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jos_costa"
+
+[edit.moves]
+who00010 = 1  # Clone Faker
+whs01290 = 1  # Slingshot
+whd00600 = 28  # Gravestone
+whd00130 = 48  # Spinning Cut
+
+[[edit.cards]]
+id = "c03032620"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 92, control = 209, technique = 217, pressure = 293, physical = 193, intelligence = 336, agility = 194, freedom = 82 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032620"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032620_swift_cape"
+blocks = ["ie3_tensioncost_team_minus8_speedster", "ie3_card_c03032620"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032620"
+passive = "c03032620_swift_cape"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032620"
+passive = "signature_c03032620"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032620"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swift Cape[C]\\nTension cost [CPASSIVE01]-8%[C] for every «Speedster» teammate"
+description.es = "[CPASSIVE01]Capote veloz[C]\\nCoste de tensión [CPASSIVE01]-8 %[C]\\npara cada compañero «Velocista»"
+description.fr = "[CPASSIVE01]Cape véloce[C]\\nCoût de tension [CPASSIVE01]-8 %[C]\\npour chaque coéquipier «Sprinteur»"
+description.de = "[CPASSIVE01]Flinkes Cape[C]\\nSpannungskosten [CPASSIVE01]-8 %[C]\\nfür jeden «Sprinter»-Mitspieler"
+description.it = "[CPASSIVE01]Capote veloce[C]\\nCosto tensione [CPASSIVE01]-8%[C] per ogni compagno «Velocista»"
+description.pt = "[CPASSIVE01]Capote veloz[C]\\nCusto de tensão [CPASSIVE01]-8%[C] para cada colega «Velocista»"
+description.ja = "[CPASSIVE01]疾風のカポーテ[C]\\n「スピードスター」の味方全員のテンション消費[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]迅捷披风[C]\\n所有「速度型」的队友的士气消耗[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]迅捷披風[C]\\n所有「速度型」的隊友的士氣消耗[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032620"
+hair = "#4F483C"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

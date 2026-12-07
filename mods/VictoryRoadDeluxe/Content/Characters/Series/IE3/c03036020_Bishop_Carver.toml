@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bishop_carver"  # Bishop Carver
+VRFW.MoveGrades = [
+  { Move = 0xBFCC20E7, Grade = 2 },                         # Wood Chopper
+]
+
+[edit.moves]
+whk00130 = 1  # Wood Chopper
+whk00460 = 13  # Ice Block
+whk00610 = 40  # Galatyn
+whk00310 = 56  # Drill Smasher
+
+[[edit.cards]]
+id = "c03036020"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 189, technique = 153, pressure = 254, physical = 190, intelligence = 197, agility = 255, freedom = 146 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036020"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036020_wind_s_safe_hands"
+blocks = ["ie3_techniquepower_team_catch_2", "ie3_card_c03036020"]
+icon = "VictoryRoadDeluxe.passive_catch_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036020"
+passive = "c03036020_wind_s_safe_hands"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036020"
+passive = "signature_c03036020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wind's Safe Hands[C]\\n[CPASSIVE01]Catch[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Manos seguras del viento[C]\\nPoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mains sûres du vent[C]\\nPuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sichere Hände des Windes[C]\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mani sicure del vento[C]\\nPotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Mãos seguras do vento[C]\\nPoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]風の確かな手[C]\\nチーム全員の[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]风之稳健双手[C]\\n全队[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]風之穩健雙手[C]\\n全隊[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036020"
+hair = "#786233"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

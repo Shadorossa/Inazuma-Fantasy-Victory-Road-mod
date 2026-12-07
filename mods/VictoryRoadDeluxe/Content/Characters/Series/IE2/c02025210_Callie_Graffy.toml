@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "callie_graffy"  # Callie Graffy
+
+[edit.moves]
+who00240 = 18  # Magic
+whd00670 = 32  # Stone Prison
+who00440 = 45  # Ribbon Shower
+whs00980 = 59  # Hellfire
+
+[[edit.cards]]
+id = "c02025210"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 173, technique = 155, pressure = 258, physical = 251, intelligence = 252, agility = 217, freedom = 46 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025210"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Callie Graffy: Kindled Wall
+[[edit.embed.add]]
+id = "c02025210_kindled_wall"
+blocks = ["ie2_count_fire_team_max3", "ie2_techniquepower_self_block_2", "ie2_card_c02025210"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025210"
+passive = "c02025210_kindled_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025210"
+passive = "signature_c02025210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Kindled Wall[C]\\nPer Fire teammate on the pitch: [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Muro encendido[C]\\nPor cada compañero de fuego en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mur embrasé[C]\\nPar coéquipier Feu sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Entfachte Mauer[C]\\nPro Feuer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muro acceso[C]\\nPer ogni compagno Fuoco in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muro aceso[C]\\nPor cada colega de Fogo em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]燃え立つ壁[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]燃起之墙[C]\\n场上每有1名火属性的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]燃起之牆[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025210"
+hair = "#CD677E"
+face = "#ECB990"
+iris = "#000000"
+skin = "#ECB990"

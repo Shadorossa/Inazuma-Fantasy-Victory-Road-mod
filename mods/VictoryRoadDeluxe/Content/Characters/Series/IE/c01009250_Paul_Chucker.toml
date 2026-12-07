@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "paul_chucker"  # Paul Chucker
+
+[edit.moves]
+whk00370 = 11  # Swan Dive
+whk00050 = 11  # Warp Space
+whk00290 = 28  # Flame Breath
+whk00410 = 39  # Wormhole
+
+[[edit.cards]]
+id = "c01009250"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 211, technique = 186, pressure = 165, physical = 239, intelligence = 166, agility = 204, freedom = 122 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009250"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01009250_serene_shield_of_the_forest"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_tensiongain_self_3", "ie1_card_c01009250"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009250"
+passive = "c01009250_serene_shield_of_the_forest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009250"
+passive = "signature_c01009250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Serene Shield of the Forest[C]\\nWhen a teammate wins a duel:\\ntension earned [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Escudo sereno del bosque[C]\\nCuando un compañero gana un duelo:\\ntensión ganada [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Bouclier serein de la forêt[C]\\nQuand un coéquipier gagne un duel :\\ntension gagnée [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Gelassener Schild des Waldes[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\nGewonnene Spannung [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Scudo sereno del bosco[C]\\nQuando un compagno vince un duello:\\ntensione guadagnata [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Escudo sereno da floresta[C]\\nQuando um colega ganha um duelo:\\ntensão ganha [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]森の穏やかな盾[C]\\n味方のデュエル勝利時：獲得テンション[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]森之平静盾牌[C]\\n队友赢得对决时：获得的士气[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]森之平靜盾牌[C]\\n隊友贏得對決時：獲得的士氣[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009250"
+hair = "#645631"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E6B06F"

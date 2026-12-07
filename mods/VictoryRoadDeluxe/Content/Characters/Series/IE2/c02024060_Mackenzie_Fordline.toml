@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mackenzie_fordline"  # Mackenzie Fordline
+
+[edit.moves]
+whs00090 = 1  # Phantom Shot
+whd00210 = 1  # Blade Attack
+whd00490 = 37  # Whale Guard
+whd00070 = 42  # Cyclone
+
+[[edit.cards]]
+id = "c02024060"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 234, technique = 230, pressure = 193, physical = 174, intelligence = 215, agility = 185, freedom = 47 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024060"
+tags = ["noble", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mackenzie Fordline: Tide of Ideas
+[[edit.embed.add]]
+id = "c02024060_tide_of_ideas"
+blocks = ["ie2_stat_team_technique_2", "ie2_card_c02024060"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024060"
+passive = "c02024060_tide_of_ideas"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024060"
+passive = "signature_c02024060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tide of Ideas[C]\\nTechnique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Marea de ideas[C]\\nTécnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Marée d'idées[C]\\nTechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Flut der Ideen[C]\\nTechnik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Marea di idee[C]\\nTecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Maré de ideias[C]\\nTécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]アイデアの潮[C]\\nチーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]灵感之潮[C]\\n全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]靈感之潮[C]\\n全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024060"
+hair = "#C6583F"
+face = "#BA835A"
+iris = "#3A250A"
+skin = "#BA835A"

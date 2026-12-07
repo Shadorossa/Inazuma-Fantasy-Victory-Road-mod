@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "mac_robingo"  # Mac Robingo
+VRFW.MoveGrades = [
+  { Move = 0x13D845C9, Grade = 1 },                         # Samba Strike
+]
+
+[edit.moves]
+whs01090 = 1  # Samba Strike
+who00560 = 1  # Super Elastico
+whs01460 = 19  # Zephyr Shot
+whs00130 = 40  # Spinning Shot
+
+[[edit.cards]]
+id = "c03031900"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 290, control = 273, technique = 250, pressure = 211, physical = 178, intelligence = 244, agility = 163, freedom = 137 }
+cells = { rogue_rarity = 3 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031900"
+tags = ["acrobat", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Mac Robingo: Goal Samba
+[[edit.embed.add]]
+id = "c03031900_goal_samba"
+blocks = ["ie3_when_goal_by_team", "ie3_by_the_kingdom", "ie3_stack_max3_0s_per_half", "ie3_techniquepower_self_shoot_5", "ie3_card_c03031900"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031900"
+passive = "c03031900_goal_samba"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie3_by_the_kingdom"
+trait = "ie3_trait_the_kingdom"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031900"
+passive = "signature_c03031900"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031900"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Goal Samba[C]\\nWhen a teammate from [CPASSIVE01]The Kingdom[C] scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Samba de gol[C]\\nCuando un aliado de [CPASSIVE01]Os Reis[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Samba du but[C]\\nQuand un allié de [CPASSIVE01]Kingdom[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Tor-Samba[C]\\nWenn ein Mitspieler von [CPASSIVE01]The Kingdom[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Samba del gol[C]\\nQuando un alleato di [CPASSIVE01]Il Regno[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Samba de gol[C]\\nQuando um aliado de [CPASSIVE01]O Reino[C] marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]ゴールサンバ[C]\\n[CPASSIVE01]ザ・キングダム[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]进球桑巴[C]\\n[CPASSIVE01]足球帝国[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]進球森巴[C]\\n[CPASSIVE01]足球帝國[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031900"
+hair = "#4D5353"
+face = "#9D6B50"
+iris = "#000000"
+skin = "#9D6B50"

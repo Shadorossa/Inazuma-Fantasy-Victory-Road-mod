@@ -12,8 +12,8 @@ do
   VRFW.outfit.TYPE = 4                               -- equip slot / row type of the costume
   VRFW.outfit.P_LIST_TABS = 363718978                -- list param: costume tab (retail flag6)
   VRFW.outfit.CARD_LOOK = @crc:CMND_VRFW_CARD_LOOK@
-  VRFW.outfit.TEXT_LOOK_ON = @crc:vrfw_card_look_on@   -- menu_text "{label}: Activada"
-  VRFW.outfit.TEXT_LOOK_OFF = @crc:vrfw_card_look_off@ -- menu_text "{label}: Desactivada"
+  VRFW.outfit.TEXT_LOOK_ON = @crc:vrfw_card_look_on@   -- menu_text "{1}: Activada", {1} = the look name
+  VRFW.outfit.TEXT_LOOK_OFF = @crc:vrfw_card_look_off@ -- menu_text "{1}: Desactivada", {1} = the look name
   VRFW.outfit.TEXT_LOOK_NAME = @crc:vrfw_card_look_name@ -- menu_text: the label of a rule without one
   VRFW.outfit.ATTR_SET = 1525180681                  -- (hdl, attribute bit, set)
   VRFW.outfit.SOUND = @crc:CMND_SND_PLAY_SE@                     -- (sound)
@@ -21,11 +21,11 @@ do
   VRFW.outfit.SOUND_OFF = 2339718859                 -- sy0011
   VRFW.outfit.SOUND_REFUSED = 2086672038             -- sy0003
   VRFW.outfit.FN_EYE = 1141890006                    -- the eye-toggle key (CMD_FUNC4)
-  VRFW.outfit.FOCUSED = 2603265800                   -- (layer) -> focused instance
+  VRFW.outfit.FOCUSED = VRFW.commands.FOCUS_INDEX                   -- (layer) -> focused instance
   VRFW.outfit.CHANGE_GROUP = @crc:CMND_ON_CHANGE_LAYER_GROUP@              -- (group)
   VRFW.outfit.G_LIST = 530161788                     -- layer group equip_menu_list
   VRFW.outfit.L_STATUS = 2917320188                  -- soccer11_05_equip_status_base (the 3D preview)
-  VRFW.outfit.SET_COUNT = 3252599449                 -- (layer, instance count)
+  VRFW.outfit.SET_COUNT = VRFW.commands.FOCUS_COUNT-- (layer, instance count)
   VRFW.outfit.SET_VISIBLE = @crc:CMND_SET_LAYER_VISIBLE@                -- (layer, instance, visible)
   VRFW.outfit.SET_BONE = 2158717427                  -- (layer, bone, visible, instance)
   VRFW.outfit.SET_FONT = 2333948100                  -- (layer, instance, text name, font style)
@@ -113,11 +113,7 @@ do
       name = VRFW.outfit.text(VRFW.outfit.TEXT_LOOK_NAME)
     end
     local text = VRFW.outfit.text(st == 1 and VRFW.outfit.TEXT_LOOK_ON or VRFW.outfit.TEXT_LOOK_OFF)
-    local a, b = string.find(text, "{label}", 1, true)
-    if a then
-      text = string.sub(text, 1, a - 1) .. name .. string.sub(text, b + 1)
-    end
-    return text
+    return VRFW.text_fold.fill_template(text, name)
   end
 
   -- the row instance that shows type 4 (-1 = none)

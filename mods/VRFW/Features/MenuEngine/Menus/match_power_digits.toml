@@ -1,0 +1,51 @@
+type = "VRFW.Menu"
+schema = 2
+# The match power numbers show up to 999999 (retail 99999, the keeper demo 9999): only the display maximum; the digit
+# slots are in Features/MenuEngine/Tables/menu_graphic_number_config.toml. The match carries the power past 214748 with the power tickets
+# (docs/plans/match-power-ceiling.md §3; [limits] power_max in options.toml).
+
+[[VRFW.MenuObjectSet]]
+object = "soccer10_25_breach_save_probability_telop"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x70425478 }, values = { 2 = 999999 } },  # num_br_tech_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x284DD2F0 }, values = { 2 = 999999 } },  # num_br_bond_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x3E0A6386 }, values = { 2 = 999999 } },  # num_br_total_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x8EA14210 }, values = { 2 = 999999 } },  # num_br_kp01
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer10_25_breach_save_probability_telop_enemy"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x70425478 }, values = { 2 = 999999 } },  # num_br_tech_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x284DD2F0 }, values = { 2 = 999999 } },  # num_br_bond_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x3E0A6386 }, values = { 2 = 999999 } },  # num_br_total_at01
+    { parameter = "DispMaxValue", match = { 1 = 0x8EA14210 }, values = { 2 = 999999 } },  # num_br_kp01
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer10_29_shoot_demo_power"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xBA65884A }, values = { 2 = 999999 } },  # num_br2_type01
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer10_28_keeper_demo_power"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB01822D8 }, values = { 2 = 999999 } },  # num_br2_bate01
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer02_41_kp_damage_pop"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0x3618BD96 }, values = { 2 = 999999 } },  # num_kp_damage01
+]
+
+# The duel line numbers (the AT / DF over the duelling players and the ball's AT): retail 99999.
+[[VRFW.MenuObjectSet]]
+object = "soccer08_24_focus_cover_line_num"
+set = [
+    { parameter = "DispMaxValue", match = { 1 = 0xB814B6C9 }, values = { 2 = 999999 } },  # num_cover01
+    { parameter = "DispMaxValue", match = { 1 = 0x211DE773 }, values = { 2 = 999999 } },  # num_cover02
+    { parameter = "DispMaxValue", match = { 1 = 0x561AD7E5 }, values = { 2 = 999999 } },  # num_cover03
+    { parameter = "DispMaxValue", match = { 1 = 0x7D834F3B }, values = { 2 = 999999 } },  # num_at_ball01
+]

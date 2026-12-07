@@ -62,6 +62,21 @@ function M.last()
   return r
 end
 
+--- VRFW.match.results.kickoff(): the teams of the match being played, read at its kick-off: { player_team, rival_team }
+--- (team ids, 0 = unknown), or nil before the first kick-off. The script signal `VRFW.match_kickoff` follows each
+--- write. Call: in a handler (not while the script loads).
+function M.kickoff()
+  local mine, rival = get("kickoff_player_team"), get("kickoff_rival_team")
+  if mine == nil and rival == nil then return nil end
+  return { player_team = mine or 0, rival_team = rival or 0 }
+end
+
+--- framework only: writes the kick-off teams (team ids, 0 = unknown)
+function M.write_kickoff(player_team, rival_team)
+  pcall(VRFW.state.set, PREFIX .. "kickoff_player_team", player_team or 0)
+  pcall(VRFW.state.set, PREFIX .. "kickoff_rival_team", rival_team or 0)
+end
+
 --- framework only (the keys are VRFW's): writes `r` (the fields above, outcome / source as words), seq last
 function M.write(r)
   for key, kind in pairs(M.KEYS) do

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "patrick_edie"  # Patrick Edie
+
+[edit.moves]
+whd00220 = 10  # About Face
+whd00060 = 20  # Spider Web
+whd00270 = 41  # Heavy Mettle
+who00360 = 70  # Triple Dash
+
+[[edit.cards]]
+id = "c01006780"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 171, control = 239, technique = 252, pressure = 147, physical = 232, intelligence = 255, agility = 163, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006780"
+tags = ["trickster", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Patrick Edie: Prudent Rhythm
+[[edit.embed.add]]
+id = "c01006780_prudent_rhythm"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01006780"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006780"
+passive = "c01006780_prudent_rhythm"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006780"
+passive = "signature_c01006780"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006780"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Prudent Rhythm[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ritmo prudente[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Rythme prudent[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Umsichtiger Rhythmus[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Ritmo prudente[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Ritmo prudente[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para todo o time"
+description.ja = "[CPASSIVE01]慎重なリズム[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]谨慎节奏[C]\\n全队士气消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]謹慎節奏[C]\\n全隊士氣消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006780"
+hair = "#DAD7A0"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,0 +1,33 @@
+type = "VRFW.ShotFx"
+# Megalodon: the in-flight aura made from the cut-in's shot cut (c0030, frames 330-360 looped, x1): the round water
+# head round the ball (_429/_431 shoot_aura) and the spray off it (shoot_nami). The long streak (_430_shoot_obi_a1, it
+# points up and away from the flight), the ground waves, the whirlpool and the sea stay out. Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "megalodon"
+title = "Megalodon"
+techniques = ["whs01130"]
+event = "ev60_01130"
+source = "ev60011300"
+object = "ev6113mg00"
+cut = "c0030"
+parts = ["_429_shoot_aura_a2", "_431_shoot_aura_a1", "_427_shoot_nami_a5", "_433_shoot_nami_a4", "_425_shoot_nami_a1", "_434_shoot_nami_a6", "_426_shoot_nami_ALP2"]
+kick_frame = 330
+hold_frame = 360
+ball_slot = "s00"
+flight = [330, 360]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_429_shoot_aura_a2", first = 330, last = 360 },
+  { part = "_431_shoot_aura_a1", first = 330, last = 360 },
+  { part = "_427_shoot_nami_a5", first = 330, last = 360 },
+  { part = "_433_shoot_nami_a4", first = 330, last = 360 },
+  { part = "_425_shoot_nami_a1", first = 330, last = 360 },
+  { part = "_434_shoot_nami_a6", first = 330, last = 360 },
+  { part = "_426_shoot_nami_ALP2", first = 330, last = 360 },
+]

@@ -547,21 +547,9 @@ function M.has_tag(team, tag)
   return (tags()[tag] or {})[u32(id)] == true
 end
 
-local TEAM_MEMBER_TABLE = "team/team_member"
-
 local function scalar(v)
   if type(v) == "table" then return v[1] end
   return v
-end
-
-local function column_of(id, name, default)
-  local ok, cols = pcall(VRFW.table.columns, id)
-  if ok and type(cols) == "table" then
-    for i, c in ipairs(cols) do
-      if c == name then return i end
-    end
-  end
-  return default
 end
 
 local TEAM_ROWS = nil
@@ -574,62 +562,19 @@ function M.team_rows()
   return rows
 end
 
--- the member ranges of the team rows (first row of each id) and the member rows' card and slot cells, read once
 local MAX_TEAM_MEMBER_ROWS = 64
--- the member rows are read this many at a time into two flat arrays, so the whole table never sits in Lua as row tables
-local MEMBER_READ_ROWS = 2048
+-- the member ranges of the team rows (first row of each id) and the member rows' cards, slots, shirt numbers and
+-- captain marks as flat arrays (row k = index k): the prebuilt table `team_rosters`, built in Rust from the team table
 local ROSTER = nil
 local ROSTER_WARNED = false
 local function roster()
   if ROSTER then return ROSTER end
-  local ok, r, why = pcall(function()
-    local key = VRFW.table.source(TEAM_TABLE)
-    local p_id = column_of(TEAM_TABLE, "id", 1)
-    local p_card, p_slot = column_of(TEAM_MEMBER_TABLE, "chara_param", 1), column_of(TEAM_MEMBER_TABLE, "slot", 9)
-    local p_number = column_of(TEAM_MEMBER_TABLE, "kit_number", 11)
-    local p_captain = column_of(TEAM_MEMBER_TABLE, "captain", 12)
-    local info = VRFW.table.raw(key, "SOCCER_TEAM_INFO", { p_id })
-    local refs = VRFW.table.raw(key, "SOCCER_TEAM_INFO_REF_MEMBER", { 1, 2 })
-    if type(info) ~= "table" or type(refs) ~= "table" or #refs ~= #info then
-      return nil, "team rows / member refs do not match"
-    end
-    -- two flat maps: team id -> its first member row (0-based) and its member count; the ids in table order
-    local firsts, counts, ids = {}, {}, {}
-    for i, t in ipairs(info) do
-      local team = u32(scalar(t[p_id]))
-      local first, count = tonumber(scalar(refs[i][1])), tonumber(scalar(refs[i][2]))
-      if team ~= 0 and firsts[team] == nil and first and count then
-        firsts[team], counts[team] = first, count
-        ids[#ids + 1] = team
-      end
-      VRFW.job.step()
-    end
-    info, refs = nil, nil
-    -- the member rows' cards, slots, shirt numbers and captain marks as flat arrays (row k = index k), read a window of
-    -- rows at a time
-    local cards, slots, numbers, captains = {}, {}, {}, {}
-    local n = 0
-    repeat
-      local rows = VRFW.table.raw(key, "SOCCER_TEAM_MEMBER", { p_card, p_slot, p_number, p_captain }, n + 1,
-        MEMBER_READ_ROWS)
-      if type(rows) ~= "table" then return nil, "member rows not readable" end
-      for k, m in ipairs(rows) do
-        cards[n + k], slots[n + k] = u32(scalar(m[p_card])), tonumber(scalar(m[p_slot])) or 0
-        numbers[n + k] = tonumber(scalar(m[p_number])) or 0
-        captains[n + k] = (tonumber(scalar(m[p_captain])) or 0) ~= 0
-        -- inside a job a window's rows may end a slice (one window's walk passed half a call budget, 2026-11-23)
-        VRFW.job.step()
-      end
-      n = n + #rows
-      VRFW.job.step()   -- inside a job (a warm-up at a script's load) the next window waits for the next frame
-    until #rows < MEMBER_READ_ROWS
-    return { firsts = firsts, counts = counts, ids = ids, cards = cards, slots = slots, numbers = numbers,
-      captains = captains }
-  end)
-  if not ok or not r then
+  local ok, r = pcall(VRFW.prebuilt, "team_rosters")
+  local why = ok and r.missing or (not ok and r)
+  if why then
     if not ROSTER_WARNED then
       ROSTER_WARNED = true
-      VRFW.warn("game catalogue: team members not readable (" .. tostring(why or r) .. ")")
+      VRFW.warn("game catalogue: team members not readable (" .. tostring(why) .. ")")
     end
     return nil
   end

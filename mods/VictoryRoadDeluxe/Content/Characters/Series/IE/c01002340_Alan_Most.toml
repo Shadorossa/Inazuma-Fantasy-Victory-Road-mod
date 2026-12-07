@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "alan_most"  # Alan Most
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00110 = 20  # Super Armadillo
+whd00100 = 32  # Sumo Stomp
+whs00050 = 54  # Inazuma-1
+
+[[edit.cards]]
+id = "c01002340"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 166, control = 212, technique = 173, pressure = 181, physical = 286, intelligence = 205, agility = 176, freedom = 201 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002340"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Alan Most: Armadillo
+[[edit.embed.add]]
+id = "c01002340_armadillo"
+blocks = ["ie1_techniquepower_team_block_2", "ie1_card_c01002340"]
+icon = "VictoryRoadDeluxe.passive_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002340"
+passive = "c01002340_armadillo"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002340"
+passive = "signature_c01002340"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Armadillo[C]\\n[CPASSIVE01]Block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Armadillo[C]\\nPoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Tatou[C]\\nPuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gürteltier[C]\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Armadillo[C]\\nPotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Tatu[C]\\nPoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]アルマジロ[C]\\nチーム全員の[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]犰狳[C]\\n全队[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]犰狳[C]\\n全隊[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002340"
+hair = "#927B45"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

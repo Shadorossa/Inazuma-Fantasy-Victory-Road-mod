@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "astaroth"  # Astaroth
+
+[edit.moves]
+whk00720 = 1  # The End
+whk00820 = 15  # Ultrasonic
+whk00900 = 62  # Gravity Point
+whk00600 = 75  # Giant Spider
+
+[[edit.cards]]
+id = "c03034210"  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 219, technique = 185, pressure = 220, physical = 204, intelligence = 225, agility = 275, freedom = 164 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034210"
+tags = ["mystic", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03034210_duke_of_the_abyss"
+blocks = ["ie3_count_dark_team_team_max3", "ie3_techniquepower_self_catch_5", "ie3_card_c03034210"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034210"
+passive = "c03034210_duke_of_the_abyss"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_dark_team_team_max3"
+trait = "ie3_trait_dark_team"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034210"
+passive = "signature_c03034210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Duke of the Abyss[C]\\nPer teammate from [CPASSIVE01]Devil Army Z[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Duque del abismo[C]\\nPor cada aliado de [CPASSIVE01]Dark Team[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Duc de l'abîme[C]\\nPar allié d'[CPASSIVE01]Armée des démons Z[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Herzog des Abgrunds[C]\\nPro Mitspieler von [CPASSIVE01]Unterweltarmee Z[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Duca dell'abisso[C]\\nPer ogni alleato di [CPASSIVE01]Nightstar[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Duque do abismo[C]\\nPor cada aliado de [CPASSIVE01]Exército Demoníaco Z[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]深淵の公爵[C]\\nピッチ上の[CPASSIVE01]魔界軍団Ｚ[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]深渊公爵[C]\\n场上每有1名[CPASSIVE01]魔界军团Z[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]深淵公爵[C]\\n場上每有1名[CPASSIVE01]魔界軍團Z[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034210"
+hair = "#363642"
+face = "#F3C69F"
+iris = "#974963"
+skin = "#F8C89A"

@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "helena_harwood"  # Helena Harwood
+
+[edit.moves]
+whk00360 = 13  # Flower Power
+whk00750 = 20  # Fingers of Gaia
+whk00230 = 30  # Infinite Wall
+whk00710 = 38  # Celestial Zone
+
+[[edit.cards]]
+id = "c07040140"  # GK/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 182, control = 219, technique = 215, pressure = 192, physical = 225, intelligence = 204, agility = 236, freedom = 148 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07040140"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Helena Harwood: Infinite Wall
+[[edit.embed.add]]
+id = "c07040140_infinite_wall"
+blocks = ["gx_ares_count_rampart_junior_high_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c07040140"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07040140"
+passive = "c07040140_infinite_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "gx_ares_count_rampart_junior_high_team_max3"
+trait = "gx_ares_trait_rampart_junior_high"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07040140"
+passive = "signature_c07040140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07040140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Infinite Wall[C]\\nPer teammate from [CPASSIVE01]Rampart Junior High[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Muro infinito[C]\\nPor cada aliado de [CPASSIVE01]Bastión[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Mur infini[C]\\nPar allié de [CPASSIVE01]Collège du Bastion[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Unendliche Mauer[C]\\nPro Mitspieler von [CPASSIVE01]Rampart Junior High[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muro infinito[C]\\nPer ogni alleato di [CPASSIVE01]Liceo Bastioni[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muro infinito[C]\\nPor cada aliado de [CPASSIVE01]Minodouzan[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]無限の壁[C]\\nピッチ上の[CPASSIVE01]美濃道三中[C]の味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]无限之墙[C]\\n场上每有1名[CPASSIVE01]美浓道三[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]無限之牆[C]\\n場上每有1名[CPASSIVE01]美濃道三[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07040140"
+hair = "#6E6965"
+face = "#FCC8A1"
+iris = "#F87E67"
+skin = "#FCC8A1"

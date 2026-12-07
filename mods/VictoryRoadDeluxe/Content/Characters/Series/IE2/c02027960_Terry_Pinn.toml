@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "terry_pinn"  # Terry Pinn
+
+[edit.moves]
+whk00050 = 1  # Warp Space
+whk00390 = 1  # Black Hole
+whk00470 = 25  # Majin the Hand
+whk00170 = 55  # Gigant Wall
+
+[[edit.cards]]
+id = "c02027960"  # GK/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 209, technique = 198, pressure = 216, physical = 219, intelligence = 212, agility = 248, freedom = 26 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027960"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027960_root_watchtower"
+blocks = ["ie2_keepershotpower_self_minus6_2", "ie2_card_c02027960"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027960"
+passive = "c02027960_root_watchtower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027960"
+passive = "signature_c02027960"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027960"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Root Watchtower[C]\\nPower of shots he faces from a «Cannon» opponent [CPASSIVE01]-6%[C]"
+description.es = "[CPASSIVE01]Atalaya de raíz[C]\\nPoder de los tiros que recibe de un rival «Cañonero» [CPASSIVE01]-6 %[C]"
+description.fr = "[CPASSIVE01]Tour de guet de racine[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Canonnier» [CPASSIVE01]-6 %[C]"
+description.de = "[CPASSIVE01]Wurzel-Wachturm[C]\\nStärke der Schüsse auf ihn von einem «Kanonier»-Gegner [CPASSIVE01]-6 %[C]"
+description.it = "[CPASSIVE01]Torre di guardia di radice[C]\\nPotenza dei tiri che riceve da un avversario «Cannoniere» [CPASSIVE01]-6%[C]"
+description.pt = "[CPASSIVE01]Atalaia de raiz[C]\\nPoder dos chutes que sofre de um adversário «Canhoneiro» [CPASSIVE01]-6%[C]"
+description.ja = "[CPASSIVE01]根の物見櫓[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-6％[C]"
+description.zh_hans = "[CPASSIVE01]树根瞭望塔[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-6%[C]"
+description.zh_hant = "[CPASSIVE01]樹根瞭望塔[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027960"
+hair = "#5A493F"
+face = "#DAC7A9"
+iris = "#000000"
+skin = "#DAC7A9"

@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bob_jobbe"  # Bob Jobbe
+
+[edit.moves]
+whd00110 = 13  # Horn Train
+whs00240 = 14  # Condor Dive
+whs00090 = 24  # Phantom Shot
+whd00260 = 58  # Circus Block
+
+[[edit.cards]]
+id = "c03036540"  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 257, control = 243, technique = 209, pressure = 192, physical = 189, intelligence = 193, agility = 194, freedom = 115 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036540"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036540_burst_of_the_mountain"
+blocks = ["ie3_holder_beast_team", "ie3_move_whs00330", "ie3_techniquepower_self_15", "ie3_card_c03036540"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_ball"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036540"
+passive = "c03036540_burst_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whs00330"
+moves = ["whs00330"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036540"
+passive = "signature_c03036540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Burst of the Mountain[C]\\nWhile a «Beast» teammate has the ball:\\npower of [CR]Tarzan Kick[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Ráfaga de la montaña[C]\\nCuando un compañero «Bestia» tiene el balón:\\npoder de [CR]Remate Tarzán[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Rafale de la montagne[C]\\nQuand un coéquipier «Bête» a le ballon :\\npuissance de [CR]Saut de Tarzan[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Salve des Berges[C]\\nWenn ein «Bestie»-Mitspieler den Ball hat:\\nStärke von [CR]Tarzanschuss[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Raffica della montagna[C]\\nQuando un compagno «Bestia» ha palla:\\npotenza di [CR]Calcio di Tarzan[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Rajada da montanha[C]\\nQuando um colega «Fera» tem a bola:\\npoder de [CR]Chute Tarzan[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]山のラッシュ[C]\\n「野獣」の味方がボール保持中：\\n[CR]ターザンキック[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]山之爆发[C]\\n「野兽」的队友持球时：[CR]泰山飞踢[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]山之爆發[C]\\n「野獸」的隊友持球時：[CR]泰山神踢[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036540"
+hair = "#3B5061"
+face = "#C59349"
+iris = "#000000"
+skin = "#C59349"

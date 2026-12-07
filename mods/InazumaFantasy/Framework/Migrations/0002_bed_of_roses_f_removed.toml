@@ -1,0 +1,26 @@
+type = "VRFW.Framework.Migration"
+# Lecho de rosas F (InazumaFantasy.bed_of_roses_f, fixed key whs90001) was removed (owner 2026-12-05,
+# docs/mods/inazumafantasy.md «Removed: Lecho de rosas F»): VictoryRoadDeluxe's Bed of Roses (Fire)
+# (VictoryRoadDeluxe.rose_splash_fire) has its look and takes its place. An owned copy becomes that move: the manual,
+# an `invSkill` entry whose item id is the move id (`item_id`), and every hyper command row that names it (`skillId`).
+# Board cells hold the entry's handle, so they follow it. The new id is crc32 of `whs9<10 digits>`, the number the id
+# registry gave `VictoryRoadDeluxe.rose_splash_fire#key` (space `skill`); a PC whose registry never built that move
+# has no save that could hold it, and the step leaves every save alone.
+schema = 1
+number = 2
+id = "InazumaFantasy.bed_of_roses_f_removed"
+description = "Owned Lecho de rosas F becomes VictoryRoadDeluxe's Bed of Roses (Fire)"
+phase = "game_save"
+
+[[VRFW.Framework.MigrationStep]]
+kind = "game_save_crc"
+file = "{steam_save}/002AB8F4-USERDATALIVE*"
+container = "002AB8F4-USERDATALIVE"
+entry = "AUTOSAVE_data.bin"
+records = ["item_id", "skillId"]
+space = "skill"
+registry_key = "VictoryRoadDeluxe.rose_splash_fire#key"
+from = "whs90001"
+to = "whs9##########"
+entry_crc_files = ["{saves}/slot*/VRFW/save_ids.json", "{saves}/slot*/VRFW/board_pieces.json"]
+entry_crc_key = "autosave_crc"

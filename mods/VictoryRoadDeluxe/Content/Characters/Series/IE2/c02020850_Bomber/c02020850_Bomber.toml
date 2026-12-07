@@ -1,0 +1,99 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bomber"  # Bomber
+
+[edit.moves]
+whd00480 = 1  # Ignited Steal
+whd00610 = 1  # Racing Flame
+who00110 = 35  # Super Armadillo
+whd00330 = 59  # Fake Bomber
+
+[[edit.cards]]
+id = "c02020850"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 251, technique = 259, pressure = 201, physical = 192, intelligence = 247, agility = 186, freedom = 111 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02020850"
+tags = ["beast", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bomber: Blazing Backheel
+[[edit.embed.add]]
+id = "c02020850_blazing_backheel"
+blocks = ["ie2_holder_fire_team", "ie2_techniquepower_self_long_shoot_8", "ie2_card_c02020850"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02020850"
+passive = "c02020850_blazing_backheel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02020850"
+passive = "signature_c02020850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02020850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Blazing Backheel[C]\\nWhile a Fire teammate has the ball:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Taconazo ardiente[C]\\nCuando un compañero de fuego tiene el balón:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Talonnade ardente[C]\\nQuand un coéquipier Feu a le ballon :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Brennende Hacke[C]\\nWenn ein Feuer-Mitspieler den Ball hat:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Colpo di tacco ardente[C]\\nQuando un compagno Fuoco ha palla:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Calcanhar ardente[C]\\nQuando um colega de Fogo tem a bola:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]燃えるヒールキック[C]\\n火属性の味方がボール保持中：[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]炽热脚跟[C]\\n火属性的队友持球时：[CPASSIVE01]远射[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]熾熱腳跟[C]\\n火屬性的隊友持球時：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02020850"
+hair = "#D79C26"
+face = "#FDC7A1"
+iris = "#286369"
+skin = "#FCC7A1"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

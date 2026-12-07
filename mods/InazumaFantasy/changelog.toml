@@ -1,15 +1,70 @@
 type = "VRFW.Changelog"
 schema = 1
-# One general summary of the mod, shown on «Novedades de mods»; it grows as each part is ported (docs/mods/inazumafantasy.md).
+# InazumaFantasy: what the mod offers, shown on «Novedades de mods». All mods together fit 5 pages ([config.changelog] max_pages of
+# mods/VRFW/options.toml; the build refuses more): a new line replaces or condenses one, never appends (docs/internal/types/changelog.md).
 
 [edit]
 icon = "general"
-notes.en = ["Rebuilt on VRFW 0.4.0 with Victory Road Deluxe and BasicQOL", "Its shops and level orbs are now part of Victory Road Deluxe", "Inazuma Fantasy title screen", "Free match: the Inazuma Eleven Fantasy and Community sections with their teams", "Community section: new team Finn Eleven, by Finnderman12", "Player album: the Community tab with the community players", "Free match: the Daily Legendary Rival is back in the Inazuma Eleven Fantasy section"]
-notes.es = ["Rehecho sobre VRFW 0.4.0 con Victory Road Deluxe y BasicQOL", "Sus tiendas y orbes de nivel ahora son parte de Victory Road Deluxe", "Pantalla de título de Inazuma Fantasy", "Partido libre: las secciones Inazuma Eleven Fantasy y Comunidad con sus equipos", "Sección Comunidad: nuevo equipo Finn Eleven, de Finnderman12", "Álbum de jugadores: la pestaña Comunidad con los jugadores de la comunidad", "Partido libre: vuelve el Rival legendario diario en la sección Inazuma Eleven Fantasy"]
-notes.fr = ["Refait sur VRFW 0.4.0 avec Victory Road Deluxe et BasicQOL", "Ses boutiques et orbes de niveau font maintenant partie de Victory Road Deluxe", "Écran-titre d'Inazuma Fantasy", "Match libre : les sections Inazuma Eleven Fantasy et Communauté avec leurs équipes", "Section Communauté : nouvelle équipe Finn Eleven, de Finnderman12", "Album des joueurs : l'onglet Communauté avec les joueurs de la communauté", "Match libre : le Rival légendaire quotidien revient dans la section Inazuma Eleven Fantasy"]
-notes.de = ["Neu aufgebaut auf VRFW 0.4.0 mit Victory Road Deluxe und BasicQOL", "Seine Läden und Level-Kugeln sind jetzt Teil von Victory Road Deluxe", "Titelbildschirm von Inazuma Fantasy", "Freies Spiel: die Bereiche Inazuma Eleven Fantasy und Gemeinschaft mit ihren Teams", "Bereich Gemeinschaft: neues Team Finn Eleven, von Finnderman12", "Spieleralbum: der Tab Gemeinschaft mit den Spielern der Community", "Freies Spiel: der tägliche legendäre Rivale ist zurück im Bereich Inazuma Eleven Fantasy"]
-notes.it = ["Rifatto su VRFW 0.4.0 con Victory Road Deluxe e BasicQOL", "I suoi negozi e le sfere livello ora fanno parte di Victory Road Deluxe", "Schermata del titolo di Inazuma Fantasy", "Partita libera: le sezioni Inazuma Eleven Fantasy e Comunità con le loro squadre", "Sezione Comunità: nuova squadra Finn Eleven, di Finnderman12", "Album dei giocatori: la scheda Comunità con i giocatori della comunità", "Partita libera: torna il Rivale leggendario giornaliero nella sezione Inazuma Eleven Fantasy"]
-notes.pt = ["Refeito sobre o VRFW 0.4.0 com Victory Road Deluxe e BasicQOL", "As suas lojas e brasões de nível passam a fazer parte de Victory Road Deluxe", "Ecrã de título de Inazuma Fantasy", "Jogo livre: as secções Inazuma Eleven Fantasy e Comunidade com as suas equipas", "Secção Comunidade: nova equipa Finn Eleven, de Finnderman12", "Álbum de jogadores: o separador Comunidade com os jogadores da comunidade", "Jogo livre: o Rival lendário diário regressa à secção Inazuma Eleven Fantasy"]
-notes.ja = ["VRFW 0.4.0 上で Victory Road Deluxe と BasicQOL を使って作り直し", "ショップとレベル玉は Victory Road Deluxe に移りました", "Inazuma Fantasy のタイトル画面", "フリーマッチ：Inazuma Eleven Fantasy とコミュニティのセクションとそのチーム", "コミュニティのセクション：Finnderman12 の新チーム Finn Eleven", "選手アルバム：コミュニティの選手を集めたコミュニティタブ", "フリーマッチ：Inazuma Eleven Fantasy のセクションに毎日のレジェンドライバルが復活"]
-notes.zh_hans = ["基于 VRFW 0.4.0 与 Victory Road Deluxe、BasicQOL 重制", "其商店和等级石现已归入 Victory Road Deluxe", "Inazuma Fantasy 标题画面", "自由比赛：Inazuma Eleven Fantasy 与社区分区及其球队", "社区分区：Finnderman12 的新球队 Finn Eleven", "球员图鉴：收录社区球员的社区标签页", "自由比赛：每日传奇对手回归 Inazuma Eleven Fantasy 分区"]
-notes.zh_hant = ["基於 VRFW 0.4.0 與 Victory Road Deluxe、BasicQOL 重製", "其商店和等級石現已歸入 Victory Road Deluxe", "Inazuma Fantasy 標題畫面", "自由比賽：Inazuma Eleven Fantasy 與社群分區及其球隊", "社群分區：Finnderman12 的新球隊 Finn Eleven", "球員圖鑑：收錄社群球員的社群標籤頁", "自由比賽：每日傳奇對手回歸 Inazuma Eleven Fantasy 分區"]
+notes.en = [
+    "Inazuma Fantasy title screen",
+    "Free match: Fantasy and Community teams",
+    "Community: Finn Eleven team, by Finnderman12",
+    "Free match: Daily Legendary Rival",
+    "Album: Community tab with its players",
+]
+notes.es = [
+    "Pantalla de título de Inazuma Fantasy",
+    "Partido libre: equipos Fantasy y Comunidad",
+    "Comunidad: equipo Finn Eleven, de Finnderman12",
+    "Partido libre: Rival legendario diario",
+    "Álbum: pestaña Comunidad con sus jugadores",
+]
+notes.fr = [
+    "Écran-titre d'Inazuma Fantasy",
+    "Match libre : équipes Fantasy et Communauté",
+    "Communauté : équipe Finn Eleven, de Finnderman12",
+    "Match libre : Rival légendaire quotidien",
+    "Album : onglet Communauté avec ses joueurs",
+]
+notes.de = [
+    "Titelbildschirm von Inazuma Fantasy",
+    "Freies Spiel: Teams Fantasy und Gemeinschaft",
+    "Gemeinschaft: Team Finn Eleven, von Finnderman12",
+    "Freies Spiel: täglicher legendärer Rivale",
+    "Album: Tab Gemeinschaft mit ihren Spielern",
+]
+notes.it = [
+    "Schermata del titolo di Inazuma Fantasy",
+    "Partita libera: squadre Fantasy e Comunità",
+    "Comunità: squadra Finn Eleven, di Finnderman12",
+    "Partita libera: Rivale leggendario giornaliero",
+    "Album: scheda Comunità con i suoi giocatori",
+]
+notes.pt = [
+    "Ecrã de título de Inazuma Fantasy",
+    "Jogo livre: equipas Fantasy e Comunidade",
+    "Comunidade: equipa Finn Eleven, de Finnderman12",
+    "Jogo livre: Rival lendário diário",
+    "Álbum: separador Comunidade com os jogadores",
+]
+notes.ja = [
+    "Inazuma Fantasy のタイトル画面",
+    "フリーマッチ：Fantasyとコミュニティのチーム",
+    "コミュニティ：Finnderman12 のFinn Eleven",
+    "フリーマッチ：毎日のレジェンドライバル",
+    "アルバム：コミュニティの選手のタブ",
+]
+notes.zh_hans = [
+    "Inazuma Fantasy 标题画面",
+    "自由比赛：Fantasy 与社区球队",
+    "社区：Finnderman12 的 Finn Eleven",
+    "自由比赛：每日传奇对手",
+    "图鉴：收录社区球员的标签页",
+]
+notes.zh_hant = [
+    "Inazuma Fantasy 標題畫面",
+    "自由比賽：Fantasy 與社群球隊",
+    "社群：Finnderman12 的 Finn Eleven",
+    "自由比賽：每日傳奇對手",
+    "圖鑑：收錄社群球員的標籤頁",
+]

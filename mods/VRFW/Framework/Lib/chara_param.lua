@@ -1,8 +1,10 @@
--- Advanced: The game's chara_param rows in memory (Game.Root + CharaParams.Table; offsets from the game profile's structs.toml).
+-- Advanced: The game's chara_param rows in memory (the game root + CharaParams.Table; offsets from the game profile's structs.toml).
 
 local M = {}
 
 local rd, wr = VRFW.memory.read, VRFW.memory.write
+
+local GAME_ROOT = "game_root"   -- the built-in game root global
 
 local layout = nil     -- the profile offsets, read once
 local index = nil      -- { base = row array pointer, rows = { [card id] = row address } }
@@ -32,7 +34,7 @@ end
 local function rows()
   local L = offsets()
   if not L then return nil end
-  local root = VRFW.game.global("Game.Root")
+  local root = VRFW.game.global(GAME_ROOT)
   local tbl = root and rd("ptr", root + L.table)
   local base = tbl and rd("ptr", tbl + L.rows)
   local n = tbl and rd("i32", tbl + L.rows + L.count)

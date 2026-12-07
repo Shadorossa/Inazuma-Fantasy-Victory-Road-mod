@@ -1,0 +1,104 @@
+type = "VRFW.Game.Text"
+# Texts of the save check, Options › «Revisar errores» (docs/framework/save-check.md), menu_text rows in 9 languages;
+# {1} = the label and {2} = the count, filled by the menu script.
+
+schema = 2
+table = "menu_text"
+
+# Options row and its help line.
+[[add]]
+id = "vrfw_save_check_row"
+text.en = "Check for errors"
+text.es = "Revisar errores"
+text.fr = "Rechercher les erreurs"
+text.de = "Auf Fehler prüfen"
+text.it = "Controlla errori"
+text.pt = "Verificar erros"
+text.ja = "エラーをチェック"
+text.zh_hans = "检查错误"
+text.zh_hant = "檢查錯誤"
+
+[[add]]
+id = "vrfw_save_check_row_help"
+text.en = "Restores what your current save is missing (story, taisen route, shops, achievements). A backup is made first."
+text.es = "Recupera lo que le falta a tu partida actual (historia, cadenas de partidos, tiendas, logros). Antes se hace una copia de seguridad."
+text.fr = "Rétablit ce qui manque à ta partie actuelle (histoire, Routes Taisen, boutiques, succès). Une sauvegarde est faite avant."
+text.de = "Stellt wieder her, was deinem aktuellen Spielstand fehlt (Story, Taisen-Routen, Läden, Erfolge). Vorher wird eine Sicherung angelegt."
+text.it = "Ripristina ciò che manca alla partita attuale (storia, Percorsi Taisen, negozi, obiettivi). Prima viene fatto un backup."
+text.pt = "Recupera o que falta ao seu jogo atual (história, Rotas Taisen, lojas, conquistas). Antes é feita uma cópia de segurança."
+text.ja = "今のセーブデータに足りないもの（ストーリー、対戦ルート、ショップ、実績）を復元します。先にバックアップを作ります。"
+text.zh_hans = "恢复当前存档缺少的内容（故事、对战路线、商店、成就）。会先进行备份。"
+text.zh_hant = "恢復目前存檔缺少的內容（故事、對戰路線、商店、成就）。會先進行備份。"
+
+# Summary: one line per check that restored something, then the closing line.
+[[add]]
+id = "vrfw_save_check_line"
+text.en = "{1}: {2} restored"
+text.es = "{1}: {2} recuperado(s)"
+text.fr = "{1} : {2} rétabli(s)"
+text.de = "{1}: {2} wiederhergestellt"
+text.it = "{1}: {2} ripristinato/i"
+text.pt = "{1}: {2} recuperado(s)"
+text.ja = "{1}：{2}件を復元"
+text.zh_hans = "{1}：已恢复 {2} 项"
+text.zh_hant = "{1}：已恢復 {2} 項"
+
+[[add]]
+id = "vrfw_save_check_failed_line"
+text.en = "{1}: could not be checked"
+text.es = "{1}: no se pudo revisar"
+text.fr = "{1} : vérification impossible"
+text.de = "{1}: konnte nicht geprüft werden"
+text.it = "{1}: impossibile controllare"
+text.pt = "{1}: não foi possível verificar"
+text.ja = "{1}：チェックできませんでした"
+text.zh_hans = "{1}：无法检查"
+text.zh_hant = "{1}：無法檢查"
+
+[[add]]
+id = "vrfw_save_check_done"
+text.en = "Your save was backed up before any change and has been saved."
+text.es = "Se hizo una copia de seguridad antes de cambiar nada y la partida se ha guardado."
+text.fr = "Ta partie a été sauvegardée avant tout changement, puis enregistrée."
+text.de = "Vor jeder Änderung wurde eine Sicherung angelegt, und der Spielstand wurde gespeichert."
+text.it = "È stato fatto un backup prima di ogni modifica e la partita è stata salvata."
+text.pt = "Foi feita uma cópia de segurança antes de qualquer alteração e o jogo foi salvo."
+text.ja = "変更の前にバックアップを作り、セーブしました。"
+text.zh_hans = "更改前已备份，存档已保存。"
+text.zh_hant = "變更前已備份，存檔已儲存。"
+
+[[add]]
+id = "vrfw_save_check_nothing"
+text.en = "Nothing was missing: your save is fine."
+text.es = "No faltaba nada: tu partida está bien."
+text.fr = "Rien ne manquait : ta partie est en ordre."
+text.de = "Es fehlte nichts: dein Spielstand ist in Ordnung."
+text.it = "Non mancava niente: la partita è a posto."
+text.pt = "Não faltava nada: seu jogo está bem."
+text.ja = "足りないものはありませんでした。セーブデータは正常です。"
+text.zh_hans = "没有缺少任何内容：你的存档没有问题。"
+text.zh_hant = "沒有缺少任何內容：你的存檔沒有問題。"
+
+[[add]]
+id = "vrfw_save_check_backup_failed"
+text.en = "The backup could not be made, so nothing was changed. Try again in a few seconds."
+text.es = "No se pudo hacer la copia de seguridad, así que no se ha cambiado nada. Vuelve a intentarlo en unos segundos."
+text.fr = "La sauvegarde de sécurité n'a pas pu être faite : rien n'a été modifié. Réessaie dans quelques secondes."
+text.de = "Die Sicherung konnte nicht angelegt werden, daher wurde nichts geändert. Versuche es in ein paar Sekunden erneut."
+text.it = "Non è stato possibile fare il backup, quindi non è stato cambiato nulla. Riprova tra qualche secondo."
+text.pt = "Não foi possível fazer a cópia de segurança, por isso nada foi alterado. Tente de novo daqui a alguns segundos."
+text.ja = "バックアップを作れなかったため、何も変更していません。数秒後にもう一度お試しください。"
+text.zh_hans = "无法进行备份，因此没有做任何更改。请几秒后再试。"
+text.zh_hant = "無法進行備份，因此沒有做任何變更。請幾秒後再試。"
+
+[[add]]
+id = "vrfw_save_check_none"
+text.en = "There is nothing to check."
+text.es = "No hay nada que revisar."
+text.fr = "Il n'y a rien à vérifier."
+text.de = "Es gibt nichts zu prüfen."
+text.it = "Non c'è niente da controllare."
+text.pt = "Não há nada para verificar."
+text.ja = "チェックする項目がありません。"
+text.zh_hans = "没有可检查的内容。"
+text.zh_hant = "沒有可檢查的內容。"

@@ -1,0 +1,64 @@
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# A «Reciclaje» archetype passive (docs/plans/vrd-archetype-recycling.md): a dribble or a block the carrier wins with a special move gives back its value in % of the tension he paid for that move (the effect: Content/Characters/Passives/Archetype/Recycling/Passives/recycling.toml).
+# Always declared, so the cards and stored choices that hold it stay valid while the PEG option «keshin_points» is
+# off (Content/Characters/Passives/Archetype/Recycling/recycling_passives.toml hides it then). Built like the game's ps10053 (the team passive
+# summary row, GRAND_TOTAL_INFO order 101 so the archetype pick counts it) without a build icon: the archetype is
+# the declared one (Content/Characters/Passives/Archetype/Recycling/recycling.toml). The timing 951 leaves the effect to the
+# passive engine. Its ids are the CRC-32 of the keys.
+[[VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_recycling_tension_effect"
+info = [5, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 3],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0xA7978A40, 101, 20],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 10],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0x4C0A14FA, the CRC-32 of its id) and the value the texts show as <VALUE>;
+# desc_text: the text below (0x0307740C, the CRC-32 of its id)
+[[VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_recycling_tension"
+from = "ps10053"
+cells = { desc_text = 0x0307740C }
+effects = [[0x4C0A14FA, 20, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_tension_desc"
+kind = "noun"
+add = true
+es = "Regate o bloqueo ganado con supertécnica:\\ntensión devuelta [CPASSIVE01]<VALUE> %[C]"
+en = "Dribble or block won with a special move:\\ntension back [CPASSIVE01]<VALUE>%[C]"
+fr = "Dribble ou blocage gagné avec une technique spéciale :\\ntension rendue [CPASSIVE01]<VALUE> %[C]"
+de = "Mit Spezialtechnik gewonnenes Dribbling oder Block:\\nSpannung zurück [CPASSIVE01]<VALUE> %[C]"
+it = "Dribbling o contrasto vinto con una tecnica speciale:\\ntensione restituita [CPASSIVE01]<VALUE>%[C]"
+pt = "Drible ou bloqueio vencido com técnica especial:\\ntensão devolvida [CPASSIVE01]<VALUE>%[C]"
+ja = "[必殺技/ひっさつわざ]でドリブル・ブロックに[勝/か]つと\\n[払/はら]ったテンションを[CPASSIVE01]<VALUE>％[C][返/かえ]す"
+zh_hans = "以必杀技赢得盘带或阻挡：\\n返还士气[CPASSIVE01]<VALUE>%[C]"
+zh_hant = "以必殺技贏得盤帶或阻擋：\\n返還士氣[CPASSIVE01]<VALUE>%[C]"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text
+# above, 0xA7978A40, the CRC-32 of this id)
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_tension_total"
+kind = "noun"
+add = true
+es = "Tensión devuelta al ganar con supertécnica <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Tension back on a special move win <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "Tension rendue sur une victoire en technique spéciale <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Spannung zurück nach Sieg mit Spezialtechnik <PASSIVE_COLOR><VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "Tensione restituita vincendo con una tecnica speciale <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "Tensão devolvida ao vencer com técnica especial <PASSIVE_COLOR><VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "[必殺技/ひっさつわざ][勝利/しょうり]でテンション[返還/へんかん]<PASSIVE_COLOR><VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "必杀技获胜时返还士气<PASSIVE_COLOR><VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "必殺技獲勝時返還士氣<PASSIVE_COLOR><VALUE>%[C]<OVER_PASSIVE_INFO>"

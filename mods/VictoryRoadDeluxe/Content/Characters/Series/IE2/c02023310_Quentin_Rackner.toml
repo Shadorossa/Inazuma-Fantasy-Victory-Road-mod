@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02023310"  # Quentin Rackner
+birthday = { month = 12, day = 9 }
+
+[edit.moves]
+whs00200 = 1  # Freeze Shot
+whs00400 = 1  # Emperor Penguin No. 2
+whs00440 = 11  # Eternal Blizzard
+who00180 = 25  # Whirlwind Cut
+
+[[edit.cards]]
+id = "c02023310"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 240, control = 240, technique = 223, pressure = 207, physical = 207, intelligence = 212, agility = 190, freedom = 33 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023310"
+tags = ["striker", "noble"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Quentin Rackner: Penguin King
+[[edit.embed.add]]
+id = "c02023310_penguin_king"
+blocks = ["ie2_family_penguin", "ie2_techniquepower_team_8", "ie2_card_c02023310"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023310"
+passive = "c02023310_penguin_king"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023310"
+passive = "signature_c02023310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Penguin King[C]\\n[CPASSIVE01]Emperor Penguin[C] technique power [CPASSIVE01]+8%[C]\\nfor the whole team"
+description.es = "[CPASSIVE01]Rey pingüino[C]\\nPoder de supertécnica [CPASSIVE01]Pingüino emperador[C] [CPASSIVE01]+8 %[C]\\npara todo el equipo"
+description.fr = "[CPASSIVE01]Roi pingouin[C]\\nPuissance des techniques spéciales [CPASSIVE01]Manchot empereur[C] [CPASSIVE01]+8 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Pinguinkönig[C]\\nStärke der [CPASSIVE01]Kaiserpinguin[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür das ganze Team"
+description.it = "[CPASSIVE01]Re pinguino[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Pinguino Imperatore[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Rei pinguim[C]\\nPoder das técnicas especiais [CPASSIVE01]Pinguins Imperiais[C] [CPASSIVE01]+8%[C]\\npara todo o time"
+description.ja = "[CPASSIVE01]ペンギンキング[C]\\nチーム全員の[CPASSIVE01]皇帝ペンギン[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]企鹅之王[C]\\n全队[CPASSIVE01]皇帝企鹅[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]企鵝之王[C]\\n全隊[CPASSIVE01]皇帝企鵝[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023310"
+hair = "#636C73"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

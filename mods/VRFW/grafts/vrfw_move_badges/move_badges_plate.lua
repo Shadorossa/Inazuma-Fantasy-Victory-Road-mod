@@ -23,3 +23,14 @@ for _, name in ipairs({"SetVisibleSkillItemLayer", "SetVisiblePersonalPlateLayer
     end
   end, { id = "VRFW.move_badges.visibility." .. name })
 end
+
+-- The game picks a move row's focus frame by the row's cap at each fill; VRFW.move_frame keeps that pick and draws the
+-- frame the row's parts ask for (graft move_badges_rows.lua).
+wrap_when_hosted("SetupSkillItemFocusFrame", function(game_frame)
+  return function(...)
+    if VRFW.move_frame == nil or VRFW.host.with_commands == nil then
+      return game_frame(...)
+    end
+    return VRFW.move_frame.through(game_frame, ...)
+  end
+end, { id = "VRFW.move_frame" })

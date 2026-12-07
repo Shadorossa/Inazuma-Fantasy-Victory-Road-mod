@@ -1,0 +1,11 @@
+type = "VRFW.Sound"
+schema = 2
+# Celestial Saw²: the move sound effect follows the three kick cuts of ev60_86001 (Content/Techniques/Hissatsu/IEAres/celestial_saw_cuts_Celestial_Saw2/Animations/celestial_saw_cuts/celestial_saw_cuts.toml).
+# Frames 0-264 play as in the base, the second kick replays frames 221-264 and the third kick resumes from frame 221 to the end.
+
+[[add]]
+kind = "sfx"
+id = "ev60_86001_me"
+from = "ev60_02910_me"
+bank = "waza_stream"
+segments = [[0, 264], [221, 264], [221, 399]]

@@ -18,11 +18,11 @@ node = { type = "name", doc = "the [[VRFW.RouteNode]] Name of the Chronicle boar
 cost_item = { type = "string", ref = "item", default = "", doc = "an item a draw takes (a name or 0x…): none = free" }
 cost_count = { type = "int", min = 0, max = 9999, default = 0, doc = "how many of cost_item each drawn player takes" }
 no_cost_text = { type = "string", default = "vrfw_gacha_no_cost", doc = "the window shown when the player has less of cost_item than the row costs (no draw): a text key or id" }
-count_text = { type = "string", default = "", doc = "the command row's second line: a text key or id with %d = how many of cost_item the player has; none = no second line" }
+count_text = { type = "string", default = "", doc = "the command row's second line: a text key or id with {1} = how many of cost_item the player has; none = no second line" }
 level = { type = "int", min = 1, max = 999, default = 1, doc = "the drawn player's level" }
 command = { type = "string", default = "vrfw_gacha_command", doc = "the node panel's command row (replaces the battle rows) when draw_commands names none: a text key or id" }
 draws = { type = "ints", min = 1, max = 12, default = [1], doc = "the node panel's command rows: how many players each row draws, in order (the result screen holds at most 12)" }
-draw_commands = { type = "strings", default = [], doc = "each row's text, in the order of draws: a text key or id; %d in the text = what the row costs; a row without one uses command" }
+draw_commands = { type = "strings", default = [], doc = "each row's text, in the order of draws: a text key or id; {1} in the text = what the row costs; a row without one uses command" }
 title = { type = "string", default = "", doc = "the pool's name where players are told how to get a card (BasicQOL's album): a menu_text key; none = the gacha is named without a place" }
 banner = { type = "string", default = "", doc = "the node panel's banner picture instead of the team's: a VRFW image name of the mod (content/images); none = the retail banner" }
 extensible = { type = "bool", default = false, doc = "other mods may add cards with [[VRFW.GachaAdd]] (the mod also lists <name> in mod.toml [exports] keys)" }

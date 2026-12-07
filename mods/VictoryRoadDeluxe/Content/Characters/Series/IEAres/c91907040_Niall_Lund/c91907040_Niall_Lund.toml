@@ -1,0 +1,72 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# A retail NPC, event or unused-row face with no playable character: an album-only character on the row's own chara_model.
+
+[[add]]
+id = "npc_face_020"  # index number 20, retail row c11907040_notplayer
+template = "stan_proud"
+row = "c91907040"
+voice = "none"
+
+[add.base_row]
+name_text = 0xEE5462B8
+short_name_text = 0
+upper_name_text = 0
+model = "c11907040_notplayer"
+description_text = 0
+
+[[add.cards]]
+id = "npc_faces_npc_face_020_card"
+from = "c03033360"
+rank = 3
+element = "wind"
+position = "mf"
+sub_position = "mf"
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c91907040"  # npc_face_020
+hair = "#AD7A41"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"
+zones = { face = "c11907040_face.png", hair = "c11907040_hair.png" }
+
+# Niall Lund: own stats and own passive Northern Light (owner 2026-12-03): first third of each half: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.npc_face_020"
+
+[[edit.cards]]
+id = "npc_faces_npc_face_020_card"
+growth = "normal"
+stats = { kick = 232, control = 244, technique = 260, pressure = 196, physical = 167, intelligence = 234, agility = 193, freedom = 140 }  # own stats: the VRD stats of its template card c03033360 with its own shift (+8 technique, +8 agility, -8 pressure, -8 kick)
+
+[edit.passive]
+id = "northern_light"
+name.en = "Northern Light"
+name.es = "Luz del norte"
+name.fr = "Lumière du nord"
+name.de = "Nordlicht"
+name.it = "Luce del nord"
+name.pt = "Luz do norte"
+name.ja = "北の光"
+name.zh_hans = "北方之光"
+name.zh_hant = "北方之光"
+icon = "VictoryRoadDeluxe.passive_dribble_self_clock"
+when = "first_third"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.npc_face_020"
+tags = ["trickster"]

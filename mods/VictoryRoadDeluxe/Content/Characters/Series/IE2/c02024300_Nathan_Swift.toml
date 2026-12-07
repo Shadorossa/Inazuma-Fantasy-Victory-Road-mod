@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02024300"  # Nathan Swift
+birthday = { month = 2, day = 1 }
+VRFW.MoveGrades = [
+  { Move = 0x3C843987, Grade = 1 },                         # Flurry Dash
+]
+celebrations = ["VictoryRoadDeluxe.cross_kazemaru"]
+celebration_auto = "VictoryRoadDeluxe.cross_kazemaru"
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+who00530 = 15  # Wind God's Dance
+whs01000 = 40  # Whirlwind Drop
+whs01120 = 45  # The Hurricane
+
+[[edit.cards]]
+id = "c02024300"  # FW/MF · wind
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 344, control = 277, technique = 281, pressure = 178, physical = 186, intelligence = 228, agility = 178, freedom = 188 }
+cells = { rogue_rarity = 5 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024300"
+tags = ["speedster", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02024300_black_phoenix"
+blocks = ["ie2_family_phoenix", "ie2_techniquepower_team_8_dark_emperors", "ie2_card_c02024300"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024300"
+passive = "c02024300_black_phoenix"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveFamily]]
+id = "ie2_family_phoenix"
+families = ["VictoryRoadDeluxe.Phoenix"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024300"
+passive = "signature_c02024300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Black Phoenix[C]\\n[CPASSIVE01]The Phoenix[C] technique power [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Dark Emperors[C]"
+description.es = "[CPASSIVE01]Fénix negro[C]\\nPoder de supertécnica [CPASSIVE01]fénix[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Emperadores Oscuros[C]"
+description.fr = "[CPASSIVE01]Phénix noir[C]\\nPuissance des techniques spéciales [CPASSIVE01]Phénix[C] [CPASSIVE01]+8 %[C]\\npour chaque allié d'[CPASSIVE01]Empereurs noirs[C]"
+description.de = "[CPASSIVE01]Schwarzer Phönix[C]\\nStärke der [CPASSIVE01]Phönix[C]-Supertechniken [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Dark Emperors[C]"
+description.it = "[CPASSIVE01]Fenice nera[C]\\nPotenza delle tecniche speciali [CPASSIVE01]Volo della Fenice[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Dark Emperors[C]"
+description.pt = "[CPASSIVE01]Fênix negra[C]\\nPoder das técnicas especiais [CPASSIVE01]A Fênix[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Imperadores da Escuridão[C]"
+description.ja = "[CPASSIVE01]黒きフェニックス[C]\\n[CPASSIVE01]ダークエンペラーズ[C]の味方全員の[CPASSIVE01]ザ・フェニックス[C]系の必殺技の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]黑色凤凰[C]\\n所有[CPASSIVE01]暗黑帝王[C]的队友的[CPASSIVE01]凤凰展翅[C]系必杀技威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]黑色鳳凰[C]\\n所有[CPASSIVE01]暗黑帝王[C]的隊友的[CPASSIVE01]鳳凰展翅[C]系必殺技威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024300"
+hair = "#6C9398"
+face = "#EFC096"
+iris = "#9E5230"
+skin = "#EFC096"

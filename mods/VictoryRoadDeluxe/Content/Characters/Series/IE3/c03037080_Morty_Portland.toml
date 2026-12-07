@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "morty_portland"  # Morty Portland
+
+[edit.moves]
+whd00140 = 19  # Defence Scan
+whd00580 = 29  # Desert Blast
+whd00400 = 30  # No Escape
+whd00620 = 32  # Iron Wall
+
+[[edit.cards]]
+id = "c03037080"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 180, control = 250, technique = 238, pressure = 180, physical = 205, intelligence = 203, agility = 207, freedom = 82 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037080"
+tags = ["brain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037080_calculation_of_the_rock"
+blocks = ["ie3_when_duel_won_by_team", "ie3_by_noble", "ie3_stack_max3_20s", "ie3_stat_self_technique_5", "ie3_card_c03037080"]
+icon = "VictoryRoadDeluxe.passive_technique_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037080"
+passive = "c03037080_calculation_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037080"
+passive = "signature_c03037080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Calculation of the Rock[C]\\nWhen a «Noble» teammate wins a duel:\\ntechnique [CPASSIVE01]+5%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Cálculo de la roca[C]\\nCuando un compañero «Noble» gana un duelo:\\ntécnica [CPASSIVE01]+5 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Calcul du roc[C]\\nQuand un coéquipier «Noble» gagne un duel :\\ntechnique [CPASSIVE01]+5 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Kalkül des Felsens[C]\\nWenn ein «Adel»-Mitspieler ein Duell gewinnt:\\nTechnik [CPASSIVE01]+5 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Calcolo della roccia[C]\\nQuando un compagno «Nobile» vince un duello:\\ntecnica [CPASSIVE01]+5%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Cálculo da rocha[C]\\nQuando um colega «Nobre» ganha um duelo:\\ntécnica [CPASSIVE01]+5%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]岩の計算[C]\\n「貴族」の味方のデュエル勝利時：テクニック[CPASSIVE01]+5％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]岩之计算[C]\\n「贵族」的队友赢得对决时：技术[CPASSIVE01]+5%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]岩之計算[C]\\n「貴族」的隊友贏得對決時：技術[CPASSIVE01]+5%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037080"
+hair = "#848D71"
+face = "#FFE1B1"
+iris = "#C9956B"
+skin = "#FFE1B1"

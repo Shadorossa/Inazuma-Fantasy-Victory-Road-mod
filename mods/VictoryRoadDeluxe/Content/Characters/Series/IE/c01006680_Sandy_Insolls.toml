@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sandy_insolls"  # Sandy Insolls
+
+[edit.moves]
+whd00340 = 26  # Volcano Cut
+who00490 = 30  # Kangaroo Kick
+who00010 = 41  # Clone Faker
+whd00640 = 45  # Vac Attack
+
+[[edit.cards]]
+id = "c01006680"  # MF/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 158, control = 248, technique = 221, pressure = 192, physical = 194, intelligence = 197, agility = 157, freedom = 119 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006680"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01006680_tireless_intuition"
+blocks = ["ie1_count_trickster_team_max3", "ie1_recasttime_self_minus3", "ie1_card_c01006680"]
+icon = "VictoryRoadDeluxe.passive_recast_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006680"
+passive = "c01006680_tireless_intuition"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006680"
+passive = "signature_c01006680"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006680"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Intuition[C]\\nPer «Trickster» teammate on the pitch:\\nrecast time [CPASSIVE01]-3%[C] (max 3)"
+description.es = "[CPASSIVE01]Intuición incansable[C]\\nPor cada compañero «Ilusionista» en el campo:\\ntiempo de recarga [CPASSIVE01]-3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Intuition infatigable[C]\\nPar coéquipier «Illusionniste» sur le terrain :\\ntemps de recharge [CPASSIVE01]-3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Unermüdliche Intuition[C]\\nPro «Trickser»-Mitspieler auf dem Platz:\\nAbklingzeit [CPASSIVE01]-3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Intuito instancabile[C]\\nPer ogni compagno «Illusionista» in campo:\\ntempo di ricarica [CPASSIVE01]-3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Intuição incansável[C]\\nPor cada colega «Ilusionista» em campo:\\ntempo de recarga [CPASSIVE01]-3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]疲れ知らずの直感[C]\\nピッチ上の「トリックスター」の味方1人につき：\\nリキャスト時間[CPASSIVE01]-3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]不倦直觉[C]\\n场上每有1名「幻术师」的队友：冷却时间[CPASSIVE01]-3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]不倦直覺[C]\\n場上每有1名「幻術師」的隊友：冷卻時間[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006680"
+hair = "#F8D8AF"
+face = "#A68768"
+iris = "#000000"
+skin = "#A68768"

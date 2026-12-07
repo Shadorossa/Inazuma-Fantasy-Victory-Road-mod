@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c03031480"  # Shane Pierce
+
+[edit.moves]
+who00080 = 1  # Zigzag Spark
+whs00200 = 10  # Freeze Shot
+who00200 = 38  # Heaven's Time
+whs01200 = 65  # Pegasus Shot
+
+[[edit.cards]]
+id = "c03031480"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 328, control = 298, technique = 335, pressure = 109, physical = 151, intelligence = 212, agility = 154, freedom = 126 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031480"
+tags = ["striker", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Shane Pierce: Chained Pegasus
+[[edit.embed.add]]
+id = "c03031480_chained_pegasus"
+blocks = ["ie3_count_divine_team_max3", "ie3_move_whs01200", "ie3_techniquepower_self_5", "ie3_card_c03031480"]
+icon = "VictoryRoadDeluxe.passive_forest_self_count"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031480"
+passive = "c03031480_chained_pegasus"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whs01200"
+moves = ["whs01200"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031480"
+passive = "signature_c03031480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Chained Pegasus[C]\\nPer «Divine» teammate on the pitch:\\npower of [CR]Pegasus Shot[C] [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Pegaso encadenado[C]\\nPor cada compañero «Divino» en el campo:\\npoder de [CR]Remate Pegaso[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Pégase enchaîné[C]\\nPar coéquipier «Divin» sur le terrain :\\npuissance de [CR]Tir pégase[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Gefesselter Pegasus[C]\\nPro «Göttlich»-Mitspieler auf dem Platz:\\nStärke von [CR]Pegasus-Schuss[C] [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Pegaso incatenato[C]\\nPer ogni compagno «Divino» in campo:\\npotenza di [CR]Colpo di Pegaso[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Pégaso acorrentado[C]\\nPor cada colega «Divino» em campo:\\npoder de [CR]Chute do Pégaso[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鎖につながれたペガサス[C]\\nピッチ上の「神」の味方1人につき：\\n[CR]ペガサスショット[C]の威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]锁链飞马[C]\\n场上每有1名「神圣」的队友：[CR]天马飞射[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]鎖鏈飛馬[C]\\n場上每有1名「神聖」的隊友：[CR]飛馬抽射[C]的威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031480"
+hair = "#CABA6E"
+face = "#FECAA5"
+iris = "#518178"
+skin = "#FECAA5"

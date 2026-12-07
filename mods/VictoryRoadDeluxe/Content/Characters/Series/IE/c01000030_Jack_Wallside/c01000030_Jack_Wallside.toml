@@ -1,0 +1,178 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01000030"  # Jack Wallside
+birthday = { month = 7, day = 28 }
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 78, control = 211, technique = 221, pressure = 265, physical = 248, intelligence = 320, agility = 201, freedom = 143 }
+celebrations = ["VictoryRoadDeluxe.cross_kabeyama"]
+celebration_auto = "VictoryRoadDeluxe.cross_kabeyama"
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c01000030"
+VRFW.MoveGrades = [
+  { Move = "whd00010", Grade = 1 },                         # The Wall
+]
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030_3"
+VRFW.MoveGrades = [
+  { Move = "whd00010", Grade = 1 },                         # The Wall
+]
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030_5"
+VRFW.MoveGrades = [
+  { Move = "whd00010", Grade = 1 },                         # The Wall
+]
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030_4"
+VRFW.MoveGrades = [
+  { Move = "whd00010", Grade = 1 },                         # The Wall
+]
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030_2"
+VRFW.MoveGrades = [
+  { Move = "whd00010", Grade = 1 },                         # The Wall
+]
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030@hero6"  # special card, list of card 0x0263ADA0
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030@hero7"  # special card, list of card 0x0263ADA0
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.cards]]
+id = "c01000030@fabled"  # special card, list of card 0x0263ADA0
+
+[edit.cards.moves]
+whd00010 = 1  # The Wall
+whd00350 = 23  # Stone Wall
+whd00680 = 35  # The Mountain
+whd00910 = 56  # Wall of Atlantis
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000030"
+tags = ["wall", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01000030_hold_the_lead"
+blocks = ["ie1_score_leading", "ie1_techniquepower_team_catch_block_2", "ie1_card_c01000030"]
+icon = "VictoryRoadDeluxe.passive_catch_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000030"
+passive = "c01000030_hold_the_lead"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000030"
+passive = "signature_c01000030"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000030"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hold the Lead[C]\\nWhen winning:\\n[CPASSIVE01]catch[C] and [CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Defender la ventaja[C]\\nSi va ganando:\\npoder de [CPASSIVE01]parada[C] y [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Défendre l'avantage[C]\\nSi son équipe mène :\\npuissance de [CPASSIVE01]arrêt[C] et [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Vorsprung verteidigen[C]\\nBei Führung:\\n[CPASSIVE01]Fang[C] und [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Difendere il vantaggio[C]\\nSe è in vantaggio:\\npotenza di [CPASSIVE01]parata[C] e [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Defender a vantagem[C]\\nSe estiver ganhando:\\npoder de [CPASSIVE01]defesa[C] e [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]リードを守れ[C]\\nリード中：チーム全員の[CPASSIVE01]キャッチ[C]と[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]守住领先[C]\\n领先时：全队[CPASSIVE01]扑救[C]和[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]守住領先[C]\\n領先時：全隊[CPASSIVE01]撲救[C]和[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000030"
+hair = "#355F49"
+face = "#E5A671"
+iris = "#2C2B26"
+skin = "#E5A671"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

@@ -1,0 +1,19 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Kit combination (docs/framework/kit-combination.md): the four kits a team set wears (field players and keepers, home
+# and away), kept in the save per team set (Scripts/kit_combination.lua); the card look run time dresses the players
+# that script lists.
+
+# (team set[, combination]) -> true and the four kits { field_home, keeper_home, field_away, keeper_away } (0 = the
+# team's kit), false when the team set has none; with `combination` (that table, or the four kits as four arguments) it
+# is saved first, `false` clears it
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_COMBINATION"
+handler = "KitCombination.Choice"
+
+# (team set[, combination]) -> true when shown: the team set's players show `combination` (a table or four arguments)
+# unsaved, `false` shows none (a whole kit's preview); no combination ends the preview and the saved one shows again
+[[VRFW.Command]]
+name = "CMND_VRFW_KIT_COMBINATION_PREVIEW"
+handler = "KitCombination.Preview"

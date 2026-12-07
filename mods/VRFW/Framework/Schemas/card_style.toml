@@ -1,5 +1,5 @@
 type = "VRFW.Framework.DeclSchema"
-# Declaration schema of the VRFW.Card.Style type, schema 1 (Items/Cards/Styles; docs/framework/card-style.md): a layer of a player card's 2D look. Read by Characters/Bank/Scripts/card_style.lua and applied by the composer Characters/Bank/Patches/all/088_card_style.lua.
+# Declaration schema of the VRFW.Card.Style type, schema 1 (Items/Cards/Styles; docs/framework/card-style.md): a layer of a player card's 2D look. Read by Features/CharacterBank/Scripts/card_style.lua and applied by the composer Features/CharacterBank/Patches/all/088_card_style.lua.
 schema = 1
 
 [[add]]
@@ -22,7 +22,9 @@ status_plate = { type = "table", doc = "sprite of the status plate and of the he
 personal_plate = { type = "table", doc = "sprite of the personal plate, by position", fields = { goalkeeper = { type = "string" }, defender = { type = "string" }, midfielder = { type = "string" }, forward = { type = "string" } } }
 spirit_set = { type = "table", doc = "sprite set NN of the spirit icon (spirit_ef / spirit_frame / spirit_base NN), by position", fields = { goalkeeper = { type = "int", min = 1 }, defender = { type = "int", min = 1 }, midfielder = { type = "int", min = 1 }, forward = { type = "int", min = 1 } } }
 drop_band = { type = "table", doc = "sprite of a drop list row's band, by position", fields = { goalkeeper = { type = "string" }, defender = { type = "string" }, midfielder = { type = "string" }, forward = { type = "string" } } }
-cards = { type = "strings", doc = "card names (chara_param id = crc32 of the name): the layer is an animated card frame of only these cards; with `frame_animation`, no other property" }
+cards = { type = "strings", doc = "card names (chara_param id = crc32 of the name): the layer is a card layer of only these cards (with `series`, of both); it gives only `frame_animation` and `moving_frame`" }
+series = { type = "strings", doc = "series ids (the `id` of a VRFW.Series; its row id is crc32 of it): the layer is a card layer of every card the card filter counts in these series; it gives only `frame_animation` and `moving_frame`" }
+moving_frame = { type = "string", values = ["avatar", "basara"], doc = "with `cards` / `series`: the game's moving card frame these cards show, avatar = the frame of the game's avatars' cards, basara = the Basara one; a card drawn at the Basara rarity keeps the Basara frame" }
 frame_animation = { type = "table", doc = "with `cards`: the card frame base sprites cycle through `frames` pictures every `seconds` on a clock, only while a menu runs that drew the card", fields = { large = { type = "string", required = true, doc = "format of the large base sprite of picture k (1-based, e.g. \"my_card_l%02d\"), served from the team00_01 atlas" }, small = { type = "string", required = true, doc = "format of the small base sprite of picture k" }, frames = { type = "int", min = 2, required = true, doc = "number of pictures in one loop" }, seconds = { type = "number", min = 0.1, required = true, doc = "length of one loop in seconds" } } }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 

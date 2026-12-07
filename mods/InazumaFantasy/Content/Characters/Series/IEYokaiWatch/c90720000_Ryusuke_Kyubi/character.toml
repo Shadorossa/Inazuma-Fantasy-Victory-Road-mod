@@ -1,0 +1,154 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Ryusuke Kyubi: forward, fire, on the retail c000101 (normal) skeleton, wearing his own clothes (Content/Characters/Series/IEYokaiWatch/c90720000_Ryusuke_Kyubi/Kits/ryusuke_outfit.toml; force_kit 1: no team kit replaces them).
+# Authored stats, inside the range of the 26 forward cards of this mod: kick and technique in their middle, the rest in their lower half.
+[[add]]
+id = "ryusuke"
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
+order = 209
+name = { all = "Ryusuke Kyubi" }
+short = { all = "Ryusuke" }
+upper = { all = "RYUSUKE KYUBI" }
+description = { all = """
+A boy with long silver hair
+who shoots flames like fox fire.""", es = """
+Un chico de largo pelo plateado
+que dispara llamas como fuegos fatuos de zorro.""", fr = """
+Un garçon aux longs cheveux argentés
+qui tire des flammes comme un feu de renard.""", de = """
+Ein Junge mit langem silbernem Haar,
+der Flammen wie Fuchsfeuer schießt.""", it = """
+Un ragazzo dai lunghi capelli d'argento
+che tira fiamme come fuochi di volpe.""", pt = """
+Um garoto de longo cabelo prateado
+que chuta chamas como fogo de raposa.""", ja = """
+[銀色/ぎんいろ]の[長/なが]い[髪/かみ]の[少年/しょうねん]。
+[狐火/きつねび]のような[炎/ほのお]のシュートを[放/はな]つ。""", zh_hans = """
+留着银色长发的少年，
+射出如狐火般的火焰射门。""", zh_hant = """
+留著銀色長髮的少年，
+射出如狐火般的火焰射門。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+
+[add.new_model]
+from = "c05029720"
+[add.new_model.cells]
+body = "c90720000_body"  # crc32("c90720000_body"), Tables/guest_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90720000/c90720000.g4md"
+clothes = "u90720000_10"  # crc32("u90720000_10"), his outfit, Content/Characters/Series/IEYokaiWatch/c90720000_Ryusuke_Kyubi/Kits/ryusuke_outfit.toml
+skin_color = "#FFE7BD"  # his skin: the most common colour of his face texture between mouth and eyes (the outfit's skin part draws the wearer's skin colour)
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+from = "c05029720"  # template: Luke Triton's card
+order = 209
+element = "fire"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 330, control = 245, technique = 265, pressure = 170, physical = 180, intelligence = 205, agility = 175, luck = 200, freedom = 0 }
+moves = [
+    { move = "whs00980", level = 1 },                     # Hellfire (shot, fire, 360)
+    { move = "who10070", level = 20 },                    # Ghoulish Glare (dribble, fire, 440)
+    { move = "whs01180", level = 38 },                    # Fireball Screw (shot, fire, 540)
+    { move = "whs02290", level = 60 },                    # Werewolf Howl (shot, fire, 640)
+  ]
+
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90720000"
+tags = ["mystic", "striker"]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01); his archetype tags above are always read (owner 2026-12-03).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Ryusuke Kyubi: Fox Fire — in the 2nd half, the power of his fire techniques +6 %
+[[add.embed.add]]
+id = "c90720000_fox_fire"
+blocks = ["ryusuke_half_2", "ryusuke_move_element_fire", "ryusuke_techniquepower_self_6", "ryusuke_card_c90720000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90720000"
+passive = "c90720000_fox_fire"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Ryusuke Kyubi: Fox Fire
+[[add.embed.VRFW.Half]]
+id = "ryusuke_half_2"
+halves = [2]
+
+[[add.embed.VRFW.MoveElement]]
+id = "ryusuke_move_element_fire"
+elements = ["fire"]
+
+[[add.embed.VRFW.TechniquePower]]
+id = "ryusuke_techniquepower_self_6"
+value = 6
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "ryusuke_card_c90720000"
+passive = "own_c90720000"
+unlock = "always"
+
+# Ryusuke Kyubi's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His silver hair is the hair colour, his pale skin the face and body skin, and the golden iris his iris (each the most
+# common colour of its zone, measured by the model build).
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90720000"
+head = "_face/90_FANTASY/c90720000/c90720000.g4tx"
+hair = "#EFE7FF"
+face = "#FFE7BD"
+iris = "#C6B208"
+skin = "#FFE7BD"
+# The painted zones of his head: skin and eyes on the face atlas, the hair on the head texture.
+zones = { face = "c90720000_face.png", hair = "c90720000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90720000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fox Fire[C]\\nIn the 2nd half:\\n[CPASSIVE01]fire[C] technique power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Fuego de zorro[C]\\nEn la 2.ª parte:\\npoder de las técnicas de [CPASSIVE01]fuego[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Feu de renard[C]\\nEn 2e mi-temps :\\npuissance des techniques de [CPASSIVE01]feu[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Fuchsfeuer[C]\\nIn der 2. Halbzeit:\\nStärke der [CPASSIVE01]Feuer[C]-Techniken [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Fuoco di volpe[C]\\nNel 2º tempo:\\npotenza delle tecniche di [CPASSIVE01]fuoco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Fogo de raposa[C]\\nNo 2.º tempo:\\npoder das técnicas de [CPASSIVE01]fogo[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]狐火[C]\\n後半：\\n[CPASSIVE01]火[C]属性の技の威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]狐火[C]\\n下半场：\\n[CPASSIVE01]火[C]属性技能威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]狐火[C]\\n下半場：\\n[CPASSIVE01]火[C]屬性技能威力[CPASSIVE01]+6%[C]"

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "toby_patient"  # Toby Patient
+
+[edit.moves]
+who00050 = 11  # Dash Accelerator
+whd00100 = 16  # Sumo Stomp
+whd00360 = 34  # Super Sumo Stomp
+whd00070 = 46  # Cyclone
+
+[[edit.cards]]
+id = "c01008970"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 139, control = 204, technique = 197, pressure = 238, physical = 182, intelligence = 270, agility = 203, freedom = 117 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008970"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Toby Patient: Tenacious Fence
+[[edit.embed.add]]
+id = "c01008970_tenacious_fence"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_self_block_5", "ie1_card_c01008970"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008970"
+passive = "c01008970_tenacious_fence"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008970"
+passive = "signature_c01008970"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008970"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tenacious Fence[C]\\nWhen his team scores:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Valla tenaz[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Clôture tenace[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Zäher Zaun[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Recinzione tenace[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Cerca tenaz[C]\\nQuando o seu time marca:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]粘り強い柵[C]\\n自チームのゴール時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]顽强栅栏[C]\\n己方进球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]頑強柵欄[C]\\n己方進球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008970"
+hair = "#817384"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

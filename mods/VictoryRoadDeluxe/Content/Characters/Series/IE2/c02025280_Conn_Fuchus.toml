@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "conn_fuchus"  # Conn Fuchus
+
+[edit.moves]
+whk00020 = 14  # Power Shield
+whk00350 = 30  # Double Rocket
+whk00210 = 33  # Blazing Knuckle
+whk00200 = 45  # Tsunami Wall
+
+[[edit.cards]]
+id = "c02025280"  # GK/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 211, technique = 216, pressure = 221, physical = 240, intelligence = 236, agility = 247, freedom = 58 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025280"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02025280_bonfire_watchtower"
+blocks = ["ie2_keepershotpower_self_minus8", "ie2_card_c02025280"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025280"
+passive = "c02025280_bonfire_watchtower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.KeeperShotPower]]
+id = "ie2_keepershotpower_self_minus8"
+side = "keeper"
+percent = -8
+target = "self"
+shooter_trait = "ie2_trait_cannon"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025280"
+passive = "signature_c02025280"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025280"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bonfire Watchtower[C]\\nPower of shots he faces from a «Cannon» opponent [CPASSIVE01]-8%[C]"
+description.es = "[CPASSIVE01]Atalaya de hoguera[C]\\nPoder de los tiros que recibe de un rival «Cañonero» [CPASSIVE01]-8 %[C]"
+description.fr = "[CPASSIVE01]Tour de guet du brasier[C]\\nPuissance des tirs qu'il reçoit d'un adversaire «Canonnier» [CPASSIVE01]-8 %[C]"
+description.de = "[CPASSIVE01]Wachturm des Feuers[C]\\nStärke der Schüsse auf ihn von einem «Kanonier»-Gegner [CPASSIVE01]-8 %[C]"
+description.it = "[CPASSIVE01]Torre di guardia del falò[C]\\nPotenza dei tiri che riceve da un avversario «Cannoniere» [CPASSIVE01]-8%[C]"
+description.pt = "[CPASSIVE01]Atalaia da fogueira[C]\\nPoder dos chutes que sofre de um adversário «Canhoneiro» [CPASSIVE01]-8%[C]"
+description.ja = "[CPASSIVE01]焚き火の物見櫓[C]\\n「キャノン」の相手から受けるシュートの威力[CPASSIVE01]-8％[C]"
+description.zh_hans = "[CPASSIVE01]篝火瞭望塔[C]\\n所受「重炮手」的对手射门的威力[CPASSIVE01]-8%[C]"
+description.zh_hant = "[CPASSIVE01]篝火瞭望塔[C]\\n所受「重砲手」的對手射門的威力[CPASSIVE01]-8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025280"
+hair = "#5AA898"
+face = "#FABC71"
+iris = "#356C88"
+skin = "#FABC71"

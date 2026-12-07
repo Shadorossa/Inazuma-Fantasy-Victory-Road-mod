@@ -55,9 +55,28 @@ function Bytes.before_zero(text)
   return text
 end
 
+-- Hex pair -> byte and byte -> upper hex pair, built once: gsub replaces through a table without a Lua call per byte (a
+-- function per pair took ~45 ms for the team templates' 44 stored sets at each read after a load, owner log 2026-12-05).
+local FROM_HEX, TO_HEX = {}, {}
+for v = 0, 255 do
+  local up = string.format("%02X", v)
+  FROM_HEX[up], FROM_HEX[up:lower()] = char(v), char(v)
+  FROM_HEX[up:sub(1, 1) .. up:sub(2, 2):lower()] = char(v)
+  FROM_HEX[up:sub(1, 1):lower() .. up:sub(2, 2)] = char(v)
+  TO_HEX[char(v)] = up
+end
+
 --- Advanced: The bytes of the hex digits `hex_text` (a bad digit pair gives 0).
 function Bytes.from_hex_text(hex_text)
-  return (hex_text:gsub("..", function(pair) return char(tonumber(pair, 16) or 0) end))
+  if hex_text:find("[^%x]") then
+    return (hex_text:gsub("..", function(pair) return char(tonumber(pair, 16) or 0) end))
+  end
+  return (hex_text:gsub("..", FROM_HEX))
+end
+
+--- Advanced: The upper-case hex digits of the bytes `text` (two per byte).
+function Bytes.hex_text(text)
+  return (text:gsub(".", TO_HEX))
 end
 
 --- Advanced: The 8 hex digits of `word`.

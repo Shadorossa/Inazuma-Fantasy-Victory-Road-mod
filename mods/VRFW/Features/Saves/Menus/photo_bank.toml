@@ -1,0 +1,13 @@
+type = "VRFW.Menu"
+# The photo bank's page keys in «Gestión de fotos» (docs/framework/photo-bank.md): L3 / R3 (CMD_FUNC5 / CMD_FUNC6) on the
+# photo list send the functions the menu's patch turns into a page turn (Patches/photo_manage_menu/150_photo_bank.lua).
+# Not L1 / R1: kizuna_menu, one of the menus that open this one, binds them on its photo, seal and paste-list layers.
+# CMD_FUNC5 / CMD_FUNC6 are free in photo_manage_menu, rpg_save_menu, savedata_management_menu and kizuna_menu.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "photo_manage_menu"
+add_commands = [
+    { layer = "system02_01_photo_list_locator", input = "CMD_FUNC5", command = "CMD_FUNCTION", arg = "vrfw_photo_bank_prev", flag = 1 },
+    { layer = "system02_01_photo_list_locator", input = "CMD_FUNC6", command = "CMD_FUNCTION", arg = "vrfw_photo_bank_next", flag = 1 },
+]

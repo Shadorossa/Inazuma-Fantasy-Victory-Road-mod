@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "adam_montayne"  # Adam Montayne
+VRFW.MoveGrades = [
+  { Move = 0x029E7B25, Grade = 1 },                         # Gaia Break
+]
+
+[edit.moves]
+who00490 = 13  # Kangaroo Kick
+whs00750 = 27  # Gaia Break
+who00390 = 32  # Mole Shuffle
+whd00680 = 60  # The Mountain
+
+[[edit.cards]]
+id = "c03037550"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 362, control = 208, technique = 150, pressure = 123, physical = 216, intelligence = 127, agility = 207, freedom = 80 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03037550"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03037550_thirst_of_the_rock"
+blocks = ["ie3_score_trailing", "ie3_stat_self_kick_5", "ie3_card_c03037550"]
+icon = "VictoryRoadDeluxe.passive_kick_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03037550"
+passive = "c03037550_thirst_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03037550"
+passive = "signature_c03037550"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03037550"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Thirst of the Rock[C]\\nWhen losing: kick [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Sed de la roca[C]\\nSi va perdiendo: tiro [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Soif du rocher[C]\\nSi son équipe est menée : tir [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Durst des Felsens[C]\\nBei Rückstand: Schuss [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Sete della roccia[C]\\nSe è in svantaggio: tiro [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Sede da rocha[C]\\nSe estiver perdendo: chute [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]岩の渇望[C]\\nビハインド中：キック[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之渴望[C]\\n落后时：脚力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之渴望[C]\\n落後時：腳力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03037550"
+hair = "#3F3630"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

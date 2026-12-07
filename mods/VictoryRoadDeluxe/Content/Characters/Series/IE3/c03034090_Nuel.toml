@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nuel"  # Nuel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00610 = 1  # Racing Flame
+whs01270 = 61  # Double Jaw
+who00570 = 69  # Echo Ball
+
+[[edit.cards]]
+id = "c03034090"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 259, technique = 285, pressure = 207, physical = 162, intelligence = 262, agility = 193, freedom = 15 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034090"
+tags = ["divine", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nuel: Chorus of Trumpets
+[[edit.embed.add]]
+id = "c03034090_chorus_of_trumpets"
+blocks = ["ie3_stat_team_technique_6_sky_team", "ie3_card_c03034090"]
+icon = "VictoryRoadDeluxe.passive_technique_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034090"
+passive = "c03034090_chorus_of_trumpets"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_technique_6_sky_team"
+value = 6
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "ie3_trait_sky_team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034090"
+passive = "signature_c03034090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Chorus of Trumpets[C]\\nTechnique [CPASSIVE01]+6%[C]\\nfor every teammate from [CPASSIVE01]Apostles from the Sky[C]"
+description.es = "[CPASSIVE01]Coro de trompetas[C]\\nTécnica [CPASSIVE01]+6 %[C] para cada aliado de [CPASSIVE01]Sky Team[C]"
+description.fr = "[CPASSIVE01]Chœur de trompettes[C]\\nTechnique [CPASSIVE01]+6 %[C]\\npour chaque allié de [CPASSIVE01]Messagers du ciel[C]"
+description.de = "[CPASSIVE01]Trompetenchor[C]\\nTechnik [CPASSIVE01]+6 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Himmlische Herolde[C]"
+description.it = "[CPASSIVE01]Coro di trombe[C]\\nTecnica [CPASSIVE01]+6%[C] per ogni alleato di [CPASSIVE01]Daystar[C]"
+description.pt = "[CPASSIVE01]Coro de trombetas[C]\\nTécnica [CPASSIVE01]+6%[C] para cada aliado de [CPASSIVE01]Apóstolos dos Céus[C]"
+description.ja = "[CPASSIVE01]トランペットの合唱[C]\\n[CPASSIVE01]天空の使徒[C]の味方全員のテクニック[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]号角合唱[C]\\n所有[CPASSIVE01]天空的使者[C]的队友的技术[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]號角合唱[C]\\n所有[CPASSIVE01]天空的使者[C]的隊友的技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034090"
+hair = "#E9EBEA"
+face = "#FFE1B2"
+iris = "#483B2A"
+skin = "#FFE0B1"

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nev_puffer"  # Nev Puffer
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+who00230 = 20  # Moonsault
+whd00390 = 56  # Double Cyclone
+whs01070 = 56  # Odin Sword
+
+[[edit.cards]]
+id = "c02027480"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 103, control = 205, technique = 189, pressure = 266, physical = 250, intelligence = 316, agility = 211, freedom = 162 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02027480"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02027480_moss_trench"
+blocks = ["ie2_holder_cannon_opponents", "ie2_techniquepower_self_block_6", "ie2_card_c02027480"]
+icon = "VictoryRoadDeluxe.passive_block_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02027480"
+passive = "c02027480_moss_trench"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02027480"
+passive = "signature_c02027480"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02027480"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Moss Trench[C]\\nWhile a «Cannon» opponent has the ball:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Trinchera de musgo[C]\\nCuando un rival «Cañonero» tiene el balón:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Tranchée de mousse[C]\\nQuand un adversaire «Canonnier» a le ballon :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Moosgraben[C]\\nWenn ein «Kanonier»-Gegner den Ball hat:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Trincea di muschio[C]\\nQuando un avversario «Cannoniere» ha palla:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Trincheira de musgo[C]\\nQuando um adversário «Canhoneiro» tem a bola:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]苔の塹壕[C]\\n「キャノン」の相手がボール保持中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]苔藓战壕[C]\\n「重炮手」的对手持球时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]苔蘚戰壕[C]\\n「重砲手」的對手持球時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02027480"
+hair = "#336475"
+face = "#F1B67C"
+iris = "#806085"
+skin = "#F1B67C"

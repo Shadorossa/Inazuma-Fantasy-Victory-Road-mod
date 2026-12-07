@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sonny_wukong"  # Sonny Wukong
+
+[edit.moves]
+who00190 = 5  # Monkey Turn
+whs00530 = 22  # Kung Fu Fighting
+whs00550 = 30  # Gyro Head
+whs00260 = 50  # Triangle Z
+
+[[edit.cards]]
+id = "c03038410"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 242, technique = 215, pressure = 193, physical = 171, intelligence = 196, agility = 186, freedom = 75 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038410"
+tags = ["striker", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038410_second_wind_of_ardor"
+blocks = ["ie3_staminarecovery_team_5", "ie3_card_c03038410"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038410"
+passive = "c03038410_second_wind_of_ardor"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038410"
+passive = "signature_c03038410"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038410"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Second Wind of Ardor[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Segundo viento del ardor[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Second souffle de l'ardeur[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Zweiter Atem der Inbrunst[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Secondo fiato dell'ardore[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Segundo fôlego do ardor[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]灼熱のセカンドウィンド[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]炽热之第二口气[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]熾熱之第二口氣[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038410"
+hair = "#853C00"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

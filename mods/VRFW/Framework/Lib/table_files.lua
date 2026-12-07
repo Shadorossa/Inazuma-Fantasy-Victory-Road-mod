@@ -13,6 +13,8 @@ local M = {
   MENU_CHARA_MODEL_POSE_CONFIG = GAMEDATA .. "menu/menu_chara_model_pose_config",
   GROWTH_TABLE_CONFIG = GAMEDATA .. "character/growth_table_config",
   TEAM_CONFIG = GAMEDATA .. "team/team_config",
+  EFF_CHR_TRIGGER = "data/common/effect/eff_chr_trigger",
+  CMD_EFFECT_CONFIG = "data/common/effect/cmd_effect_config",
 }
 
 local KEYS = {}   -- stem -> the key answered
@@ -82,49 +84,16 @@ local _, warn = VRFW.logger("table_files")
 local u32 = Id.unsigned
 local GAMES = nil
 
--- a cell of VRFW.table.raw: a value, or a table whose first item is the value
-local function cell(v)
-  if type(v) == "table" then return v[1] end
-  return v
-end
-
--- [game id] = { [difficulty] = team, first = team, levels = { [difficulty] = level } } of soccer_game_info.
--- Only the cells it needs are read (VRFW.table.raw with column numbers): the whole entries of the file (every column of
--- thousands of difficulty rows) ran a small script VM out of memory (a walk scene built on a training field map).
-local function read_games()
-  local out = {}
-  local key = VRFW.table.source("soccer/soccer_game_info")
-  local info = VRFW.table.raw(key, "SOCCER_GAME_INFO", { 1 })
-  local refs = VRFW.table.raw(key, "SOCCER_GAME_INFO_REF_DIFFICULTY", { 1, 2 })
-  local diffs = VRFW.table.raw(key, "SOCCER_GAME_DIFFICULTY", { 1, 2, 3 })
-  if type(info) ~= "table" or type(refs) ~= "table" or type(diffs) ~= "table" or #refs ~= #info then
-    error("soccer_game_info: the game rows and their difficulty refs do not match")
-  end
-  for i, g in ipairs(info) do
-    local first, count = tonumber(cell(refs[i][1])) or 0, tonumber(cell(refs[i][2])) or 0
-    local t = { levels = {} }
-    for k = first + 1, first + count do
-      local d = diffs[k]
-      local difficulty, team = d and (tonumber(cell(d[1])) or 0), d and u32(cell(d[2]) or 0)
-      if team and team ~= 0 then
-        if t[difficulty] == nil then t[difficulty], t.levels[difficulty] = team, tonumber(cell(d[3])) end
-        if t.first == nil then t.first = team end
-      end
-    end
-    out[u32(cell(g[1]) or 0)] = t
-  end
-  return out
-end
-
--- the games' table, built once per VM and kept between starts (it is game data only)
+-- the games' table, read once per VM: [game id] = { [difficulty] = team, first = team, levels = { [difficulty] = level } }
+-- of soccer_game_info, the prebuilt table `soccer_game_rows` (built in Rust from the game table: prebuilt/soccer_games.rs)
 local function games()
   if GAMES then return GAMES end
-  local ok, t = pcall(VRFW.derived, "soccer_game_rows", nil, read_games)
-  if ok and type(t) == "table" then
+  local ok, t = pcall(VRFW.prebuilt, "soccer_game_rows")
+  if ok and type(t) == "table" and t.missing == nil then
     GAMES = t
   else
     GAMES = {}
-    warn("soccer_game_info not readable (" .. tostring(t) .. ")")
+    warn("soccer_game_info not readable (" .. tostring(ok and type(t) == "table" and t.missing or t) .. ")")
   end
   return GAMES
 end

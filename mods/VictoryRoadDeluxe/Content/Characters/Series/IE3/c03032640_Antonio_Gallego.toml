@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "antonio_gallego"  # Antonio Gallego
+
+[edit.moves]
+whd00650 = 10  # Yo-Yo Ball
+whd00670 = 13  # Stone Prison
+whd00220 = 39  # About Face
+whd00560 = 57  # Barbarian Shield
+
+[[edit.cards]]
+id = "c03032640"  # DF/GK · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 166, technique = 150, pressure = 262, physical = 201, intelligence = 254, agility = 228, freedom = 53 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032640"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Antonio Garrido: Hundred Hands
+[[edit.embed.add]]
+id = "c03032640_hundred_hands"
+blocks = ["ie3_move_whk00630", "ie3_techniquepower_self_10", "ie3_card_c03032640"]
+icon = "VictoryRoadDeluxe.passive_catch_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032640"
+passive = "c03032640_hundred_hands"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whk00630"
+moves = ["whk00630"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032640"
+passive = "signature_c03032640"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032640"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Hundred Hands[C]\\nPower of [CR]Million Hands[C] [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Cien manos[C]\\nPoder de [CR]Millón de manos[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Cent mains[C]\\nPuissance de [CR]Mur de mains[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Hundert Hände[C]\\nStärke von [CR]Multihand[C] [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Cento mani[C]\\nPotenza di [CR]Mani Multiple[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Cem mãos[C]\\nPoder de [CR]Milhões de Mãos[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]百の手[C]\\n[CR]ミリオンハンズ[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]百手[C]\\n[CR]百万雄掌[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]百手[C]\\n[CR]百萬雄掌[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032640"
+hair = "#394759"
+face = "#C9956B"
+iris = "#557300"
+skin = "#C9956B"

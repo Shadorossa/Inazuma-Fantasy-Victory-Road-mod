@@ -1,0 +1,108 @@
+type = "VRFW.Menu.Showroom"
+# The trophy room (docs/plans/mods/victoryroaddeluxe-achievements-trophy-room.md, owner design 2026-11-23): the
+# achievements in rooms of nine places, one wing (tab) per category. The places are the approved sketch's (f6f:
+# research/scripts/achievements_trophy_sketch_f2.py of the scratch repo, 1920 x 1080 canvas): four on tall pedestals at
+# the back, five on low pedestals in front, zigzagging 130 px apart; the back row is listed first, so the sorted list
+# fills it first. Nine places = nine achievements per room: the rooms of a wing are computed from this list. A place's
+# `scale` draws the figure and base sprites (Images/TrophyFigures, Images/TrophyBases) so the base's disk (294 px wide
+# in its sprite) is 90 px wide at the back and 126 px in front, as the owner-approved preview of wave W1
+# (research/scripts/trophy_room_w1_preview.py of the scratch repo).
+schema = 1
+
+[[add]]
+id = "achievements"
+source = "CMND_VRFW_ACHIEVEMENT_ENTRIES"
+claim = "CMND_VRFW_ACHIEVEMENT_CLAIM"
+claim_all = "CMND_VRFW_ACHIEVEMENT_CLAIM_ALL"
+title = "evt_achievement_trophy_title"
+sub = "evt_achievement_screen_title"
+# the room's pictures (Menus/ScreenArt/trophy_room.toml) and the atlas of the grade bases (the figures keep the default
+# rule: one atlas per figure sprite)
+art = "victoryroaddeluxe_trophy_room"
+base_atlas = "#/menu/220_img/victoryroaddeluxe_trophy_bases/victoryroaddeluxe_trophy_bases.g4tx"
+place = [
+  { x = 285, y = 612, row = 1, pedestal = "tall", scale = 0.306 },
+  { x = 545, y = 612, row = 1, pedestal = "tall", scale = 0.306 },
+  { x = 805, y = 612, row = 1, pedestal = "tall", scale = 0.306 },
+  { x = 1065, y = 612, row = 1, pedestal = "tall", scale = 0.306 },
+  { x = 155, y = 930, row = 2, pedestal = "low", scale = 0.429 },
+  { x = 415, y = 930, row = 2, pedestal = "low", scale = 0.429 },
+  { x = 675, y = 930, row = 2, pedestal = "low", scale = 0.429 },
+  { x = 935, y = 930, row = 2, pedestal = "low", scale = 0.429 },
+  { x = 1195, y = 930, row = 2, pedestal = "low", scale = 0.429 },
+]
+
+# The sprites' own geometry, the renderer's one rule for every figure and base (research/scripts/sd/figure_sprites.py of
+# the scratch repo; the image TOMLs say the same): a figure is 512 x 512 with its ground point at figure_anchor and its
+# head below row figure_top; a base is 384 x 160, its top centre (where a figure stands) at base_anchor and its disk's
+# bottom on row base_bottom.
+[add.layout.sprite]
+figure = [512, 512]
+figure_anchor = [256, 468]
+figure_top = 110
+base = [384, 160]
+base_anchor = [192, 44]
+base_bottom = 119
+
+# The room's pieces (Images/TrophyRoom, cut from the sketch f6f) in the hall's box: wall, floor and the left doorways and
+# plaque as [x, y, w, h] (the right ones mirrored); the L1 / R1 glyph glyph_dy px above a plaque; the light cones (w, h)
+# from hall row cone_top; the wall's light pool [centre y, w, h] behind a pedestal that has one; the floor pool (w, h);
+# the focus frame (w, h at scale 1) frame_pad px above the figure's head and below the base; the claim badge (w, h)
+# badge_dy px above the figure's head.
+[add.layout.room]
+wall = [0, 0, 1232, 460]
+floor = [0, 460, 1232, 404]
+door_lit = [0, 164, 156, 348]
+door_dark = [27, 201, 128, 264]
+plaque = [40, 157, 104, 32]
+glyph_dy = -24
+cone_top = 118
+cone = [200, 388]
+wall_pool = [266, 156, 384]
+floor_pool = [232, 68]
+frame = [164, 340]
+frame_pad = [26, 8]
+badge = [116, 28]
+badge_dy = 22
+
+# The pedestals by kind: the picture's size, the pixel of it where the base's disk bottom stands (stand), how far above
+# the place's point that is (lift), the engraved name's middle name_dy px above the place's point in a box name_w wide,
+# the floor pool's centre floor_pool_dy px above the point, whether the wall's light pool shows behind it, and the
+# light cone's bottom cone_dy px below the point.
+[add.layout.pedestal.tall]
+size = [208, 200]
+stand = [103, 11]
+lift = 169
+name_dy = 81
+name_w = 112
+floor_pool_dy = -23
+wall_pool = true
+cone_dy = 28
+
+[add.layout.pedestal.low]
+size = [260, 132]
+stand = [130, 14]
+lift = 95
+name_dy = 42
+name_w = 140
+floor_pool_dy = 30
+wall_pool = false
+cone_dy = 0
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# The trophy room's title in the header (its sub line is evt_achievement_screen_title).
+[[add.embed.add]]
+id = "evt_achievement_trophy_title"
+text.en = "Trophies"
+text.es = "Trofeos"
+text.fr = "Trophées"
+text.de = "Trophäen"
+text.it = "Trofei"
+text.pt = "Troféus"
+text.ja = "トロフィー"
+text.zh_hans = "奖杯"
+text.zh_hant = "獎盃"

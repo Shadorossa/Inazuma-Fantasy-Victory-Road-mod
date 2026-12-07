@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "joan_asensi"  # Joan Asensi
+birthday = { month = 1, day = 14 }
+
+[edit.moves]
+whs03160 = 13  # Double-Trouble
+whs01430 = 20  # Celestial Smash
+who00070 = 30  # Scorching Tackle
+whs00980 = 38  # Hellfire
+
+[[edit.cards]]
+id = "c07130020"  # FW/MF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 304, control = 254, technique = 238, pressure = 182, physical = 188, intelligence = 208, agility = 184, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07130020"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Joan Asensi: Celestial Strike
+[[edit.embed.add]]
+id = "c07130020_celestial_strike"
+blocks = ["gx_ares_when_goal_by_teammate", "gx_ares_by_los_invencibles", "gx_ares_stack_max3_0s_per_half", "gx_ares_techniquepower_self_shoot_5", "gx_ares_card_c07130020"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07130020"
+passive = "c07130020_celestial_strike"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "gx_ares_by_los_invencibles"
+trait = "gx_ares_trait_los_invencibles"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07130020"
+passive = "signature_c07130020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07130020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Celestial Strike[C]\\nWhen a teammate from [CPASSIVE01]Los Invencibles[C] scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Golpe celestial[C]\\nCuando un aliado de [CPASSIVE01]Gigantes Invencibles[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Coup céleste[C]\\nQuand un allié de [CPASSIVE01]Los Invencibles[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Himmlischer Schlag[C]\\nWenn ein Mitspieler von [CPASSIVE01]Los Invencibles[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Colpo celeste[C]\\nQuando un alleato di [CPASSIVE01]Giganti Invincibili[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Golpe celestial[C]\\nQuando um aliado de [CPASSIVE01]Colossos Invencíveis[C] marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]天の一撃[C]\\n[CPASSIVE01]無敵のジャイアント[C]の味方のゴール時：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]天界一击[C]\\n[CPASSIVE01]无敌巨人[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]天界一擊[C]\\n[CPASSIVE01]無敵巨人[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07130020"
+hair = "#FFB9A0"
+face = "#BA835A"
+iris = "#9BB3EF"
+skin = "#BA835A"

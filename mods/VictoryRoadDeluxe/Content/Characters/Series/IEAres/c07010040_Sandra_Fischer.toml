@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c07010040"  # Sandra Fischer
+birthday = { month = 6, day = 1 }
+
+[edit.moves]
+whk01400 = 13  # Maelstrom the Hand
+whk01410 = 20  # Mermaid's Veil
+whk00360 = 30  # Flower Power
+whk00590 = 38  # Barrier Reef
+
+[[edit.cards]]
+id = "c07010040"  # GK/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 213, technique = 205, pressure = 251, physical = 217, intelligence = 257, agility = 251, freedom = 144 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07010040"
+tags = ["wall", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sandra Fischer: Siren's Veil
+[[edit.embed.add]]
+id = "c07010040_siren_s_veil"
+blocks = ["gx_ares_count_raimon_rosters_team_max3", "gx_ares_techniquepower_self_catch_5", "gx_ares_card_c07010040"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07010040"
+passive = "c07010040_siren_s_veil"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07010040"
+passive = "signature_c07010040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07010040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Siren's Veil[C]\\nPer teammate from [CPASSIVE01]Raimon[C] on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Velo de sirena[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Voile de sirène[C]\\nPar allié de [CPASSIVE01]Raimon[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Sirenenschleier[C]\\nPro Mitspieler von [CPASSIVE01]Raimon[C] auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Velo della sirena[C]\\nPer ogni alleato di [CPASSIVE01]Raimon[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Véu de sereia[C]\\nPor cada aliado de [CPASSIVE01]Raimon[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]セイレーンのヴェール[C]\\nピッチ上の[CPASSIVE01]雷門中[C]の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（最大3人）"
+description.zh_hans = "[CPASSIVE01]海妖面纱[C]\\n场上每有1名[CPASSIVE01]雷门中学[C]的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]海妖面紗[C]\\n場上每有1名[CPASSIVE01]雷門中學[C]的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010040"
+hair = "#4A6367"
+face = "#FFDECD"
+iris = "#2C3862"
+skin = "#FFDECD"

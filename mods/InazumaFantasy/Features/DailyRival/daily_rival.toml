@@ -1,0 +1,64 @@
+type = "VRFW.Team.StandInRival"
+schema = 1
+# The Daily Legendary Rival (docs/framework/stand-in-rival.md): the first row of the «Inazuma Eleven Fantasy» free-match
+# section plays, each UTC day, another team of the free-match list's LEGENDARY HERO class (one with at least 11 players),
+# every player at the row's level (its class and level: the row's VRFW.Difficulties in Content/Teams/free_match_sections.toml).
+# Beating it pays 10 Passion Points once a day and sends the signal the achievement daily_rival_beaten counts
+# (Content/Achievements/achievements.toml). The list hides its players and says when the next rival comes.
+
+[[add]]
+id = "daily_legendary_rival"
+game = "inazuma_fantasy_daily_legendary_rival"
+slot = "evt_ct_ft_daily_legendary_rival"  # Features/DailyRival/ct_ft_daily_legendary_rival_Rival_of_the_Day/ct_ft_daily_legendary_rival_Rival_of_the_Day.toml
+class = 9
+refresh = "day"
+min_players = 11
+flat_level = true
+hide_players = true
+signal = "InazumaFantasy.daily_rival_beaten"
+reward_item = "tk_bb000001"  # Passion Points
+reward_count = 10
+guide_text = "InazumaFantasy.daily_rival_guide"  # embedded in this record
+open_text = "InazumaFantasy.daily_rival_open"
+beaten_text = "InazumaFantasy.daily_rival_done"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "InazumaFantasy.daily_rival_guide"
+text.en = "New in {1}H:{2}M | {3}"
+text.es = "Nuevo en {1}H:{2}M | {3}"
+text.fr = "Nouveau dans {1}H:{2}M | {3}"
+text.de = "Neu in {1}H:{2}M | {3}"
+text.it = "Nuovo tra {1}H:{2}M | {3}"
+text.pt = "Novo em {1}H:{2}M | {3}"
+text.ja = "次のライバルまで {1}H:{2}M | {3}"
+text.zh_hans = "距下一个对手 {1}H:{2}M | {3}"
+text.zh_hant = "距下一個對手 {1}H:{2}M | {3}"
+
+[[add.embed.add]]
+id = "InazumaFantasy.daily_rival_done"
+text.en = "Beaten today · +{1} Passion Points received"
+text.es = "Superado hoy · +{1} Puntos de pasión recibidos"
+text.fr = "Battu aujourd'hui · +{1} Points de passion reçus"
+text.de = "Heute besiegt · +{1} Leidenschaftspunkte erhalten"
+text.it = "Battuto oggi · +{1} Punti passione ricevuti"
+text.pt = "Vencido hoje · +{1} Pontos de paixão recebidos"
+text.ja = "本日クリア済み · 情熱ポイント+{1}獲得"
+text.zh_hans = "今日已击败 · 已获得热情点数+{1}"
+text.zh_hant = "今日已擊敗 · 已獲得熱情點數+{1}"
+
+[[add.embed.add]]
+id = "InazumaFantasy.daily_rival_open"
+text.en = "x{1} Passion Pts"
+text.es = "x{1} P. de pasión"
+text.fr = "x{1} Pts de passion"
+text.de = "x{1} Leidenschaftsp."
+text.it = "x{1} P. passione"
+text.pt = "x{1} P. de paixão"
+text.ja = "x{1} 情熱pt"
+text.zh_hans = "x{1} 热情点"
+text.zh_hant = "x{1} 熱情點"

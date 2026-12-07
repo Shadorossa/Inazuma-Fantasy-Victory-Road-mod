@@ -8,7 +8,8 @@ local _, warn = VRFW.logger("name_tags")
 
 local CHARA_TAG_LIST = "m_charaNameTagConfigList"
 local MAP_TAG_LIST = "m_mapNameTagConfigList"
-local SETTINGS_GLOBAL = "Game.Settings"
+-- the game settings object: [game root] + Game.RootSettings (the built-in root resolves in every mod's VM)
+local GAME_ROOT, ROOT_SETTINGS = "game_root", "Game.RootSettings"
 local ORIGINAL_NAMES_FIELD = "GameSettings.CharacterNames"
 
 local CHARA_TAGS = nil -- tag id -> { chara, override }
@@ -67,7 +68,8 @@ end
 --- Advanced: True when the original names option is on.
 function M.original_names()
   local okf, at = pcall(VRFW.game.field, ORIGINAL_NAMES_FIELD)
-  local settings = VRFW.game.global(SETTINGS_GLOBAL)
+  local root, member = VRFW.game.global(GAME_ROOT), VRFW.game.field(ROOT_SETTINGS)
+  local settings = root and type(member) == "number" and Memory.read_pointer(root + member) or nil
   if not (okf and type(at) == "number") or not settings then return false end
   local b = Memory.read("u8", settings + at)
   return b ~= nil and b ~= 0

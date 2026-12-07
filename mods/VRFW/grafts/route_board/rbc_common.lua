@@ -2,6 +2,7 @@
 VRFW.route_board_commands = VRFW.route_board_commands or {}
 VRFW.route_board_commands.STEM = "vs_route_town_command_select_menu"
 VRFW.route_board_commands.LOCALS = {
+  n = {function() return n end, function(v) n = v end},             -- the piece's index on the board
   n2 = {function() return n2 end, function(v) n2 = v end},         -- the piece's save slot (statusFlagIndex)
   n4 = {function() return n4 end, function(v) n4 = v end},         -- the piece's game id
   n6 = {function() return n6 end, function(v) n6 = v end},         -- the battle list's kind: 0 a match piece, 1 a gate piece
@@ -27,7 +28,26 @@ VRFW.route_board_commands.L = setmetatable({}, {
   end
 })
 
+-- Warns once per menu when save slot `slot` the game's piece info answered is not the slot of the piece's route node:
+-- an extended node read through its proxy byte (route-board.md section 6), so every slot reader of the menu misses the
+-- node. The line tells whether the route slot hook was in before the rows were asked and whether it read the slots.
+function VRFW.route_board_commands.check_slot(slot)
+  local RS = VRFW.route_slots
+  local hooked = RS ~= nil and RS.installed == true
+  if VRFW.route_nodes == nil or VRFW.route_nodes.load == nil then
+    return
+  end
+  local idx = VRFW.route_board_commands.L.n
+  local node = VRFW.route_nodes.load().byIdx[idx]
+  if node ~= nil and node.slot ~= slot then
+    VRFW.logger.new("VRFW route_board").warn("command menu of piece index", idx, "piece", node.piece, "answered slot",
+      slot, "but its route node has slot", node.slot, "; route slot hook in before the rows:", hooked,
+      "; extended slots read:", RS ~= nil and RS.by_idx ~= nil)
+  end
+end
+
 function VRFW.route_board_commands.rows(rows, kind, slot)
+  VRFW.route_board_commands.check_slot(slot)
   if VRFW.node_menu ~= nil and VRFW.node_menu.rows_for ~= nil then
     local g = VRFW.node_menu.rows_for(slot, rows)
     if g ~= nil then

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c07060050"  # Noel Good
+
+[edit.moves]
+whd00140 = 20  # Defence Scan
+whs00230 = 30  # Psycho Shot
+who00630 = 38  # Ultra Moon
+whd00040 = 38  # Earthquake
+
+[[edit.cards]]
+id = "c07060050"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 184, technique = 165, pressure = 262, physical = 269, intelligence = 259, agility = 192, freedom = 62 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07060050"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c07060050_high_press"
+blocks = ["gx_ares_stat_team_pressure_2", "gx_ares_card_c07060050"]
+icon = "VictoryRoadDeluxe.passive_pressure_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07060050"
+passive = "c07060050_high_press"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07060050"
+passive = "signature_c07060050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07060050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]High Press[C]\\nPressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Presión alta[C]\\nPresión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pressing haut[C]\\nPression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Hohes Pressing[C]\\nDruck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Pressing alto[C]\\nPressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pressão alta[C]\\nPressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]ハイプレス[C]\\nチーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]高位逼抢[C]\\n全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]高位逼搶[C]\\n全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07060050"
+hair = "#4A3A29"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

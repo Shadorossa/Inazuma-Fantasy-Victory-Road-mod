@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "daniel_dawson"  # Daniel Dawson
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+whs00250 = 1  # Run Ball Run
+whs00360 = 42  # Dirt Ball
+whs00750 = 55  # Gaia Break
+
+[[edit.cards]]
+id = "c01001500"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 185, control = 221, technique = 219, pressure = 251, physical = 174, intelligence = 261, agility = 197, freedom = 7 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001500"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001500_shared_tunnel"
+blocks = ["ie1_when_technique_result_won_by_teammate", "ie1_move_who00170", "ie1_outcome_succeeds", "ie1_tension_1", "ie1_card_c01001500"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001500"
+passive = "c01001500_shared_tunnel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001500"
+passive = "signature_c01001500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shared Tunnel[C]\\nWhen a teammate wins with [CR]Mole Fake[C]:\\nteam tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Túnel compartido[C]\\nCuando un compañero gana con [CR]Regate topo[C]:\\ntensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Tunnel partagé[C]\\nQuand un coéquipier gagne avec [CR]Feinte de la taupe[C] :\\ntension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Gemeinsamer Tunnel[C]\\nWenn ein Mitspieler mit [CR]Maulwurfsdribbling[C] gewinnt:\\nSpannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Tunnel condiviso[C]\\nQuando un compagno vince con [CR]Effetto Talpa[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Túnel compartilhado[C]\\nQuando um colega ganha com [CR]Finta Toupeira[C]:\\ntensão do seu time [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]共有のトンネル[C]\\n味方の[CR]モグラフェイント[C]の成功時：\\n自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]共用隧道[C]\\n队友的[CR]鼹鼠遁地[C]成功时：己方的士气[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]共用隧道[C]\\n隊友的[CR]鼴鼠遁地[C]成功時：己方的士氣[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001500"
+hair = "#886A38"
+face = "#E7B06D"
+iris = "#000000"
+skin = "#E7B06D"

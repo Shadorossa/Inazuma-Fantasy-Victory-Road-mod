@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "walter_walken"  # Walter Walken
+
+[edit.moves]
+whs00460 = 19  # Tsunami Boost
+whd00060 = 22  # Spider Web
+who00400 = 28  # Dark Whirlwind
+whs01120 = 50  # The Hurricane
+
+[[edit.cards]]
+id = "c01004320"  # DF/FW · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 197, technique = 177, pressure = 200, physical = 198, intelligence = 220, agility = 166, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004320"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Walter Walken: Collective Barrier
+[[edit.embed.add]]
+id = "c01004320_collective_barrier"
+blocks = ["ie1_techniquepower_team_shoot_block_2", "ie1_card_c01004320"]
+icon = "VictoryRoadDeluxe.passive_shoot_block_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004320"
+passive = "c01004320_collective_barrier"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004320"
+passive = "signature_c01004320"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004320"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Collective Barrier[C]\\n[CPASSIVE01]Shot block[C] power [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Barrera colectiva[C]\\nPoder de [CPASSIVE01]bloqueo de tiro[C] [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Barrière collective[C]\\nPuissance de [CPASSIVE01]contre de tir[C] [CPASSIVE01]+2 %[C]\\npour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsame Barriere[C]\\n[CPASSIVE01]Schussblock[C]-Stärke [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Barriera collettiva[C]\\nPotenza di [CPASSIVE01]blocco tiro[C] [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Barreira coletiva[C]\\nPoder de [CPASSIVE01]bloqueio de chute[C] [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]集団の防壁[C]\\nチーム全員の[CPASSIVE01]シュートブロック[C]威力[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]集体屏障[C]\\n全队[CPASSIVE01]封堵射门[C]威力[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]集體屏障[C]\\n全隊[CPASSIVE01]封堵射門[C]威力[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004320"
+hair = "#6B949A"
+face = "#C89150"
+iris = "#949377"
+skin = "#C89150"

@@ -1,0 +1,86 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "syon_blaze"  # Syon Blaze
+VRFW.MoveGrades = [
+  { Move = 0x41F3CDC2, Grade = 1 },                         # Scorching Tackle
+]
+
+[edit.moves]
+whs00030 = 1  # Fire Tornado
+who00070 = 1  # Scorching Tackle
+whs00010 = 1  # Inazuma Drop
+whs00450 = 45  # Fireball Storm
+
+[[edit.cards]]
+id = "c02024710"  # FW/MF · fire
+growth = "normal"
+stats = { kick = 297, control = 261, technique = 267, pressure = 219, physical = 161, intelligence = 242, agility = 193, freedom = 162 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024710"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Syon Blaze: Flame of Syon
+[[edit.embed.add]]
+id = "c02024710_flame_of_syon"
+blocks = ["ie2_count_ie2_team_max3", "ie2_techniquepower_self_shoot_4", "ie2_card_c02024710"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024710"
+passive = "c02024710_flame_of_syon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024710"
+passive = "signature_c02024710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Flame of Syon[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Llama de Syon[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Flamme de Syon[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Flamme von Syon[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Fiamma di Syon[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Chama de Syon[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]シオンの炎[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]西恩之焰[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]西恩之焰[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024710"
+hair = "#F3E1C0"
+face = "#EFB57B"
+iris = "#000000"
+skin = "#EFB57B"

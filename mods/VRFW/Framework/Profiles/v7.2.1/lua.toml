@@ -1524,6 +1524,36 @@ fingerprint = "fnv1a64:dae8f191f68101bc"
 source = ["host:equip_synergy_menu_list"]
 
 [[lua_function]]
+name = "equip_tactics_menu_list.OnBack"
+stem = "equip_tactics_menu_list"
+fingerprint = "fnv1a64:6b3b28be9fae692f"
+source = ["host:equip_tactics_menu_list"]
+
+[[lua_function]]
+name = "equip_tactics_menu_list.OnFunction"
+stem = "equip_tactics_menu_list"
+fingerprint = "fnv1a64:8495c9504c05cba8"
+source = ["host:equip_tactics_menu_list"]
+
+[[lua_function]]
+name = "equip_tactics_menu_list.OnInit"
+stem = "equip_tactics_menu_list"
+fingerprint = "fnv1a64:0a6965617f3b5899"
+source = ["host:equip_tactics_menu_list"]
+
+[[lua_function]]
+name = "equip_tactics_menu_list.OnSetupLayer"
+stem = "equip_tactics_menu_list"
+fingerprint = "fnv1a64:e62b36ef904b3848"
+source = ["host:equip_tactics_menu_list"]
+
+[[lua_function]]
+name = "equip_tactics_menu_list.UpdateItemEquipLine"
+stem = "equip_tactics_menu_list"
+fingerprint = "fnv1a64:230153a18898e359"
+source = ["host:equip_tactics_menu_list"]
+
+[[lua_function]]
 name = "information_top_menu.ChangeFocusNoticeBannerEnabled"
 stem = "information_top_menu"
 fingerprint = "fnv1a64:8fa607984bad16fb"
@@ -1785,6 +1815,12 @@ source = ["wraps:vrfw_move_badges"]
 name = "personal_plate_inc.SetVisibleStatusBaseChildLayerAll"
 stem = "personal_plate_inc"
 fingerprint = "fnv1a64:c9d2738e238105d0"
+source = ["wraps:vrfw_move_badges"]
+
+[[lua_function]]
+name = "personal_plate_inc.SetupSkillItemFocusFrame"
+stem = "personal_plate_inc"
+fingerprint = "fnv1a64:ade6dab943458161"
 source = ["wraps:vrfw_move_badges"]
 
 [[lua_function]]
@@ -4311,6 +4347,20 @@ locals.t = { function = "OpenSortSubWindow", upvalue = 1, upvalues = 3, type = "
 locals.t2 = { function = "CallBackSort", upvalue = 2, upvalues = 3, type = "table" }
 
 [[host]]
+name = "equip_tactics_menu_list.Host"
+stem = "equip_tactics_menu_list"
+source = ["global:OnBack", "global:OnFunction", "global:OnInit", "global:OnSetupLayer", "global:UpdateItemEquipLine"]
+locals.flag = { function = "UpdateItemEquipLine", upvalue = 4, upvalues = 8, type = "boolean" }
+locals.n = { function = "OnSetupLayer", upvalue = 2, upvalues = 4, type = "number" }
+locals.n2 = { function = "OnFunction", upvalue = 3, upvalues = 6, type = "number" }
+locals.n3 = { function = "UpdateItemEquipLine", upvalue = 7, upvalues = 8, type = "number" }
+locals.n4 = { function = "OnSetupLayer", upvalue = 4, upvalues = 4, type = "number" }
+locals.n5 = { function = "OnBack", upvalue = 1, upvalues = 3, type = "number" }
+locals.n6 = { function = "OnInit", upvalue = 2, upvalues = 2, type = "number" }
+locals.t = { function = "OnFunction", upvalue = 4, upvalues = 6, type = "table" }
+locals.t2 = { function = "UpdateItemEquipLine", upvalue = 5, upvalues = 8, type = "table" }
+
+[[host]]
 name = "information_top_menu.Host"
 stem = "information_top_menu"
 source = ["global:ChangeFocusNoticeBannerEnabled", "global:OnChangeFocus", "global:OnOpenEndLayer", "global:OnOpenLayer", "global:OnSetupLayer", "global:Step", "global:UpdateListItem", "global:UpdateSelectedBannerDataId"]
@@ -5132,7 +5182,7 @@ source = ["crc:0xfe429d08", "grafts:2"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER"
-source = ["crc:0x4be9c865", "grafts:2"]
+source = ["crc:0x4be9c865", "grafts:3"]
 
 [[command]]
 name = "CMND_CLOSE_LAYER_ARRAY"
@@ -5164,7 +5214,7 @@ source = ["crc:0xca556a8b", "grafts:2"]
 
 [[command]]
 name = "CMND_GET_CREATE_LAYER_NUM"
-source = ["crc:0x4612788b", "grafts:9"]
+source = ["crc:0x4612788b", "grafts:8"]
 
 [[command]]
 name = "CMND_GET_DRAW_PRIORITY"
@@ -5236,7 +5286,7 @@ source = ["crc:0x84fcef86", "grafts:3"]
 
 [[command]]
 name = "CMND_IS_LAYER_VISIBLE"
-source = ["crc:0x4b438a8f", "grafts:5"]
+source = ["crc:0x4b438a8f", "grafts:4"]
 
 [[command]]
 name = "CMND_IS_LOADING_LAYER"
@@ -5244,7 +5294,7 @@ source = ["crc:0xb641d667", "grafts:1"]
 
 [[command]]
 name = "CMND_IS_OPEN_LAYER"
-source = ["crc:0x9d688eb3", "grafts:5"]
+source = ["crc:0x9d688eb3", "grafts:4"]
 
 [[command]]
 name = "CMND_IS_OPEN_MENU_OBJECT"
@@ -5316,11 +5366,11 @@ source = ["crc:0x69c9f55c", "grafts:5"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_POS"
-source = ["crc:0x52d91057", "grafts:7"]
+source = ["crc:0x52d91057", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_LAYER_LOCAL_SCALE"
-source = ["crc:0xe13a9cb1", "grafts:7"]
+source = ["crc:0xe13a9cb1", "grafts:8"]
 
 [[command]]
 name = "CMND_SET_LAYER_MODEL_ALPHA"
@@ -5328,7 +5378,7 @@ source = ["crc:0xfc393cac", "grafts:4"]
 
 [[command]]
 name = "CMND_SET_LAYER_VISIBLE"
-source = ["crc:0x2a64b198", "grafts:19"]
+source = ["crc:0x2a64b198", "grafts:20"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_ALPHA"
@@ -5336,7 +5386,7 @@ source = ["crc:0x432a2ba7", "grafts:1"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_STRING"
-source = ["crc:0x4096e67e", "grafts:12"]
+source = ["crc:0x4096e67e", "grafts:13"]
 
 [[command]]
 name = "CMND_SET_MENU_TEXT_VISIBLE"
@@ -5344,7 +5394,7 @@ source = ["crc:0x59b7a7b2", "grafts:6"]
 
 [[command]]
 name = "CMND_SET_MESH_VISIBLE"
-source = ["crc:0xcb0296b4", "grafts:15"]
+source = ["crc:0xcb0296b4", "grafts:16"]
 
 [[command]]
 name = "CMND_SET_ON_CHANGE_FOCUS_MOUSE"

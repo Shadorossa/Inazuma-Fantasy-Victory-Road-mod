@@ -1,0 +1,9 @@
+type = "VRFW.Effect"
+schema = 1
+
+# Plasma Kick: its event ev60_90010 (made from ev60_02390, same cuts) loads no banner; it shows its own
+# (plasma_kick, Telops/plasma_kick.toml) when ev60_02390 shows its.
+[[VRFW.EffectEventBanner]]
+event = "ev60_90010"
+telop = "plasma_kick"
+from = "ev60_02390"

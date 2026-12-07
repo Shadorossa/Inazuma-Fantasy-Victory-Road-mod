@@ -1,0 +1,107 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02024740"  # Celia Hills
+celebrations = ["VictoryRoadDeluxe.cross_otonashi"]
+celebration_auto = "VictoryRoadDeluxe.cross_otonashi"
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+who00040 = 1  # Illusory Ball
+who00480 = 50  # Field of Force
+whs00470 = 70  # Death Zone 2
+
+[[edit.cards]]
+id = "c02024740"  # MF/DF · wind
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 257, control = 227, technique = 251, pressure = 223, physical = 165, intelligence = 231, agility = 186, freedom = 182 }
+cells = { rogue_rarity = 4 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024740"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Celia Hills: Reporter's Eyes
+[[edit.embed.add]]
+id = "c02024740_reporter_s_eyes"
+blocks = ["ie1_stat_team_intelligence_3", "ie1_card_c02024740"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024740"
+passive = "c02024740_reporter_s_eyes"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_team_intelligence_3"
+value = 3
+mode = "percent"
+stats = ["intelligence"]
+target = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c02024740"
+passive = "signature_c02024740"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024740"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Reporter's Eyes[C]\\nIntelligence [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Ojos de reportera[C]\\nInteligencia [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Yeux de reporter[C]\\nIntelligence [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Reporteraugen[C]\\nIntelligenz [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Occhi da reporter[C]\\nIntelligenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Olhos de repórter[C]\\nInteligência [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]記者の目[C]\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]记者之眼[C]\\n全队智慧[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]記者之眼[C]\\n全隊智慧[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024740"
+hair = "#565562"
+face = "#FEC19B"
+iris = "#28302B"
+skin = "#FEC19B"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

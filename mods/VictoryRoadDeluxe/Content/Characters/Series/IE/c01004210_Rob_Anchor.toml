@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rob_anchor"  # Rob Anchor
+
+[edit.moves]
+whd00030 = 10  # Coil Turn
+whd00130 = 20  # Spinning Cut
+who00080 = 33  # Zigzag Spark
+whd00310 = 58  # Dual Storm
+
+[[edit.cards]]
+id = "c01004210"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 201, control = 220, technique = 235, pressure = 184, physical = 250, intelligence = 271, agility = 171, freedom = 40 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004210"
+tags = ["beast", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rob Anchor: Constant Claw
+[[edit.embed.add]]
+id = "c01004210_constant_claw"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_techniquepower_self_shoot_4", "ie1_card_c01004210"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004210"
+passive = "c01004210_constant_claw"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004210"
+passive = "signature_c01004210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Constant Claw[C]\\nOn winning a duel: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Zarpa constante[C]\\nAl ganar un duelo: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Griffe constante[C]\\nEn gagnant un duel : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Beständige Pranke[C]\\nBei gewonnenem Duell: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Artiglio costante[C]\\nQuando vince un duello: potenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Garra constante[C]\\nAo ganhar um duelo: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]不断の爪[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]不懈利爪[C]\\n赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]不懈利爪[C]\\n贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004210"
+hair = "#9C7E73"
+face = "#C89150"
+iris = ""
+skin = "#C89150"

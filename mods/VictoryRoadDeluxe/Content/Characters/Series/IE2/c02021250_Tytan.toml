@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02021250"  # Tytan
+
+[edit.moves]
+whd00300 = 1  # Gravitation
+whd00040 = 40  # Earthquake
+whd00270 = 46  # Heavy Mettle
+whd00510 = 65  # Mad Express
+
+[[edit.cards]]
+id = "c02021250"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 197, control = 189, technique = 184, pressure = 228, physical = 270, intelligence = 263, agility = 198, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021250"
+tags = ["beast", "cosmic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02021250_pocket_titan"
+blocks = ["ie2_count_alius_epsilon_team_max3", "ie2_stat_self_physical_5", "ie2_card_c02021250"]
+icon = "VictoryRoadDeluxe.passive_physical_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021250"
+passive = "c02021250_pocket_titan"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie2_stat_self_physical_5"
+value = 5
+mode = "percent"
+stats = ["physical"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021250"
+passive = "signature_c02021250"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021250"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pocket Titan[C]\\nPer teammate from [CPASSIVE01]Epsilon[C] on the pitch:\\nphysical [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Titán de bolsillo[C]\\nPor cada aliado de [CPASSIVE01]Épsilon[C] en el campo:\\nfísico [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Titan de poche[C]\\nPar allié d'[CPASSIVE01]Epsilon[C] sur le terrain : physique [CPASSIVE01]+5 %[C]\\n(max 3)"
+description.de = "[CPASSIVE01]Taschentitan[C]\\nPro Mitspieler von [CPASSIVE01]Epsilon[C] auf dem Platz:\\nPhysis [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Titano tascabile[C]\\nPer ogni alleato di [CPASSIVE01]Epsilon[C] in campo: fisico [CPASSIVE01]+5%[C]\\n(max 3)"
+description.pt = "[CPASSIVE01]Titã de bolso[C]\\nPor cada aliado de [CPASSIVE01]Épsilon[C] em campo: físico [CPASSIVE01]+5%[C]\\n(máx. 3)"
+description.ja = "[CPASSIVE01]ポケットタイタン[C]\\nピッチ上の[CPASSIVE01]イプシロン[C]の味方1人につき：\\nフィジカル[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]袖珍泰坦[C]\\n场上每有1名[CPASSIVE01]极限零度[C]的队友：体格[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]袖珍泰坦[C]\\n場上每有1名[CPASSIVE01]極限零度[C]的隊友：體格[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021250"
+hair = "#8B5268"
+face = "#ECB990"
+iris = ""
+skin = "#ECB990"

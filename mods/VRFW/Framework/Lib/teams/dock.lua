@@ -1,7 +1,7 @@
 --- Advanced: Library: team dock page state.
 local TeamDock = {}
 
--- the state key: declared by VRFW (Teams/Docks/Features/team_editor.toml); the mod that mounts pages writes it
+-- the state key: declared by VRFW (Features/Docks/Code/team_editor.toml); the mod that mounts pages writes it
 local PAGE_KEY = "VRFW.team_dock.page"
 
 local function number_at(key)

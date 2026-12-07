@@ -1,0 +1,138 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sonny_wright"  # Sonny Wright
+birthday = { month = 11, day = 3 }
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 336, control = 261, technique = 251, pressure = 192, physical = 185, intelligence = 234, agility = 173, freedom = 135 }
+cells = { rogue_rarity = 5 }
+
+[[edit.cards]]
+id = "c07010010_2"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c07010010"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c07010010_3"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c07010010@hero5"  # special card, list of card 0x6EE5D3A8
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c07010010@hero6"  # special card, list of card 0x6EE5D3A8
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.cards]]
+id = "c07010010@fabled"  # special card, list of card 0x6EE5D3A8
+
+[edit.cards.moves]
+who01400 = 13  # Flash Dash
+whs02760 = 20  # Golden Gull
+whs02830 = 38  # Flying Colours
+who00520 = 38  # The Ikaros
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07010010"
+tags = ["captain", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sonny Wright: Rising Sun
+[[edit.embed.add]]
+id = "c07010010_rising_sun"
+blocks = ["gx_ares_techniquepower_team_shoot_4_raimon_rosters", "gx_ares_card_c07010010"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07010010"
+passive = "c07010010_rising_sun"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "gx_ares_techniquepower_team_shoot_4_raimon_rosters"
+value = 4
+kinds = ["shoot"]
+target = "team"
+trait = "gx_ares_trait_raimon_rosters"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07010010"
+passive = "signature_c07010010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07010010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rising Sun[C]\\n[CPASSIVE01]Shot[C] power [CPASSIVE01]+4%[C] for every teammate from [CPASSIVE01]Raimon[C]"
+description.es = "[CPASSIVE01]Sol naciente[C]\\nPoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] para cada aliado de [CPASSIVE01]Raimon[C]"
+description.fr = "[CPASSIVE01]Soleil levant[C]\\nPuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] pour chaque allié de [CPASSIVE01]Raimon[C]"
+description.de = "[CPASSIVE01]Aufgehende Sonne[C]\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] für jeden Mitspieler von [CPASSIVE01]Raimon[C]"
+description.it = "[CPASSIVE01]Sol levante[C]\\nPotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] per ogni alleato di [CPASSIVE01]Raimon[C]"
+description.pt = "[CPASSIVE01]Sol nascente[C]\\nPoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] para cada aliado de [CPASSIVE01]Raimon[C]"
+description.ja = "[CPASSIVE01]昇る太陽[C]\\n[CPASSIVE01]雷門中[C]の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]旭日[C]\\n所有[CPASSIVE01]雷门中学[C]的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]旭日[C]\\n所有[CPASSIVE01]雷門中學[C]的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07010010"
+hair = "#484349"
+face = "#FDC7A1"
+iris = "#1B2F36"
+skin = "#FDC7A1"

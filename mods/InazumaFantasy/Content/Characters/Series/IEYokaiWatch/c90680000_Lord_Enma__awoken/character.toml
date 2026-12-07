@@ -1,0 +1,156 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Enma Awoken: forward, neutral (no element, like the retail spirit tokens), on the retail tall c000301 skeleton, wearing his own outfit (Content/Characters/Series/IEYokaiWatch/c90680000_Lord_Enma__awoken/Kits/enma_awoken_outfit.toml; force_kit 1: no team kit replaces it).
+# Authored stats, inside the range of the 22 forward cards of this mod: kick and agility in their upper half, the rest in their lower half.
+[[add]]
+id = "enma_awoken"
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
+order = 206
+name = { all = "Enma Awoken", es = "Enma Despertado", fr = "Enma Éveillé", de = "Erwachter Enma", it = "Enma Risvegliato", pt = "Enma Desperto", ja = "覚醒エンマ", zh_hans = "觉醒阎魔", zh_hant = "覺醒閻魔" }
+short = { all = "Enma Awoken", es = "Enma Despertado", fr = "Enma Éveillé", de = "Erwachter Enma", it = "Enma Risvegliato", pt = "Enma Desperto", ja = "覚醒エンマ", zh_hans = "觉醒阎魔", zh_hant = "覺醒閻魔" }
+upper = { all = "ENMA AWOKEN", es = "ENMA DESPERTADO", fr = "ENMA ÉVEILLÉ", de = "ERWACHTER ENMA", it = "ENMA RISVEGLIATO", pt = "ENMA DESPERTO", ja = "KAKUSEI ENMA", zh_hans = "觉醒阎魔", zh_hant = "覺醒閻魔" }
+description = { all = """
+Enma, the great king who rules the
+Yo-kai world, in his awakened form.""", es = """
+Enma, el gran rey que gobierna el mundo
+yo-kai, en su forma despertada.""", fr = """
+Enma, le grand roi qui règne sur le monde
+yo-kai, sous sa forme éveillée.""", de = """
+Enma, der große König der Yo-kai-Welt,
+in seiner erwachten Gestalt.""", it = """
+Enma, il grande re che governa il mondo
+yo-kai, nella sua forma risvegliata.""", pt = """
+Enma, o grande rei que governa o mundo
+yo-kai, na sua forma despertada.""", ja = """
+[妖魔界/ようまかい]を[統/す]べる[大王/だいおう]
+エンマが[覚醒/かくせい]した[姿/すがた]。""", zh_hans = """
+统治妖魔界的大王
+阎魔觉醒后的姿态。""", zh_hant = """
+統治妖魔界的大王
+閻魔覺醒後的姿態。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 153  # Yo-kai Watch 4 Ukiukipedia No. 153 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+from = "c05029720"
+[add.new_model.cells]
+body = "c90680000_body"  # crc32("c90680000_body"), Content/Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90680000/c90680000.g4md"
+clothes = "u90680000_10"  # crc32("u90680000_10"), his outfit, Content/Characters/Series/IEYokaiWatch/c90680000_Lord_Enma__awoken/Kits/enma_awoken_outfit.toml
+skin_color = "#C57168"  # his red skin: the outfit's skin part draws the wearer's skin colour
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+from = "c05029720"  # template: Luke Triton's card
+order = 206
+element = "neutral"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 354, control = 230, technique = 261, pressure = 185, physical = 188, intelligence = 210, agility = 216, luck = 124, freedom = 0 }
+moves = [
+    { move = "whs00990", level = 1 },                     # The Typhoon (shot, wind, 360)
+    { move = "who00950", level = 20 },                    # Tornado Tunnel (dribble, wind, 440)
+    { move = "whs02260", level = 38 },                    # Majestic Radiance (shot, wind, 540)
+    { move = "whs02900", level = 60 },                    # God Alone Knows (shot, wind, 640)
+  ]
+
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90680000"
+tags = ["divine", "mystic"]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01); his archetype tags above are always read (owner 2026-12-03).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Enma Awoken: The King Awakens — each goal of his team, all his technique power +4 % (max 3)
+[[add.embed.add]]
+id = "c90680000_the_king_awakens"
+blocks = ["enma_awoken_when_goal_by_team", "enma_awoken_stack_max3", "enma_awoken_techniquepower_self_4", "enma_awoken_card_c90680000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90680000"
+passive = "c90680000_the_king_awakens"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Enma Awoken: The King Awakens
+[[add.embed.VRFW.Trigger]]
+id = "enma_awoken_when_goal_by_team"
+on = "match:goal"
+by = "team"
+
+[[add.embed.VRFW.Stack]]
+id = "enma_awoken_stack_max3"
+max = 3
+
+[[add.embed.VRFW.TechniquePower]]
+id = "enma_awoken_techniquepower_self_4"
+value = 4
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "enma_awoken_card_c90680000"
+passive = "own_c90680000"
+unlock = "always"
+
+# Enma Awoken's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# His white hair is the hair colour, his red skin the face and body skin, and the orange iris his iris.
+# The dark brows and lashes are never recoloured.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90680000"
+head = "_face/90_FANTASY/c90680000/c90680000.g4tx"
+hair = "#DBD8D8"
+face = "#C57168"
+iris = "#C86E42"
+skin = "#C57168"
+# The painted zones of his head: the eyes on the face atlas (his skin is painted on the head texture too, so it keeps its colour), the white hair and the grey mane on the head texture (never the blue smoke).
+zones = { face = "c90680000_face.png", hair = "c90680000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90680000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]The King Awakens[C]\\nEach goal of his team:\\nall his technique power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Despertar del rey[C]\\nCada gol de su equipo:\\npoder de todas sus técnicas [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Éveil du roi[C]\\nChaque but de son équipe :\\npuissance de toutes ses techniques [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Erwachen des Königs[C]\\nPro Tor seines Teams:\\nStärke all seiner Techniken [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Risveglio del re[C]\\nPer ogni gol della sua squadra:\\npotenza di tutte le sue tecniche [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Despertar do rei[C]\\nA cada gol do seu time:\\npoder de todas as suas técnicas [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]王の覚醒[C]\\nチームがゴールするたびに：全技の威力[CPASSIVE01]+4％[C]\\n（最大3回）"
+description.zh_hans = "[CPASSIVE01]王之觉醒[C]\\n本队每进1球：所有技能威力[CPASSIVE01]+4%[C]\\n（最多3次）"
+description.zh_hant = "[CPASSIVE01]王之覺醒[C]\\n本隊每進1球：所有技能威力[CPASSIVE01]+4%[C]\\n（最多3次）"

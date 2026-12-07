@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "pardo_berillo"  # Pardo Berillo
+
+[edit.moves]
+whs00190 = 1  # Spiral Shot
+whd00180 = 20  # Harvest
+who00600 = 30  # Foul Offence 3
+who00500 = 44  # Heel Drop
+
+[[edit.cards]]
+id = "c03031130"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 89, control = 193, technique = 178, pressure = 213, physical = 273, intelligence = 235, agility = 227, freedom = 71 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031130"
+tags = ["wall", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Pardo Berillo: Counterattack Beryl
+[[edit.embed.add]]
+id = "c03031130_counterattack_beryl"
+blocks = ["ie3_count_striker_opponents_max3", "ie3_techniquepower_opponents_shoot_minus2", "ie3_card_c03031130"]
+icon = "VictoryRoadDeluxe.passive_shoot_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031130"
+passive = "c03031130_counterattack_beryl"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_striker_opponents_max3"
+trait = "ie3_trait_striker"
+side = "opponents"
+max = 3
+others = true
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_opponents_shoot_minus2"
+value = -2
+kinds = ["shoot"]
+target = "opponents"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031130"
+passive = "signature_c03031130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Counterattack Beryl[C]\\nPer «Striker» opponent on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]-2%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Berilo de contraataque[C]\\nPor cada rival «Goleador» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]-2 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Béryl de contre-attaque[C]\\nPar adversaire «Buteur» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]-2 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Konter-Beryll[C]\\nPro «Torjäger»-Gegner auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]-2 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Berillo del contrattacco[C]\\nPer ogni avversario «Bomber» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]-2%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Berilo do contra-ataque[C]\\nPor cada adversário «Goleador» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]-2%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]反撃のベリル[C]\\nピッチ上の「ストライカー」の相手1人につき：\\n相手チーム全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]反击绿柱石[C]\\n场上每有1名「射手」的对手：对方全队[CPASSIVE01]射门[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]反擊綠柱石[C]\\n場上每有1名「射手」的對手：對方全隊[CPASSIVE01]射門[C]威力[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031130"
+hair = "#3E665E"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

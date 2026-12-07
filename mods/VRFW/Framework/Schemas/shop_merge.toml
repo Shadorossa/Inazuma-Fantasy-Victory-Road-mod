@@ -27,7 +27,7 @@ redirect_emptied_to = { type = "string", doc = "the shop of the merge every game
 rewarded_by = { type = "records", fields = { prize_tables = { type = "string" }, kinds = { type = "strings" }, chains = { type = "strings" } }, doc = "the mod's prize tables and route chains (paths relative to the mod; in layout v2 relative to the TOML's folder, a * in any part of a chains pattern): the items of `kinds` they give are not sold" }
 chronicle_rewards = { type = "table", doc = "{ kinds, difficulties }: items of these kinds a Chronicle battle's first clear at these difficulties gives get no row" }
 learnable = { type = "table", doc = "{ min_rows, skills, override_bases, obtained, unobtainable }: every move a player can obtain gets a row in the categories with learnable" }
-price = { type = "table", required = true, doc = "{ currency, rate, scale, power = { anchors }, contents = { boxes, tables }, value, premium, game_shops }: every row's price in `currency`; game_shops = true prices every game shop that charges items in `currency` too" }
+price = { type = "table", required = true, doc = "{ currency, rate, scale, power = { anchors }, stats = { anchors }, contents = { boxes, tables }, value, premium, game_shops }: every row's price in `currency`; game_shops = true prices every game shop that charges items in `currency` too" }
 shop = { type = "records", required = true, fields = { name = { type = "name" }, based_on = { type = "string" }, name_text = { type = "string" }, category = { type = "any" } }, doc = "the merge's shops: name, based_on (a game shop 0x… id), name_text (a text key) and their categories" }
 
 [add.entry.ShopMerge.id]

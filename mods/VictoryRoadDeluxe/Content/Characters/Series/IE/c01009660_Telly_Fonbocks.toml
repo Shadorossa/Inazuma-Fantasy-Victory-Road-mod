@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "telly_fonbocks"  # Telly Fonbocks
+
+[edit.moves]
+whd00330 = 19  # Fake Bomber
+whd00340 = 26  # Volcano Cut
+whd00160 = 35  # Doppelganger
+whd00480 = 57  # Ignited Steal
+
+[[edit.cards]]
+id = "c01009660"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 263, technique = 269, pressure = 170, physical = 158, intelligence = 216, agility = 161, freedom = 100 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009660"
+tags = ["trickster", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Telly Fonbocks: Tireless Juggling
+[[edit.embed.add]]
+id = "c01009660_tireless_juggling"
+blocks = ["ie1_clock_last_third", "ie1_techniquepower_self_dribble_6", "ie1_card_c01009660"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009660"
+passive = "c01009660_tireless_juggling"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009660"
+passive = "signature_c01009660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Tireless Juggling[C]\\nIn the last third of each half: [CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Malabar incansable[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Jonglage infatigable[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Unermüdliche Jonglage[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Giocoleria instancabile[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Malabarismo incansável[C]\\nNo último terço de cada tempo: poder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]疲れ知らずのジャグリング[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]不倦杂耍[C]\\n每个半场的最后三分之一：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]不倦雜耍[C]\\n每個半場的最後三分之一：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009660"
+hair = "#6B949A"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

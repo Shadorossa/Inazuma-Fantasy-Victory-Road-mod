@@ -1,0 +1,64 @@
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# A «Reciclaje» archetype passive (docs/plans/vrd-archetype-recycling.md): the chance that a totem roulette of his team pays its prize twice + its value in % per 100 PEG / SP the team spent this match (at most 15 %; the effect: Content/Characters/Passives/Archetype/Recycling/Passives/recycling.toml).
+# Always declared, so the cards and stored choices that hold it stay valid while the PEG option «keshin_points» is
+# off (Content/Characters/Passives/Archetype/Recycling/recycling_passives.toml hides it then). Built like the game's ps10053 (the team passive
+# summary row, GRAND_TOTAL_INFO order 101 so the archetype pick counts it) without a build icon: the archetype is
+# the declared one (Content/Characters/Passives/Archetype/Recycling/recycling.toml). The timing 951 leaves the effect to the
+# passive engine. Its ids are the CRC-32 of the keys.
+[[VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_recycling_double_prize_effect"
+info = [5, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 4],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0x65F3FA08, 101, 15],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 4],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0x34CFB928, the CRC-32 of its id) and the value the texts show as <VALUE>;
+# desc_text: the text below (0xB0889BB0, the CRC-32 of its id)
+[[VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_recycling_double_prize"
+from = "ps10053"
+cells = { desc_text = 0xB0889BB0 }
+effects = [[0x34CFB928, 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_double_prize_desc"
+kind = "noun"
+add = true
+es = "Por cada 100 PEG/SP que gasta el equipo:\\nprob. de premio doble en la ruleta [CPASSIVE01]+<VALUE> %[C] (máx. 15 %)"
+en = "Per 100 PEG/SP the team spends:\\ntotem roulette double prize [CPASSIVE01]+<VALUE>%[C] (max 15%)"
+fr = "Pour 100 PG/SP dépensés par l'équipe :\\nprix double à la roulette [CPASSIVE01]+<VALUE> %[C] (max 15 %)"
+de = "Je 100 KGP/SP, die das Team verbraucht:\\nDoppelter Gewinn am Roulette [CPASSIVE01]+<VALUE> %[C] (max. 15 %)"
+it = "Ogni 100 PSG/SP spesi dalla squadra:\\npremio doppio alla roulette [CPASSIVE01]+<VALUE>%[C] (max 15%)"
+pt = "A cada 100 PEG/SP gastos pela equipe:\\nprêmio duplo na roleta [CPASSIVE01]+<VALUE>%[C] (máx. 15%)"
+ja = "チームがFSP/SPを100[消費/しょうひ]するごとに\\nルーレットの[賞品/しょうひん]２[倍/ばい][確率/かくりつ][CPASSIVE01]＋<VALUE>％[C]（[最大/さいだい]15％）"
+zh_hans = "队伍每消耗100 FSP/SP：\\n轮盘双倍奖励几率[CPASSIVE01]+<VALUE>%[C]（最多15%）"
+zh_hant = "隊伍每消耗100 FSP/SP：\\n輪盤雙倍獎勵機率[CPASSIVE01]+<VALUE>%[C]（最多15%）"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text
+# above, 0x65F3FA08, the CRC-32 of this id)
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_double_prize_total"
+kind = "noun"
+add = true
+es = "Premio doble en la ruleta por cada 100 PEG/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Roulette double prize per 100 PEG/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "Prix double à la roulette pour 100 PG/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Doppelter Roulette-Gewinn je 100 KGP/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "Premio doppio alla roulette ogni 100 PSG/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "Prêmio duplo na roleta a cada 100 PEG/SP <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "FSP/SP100ごとのルーレット２[倍/ばい]<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "每100 FSP/SP轮盘双倍<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "每100 FSP/SP輪盤雙倍<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"

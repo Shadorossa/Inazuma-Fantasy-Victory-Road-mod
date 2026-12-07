@@ -22,10 +22,10 @@ local function Pct(n, total)
   end
   return (string.format("%.1f", n * 100 / total):gsub("%.", ","))
 end
---@section Ask --- Advanced: Asks a yes / no question with this menu's input off; answers true for yes.
-local function Ask(text)
+--@section Ask --- Advanced: Asks a yes / no question with this menu's input off (opts as VRFW.question.ask); answers true for yes.
+local function Ask(text, opts)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
-  local yes = VRFW.question.ask(text)
+  local yes = VRFW.question.ask(text, opts)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
   return yes
 end
@@ -118,12 +118,18 @@ end
 VRFW.pointer = VRFW.pointer or {}
 --- Advanced: Creates a mouse pointer tracker; answers a table with zone setters (rect, box, inst), position, at, poll and reset.
 VRFW.pointer.new = VRFW.pointer.new or function()
-  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, prev = {}, edge_t = 0, REPEAT = 10}
+  local P = {zones = {}, on = false, x = nil, y = nil, hot = nil, hot_zone = nil, prev = {}, edge_beat = nil, REPEAT = 10,
+    news = nil, news_zones = nil}
   local MOVED, POS, GPOS, CHECK, CTRL = 3272825600, 558229292, 4002164178, 4265778440, 1332654303
   local LEFT, CLICK = 749879980 --[[CMD_VRFW_MOUSE_LEFT]], 1651523701 --[[CMD_ENTER_CLICK]]
   local W_UP, W_DOWN = 2649361876 --[[CMD_VRFW_WHEEL_UP]], 1098743808 --[[CMD_VRFW_WHEEL_DOWN]]
   local NAV = {1197218715, 3259546669, 2765147006, 2075023265} -- CMD_UP / DOWN / LEFT / RIGHT
   local CTRLS = {CTRL, 2748927068 --[[analog-move control: the stick's menu moves]]}
+  -- The input news version of this VM (VRFW.input_news), nil where the library is missing: the keys every frame.
+  local function News()
+    local news = VRFW.input_news
+    return news ~= nil and news.version() or nil
+  end
   local function M(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
@@ -186,25 +192,53 @@ VRFW.pointer.new = VRFW.pointer.new or function()
   end
   --- Clears the hovered zone.
   function P.forget()
-    P.hot = nil
+    P.hot, P.hot_zone = nil, nil
   end
   --- Hands the cursor to the keys for this frame: pointer off, hover cleared, position remembered.
   function P.key_step()
-    P.on, P.hot = false, nil
+    P.on, P.hot, P.hot_zone = false, nil, nil
+    local news = News()
+    if news ~= nil and news == P.news then return end   -- the pointer has not moved since it was read
+    P.news = news
     local x, y = P.position()
     if x ~= nil then P.x, P.y = x, y end
   end
   --- Clears the zones, the hover and the edge state, and remembers the pointer position.
   function P.reset()
-    P.zones, P.on, P.hot, P.prev, P.edge_t = {}, false, nil, {}, 0
+    P.zones, P.on, P.hot, P.hot_zone, P.prev, P.edge_beat = {}, false, nil, nil, {}, nil
+    P.news, P.news_zones = nil, nil
     P.x, P.y = P.position()
     for _, c in ipairs({LEFT, CLICK, W_UP, W_DOWN}) do Edge(c) end
     for _, ctrl in ipairs(CTRLS) do
       for _, c in ipairs(NAV) do Edge(c, ctrl) end
     end
   end
-  --- One frame of pointer input; answers this frame's event table.
+  -- An edge zone under the pointer gives its edge at once, then every REPEAT frames' time at 60 fps (VRFW.key_repeat:
+  -- real time, the same pace at any frame rate).
+  local function EdgeRepeat(ev, z)
+    local edge = z ~= nil and z.edge or nil
+    if P.edge_beat == nil then
+      local R = VRFW.key_repeat
+      P.edge_beat = R.new(R.frames_ms(P.REPEAT), R.frames_ms(P.REPEAT))
+    end
+    if P.edge_beat:beat(edge ~= nil and z or nil, true) ~= nil then
+      ev.edge = edge
+    end
+  end
+  -- A frame with no input news and the same zones: no key, click or move to read; the hover stays, an edge zone repeats.
+  local function quiet()
+    local ev = {changed = false, hot = P.hot}
+    local z = P.hot_zone
+    EdgeRepeat(ev, z)
+    return ev
+  end
+  --- One frame of pointer input; answers this frame's event table. The keys and the pointer are read only in a frame with input news (VRFW.input_news) or new zones; a quiet frame answers the kept hover.
   function P.poll()
+    local news = News()
+    if news ~= nil and news == P.news and P.news_zones == #P.zones then
+      return quiet()
+    end
+    P.news, P.news_zones = news, #P.zones
     local ev = {}
     local x, y = P.position()
     if x ~= nil then
@@ -234,7 +268,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     local z = P.on and P.at() or nil
     local id = z and z.id or nil
     ev.changed = id ~= P.hot
-    P.hot, ev.hot = id, id
+    P.hot, P.hot_zone, ev.hot = id, z, id
     if z ~= nil and (ev.moved or left) then
       ev.hover = id
     end
@@ -256,14 +290,7 @@ VRFW.pointer.new = VRFW.pointer.new or function()
     elseif In(W_UP) then
       ev.wheel = -1
     end
-    if z ~= nil and z.edge ~= nil then
-      P.edge_t = P.edge_t - 1
-      if P.edge_t <= 0 then
-        ev.edge, P.edge_t = z.edge, P.REPEAT
-      end
-    else
-      P.edge_t = 0
-    end
+    EdgeRepeat(ev, z)
     return ev
   end
   return P
@@ -324,15 +351,26 @@ end)()
 --@section CharaModel --- Advanced: 3D character model preview on a menu layer.
 --- Advanced: Namespace: 3D character model preview helper for menus; holds new().
 VRFW.chara_model = VRFW.chara_model or {}
---- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback]), hide, release, ok and step.
+--- Advanced: Creates a character model preview (layer, opts: log, logs = its line cap, ...); answers a table with show(pid), show_chara(chara, motion[, pack, fallback, speed, hidden]), hide, conceal, reveal, release, ok, idle and step; `ready` is true once a show_chara model is built, posing and shown (or kept hidden).
 VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
   opts = opts or {}
-  local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false,
+  local M = {pid = nil, chara = nil, pend = nil, build = nil, hide_build = false, logs = 0, failed = false, ready = false,
     SHADOW = opts.shadow or 858725131 --[[mainmenu01_08_chara_3d_shadow]], POSE = opts.pose or 2328706751,
     SETTLE = opts.settle or 2, MIN = opts.min or 6, MAX = opts.max or 120, SLOT = opts.slot or 0}
   M.KEY = opts.key or M.SLOT
   local FREE_FRAMES = opts.free_frames or 2
-  local PACK_FRAMES = opts.pack_frames or 6
+  -- Plays a clip on a built scene character (handle, clip): the call retail ChangeCharaModel makes for its motions.
+  -- The menu command 0x0AC1B4A8 only hands the clip to the view's SetMotionAdd, which keeps it for the NEXT
+  -- ChangeCharaModel: sent after a build it played nothing on that build and leaked into the next one.
+  local PLAY = VRFW.commands.SCN_CHARA_SET_MOTION
+  -- The model stays hidden from its build until its clip is confirmed playing (CMND_GET_IS_PLAY_MOTION on the
+  -- character's object), then one step more, so the frame it shows has a pose of the clip: shown in the step of the
+  -- play (with the pack's attach), the first frame drew the bind pose (T-pose; owner 2026-12-06).
+  -- The clip and its speed go to the model only once its scene object is live (117654406 answers it): MODEL_COMPLETE
+  -- turns true a step or more before that, and a speed sent then was lost («speed 1 not set (... no live scene
+  -- object)», owner log 2026-12-06 17:08), as a clip sent then may be (the model drew its bind pose until the next).
+  local IS_PLAYING = VRFW.commands.GET_IS_PLAY_MOTION   -- (object, clip) -> playing
+  local OBJECT_OF = 117654406                            -- (scene handle) -> ok, the character's object
   local function MC(cmd, ...)
     local ok, a, b = pcall(funcLuaMenuCommand, cmd, ...)
     if ok then return a, b end
@@ -417,7 +455,10 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       Visible(false)
       P.built, P.n = true, 0
       M.build = {n = 0, seen = false, ok = 0, done = false}
-      M.pid, M.chara, M.clip, M.pack = P.pid, P.chara, P.clip, P.pack
+      -- a new model plays at its clips' own speed: a speed set on the model before is not on this one
+      M.sped = false
+      M.pid, M.chara, M.clip, M.pack, M.speed = P.pid, P.chara, P.clip, P.pack, P.speed
+      M.uniform, M.flags = P.uniform, P.flags
       Log("build", P.pid, P.chara, P.motion, string.format("uniform 0x%08X flags %d", P.uniform, P.flags), tostring(ok),
         tostring(err))
       return
@@ -426,37 +467,96 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       Visible(false)
       return
     end
+    local h = MC(3895705890, layer, 0, M.SLOT)
+    if type(h) ~= "number" or h == 0 then
+      h = nil
+    end
     if M.pack ~= nil then
-      -- A clip of another motion pack plays once that pack is loaded onto the model (docs/framework/model-card.md §4).
-      local h = MC(3895705890, layer, 0, M.SLOT)
+      -- A clip of another motion pack needs that pack on the model (docs/framework/model-card.md §4). No wait after the
+      -- attach: a clip played before its pack is on the model still plays once the pack is (build train 27: the clip
+      -- leaked into the next build played in that build, before its pack's attach, and the model moved).
       local done, why = false, "no model handle"
-      if type(h) == "number" and h ~= 0 then
+      if h ~= nil then
         done, why = VRFW.host.command(VRFW.commands.VRFW_MODEL_CARD_PACK, h, M.pack)
       end
       Log("pack", M.pack, tostring(done), tostring(why))
       if done ~= true then
         M.clip = P.fallback
       end
-      M.pack, P.wait, P.packed = nil, PACK_FRAMES, done == true
-      return
+      M.pack = nil
     end
-    if (P.wait or 0) > 0 then
-      P.wait = P.wait - 1
-      return
+    if P.posing == nil and P.live == nil then
+      -- the clip and its speed wait for the model's live scene object (hidden meanwhile)
+      local object = false
+      if h ~= nil then
+        local ok, has, o = pcall(funcLuaCommand, OBJECT_OF, h)
+        object = (ok and has == true and type(o) == "number" and o ~= 0) and o or false
+      end
+      P.waited = (P.waited or 0) + 1
+      if not object and P.waited < M.MAX then
+        Visible(false)
+        return
+      end
+      P.live = object
+      Log("live", P.waited, tostring(object ~= false))
     end
-    Visible(true)
-    if M.clip ~= nil then
-      local played = MC(180466856, layer, 0, M.clip, 0, 0, 0, 0, M.SLOT)   -- Plays the clip, as retail shop_menu_buy does.
-      if P.packed then
-        Log("play", string.format("%08X", M.clip % 4294967296), tostring(played), "loading", tostring(Loading(M.chara)))
+    if P.posing == nil then
+      local played = false
+      if M.clip ~= nil and h ~= nil then
+        played = pcall(funcLuaCommand, PLAY, h, M.clip)
+        Log("play", string.format("%08X", M.clip % 4294967296), tostring(played))
+      end
+      -- The clips' speed, set once on the built model; a model a speed was set on goes back to 1 when none is asked.
+      local speed = M.speed or (M.sped and 1 or nil)
+      if speed ~= nil and h ~= nil then
+        local done, why = VRFW.host.command(VRFW.commands.VRFW_MODEL_CARD_SPEED, h, speed)
+        M.sped = done == true and speed ~= 1
+        Log("speed", speed, tostring(done), tostring(why))
+      end
+      -- no clip of ours: the build's own motion has played since the build; else wait for the clip's first pose
+      P.posing = { n = 0, playing = not played, object = P.live or nil }
+      if played then
+        Visible(false)
+        return
       end
     end
-    M.pend = nil
-    Log("shown", P.pid, P.n)
+    local S = P.posing
+    if not S.playing then
+      S.n = S.n + 1
+      if S.object == nil and h ~= nil then
+        local ok, has, object = pcall(funcLuaCommand, OBJECT_OF, h)
+        S.object = (ok and has == true and type(object) == "number" and object ~= 0) and object or false
+      end
+      local ok, playing = false, false
+      if S.object then
+        ok, playing = pcall(funcLuaCommand, IS_PLAYING, S.object, M.clip)
+      end
+      if not (ok and playing == true) and S.n < M.MAX then
+        Visible(false)
+        return
+      end
+      S.playing = true
+      Log("posing", string.format("%08X", M.clip % 4294967296), S.n, tostring(ok and playing == true))
+      -- confirmed this step: shown on the next one, after an animation update of the clip
+      if ok and playing == true then
+        Visible(false)
+        return
+      end
+    end
+    -- a model built hidden (show_chara's `hidden`: a preload) stays hidden, ready for reveal()
+    if not P.hidden then
+      Visible(true)
+    end
+    M.pend, M.ready = nil, true
+    Log(P.hidden and "ready hidden" or "shown", P.pid, P.n)
   end
   --- True while the model view has not failed.
   function M.ok()
     return not M.failed
+  end
+  --- True when nothing is under way (no show, build, release or free frames pending): a frame may skip step().
+  function M.idle()
+    return M.pend == nil and BuildDone() and not M.hide_build and not M.release_wanted and (M.free_frames or 0) <= 0
   end
   --- Hides the model and cancels a pending show.
   function M.hide()
@@ -477,7 +577,7 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
     -- Clears the slot's own model key.
     MC(2232914067 --[[CMND_CHARA_MODEL_CHANGE]], layer, 0, 0, 9, M.SLOT, M.KEY)
     Log("released", M.pid)
-    M.pid, M.chara, M.build, M.release_wanted = nil, nil, nil, false
+    M.pid, M.chara, M.build, M.release_wanted, M.ready = nil, nil, nil, false, false
     M.free_frames = FREE_FRAMES
   end
   --- Releases the slot's model, like retail shop ResetCharaModel.
@@ -553,31 +653,61 @@ VRFW.chara_model.new = VRFW.chara_model.new or function(layer, opts)
       built = false}
     PendStep()
   end
-  --- Shows character id chara itself, for a model of its own (a spirit, a prop): no kit, no pose; motion = its stand clip or nil.
-  --- pack: a motion pack path loaded onto the model before motion plays; fallback: the clip played when it does not load.
-  function M.show_chara(chara, motion, pack, fallback)
+  --- Shows character id chara itself, for a model of its own (a spirit, a prop): no pose; motion = its stand clip or nil.
+  --- pack: a motion pack path loaded onto the model before motion plays; fallback: the clip played when it does not load;
+  --- speed: the speed its clips play at (nil = their own speed); hidden: built, posed and kept hidden (a preload; show it
+  --- with reveal()); kit: {uniform, flags} the player wears (SetupCharaModel's uniform and look flags; nil = uniform 0,
+  --- his default clothes).
+  function M.show_chara(chara, motion, pack, fallback, speed, hidden, kit)
     M.release_wanted = false
     if type(chara) ~= "number" or chara == 0 then
       M.hide()
       return
     end
+    local uniform, flags = kit ~= nil and kit.uniform or 0, kit ~= nil and kit.flags or 0
     local P = M.pend
-    if P ~= nil and P.pid == chara then
+    if P ~= nil and P.pid == chara and P.uniform == uniform and P.flags == flags then
+      P.hidden = hidden == true
       return
     end
-    if P == nil and M.pid == chara then
-      if BuildDone() then
-        Visible(true)
+    if P == nil and M.pid == chara and M.uniform == uniform and M.flags == flags then
+      if BuildDone() and M.ready then
+        if hidden ~= true then
+          Visible(true)
+        end
       else
-        M.pend = {pid = chara, chara = M.chara, n = 0, built = true}
+        -- built but its clip not confirmed (a show cancelled mid-way): its clip plays again before it shows
+        M.ready = false
+        M.pend = {pid = chara, chara = M.chara, n = 0, built = true, hidden = hidden == true, uniform = uniform,
+          flags = flags}
       end
       return
     end
     Visible(false)
-    M.failed = false   -- a new character gets its own build check
-    M.pend = {pid = chara, chara = chara, motion = 1, body = -1, uniform = 0, flags = 0, clip = motion, pack = pack,
-      fallback = fallback, n = 0, built = false}
+    M.failed, M.ready = false, false   -- a new character gets its own build check
+    M.pend = {pid = chara, chara = chara, motion = 1, body = -1, uniform = uniform, flags = flags, clip = motion,
+      pack = pack, fallback = fallback, speed = speed, n = 0, built = false, hidden = hidden == true}
     PendStep()
+  end
+  --- Hides the model without cancelling its show: a build under way goes on and ends hidden (ready for reveal()).
+  function M.conceal()
+    if M.pend ~= nil then
+      M.pend.hidden = true
+    end
+    if M.pid ~= nil then
+      Visible(false)
+    end
+  end
+  --- Shows a ready model (true), or lets a show under way end shown (false).
+  function M.reveal()
+    if M.pend == nil and M.ready then
+      Visible(true)
+      return true
+    end
+    if M.pend ~= nil then
+      M.pend.hidden = false
+    end
+    return false
   end
   --- One frame of the model view: advances the build and a pending release.
   function M.step()

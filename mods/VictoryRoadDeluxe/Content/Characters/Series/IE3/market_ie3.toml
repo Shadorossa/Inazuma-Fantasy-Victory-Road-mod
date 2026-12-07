@@ -1,0 +1,852 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+[[add]]
+id = "matsushita_riku"  # Matsushita Riku
+template = "maasa_sudou"
+name = "Matsushita Riku"
+short = "Pants"
+description = { all = """
+With magnificent plays, she leaves her opponents completely enchanted.
+They say she's had the experience of winning a certain tournament.""", es = """
+Con jugadas magníficas, deja a sus rivales completamente encantados.
+Dicen que ya tuvo la experiencia de ganar cierto torneo.""", fr = """
+Avec des actions magnifiques, elle laisse ses adversaires complètement charmés.
+On dit qu'elle a déjà eu l'expérience de remporter un certain tournoi.""", de = """
+Mit großartigen Spielzügen verzaubert sie ihre Gegner völlig.
+Man sagt, sie habe bereits ein bestimmtes Turnier gewonnen.""", it = """
+Con giocate magnifiche, lascia i suoi avversari completamente incantati.
+Si dice che abbia già avuto l'esperienza di vincere un certo torneo.""", pt = """
+Com jogadas magníficas, deixa os inimigos completamente encantados.
+Dizem que ela já teve a experiência de vencer um determinado torneio.""", ja = """
+華麗なプレーで相手を完全に魅了する。
+ある大会で優勝した経験があるらしい。""", zh_hans = """
+以华丽的球技让对手完全着迷。
+据说曾在某个大赛中夺冠。""", zh_hant = """
+以華麗的球技讓對手完全著迷。
+據說曾在某個大賽中奪冠。""" }
+row = "c03030110"
+
+[add.base_row]
+name_text = 0x7E5DCB69
+short_name_text = 0x0C738A8C
+upper_name_text = 0x0C738A8C
+model = 0xD17BA6DF
+description_text = 0x6590CC76
+
+[[add.cards]]
+id = "market_ie3_matsushita_riku_card"
+from = "c03033360"
+element = "forest"
+position = "df"
+sub_position = "mf"
+rank = 3
+
+[add.cards.moves]
+who00150 = 1  # Boost Glider
+whs00900 = 20  # God Break
+whd00380 = 30  # Sigma Zone
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030110"
+hair = "#594237"
+face = "#F0CFB0"
+iris = "#CCA08A"
+skin = "#EFCFB0"
+
+[[add]]
+id = "kitajima_yuuta"  # Kitajima Yuuta
+template = "maasa_sudou"
+name = "Kitajima Yuuta"
+short = "Yuuta"
+description = { all = """
+Almost no one can rival this striker!
+A born winner...""", es = """
+¡Casi nadie puede rivalizar con este delantero!
+Un ganador nato...""", fr = """
+Presque personne ne peut rivaliser avec cet attaquant !
+Un vainqueur né...""", de = """
+Kaum jemand kann es mit diesem Stürmer aufnehmen!
+Ein geborener Gewinner...""", it = """
+Quasi nessuno può rivaleggiare con questo attaccante!
+Un vincitore nato...""", pt = """
+Quase ninguém consegue rivalizar com este atacante!
+Um vencedor nato...""", ja = """
+このストライカーに敵う者はほとんどいない！
+生まれながらの勝者…""", zh_hans = """
+几乎没人能与这位前锋匹敌！
+天生的赢家……""", zh_hant = """
+幾乎沒人能與這位前鋒匹敵！
+天生的贏家……""" }
+row = "c03030120"
+
+[add.base_row]
+name_text = 0x34292982
+short_name_text = 0x42C6A779
+upper_name_text = 0x42C6A779
+model = 0xFA56F51C
+gender = 1
+description_text = 0x4C290FC0
+
+[[add.cards]]
+id = "market_ie3_kitajima_yuuta_card"
+from = "c01000100_5"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+who00030 = 1  # Whirlwind Twister
+who00070 = 13  # Scorching Tackle
+whs00510 = 20  # Meteor Blade
+whs01440 = 30  # Clone Death Zone
+whd00480 = 38  # Ignited Steal
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030120"
+hair = "#50331D"
+face = "#EEA57B"
+iris = "#1C2218"
+skin = "#EEA57B"
+
+[[add]]
+id = "yoshida_kazuki"  # Yoshida Kazuki
+template = "maasa_sudou"
+name = "Yoshida Kazuki"
+short = "Katchan"
+description = { all = """
+This successful goalkeeper can calmly
+save any kind of shot.""", es = """
+Este exitoso portero puede detener
+con tranquilidad cualquier tipo de disparo.""", fr = """
+Ce gardien de but à succès peut arrêter
+avec calme n'importe quel type de tir.""", de = """
+Dieser erfolgreiche Torwart kann jede Art von Schuss
+mit Leichtigkeit abwehren.""", it = """
+Questo portiere di successo riesce a parare
+con tranquillità qualsiasi tipo di tiro.""", pt = """
+Esse goleiro de sucesso consegue defender
+com tranquilidade qualquer tipo de chute.""", ja = """
+どんなシュートも冷静に止める
+実力派ゴールキーパー。""", zh_hans = """
+能冷静扑出任何射门的
+实力派守门员。""", zh_hant = """
+能冷靜撲出任何射門的
+實力派守門員。""" }
+row = "c03030130"
+
+[add.base_row]
+name_text = 0x07AA13C8
+short_name_text = 0x6B000426
+upper_name_text = 0x6B000426
+model = 0xE34DC45D
+gender = 1
+description_text = 0x2968D375
+
+[[add.cards]]
+id = "market_ie3_yoshida_kazuki_card"
+from = "c01000010_5"
+sub_position = "df"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whk00310 = 1  # Drill Smasher
+whk00300 = 13  # Beast Fang
+whs01450 = 20  # Clone Penguin
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030130"
+hair = "#3F3F49"
+face = "#F1B67C"
+iris = "#B27A4E"
+skin = "#F1B67C"
+
+[[add]]
+id = "ryuu_riku"  # Ryuu Riku
+template = "maasa_sudou"
+name = "Ryuu Riku"
+short = "Ryuu"
+description = { all = """
+He toys with his opponents using his speed!
+It seems he's the winner of a certain tournament.""", es = """
+¡Juega con sus rivales gracias a su velocidad!
+Parece que es el ganador de cierto torneo.""", fr = """
+Il joue avec ses adversaires grâce à sa vitesse !
+Il semblerait qu'il soit le vainqueur d'un certain tournoi.""", de = """
+Er spielt mit seinen Gegnern dank seiner Geschwindigkeit!
+Es heißt, er sei der Sieger eines bestimmten Turniers.""", it = """
+Gioca con i suoi avversari grazie alla sua velocità!
+Sembra che sia il vincitore di un certo torneo.""", pt = """
+Ele brinca com seus oponentes usando sua velocidade!
+Parece que ele é o vencedor de um certo torneio.""", ja = """
+スピードで相手を翻弄する！
+ある大会の優勝者らしい。""", zh_hans = """
+用速度戏耍对手！
+据说是某个大赛的冠军。""", zh_hant = """
+用速度戲耍對手！
+據說是某個大賽的冠軍。""" }
+row = "c03030140"
+
+[add.base_row]
+name_text = 0x0519CA9E
+short_name_text = 0x50AF614D
+upper_name_text = 0x50AF614D
+model = 0xAC0C529A
+gender = 1
+description_text = 0x5DA576DF
+
+[[add.cards]]
+id = "market_ie3_ryuu_riku_card"
+from = "c03033360"
+build_type = 5
+rank = 3
+
+[add.cards.moves]
+who00310 = 1  # Dual Pass
+whs01450 = 13  # Clone Penguin
+whs00770 = 20  # Twin Boost F
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03030140"
+hair = "#735240"
+face = "#FFD6BA"
+iris = "#0C0F0C"
+skin = "#FFD6BA"
+
+[[add]]
+id = "shimizu_saki"  # Shimizu Saki
+template = "maasa_sudou"
+name = "Shimizu Saki"
+short = "Cap"
+description = { all = """
+The leader of a popular idol group.
+She firmly catches both hearts and footballs♪""", es = """
+La líder de un popular grupo de idols.
+Atrapa con firmeza tanto corazones como balones de fútbol♪""", fr = """
+La leader d'un groupe d'idoles populaire.
+Elle attrape fermement aussi bien les cœurs que les ballons de football♪""", de = """
+Die Anführerin einer beliebten Idol-Gruppe.
+Sie fängt sowohl Herzen als auch Fußbälle mit fester Hand♪""", it = """
+La leader di un popolare gruppo di idol.
+Afferra con fermezza sia i cuori che i palloni da calcio♪""", pt = """
+A líder de um grupo de idols popular.
+Ela agarra com firmeza tanto corações quanto bolas de futebol♪""", ja = """
+人気アイドルグループのリーダー。
+ハートもボールもがっちりキャッチ♪""", zh_hans = """
+人气偶像团体的队长。
+心和球都能牢牢接住♪""", zh_hant = """
+人氣偶像團體的隊長。
+心和球都能牢牢接住♪""" }
+row = "c03033330"
+
+[add.base_row]
+name_text = 0x0740EF20
+short_name_text = 0x10501904
+upper_name_text = 0x10501904
+model = 0xF27CBFDD
+description_text = 0x5BE19C55
+
+[[add.cards]]
+id = "market_ie3_shimizu_saki_card"
+from = "c01000010_5"
+sub_position = "df"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whk00010 = 1  # God Hand
+whk00080 = 20  # Triple Defence
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033330"
+hair = "#723229"
+face = "#FFE1B1"
+iris = "#491E18"
+skin = "#FFE1B1"
+
+[[add]]
+id = "tsugunaga_momoko"  # Tsugunaga Momoko
+template = "maasa_sudou"
+name = "Tsugunaga Momoko"
+short = "Peachitchi"
+description = { all = """
+Member of a popular idol group.
+She's short, but has excellent reflexes♪""", es = """
+Integrante de un popular grupo de idols.
+Es bajita, pero tiene reflejos excelentes♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle est petite, mais a d'excellents réflexes♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie ist klein, hat aber exzellente Reflexe♪""", it = """
+Membro di un popolare gruppo di idol.
+È bassina, ma ha riflessi eccellenti♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela é baixinha, mas tem reflexos excelentes♪""", ja = """
+人気アイドルグループのメンバー。
+小柄だけど反射神経はバツグン♪""", zh_hans = """
+人气偶像团体的成员。
+个子小，但反应超群♪""", zh_hant = """
+人氣偶像團體的成員。
+個子小，但反應超群♪""" }
+row = "c03033340"
+
+[add.base_row]
+name_text = 0x56D9354E
+short_name_text = 0x7212D69B
+upper_name_text = 0x7212D69B
+model = 0xBD3D291A
+description_text = 0x77442CEF
+
+[[add.cards]]
+id = "market_ie3_tsugunaga_momoko_card"
+from = "c01000100_5"
+position = "df"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00690 = 1  # Zigzag Flame
+whd00230 = 20  # Shooting Star
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033340"
+hair = "#354054"
+face = "#FFE1B1"
+iris = "#2C241F"
+skin = "#FFE1B1"
+
+[[add]]
+id = "tokunaga_chinami"  # Tokunaga Chinami
+template = "maasa_sudou"
+name = "Tokunaga Chinami"
+short = "Chii-chan"
+description = { all = """
+Member of a popular idol group.
+She can be a bit absent-minded by nature...♪""", es = """
+Integrante de un popular grupo de idols.
+Puede ser un poco distraída por naturaleza...♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle peut être un peu étourdie de nature...♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie ist von Natur aus etwas zerstreut...♪""", it = """
+Membro di un popolare gruppo di idol.
+Può essere un po' distratta per natura...♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela pode ser um pouco distraída por natureza...♪""", ja = """
+人気アイドルグループのメンバー。
+生まれつきちょっぴり天然…♪""", zh_hans = """
+人气偶像团体的成员。
+天生有点迷糊……♪""", zh_hant = """
+人氣偶像團體的成員。
+天生有點迷糊……♪""" }
+row = "c03033350"
+
+[add.base_row]
+name_text = 0x422A06F9
+short_name_text = 0x3141B68B
+upper_name_text = 0x3141B68B
+model = 0xA426185B
+description_text = 0x31184B12
+
+[[add.cards]]
+id = "market_ie3_tokunaga_chinami_card"
+from = "c01009560"
+rank = 3
+
+[add.cards.moves]
+whd00470 = 1  # Sleeping Dust
+who00550 = 20  # Matador Feint
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033350"
+hair = "#6A552B"
+face = "#FFD6BA"
+iris = "#D9A591"
+skin = "#FFD6BA"
+
+[[add]]
+id = "sugaya_risako"  # Sugaya Risako
+template = "maasa_sudou"
+name = "Sugaya Risako"
+short = "Rishako"
+description = { all = """
+Member of a popular idol group.
+She can be a bit carefree...♪""", es = """
+Integrante de un popular grupo de idols.
+Puede ser un poco despreocupada...♪""", fr = """
+Membre d'un groupe d'idoles populaire.
+Elle peut être un peu insouciante...♪""", de = """
+Mitglied einer beliebten Idol-Gruppe.
+Sie kann manchmal etwas sorglos sein...♪""", it = """
+Membro di un popolare gruppo di idol.
+Può essere un po' spensierata...♪""", pt = """
+Integrante de um grupo de idols popular.
+Ela pode ser um pouco despreocupada...♪""", ja = """
+人気アイドルグループのメンバー。
+ちょっぴりマイペース…♪""", zh_hans = """
+人气偶像团体的成员。
+有点随性……♪""", zh_hant = """
+人氣偶像團體的成員。
+有點隨性……♪""" }
+row = "c03033370"
+
+[add.base_row]
+name_text = 0x4F89FCF8
+short_name_text = 0x431011E1
+upper_name_text = 0x431011E1
+model = 0x96107AD9
+description_text = 0x67FC5A1D
+
+[[add.cards]]
+id = "market_ie3_sugaya_risako_card"
+from = "c03033360"
+element = "forest"
+build_type = 5
+rank = 3
+
+[add.cards.moves]
+whd00470 = 1  # Sleeping Dust
+whs00620 = 13  # Bed of Roses
+who00630 = 20  # Ultra Moon
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03033370"
+hair = "#5B402F"
+face = "#FFD6BA"
+iris = "#D9A591"
+skin = "#FFD6BA"
+
+[[add]]
+id = "kmc"  # KMC
+template = "maasa_sudou"
+description = { all = """
+He's a talented rapper and surprisingly
+sensitive beneath all that tough-guy posturing.""", es = """
+Es un rapero talentoso y sorprendentemente
+sensible detrás de toda esa pose de tipo duro.""", fr = """
+C'est un rappeur talentueux et étonnamment
+sensible derrière toute cette pose de dur à cuire.""", de = """
+Er ist ein talentierter Rapper und überraschend
+sensibel hinter seiner ganzen harten Fassade.""", it = """
+È un rapper talentuoso e sorprendentemente
+sensibile dietro tutta quella posa da duro.""", pt = """
+Ele é um rapper talentoso e surpreendentemente
+sensível por trás de toda aquela pose de durão.""", ja = """
+才能あるラッパー。
+こわもての裏で意外と繊細。""", zh_hans = """
+才华横溢的说唱歌手。
+硬汉外表下其实意外地细腻。""", zh_hant = """
+才華洋溢的饒舌歌手。
+硬漢外表下其實意外地細膩。""" }
+row = "c03039250"
+
+[add.base_row]
+name_text = 0x034C33CF
+short_name_text = 0x034C33CF
+upper_name_text = 0x034C33CF
+model = 0xCA599208
+gender = 1
+description_text = 0x726F9B8F
+
+[[add.cards]]
+id = "market_ie3_kmc_card"
+from = "c01000100_5"
+element = "forest"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+who00030 = 1  # Whirlwind Twister
+whs01570 = 13  # Fortissimo
+whd01270 = 20  # Maestro's Call
+who00830 = 30  # Fugue Wave
+whs00400 = 38  # Emperor Penguin No. 2
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c03039250"
+hair = "#41382F"
+face = "#F1B67C"
+iris = "#CD8D61"
+skin = "#F1B67C"
+
+[[edit]]
+id = "c11903030"  # Giulio Acuto
+
+[[edit.cards]]
+id = "market_ie3_c11903030_card"
+from = "c03031100"
+growth_pattern = 1
+rank = 3
+
+[edit.cards.moves]
+whs00080 = 1  # Death Zone
+who00040 = 13  # Illusory Ball
+whs01310 = 20  # Emperor Penguin X
+whs00020 = 30  # Twin Boost
+whs00380 = 38  # Inazuma Break
+whs00770 = 43  # Twin Boost F
+
+[[edit]]
+id = "c11902320"  # Suzette Hartland
+base_row = { voice_bank = "c02024500", flag_31 = 0 }
+model_row = { force_kit = 1 }
+
+[[edit.cards]]
+id = "market_ie3_c11902320_card"
+from = "c02024500"
+rank = 3
+
+[edit.cards.moves]
+whd00220 = 1  # About Face
+whs00620 = 13  # Bed of Roses
+whs00920 = 20  # Steeple Shot
+whs00730 = 30  # Butterfly Trance
+who00330 = 38  # Prima Donna
+who00440 = 43  # Ribbon Shower
+
+[[edit]]
+id = "VictoryRoadDeluxe.matsushita_riku"
+
+[[edit.cards]]
+id = "market_ie3_matsushita_riku_card"
+growth = "normal"
+stats = { kick = 151, control = 173, technique = 155, pressure = 267, physical = 216, intelligence = 259, agility = 225, freedom = 141 }
+
+# own passive Enchanting Play (owner 2026-12-03): with a forest teammate: his dribble power +6 %
+[edit.passive]
+id = "enchanting_play"
+name.en = "Enchanting Play"
+name.es = "Juego hechizante"
+name.fr = "Jeu envoûtant"
+name.de = "Bezauberndes Spiel"
+name.it = "Gioco incantevole"
+name.pt = "Jogada encantadora"
+name.ja = "魅了のプレー"
+name.zh_hans = "迷人妙传"
+name.zh_hant = "迷人妙傳"
+icon = "VictoryRoadDeluxe.passive_dribble_self_present"
+when = "with:forest"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.matsushita_riku"
+tags = ["trickster"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.kitajima_yuuta"
+
+[[edit.cards]]
+id = "market_ie3_kitajima_yuuta_card"
+growth = "normal"
+stats = { kick = 265, control = 285, technique = 288, pressure = 144, physical = 150, intelligence = 208, agility = 144, freedom = 140 }
+
+# own passive Born Winner (owner 2026-12-03): last third of each half: his shot power +6 %
+[edit.passive]
+id = "born_winner"
+name.en = "Born Winner"
+name.es = "Ganador nato"
+name.fr = "Vainqueur né"
+name.de = "Geborener Sieger"
+name.it = "Vincitore nato"
+name.pt = "Vencedor nato"
+name.ja = "生まれながらの勝者"
+name.zh_hans = "天生赢家"
+name.zh_hant = "天生贏家"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "last_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.kitajima_yuuta"
+tags = ["striker"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.yoshida_kazuki"
+
+[[edit.cards]]
+id = "market_ie3_yoshida_kazuki_card"
+growth = "normal"
+stats = { kick = 259, control = 213, technique = 236, pressure = 228, physical = 221, intelligence = 244, agility = 227, freedom = 138 }
+
+# own passive Calm Save (owner 2026-12-03): in his own half: his catch power +6 %
+[edit.passive]
+id = "calm_save"
+name.en = "Calm Save"
+name.es = "Parada serena"
+name.fr = "Arrêt serein"
+name.de = "Gelassene Parade"
+name.it = "Parata serena"
+name.pt = "Defesa serena"
+name.ja = "冷静なセーブ"
+name.zh_hans = "冷静扑救"
+name.zh_hant = "冷靜撲救"
+icon = "VictoryRoadDeluxe.passive_catch_self_zone"
+when = "own_half"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.yoshida_kazuki"
+tags = ["wall", "brain"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.ryuu_riku"
+
+[[edit.cards]]
+id = "market_ie3_ryuu_riku_card"
+growth = "normal"
+stats = { kick = 184, control = 266, technique = 284, pressure = 166, physical = 225, intelligence = 227, agility = 184, freedom = 140 }
+
+# own passive Toying Speed (owner 2026-12-03): first third of each half: his move speed +6 %
+[edit.passive]
+id = "toying_speed"
+name.en = "Toying Speed"
+name.es = "Velocidad burlona"
+name.fr = "Vitesse moqueuse"
+name.de = "Spielerisches Tempo"
+name.it = "Velocità beffarda"
+name.pt = "Velocidade zombeteira"
+name.ja = "翻弄スピード"
+name.zh_hans = "戏弄神速"
+name.zh_hant = "戲弄神速"
+icon = "VictoryRoadDeluxe.passive_speed_self_clock"
+when = "first_third"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.ryuu_riku"
+tags = ["speedster"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.shimizu_saki"
+
+[[edit.cards]]
+id = "market_ie3_shimizu_saki_card"
+growth = "normal"
+stats = { kick = 184, control = 204, technique = 192, pressure = 275, physical = 178, intelligence = 246, agility = 247, freedom = 140 }
+
+# own passive Heart Catcher (owner 2026-12-03): last third of each half: his catch power +6 %
+[edit.passive]
+id = "heart_catcher"
+name.en = "Heart Catcher"
+name.es = "Atrapacorazones"
+name.fr = "Attrape-cœurs"
+name.de = "Herzensfängerin"
+name.it = "Acchiappacuori"
+name.pt = "Pega-corações"
+name.ja = "ハートキャッチ"
+name.zh_hans = "俘获芳心"
+name.zh_hant = "俘獲芳心"
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+when = "last_third"
+catch_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.shimizu_saki"
+tags = ["wall", "captain"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.tsugunaga_momoko"
+
+[[edit.cards]]
+id = "market_ie3_tsugunaga_momoko_card"
+growth = "normal"
+stats = { kick = 93, control = 177, technique = 146, pressure = 348, physical = 170, intelligence = 298, agility = 220, freedom = 141 }
+
+# own passive Quick Reflexes (owner 2026-12-03): when a teammate wins a block: tension +2 (3 times per half)
+[edit.passive]
+id = "quick_reflexes"
+name.en = "Quick Reflexes"
+name.es = "Reflejos rápidos"
+name.fr = "Réflexes vifs"
+name.de = "Blitzreflexe"
+name.it = "Riflessi pronti"
+name.pt = "Reflexos rápidos"
+name.ja = "抜群の反射神経"
+name.zh_hans = "敏锐反射"
+name.zh_hant = "敏銳反射"
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+when = "teammate_block_won"
+max = 3
+per_half = true
+tension = "+2"
+to = "carrier"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.tsugunaga_momoko"
+tags = ["acrobat"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.tokunaga_chinami"
+
+[[edit.cards]]
+id = "market_ie3_tokunaga_chinami_card"
+growth = "normal"
+stats = { kick = 85, control = 170, technique = 147, pressure = 319, physical = 161, intelligence = 288, agility = 207, freedom = 142 }
+
+# own passive Daydream (owner 2026-12-03): 2nd half: his block power +6 %
+[edit.passive]
+id = "daydream"
+name.en = "Daydream"
+name.es = "Ensoñación"
+name.fr = "Rêverie"
+name.de = "Tagtraum"
+name.it = "Sogno a occhi aperti"
+name.pt = "Devaneio"
+name.ja = "うっかり白昼夢"
+name.zh_hans = "白日梦"
+name.zh_hant = "白日夢"
+icon = "VictoryRoadDeluxe.passive_block_self_clock"
+when = "second_half"
+block_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.tokunaga_chinami"
+tags = ["rookie"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.sugaya_risako"
+
+[[edit.cards]]
+id = "market_ie3_sugaya_risako_card"
+growth = "normal"
+stats = { kick = 131, control = 228, technique = 190, pressure = 130, physical = 225, intelligence = 150, agility = 211, freedom = 144 }
+
+# own passive Carefree Step (owner 2026-12-03): with a forest teammate: his move speed +6 %
+[edit.passive]
+id = "carefree_step"
+name.en = "Carefree Step"
+name.es = "Paso despreocupado"
+name.fr = "Pas insouciant"
+name.de = "Sorgloser Schritt"
+name.it = "Passo spensierato"
+name.pt = "Passo despreocupado"
+name.ja = "マイペースステップ"
+name.zh_hans = "随性步伐"
+name.zh_hant = "隨性步伐"
+icon = "VictoryRoadDeluxe.passive_speed_self_present"
+when = "with:forest"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.sugaya_risako"
+tags = ["speedster"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.kmc"
+
+[[edit.cards]]
+id = "market_ie3_kmc_card"
+growth = "normal"
+stats = { kick = 263, control = 300, technique = 297, pressure = 123, physical = 143, intelligence = 194, agility = 130, freedom = 141 }
+
+# own passive Freestyle Flow (owner 2026-12-03): with a forest teammate: his shot power +6 %
+[edit.passive]
+id = "freestyle_flow"
+name.en = "Freestyle Flow"
+name.es = "Flow de freestyle"
+name.fr = "Flow freestyle"
+name.de = "Freestyle-Flow"
+name.it = "Flow freestyle"
+name.pt = "Flow de freestyle"
+name.ja = "フリースタイル"
+name.zh_hans = "即兴说唱"
+name.zh_hant = "即興說唱"
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+when = "with:forest"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.kmc"
+tags = ["striker", "rebel"]

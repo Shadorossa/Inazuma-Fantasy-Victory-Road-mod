@@ -86,10 +86,16 @@ local function field(name)
 end
 
 local read = Memory.read
-local global = VRFW.game.global
+
+-- the block [[g_gameRoot]+`member`] (a profile offset). A library runs in the VM of the mod that reads it, so it reads
+-- through the built-in game root, which resolves in every VM (a VRFW [[VRFW.Global]] answers nil in another mod's VM)
+local function root_block(member)
+  local root, off = VRFW.game.global("game_root"), field(member)
+  return (root and off) and Memory.read_pointer(root + off) or nil
+end
 
 local function play_mode()
-  local pd, off = global("match_equipment_play_data"), field("Game.PlayMode")
+  local pd, off = root_block("Game.RootPlayData"), field("Game.PlayMode")
   return (pd and off) and read("u8", pd + off) or nil
 end
 
@@ -152,9 +158,14 @@ function M.for_match_info(info)
   return answer
 end
 
+--- Advanced: The match info block of the running match ([[g_gameRoot]+Game.RootMatch]); nil when not readable.
+function M.running_info()
+  return root_block("Game.RootMatch")
+end
+
 --- Internal: The equipment rule answer for the running match.
 function M.running()
-  return M.for_match_info(global("match_equipment_info"))
+  return M.for_match_info(M.running_info())
 end
 
 return M

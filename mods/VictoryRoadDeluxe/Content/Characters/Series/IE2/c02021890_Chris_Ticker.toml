@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "chris_ticker"  # Chris Ticker
+
+[edit.moves]
+whs00240 = 13  # Condor Dive
+whs00100 = 25  # Hawk Shot
+whd00590 = 50  # Am-Bush
+who00280 = 60  # Three-Legged Rush
+
+[[edit.cards]]
+id = "c02021890"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 279, technique = 270, pressure = 165, physical = 174, intelligence = 208, agility = 159, freedom = 53 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021890"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02021890_falcon_s_clock"
+blocks = ["ie2_count_sea_of_trees_team_max3", "ie2_techniquepower_self_shoot_5", "ie2_card_c02021890"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021890"
+passive = "c02021890_falcon_s_clock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie2_count_sea_of_trees_team_max3"
+trait = "ie2_trait_sea_of_trees"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021890"
+passive = "signature_c02021890"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021890"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Falcon's Clock[C]\\nPer teammate from [CPASSIVE01]Forest Team[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Reloj del halcón[C]\\nPor cada aliado de [CPASSIVE01]Mar de Árboles[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Horloge du faucon[C]\\nPar allié de [CPASSIVE01]Sous-bois FC[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Uhr des Falken[C]\\nPro Mitspieler von [CPASSIVE01]Waldschrate[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Orologio del falco[C]\\nPer ogni alleato di [CPASSIVE01]Squadra della Foresta[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Relógio do falcão[C]\\nPor cada aliado de [CPASSIVE01]Time da Floresta[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鷹の時計[C]\\nピッチ上の[CPASSIVE01]樹海チーム[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]猎鹰之钟[C]\\n场上每有1名[CPASSIVE01]树海队[C]的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]獵鷹之鐘[C]\\n場上每有1名[CPASSIVE01]樹海隊[C]的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021890"
+hair = "#C3BDA6"
+face = "#C9956B"
+iris = ""
+skin = "#C9956B"

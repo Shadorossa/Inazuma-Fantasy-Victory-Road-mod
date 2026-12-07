@@ -1,0 +1,178 @@
+type = "VRFW.Character"
+schema = 3
+language = "en"
+
+# Jibanyan: forward, fire, his own body (model row with force_kit 1: no team kit replaces his own clothes).
+# Authored stats, inside the range of the 21 kick-led Idol cards this mod had until 2026-11-19 (kick 300 or more).
+[[add]]
+id = "jibanyan"
+template = "luke_triton"  # template: Luke Triton (own clothes, no kit)
+order = 200
+name = { all = "Jibanyan", ja = "ジバニャン", zh = "吉胖喵" }
+short = { all = "Jibanyan", ja = "ジバニャン", zh = "吉胖喵" }
+upper = "JIBANYAN"
+description = { all = """
+A two-tailed cat Yo-kai
+with a bell on his collar.""", es = """
+Un gato yo-kai de dos colas
+con un cascabel al cuello.""", fr = """
+Un chat yo-kai à deux queues
+avec un grelot au cou.""", de = """
+Ein zweischwänziger Katzen-Yo-kai
+mit einem Glöckchen am Halsband.""", it = """
+Un gatto yo-kai a due code
+con un campanello al collo.""", pt = """
+Um gato yo-kai de duas caudas
+com um guizo no pescoço.""", ja = """
+[二/ふた]つの[尻尾/しっぽ]と[鈴/すず]をつけた
+[猫/ねこ]の[妖怪/ようかい]。""", zh_hans = """
+戴着铃铛的
+双尾猫妖怪。""", zh_hant = """
+戴著鈴鐺的
+雙尾貓妖怪。""" }
+team = 0
+
+[add.base_row]
+team_2 = 0
+team_3 = "inazuma_fantasy_belong_team_yokai_watch"  # crc32("inazuma_fantasy_belong_team_yokai_watch"): the bank's and album's Yo-kai Watch tab
+sort_order = 48  # Yo-kai Watch 4 Ukiukipedia No. 48 (Yo-kai list): the album lists the Yo-kai Watch tab by it
+
+[add.new_model]
+from = "c05029720"
+[add.new_model.cells]
+skeleton_path = "_face/90_FANTASY/c90620000/c90620000.objbin"
+body = "c90620000_body"  # crc32("c90620000_body"), Content/Characters/Series/IEYokaiWatch/yokai_bodies.toml
+head_mesh_path = "_face/90_FANTASY/c90620000/c90620000.g4md"
+clothes = "u90620000_10"  # crc32("u90620000_10"), Content/Characters/Series/IEYokaiWatch/c90620000_Jibanyan/c90620000_Jibanyan.looks.toml
+shoes = 0
+gloves = 0
+force_kit = 1
+
+[[add.cards]]
+from = "c05029720"  # template: Luke Triton's card
+order = 200
+element = "fire"
+position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 328, control = 230, technique = 269, pressure = 172, physical = 232, intelligence = 193, agility = 163, luck = 151, freedom = 0 }
+moves = [
+    { move = "whs00030", level = 1 },                     # Fire Tornado (shot, fire, 360)
+    { move = "who00270", level = 20 },                    # Gale Dash (dribble, fire, 440)
+    { move = "whs10110", level = 38 },                    # Meteoric Fire Tornado (shot, fire, 540)
+    { move = "whs02570", level = 60 },                    # Volcanic Lightning (shot, fire, 640)
+  ]
+
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"   # the tags are VictoryRoadDeluxe's
+
+[[add.embed.VRFW.CharacterTags]]
+character = "c90620000"
+tags = ["beast", "striker"]
+
+# His own passive: read only with VictoryRoadDeluxe and its «Own passives» row on (owner 2026-12-01); his archetype tags above are always read (owner 2026-12-03).
+[[add.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Jibanyan: Paws of Fury — each duel he wins, his shot technique power +3 % (max 4, back to 0 each half)
+[[add.embed.add]]
+id = "c90620000_paws_of_fury"
+blocks = ["jibanyan_when_duel_won_by_self", "jibanyan_stack_max4_per_half", "jibanyan_techniquepower_self_shoot_3", "jibanyan_card_c90620000"]
+caps = ["VictoryRoadDeluxe.own_total"]
+
+[[add.embed.VRFW.Character]]
+character = "c90620000"
+passive = "c90620000_paws_of_fury"
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+if_option = "VictoryRoadDeluxe.own_passives"
+
+# Jibanyan: Paws of Fury
+[[add.embed.VRFW.Trigger]]
+id = "jibanyan_when_duel_won_by_self"
+on = "match:duel_won"
+by = "self"
+
+[[add.embed.VRFW.Stack]]
+id = "jibanyan_stack_max4_per_half"
+max = 4
+per_half = true
+
+[[add.embed.VRFW.TechniquePower]]
+id = "jibanyan_techniquepower_self_shoot_3"
+value = 3
+kinds = ["shoot"]
+target = "self"
+mode = "percent"
+
+[[add.embed.VRFW.GamePassive]]
+id = "jibanyan_card_c90620000"
+passive = "own_c90620000"
+unlock = "always"
+
+# Jibanyan's miximax colours: his own model has no game character to lend him colour keys, so this mod declares them.
+# The red fur is his hair colour, the cream fur his face and body skin and the black pupil his iris.
+# The yellow eye ring is his sclera, so it is never recoloured and never given to a partner.
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+
+[[add.embed.add]]
+character = "c90620000"
+head = "_face/90_FANTASY/c90620000/c90620000.g4tx"
+hair = "#F74B2E"
+face = "#FFFFEF"
+iris = "#000000"
+skin = "#FFFFEF"
+# The painted zones of his head: red fur and cream fur only, so his eyes keep their colour.
+zones = { face = "c90620000_face.png", hair = "c90620000_hair.png" }
+
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+if_mod = "VictoryRoadDeluxe"
+language = "none"
+
+[[add.embed.VRFW.HissatsuPassive]]
+id = "own_c90620000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Paws of Fury[C]\\nEach duel he wins:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] (max 4, per half)"
+description.es = "[CPASSIVE01]Patas de furia[C]\\nCada duelo que gana:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] (máx. 4, por parte)"
+description.fr = "[CPASSIVE01]Pattes de furie[C]\\nChaque duel gagné :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] (max 4, par mi-temps)"
+description.de = "[CPASSIVE01]Pfoten des Zorns[C]\\nPro gewonnenem Duell:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 4, pro Halbzeit)"
+description.it = "[CPASSIVE01]Zampe furiose[C]\\nPer ogni duello vinto:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] (max 4, per tempo)"
+description.pt = "[CPASSIVE01]Patas da fúria[C]\\nA cada duelo que vence:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] (máx. 4, por tempo)"
+description.ja = "[CPASSIVE01]百烈肉球[C]\\nデュエルに勝つたびに：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]\\n（最大4回・ハーフごと）"
+description.zh_hans = "[CPASSIVE01]百烈肉球[C]\\n每赢得1次对决：[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多4次，每半场）"
+description.zh_hant = "[CPASSIVE01]百烈肉球[C]\\n每贏得1次對決：[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多4次，每半場）"
+
+# Jibanyan: the human hip height of any animation (matches, cut-ins) mapped to his short legs: small sway scaled, a crouch
+# stays above the floor, big jumps keep their full height. The spine bends half as much so his round body does not fold.
+# The marker is a joint that only his skeleton has.
+[[add.embed]]
+type = "VRFW.Character.PoseRemap"
+schema = 1
+
+[[add.embed.add]]
+id = "jibanyan"
+skeleton_joint = "c90620000_anchor"
+
+[[add.embed.add.joint]]
+name = "c_c_1_0"
+translation_y = [[-0.3, 0.4558], [-0.233, 0.4564], [-0.166, 0.4573], [-0.099, 0.4585], [-0.032, 0.4599], [0.035, 0.4618], [0.102, 0.4643], [0.169, 0.4674], [0.236, 0.4715], [0.303, 0.4767], [0.369, 0.4834], [0.436, 0.4921], [0.503, 0.5033], [0.553, 0.5128], [0.603, 0.5223], [0.653, 0.5318], [0.703, 0.5413], [0.753, 0.5511], [0.803, 0.5624], [0.853, 0.5764], [0.903, 0.5942], [0.953, 0.6165], [1.003, 0.6437], [1.053, 0.676], [1.103, 0.7131], [1.153, 0.7547], [1.203, 0.8001], [1.253, 0.8483], [1.303, 0.898], [1.353, 0.948], [1.403, 0.998], [1.453, 1.048], [1.503, 1.098], [1.553, 1.148], [1.603, 1.198], [1.653, 1.248], [1.703, 1.298], [2.503, 2.098], [4.503, 4.098], [8.503, 8.0981]]
+
+[[add.embed.add.joint]]
+name = "c_c_1_1"
+rotation_keep = 0.5
+rest_rotation = [-0.0235733, -0.0, 0.0, 0.9997221]

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "buster_chopps"  # Buster Chopps
+
+[edit.moves]
+whk00110 = 14  # Toughness Block
+whk00260 = 30  # Fireball Head
+whk00140 = 39  # Whirlwind
+whk00280 = 44  # Table-Turner
+
+[[edit.cards]]
+id = "c01005660"  # GK/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 200, control = 208, technique = 194, pressure = 194, physical = 217, intelligence = 197, agility = 221, freedom = 62 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01005660"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01005660_firm_reaction"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01005660"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01005660"
+passive = "c01005660_firm_reaction"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01005660"
+passive = "signature_c01005660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01005660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Firm Reaction[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Reacción firme[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Réaction ferme[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feste Reaktion[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Reazione salda[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Reação firme[C]\\nSe estiver perdendo:\\ntécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]堅固な反応[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]稳固反应[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]穩固反應[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01005660"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#EAB071"

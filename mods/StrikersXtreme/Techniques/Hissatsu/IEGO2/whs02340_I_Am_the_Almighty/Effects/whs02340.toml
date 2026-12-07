@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# I Am the Almighty: in-flight shot aura (the cut-in's orange wind drill at 0.15 of its cut-in size with its blue-white star head, halo and
+# blue lightning; the ball hidden behind the star) and, on both sides of the ball, the lightning bolts that strike round the player in
+# cut c0010, flashing in a loop; its object is a frozen built file beside this file (scratch tool i_am_the_almighty_ball_fx.py).
+schema = 1
+
+[[add]]
+id = "i_am_the_almighty_drill"
+base = "ega0075a"
+object = "ev6234ia00/ev6234ia00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "i_am_the_almighty_drill"
+when = { techniques = ["whs02340"] }
+aura = "i_am_the_almighty_drill"
+hide_ball = true

@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rob_freeby"  # Rob Freeby
+
+[edit.moves]
+whd00100 = 10  # Sumo Stomp
+whs00500 = 28  # Astro Break
+whs00530 = 47  # Kung Fu Fighting
+who00620 = 57  # Sub-Terfuge
+
+[[edit.cards]]
+id = "c01009710"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 275, control = 235, technique = 211, pressure = 223, physical = 185, intelligence = 215, agility = 201, freedom = 110 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009710"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rob Freeby: Sharp Fang
+[[edit.embed.add]]
+id = "c01009710_sharp_fang"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_shoot_2", "ie1_card_c01009710"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009710"
+passive = "c01009710_sharp_fang"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009710"
+passive = "signature_c01009710"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009710"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sharp Fang[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Colmillo afilado[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Croc aiguisé[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Scharfer Reißzahn[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Zanna affilata[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Presa afiada[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]鋭い牙[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]锋利獠牙[C]\\n场上每有1名同系列的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]鋒利獠牙[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009710"
+hair = "#605168"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

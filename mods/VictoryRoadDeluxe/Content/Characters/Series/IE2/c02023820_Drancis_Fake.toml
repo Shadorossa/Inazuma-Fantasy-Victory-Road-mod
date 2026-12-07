@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "drancis_fake"  # Drancis Fake
+
+[edit.moves]
+whd00260 = 1  # Circus Block
+whd00030 = 28  # Coil Turn
+who00450 = 28  # Big Fan
+whs01140 = 46  # Paladin Strike
+
+[[edit.cards]]
+id = "c02023820"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 189, control = 204, technique = 211, pressure = 205, physical = 246, intelligence = 267, agility = 185, freedom = 18 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023820"
+tags = ["trickster", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Drancis Fake: Comeback Bluff
+[[edit.embed.add]]
+id = "c02023820_comeback_bluff"
+blocks = ["ie2_score_trailing", "ie2_stat_team_intelligence_2", "ie2_card_c02023820"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023820"
+passive = "c02023820_comeback_bluff"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023820"
+passive = "signature_c02023820"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023820"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Comeback Bluff[C]\\nWhen losing: intelligence [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Farol de remontada[C]\\nSi va perdiendo:\\ninteligencia [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Bluff de remontée[C]\\nSi son équipe est menée :\\nintelligence [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Comeback-Bluff[C]\\nBei Rückstand: Intelligenz [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Bluff della rimonta[C]\\nSe è in svantaggio:\\nintelligenza [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Bluff da reviravolta[C]\\nSe estiver perdendo:\\ninteligência [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]逆転のブラフ[C]\\nビハインド中：チーム全員のインテリジェンス[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]逆转虚张[C]\\n落后时：全队智慧[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]逆轉虛張[C]\\n落後時：全隊智慧[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023820"
+hair = "#B7B87F"
+face = "#FCD6BF"
+iris = "#000000"
+skin = "#FCD6BF"

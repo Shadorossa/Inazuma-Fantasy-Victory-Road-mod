@@ -1,0 +1,106 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "johan_tassman"  # Johan Tassman
+
+[edit.moves]
+whs00220 = 1  # Teleport Shot
+whs00090 = 10  # Phantom Shot
+whs00500 = 26  # Astro Break
+whs00080 = 53  # Death Zone
+
+[[edit.cards]]
+id = "c01000490"  # FW/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 257, control = 277, technique = 243, pressure = 153, physical = 186, intelligence = 196, agility = 181, freedom = 129 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000490"
+tags = ["captain", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Johan Tassman: Spectral Resonance
+[[edit.embed.add]]
+id = "c01000490_spectral_resonance"
+blocks = ["ie1_count_occult_team_max3", "ie1_tacticrecharge_team_minus10_ghost_lock", "ie1_card_c01000490"]
+icon = "VictoryRoadDeluxe.passive_recast_team_count"
+# no own_total cap: its 25 % would hold the full -30 % (3 allies) at -25 %
+
+[[edit.embed.VRFW.Character]]
+character = "c01000490"
+passive = "c01000490_spectral_resonance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# tunable: the step per Occult ally on the pitch (ie1_count_occult_team_max3: max 3 x -10 % = -30 %); Ghost Lock is the
+# special tactic wht30010 (its recharge: SPECIAL_TACTICS_INFO column 5, 90 s)
+[[edit.embed.VRFW.TacticRecharge]]
+id = "ie1_tacticrecharge_team_minus10_ghost_lock"
+percent = -10
+tactics = ["wht30010"]
+target = "team"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000490"
+passive = "signature_c01000490"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000490"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spectral Resonance[C]\\nPer teammate from [CPASSIVE01]Occult[C] on the pitch:\\n[CR]Ghost Lock[C] recharge time [CPASSIVE01]-10%[C] (max 3)"
+description.es = "[CPASSIVE01]Resonancia espectral[C]\\nPor cada aliado de [CPASSIVE01]Occult[C] en el campo:\\ntiempo de recarga de [CR]Bloqueo espectral[C] [CPASSIVE01]-10 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Résonance spectrale[C]\\nPar allié d'[CPASSIVE01]Occulte[C] sur le terrain :\\ntemps de recharge de [CR]Blocage spectral[C] [CPASSIVE01]-10 %[C] (max 3)"
+description.de = "[CPASSIVE01]Spektrale Resonanz[C]\\nPro Mitspieler von [CPASSIVE01]Occult[C] auf dem Platz:\\nAufladezeit von [CR]Spektralblocker[C] [CPASSIVE01]-10 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Risonanza spettrale[C]\\nPer ogni alleato di [CPASSIVE01]Occult[C] in campo:\\ntempo di ricarica di [CR]Blocco Invisibile[C] [CPASSIVE01]-10%[C] (max 3)"
+description.pt = "[CPASSIVE01]Ressonância espectral[C]\\nPor cada aliado de [CPASSIVE01]Escola Sobrenatural[C] em campo:\\ntempo de recarga de [CR]Cadeado Fantasma[C] [CPASSIVE01]-10%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]霊の共鳴[C]\\nピッチ上の[CPASSIVE01]尾刈斗中[C]の味方1人につき：\\n[CR]ゴーストロック[C]のリキャスト時間[CPASSIVE01]-10％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]幽灵共鸣[C]\\n场上每有1名[CPASSIVE01]尾刈斗[C]的队友：\\n[CR]幽灵束缚[C]的冷却时间[CPASSIVE01]-10%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]幽靈共鳴[C]\\n場上每有1名[CPASSIVE01]尾刈斗[C]的隊友：\\n[CR]鬼影封鎖[C]的冷卻時間[CPASSIVE01]-10%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000490"
+hair = "#B89C9B"
+face = "#DBC6A9"
+iris = ""
+skin = "#DAC6A8"
+
+# Its Inazuma Eleven: Victory Road Cross voice lines (Level-5's Cross streams decrypted, not re-encoded), in Voices/:
+# frozen built data (`_frozen_assets.tsv` beside the files (family `cross_series`)). The voice fill of the mod
+# (Content/Characters/voice_fill.toml, ModLines) gives each line to the other banks of the same person and age group.
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+# Cross call-outs: every <bank>_<cue>.hca of Voices/ is call-out <cue> of voice bank <bank>; a line the person
+# already has in the game is not there (docs/plans/mods/victoryroaddeluxe-cross-callouts.md).
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"
+lang = "ja"

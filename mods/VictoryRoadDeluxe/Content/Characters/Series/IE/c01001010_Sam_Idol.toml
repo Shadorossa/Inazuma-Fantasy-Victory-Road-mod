@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sam_idol"  # Sam Idol
+
+[edit.moves]
+whk00070 = 1  # Sliding Goal
+whk00090 = 29  # Pressure Punch
+whk00250 = 34  # Utter Gutsiness Catch
+whk00500 = 70  # Dimensional Hand
+
+[[edit.cards]]
+id = "c01001010"  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 208, technique = 196, pressure = 196, physical = 275, intelligence = 198, agility = 243, freedom = 42 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001010"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001010_cheering_fans"
+blocks = ["ie1_score_trailing", "ie1_stat_team_technique_2", "ie1_card_c01001010"]
+icon = "VictoryRoadDeluxe.passive_technique_team_trailing"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001010"
+passive = "c01001010_cheering_fans"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001010"
+passive = "signature_c01001010"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001010"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cheering Fans[C]\\nWhen losing: technique [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Fans que animan[C]\\nSi va perdiendo: técnica [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Fans qui encouragent[C]\\nSi son équipe est menée :\\ntechnique [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Anfeuernde Fans[C]\\nBei Rückstand: Technik [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tifosi che incitano[C]\\nSe è in svantaggio:\\ntecnica [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fãs que animam[C]\\nSe estiver perdendo:\\ntécnica [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]応援するファン[C]\\nビハインド中：チーム全員のテクニック[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]加油的粉丝[C]\\n落后时：全队技术[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]加油的粉絲[C]\\n落後時：全隊技術[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001010"
+hair = "#506070"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,0 +1,159 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02021500"  # Bellatrix
+rank = 3
+growth = "normal"
+stats = { kick = 281, control = 257, technique = 293, pressure = 190, physical = 182, intelligence = 258, agility = 169, freedom = 160 }
+celebrations = ["VictoryRoadDeluxe.cross_ulvida"]
+celebration_auto = "VictoryRoadDeluxe.cross_ulvida"
+cells = { rogue_rarity = 4 }
+
+[[edit.cards]]
+id = "c02021500_3"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500_4"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500_2"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500_5"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500"  # normal card (the character's special cards keep their own set)
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500@hero5"  # special card, list of card 0xDC111210
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500@hero6"  # special card, list of card 0xDC111210
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.cards]]
+id = "c02021500@fabled"  # special card, list of card 0xDC111210
+
+[edit.cards.moves]
+whs00500 = 1  # Astro Break
+who00420 = 1  # Meteor Shower
+whs00820 = 35  # Space Penguin
+who00080 = 55  # Zigzag Spark
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021500"
+tags = ["acrobat", "cosmic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02021500_space_penguin"
+blocks = ["ie2_move_whs00820", "ie2_techniquepower_team_8_alius_genesis", "ie2_card_c02021500"]
+icon = "VictoryRoadDeluxe.passive_shoot_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021500"
+passive = "c02021500_space_penguin"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_whs00820"
+moves = ["whs00820"]
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie2_techniquepower_team_8_alius_genesis"
+value = 8
+target = "team"
+trait = "ie2_trait_alius_genesis"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021500"
+passive = "signature_c02021500"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021500"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Space Penguin[C]\\nPower of [CR]Space Penguin[C] [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Genesis[C]"
+description.es = "[CPASSIVE01]Pingüino espacial[C]\\nPoder de [CR]Pingüino espacial[C] [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Génesis[C]"
+description.fr = "[CPASSIVE01]Pingouin spatial[C]\\nPuissance de [CR]Manchot spatial[C] [CPASSIVE01]+8 %[C]\\npour chaque allié de [CPASSIVE01]Genesis[C]"
+description.de = "[CPASSIVE01]Weltraumpinguin[C]\\nStärke von [CR]Space-Pinguin[C] [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Genesis[C]"
+description.it = "[CPASSIVE01]Pinguino spaziale[C]\\nPotenza di [CR]Pinguino Spaziale[C] [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Genesis[C]"
+description.pt = "[CPASSIVE01]Pinguim espacial[C]\\nPoder de [CR]Pinguins Espaciais[C] [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Gênesis[C]"
+description.ja = "[CPASSIVE01]スペースペンギン[C]\\n[CPASSIVE01]ザ・ジェネシス[C]の味方全員の[CR]スペースペンギン[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]太空企鹅[C]\\n所有[CPASSIVE01]创世纪[C]的队友的[CR]太空企鹅[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]太空企鵝[C]\\n所有[CPASSIVE01]創世紀[C]的隊友的[CR]太空企鵝[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021500"
+hair = "#4284B4"
+face = "#FDC7A1"
+iris = "#BF7D66"
+skin = "#FDC7A1"

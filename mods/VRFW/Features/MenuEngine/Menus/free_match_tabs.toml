@@ -1,0 +1,38 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+layer = "cmn06_20_list_tab_item"
+count = 12
+
+# Section pages (docs/framework/team-sections.md): L2 / R2 (keyboard Q / E) turn the page of the section bar. The key
+# layer opens and closes with the list (default group flags; a layer opened by hand outside the list's close kept the
+# list closing for ever and the match never loaded, 2026-12-04) and is hidden at its setup until it is placed.
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_commands = [
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCL2", command = "CMD_FUNCTION", arg = 0x3D05AF17 },   # vrfw_fm_section_page_prev
+    { layer = "cmn06_20_list_tab_item", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = 0x85C8377E },   # vrfw_fm_section_page_next
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_layer = { name = "vrfw_fm_section_keys", object = "team00_40_change_page_guide", count = 2, after = "cmn06_20_list_tab_item", groups = [{ group = "soccer_vs_cpu_list_menu", after = "cmn06_20_list_tab_item" }] }
+
+# List tools (docs/framework/free-match-tabs.md §15): LB / RB keep the retail CMD_FCS_BACK / CMD_FCS_NEXT rows of the
+# tab bar on every tab (the bar's L1 / R1 caps), and left / right on the list rows jump a tab with `ListTools JumpRows`
+# by blocks (a function key that does nothing on the other tabs). Start (Alt) cycles the saga filter, R3 the
+# remaining-rivals toggle (X and Y keep their retail team dock / nickname keys).
+[[VRFW.MenuPatch]]
+menu = "soccer_vs_cpu_list_menu"
+add_commands = [
+    { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "vrfw_fm_list_block_prev" },
+    { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_LEFT", command = "CMD_FUNCTION", arg = "vrfw_fm_list_block_prev" },
+    { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "vrfw_fm_list_block_next" },
+    { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_RIGHT", command = "CMD_FUNCTION", arg = "vrfw_fm_list_block_next" },
+    { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "vrfw_fm_list_saga" },
+    { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC1", command = "CMD_FUNCTION", arg = "vrfw_fm_list_saga" },
+    { layer = "team05_03_soccer_cpu_opponent_list", input = "CMD_FUNC6", command = "CMD_FUNCTION", arg = "vrfw_fm_list_remaining" },
+    { layer = "mainmenu90_19_vs_cpu_list_item", input = "CMD_FUNC6", command = "CMD_FUNCTION", arg = "vrfw_fm_list_remaining" },
+]

@@ -1,0 +1,21 @@
+type = "VRFW.Effect"
+# Falcon Glide: in-flight shot aura; its objects are frozen built files beside this file.
+schema = 1
+
+[[add]]
+id = "falcon_glide"
+base = "ega0075b"
+object = "ev6269fg00/ev6269fg00.objbin"
+
+[[VRFW.EffectShotAura]]
+id = "falcon_glide"
+when = { techniques = ["whs02690"] }
+aura = "falcon_glide"
+drift = 0.21
+
+[[VRFW.EffectShotAura]]
+id = "falcon_glide_mountain"
+when = { techniques = ["whs02691"] }
+aura = "falcon_glide"
+like = "ega0075a"
+drift = 0.21

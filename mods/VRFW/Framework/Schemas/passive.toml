@@ -19,7 +19,8 @@ carried_by = { type = "strings", default = [], ref = "passive", doc = "game pass
 text = { type = "string", default = "", doc = "a text key of the declaring mod with the passive's own description (empty = the description made from its blocks)" }
 icon = { type = "string", default = "", doc = "its icon on the passive windows: a passive_icon icon \"<mod>.<name>\" ([[VRFW.Icon]]; empty = the game's buff icon of its effect)" }
 game_value = { type = "bool", default = false, doc = "its strength is the value of the game passive that carries it (`carried_by`; the version of the card's rarity), the number that passive's text shows as <VALUE>: each effect block's amount is multiplied by it, so a block written per point (percent = 1) follows the game row and the number lives in one place" }
-grant = { type = "bool", default = false, doc = "another mod may give it to a player for a while: rule flag <[grant] flag_prefix>.<mod>.<name>.<actor handle> = its level (value_by_level index; 0 = off); the flag + \".seconds\" = the whole seconds it has left, for the match HUD (0 = no timer)" }
+grant = { type = "bool", default = false, doc = "another mod may give it to a player for a while: rule flag <[grant] flag_prefix>.<mod>.<name>.<actor handle> = its level (value_by_level index; 0 = off); the flag + \".seconds\" = the whole seconds it has left, for the match HUD (0 = no timer); the flag + \".icon\" = the CRC-32 of the team buff icon sprite (icon_teambuff) the match HUD draws for this grant (0 = its `icon`)" }
+hud_plate = { type = "string", default = "", doc = "a granted passive (grant = true): the name of the plate the match HUD draws its tile on (CMND_VRFW_PASSIVE_GRANTED's 8th value; the HUD maps names to its images, BasicQOL `malus` = red: a harm such as an injury); empty = the HUD's granted plate" }
 caps = { type = "strings", default = [], ref = "passive_cap", doc = "its percent effects count toward these caps ([[VRFW.PassiveCap]] names): on one player and one answer (a move's power, a stat, a rate), the sum of the capped passives' percents is held within each cap; passives without caps multiply as usual" }
 element = { type = "string", default = "", values = ["", "wind", "forest", "fire", "mountain", "void"], words = "element", doc = "the element of the moves its effect improves: the own passive card draws that element's icon ([[VRFW.ElementIcon]]) in place of `icon` (empty = `icon`)" }
 unique_group = { type = "string", default = "", doc = "a name (a-z 0-9 _) shared by passives that do not stack: when several players of one team carry passives of the same group (the same passive or another of that group, in the declaring mod), only the first carrier whose conditions hold gives its effects, once per answer and per summed effect; empty = every carrier counts" }
@@ -33,7 +34,7 @@ v1_key = "name"
 [add.entry.Character]
 doc = "the own passive («Pasiva propia») of a character (every card of his) or of one card: one passive per player"
 unique = ["character", "card"]
-character = { type = "string", default = "", ref = "character", doc = "a chara_base internal key (c01000010) or a mod character <mod>.<name>" }
+character = { type = "string", default = "", ref = "character", doc = "a chara_base internal key (c01000010), a game character's English name (spike_pitt) or a mod character <mod>.<name>" }
 card = { type = "string", default = "", ref = "card", doc = "instead of character: one card (its chara_param key or id)" }
 passive = { type = "string", default = "", ref = "special_passive", doc = "his own passive by name (one per player)" }
 passives = { type = "strings", default = [], max_items = 1, error = true, ref = "special_passive", doc = "older form: a list of one passive (more is an error: a player has one own passive; the first is used)" }
@@ -68,6 +69,11 @@ required = true
 doc = "the cap's name (a-z 0-9 _), unique in its mod"
 v1_key = "name"
 
+[add.entry.BenchPassives]
+doc = "the own passives ([[VRFW.Character]]) of the players on the bench: each one acts at this share of its effect, on the same targets as from the pitch; no other passive acts from the bench (slot, equipment, spirit, granted) and the staff carries none. Without this entry the bench carries nothing (the game's rule). One entry: a later mod's replaces it"
+share = { type = "number", required = true, min = 0, max = 1, doc = "the share of every amount (0.5 = half: 3 % gives 1.5 %, +1 tension +0.5; no rounding)" }
+option = { type = "string", default = "", doc = "an option row (\"<row>\" of the declaring mod or \"<Mod>.<row>\") that switches it: off = the bench carries nothing; read at each match start" }
+
 [add.entry.ElementIcon]
 doc = "the icon the own passive card draws for a passive of one element (the passive's `element`)"
 unique = ["element"]
@@ -89,7 +95,7 @@ v1_key = "name"
 [add.entry.CharacterTags]
 doc = "the archetype tags of a character: a later mod's entry for the same character replaces an earlier one"
 unique = ["character"]
-character = { type = "string", required = true, ref = "character", doc = "a chara_base internal key (c01000010) or a mod character <mod>.<name>" }
+character = { type = "string", required = true, ref = "character", doc = "a chara_base internal key (c01000010), a game character's English name (spike_pitt) or a mod character <mod>.<name>" }
 tags = { type = "strings", required = true, max_items = 3, ref = "passive_tag", doc = "1 to 3 tags ([[VRFW.Tag]] names)" }
 
 # ------------------------------------------------------------------------------------------------ shared data

@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "des_count"  # Des Count
+
+[edit.moves]
+who00080 = 19  # Zigzag Spark
+whd00060 = 28  # Spider Web
+who00320 = 36  # Bubble Gum
+whd00440 = 49  # Perimeter Zone
+
+[[edit.cards]]
+id = "c01009750"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 207, control = 197, technique = 200, pressure = 246, physical = 228, intelligence = 288, agility = 203, freedom = 46 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009750"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Des Count: Patient Thrift
+[[edit.embed.add]]
+id = "c01009750_patient_thrift"
+blocks = ["ie1_tensioncost_team_minus2", "ie1_card_c01009750"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009750"
+passive = "c01009750_patient_thrift"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009750"
+passive = "signature_c01009750"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009750"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patient Thrift[C]\\nTension cost [CPASSIVE01]-2%[C] for the whole team"
+description.es = "[CPASSIVE01]Ahorro paciente[C]\\nCoste de tensión [CPASSIVE01]-2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Économie patiente[C]\\nCoût de tension [CPASSIVE01]-2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Geduldige Sparsamkeit[C]\\nSpannungskosten [CPASSIVE01]-2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Risparmio paziente[C]\\nCosto tensione [CPASSIVE01]-2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Economia paciente[C]\\nCusto de tensão [CPASSIVE01]-2%[C] para todo o time"
+description.ja = "[CPASSIVE01]忍耐の節約[C]\\nチーム全員のテンション消費[CPASSIVE01]-2％[C]"
+description.zh_hans = "[CPASSIVE01]耐心节省[C]\\n全队士气消耗[CPASSIVE01]-2%[C]"
+description.zh_hant = "[CPASSIVE01]耐心節省[C]\\n全隊士氣消耗[CPASSIVE01]-2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009750"
+hair = "#45576B"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

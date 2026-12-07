@@ -1,0 +1,99 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lizzy_squirrel"  # Lizzy Squirrel
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+whd00470 = 21  # Sleeping Dust
+whd00020 = 28  # Killer Slide
+whs00290 = 54  # Kung Fu Header
+
+[[edit.cards]]
+id = "c01002460"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 304, control = 246, technique = 228, pressure = 144, physical = 197, intelligence = 170, agility = 196, freedom = 27 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002460"
+tags = ["speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lizzy Squirrel: Restless Squirrel
+[[edit.embed.add]]
+id = "c01002460_restless_squirrel"
+blocks = ["ie1_when_dash_by_teammate", "ie1_by_speedster", "ie1_stack_max3_20s", "ie1_movespeed_self_4", "ie1_card_c01002460"]
+icon = "VictoryRoadDeluxe.passive_speed_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002460"
+passive = "c01002460_restless_squirrel"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "ie1_when_dash_by_teammate"
+on = "match:dash"
+by = "teammate"
+
+[[edit.embed.VRFW.By]]
+id = "ie1_by_speedster"
+trait = "ie1_trait_speedster"
+
+[[edit.embed.VRFW.Stack]]
+id = "ie1_stack_max3_20s"
+max = 3
+duration_s = 20
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002460"
+passive = "signature_c01002460"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002460"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Restless Squirrel[C]\\nWhen a «Speedster» teammate sprints:\\nmove speed [CPASSIVE01]+4%[C] for 20 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Ardilla inquieta[C]\\nCuando un compañero «Velocista» esprinta:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] durante 20 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Écureuil agité[C]\\nQuand un coéquipier «Sprinteur» sprinte :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Unruhiges Eichhörnchen[C]\\nWenn ein «Sprinter»-Mitspieler sprintet:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für 20 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Scoiattolo inquieto[C]\\nQuando un compagno «Velocista» scatta:\\nvelocità di movimento [CPASSIVE01]+4%[C] per 20 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Esquilo inquieto[C]\\nQuando um colega «Velocista» faz um sprint:\\nvelocidade de movimento [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]落ち着かないリス[C]\\n「スピードスター」の味方のダッシュ時：移動速度[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]躁动松鼠[C]\\n「速度型」的队友冲刺时：移动速度[CPASSIVE01]+4%[C]\\n（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]躁動松鼠[C]\\n「速度型」的隊友衝刺時：移動速度[CPASSIVE01]+4%[C]\\n（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002460"
+hair = "#7E6958"
+face = "#EEAC6B"
+iris = ""
+skin = "#EEAC6B"

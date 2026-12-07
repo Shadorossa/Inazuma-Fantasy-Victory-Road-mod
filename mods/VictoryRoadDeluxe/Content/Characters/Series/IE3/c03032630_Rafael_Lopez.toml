@@ -1,0 +1,94 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rafael_l_pez"
+
+[edit.moves]
+whd00650 = 10  # Yo-Yo Ball
+whd00410 = 16  # Flame Dance
+whd00090 = 38  # Shadow Stitch
+who00560 = 50  # Super Elastico
+
+[[edit.cards]]
+id = "c03032630"  # DF/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 111, control = 180, technique = 178, pressure = 288, physical = 278, intelligence = 301, agility = 225, freedom = 38 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032630"
+tags = ["trickster", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032630_bullring_yo_yo"
+blocks = ["ie3_when_technique_result_won_by_team", "ie3_by_red_matador", "ie3_move_kind_dribble", "ie3_outcome_succeeds", "ie3_stack_max3_0s_per_half", "ie3_techniquepower_self_dribble_5", "ie3_card_c03032630"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032630"
+passive = "c03032630_bullring_yo_yo"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie3_by_red_matador"
+trait = "ie3_trait_red_matador"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_self_dribble_5"
+value = 5
+kinds = ["dribble"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032630"
+passive = "signature_c03032630"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032630"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bullring Yo-yo[C]\\nWhen a teammate from [CPASSIVE01]Red Matador[C] wins with a [CPASSIVE01]dribble[C] technique:\\n[CPASSIVE01]dribble[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Yoyó de la plaza[C]\\nCuando un aliado de [CPASSIVE01]Los Rojos[C] gana con una supertécnica de [CPASSIVE01]regate[C]:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Yo-yo de l'arène[C]\\nQuand un allié de [CPASSIVE01]Toreros rouges[C] gagne avec une technique spéciale de [CPASSIVE01]dribble[C] :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Arena-Jo-Jo[C]\\nWenn ein Mitspieler von [CPASSIVE01]Red Matador[C] mit einer [CPASSIVE01]Dribbling[C]-Technik gewinnt:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Yo-yo dell'arena[C]\\nQuando un alleato di [CPASSIVE01]Matador Scarlatti[C] vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Ioiô da arena[C]\\nQuando um aliado de [CPASSIVE01]Matador Rojo[C] ganha com uma técnica especial de [CPASSIVE01]drible[C]:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]闘牛場のヨーヨー[C]\\n[CPASSIVE01]レッドマタドール[C]の味方の[CPASSIVE01]ドリブル[C]技の成功時：\\n[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]斗牛场悠悠球[C]\\n[CPASSIVE01]红色斗牛士[C]的队友的[CPASSIVE01]盘带[C]技成功时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]鬥牛場溜溜球[C]\\n[CPASSIVE01]紅色鬥牛士[C]的隊友的[CPASSIVE01]盤帶[C]技成功時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032630"
+hair = "#3D4D5F"
+face = "#DAC6A8"
+iris = "#8D301E"
+skin = "#D8C6A7"

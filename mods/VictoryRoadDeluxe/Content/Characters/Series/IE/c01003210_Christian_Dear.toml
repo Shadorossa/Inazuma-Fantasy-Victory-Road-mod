@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "christian_dear"  # Christian Dear
+
+[edit.moves]
+whd00290 = 13  # Photon Crash
+whd00610 = 36  # Racing Flame
+whd00640 = 42  # Vac Attack
+whd00540 = 58  # Diabolical Cut
+
+[[edit.cards]]
+id = "c01003210"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 186, control = 216, technique = 231, pressure = 224, physical = 215, intelligence = 300, agility = 200, freedom = 80 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01003210"
+tags = ["wall", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Christian Dear: Heavy Artillery
+[[edit.embed.add]]
+id = "c01003210_heavy_artillery"
+blocks = ["ie1_movetension_80", "ie2_techniquepower_self_5", "ie1_card_c01003210"]
+icon = "VictoryRoadDeluxe.passive_forest_self"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01003210"
+passive = "c01003210_heavy_artillery"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveTension]]
+id = "ie1_movetension_80"
+from = 80
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01003210"
+passive = "signature_c01003210"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01003210"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Heavy Artillery[C]\\nPower of his techniques that cost\\n[CPASSIVE01]80[C] tension or more [CPASSIVE01]+5%[C]"
+description.es = "[CPASSIVE01]Artillería pesada[C]\\nPoder de sus supertécnicas que cuestan\\n[CPASSIVE01]80[C] de tensión o más [CPASSIVE01]+5 %[C]"
+description.fr = "[CPASSIVE01]Artillerie lourde[C]\\nPuissance de ses techniques spéciales coûtant\\n[CPASSIVE01]80[C] de tension ou plus [CPASSIVE01]+5 %[C]"
+description.de = "[CPASSIVE01]Schwere Artillerie[C]\\nStärke seiner Techniken, die [CPASSIVE01]80[C] Spannung\\noder mehr kosten, [CPASSIVE01]+5 %[C]"
+description.it = "[CPASSIVE01]Artiglieria pesante[C]\\nPotenza delle sue tecniche che costano\\n[CPASSIVE01]80[C] di tensione o più [CPASSIVE01]+5%[C]"
+description.pt = "[CPASSIVE01]Artilharia pesada[C]\\nPoder das suas técnicas que custam\\n[CPASSIVE01]80[C] de tensão ou mais [CPASSIVE01]+5%[C]"
+description.ja = "[CPASSIVE01]重砲[C]\\nテンション消費[CPASSIVE01]80[C]以上の必殺技の威力[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]重炮[C]\\n消耗[CPASSIVE01]80[C]点以上士气的必杀技威力[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]重砲[C]\\n消耗[CPASSIVE01]80[C]點以上士氣的必殺技威力[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01003210"
+hair = "#80511B"
+face = "#E7AE6B"
+iris = "#A93310"
+skin = "#E7AE6B"

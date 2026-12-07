@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sothern_newman"  # Sothern Newman
+
+[edit.moves]
+who00050 = 13  # Dash Accelerator
+whd00010 = 23  # The Wall
+who00110 = 34  # Super Armadillo
+whd00270 = 37  # Heavy Mettle
+
+[[edit.cards]]
+id = "c01002050"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 138, control = 196, technique = 176, pressure = 279, physical = 190, intelligence = 277, agility = 197, freedom = 150 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002050"
+tags = ["rookie", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Sothern Newman: Miniature Wall
+[[edit.embed.add]]
+id = "c01002050_miniature_wall"
+blocks = ["ie1_move_whd00010", "ie1_techniquepower_team_10", "ie1_card_c01002050"]
+icon = "VictoryRoadDeluxe.passive_mountain_team"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002050"
+passive = "c01002050_miniature_wall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whd00010"
+moves = ["whd00010"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002050"
+passive = "signature_c01002050"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002050"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Miniature Wall[C]\\nPower of [CR]The Wall[C] [CPASSIVE01]+10%[C] for the whole team"
+description.es = "[CPASSIVE01]Muro en miniatura[C]\\nPoder de [CR]El muro[C] [CPASSIVE01]+10 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Mur miniature[C]\\nPuissance de [CR]Le Mur[C] [CPASSIVE01]+10 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Miniaturmauer[C]\\nStärke von [CR]Die Mauer[C] [CPASSIVE01]+10 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Muro in miniatura[C]\\nPotenza di [CR]Muro di Roccia[C] [CPASSIVE01]+10%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Muro em miniatura[C]\\nPoder de [CR]O Muro[C] [CPASSIVE01]+10%[C] para todo o time"
+description.ja = "[CPASSIVE01]ミニチュアの壁[C]\\nチーム全員の[CR]ザ・ウォール[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]迷你之墙[C]\\n全队[CR]大岩壁[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]迷你之牆[C]\\n全隊[CR]大岩壁[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002050"
+hair = "#82675C"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

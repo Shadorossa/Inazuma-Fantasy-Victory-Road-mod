@@ -1,0 +1,56 @@
+type = "VRFW.ShotFx"
+# Plasma Ball: the in-flight aura made from the cut-in's last cut (c0040, frames 314-346 looped, x1): the purple shell, white
+# core glow and pink wind swirl round the ball, the pink-purple plasma arcs and red sparks. It weaves as the cut-in's ball
+# does over frames 250-314 (a straight run, a 2 m side step, the held side line, the cross back), over and over, with the
+# game's ball rolling inside (the effect hides the match ball). Built by vrfw_authoring::auras (ModManager «Generar
+# aquí» + «Añadir al mod»); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "plasma_ball"
+title = "Plasma Ball"
+techniques = ["whs01970"]
+event = "ev60_01970"
+source = "ev60019700"
+object = "ev6197pb00"
+cut = "c0040"
+parts = [
+  "_426_a_ball_black3_1", "_505_13_a_core1", "_586__14_wind_1_2", "_587__14_wind_2_2", "_588__14_wind_3_2",
+  "_589__14_wind_4_2", "_590__14_wind_5_2",
+  "_191_plasma_C_01", "_191_plasma_C_02", "_750_plasma_C_03", "_750_plasma_C_04", "_750_plasma_C_05",
+  "_750_plasma_C_06", "_750_plasma_C_07", "_181__01_a_plasma_point1", "_185__01_a_plasma_point2",
+  "_186__01_a_plasma_point3", "_187__01_a_plasma_point4", "_188__01_a_plasma_point5",
+  "_189__01_a_plasma_point6", "_190__01_a_plasma_point7",
+]
+kick_frame = 314
+hold_frame = 346
+ball_slot = "s01"
+flight = [314, 346]
+from_start = true
+reveal = []
+tail_fade = 0.0
+path = { frames = [250, 314] }
+ball = { model = "b000001", like = "_586__14_wind_1_2", roll = 0.25 }
+cycle = [
+  { part = "_426_a_ball_black3_1", first = 314, last = 346 },
+  { part = "_505_13_a_core1", first = 314, last = 346 },
+  { part = "_586__14_wind_1_2", first = 314, last = 346 },
+  { part = "_587__14_wind_2_2", first = 314, last = 346 },
+  { part = "_588__14_wind_3_2", first = 314, last = 346 },
+  { part = "_589__14_wind_4_2", first = 314, last = 346 },
+  { part = "_590__14_wind_5_2", first = 314, last = 346 },
+  { part = "_191_plasma_C_01", first = 314, last = 346 },
+  { part = "_191_plasma_C_02", first = 314, last = 346 },
+  { part = "_750_plasma_C_03", first = 314, last = 346 },
+  { part = "_750_plasma_C_04", first = 314, last = 346 },
+  { part = "_750_plasma_C_05", first = 314, last = 346 },
+  { part = "_750_plasma_C_06", first = 314, last = 346 },
+  { part = "_750_plasma_C_07", first = 314, last = 346 },
+  { part = "_181__01_a_plasma_point1", first = 314, last = 346 },
+  { part = "_185__01_a_plasma_point2", first = 314, last = 346 },
+  { part = "_186__01_a_plasma_point3", first = 314, last = 346 },
+  { part = "_187__01_a_plasma_point4", first = 314, last = 346 },
+  { part = "_188__01_a_plasma_point5", first = 314, last = 346 },
+  { part = "_189__01_a_plasma_point6", first = 314, last = 346 },
+  { part = "_190__01_a_plasma_point7", first = 314, last = 346 },
+]

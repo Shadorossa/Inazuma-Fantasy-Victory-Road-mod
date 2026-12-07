@@ -1,0 +1,25 @@
+type = "VRFW.Menu"
+# The team dock's «TÁCTICAS» block (docs/framework/limits.md «Team dock tactic rows»): the retail layout places plate
+# and focus instance 3 on joint _atc_tactics04, made for the pre-match screen's super tactic (scale 1 against the rows'
+# 0.9, x -22, y -194). In the dock that place is a fourth tactic row, so the dock's block uses its own copy of the layout
+# where _atc_tactics04 is the next row: the rows' scale and column, their pitch (y 0 / -63 / -127, then -190.5). The
+# focus instance's pointer box hangs from the same joint, so it matches the other rows too. Other screens keep the
+# retail layout (the pre-match super tactic plate).
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_dock_tactics_base"
+from = "team00_10_tactics_base"
+set = [{ parameter = "SkeletonAnime", match = { 1 = "common/menu/102_team/team00/team00_10/team00_10.g4pkm" }, values = { 1 = "common/menu/102_team/team00/vrfw_dock_tactics_base/vrfw_dock_tactics_base.g4pkm" } }]
+
+[[VRFW.MenuRedirect]]
+object = "team00_10_tactics_base"
+to = "vrfw_dock_tactics_base"
+menus = ["soccer_team_dock_menu"]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/102_team/team00/vrfw_dock_tactics_base/vrfw_dock_tactics_base.g4pkm"
+from = "common/menu/102_team/team00/team00_10/team00_10.g4pkm"
+joint = "_atc_tactics04"
+translate = [0.0, -190.5, 0.0]
+scale = [0.9, 0.9, 1.0]

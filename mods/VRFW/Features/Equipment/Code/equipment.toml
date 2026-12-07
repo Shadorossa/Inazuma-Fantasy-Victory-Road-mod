@@ -1,0 +1,66 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Equipment of a player for the game's Lua (docs/internal/types/item.md §15).
+
+# (charaHdl) -> boots, bracelet, pendant, special item ids (0 = empty); nothing when not one of the user's players
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIPPED_ITEMS"
+handler = "PlayerEquipment.Items"
+
+# (charaHdl, "<mod>.<Name>") -> equip slots holding a member of the set; -1 = unknown set or not the user's player
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIPMENT_SET_PIECES"
+handler = "PlayerEquipment.SetPieces"
+
+# The equipment bonus (docs/framework/equipment-bonus.md; tables filled by Features/Equipment/Scripts/equipment_bonus.lua).
+
+# (charaHdl, item, slot) -> the 7 stat points the player gets from affinity and set tiers, with the item tried on in
+# slot 1-4 (0 = its own slot; item 0 with a slot empties it; item 0 without one = as worn)
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIPMENT_STAT_BONUS"
+handler = "PlayerEquipment.StatBonus"
+
+# (charaHdl) -> the luck points of the worn items
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIPMENT_LUCK"
+handler = "PlayerEquipment.Luck"
+
+# A user's player in a match: his points, else those of the saved character he is a copy of.
+[[VRFW.MatchStat]]
+name = "VRFW.EquipmentBonus"
+order = 30
+kind = "equipment"
+stat = "clamp(args[4] + lookup_or(VRFW.EquipmentStatAdd, lookup_or(VRFW.EquipmentStatAdd, 0, owner(args[2]), i), args[2], i), 1, state(VRFW.limits.stat_max))"
+
+# A rival who wears match equipment ([[VRFW.Match.Equipment]]): the items' own stats and his bonus, by card.
+[[VRFW.MatchStat]]
+name = "VRFW.RivalEquipmentBonus"
+order = 30
+kind = "equipment"
+owned = false
+npc = true
+stat = "clamp(args[4] + lookup_or(VRFW.RivalEquipmentStatAdd, 0, args[3], i), 1, state(VRFW.limits.stat_max))"
+
+# The game's best equipment command (CMND_EQUIP_OPTIMAL_ITEM): VRFW.item.equip_best while a mod declares a bonus.
+[[VRFW.CommandFilter]]
+name = "VRFW.EquipBest"
+command = "CMND_EQUIP_OPTIMAL_ITEM"
+handler = "VRFW.equipment_bonus.equip_best"
+
+# The team view of a match shows the match equipment of a rival: the equip handle of a chara slot, then that
+# handle's inventory field (the second has no name in the retail data: called by its hash).
+[[VRFW.CommandFilter]]
+name = "VRFW.RivalEquipHandle"
+command = "CMND_GET_CHARA_EQUIP_HDL"
+handler = "VRFW.equipment_bonus.rival_equip_handle"
+
+[[VRFW.CommandFilter]]
+name = "VRFW.RivalInventoryField"
+command = 0x9EAD709F
+handler = "VRFW.equipment_bonus.rival_inventory_field"
+
+# The serve command of the equipment filter tabs (docs/framework/equipment-bonus.md, «Filter tabs»).
+[[VRFW.Command]]
+name = "CMND_VRFW_EQUIPMENT_ITEM_FILTER"
+handler = "VRFW.equipment_filter.serve"

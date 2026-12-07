@@ -1,0 +1,93 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+[[add]]
+id = "shawn_froste"  # Shawn Froste
+template = "c02023380"  # template: Shawn Froste
+order = 43
+celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
+celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
+team = "cross_belong_team"  # crc32("cross_belong_team"): no belong-team kit, the model's own Cross outfit shows
+voice = "c02023380"
+
+[add.base_row]
+id = "shawn_froste"
+series = "xavier_foster_series"
+team_2 = "pirates_cove"  # Pirates Cove (his synergy team)
+team_3 = 0
+in_ie3 = 0
+
+[add.new_model]
+id = "c90000050_model"
+from = "c02023380"  # model of Shawn Froste (c02023380)
+order = 3
+[add.new_model.cells]
+clothes = "u90000050_10"
+shoes = 0x0ABEC25E
+head_mesh_path = "_face/12_CROSS/c90000050/c90000050.g4md"
+
+[[add.cards]]
+id = "shawn_froste_card"  # FW/MF · wind
+from = "c02023380"  # template: Shawn Froste (c02023380)
+order = 54
+growth_pattern = 1
+moves = [
+    { move = "whs00950", level = 1 },                     # Cross Fire
+    { move = "whs00440", level = 13 },                    # Eternal Blizzard
+    { move = "whd00240", level = 20 },                    # Land of Ice
+    { move = "whs00600", level = 30 },                    # Legendary Wolf
+    { move = "whs03400", level = 38 },                    # Cross Fire
+    { move = "who00290", level = 43 },                    # Aurora Dribble
+    { move = 0, level = 0 },                              # (empty)
+    { move = 0, level = 0 },                              # (empty)
+    { move = "whs95010", level = 1 },                     # Ocean Birth
+  ]
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c90000050"  # shawn_froste
+id = "0x4566FC4C"
+hair = "#C7C1CD"
+face = "#FFE0B1"
+iris = "#5C7572"
+skin = "#FFE0B1"
+zones = { face = "c90000050_face.png", hair = "c90000050_hair.png" }
+
+# Shawn Froste (Pirates' Cove): Attacking Aurora — in the opponent's half: his dribble power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.shawn_froste"
+
+[[edit.cards]]
+id = "shawn_froste_card"
+growth = "normal"
+stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 138 }  # own stats: copy of c02023380 (GX)
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "attacking_aurora"
+name.en = "Attacking Aurora"
+name.es = "Aurora ofensiva"
+name.fr = "Aurore offensive"
+name.de = "Angriffs-Aurora"
+name.it = "Aurora offensiva"
+name.pt = "Aurora ofensiva"
+name.ja = "攻めのオーロラ"
+name.zh_hans = "进攻极光"
+name.zh_hant = "進攻極光"
+icon = "VictoryRoadDeluxe.passive_dribble_self_ball"
+when = "opponent_half"
+dribble_power = "+6%"
+
+# his archetype tags
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.shawn_froste"
+tags = ["brain", "speedster"]

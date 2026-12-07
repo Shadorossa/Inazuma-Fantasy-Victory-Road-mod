@@ -1,0 +1,95 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "kevin_pinot"  # Kevin Pinot
+
+[edit.moves]
+who00370 = 1  # Lightning Bolt
+whd00290 = 13  # Photon Crash
+whs00960 = 18  # Tiger Drive
+whd00690 = 33  # Zigzag Flame
+
+[[edit.cards]]
+id = "c03032420"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 217, technique = 235, pressure = 208, physical = 274, intelligence = 293, agility = 212, freedom = 13 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032420"
+tags = ["speedster", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kevin Pinot: Griffon's Claw
+[[edit.embed.add]]
+id = "c03032420_griffon_s_claw"
+blocks = ["ie3_holder_noble_opponents", "ie3_move_whd00690", "ie3_techniquepower_self_15", "ie3_card_c03032420"]
+icon = "VictoryRoadDeluxe.passive_fire_self_ball"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032420"
+passive = "c03032420_griffon_s_claw"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "ie3_holder_noble_opponents"
+trait = "ie3_trait_noble"
+side = "opponents"
+others = false
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00690"
+moves = ["whd00690"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032420"
+passive = "signature_c03032420"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032420"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Griffon's Claw[C]\\nWhile a «Noble» opponent has the ball:\\npower of [CR]Zigzag Flame[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Garra de grifo[C]\\nCuando un rival «Noble» tiene el balón:\\npoder de [CR]Zigzag de fuego[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Griffe de griffon[C]\\nQuand un adversaire «Noble» a le ballon :\\npuissance de [CR]Zigzag de feu[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Greifenklaue[C]\\nWenn ein «Adel»-Gegner den Ball hat:\\nStärke von [CR]Zickzack-Flamme[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Artiglio di grifone[C]\\nQuando un avversario «Nobile» ha palla:\\npotenza di [CR]Fiamma Irregolare[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Garra de grifo[C]\\nQuando um adversário «Nobre» tem a bola:\\npoder de [CR]Zig-Zag em Chamas[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]グリフォンの爪[C]\\n「貴族」の相手がボール保持中：\\n[CR]ジグザグフレイム[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]狮鹫之爪[C]\\n「贵族」的对手持球时：[CR]迷走烈焰[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]獅鷲之爪[C]\\n「貴族」的對手持球時：[CR]Z字形火焰[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032420"
+hair = "#663940"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

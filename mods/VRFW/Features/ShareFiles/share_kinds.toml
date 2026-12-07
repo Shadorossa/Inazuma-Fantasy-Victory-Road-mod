@@ -1,0 +1,298 @@
+type = "VRFW.Framework.ShareKind"
+# The shared data kinds (docs/framework/share-files.md): each kind a player shares from the game or the ModManager has
+# its own file extension. Lua, Rust and the ModManager read this registry; no extension is written in code.
+# `.vrmod` is a whole mod package; every other kind is one shared piece of data.
+schema = 1
+
+# A whole mod package: the mod folder's files at the zip's root, nothing else (no manifest: each file's size and crc32
+# are the zip's, the id, version and folder are its mod.toml's; docs/framework/vrmod.md).
+[[add]]
+kind = "mod"
+extension = "vrmod"
+area = "mods"
+name = "vrfw_share_kind_mod"
+form = "archive"
+# Deflated: the text files, the game's raw formats (textures g4tx, models g4mg/g4md/g4pk/g4pkm/g4sk/g4mt/glb,
+# navigation g4nv, collision col, cameras g4cm, tables bin/objbin/ptlb) and native DLLs (nvngx_dlss.dll 56 -> 30 MB),
+# which shrink to 15-60 % of their size. Stored as they are: what is already compressed (PNG, audio hca/flac/acb,
+# video) and `.awb`, which audio reads by range (docs/framework/vrmod.md). The game never reads a package: its files are copied out once.
+deflate = [
+    "toml", "lua", "json", "txt", "csv", "md", "xml", "ini", "cfg", "tsv", "glsl", "hlsl",
+    "g4tx", "g4mg", "g4md", "g4pk", "g4pkm", "g4sk", "g4mt", "glb", "g4nv", "col", "g4cm", "bin", "objbin", "ptlb",
+    "dll",
+]
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_mod"
+text.en = "Mod"
+text.es = "Mod"
+text.fr = "Mod"
+text.de = "Mod"
+text.it = "Mod"
+text.pt = "Mod"
+text.ja = "MOD"
+text.zh_hans = "模组"
+text.zh_hant = "模組"
+
+# A team dock: lineup, formation, kit, emblem, names and each member's team loadout.
+[[add]]
+kind = "team"
+extension = "vrtm"
+area = "teams"
+name = "vrfw_share_kind_team"
+
+# One character: base data, look, card and texts.
+[[add]]
+kind = "player"
+extension = "vrpl"
+area = "players"
+name = "vrfw_share_kind_player"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_player"
+text.en = "Player"
+text.es = "Jugador"
+text.fr = "Joueur"
+text.de = "Spieler"
+text.it = "Giocatore"
+text.pt = "Jogador"
+text.ja = "選手"
+text.zh_hans = "球员"
+text.zh_hant = "球員"
+
+# A card build: stats, techniques, equipment and passives.
+[[add]]
+kind = "build"
+extension = "vrbd"
+area = "builds"
+name = "vrfw_share_kind_build"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_build"
+text.en = "Build"
+text.es = "Configuración"
+text.fr = "Configuration"
+text.de = "Aufbau"
+text.it = "Configurazione"
+text.pt = "Configuração"
+text.ja = "ビルド"
+text.zh_hans = "配置"
+text.zh_hant = "配置"
+
+# One special move with its files.
+[[add]]
+kind = "technique"
+extension = "vrtc"
+area = "techniques"
+name = "vrfw_share_kind_technique"
+form = "archive"
+
+# One shot aura rule with its files.
+[[add]]
+kind = "shot_aura"
+extension = "vrsa"
+area = "shot_auras"
+name = "vrfw_share_kind_shot_aura"
+form = "archive"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_shot_aura"
+text.en = "Shot aura"
+text.es = "Aura de tiro"
+text.fr = "Aura de tir"
+text.de = "Schussaura"
+text.it = "Aura di tiro"
+text.pt = "Aura de chute"
+text.ja = "シュートオーラ"
+text.zh_hans = "射门灵气"
+text.zh_hant = "射門靈氣"
+
+# One formation.
+[[add]]
+kind = "formation"
+extension = "vrfo"
+area = "formations"
+name = "vrfw_share_kind_formation"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_formation"
+text.en = "Formation"
+text.es = "Formación"
+text.fr = "Formation"
+text.de = "Formation"
+text.it = "Formazione"
+text.pt = "Formação"
+text.ja = "フォーメーション"
+text.zh_hans = "阵型"
+text.zh_hant = "陣型"
+
+# One kit with its textures.
+[[add]]
+kind = "kit"
+extension = "vrkt"
+area = "kits"
+name = "vrfw_share_kind_kit"
+form = "archive"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_kit"
+text.en = "Kit"
+text.es = "Equipación"
+text.fr = "Tenue"
+text.de = "Trikot"
+text.it = "Divisa"
+text.pt = "Uniforme"
+text.ja = "ユニフォーム"
+text.zh_hans = "队服"
+text.zh_hant = "隊服"
+
+# One crest picture with its colours.
+[[add]]
+kind = "emblem"
+extension = "vrem"
+area = "emblems"
+name = "vrfw_share_kind_emblem"
+form = "archive"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_emblem"
+text.en = "Emblem"
+text.es = "Escudo"
+text.fr = "Emblème"
+text.de = "Wappen"
+text.it = "Stemma"
+text.pt = "Escudo"
+text.ja = "エンブレム"
+text.zh_hans = "队徽"
+text.zh_hant = "隊徽"
+
+# An avatar code with its extra hair choices.
+[[add]]
+kind = "avatar"
+extension = "vrav"
+area = "avatars"
+name = "vrfw_share_kind_avatar"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_avatar"
+text.en = "Avatar"
+text.es = "Avatar"
+text.fr = "Avatar"
+text.de = "Avatar"
+text.it = "Avatar"
+text.pt = "Avatar"
+text.ja = "アバター"
+text.zh_hans = "形象"
+text.zh_hant = "形象"
+
+# One Taisen Route board: tiles, requirements and chests.
+[[add]]
+kind = "taisen_route"
+extension = "vrrt"
+area = "taisen_routes"
+name = "vrfw_share_kind_taisen_route"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_taisen_route"
+text.en = "Taisen Route"
+text.es = "Cadena de partidos"
+text.fr = "Route Taisen"
+text.de = "Taisen-Route"
+text.it = "Percorso Taisen"
+text.pt = "Rota Taisen"
+text.ja = "対戦ルート"
+text.zh_hans = "对战路线"
+text.zh_hant = "對戰路線"
+
+# One event or talk.
+[[add]]
+kind = "event"
+extension = "vrev"
+area = "events"
+name = "vrfw_share_kind_event"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_event"
+text.en = "Event"
+text.es = "Evento"
+text.fr = "Événement"
+text.de = "Ereignis"
+text.it = "Evento"
+text.pt = "Evento"
+text.ja = "イベント"
+text.zh_hans = "事件"
+text.zh_hant = "事件"
+
+# A preset of one mod's options.
+[[add]]
+kind = "options"
+extension = "vrop"
+area = "options"
+name = "vrfw_share_kind_options"
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "vrfw_share_kind_options"
+text.en = "Options"
+text.es = "Opciones"
+text.fr = "Options"
+text.de = "Optionen"
+text.it = "Opzioni"
+text.pt = "Opções"
+text.ja = "オプション"
+text.zh_hans = "选项"
+text.zh_hant = "選項"

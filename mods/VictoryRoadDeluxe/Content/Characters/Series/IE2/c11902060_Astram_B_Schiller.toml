@@ -1,0 +1,46 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "astram_b_schiller"
+
+[[edit.cards]]
+id = "market_ie2_astram_b_schiller_card"
+growth = "normal"
+stats = { kick = 239, control = 223, technique = 242, pressure = 223, physical = 216, intelligence = 248, agility = 219, freedom = 138 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902060"
+hair = "#605C1C"
+face = "#D48A5D"
+iris = "#B56B49"
+skin = "#D48A5D"
+
+# own passive Schiller's Plan (owner 2026-12-03): first third of each half: his tension cost -6 %
+[edit.passive]
+id = "schillers_plan"
+name.en = "Schiller's Plan"
+name.es = "El plan de Schiller"
+name.fr = "Le plan de Schiller"
+name.de = "Schillers Plan"
+name.it = "Il piano di Schiller"
+name.pt = "O plano de Schiller"
+name.ja = "シラーの策略"
+name.zh_hans = "席勒的谋略"
+name.zh_hant = "席勒的謀略"
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_clock"
+when = "first_third"
+tension_cost = "-6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "astram_b_schiller"
+tags = ["brain"]

@@ -1,0 +1,76 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Passive slot modes (scripts/passive_slots.lua; declarations content/passive_slots/*.toml, the VRFW.Passive.Slot type, schema 1).
+
+# 1 while a declared signature-only mode runs, else 0: the one test for scripts and native answers
+[[VRFW.State]]
+key = "VRFW.passive.slots_off"
+
+# 1 while a declared no-passive mode runs ([[VRFW.NoPassives]]), else 0: the one test for «no passives here»
+[[VRFW.State]]
+key = "VRFW.passive.all_off"
+
+# The two signature slot entries called through their hooked entry points: the answer every subscriber agreed on.
+[[VRFW.Function]]
+name = "VRFW.SignatureSlotIdLive"
+game = "Passive.SignatureSlotId"
+
+[[VRFW.Function]]
+name = "VRFW.SignaturePieceOpenLive"
+game = "Passive.SignaturePieceOpen"
+
+# CMND_GET_CHARA_TEAM_PASSIVE_INFO(hdl, slot, field, useCopy, preview): the plate's 5 passive rows read empty
+[[VRFW.CommandFilter]]
+name = "VRFW.PassiveSlotsOffPlate"
+command = 0xF3483CE9
+handler = "PassiveSlots.PlateInfo"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_SLOTS_OFF"  # () -> true while a declared signature-only mode runs
+handler = "PassiveSlots.CmdOff"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_OWN_PASSIVE"
+handler = "PassiveSlots.CmdOwnPassive"
+needs = ["VRFW.SignatureSlotIdLive", "VRFW.SignaturePieceOpenLive"]
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_CURRENT_VALUE"
+handler = "PassiveValue.CmdCurrent"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_LEVELS"  # (game passive id, charaHdl) -> a levels passive's top level, level now, bar icon, effect text, its amounts per level, ways up and down (false = no levels passive)
+handler = "PassiveValue.CmdLevels"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_CHARACTER_TAGS"
+handler = "PassiveValue.CmdCharacterTags"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_ICON"  # (game passive id) -> the icon "<mod>.<name>" of its passive windows ("" = the game's)
+handler = "PassiveValue.CmdIcon"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_SERIES"  # (game passive id, charaHdl) -> the series number its player traits name (0 = none or several)
+handler = "PassiveValue.CmdSeries"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_GRANTED"  # (actor handle) -> count, then per granted passive: key, icon, level, seconds left (0 = none), amount, percent, the grant's own HUD icon (CRC-32 of an icon_teambuff sprite; 0 = none), the passive's hud_plate ("" = none)
+handler = "PassiveValue.CmdGranted"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PLAYER_PASSIVES"  # (actor handle) -> count, then per unlocked slot (own passive last): game passive id, live level (0 = none), amount, percent
+handler = "PassiveValue.CmdPlayerPassives"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_MOVES"  # (actor handle) -> count, then per passive-category move in his match slots: skill id, own HUD icon (its [[add]] hud_icon, a sprite of icon_teambuff; "" = none), category HUD sprite (its skill tab's hud_icon, a sprite of icon_common; "" = none)
+handler = "PassiveValue.CmdPassiveMoves"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_PASSIVE_SCOPE"  # (game passive id or "<mod>.<name>") -> the match HUD side of its effects: "player", "team" or "" (no side data)
+handler = "PassiveValue.CmdScope"
+
+[[VRFW.Command]]
+name = "CMND_VRFW_BUFF_ICON_SCOPE"  # (buff icon type) -> the side of the game's buff tile of that icon: "player", "team", "mixed" or ""
+handler = "PassiveValue.CmdBuffIconScope"

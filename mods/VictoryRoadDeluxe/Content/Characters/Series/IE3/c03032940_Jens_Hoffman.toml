@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jens_hoffman"  # Jens Hoffman
+
+[edit.moves]
+whs00700 = 1  # Ganymede Ray
+whd00150 = 13  # Ghost Pull
+whd00590 = 30  # Am-Bush
+whs00610 = 46  # Emperor Penguin No. 1
+
+[[edit.cards]]
+id = "c03032940"  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 273, control = 267, technique = 267, pressure = 192, physical = 221, intelligence = 230, agility = 205, freedom = 15 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032940"
+tags = ["cannon", "captain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032940_pressing_vanguard"
+blocks = ["ie3_score_leading", "ie3_stat_team_pressure_2", "ie3_card_c03032940"]
+icon = "VictoryRoadDeluxe.passive_pressure_team_leading"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032940"
+passive = "c03032940_pressing_vanguard"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032940"
+passive = "signature_c03032940"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032940"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pressing Vanguard[C]\\nWhen winning: pressure [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Vanguardia que aprieta[C]\\nSi va ganando: presión [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Avant-garde qui presse[C]\\nSi son équipe mène :\\npression [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Drückende Vorhut[C]\\nBei Führung: Druck [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Avanguardia che pressa[C]\\nSe è in vantaggio:\\npressione [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Vanguarda que pressiona[C]\\nSe estiver ganhando:\\npressão [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]圧をかける先陣[C]\\nリード中：チーム全員のプレッシャー[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]施压的先锋[C]\\n领先时：全队逼抢[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]施壓的先鋒[C]\\n領先時：全隊逼搶[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032940"
+hair = "#596394"
+face = "#F1B67C"
+iris = "#000000"
+skin = "#EFB779"

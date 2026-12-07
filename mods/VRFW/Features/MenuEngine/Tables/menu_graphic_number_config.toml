@@ -1,0 +1,123 @@
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "menu/config/menu_graphic_number_config"
+
+[[VRFW.Game.TableKeyed]]
+list = "MENU_GRAPHIC_NUMBER"
+key_columns = ["#0"]
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x9BBCA40C  # stat value (blue)
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x02B5F5B6  # stat value (white)
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x219B6596  # stat change preview
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x4B2B4564  # stat change preview
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x23DDDBCF  # stat change preview
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x496DFB3D  # stat change preview
+cells = { "#5" = 4 }
+
+# 6 digit slots for the held-item counters (retail 5): a stack of up to 999999 (an item's max_stack) is drawn in full.
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x80A0D941  # num_shop_have01: the item cards and shop rows
+cells = { "#5" = 6, "#7" = -2 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xC6C6E593  # num_have01: quantity window, gift lists, route info window
+cells = { "#5" = 6, "#7" = -2 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x6D29755E  # bag list row
+cells = { "#5" = 6, "#7" = -2 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x06B07E66  # the shop's currency pill
+cells = { "#5" = 6, "#7" = -1 }
+
+# 4 digit slots for the training gauge numbers of team13_16_beans_gauge (retail 3; Features/MenuEngine/Menus/stat_number_digits.toml).
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xCFB259EB  # training gauge: the value
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x56BB0851  # training gauge: the raised value
+cells = { "#5" = 4 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x5B618B3A  # training gauge: the maximum
+cells = { "#5" = 4 }
+
+# 6 digit slots for the match power numbers (retail 5, the keeper demo 4): a power up to [limits] power_max (default
+# 999999) is drawn in full (docs/plans/match-power-ceiling.md §3). The digit spacing stays the retail one.
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x70425478  # num_br_tech_at01: the shot telop's technique part
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x284DD2F0  # num_br_bond_at01: the shot telop's kizuna part
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x3E0A6386  # num_br_total_at01: the shot telop's total power
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x8EA14210  # num_br_kp01: the shot telop's keeper power
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xBA65884A  # num_br2_type01: the shot demo power
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xB01822D8  # num_br2_bate01: the keeper demo power (retail 4 slots)
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x3618BD96  # num_kp_damage01: the keeper gauge damage popup
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0xB814B6C9  # num_cover01: the duel line AT / DF
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x211DE773  # num_cover02: the duel line AT / DF, other colour
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x561AD7E5  # num_cover03: the duel line bonus
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x7D834F3B  # num_at_ball01: the duel line ball AT
+cells = { "#5" = 6 }
+
+# 6 digit slots for a move's power in the menus (retail 4): the player's own power of a move (docs/framework/static-move-power.md)
+# passes 9999 with high stats. Both numbers are right-aligned, so 4 digits or fewer are drawn as before; the number
+# fit (Features/MenuEngine/Menus/number_fit.toml) keeps 5-6 digits inside the 4-digit width. The match command buttons
+# and the aura detail windows draw the same numbers with their retail display maximum 9999.
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x93171FE6  # num_at_cmd01: the move row's power
+cells = { "#5" = 6 }
+
+[[VRFW.Game.TableKeyed.set]]
+key = 0x84823C25  # the move detail card's power
+cells = { "#5" = 6 }

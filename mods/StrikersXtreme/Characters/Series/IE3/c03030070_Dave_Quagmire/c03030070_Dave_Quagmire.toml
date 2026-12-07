@@ -1,0 +1,18 @@
+type = "VRFW.Character"
+schema = 3
+
+# Dave Quagmire: the record changes nothing of the row, it holds the character's voice lines.
+[[edit]]
+id = "c03030070"
+
+# Technique shouts of the PAL Inazuma Eleven Strikers disc (STQX01, voice id 091 = さぎぬま（ネオジャパン）, text id 1392), in
+# English (dub en-gb), Italian (dub it), Spanish (dub es): every <bank>_<cue>.flac of Voices/<lang>/ is that cue of
+# that voice bank, frozen built data (`_frozen_assets.tsv` beside the files (family `strikers_voices`);
+# tools/StrikersXtreme/README.md).
+[[edit.embed]]
+type = "VRFW.Sound"
+schema = 2
+
+[[edit.embed.edit]]
+kind = "voice"
+folder = "Voices"

@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Death Zone: in-flight shot aura (the purple energy sphere of the cut-in round the ball, its core glow and rings); its
+# object ev6008dz00 is built from the recipe ShotFxes/death_zone.toml and served by the game files beside it. The
+# sphere is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "death_zone"
+base = "ega0075d"
+object = "ev6008dz00"
+
+[[VRFW.EffectShotAura]]
+id = "death_zone"
+when = { techniques = ["whs00080"] }
+aura = "death_zone"
+ball_offset = [0.0, -0.14, 0.0]

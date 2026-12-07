@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "walter_carr"  # Walter Carr
+
+[edit.moves]
+who00050 = 1  # Dash Accelerator
+who00410 = 11  # Warp Drive
+whd00110 = 50  # Horn Train
+who00570 = 74  # Echo Ball
+
+[[edit.cards]]
+id = "c03039220"  # MF/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 211, control = 242, technique = 228, pressure = 188, physical = 189, intelligence = 208, agility = 196, freedom = 9 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03039220"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03039220_run_of_the_mountain"
+blocks = ["ie3_clock_last_third", "ie3_movespeed_team_4_mountain", "ie3_card_c03039220"]
+icon = "VictoryRoadDeluxe.passive_speed_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03039220"
+passive = "c03039220_run_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ie3_movespeed_team_4_mountain"
+percent = 4
+target = "team"
+trait = "ie3_trait_mountain"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03039220"
+passive = "signature_c03039220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03039220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Run of the Mountain[C]\\nIn the last third of each half:\\nmove speed [CPASSIVE01]+4%[C] for every Mountain teammate"
+description.es = "[CPASSIVE01]Carrera de la montaña[C]\\nEn el último tercio de cada parte:\\nvelocidad de movimiento [CPASSIVE01]+4 %[C] para cada compañero de montaña"
+description.fr = "[CPASSIVE01]Course de la montagne[C]\\nDans le dernier tiers de chaque mi-temps :\\nvitesse de déplacement [CPASSIVE01]+4 %[C] pour chaque coéquipier Montagne"
+description.de = "[CPASSIVE01]Lauf des Berges[C]\\nIm letzten Drittel jeder Halbzeit:\\nLaufgeschwindigkeit [CPASSIVE01]+4 %[C] für jeden Berg-Mitspieler"
+description.it = "[CPASSIVE01]Corsa della montagna[C]\\nNell'ultimo terzo di ogni tempo:\\nvelocità di movimento [CPASSIVE01]+4%[C] per ogni compagno Montagna"
+description.pt = "[CPASSIVE01]Corrida da montanha[C]\\nNo último terço de cada tempo:\\nvelocidade de movimento [CPASSIVE01]+4%[C] para cada colega de Montanha"
+description.ja = "[CPASSIVE01]山のダッシュ[C]\\n各ハーフの最後の3分の1：\\n山属性の味方全員の移動速度[CPASSIVE01]+4％[C]"
+description.zh_hans = "[CPASSIVE01]山之奔跑[C]\\n每个半场的最后三分之一：\\n所有山属性的队友的移动速度[CPASSIVE01]+4%[C]"
+description.zh_hant = "[CPASSIVE01]山之奔跑[C]\\n每個半場的最後三分之一：\\n所有山屬性的隊友的移動速度[CPASSIVE01]+4%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039220"
+hair = "#8C8B7D"
+face = "#080707"
+iris = ""
+skin = "#F1B69B"

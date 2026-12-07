@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rolf_howells"  # Rolf Howells
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+whd00220 = 22  # About Face
+who00190 = 29  # Monkey Turn
+whd00390 = 45  # Double Cyclone
+
+[[edit.cards]]
+id = "c01001540"  # DF/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 139, control = 181, technique = 177, pressure = 288, physical = 259, intelligence = 298, agility = 235, freedom = 16 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001540"
+tags = ["beast", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Rolf Howells: Dog's Nose
+[[edit.embed.add]]
+id = "c01001540_dog_s_nose"
+blocks = ["ie1_present_farm_team", "ie1_stat_self_agility_6", "ie1_card_c01001540"]
+icon = "VictoryRoadDeluxe.passive_agility_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001540"
+passive = "c01001540_dog_s_nose"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_self_agility_6"
+value = 6
+mode = "percent"
+stats = ["agility"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001540"
+passive = "signature_c01001540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dog's Nose[C]\\nWith a teammate from [CPASSIVE01]Farm[C] on the pitch:\\nagility [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Olfato de perro[C]\\nCon un aliado de [CPASSIVE01]Farm[C] en el campo: agilidad [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Flair de chien[C]\\nAvec un allié de [CPASSIVE01]Terria[C] sur le terrain :\\nagilité [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Hundenase[C]\\nMit einem Mitspieler von [CPASSIVE01]Farm[C] auf dem Platz:\\nAgilität [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Fiuto di cane[C]\\nCon un alleato di [CPASSIVE01]Farm[C] in campo: agilità [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Faro de cão[C]\\nCom um aliado de [CPASSIVE01]Senbayama[C] em campo: agilidade [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]犬の嗅覚[C]\\n[CPASSIVE01]千羽山中[C]の味方がピッチにいる間：アジリティ[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]犬类嗅觉[C]\\n场上有[CPASSIVE01]千羽山[C]的队友时：敏捷[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]犬類嗅覺[C]\\n場上有[CPASSIVE01]千羽山[C]的隊友時：敏捷[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001540"
+hair = "#5F5C31"
+face = "#EFAD6B"
+iris = ""
+skin = "#EFAD6B"

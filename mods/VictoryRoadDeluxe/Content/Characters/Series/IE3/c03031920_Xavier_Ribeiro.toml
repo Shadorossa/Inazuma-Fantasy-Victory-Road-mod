@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "xavier_ribeiro"  # Xavier Ribeiro
+
+[edit.moves]
+whk00320 = 1  # Clone Block
+whk00260 = 1  # Fireball Head
+whk00640 = 50  # Capoeira Grab
+whk00250 = 65  # Utter Gutsiness Catch
+
+[[edit.cards]]
+id = "c03031920"  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 255, control = 212, technique = 221, pressure = 236, physical = 167, intelligence = 250, agility = 239, freedom = 9 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03031920"
+tags = ["wall", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Xavier Ribeiro: Double Goalkeeper
+[[edit.embed.add]]
+id = "c03031920_double_goalkeeper"
+blocks = ["ie3_tensioncost_team_minus10_the_kingdom", "ie3_card_c03031920"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03031920"
+passive = "c03031920_double_goalkeeper"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus10_the_kingdom"
+percent = -10
+target = "team"
+trait = "ie3_trait_the_kingdom"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03031920"
+passive = "signature_c03031920"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03031920"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Double Goalkeeper[C]\\nTension cost [CPASSIVE01]-10%[C]\\nfor every teammate from [CPASSIVE01]The Kingdom[C]"
+description.es = "[CPASSIVE01]Doble guardameta[C]\\nCoste de tensión [CPASSIVE01]-10 %[C] para cada aliado de [CPASSIVE01]Os Reis[C]"
+description.fr = "[CPASSIVE01]Double gardien[C]\\nCoût de tension [CPASSIVE01]-10 %[C] pour chaque allié de [CPASSIVE01]Kingdom[C]"
+description.de = "[CPASSIVE01]Doppel-Torwart[C]\\nSpannungskosten [CPASSIVE01]-10 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]The Kingdom[C]"
+description.it = "[CPASSIVE01]Doppio portiere[C]\\nCosto tensione [CPASSIVE01]-10%[C] per ogni alleato di [CPASSIVE01]Il Regno[C]"
+description.pt = "[CPASSIVE01]Goleiro duplo[C]\\nCusto de tensão [CPASSIVE01]-10%[C] para cada aliado de [CPASSIVE01]O Reino[C]"
+description.ja = "[CPASSIVE01]ダブルキーパー[C]\\n[CPASSIVE01]ザ・キングダム[C]の味方全員のテンション消費[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]双重门将[C]\\n所有[CPASSIVE01]足球帝国[C]的队友的士气消耗[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]雙重門將[C]\\n所有[CPASSIVE01]足球帝國[C]的隊友的士氣消耗[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03031920"
+hair = "#E7BF2D"
+face = "#AC8C75"
+iris = "#000000"
+skin = "#AC8C75"

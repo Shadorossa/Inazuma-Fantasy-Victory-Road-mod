@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "dora_delight"  # Dora Delight
+
+[edit.moves]
+who00320 = 1  # Bubble Gum
+whd00410 = 44  # Flame Dance
+whd00490 = 44  # Whale Guard
+whs01120 = 56  # The Hurricane
+
+[[edit.cards]]
+id = "c02024080"  # MF/FW · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 247, technique = 265, pressure = 185, physical = 146, intelligence = 220, agility = 173, freedom = 170 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024080"
+tags = ["acrobat", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Dora Delight: Summer Breeze
+[[edit.embed.add]]
+id = "c02024080_summer_breeze"
+blocks = ["ie2_count_fire_team_max4", "ie2_techniquepower_self_dribble_3", "ie2_card_c02024080"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024080"
+passive = "c02024080_summer_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024080"
+passive = "signature_c02024080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Summer Breeze[C]\\nPer Fire teammate on the pitch: [CPASSIVE01]dribble[C] power [CPASSIVE01]+3%[C]\\n(max 4)"
+description.es = "[CPASSIVE01]Brisa de verano[C]\\nPor cada compañero de fuego en el campo:\\npoder de [CPASSIVE01]regate[C] [CPASSIVE01]+3 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Brise d'été[C]\\nPar coéquipier Feu sur le terrain :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+3 %[C] (max 4)"
+description.de = "[CPASSIVE01]Sommerbrise[C]\\nPro Feuer-Mitspieler auf dem Platz:\\n[CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+3 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Brezza d'estate[C]\\nPer ogni compagno Fuoco in campo:\\npotenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+3%[C] (max 4)"
+description.pt = "[CPASSIVE01]Brisa de verão[C]\\nPor cada colega de Fogo em campo:\\npoder de [CPASSIVE01]drible[C] [CPASSIVE01]+3%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]夏のそよ風[C]\\nピッチ上の火属性の味方1人につき：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+3％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]夏日微风[C]\\n场上每有1名火属性的队友：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]夏日微風[C]\\n場上每有1名火屬性的隊友：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+3%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024080"
+hair = "#ABDEDB"
+face = "#F8C89A"
+iris = "#599795"
+skin = "#F8C89A"

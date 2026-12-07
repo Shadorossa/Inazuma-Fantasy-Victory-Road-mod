@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "anthony_phinder"  # Anthony Phinder
+
+[edit.moves]
+whs00070 = 9  # Grenade Shot
+whd00030 = 18  # Coil Turn
+who00190 = 29  # Monkey Turn
+whs00030 = 40  # Fire Tornado
+
+[[edit.cards]]
+id = "c01004540"  # FW/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 225, control = 251, technique = 224, pressure = 209, physical = 173, intelligence = 209, agility = 178, freedom = 99 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004540"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01004540_swift_swipe"
+blocks = ["ie1_count_striker_team_max3", "ie1_techniquepower_team_shoot_3_striker", "ie1_card_c01004540"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004540"
+passive = "c01004540_swift_swipe"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004540"
+passive = "signature_c01004540"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004540"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Swift Swipe[C]\\nPer «Striker» teammate on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+3%[C] for each of them (max 3)"
+description.es = "[CPASSIVE01]Zarpazo veloz[C]\\nPor cada compañero «Goleador» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+3 %[C] para cada uno (máx. 3)"
+description.fr = "[CPASSIVE01]Coup de griffe rapide[C]\\nPar coéquipier «Buteur» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+3 %[C] pour chacun d'eux (max 3)"
+description.de = "[CPASSIVE01]Schneller Prankenhieb[C]\\nPro «Torjäger»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+3 %[C] für jeden von ihnen (max. 3)"
+description.it = "[CPASSIVE01]Graffio veloce[C]\\nPer ogni compagno «Bomber» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+3%[C] per ciascuno di loro (max 3)"
+description.pt = "[CPASSIVE01]Garrada veloz[C]\\nPor cada colega «Goleador» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+3%[C] para cada um deles (máx. 3)"
+description.ja = "[CPASSIVE01]迅速な爪撃[C]\\nピッチ上の「ストライカー」の味方1人につき：\\nその全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]迅捷爪击[C]\\n场上每有1名「射手」的队友：其中每人的[CPASSIVE01]射门[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]迅捷爪擊[C]\\n場上每有1名「射手」的隊友：其中每人的[CPASSIVE01]射門[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004540"
+hair = "#E4E5C6"
+face = "#A68768"
+iris = "#6698A1"
+skin = "#A68768"

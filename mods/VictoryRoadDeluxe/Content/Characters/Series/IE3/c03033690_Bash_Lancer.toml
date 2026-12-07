@@ -1,0 +1,114 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c03033690"  # Bash Lancer
+
+[[edit.cards]]
+id = "c03033690@hero5"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
+
+[[edit.cards]]
+id = "c03033690@hero7"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
+
+[[edit.cards]]
+id = "c03033690@fabled"  # special card, list of card 0x3E8BFD8F
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
+
+[[edit.cards]]
+id = "c03033690"  # FW/MF · forest
+growth = "normal"
+stats = { kick = 370, control = 239, technique = 257, pressure = 198, physical = 180, intelligence = 211, agility = 171, freedom = 105 }
+cells = { rogue_rarity = 5 }
+
+[edit.cards.moves]
+whs01410 = 1  # Doom Break
+whs01400 = 1  # Doom Spear
+whs01620 = 50  # Entropic Arrows
+who00480 = 63  # Field of Force
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03033690"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bash Lancer: Breaking Lance
+[[edit.embed.add]]
+id = "c03033690_breaking_lance"
+blocks = ["ie3_when_goal_by_team", "ie3_by_team_ogre", "ie3_stack_max3_0s_per_half", "ie3_techniquepower_self_shoot_5", "ie3_card_c03033690"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03033690"
+passive = "c03033690_breaking_lance"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie3_by_team_ogre"
+trait = "ie3_trait_team_ogre"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03033690"
+passive = "signature_c03033690"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03033690"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Breaking Lance[C]\\nWhen a teammate from [CPASSIVE01]Team Ogre[C] scores:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C] (stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Lanza rompedora[C]\\nCuando un aliado de [CPASSIVE01]Equipo Ogro[C] marca:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Lance brise-tout[C]\\nQuand un allié d'[CPASSIVE01]Ogres[C] marque :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Brechende Lanze[C]\\nWenn ein Mitspieler von [CPASSIVE01]Team Oger[C] ein Tor schießt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Lancia spaccatutto[C]\\nQuando un alleato di [CPASSIVE01]Ogre[C] segna:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Lança destruidora[C]\\nQuando um aliado de [CPASSIVE01]Ogro[C] marca:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]砕きの槍[C]\\n[CPASSIVE01]王牙学園[C]の味方のゴール時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]碎裂之枪[C]\\n[CPASSIVE01]王牙[C]的队友进球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]碎裂之槍[C]\\n[CPASSIVE01]王牙[C]的隊友進球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03033690"
+hair = "#BABBBD"
+face = "#B37640"
+iris = "#972B33"
+skin = "#B37640"

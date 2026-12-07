@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hedwig_setter"  # Hedwig Setter
+
+[edit.moves]
+who00320 = 12  # Bubble Gum
+who00160 = 13  # Afterimage
+whs00520 = 42  # Acrobat Bomber
+who00180 = 49  # Whirlwind Cut
+
+[[edit.cards]]
+id = "c03038510"  # MF/FW · forest
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 240, technique = 248, pressure = 203, physical = 165, intelligence = 227, agility = 188, freedom = 130 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038510"
+tags = ["brain", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038510_plan_of_the_foliage"
+blocks = ["ie3_tensioncost_team_minus5_3", "ie3_card_c03038510"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038510"
+passive = "c03038510_plan_of_the_foliage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TensionCost]]
+id = "ie3_tensioncost_team_minus5_3"
+percent = -5
+target = "team"
+positions = ["gk"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038510"
+passive = "signature_c03038510"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038510"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Plan of the Foliage[C]\\nTension cost [CPASSIVE01]-5%[C] for his team's GKs"
+description.es = "[CPASSIVE01]Plan del follaje[C]\\nCoste de tensión [CPASSIVE01]-5 %[C]\\npara los porteros de su equipo"
+description.fr = "[CPASSIVE01]Plan du feuillage[C]\\nCoût de tension [CPASSIVE01]-5 %[C]\\npour les gardiens de son équipe"
+description.de = "[CPASSIVE01]Plan des Blätterwerks[C]\\nSpannungskosten [CPASSIVE01]-5 %[C] für die Torhüter seines Teams"
+description.it = "[CPASSIVE01]Piano del fogliame[C]\\nCosto tensione [CPASSIVE01]-5%[C]\\nper i portieri della sua squadra"
+description.pt = "[CPASSIVE01]Plano da folhagem[C]\\nCusto de tensão [CPASSIVE01]-5%[C]\\npara os goleiros do seu time"
+description.ja = "[CPASSIVE01]木の葉の作戦[C]\\n自チームのGKのテンション消費[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]枝叶之计划[C]\\n己方门将的士气消耗[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]枝葉之計劃[C]\\n己方門將的士氣消耗[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038510"
+hair = "#0D7250"
+face = "#DAC6A8"
+iris = ""
+skin = "#DAC6A8"

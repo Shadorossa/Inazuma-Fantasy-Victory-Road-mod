@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02022280"  # Tyler Thomas
+
+[edit.moves]
+who00240 = 1  # Magic
+whs00210 = 1  # Cross Drive
+whs01290 = 50  # Slingshot
+who00040 = 61  # Illusory Ball
+
+[[edit.cards]]
+id = "c02022280"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 277, control = 246, technique = 266, pressure = 217, physical = 185, intelligence = 261, agility = 208, freedom = 9 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02022280"
+tags = ["trickster", "rookie"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Tyler Thomas: Fairground Trick
+[[edit.embed.add]]
+id = "c02022280_fairground_trick"
+blocks = ["ie2_when_technique_result_won_by_self", "ie2_move_kind_dribble", "ie2_outcome_succeeds", "ie2_stack_max4_0s_per_half", "ie2_tension_1", "ie2_card_c02022280"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02022280"
+passive = "c02022280_fairground_trick"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02022280"
+passive = "signature_c02022280"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02022280"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fairground Trick[C]\\nOn winning with a [CPASSIVE01]dribble[C] technique:\\nteam tension [CPASSIVE01]+1[C] (stacks up to 4 times per half)"
+description.es = "[CPASSIVE01]Truco de feria[C]\\nAl ganar con una supertécnica de [CPASSIVE01]regate[C]:\\ntensión del equipo [CPASSIVE01]+1[C] (acumulable hasta 4 veces por parte)"
+description.fr = "[CPASSIVE01]Tour de foire[C]\\nEn gagnant avec une technique spéciale de [CPASSIVE01]dribble[C] :\\ntension de son équipe [CPASSIVE01]+1[C] (cumulable jusqu'à 4 fois par mi-temps)"
+description.de = "[CPASSIVE01]Jahrmarktstrick[C]\\nBei Sieg mit einer [CPASSIVE01]Dribbling[C]-Technik:\\nSpannung seines Teams [CPASSIVE01]+1[C] (bis zu 4× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Trucco da fiera[C]\\nQuando vince con una tecnica speciale di [CPASSIVE01]dribbling[C]:\\ntensione della sua squadra [CPASSIVE01]+1[C] (cumulabile fino a 4 volte per tempo)"
+description.pt = "[CPASSIVE01]Truque de feira[C]\\nAo ganhar com uma técnica especial de [CPASSIVE01]drible[C]:\\ntensão do seu time [CPASSIVE01]+1[C] (acumulável até 4 vezes por tempo)"
+description.ja = "[CPASSIVE01]縁日のトリック[C]\\n[CPASSIVE01]ドリブル[C]技の成功時：自チームのテンション[CPASSIVE01]+1[C]\\n（ハーフごとに最大4回累積）"
+description.zh_hans = "[CPASSIVE01]庙会戏法[C]\\n[CPASSIVE01]盘带[C]技成功时：己方的士气[CPASSIVE01]+1[C]（每半场最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]廟會戲法[C]\\n[CPASSIVE01]盤帶[C]技成功時：己方的士氣[CPASSIVE01]+1[C]（每半場最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02022280"
+hair = "#40402C"
+face = "#FFE1B1"
+iris = "#000000"
+skin = "#FFDEAD"

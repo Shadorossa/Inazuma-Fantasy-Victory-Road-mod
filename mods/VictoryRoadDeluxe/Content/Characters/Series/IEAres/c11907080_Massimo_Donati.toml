@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "massimo_donati"  # Massimo Donati
+
+[edit.moves]
+whs02850 = 13  # Fire Lemonade
+whs03210 = 20  # Fizzy Fire Lemonade
+whs00270 = 30  # Utter Gutsiness Bat
+whd00330 = 30  # Fake Bomber
+
+[[edit.cards]]
+id = "c11907080"  # FW/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 251, technique = 228, pressure = 182, physical = 193, intelligence = 201, agility = 196, freedom = 137 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11907080"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Massimo Donati: Fizzy Lemonade
+[[edit.embed.add]]
+id = "c11907080_fizzy_lemonade"
+blocks = ["gx_ares_holder_own_team_team", "gx_ares_techniquepower_self_shoot_8", "gx_ares_card_c11907080"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c11907080"
+passive = "c11907080_fizzy_lemonade"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Holder]]
+id = "gx_ares_holder_own_team_team"
+trait = "gx_ares_trait_own_team"
+side = "team"
+others = false
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c11907080"
+passive = "signature_c11907080"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c11907080"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fizzy Lemonade[C]\\nWhile a teammate from his own team has the ball:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Limonada efervescente[C]\\nCuando un compañero de su mismo equipo tiene el balón:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Limonade pétillante[C]\\nQuand un coéquipier de sa propre équipe a le ballon :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Sprudelnde Limonade[C]\\nWenn ein Mitspieler aus seinem eigenen Team den Ball hat:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Limonata frizzante[C]\\nQuando un compagno della sua squadra ha palla:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Limonada efervescente[C]\\nQuando um colega do seu próprio time tem a bola:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]シュワシュワレモネード[C]\\n同じチームの味方がボール保持中：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]气泡柠檬水[C]\\n同队的队友持球时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]氣泡檸檬水[C]\\n同隊的隊友持球時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11907080"
+hair = "#494949"
+face = "#B37A5D"
+iris = "#000000"
+skin = "#B3795D"

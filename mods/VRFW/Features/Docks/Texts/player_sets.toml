@@ -1,0 +1,71 @@
+type = "VRFW.Game.Text"
+
+schema = 2
+table = "menu_text"
+
+# The texts of a set card, shared by every screen that draws one (VRFW.team_loadout.set_label, docs/plans/bank-sets.md).
+
+# The automatic name of a set: {1} its number.
+[[add]]
+id = "VRFW.PlayerSetName"
+text.en = "Set {1}"
+text.es = "Set {1}"
+text.fr = "Set {1}"
+text.de = "Set {1}"
+text.it = "Set {1}"
+text.pt = "Set {1}"
+text.ja = "セット{1}"
+text.zh_hans = "配置{1}"
+text.zh_hant = "配置{1}"
+
+# A set some teams play: {1} their dock numbers («2 · 35»).
+[[add]]
+id = "VRFW.PlayerSetTeams"
+text.en = "In teams: {1}"
+text.es = "En los equipos: {1}"
+text.fr = "Dans les équipes : {1}"
+text.de = "In Teams: {1}"
+text.it = "Nelle squadre: {1}"
+text.pt = "Nas equipes: {1}"
+text.ja = "使用チーム：{1}"
+text.zh_hans = "所在队伍：{1}"
+text.zh_hant = "所在隊伍：{1}"
+
+# A set no team plays.
+[[add]]
+id = "VRFW.PlayerSetNoTeam"
+text.en = "In no team"
+text.es = "En ningún equipo"
+text.fr = "Dans aucune équipe"
+text.de = "In keinem Team"
+text.it = "In nessuna squadra"
+text.pt = "Em nenhuma equipe"
+text.ja = "どのチームでも未使用"
+text.zh_hans = "未用于任何队伍"
+text.zh_hant = "未用於任何隊伍"
+
+# The title of a bank grid filtered on a player's sets (VRFW.bank_set_grid, every bank): {1} his name.
+[[add]]
+id = "VRFW.PlayerSetScreen"
+text.en = "Sets of {1}"
+text.es = "Sets de {1}"
+text.fr = "Sets de {1}"
+text.de = "Sets von {1}"
+text.it = "Set di {1}"
+text.pt = "Sets de {1}"
+text.ja = "{1}のセット"
+text.zh_hans = "{1}的配置"
+text.zh_hant = "{1}的配置"
+
+# A press on a player's own card on his set grid (the base version, never picked: owner 2026-12-02).
+[[add]]
+id = "VRFW.PlayerSetBaseNotice"
+text.en = "This is the base version of {1}."
+text.es = "Esta es la versión base de {1}."
+text.fr = "Ceci est la version de base de {1}."
+text.de = "Das ist die Basisversion von {1}."
+text.it = "Questa è la versione base di {1}."
+text.pt = "Esta é a versão base de {1}."
+text.ja = "これは{1}の基本バージョンです。"
+text.zh_hans = "这是{1}的基础版本。"
+text.zh_hant = "這是{1}的基礎版本。"

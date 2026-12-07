@@ -11,12 +11,6 @@ end
 
 -- The type of the files that declare the kinds: each [[add]] names a type by `id` and gives its entries.
 local SCHEMA_TYPE = "VRFW.Framework.DeclSchema"
--- The file keys a v2 declaration file holds besides its records: its type, its format version and its language.
-local FILE_KEYS = { type = true, schema = true, language = true, switch = true }
--- The verbs of a v2 file; this reader takes [[add]] only.
-local VERBS = { add = true, edit = true, remove = true }
--- The type of the game files a thing owns: its records sit in the thing's own file and the loader serves them.
-local GAME_FILE_TYPE = "VRFW.Game.File"
 -- The type of the options file at a mod's (or a part's) root: its [defaults.<name>] tables are the mod's defaults.
 local OPTION_TYPE = "VRFW.Option"
 
@@ -109,33 +103,6 @@ end
 --- Internal: The place of entry `entry` of `schema` (see above), worked out once per schema.
 function M.place(schema, entry)
   return places(schema).by_entry[entry] or place_of(schema, entry)
-end
-
---- Internal: The entries of `schema` that the parsed v2 file `data` writes records of, as a set ([entry] = true); the
---- readers only check those, never every entry of the schema against every file.
-function M.present(schema, data)
-  local out = {}
-  if type(data) ~= "table" then return out end
-  local p = places(schema)
-  if schema.main and data.add ~= nil then out[schema.main] = true end
-  for entry, pl in pairs(p.by_entry) do
-    if pl.bare and data[pl.bare] ~= nil then out[entry] = true end
-  end
-  local ns = data[schema.kind:match("^([^.]+)") or ""]
-  if type(ns) ~= "table" then return out end
-  for k, v in pairs(ns) do
-    local entry = type(k) == "string" and p.by_record[k] or nil
-    if entry then
-      out[entry] = true
-    elseif type(k) == "string" and type(v) == "table" then
-      -- a family table (`VRFW.Menu.SceneShot` is record `MenuSceneShot`)
-      for sub in pairs(v) do
-        local e = type(sub) == "string" and p.by_record[k .. sub] or nil
-        if e then out[e] = true end
-      end
-    end
-  end
-  return out
 end
 
 -- the record `record` under namespace table `ns`: `ns[record]`, or one family table deeper (`ns.Menu.SceneShot` for `MenuSceneShot`)
@@ -425,99 +392,17 @@ function M.holds(mod, conds)
   return true
 end
 
--- one record against its entry's fields: (value table, given keys) or (nil, why); `id` is kept under the entry's v1 key
-local function check_record(spec, raw)
-  local v, given = {}, {}
-  local id_spec = type(spec.id) == "table" and spec.id or nil
-  local id_key = id_spec and type(id_spec.v1_key) == "string" and id_spec.v1_key or "id"
-  for k, x in pairs(raw) do
-    local fs, key = spec[k], k
-    if k == "id" and id_spec then fs, key = id_spec, id_key end
-    if type(fs) ~= "table" then return nil, "unknown key `" .. tostring(k) .. "`" end
-    local val, why = check_value(fs, x)
-    if val == nil then return nil, string.format("%s: %s", tostring(k), why) end
-    v[key], given[key] = val, true
-  end
-  for k, fs in pairs(spec) do
-    local key = (k == "id" and id_spec) and id_key or k
-    if type(fs) == "table" and v[key] == nil then
-      if fs.required then return nil, tostring(k) .. " is required" end
-      v[key] = fs.default
-    end
-  end
-  return v, given
-end
-
---- Internal: Every declaration of `schema` from the active mods: the files of its type wherever they sit (mod layout v2).
+--- Internal: Every declaration of `schema` from the active mods: the files of its type wherever they sit (mod layout v2),
+--- each record checked against its entry in Rust (VRFW.files.checked_declarations, the same rules as this library); a
+--- record whose `when` does not hold is counted, a bad record is left out with a warning. Answers the list and that count.
 function M.load(schema, warn)
-  local out, skipped = {}, 0
-  local ok, files = pcall(VRFW.files.declarations, schema.kind)
-  if not ok or type(files) ~= "table" then return out, skipped end
-  -- the file's top-level keys the entries' records use; the rest belong to a file_root entry, else are unknown
-  local prefix = schema.kind:match("^([^.]+)") or ""
-  local heads, root_entry = {}, nil
-  for entry, pl in pairs(places(schema).by_entry) do
-    if pl.file_root then root_entry = entry elseif pl.record then heads[prefix] = true; if pl.bare then heads[pl.bare] = true end else heads[pl.table] = true end
+  local ok, decls, skipped, notes = pcall(VRFW.files.checked_declarations, schema.kind)
+  if not ok then
+    warn(string.format("%s: declarations not read (%s)", tostring(schema.kind), tostring(decls)))
+    return {}, 0
   end
-  for _, f in ipairs(files) do
-    local data = f.data or {}
-    local where = string.format("mods/%s/%s", tostring(f.mod), tostring(f.file))
-    if tonumber(data.schema) ~= nil and tonumber(data.schema) ~= schema.version then
-      warn(string.format("%s: schema %s of %s is not %d: file left out", where, tostring(data.schema), schema.kind, schema.version))
-    else
-      local root = {}
-      for k, x in pairs(data) do
-        if VERBS[k] and not heads[k] then
-          warn(string.format("%s: [[%s]] is not read for %s (only [[add]] of %s): left out", where, tostring(k), schema.kind, tostring(schema.main)))
-        elseif not FILE_KEYS[k] and not heads[k] then
-          if root_entry then root[k] = x else warn(string.format("%s: unknown key `%s` (only type, schema, language and the entries' records)", where, tostring(k))) end
-        end
-      end
-      -- only the entries this file writes (and the file's own keys), never every entry of the schema
-      local present = M.present(schema, data)
-      if root_entry then present[root_entry] = true end
-      for entry in pairs(present) do
-        local spec = schema.entry[entry]
-        local pl = M.place(schema, entry)
-        local arr
-        if pl.file_root then
-          if next(root) ~= nil then arr = { root } end
-        else
-          arr = M.records(schema, data, entry)
-        end
-        if type(arr) == "table" then
-          for i, raw in ipairs(arr) do
-            local w = pl.file_root and (where .. ": file") or pl.single and string.format("%s: [%s]", where, pl.table) or string.format("%s: [[%s]] #%d", where, pl.table, i)
-            local v, given = nil, nil
-            if type(raw) == "table" then v, given = check_record(spec, raw) else given = "not a table" end
-            if not v then
-              warn(w .. ": " .. tostring(given) .. ": left out")
-            elseif v.when and not M.holds(f.mod, v.when) then
-              skipped = skipped + 1
-            else
-              out[#out + 1] = { mod = f.mod, live = f.live or f.mod, file = f.file, entry = entry, index = i, where = w, v = v, given = given,
-                key = v.name and (tostring(f.mod) .. "." .. v.name) or nil }
-            end
-          end
-        end
-      end
-      -- the namespace table only holds records (`VRFW` of [[VRFW.X]]): another record below it is no declaration of this kind
-      if type(data[prefix]) == "table" then
-        for name in pairs(data[prefix]) do
-          -- the game files a thing owns ([[VRFW.Game.File]]) are served by the loader, never read by the type
-          local owned = type(data[prefix][name]) == "table" and GAME_FILE_TYPE:sub(1, #prefix + #tostring(name) + 2) == prefix .. "." .. tostring(name) .. "."
-            and data[prefix][name][GAME_FILE_TYPE:sub(#prefix + #tostring(name) + 3)] ~= nil
-          local known = owned
-          for record in pairs(owned and {} or places(schema).by_record) do
-            if record:sub(1, #tostring(name)) == tostring(name) then known = true break end
-          end
-          if not known then warn(string.format("%s: [[%s.%s]] is not a declaration of %s: left out", where, prefix, tostring(name), schema.kind)) end
-        end
-      end
-    end
-  end
-  -- (the kinds of one file come in no fixed order; each kind keeps load order, file order and declaration order)
-  return out, skipped
+  for _, line in ipairs(notes) do warn(line) end
+  return decls or {}, skipped
 end
 
 --- Advanced: Calls `read(d)` for each checked declaration `d` of `decls` (the list M.load answers), in order. A row whose

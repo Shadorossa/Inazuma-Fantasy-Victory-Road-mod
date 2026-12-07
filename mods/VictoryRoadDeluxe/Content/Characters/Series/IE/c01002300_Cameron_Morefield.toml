@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cameron_morefield"  # Cameron Morefield
+
+[edit.moves]
+who00020 = 1  # Flurry Dash
+whs00200 = 1  # Freeze Shot
+whs00170 = 28  # Dynamite Shot
+who00220 = 49  # Dash Storm
+
+[[edit.cards]]
+id = "c01002300"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 247, control = 252, technique = 263, pressure = 165, physical = 162, intelligence = 215, agility = 165, freedom = 47 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002300"
+tags = ["cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002300_long_range_dynamite"
+blocks = ["ie1_count_cannon_team_max3", "ie1_techniquepower_self_long_shoot_3", "ie1_card_c01002300"]
+icon = "VictoryRoadDeluxe.passive_long_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002300"
+passive = "c01002300_long_range_dynamite"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie1_techniquepower_self_long_shoot_3"
+value = 3
+kinds = ["long_shoot"]
+target = "self"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002300"
+passive = "signature_c01002300"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002300"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Long-Range Dynamite[C]\\nPer «Cannon» teammate on the pitch:\\n[CPASSIVE01]long shot[C] power [CPASSIVE01]+3%[C] (max 3)"
+description.es = "[CPASSIVE01]Dinamita a distancia[C]\\nPor cada compañero «Cañonero» en el campo:\\npoder de [CPASSIVE01]tiro lejano[C] [CPASSIVE01]+3 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Dynamite à distance[C]\\nPar coéquipier «Canonnier» sur le terrain :\\npuissance de [CPASSIVE01]tir lointain[C] [CPASSIVE01]+3 %[C] (max 3)"
+description.de = "[CPASSIVE01]Dynamit auf Distanz[C]\\nPro «Kanonier»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fernschuss[C]-Stärke [CPASSIVE01]+3 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Dinamite a distanza[C]\\nPer ogni compagno «Cannoniere» in campo:\\npotenza di [CPASSIVE01]tiro da lontano[C] [CPASSIVE01]+3%[C] (max 3)"
+description.pt = "[CPASSIVE01]Dinamite à distância[C]\\nPor cada colega «Canhoneiro» em campo:\\npoder de [CPASSIVE01]chute de longe[C] [CPASSIVE01]+3%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]遠距離ダイナマイト[C]\\nピッチ上の「キャノン」の味方1人につき：\\n[CPASSIVE01]ロングシュート[C]威力[CPASSIVE01]+3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]远程炸药[C]\\n场上每有1名「重炮手」的队友：[CPASSIVE01]远射[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]遠程炸藥[C]\\n場上每有1名「重砲手」的隊友：[CPASSIVE01]遠射[C]威力[CPASSIVE01]+3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002300"
+hair = "#B39074"
+face = "#E9AF6F"
+iris = "#9F4F36"
+skin = "#EEAD6C"

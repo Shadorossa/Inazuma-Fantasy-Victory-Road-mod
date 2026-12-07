@@ -1,0 +1,34 @@
+type = "VRFW.Menu.Input"
+# The card skin screen's open key (docs/framework/card-skins.md): pad SELECT or the keyboard's K. A screen binds it as a
+# menu command of its focus layers (CMD_FUNCTION) and opens VRFW.card_skin_menu.open for the card it shows when the
+# engine sends it (VictoryRoadDeluxe's skill board); a screen that does not bind it (the team dock) opens nothing.
+# Rebindable in the game's «Configuración de controles».
+schema = 1
+
+[[VRFW.Menu.InputAction]]
+id = "VRFW.CardSkin.Open"
+command = "CMD_VRFW_CARD_SKIN"
+ctrl = ["MENU_CTRL", "MENU_CTRL_WITH_ANALOG_MOVE_FOCUS", "MENU_CTRL_SEPARATE_CROSS_KEY"]
+category = "basic"
+label = "vrfw_card_skin_action"
+pad = "SELECT"
+keyboard = "K"
+screens = ["victoryroaddeluxe_skill_board_menu"]   # the screens that bind it (default-button clash check only)
+
+[[VRFW.Menu.InputAction.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+# the input action of the player plate (Features/MenuEngine/Menus/Inputs/card_skin.toml)
+[[VRFW.Menu.InputAction.embed.add]]
+id = "vrfw_card_skin_action"
+text.en = "Card look (player view)"
+text.es = "Aspecto de carta (ver jugador)"
+text.fr = "Apparence de carte (vue du joueur)"
+text.de = "Kartendesign (Spieleransicht)"
+text.it = "Aspetto della carta (vista giocatore)"
+text.pt = "Visual da carta (ver jogador)"
+text.ja = "カードスキン（選手表示）"
+text.zh_hans = "卡牌外观（查看球员）"
+text.zh_hant = "卡牌外觀（查看球員）"

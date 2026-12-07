@@ -18,24 +18,19 @@ do
 
   -- run fn(...) with the dock model's look command dressed in uniform u (once)
   function VRFW.outfit.dressed(u, fn, ...)
-    local real = funcLuaMenuCommand
     local done = false
-    local hook
-    hook = function(id, layer, idx, uniform, number, flags, ...)
-      if not done and id == VRFW.outfit.LOOK and layer == VRFW.outfit.LAYER then
-        done = true
-        if flags ~= 16 and flags ~= 32 then
-          uniform = u
+    return VRFW.host.with_function("funcLuaMenuCommand", function(real)
+      return function(id, ...)
+        local layer, _, _, _, flags = ...
+        if not done and id == VRFW.outfit.LOOK and layer == VRFW.outfit.LAYER then
+          done = true
+          if flags ~= 16 and flags ~= 32 then
+            return VRFW.host.call_with_arg(real, 4, u, id, ...)
+          end
         end
+        return real(id, ...)
       end
-      return real(id, layer, idx, uniform, number, flags, ...)
-    end
-    funcLuaMenuCommand = hook
-    local r1, r2, r3 = fn(...)
-    if funcLuaMenuCommand == hook then
-      funcLuaMenuCommand = real
-    end
-    return r1, r2, r3
+    end, fn, ...)
   end
 
   if VRFW.outfit.prev_view == nil then

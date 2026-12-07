@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "linda_shadey"  # Linda Shadey
+
+[edit.moves]
+whs00150 = 7  # Rolling Kick
+who00030 = 11  # Whirlwind Twister
+who00380 = 38  # Aikido
+whs00730 = 46  # Butterfly Trance
+
+[[edit.cards]]
+id = "c02023150"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 328, control = 288, technique = 294, pressure = 131, physical = 178, intelligence = 204, agility = 149, freedom = 44 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023150"
+tags = ["acrobat", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Linda Shadey: Evasive Manoeuvre
+[[edit.embed.add]]
+id = "c02023150_evasive_manoeuvre"
+blocks = ["ie2_holds_ball", "ie2_recasttime_self_minus10", "ie2_card_c02023150"]
+icon = "VictoryRoadDeluxe.passive_recast_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023150"
+passive = "c02023150_evasive_manoeuvre"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023150"
+passive = "signature_c02023150"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023150"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Evasive Manoeuvre[C]\\nWith the ball: recast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Maniobra evasiva[C]\\nCon el balón: tiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Manœuvre d'évasion[C]\\nAvec le ballon : temps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Ausweichmanöver[C]\\nMit Ball: Abklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Manovra evasiva[C]\\nCon la palla: tempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Manobra evasiva[C]\\nCom a bola: tempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]回避行動[C]\\nボール保持中：リキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]闪避机动[C]\\n持球时：冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]閃避機動[C]\\n持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023150"
+hair = "#4A4051"
+face = "#ECB990"
+iris = "#2E5137"
+skin = "#ECB990"

@@ -105,12 +105,52 @@ function VRFW.route_chains.new_icon(show)
   end
 end
 
--- Keeps the same badge hidden on the whole Chronicle board, under any of its menus.
+-- An instance of the badge set up, opened or shown since the last pass: the next Step hides it again.
+function VRFW.route_chains.new_icon_touched(layer)
+  if layer == 2505232397 --[[cmn01_12_new_icon]] then
+    VRFW.route_chains.NEW_DUE = true
+  end
+end
+
+-- The events that can show the badge: its instances' setup and open, and a show of it from this script (this pass's
+-- own hides are no news).
+function VRFW.route_chains.new_icon_watch()
+  if VRFW.route_chains.NEW_WATCHED or VRFW.host == nil then
+    return
+  end
+  VRFW.route_chains.NEW_WATCHED = true
+  for _, point in ipairs({"OnSetupLayer", "OnOpenLayer"}) do
+    VRFW.host.on("vs_route_town_menu", point, {id = "VRFW.route_chains.new_icon_" .. point, phase = "after",
+      create = true, fn = function(_, layer)
+        VRFW.route_chains.new_icon_touched(layer)
+      end})
+  end
+  VRFW.host.hook_command({@crc:CMND_SET_LAYER_VISIBLE@, 2171393651 --[[layer visible, every instance]]},
+    function(nxt, id, layer, a, b, ...)
+      local r = table.pack(nxt(id, layer, a, b, ...))
+      local on = id == @crc:CMND_SET_LAYER_VISIBLE@ and b or a
+      if on == true then
+        VRFW.route_chains.new_icon_touched(layer)
+      end
+      return table.unpack(r, 1, r.n)
+    end, "VRFW.route_chains.new_icon", {menu = true})
+end
+
+-- Keeps the same badge hidden on the whole Chronicle board, under any of its menus: a pass after a badge event
+-- (new_icon_touched) or a menu opening or closing anywhere (VRFW.menu.presence); a quiet Step asks nothing. Until
+-- 2026-12-05 every Step counted the instances and hid each again (owner log: ~45,000 commands on the board).
 function VRFW.route_chains.new_icon_step()
   if VRFW.route_chains.NEW_SEEN == nil then
     VRFW.route_chains.new_icon(false)
+    VRFW.route_chains.new_icon_watch()
     return
   end
+  local presence = VRFW.menu ~= nil and VRFW.menu.presence or nil
+  local version = presence ~= nil and presence.version() or nil
+  if version ~= nil and version == VRFW.route_chains.NEW_VERSION and not VRFW.route_chains.NEW_DUE then
+    return
+  end
+  VRFW.route_chains.NEW_VERSION, VRFW.route_chains.NEW_DUE = version, false
   local L = 2505232397 --[[cmn01_12_new_icon]]
   local okN, n = pcall(funcLuaMenuCommand, @crc:CMND_GET_CREATE_LAYER_NUM@, L)
   for i = 0, (okN and tonumber(n) or 0) - 1 do

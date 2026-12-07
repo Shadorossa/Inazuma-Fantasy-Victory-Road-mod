@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lee_figreene"  # Lee Figreene
+
+[edit.moves]
+whs00150 = 12  # Rolling Kick
+who00270 = 21  # Gale Dash
+whd00090 = 27  # Shadow Stitch
+whs00430 = 43  # Dark Tornado
+
+[[edit.cards]]
+id = "c01007020"  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 169, control = 294, technique = 281, pressure = 154, physical = 171, intelligence = 203, agility = 154, freedom = 117 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01007020"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lee Figreene: Fine-Tuned Touch
+[[edit.embed.add]]
+id = "c01007020_fine_tuned_touch"
+blocks = ["ie1_stat_team_control_3", "ie1_card_c01007020"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01007020"
+passive = "c01007020_fine_tuned_touch"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01007020"
+passive = "signature_c01007020"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01007020"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fine-Tuned Touch[C]\\nControl [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Toque afinado[C]\\nControl [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Toucher affiné[C]\\nContrôle [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Feine Berührung[C]\\nKontrolle [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Tocco affinato[C]\\nControllo [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Toque afinado[C]\\nControle [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]研ぎ澄まされたタッチ[C]\\nチーム全員のコントロール[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]精调触球[C]\\n全队控球[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]精調觸球[C]\\n全隊控球[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01007020"
+hair = "#7F7283"
+face = "#EFCE9B"
+iris = "#000000"
+skin = "#EFCE9B"

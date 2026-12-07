@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sagaminator"  # Sagaminator
+
+[edit.moves]
+who00050 = 6  # Dash Accelerator
+whs00280 = 18  # Reflect Buster
+who00510 = 26  # Bewilder Blast
+whs00260 = 42  # Triangle Z
+
+[[edit.cards]]
+id = "c01010960"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 244, control = 257, technique = 243, pressure = 192, physical = 170, intelligence = 205, agility = 177, freedom = 121 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010960"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01010960_voracious_scent_of_the_forest"
+blocks = ["ie1_count_own_group_team_max4", "ie1_tensioncost_self_shoot_minus2", "ie1_card_c01010960"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010960"
+passive = "c01010960_voracious_scent_of_the_forest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010960"
+passive = "signature_c01010960"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010960"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Voracious Scent of the Forest[C]\\nPer teammate from [CPASSIVE01]Unaffiliated[C] on the pitch:\\ntension cost of [CPASSIVE01]shot[C] moves [CPASSIVE01]-2%[C] (max 4)"
+description.es = "[CPASSIVE01]Olfato voraz del bosque[C]\\nPor cada compañero del equipo [CPASSIVE01]No afiliados[C] en el campo:\\ncoste de tensión de [CPASSIVE01]tiro[C] [CPASSIVE01]-2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Flair vorace de la forêt[C]\\nPar coéquipier de [CPASSIVE01]Non-affilié[C] sur le terrain :\\ncoût de tension de [CPASSIVE01]tir[C] [CPASSIVE01]-2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Gefräßiger Spürsinn des Waldes[C]\\nPro Mitspieler aus [CPASSIVE01]Unbeteiligt[C] auf dem Platz:\\nSpannungskosten von [CPASSIVE01]Schuss[C] [CPASSIVE01]-2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Fiuto vorace del bosco[C]\\nPer ogni compagno di [CPASSIVE01]Non affiliati[C] in campo:\\ncosto tensione di [CPASSIVE01]tiro[C] [CPASSIVE01]-2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Faro voraz da floresta[C]\\nPor cada colega de [CPASSIVE01]Sem Afiliação[C] em campo:\\ncusto de tensão de [CPASSIVE01]chute[C] [CPASSIVE01]-2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]森の貪欲な嗅覚[C]\\nピッチ上の[CPASSIVE01]無所属[C]の味方1人につき：\\n[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-2％[C]（最大4人）"
+description.zh_hans = "[CPASSIVE01]森之贪婪嗅觉[C]\\n场上每有1名[CPASSIVE01]无所属[C]的队友：[CPASSIVE01]射门[C]的士气消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+description.zh_hant = "[CPASSIVE01]森之貪婪嗅覺[C]\\n場上每有1名[CPASSIVE01]無所屬[C]的隊友：[CPASSIVE01]射門[C]的士氣消耗[CPASSIVE01]-2%[C]\\n（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010960"
+hair = "#F1D647"
+face = "#F1B67C"
+iris = ""
+skin = "#F1B67C"

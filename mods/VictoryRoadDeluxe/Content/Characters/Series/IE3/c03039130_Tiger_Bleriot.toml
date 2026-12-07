@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "tiger_bleriot"  # Tiger Bleriot
+
+[edit.moves]
+whk00030 = 1  # Fireball Knuckle
+whk00040 = 20  # Shot Pocket
+whk00470 = 30  # Majin the Hand
+whk00500 = 38  # Dimensional Hand
+
+[[edit.cards]]
+id = "c03039130"  # GK/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 204, technique = 192, pressure = 232, physical = 212, intelligence = 219, agility = 252, freedom = 40 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03039130"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03039130_dash_of_the_forest"
+blocks = ["ie3_when_dash_by_team", "ie3_by_trickster", "ie3_stack_max4_60s", "ie3_stat_self_agility_4", "ie3_card_c03039130"]
+icon = "VictoryRoadDeluxe.passive_agility_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03039130"
+passive = "c03039130_dash_of_the_forest"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03039130"
+passive = "signature_c03039130"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03039130"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Dash of the Forest[C]\\nWhen a «Trickster» teammate sprints:\\nagility [CPASSIVE01]+4%[C] for 60 s (stacks up to 4 times)"
+description.es = "[CPASSIVE01]Carrera del bosque[C]\\nCuando un compañero «Ilusionista» esprinta:\\nagilidad [CPASSIVE01]+4 %[C] durante 60 s (acumulable hasta 4 veces)"
+description.fr = "[CPASSIVE01]Course de la forêt[C]\\nQuand un coéquipier «Illusionniste» sprinte :\\nagilité [CPASSIVE01]+4 %[C] pendant 60 s (cumulable jusqu'à 4 fois)"
+description.de = "[CPASSIVE01]Spurt des Waldes[C]\\nWenn ein «Trickser»-Mitspieler sprintet:\\nAgilität [CPASSIVE01]+4 %[C] für 60 s (bis zu 4× stapelbar)"
+description.it = "[CPASSIVE01]Corsa della foresta[C]\\nQuando un compagno «Illusionista» scatta:\\nagilità [CPASSIVE01]+4%[C] per 60 s (cumulabile fino a 4 volte)"
+description.pt = "[CPASSIVE01]Corrida da floresta[C]\\nQuando um colega «Ilusionista» faz um sprint:\\nagilidade [CPASSIVE01]+4%[C] durante 60 s (acumulável até 4 vezes)"
+description.ja = "[CPASSIVE01]森の疾走[C]\\n「トリックスター」の味方のダッシュ時：\\nアジリティ[CPASSIVE01]+4％[C]（60秒間、最大4回累積）"
+description.zh_hans = "[CPASSIVE01]森林之疾驰[C]\\n「幻术师」的队友冲刺时：敏捷[CPASSIVE01]+4%[C]\\n（持续60秒，最多叠加4次）"
+description.zh_hant = "[CPASSIVE01]森林之疾馳[C]\\n「幻術師」的隊友衝刺時：敏捷[CPASSIVE01]+4%[C]\\n（持續60秒，最多疊加4次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03039130"
+hair = "#542B06"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

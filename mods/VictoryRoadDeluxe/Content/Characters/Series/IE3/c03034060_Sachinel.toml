@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "sachinel"  # Sachinel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00300 = 20  # Gravitation
+whs00970 = 57  # Excalibur
+who00630 = 75  # Ultra Moon
+
+[[edit.cards]]
+id = "c03034060"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 250, technique = 270, pressure = 224, physical = 166, intelligence = 265, agility = 201, freedom = 20 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034060"
+tags = ["divine", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03034060_archangel_moon"
+blocks = ["ie3_when_technique_result_won_by_self", "ie3_move_who00630", "ie3_outcome_succeeds", "ie3_stack_max3_0s_per_half", "ie3_techniquepower_self_shoot_4", "ie3_card_c03034060"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034060"
+passive = "c03034060_archangel_moon"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034060"
+passive = "signature_c03034060"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034060"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Archangel Moon[C]\\nOn winning with [CR]Ultra Moon[C]: [CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Luna de arcángel[C]\\nAl ganar con [CR]Ultraluna[C]: poder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Lune d'archange[C]\\nEn gagnant avec [CR]Mégalune[C] : puissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Erzengel-Mond[C]\\nBei Sieg mit [CR]Mondfinte[C]: [CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Luna d'arcangelo[C]\\nQuando vince con [CR]Balzo della Luna Piena[C]:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Lua de arcanjo[C]\\nAo ganhar com [CR]Super Lua[C]: poder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]大天使の月[C]\\n[CR]ウルトラムーン[C]の成功時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]大天使之月[C]\\n[CR]至高之月[C]成功时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]大天使之月[C]\\n[CR]至高之月[C]成功時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034060"
+hair = "#A085B8"
+face = "#EDB991"
+iris = "#3E1926"
+skin = "#EDB991"

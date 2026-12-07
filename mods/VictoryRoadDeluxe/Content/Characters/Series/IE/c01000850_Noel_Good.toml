@@ -1,0 +1,99 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01000850"  # Noel Good
+
+[edit.moves]
+whd00140 = 1  # Defence Scan
+whd00440 = 29  # Perimeter Zone
+whd00040 = 34  # Earthquake
+whs00230 = 76  # Psycho Shot
+
+[[edit.cards]]
+id = "c01000850"  # DF/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 150, control = 184, technique = 165, pressure = 262, physical = 269, intelligence = 259, agility = 192, freedom = 62 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000850"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Noel Good: Defensive Read
+[[edit.embed.add]]
+id = "c01000850_defensive_read"
+blocks = ["ie1_when_block_won_by_teammate", "ie1_by_brain", "ie1_tension_minus1", "ie1_card_c01000850"]
+icon = "VictoryRoadDeluxe.passive_tension_rival_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000850"
+passive = "c01000850_defensive_read"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "ie1_when_block_won_by_teammate"
+on = "match:block_won"
+by = "teammate"
+
+[[edit.embed.VRFW.By]]
+id = "ie1_by_brain"
+trait = "ie1_trait_brain"
+
+[[edit.embed.VRFW.Tension]]
+id = "ie1_tension_minus1"
+units = -1
+team = "carrier_opponent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000850"
+passive = "signature_c01000850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Defensive Read[C]\\nWhen a «Brain» teammate wins a block:\\nrival team tension [CPASSIVE01]-1[C]"
+description.es = "[CPASSIVE01]Lectura defensiva[C]\\nCuando un compañero «Cerebro» gana un bloqueo:\\ntensión del rival [CPASSIVE01]-1[C]"
+description.fr = "[CPASSIVE01]Lecture défensive[C]\\nQuand un coéquipier «Cerveau» remporte un blocage :\\ntension de l'équipe adverse [CPASSIVE01]-1[C]"
+description.de = "[CPASSIVE01]Defensives Lesen[C]\\nWenn ein «Stratege»-Mitspieler einen Block gewinnt:\\nSpannung des gegnerischen Teams [CPASSIVE01]-1[C]"
+description.it = "[CPASSIVE01]Lettura difensiva[C]\\nQuando un compagno «Cervello» vince un blocco:\\ntensione della squadra avversaria [CPASSIVE01]-1[C]"
+description.pt = "[CPASSIVE01]Leitura defensiva[C]\\nQuando um colega «Cérebro» ganha um bloqueio:\\ntensão do time adversário [CPASSIVE01]-1[C]"
+description.ja = "[CPASSIVE01]守備の読み[C]\\n「頭脳派」の味方のブロック成功時：\\n相手チームのテンション[CPASSIVE01]-1[C]"
+description.zh_hans = "[CPASSIVE01]防守预判[C]\\n「智将」的队友拦截成功时：对方的士气[CPASSIVE01]-1[C]"
+description.zh_hant = "[CPASSIVE01]防守預判[C]\\n「智將」的隊友攔截成功時：對方的士氣[CPASSIVE01]-1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000850"
+hair = "#4A3A29"
+face = "#FDC7A1"
+iris = "#000000"
+skin = "#FDC7A1"

@@ -1,0 +1,66 @@
+-- The lineup screen: the players wear the builds of the team it shows (VRFW.team_loadout.show), so a player edited in a
+-- dock that is not the active one keeps the edit in that dock, and the same card in the active team keeps its own build.
+if VRFW.host ~= nil and VRFW.team_loadout ~= nil then
+  local STEM = "team_dock_formation_menu"
+  local K = {
+    PARAM_TEAM_SET = VRFW.menu_keys.LINEUP_TEAM_SET,  -- read and cleared by the game's OnInit
+    SET_LOCAL = "n",                                  -- the retail local of the team set the screen shows (L1 / R1 change it)
+    SHOWN_FEED = "VRFW.feed:VRFW.team_loadout_shown",  -- the shown team set (-1 = none), sent when it changes
+    OWNER = "VRFW.team_loadout.lineup@team_dock_formation_menu",
+    MEMBERS = "SetupMemberCharaStHdlList",            -- the retail setup of the shown team's members, before its cards are drawn
+  }
+  local TL = VRFW.team_loadout
+  TL.in_lineup = true
+  local S = { param = nil, shown = nil }
+
+  -- The team set the screen shows: its retail local, else the parameter it opened with; nil when neither is read.
+  local function viewed()
+    local host = VRFW.host.hosts ~= nil and VRFW.host.hosts[STEM] or nil
+    local ok, set = pcall(function() return host.L[K.SET_LOCAL] end)
+    if ok and type(set) == "number" then
+      return set
+    end
+    return S.param
+  end
+
+  -- Another screen let the shown team go (the feed names another team set, or none): the players wear it again at the
+  -- next step (the change of team itself is worn below).
+  local function heard(shown)
+    if S.shown ~= nil and shown ~= S.shown then
+      S.shown = nil
+    end
+  end
+
+  VRFW.host.on(STEM, "OnInit", {id = "VRFW.team_loadout.lineup", phase = "before", fn = function()
+    S.param = VRFW.param.has(K.PARAM_TEAM_SET) and VRFW.param.get(K.PARAM_TEAM_SET) or nil
+    S.shown = nil
+    local ok, why = VRFW.menu_event.on(K.SHOWN_FEED, 0, K.OWNER, heard)
+    if not ok and why ~= VRFW.menu_event.LATER then
+      TL.log("lineup: the shown team feed does not reach this screen:", tostring(why))
+    end
+  end})
+
+  -- The players wear team set `set` when it is not the one they wear for this screen already.
+  local function wear(set, why)
+    if type(set) ~= "number" or set < 0 or set == S.shown then
+      return
+    end
+    S.shown = set
+    local ok, e = pcall(TL.show, set, why)
+    if not ok then
+      TL.log("lineup: the shown team was not worn:", tostring(e))
+    end
+  end
+
+  -- The screen sets up the members of the team it shows (it opened, L1 / R1): the players wear that team before the
+  -- game draws its cards and checks its staff slots, so every value a team set gives (builds, the roles its slots give
+  -- through the roster signal) is in place for the draw.
+  VRFW.host.on(STEM, K.MEMBERS, {id = "VRFW.team_loadout.lineup", phase = "before", fn = function(set)
+    wear(type(set) == "number" and set or viewed(), "lineup")
+  end})
+
+  -- The team the screen shows now (L1 / R1 write its retail local): worn when it is not worn yet. Reads a local only.
+  VRFW.host.on(STEM, "Step", {id = "VRFW.team_loadout.lineup", phase = "after", fn = function()
+    wear(viewed(), "lineup")
+  end})
+end

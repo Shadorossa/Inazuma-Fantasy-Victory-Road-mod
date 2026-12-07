@@ -1,0 +1,19 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Every Yo-kai Watch totem of this folder is hidden from the players except the Suzaku Totem (wso_fantasy_a900010,
+# a900010_Suzaku), which stays in the Training Shop and on its gift code SUZAKUFTSY (owner 2026-12-05).
+# Hidden, not deleted: the totems' declarations, models, banners, events, moves and built assets stay.
+# [[VRFW.Unobtainable]] (docs/internal/types/technique.md section 2.0) takes each listed totem command out of every
+# learn list and ability board, lists it hidden and hides its manual: its row in the Training Shop
+# (Content/Items/Shops/souls.toml), the reward tables and its gift code (Content/RedeemCodes/, a code whose rewards are
+# all hidden is left out: docs/internal/types/redeem_code.md); a player who already owns one keeps it (saves untouched).
+# Their moves (Souryuu Spiral, Genbu Bulwark, Kyryn Blaze, Byakko Fang) come only with their totem.
+# To show a totem again, take it out of this list.
+
+[[VRFW.Unobtainable]]
+Techniques = [
+    "wsd_fantasy_a900020",  # Souryuu Totem (a900020_Souryuu)
+    "wso_fantasy_a900030",  # Genbu Totem (a900030_Genbu)
+    "wso_fantasy_a900040",  # Kyryn Totem (a900040_Kyryn)
+    "wss_fantasy_a900050",  # Byakko Totem (a900050_Byakko)
+]

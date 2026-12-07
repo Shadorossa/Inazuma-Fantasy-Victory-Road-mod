@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "cham_lion"  # Cham Lion
+
+[edit.moves]
+whd00050 = 1  # Quick Draw
+who00160 = 18  # Afterimage
+who00260 = 48  # Invisible Fake
+whs01190 = 54  # Mirage Shot
+
+[[edit.cards]]
+id = "c01000660"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 147, control = 240, technique = 221, pressure = 247, physical = 182, intelligence = 242, agility = 186, freedom = 60 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000660"
+tags = ["trickster", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Cham Lion: Camouflage
+[[edit.embed.add]]
+id = "c01000660_camouflage"
+blocks = ["ie1_move_whs01190", "ie1_techniquepower_team_8", "ie1_card_c01000660"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000660"
+passive = "c01000660_camouflage"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_whs01190"
+moves = ["whs01190"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000660"
+passive = "signature_c01000660"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000660"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Camouflage[C]\\nPower of [CR]Mirage Shot[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Camuflaje[C]\\nPoder de [CR]Tiro espejismo[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Camouflage[C]\\nPuissance de [CR]Tir mirage[C] [CPASSIVE01]+8 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Tarnung[C]\\nStärke von [CR]Trugschuss[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Mimetismo[C]\\nPotenza di [CR]Sole del Deserto[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Camuflagem[C]\\nPoder de [CR]Miragem do Deserto[C] [CPASSIVE01]+8%[C] para todo o time"
+description.ja = "[CPASSIVE01]擬態[C]\\nチーム全員の[CR]ミラージュシュート[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]伪装[C]\\n全队[CR]海市蜃楼[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]偽裝[C]\\n全隊[CR]海市蜃樓[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000660"
+hair = "#93B559"
+face = "#E7B06F"
+iris = "#826859"
+skin = "#E7B06F"

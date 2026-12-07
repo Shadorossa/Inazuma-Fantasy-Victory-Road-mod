@@ -1,5 +1,5 @@
 -- Advanced: Library: the facts about players a player filter lists (VRFW.chara_facts): for each fact kind, its rows and
--- the rows each card holds. Read by the player filter tab of the bank (Characters/Bank/Scripts/chara_filter_tab.lua) and by any mod's
+-- the rows each card holds. Read by the player filter tab of the bank (Features/CharacterBank/Scripts/chara_filter_tab.lua) and by any mod's
 -- own player list (an album, for one), so a kind means the same everywhere (docs/framework/chara-filter-tab.md).
 local M = {}
 
@@ -13,6 +13,8 @@ local BODY_BUILD = { [0] = 1, 1, 2, 6, 4, 5, 3, 5, 5, 3, 2, 6, 3, 3, 4, 5, 5, 5 
 local BUILD_TEXTS = { 954158314, 1129813381, 3884979346, 276111538, 3930799585, 2253578851 }
 -- the key of the base game's row of the `mods` kind
 local BASE_GAME_TEXT = "VRFW.chara_facts_base_game"
+-- the keys of the `club` kind's rows: in the player's club, not in it yet
+local CLUB_TEXTS = { "VRFW.chara_facts_club_in", "VRFW.chara_facts_club_out" }
 
 -- [id] = row of a served table, only the columns named (whole rows of the character tables do not fit a script's memory)
 local function by_id(table_id, columns)
@@ -79,7 +81,7 @@ KINDS.body_build = {
 -- [[VRFW.CharacterTags]] list
 local function tag_rows()
   local list = {}
-  for name, t in pairs(VRFW.passives.tag_data(warn).tags) do
+  for name, t in pairs(VRFW.passives.tag_data().tags) do
     local key = t.text or ""
     if key ~= "" and not string.find(key, ".", 1, true) then key = tostring(t.mod) .. "." .. key end
     list[#list + 1] = { name = name, text = key }
@@ -94,7 +96,7 @@ KINDS.passive_tags = {
     local index_of = {}
     for i, r in ipairs(tag_rows()) do index_of[r.name] = i end
     local out = {}
-    for _, e in ipairs(VRFW.passives.tag_data(warn).character_tags) do
+    for _, e in ipairs(VRFW.passives.tag_data().character_tags) do
       local base = VRFW.passives.character_id(e.character)
       if base and base ~= 0 then
         local set = out[u32(base)] or {}
@@ -144,6 +146,16 @@ KINDS.mods = {
   end,
 }
 
+-- the player's club: row 1 = a card in the club, row 2 = not in it yet; the save decides it, so the kind has rows
+-- only (no bases): a list that lists it tests its own club
+KINDS.club = {
+  rows = function()
+    local rows = {}
+    for i, key in ipairs(CLUB_TEXTS) do rows[i] = { name = i == 1 and "in_club" or "not_in_club", text = key } end
+    return rows
+  end,
+}
+
 --- Advanced: VRFW.chara_facts.kinds(): the fact kinds, sorted by name.
 function M.kinds()
   local out = {}
@@ -166,10 +178,10 @@ function M.rows(kind)
 end
 
 --- Advanced: VRFW.chara_facts.bases(kind): [chara_base id] = { [row index] = true }, the rows each character holds; nil
---- for an unknown kind.
+--- for an unknown kind and for a kind the save decides (`club`).
 function M.bases(kind)
   local k = KINDS[kind]
-  if not k then return nil end
+  if not k or not k.bases then return nil end
   return k.bases()
 end
 

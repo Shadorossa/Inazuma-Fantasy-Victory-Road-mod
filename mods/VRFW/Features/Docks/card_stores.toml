@@ -1,0 +1,21 @@
+type = "VRFW.Framework.CardStore"
+# The team stores of VRFW keep cards by card id (docs/framework/card-id.md «Stores that follow a fold»): when a fold of
+# cards (migration step game_save_fold_cards) turns or deletes a copy, they follow it to the card it became. Their
+# formats are the framework's own: the docks store (Scripts/team_docks.lua, Rust vrfw_saves::team_docks), the shadow
+# places of the last save (vrfw_saves::team_shadows) and the team loadouts with the builds (Scripts/team_loadout.lua).
+schema = 1
+
+[[add]]
+id = "team_docks"
+file = "{saves}/slot*/VRFW/team_docks.bin"
+format = "team_docks"
+
+[[add]]
+id = "team_shadows"
+file = "{saves}/slot*/VRFW/team_shadows.json"
+format = "team_shadows"
+
+[[add]]
+id = "team_loadouts"
+file = "{saves}/slot*/VRFW/vrfw_team_loadouts.json"
+format = "team_loadouts"

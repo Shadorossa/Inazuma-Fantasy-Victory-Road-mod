@@ -1,0 +1,87 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "rihm"  # Rihm
+
+[edit.moves]
+whs00740 = 1  # Cosmic Blast
+who00410 = 19  # Warp Drive
+whd00230 = 37  # Shooting Star
+whs00820 = 75  # Space Penguin
+
+[[edit.cards]]
+id = "c02021090"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 258, control = 248, technique = 236, pressure = 204, physical = 189, intelligence = 219, agility = 188, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02021090"
+tags = ["striker", "cosmic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02021090_penguin_s_wake"
+blocks = ["ie2_when_goal_by_teammate", "ie2_by_alius_gemini_storm", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_5", "ie2_card_c02021090"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02021090"
+passive = "c02021090_penguin_s_wake"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie2_by_alius_gemini_storm"
+trait = "ie2_trait_alius_gemini_storm"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02021090"
+passive = "signature_c02021090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02021090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Penguin's Wake[C]\\nWhen a teammate from [CPASSIVE01]Gemini Storm[C] scores: kick [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Estela del pingüino[C]\\nCuando un aliado de [CPASSIVE01]Tormenta de Géminis[C] marca:\\ntiro [CPASSIVE01]+5 %[C] (acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Sillage du pingouin[C]\\nQuand un allié de [CPASSIVE01]Tempête des Gémeaux[C] marque :\\ntir [CPASSIVE01]+5 %[C] (cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Kielwasser des Pinguins[C]\\nWenn ein Mitspieler von [CPASSIVE01]Gemini Storm[C] ein Tor schießt:\\nSchuss [CPASSIVE01]+5 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Scia del pinguino[C]\\nQuando un alleato di [CPASSIVE01]Gemini Storm[C] segna: tiro [CPASSIVE01]+5%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Rasto do pinguim[C]\\nQuando um aliado de [CPASSIVE01]Tormenta Geminis[C] marca:\\nremate [CPASSIVE01]+5%[C] (acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]ペンギンの航跡[C]\\n[CPASSIVE01]ジェミニストーム[C]の味方のゴール時：キック[CPASSIVE01]+5％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]企鹅的尾迹[C]\\n[CPASSIVE01]双子星风暴[C]的队友进球时：脚力[CPASSIVE01]+5%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]企鵝的尾跡[C]\\n[CPASSIVE01]雙子星風暴[C]的隊友進球時：腳力[CPASSIVE01]+5%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02021090"
+hair = "#FC857A"
+face = "#BA8D6C"
+iris = "#000202"
+skin = "#BA8D6C"

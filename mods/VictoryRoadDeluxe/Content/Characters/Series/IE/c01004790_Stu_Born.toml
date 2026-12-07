@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "stu_born"  # Stu Born
+
+[edit.moves]
+whk00030 = 8  # Fireball Knuckle
+whk00120 = 37  # Full Power Shield
+whk00650 = 47  # The Stinger
+whk00440 = 67  # Fist of Justice
+
+[[edit.cards]]
+id = "c01004790"  # GK/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 196, technique = 157, pressure = 189, physical = 235, intelligence = 159, agility = 235, freedom = 108 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004790"
+tags = ["wall", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Stu Born: Firm Rampart
+[[edit.embed.add]]
+id = "c01004790_firm_rampart"
+blocks = ["ie1_count_wall_team_max3", "ie1_recasttime_self_catch_minus2", "ie1_card_c01004790"]
+icon = "VictoryRoadDeluxe.passive_recast_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004790"
+passive = "c01004790_firm_rampart"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004790"
+passive = "signature_c01004790"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004790"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Firm Rampart[C]\\nPer «Wall» teammate on the pitch:\\nrecast time of [CPASSIVE01]catch[C] moves [CPASSIVE01]-2%[C] (max 3)"
+description.es = "[CPASSIVE01]Muralla firme[C]\\nPor cada compañero «Muro» en el campo:\\ntiempo de recarga de [CPASSIVE01]parada[C] [CPASSIVE01]-2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Muraille ferme[C]\\nPar coéquipier «Mur» sur le terrain :\\ntemps de recharge de [CPASSIVE01]arrêt[C] [CPASSIVE01]-2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Feste Mauer[C]\\nPro «Mauer»-Mitspieler auf dem Platz:\\nAbklingzeit von [CPASSIVE01]Fang[C] [CPASSIVE01]-2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Muraglia salda[C]\\nPer ogni compagno «Muro» in campo:\\ntempo di ricarica di [CPASSIVE01]parata[C] [CPASSIVE01]-2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Muralha firme[C]\\nPor cada colega «Muralha» em campo:\\ntempo de recarga de [CPASSIVE01]defesa[C] [CPASSIVE01]-2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]堅固な城壁[C]\\nピッチ上の「壁」の味方1人につき：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]稳固城墙[C]\\n场上每有1名「铁壁」的队友：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-2%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]穩固城牆[C]\\n場上每有1名「鐵壁」的隊友：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-2%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004790"
+hair = "#CC8277"
+face = "#E7B06F"
+iris = "#917D90"
+skin = "#E7B06F"

@@ -44,6 +44,10 @@ local match_banner = {
   key = nil,                                  -- the text key on the text instance now
   init = false,
   why = nil,
+  FEED = "VRFW.feed:VRFW.match_banner",       -- the banners shown so far (Rust, at each banner's start)
+  listened = false,                           -- the feed subscription was asked (once per VM)
+  deaf = false,                               -- no feed reaches this VM: every frame asks, as without the feed
+  active = false,                             -- a banner may show: the state is asked each frame until it ends
 }
 
 function match_banner.Log(...)
@@ -62,13 +66,6 @@ function match_banner.Why(why)
   end
 end
 
--- 0..1 eased (slow at both ends)
-function match_banner.Ease(t)
-  if t <= 0 then return 0 end
-  if t >= 1 then return 1 end
-  return t * t * (3 - 2 * t)
-end
-
 -- The banner now: {offset, key}, or nil. offset -1 = out at the left, 0 = in place, 1 = out at the right.
 function match_banner.Look()
   local shown, since, length, key = VRFW.host.command(VRFW.match_banner.STATE)
@@ -79,9 +76,9 @@ function match_banner.Look()
   local s = VRFW.match_banner
   local offset = 0
   if since < s.IN_MS then
-    offset = -(1 - match_banner.Ease(since / s.IN_MS))
+    offset = -(1 - VRFW.tween.ease("smoothstep", since / s.IN_MS))
   elseif since > length - s.OUT_MS then
-    offset = match_banner.Ease((since - (length - s.OUT_MS)) / s.OUT_MS)
+    offset = VRFW.tween.ease("smoothstep", (since - (length - s.OUT_MS)) / s.OUT_MS)
   end
   return {offset = offset, key = key, top = s.TOP, height = s.HEIGHT, slide = s.SLIDE}
 end
@@ -261,9 +258,32 @@ function match_banner.HideAll()
   end
 end
 
+-- Subscribes this VM to the feed once; a VM no feed reaches asks every frame.
+function match_banner.Listen()
+  match_banner.listened = true
+  local events = VRFW.menu_event
+  local owner = "VRFW.match_banner@" .. tostring(match_banner):gsub("^table: ", "")
+  local ok, why = false, nil
+  if events ~= nil then
+    ok, why = events.on(match_banner.FEED, 0, owner, function() match_banner.active = true end,
+      function() match_banner.active = true end)
+  end
+  if not ok and why ~= (events ~= nil and events.LATER or nil) then
+    match_banner.deaf = true
+    match_banner.Log("no menu feed reaches this menu: the banner state is asked every frame")
+  end
+end
+
 function match_banner.Step()
+  if not match_banner.listened then
+    match_banner.Listen()
+  end
+  if not (match_banner.active or match_banner.deaf) then
+    return
+  end
   local look = match_banner.Look()
   if look == nil then
+    match_banner.active = false
     match_banner.Why("no banner")
     match_banner.HideAll()
     return
@@ -315,5 +335,6 @@ end
 
 -- Runs every frame of the match HUD.
 @HUD_FRAME@
+-- frame-calls: asks the banner state only from a banner's start (the feed VRFW.match_banner) until it ends; idle frames call nothing
 VRFW.hud_frame.on(function() match_banner.Step() end)
 -- ===== EVT VRFW match banner END =====

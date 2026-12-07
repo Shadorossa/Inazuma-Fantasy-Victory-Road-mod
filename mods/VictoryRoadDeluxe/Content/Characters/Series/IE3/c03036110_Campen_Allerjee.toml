@@ -1,0 +1,92 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "campen_allerjee"  # Campen Allerjee
+
+[edit.moves]
+whs00360 = 7  # Dirt Ball
+who00170 = 25  # Mole Fake
+who00390 = 40  # Mole Shuffle
+who00210 = 69  # Foul Offence
+
+[[edit.cards]]
+id = "c03036110"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 356, control = 243, technique = 203, pressure = 178, physical = 142, intelligence = 174, agility = 162, freedom = 130 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036110"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036110_fang_of_the_mountain"
+blocks = ["ie3_clock_last_third", "ie3_techniquepower_team_shoot_6_brain", "ie3_card_c03036110"]
+icon = "VictoryRoadDeluxe.passive_shoot_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036110"
+passive = "c03036110_fang_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.TechniquePower]]
+id = "ie3_techniquepower_team_shoot_6_brain"
+value = 6
+kinds = ["shoot"]
+target = "team"
+trait = "ie3_trait_brain"
+mode = "percent"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036110"
+passive = "signature_c03036110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fang of the Mountain[C]\\nIn the last third of each half:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+6%[C] for every «Brain» teammate"
+description.es = "[CPASSIVE01]Colmillo de la montaña[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+6 %[C] para cada compañero «Cerebro»"
+description.fr = "[CPASSIVE01]Croc de la montagne[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+6 %[C] pour chaque coéquipier «Cerveau»"
+description.de = "[CPASSIVE01]Reißzahn des Berges[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+6 %[C] für jeden «Stratege»-Mitspieler"
+description.it = "[CPASSIVE01]Zanna della montagna[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+6%[C] per ogni compagno «Cervello»"
+description.pt = "[CPASSIVE01]Presa da montanha[C]\\nNo último terço de cada tempo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+6%[C] para cada colega «Cérebro»"
+description.ja = "[CPASSIVE01]山の牙[C]\\n各ハーフの最後の3分の1：\\n「頭脳派」の味方全員の[CPASSIVE01]シュート[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]山之獠牙[C]\\n每个半场的最后三分之一：\\n所有「智将」的队友的[CPASSIVE01]射门[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]山之獠牙[C]\\n每個半場的最後三分之一：\\n所有「智將」的隊友的[CPASSIVE01]射門[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036110"
+hair = "#F2CC5D"
+face = "#D6A05A"
+iris = "#000000"
+skin = "#D6A05A"

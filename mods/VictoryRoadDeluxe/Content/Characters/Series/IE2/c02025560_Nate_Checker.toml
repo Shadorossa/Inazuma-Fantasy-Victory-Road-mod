@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nate_checker"  # Nate Checker
+
+[edit.moves]
+whd00140 = 12  # Defence Scan
+whs00320 = 27  # Back Tornado
+whd00250 = 39  # Clone Defence
+whs00010 = 48  # Inazuma Drop
+
+[[edit.cards]]
+id = "c02025560"  # MF/DF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 230, control = 242, technique = 246, pressure = 215, physical = 178, intelligence = 242, agility = 193, freedom = 60 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025560"
+tags = ["brain", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Nate Checker: Steamy Thread
+[[edit.embed.add]]
+id = "c02025560_steamy_thread"
+blocks = ["ie2_holder_speedster_team", "ie2_recasttime_self_minus10", "ie2_card_c02025560"]
+icon = "VictoryRoadDeluxe.passive_recast_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025560"
+passive = "c02025560_steamy_thread"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025560"
+passive = "signature_c02025560"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025560"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steamy Thread[C]\\nWhile a «Speedster» teammate has the ball:\\nrecast time [CPASSIVE01]-10%[C]"
+description.es = "[CPASSIVE01]Hilo vaporoso[C]\\nCuando un compañero «Velocista» tiene el balón:\\ntiempo de recarga [CPASSIVE01]-10 %[C]"
+description.fr = "[CPASSIVE01]Fil vaporeux[C]\\nQuand un coéquipier «Sprinteur» a le ballon :\\ntemps de recharge [CPASSIVE01]-10 %[C]"
+description.de = "[CPASSIVE01]Dampfiger Faden[C]\\nWenn ein «Sprinter»-Mitspieler den Ball hat:\\nAbklingzeit [CPASSIVE01]-10 %[C]"
+description.it = "[CPASSIVE01]Filo vaporoso[C]\\nQuando un compagno «Velocista» ha palla:\\ntempo di ricarica [CPASSIVE01]-10%[C]"
+description.pt = "[CPASSIVE01]Fio vaporoso[C]\\nQuando um colega «Velocista» tem a bola:\\ntempo de recarga [CPASSIVE01]-10%[C]"
+description.ja = "[CPASSIVE01]湯気の糸[C]\\n「スピードスター」の味方がボール保持中：\\nリキャスト時間[CPASSIVE01]-10％[C]"
+description.zh_hans = "[CPASSIVE01]蒸汽之丝[C]\\n「速度型」的队友持球时：冷却时间[CPASSIVE01]-10%[C]"
+description.zh_hant = "[CPASSIVE01]蒸汽之絲[C]\\n「速度型」的隊友持球時：冷卻時間[CPASSIVE01]-10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025560"
+hair = "#5F7578"
+face = "#F1B67B"
+iris = "#030303"
+skin = "#F1B67A"

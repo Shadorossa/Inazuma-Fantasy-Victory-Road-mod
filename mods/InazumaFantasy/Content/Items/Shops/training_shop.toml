@@ -1,0 +1,39 @@
+type = "VRFW.Shop.Merge"
+if_mod = "VictoryRoadDeluxe"
+schema = 1
+# This mod's rows in Victory Road Deluxe's Training Shop, added to its unified shops (VictoryRoadDeluxe.shops).
+
+# The colour-inverted Crystal Rabbit (Content/Techniques/Hissatsu/IEVictoryRoad/shadow_empress_inverted_Inverted_Shadow_Empress/shadow_empress_inverted.toml) in the Training Shop section of keshin, miximax and
+# soul moves, at that section's `price`, as the other warrior spirits. Its unlock condition is its own
+# record's (`shop_unlock` in the hissatsu.toml above).
+[[add]]
+id = "crystal_rabbit_inverted"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+    "wks_fantasy_k902020",
+]
+
+# This mod's mode change items (Content/Techniques/Hypertechniques/Spirit/Hissatsu/mode_change_*.toml) in the Training Shop's keshin,
+# miximax and soul section, beside the game's and VictoryRoadDeluxe's. They cost the
+# section's `price` (docs/framework/shop-merge.md section 3).
+[[add]]
+id = "mode_changes"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+    "mode_change_inazumafantasy_c90800160",  # Abel Eden -> Divinity Unleashed
+]
+
+# The 5 totems of this mod (Content/Techniques/Hypertechniques/Soul; their [[VRFW.HissatsuAuraCommand]] manuals sit in their
+# moves' hissatsu.toml, sold by command id) in the Training Shop's keshin, miximax and soul section. They cost
+# the section's `price` (docs/framework/shop-merge.md section 3); their
+# moves come with the totem.
+[[add]]
+id = "totems"
+merge = "VictoryRoadDeluxe.shops"
+extra_items = [
+    "wso_fantasy_a900010",  # Suzaku Totem
+    "wsd_fantasy_a900020",  # Souryuu Totem
+    "wso_fantasy_a900030",  # Genbu Totem
+    "wso_fantasy_a900040",  # Kyryn Totem
+    "wss_fantasy_a900050",  # Byakko Totem
+]

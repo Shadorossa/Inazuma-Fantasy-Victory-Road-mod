@@ -1,0 +1,14 @@
+type = "VRFW.Menu"
+# No Victory Road season (docs/framework/no-season.md §2): the team dock's «tournament team» guide
+# (mainmenu01_18_team_parameter_button_guide) shows only while the season runs, and the framework's
+# SeasonRunningFlagOff (Code/season_end.toml) makes that never. Its group row opens it with the screen (flags
+# [0, 1, 0, 0, 1, 0]); the screen's OnOpenLayer then closed it and the layer was opened again at once, every frame
+# (loader.log 2026-12-06: CLOSE_LAYER from that OnOpenLayer about 160 times a second in an idle dock). Out of the screen,
+# nothing opens it: the screen's button guide takes the branch it takes with no layer (SetupButtonGuideText:
+# IS_EXIST_LAYER false), the same as with no season. The layer has no input rows; the screen's «set as tournament
+# team» key (CMD_FUNCTION 3620553157 on the other layers) stays and still refuses with no season.
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "soccer_team_dock_menu"
+remove_layers = ["mainmenu01_18_team_parameter_button_guide"]

@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "shemmy_ramis"  # Shemmy Ramis
+
+[edit.moves]
+who00140 = 15  # Bewildered
+who00450 = 31  # Big Fan
+whd00070 = 33  # Cyclone
+whs00520 = 41  # Acrobat Bomber
+
+[[edit.cards]]
+id = "c01006440"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 250, technique = 255, pressure = 196, physical = 186, intelligence = 231, agility = 182, freedom = 42 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006440"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01006440_versatile_trick"
+blocks = ["ie1_score_trailing", "ie1_techniquepower_self_dribble_6", "ie1_card_c01006440"]
+icon = "VictoryRoadDeluxe.passive_dribble_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006440"
+passive = "c01006440_versatile_trick"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006440"
+passive = "signature_c01006440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Versatile Trick[C]\\nWhen losing: [CPASSIVE01]dribble[C] power [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Truco versátil[C]\\nSi va perdiendo: poder de [CPASSIVE01]regate[C] [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Astuce polyvalente[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]dribble[C] [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Vielseitiger Trick[C]\\nBei Rückstand: [CPASSIVE01]Dribbling[C]-Stärke [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Trucco versatile[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]dribbling[C] [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Truque versátil[C]\\nSe estiver perdendo: poder de [CPASSIVE01]drible[C] [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]万能の小技[C]\\nビハインド中：[CPASSIVE01]ドリブル[C]威力[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]万能把戏[C]\\n落后时：[CPASSIVE01]盘带[C]威力[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]萬能把戲[C]\\n落後時：[CPASSIVE01]盤帶[C]威力[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006440"
+hair = "#CACB92"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7AF6F"

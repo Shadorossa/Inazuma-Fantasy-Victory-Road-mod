@@ -1,0 +1,24 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Stand-in rivals (type VRFW.Team.StandInRival, docs/framework/stand-in-rival.md; run time Features/Docks/Scripts/stand_in_rivals.lua).
+
+# () -> { { key, game, slot, class, refresh, hide_players, guide_text, open_text, beaten_text, reward_count } }
+[[VRFW.Command]]
+name = "CMND_VRFW_STAND_IN_RIVALS"
+handler = "StandInRival.Rules"
+
+# (key, period id) -> { ok, team, cards, coach, stadium, slot, flat_level, beaten, reward_item, reward_count, why }
+[[VRFW.Command]]
+name = "CMND_VRFW_STAND_IN_RIVAL_PICK"
+handler = "StandInRival.Pick"
+
+# (key, period id) -> true: the period's reward is marked given (the menu put it in the bag)
+[[VRFW.Command]]
+name = "CMND_VRFW_STAND_IN_RIVAL_PAID"
+handler = "StandInRival.Paid"
+
+# The request of Match.StartRequest (the script's match:start_request handler): the stadium of a stand-in rival's match.
+[[VRFW.Struct]]
+name = "StandInRivalRequest"
+game = "MatchStartRequest"

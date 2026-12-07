@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "maurice_badgame"  # Maurice Badgame
+
+[edit.moves]
+whd00010 = 1  # The Wall
+who00450 = 1  # Big Fan
+whd00620 = 33  # Iron Wall
+whd00400 = 38  # No Escape
+
+[[edit.cards]]
+id = "c02023850"  # DF/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 173, technique = 165, pressure = 246, physical = 284, intelligence = 258, agility = 224, freedom = 29 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023850"
+tags = ["wall", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Maurice Badgame: Wall of Cards
+[[edit.embed.add]]
+id = "c02023850_wall_of_cards"
+blocks = ["ie2_half_2", "ie2_move_whd00010", "ie2_techniquepower_self_15", "ie2_card_c02023850"]
+icon = "VictoryRoadDeluxe.passive_mountain_self_half"
+element = "mountain"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023850"
+passive = "c02023850_wall_of_cards"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie2_move_whd00010"
+moves = ["whd00010"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023850"
+passive = "signature_c02023850"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023850"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Wall of Cards[C]\\nIn the second half: power of [CR]The Wall[C] [CPASSIVE01]+15%[C]"
+description.es = "[CPASSIVE01]Muralla de naipes[C]\\nEn la segunda parte: poder de [CR]El muro[C] [CPASSIVE01]+15 %[C]"
+description.fr = "[CPASSIVE01]Muraille de cartes[C]\\nEn seconde mi-temps : puissance de [CR]Le Mur[C] [CPASSIVE01]+15 %[C]"
+description.de = "[CPASSIVE01]Kartenmauer[C]\\nIn der zweiten Halbzeit:\\nStärke von [CR]Die Mauer[C] [CPASSIVE01]+15 %[C]"
+description.it = "[CPASSIVE01]Muraglia di carte[C]\\nNel secondo tempo: potenza di [CR]Muro di Roccia[C] [CPASSIVE01]+15%[C]"
+description.pt = "[CPASSIVE01]Muralha de cartas[C]\\nNo segundo tempo: poder de [CR]O Muro[C] [CPASSIVE01]+15%[C]"
+description.ja = "[CPASSIVE01]カードの城壁[C]\\n後半：[CR]ザ・ウォール[C]の威力[CPASSIVE01]+15％[C]"
+description.zh_hans = "[CPASSIVE01]纸牌城墙[C]\\n下半场：[CR]大岩壁[C]的威力[CPASSIVE01]+15%[C]"
+description.zh_hant = "[CPASSIVE01]紙牌城牆[C]\\n下半場：[CR]大岩壁[C]的威力[CPASSIVE01]+15%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023850"
+hair = "#776C65"
+face = "#AC8C75"
+iris = ""
+skin = "#AC8C75"

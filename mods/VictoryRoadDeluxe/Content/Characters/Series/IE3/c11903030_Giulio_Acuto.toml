@@ -1,0 +1,53 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11903030"
+# Julio Acuto (owner 2026-12-05): the game names this loose-dreadlocks version and the goggles one c03031100 alike
+# (Demonio Strada / Giulio Acuto); this one is Julio Acuto in every language, original names (roma) included. Its
+# kit name text 0xA6B8B6FF is shared with c03031100, so it stays.
+name = { all = "Julio Acuto", ja = "ジュリオ・アクート", zh_hans = "朱利奥·阿库托", zh_hant = "朱利奧·阿庫托" }
+short = { all = "Acuto", fr = "Julio", ja = "ジュリオ", zh_hans = "朱利奥", zh_hant = "朱利奧" }
+roma_name = { all = "Julio Acuto", ja = "ジュリオ・アクート", zh_hans = "朱利奥·阿库托", zh_hant = "朱利奧·阿庫托" }
+roma_short = { all = "Acuto", fr = "Julio", ja = "ジュリオ", zh_hans = "朱利奥", zh_hant = "朱利奧" }
+
+[[edit.cards]]
+id = "market_ie3_c11903030_card"
+growth = "normal"
+stats = { kick = 270, control = 263, technique = 263, pressure = 196, physical = 150, intelligence = 254, agility = 192, freedom = 137 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11903030"
+hair = "#E95A5E"
+face = "#E9AF6F"
+iris = "#685E5C"
+skin = "#E9AF6F"
+
+# own passive Acute Angle (owner 2026-12-03): in the opponent's half: his shot power +6 %
+[edit.passive]
+id = "acute_angle"
+name.en = "Acute Angle"
+name.es = "Ángulo agudo"
+name.fr = "Angle aigu"
+name.de = "Spitzer Winkel"
+name.it = "Angolo acuto"
+name.pt = "Ângulo agudo"
+name.ja = "鋭角シュート"
+name.zh_hans = "锐角射门"
+name.zh_hant = "銳角射門"
+icon = "VictoryRoadDeluxe.passive_shoot_self_zone"
+when = "opponent_half"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11903030"
+tags = ["striker"]

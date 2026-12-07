@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "elinor_maven"  # Elinor Maven
+
+[edit.moves]
+whs00230 = 12  # Psycho Shot
+whs00430 = 20  # Dark Tornado
+whd00470 = 35  # Sleeping Dust
+whs00740 = 45  # Cosmic Blast
+
+[[edit.cards]]
+id = "c02028440"  # FW/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 332, control = 213, technique = 176, pressure = 221, physical = 178, intelligence = 193, agility = 188, freedom = 55 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028440"
+tags = ["striker", "mystic"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Elinor Maven: Pulse as One
+[[edit.embed.add]]
+id = "c02028440_pulse_as_one"
+blocks = ["ie2_stat_team_control_2", "ie2_card_c02028440"]
+icon = "VictoryRoadDeluxe.passive_control_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028440"
+passive = "c02028440_pulse_as_one"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028440"
+passive = "signature_c02028440"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028440"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pulse as One[C]\\nControl [CPASSIVE01]+2%[C] for the whole team"
+description.es = "[CPASSIVE01]Pulso en bloque[C]\\nControl [CPASSIVE01]+2 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Pouls en bloc[C]\\nContrôle [CPASSIVE01]+2 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Gemeinsamer Puls[C]\\nKontrolle [CPASSIVE01]+2 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Battito in blocco[C]\\nControllo [CPASSIVE01]+2%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Pulso em bloco[C]\\nControle [CPASSIVE01]+2%[C] para todo o time"
+description.ja = "[CPASSIVE01]一丸の鼓動[C]\\nチーム全員のコントロール[CPASSIVE01]+2％[C]"
+description.zh_hans = "[CPASSIVE01]全队的脉动[C]\\n全队控球[CPASSIVE01]+2%[C]"
+description.zh_hant = "[CPASSIVE01]全隊的脈動[C]\\n全隊控球[CPASSIVE01]+2%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028440"
+hair = "#7A6F1F"
+face = "#F1B67C"
+iris = "#557685"
+skin = "#F1B67C"

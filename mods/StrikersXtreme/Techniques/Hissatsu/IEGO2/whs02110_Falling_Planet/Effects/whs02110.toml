@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Falling Planet: in-flight shot aura (the cut-in's planet round the ball: sphere shells, glows, the crescent ring and its
+# fire); its object ev6211fp00 is built from the recipe ShotFxes/falling_planet.toml and served by the game files
+# beside it.
+schema = 1
+
+[[add]]
+id = "falling_planet"
+base = "ega0075a"
+object = "ev6211fp00"
+
+[[VRFW.EffectShotAura]]
+id = "falling_planet"
+when = { techniques = ["whs02110"] }
+aura = "falling_planet"

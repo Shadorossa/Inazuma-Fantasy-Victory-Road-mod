@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "kippy_jones"  # Kippy Jones
+
+[edit.moves]
+whd00020 = 1  # Killer Slide
+who00020 = 25  # Flurry Dash
+whd00080 = 37  # Fake Ball
+whs00910 = 51  # Megaton Head
+
+[[edit.cards]]
+id = "c01002470"  # MF/DF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 232, control = 301, technique = 343, pressure = 158, physical = 122, intelligence = 270, agility = 146, freedom = 11 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002470"
+tags = ["veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01002470_shopkeeper_s_partner"
+blocks = ["ie1_count_sallys_team_max3", "ie1_stat_self_control_5", "ie1_card_c01002470"]
+icon = "VictoryRoadDeluxe.passive_control_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002470"
+passive = "c01002470_shopkeeper_s_partner"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002470"
+passive = "signature_c01002470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shopkeeper's Partner[C]\\nPer teammate from [CPASSIVE01]Street Sally's[C] on the pitch:\\ncontrol [CPASSIVE01]+5%[C] (max 3)"
+description.es = "[CPASSIVE01]Socio del tendero[C]\\nPor cada aliado de [CPASSIVE01]Sallys[C] en el campo:\\ncontrol [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Associé du boutiquier[C]\\nPar allié de [CPASSIVE01]Street Sally's[C] sur le terrain :\\ncontrôle [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Partner des Händlers[C]\\nPro Mitspieler von [CPASSIVE01]Street Sally's[C] auf dem Platz:\\nKontrolle [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Socio del negoziante[C]\\nPer ogni alleato di [CPASSIVE01]Street Sally's[C] in campo:\\ncontrollo [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Sócio do lojista[C]\\nPor cada aliado de [CPASSIVE01]Ichibangai Sally[C] em campo:\\ncontrolo [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]店主の相棒[C]\\nピッチ上の[CPASSIVE01]一番街サリーズ[C]の味方1人につき：\\nコントロール[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]店主的搭档[C]\\n场上每有1名[CPASSIVE01]一号街沙理队[C]的队友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]店主的搭檔[C]\\n場上每有1名[CPASSIVE01]一號街沙理隊[C]的隊友：控球[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002470"
+hair = "#D9CAB5"
+face = "#ECAE75"
+iris = ""
+skin = "#ECAE75"

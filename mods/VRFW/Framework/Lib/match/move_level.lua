@@ -41,10 +41,8 @@ end
 
 --- Advanced: The move level answer of `side` for the running match.
 function M.running(side)
-  local g = VRFW.game and VRFW.game.match_equipment_info
-  if type(g) ~= "function" then return nil end
-  local ok, info = pcall(g)
-  if not ok or type(info) ~= "number" then return nil end
+  local info = ME.running_info()
+  if type(info) ~= "number" then return nil end
   return M.for_match_info(info, side)
 end
 

@@ -1,0 +1,236 @@
+type = "VRFW.Achievement"
+# The achievements of the «Inazuma Eleven SD» players (owner 2026-11-20; docs/plans/mods/victoryroaddeluxe-new-players.md): each
+# shows the player's SD «Valentine café» figure (Content/Achievements/Figures/cafe_figures.toml) and gives her card
+# (Characters/NewPlayers) and her outfit (Content/Items/Outfits/figure_outfits.toml), which no shop sells. Texts:
+# embedded in each record. `reward_cards` is VRFW.Achievement's player card reward (merged with achv6's work).
+schema = 1
+
+# Isabelle Trick: win 250 matches of any mode.
+[[add]]
+id = "isabelle_trick_cafe"
+category = "evt_achievement_category_matches"
+order = 21
+title = "evt_achievement_isabelle_trick_cafe_title"
+description = "evt_achievement_isabelle_trick_cafe_description"
+progress = "evt_achievement_isabelle_trick_cafe_progress"
+figure = "VictoryRoadDeluxe.sd490188700"
+difficulty = "a"
+on = "script:signal:VRFW.match_result"
+outcome = "win"
+count = 250
+reward = { "VictoryRoadDeluxe.cafe_waitress_bellatrix" = 1 }   # the blue café outfit
+reward_cards = { c90021500_card = 1 }                          # Isabelle Trick, at level 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "evt_achievement_isabelle_trick_cafe_title"
+kind = "text"
+text.en = "Café Regular"
+text.es = "Cliente habitual del café"
+text.fr = "Habitué du café"
+text.de = "Stammgast im Café"
+text.it = "Cliente fisso del caffè"
+text.pt = "Cliente habitual do café"
+text.ja = "カフェの常連"
+text.zh_hans = "咖啡店常客"
+text.zh_hant = "咖啡店常客"
+
+[[add.embed.add]]
+id = "evt_achievement_isabelle_trick_cafe_description"
+kind = "text"
+text.en = "Win 250 matches in any mode."
+text.es = "Gana 250 partidos en cualquier modo."
+text.fr = "Remporte 250 matchs dans n'importe quel mode."
+text.de = "Gewinne 250 Spiele in einem beliebigen Modus."
+text.it = "Vinci 250 partite in qualsiasi modalità."
+text.pt = "Vença 250 jogos em qualquer modo."
+text.ja = "どのモードでもいいので試合に250回勝つ。"
+text.zh_hans = "在任意模式中赢得250场比赛。"
+text.zh_hant = "在任意模式中贏得250場比賽。"
+
+[[add.embed.add]]
+id = "evt_achievement_isabelle_trick_cafe_progress"
+kind = "text"
+text.en = "Matches won"
+text.es = "Partidos ganados"
+text.fr = "Matchs gagnés"
+text.de = "Gewonnene Spiele"
+text.it = "Partite vinte"
+text.pt = "Jogos ganhos"
+text.ja = "勝利した試合"
+text.zh_hans = "已赢得的比赛"
+text.zh_hant = "已贏得的比賽"
+
+# Beta: 1000 armours put on over a summoned keshin (the player's own: an armour started while his keshin was out),
+# counted over the save slot, in every mode.
+[[add]]
+id = "beta_cafe"
+category = "evt_achievement_category_techniques"
+order = 81
+title = "evt_achievement_beta_cafe_title"
+description = "evt_achievement_beta_cafe_description"
+progress = "evt_achievement_beta_cafe_progress"
+figure = "VictoryRoadDeluxe.sd490188500"
+difficulty = "a"
+on = "match:aura_change"
+arg = "armour:keshin"
+count = 1000
+reward = { "VictoryRoadDeluxe.cafe_waitress_beta" = 1 }        # the purple café outfit
+reward_cards = { c90020700_card = 1 }                          # Beta, at level 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "evt_achievement_beta_cafe_title"
+kind = "text"
+text.en = "Armour on the Menu"
+text.es = "Armadura del día"
+text.fr = "Armure du jour"
+text.de = "Rüstung des Tages"
+text.it = "Armatura del giorno"
+text.pt = "Armadura do dia"
+text.ja = "本日のアームド"
+text.zh_hans = "今日的化身武装"
+text.zh_hant = "今日的化身武裝"
+
+[[add.embed.add]]
+id = "evt_achievement_beta_cafe_description"
+kind = "text"
+text.en = "Use Armour 1000 times from a summoned keshin."
+text.es = "Usa Armadura 1000 veces desde un keshin invocado."
+text.fr = "Utilise l'Armure 1000 fois depuis un esprit guerrier invoqué."
+text.de = "Setze 1000-mal die Rüstung aus einem beschworenen Kampfgeist ein."
+text.it = "Usa l'Armatura 1000 volte da uno spirito guerriero evocato."
+text.pt = "Use a Armadura 1000 vezes a partir de um espírito guerreiro invocado."
+text.ja = "化身を出した状態から化身アームドを1000回行う。"
+text.zh_hans = "从已召唤的化身发动化身武装1000次。"
+text.zh_hant = "從已召喚的化身發動化身武裝1000次。"
+
+[[add.embed.add]]
+id = "evt_achievement_beta_cafe_progress"
+kind = "text"
+text.en = "Armours from a keshin"
+text.es = "Armaduras desde un keshin"
+text.fr = "Armures depuis un esprit guerrier"
+text.de = "Rüstungen aus einem Kampfgeist"
+text.it = "Armature da uno spirito guerriero"
+text.pt = "Armaduras a partir de um espírito guerreiro"
+text.ja = "化身からのアームド"
+text.zh_hans = "从化身发动的武装"
+text.zh_hant = "從化身發動的武裝"
+
+# Sue Hartland: 1000 miximax made with the create-miximax option (the Spirit folders (`<kind>/Spirit/`): each fusion stored by the create screen).
+[[add]]
+id = "sue_hartland_chef"
+category = "evt_achievement_category_club"
+order = 21
+title = "evt_achievement_sue_hartland_chef_title"
+description = "evt_achievement_sue_hartland_chef_description"
+progress = "evt_achievement_sue_hartland_chef_progress"
+figure = "VictoryRoadDeluxe.sd490188400"
+difficulty = "a"
+on = "script:signal:VictoryRoadDeluxe.miximax_created"
+count = 1000
+reward = { "VictoryRoadDeluxe.cafe_chef_sue" = 1 }             # the pastry chef outfit
+reward_cards = { c90024500_card = 1 }                          # Sue Hartland, at level 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "evt_achievement_sue_hartland_chef_title"
+kind = "text"
+text.en = "Miximax Pâtisserie"
+text.es = "Repostería Miximax"
+text.fr = "Pâtisserie Miximax"
+text.de = "Miximax-Konditorei"
+text.it = "Pasticceria Miximax"
+text.pt = "Pastelaria Miximax"
+text.ja = "ミキシマックス菓子店"
+text.zh_hans = "极限合体甜点店"
+text.zh_hant = "極限合體甜點店"
+
+[[add.embed.add]]
+id = "evt_achievement_sue_hartland_chef_description"
+kind = "text"
+text.en = "Create 1000 Miximax with the Create Miximax option."
+text.es = "Crea 1000 Miximax con la opción Crear Miximax."
+text.fr = "Crée 1000 Miximax avec l'option Créer un Miximax."
+text.de = "Erstelle 1000 Miximax mit der Option «Miximax erstellen»."
+text.it = "Crea 1000 Miximax con l'opzione Crea Miximax."
+text.pt = "Crie 1000 Miximax com a opção Criar Miximax."
+text.ja = "「ミキシマックス作成」で1000回ミキシマックスを作る。"
+text.zh_hans = "用「创建极限合体」选项创建1000次极限合体。"
+text.zh_hant = "用「建立極限合體」選項建立1000次極限合體。"
+
+[[add.embed.add]]
+id = "evt_achievement_sue_hartland_chef_progress"
+kind = "text"
+text.en = "Miximax created"
+text.es = "Miximax creados"
+text.fr = "Miximax créés"
+text.de = "Erstellte Miximax"
+text.it = "Miximax creati"
+text.pt = "Miximax criados"
+text.ja = "作成したミキシマックス"
+text.zh_hans = "已创建的极限合体"
+text.zh_hant = "已建立的極限合體"
+
+# Arion Sherwind's «Momento» card with Matei Gryphon (Features/Rarities/MomentCards/arion_sherwind_gryphon.toml): every match
+# tile of every GO, Chrono Stone and Galaxy Taisen Route (Content/Teams/Chronicle/chain_go_*, chain_cs_*, chain_gx_*: the
+# boards whose readable names start with the series prefix) won with rank S or better (owner 2026-11-23). Measured from
+# the save slot's chain progress at every chain win, so a slot that already holds the ranks earns it. His SD figure 490016400 (Raimon
+# GO kit) stands on the pedestal.
+[[add]]
+id = "arion_moment_gryphon"
+category = "evt_achievement_category_chronicle"
+order = 6
+title = "evt_achievement_arion_moment_gryphon_title"
+description = "evt_achievement_arion_moment_gryphon_description"
+progress = "evt_achievement_deluxe_battle_all_s_progress"   # the counted matches at rank S (Texts/achievement_progress.toml)
+figure = "VictoryRoadDeluxe.sd490016400"
+difficulty = "a"
+on = "script:signal:VRFW.chain_win"
+chains = ["VictoryRoadDeluxe.go_*", "VictoryRoadDeluxe.cs_*", "VictoryRoadDeluxe.gx_*"]
+rank_at_least = "S"
+reward_cards = { c04000080_moment_card = 1 }                   # Arion Sherwind (Momento), at level 1
+
+[[add.embed]]
+type = "VRFW.Game.Text"
+table = "menu_text"
+schema = 2
+
+[[add.embed.add]]
+id = "evt_achievement_arion_moment_gryphon_title"
+kind = "text"
+text.en = "Wings of the Gryphon"
+text.es = "Alas del Grifo"
+text.fr = "Les ailes du Griffon"
+text.de = "Flügel des Greifen"
+text.it = "Ali del Grifone"
+text.pt = "Asas do Grifo"
+text.ja = "グリフォンの翼"
+text.zh_hans = "狮鹫之翼"
+text.zh_hant = "獅鷲之翼"
+
+[[add.embed.add]]
+id = "evt_achievement_arion_moment_gryphon_description"
+kind = "text"
+text.en = "Win every match of every GO, Chrono Stone and Galaxy Taisen Route with rank S or better."
+text.es = "Gana todos los partidos de todas las cadenas de partidos de GO, Chrono Stone y Galaxy con rango S o superior."
+text.fr = "Gagne tous les matchs de toutes les Taisen Route de GO, Chrono Stone et Galaxy avec le rang S ou mieux."
+text.de = "Gewinne jedes Spiel aller Taisen Routes von GO, Chrono Stone und Galaxy mit Rang S oder besser."
+text.it = "Vinci ogni partita di tutte le Taisen Route di GO, Chrono Stone e Galaxy con grado S o superiore."
+text.pt = "Vença todos os jogos de todas as Taisen Route de GO, Chrono Stone e Galaxy com nível S ou superior."
+text.ja = "GO・クロノ・ストーン・ギャラクシーのすべての対戦ルートの全試合に、Sランク以上で勝利する。"
+text.zh_hans = "以S级或更高评级赢得GO、时空之石和银河的所有对战路线的全部比赛。"
+text.zh_hant = "以S級或更高評級贏得GO、時空之石和銀河的所有對戰路線的全部比賽。"

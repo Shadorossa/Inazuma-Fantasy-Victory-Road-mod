@@ -1,0 +1,41 @@
+type = "VRFW.Menu"
+# The use bar under the L2 guide (docs/framework/ai-move.md §6b; VRFW.hud.go_ahead_guide with a `meter`): two copies of
+# the game's stamina gauge (btl06_13_stamina_gauge, the match HUD's bar) on VRFW's frame-only layout
+# (MenuEngine/Menus/hud_frame_layout.toml: only the frame quad _hp_base01 can be seen, whatever the gauge's animations
+# do), the frame and the fill, hung on the go-ahead guide's gauge locator _atc_gauge01, so the engine carries them with
+# the plate wherever a mod moves or scales the guide. The go-ahead guide patch (Patches/go_ahead_guide/300_go_ahead_guide.lua)
+# gives the fill's frame quad the gauge's fill sprite and places both from options.toml [config.go_ahead_guide].
+# Drawn over the guide (draw priority 300).
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_go_ahead_bar"
+from = "btl06_13_stamina_gauge"
+priority = 301
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]
+
+[[VRFW.MenuObject]]
+name = "vrfw_go_ahead_bar_fill"
+from = "btl06_13_stamina_gauge"
+priority = 302
+set = [{ parameter = "SkeletonAnime", values = { 1 = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm" } }]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_go_ahead_bar", object = "vrfw_go_ahead_bar", count = 1, after = "soccer08_17_go_ahead_guide", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_go_ahead_bar_fill", object = "vrfw_go_ahead_bar_fill", count = 1, after = "vrfw_go_ahead_bar", groups = [{ group = "soccer_command_action_menu", after = "soccer08_17_cancel_guide" }, { group = "soccer_battle_command_action_menu", after = "soccer08_17_cancel_guide" }] }
+
+# Both hang on the guide's locator _atc_gauge01 (the joint retail hangs the guide's recast gauge on: a point, scale 1).
+# Never on the plate quad _btn_action_base01: a quad's joint carries the quad's size as its scale (232 x 52), and a piece
+# hung there is drawn that many times larger, off the screen (owner run 2026-12-05: no bar). The patch turns the trace
+# on at their setup.
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+layer = "soccer08_17_go_ahead_guide"
+attach = [
+    { layer = "vrfw_go_ahead_bar", joint = "_atc_gauge01" },
+    { layer = "vrfw_go_ahead_bar_fill", joint = "_atc_gauge01" },
+]

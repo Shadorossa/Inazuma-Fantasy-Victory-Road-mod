@@ -1,0 +1,81 @@
+type = "VRFW.Game.Text"
+# VRFW.level_picker (Features/MenuEngine/Patches/all/093_level_picker.lua): the picked level between the picker arrows and the cost
+# lines of a level-up that spends items (docs/framework/level-picker.md).
+schema = 2
+table = "menu_text"
+
+# {level}: the level the picked target reaches; the arrows are glyphs every game font draws.
+[[add]]
+id = "VRFW.Text.LevelPickerTarget"
+text.en = "＜ {1} ＞"
+text.same_in_all = true
+
+# One item spent: {1} the items the picked levels take, {2} what stays in the bag.
+[[add]]
+id = "VRFW.Text.LevelPickerCost"
+text.en = "Cost {1} → {2} left"
+text.es = "Coste {1} → te quedan {2}"
+text.fr = "Coût {1} → il t'en reste {2}"
+text.de = "Kosten {1} → dir bleiben {2}"
+text.it = "Costo {1} → te ne restano {2}"
+text.pt = "Custo {1} → fica com {2}"
+text.ja = "消費 {1} → 残り {2}"
+text.zh_hans = "消耗 {1} → 剩余 {2}"
+text.zh_hant = "消耗 {1} → 剩餘 {2}"
+
+# Several items spent, one line each: {1} its name, {2} the cost and {3} what stays, as above.
+[[add]]
+id = "VRFW.Text.LevelPickerCostItem"
+text.en = "{1}: {2} → {3} left"
+text.es = "{1}: {2} → te quedan {3}"
+text.fr = "{1} : {2} → il t'en reste {3}"
+text.de = "{1}: {2} → dir bleiben {3}"
+text.it = "{1}: {2} → te ne restano {3}"
+text.pt = "{1}: {2} → fica com {3}"
+text.ja = "{1}：{2} → 残り {3}"
+text.zh_hans = "{1}：{2} → 剩余 {3}"
+text.zh_hant = "{1}：{2} → 剩餘 {3}"
+
+# The compact cost form, one item spent: {1} the items the picked levels take, {2} what stays in the bag.
+[[add]]
+id = "VRFW.Text.LevelPickerCostCompact"
+text.en = "×{1} ({2})"
+text.same_in_all = true
+
+# The compact form, several items spent, one line each: {1} its name, {2} the cost, {3} what stays.
+[[add]]
+id = "VRFW.Text.LevelPickerCostItemCompact"
+text.en = "{1} ×{2} ({3})"
+text.same_in_all = true
+
+# The icons cost form: what stands between two items' costs on their one row (the window's text when the overlay cannot
+# draw; the overlay spaces the items by [config.pick_overlay] cost_gap instead).
+[[add]]
+id = "VRFW.Text.LevelPickerCostJoin"
+text.en = "　　"
+text.same_in_all = true
+
+# A card line written as text when the overlay cannot draw the technique card: {name} the technique, {power} its power.
+[[add]]
+id = "VRFW.Text.LevelPickerCard"
+text.en = "{1}　{2}"
+text.same_in_all = true
+
+# The line the window keeps in place of a line the overlay draws itself (the card line, the cost row), so the lines
+# under it stay where they are.
+[[add]]
+id = "VRFW.Text.LevelPickerBlankLine"
+text.en = "　"
+text.same_in_all = true
+
+# Level keys «shoulder»: the L1 key and the lower arrow left of the levels, the upper arrow and the R1 key right of them
+# (the game draws <CMD_FUNCL1> / <CMD_FUNCR1> as the key glyphs of the player's pad).
+[[add]]
+id = "VRFW.Text.LevelPickerKeysBefore"
+text.en = "<CMD_FUNCL1> ＜"
+text.same_in_all = true
+
+[[add]]
+id = "VRFW.Text.LevelPickerKeysAfter"
+text.en = "＞ <CMD_FUNCR1>"
+text.same_in_all = true

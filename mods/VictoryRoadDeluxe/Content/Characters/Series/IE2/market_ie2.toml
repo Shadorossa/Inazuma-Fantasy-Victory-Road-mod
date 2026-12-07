@@ -1,0 +1,354 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+[[add]]
+id = "ebirina"  # Ebirina
+template = "in_chikita"
+name = { all = "Ebirina", ja = "エビリーナ" }
+description = { all = """
+She's easily swayed by AEON products,
+so she buys them without knowing if they're actually useful.""", es = """
+Es susceptible a los productos de AEON,
+así que los compra sin saber si realmente son útiles.""", fr = """
+Elle est influençable face aux produits AEON,
+donc elle les achète sans savoir s'ils sont vraiment utiles.""", de = """
+Sie ist anfällig für AEON-Produkte
+und kauft sie, ohne zu wissen, ob sie wirklich nützlich sind.""", it = """
+È facilmente influenzabile dai prodotti AEON,
+quindi li compra senza sapere se siano davvero utili.""", pt = """
+Ela é suscetível aos produtos da AEON,
+então os compra sem saber se são realmente úteis.""", ja = """
+イオンの商品にすぐ心を奪われ、
+役に立つかもわからずに買ってしまう。""", zh_hans = """
+很容易被永旺的商品吸引，
+不管有没有用都会买下来。""", zh_hant = """
+很容易被永旺的商品吸引，
+不管有沒有用都會買下來。""" }
+short = { all = "Ebirina", ja = "エビリーナ" }
+upper = { all = "EBIRINA", ja = "エビリーナ" }
+row = "c02025310"
+
+[add.base_row]
+name_text = 0x210EE5A1
+short_name_text = 0x210EE5A1
+upper_name_text = 0x210EE5A1
+model = 0x7E36A087
+gender = 2
+description_text = 0x4862E9AD
+
+[[add.cards]]
+id = "market_ie2_ebirina_card"
+from = "c05028040"
+growth_pattern = 1
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00070 = 1  # Cyclone
+who00250 = 13  # Deceptor Dribble
+who00330 = 20  # Prima Donna
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02025310"
+hair = "#916659"
+face = "#ECB990"
+iris = "#747239"
+skin = "#ECB990"
+
+[[add]]
+id = "shuu_maimai"  # Shuu Maimai
+template = "in_chikita"
+name = "Shuu Maimai"
+short = "Mai Mai"
+description = { all = """
+She gives off the image of a responsible
+older sister, but secretly, she's a bit sentimental.""", es = """
+Da la imagen de una hermana mayor
+responsable, pero, en secreto, es un poco sentimental.""", fr = """
+Elle donne l'image d'une grande sœur
+responsable, mais, secrètement, elle est un peu sentimentale.""", de = """
+Sie wirkt wie eine verantwortungsbewusste
+ältere Schwester, ist aber insgeheim etwas sentimental.""", it = """
+Dà l'immagine di una sorella maggiore
+responsabile, ma, segretamente, è un po' sentimentale.""", pt = """
+Ela passa a imagem de uma irmã mais velha
+responsável, mas, secretamente, é um pouco sentimental.""", ja = """
+しっかり者のお姉さんに見えるけど、
+実はちょっぴり感傷的。""", zh_hans = """
+看起来像可靠的大姐姐，
+其实有点多愁善感。""", zh_hant = """
+看起來像可靠的大姊姊，
+其實有點多愁善感。""" }
+row = "c02026260"
+
+[add.base_row]
+name_text = 0x0C41E6FC
+short_name_text = 0x32BC6885
+upper_name_text = 0x32BC6885
+model = 0x2200F399
+gender = 2
+description_text = 0x54F1496A
+
+[[add.cards]]
+id = "market_ie2_shuu_maimai_card"
+from = "c05028040"
+growth_pattern = 1
+cells = { c6 = 9, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00050 = 1  # Quick Draw
+whs00180 = 13  # Patriot Shot
+whd00210 = 20  # Blade Attack
+who00260 = 30  # Invisible Fake
+whd00530 = 38  # Perfect Tower
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02026260"
+hair = "#B05D15"
+face = "#FFE1B1"
+iris = "#60BEBE"
+skin = "#FFDEAD"
+
+[[add]]
+id = "hide_king"  # Hide King
+template = "in_chikita"
+name = { all = "Hide King", ja = "ヒデ" }
+short = { all = "Hide", ja = "ヒデ" }
+description = { all = """
+He wants to dance tango, but he's too shy
+to look for a partner.""", es = """
+Quiere bailar tango, pero le da vergüenza
+buscar una pareja.""", fr = """
+Il veut danser le tango, mais il a honte
+de chercher une partenaire.""", de = """
+Er möchte Tango tanzen, schämt sich aber,
+sich eine Partnerin zu suchen.""", it = """
+Vuole ballare il tango, ma si vergogna
+di cercare una partner.""", pt = """
+Ele quer dançar tango, mas tem vergonha
+de procurar uma parceira.""", ja = """
+タンゴを踊りたいけれど、
+恥ずかしくてパートナーを探せない。""", zh_hans = """
+想跳探戈，却害羞得
+不敢去找舞伴。""", zh_hant = """
+想跳探戈，卻害羞得
+不敢去找舞伴。""" }
+upper = { all = "HIDE", ja = "ヒデ" }
+row = "c02028550"
+
+[add.base_row]
+name_text = 0x02FB0A4A
+short_name_text = 0x1F6A891D
+upper_name_text = 0x1F6A891D
+model = 0xECBDC1EC
+description_text = 0x56E9B22A
+
+[[add.cards]]
+id = "market_ie2_hide_king_card"
+from = "c01000010_5"
+position = "df"
+sub_position = "mf"
+play_style = 1
+cells = { c6 = 9, flag_36 = 0, performance_genre = "sina_yuis_performance_genre" }
+
+[add.cards.moves]
+whd00160 = 1  # Doppelganger
+who00230 = 13  # Moonsault
+whd00210 = 20  # Blade Attack
+whd00130 = 30  # Spinning Cut
+whd00410 = 38  # Flame Dance
+whd00500 = 43  # Whirlwind Force
+
+[[add.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[add.embed.add]]
+character = "c02028550"
+hair = "#345666"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"
+
+[[edit]]
+id = "astram_b_schiller"  # Astram B. Schiller
+base_row = { flag_31 = 0 }
+
+[[edit.cards]]
+id = "market_ie2_astram_b_schiller_card"
+from = "c07020010@hero7"
+position = "gk"
+growth_pattern = 1
+rank = 3
+ability_board = 0
+special_rarity = 0
+cells = { c6 = 9, flag_37 = 1 }
+
+[edit.cards.moves]
+whk00410 = 13  # Wormhole
+whk00430 = 20  # Procyon Net
+whk00420 = 30  # Temporal Wall
+whk00240 = 38  # Mugen the Hand
+whd00180 = 43  # Harvest
+
+[[edit]]
+id = "c11902340"  # Xavier Foster
+base_row = { model = 0xC7A9639C, voice_bank = "c02021510", flag_31 = 0 }
+model_row = { force_kit = 1 }
+
+[[edit.cards]]
+id = "market_ie2_c11902340_card"
+from = "c02021510"
+
+[edit.cards.moves]
+whs01100 = 1  # The Dawn
+whs00510 = 13  # Meteor Blade
+whs00810 = 20  # Supernova
+whd00290 = 30  # Photon Crash
+who00430 = 38  # Southern Cross
+whs01110 = 43  # Big Bang
+
+[[edit]]
+id = "c02023390"  # Shawn Froste
+base_row = { voice_bank = "c02023370" }
+
+[[edit.cards]]
+id = "market_ie2_c02023390_card"
+from = "c02023370"
+growth_pattern = 1
+
+[edit.cards.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 13  # Eternal Blizzard
+who00290 = 20  # Aurora Dribble
+whs00200 = 30  # Freeze Shot
+whs00930 = 38  # Northern Impact
+whd00390 = 43  # Double Cyclone
+
+[[edit]]
+id = "c02024320"  # Nathan Swift
+base_row = { voice_bank = "c01000020" }
+
+[[edit.cards]]
+id = "market_ie2_c02024320_card"
+from = "c02024300"
+growth_pattern = 1
+
+[edit.cards.moves]
+whs00370 = 1  # Fire Rooster
+whs00860 = 13  # Dark Phoenix
+who00020 = 20  # Flurry Dash
+whd00250 = 30  # Clone Defence
+who00010 = 38  # Clone Faker
+whs00870 = 43  # Triple Boost
+
+[[edit]]
+id = "VictoryRoadDeluxe.ebirina"
+
+[[edit.cards]]
+id = "market_ie2_ebirina_card"
+growth = "normal"
+stats = { kick = 151, control = 288, technique = 308, pressure = 159, physical = 174, intelligence = 231, agility = 166, freedom = 140 }
+
+# own passive Impulse Buy (owner 2026-12-03): first third of each half: his dribble power +6 %
+[edit.passive]
+id = "impulse_buy"
+name.en = "Impulse Buy"
+name.es = "Compra impulsiva"
+name.fr = "Achat compulsif"
+name.de = "Spontankauf"
+name.it = "Acquisto d'impulso"
+name.pt = "Compra por impulso"
+name.ja = "衝動買い"
+name.zh_hans = "冲动消费"
+name.zh_hant = "衝動消費"
+icon = "VictoryRoadDeluxe.passive_dribble_self_clock"
+when = "first_third"
+dribble_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.ebirina"
+tags = ["trickster"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.shuu_maimai"
+
+[[edit.cards]]
+id = "market_ie2_shuu_maimai_card"
+growth = "normal"
+stats = { kick = 274, control = 231, technique = 235, pressure = 212, physical = 163, intelligence = 236, agility = 174, freedom = 140 }
+
+# own passive Big Sister's Care (owner 2026-12-03): first third of each half: team tension gain +3 %
+[edit.passive]
+id = "big_sisters_care"
+name.en = "Big Sister's Care"
+name.es = "Cariño de hermana mayor"
+name.fr = "Soin de grande sœur"
+name.de = "Fürsorge der großen Schwester"
+name.it = "Cura da sorella maggiore"
+name.pt = "Cuidado de irmã mais velha"
+name.ja = "お姉さんの気配り"
+name.zh_hans = "大姐姐的关怀"
+name.zh_hant = "大姐姐的關懷"
+icon = "VictoryRoadDeluxe.passive_tension_gain_team"
+when = "first_third"
+tension_gain = "+3%"
+target = "team"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.shuu_maimai"
+tags = ["captain"]
+
+[[edit]]
+id = "VictoryRoadDeluxe.hide_king"
+
+[[edit.cards]]
+id = "market_ie2_hide_king_card"
+growth = "normal"
+stats = { kick = 154, control = 186, technique = 178, pressure = 266, physical = 244, intelligence = 281, agility = 216, freedom = 140 }
+
+# own passive Shy Tango (owner 2026-12-03): 2nd half: his move speed +6 %
+[edit.passive]
+id = "shy_tango"
+name.en = "Shy Tango"
+name.es = "Tango tímido"
+name.fr = "Tango timide"
+name.de = "Schüchterner Tango"
+name.it = "Tango timido"
+name.pt = "Tango tímido"
+name.ja = "照れ屋のタンゴ"
+name.zh_hans = "害羞探戈"
+name.zh_hant = "害羞探戈"
+icon = "VictoryRoadDeluxe.passive_speed_self_clock"
+when = "second_half"
+move_speed = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "VictoryRoadDeluxe.hide_king"
+tags = ["dancer"]

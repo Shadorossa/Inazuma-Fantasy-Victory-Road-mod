@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Plasma Ball: in-flight shot aura (the cut-in's purple shell, white core glow, pink wind swirl, plasma arcs and red sparks round the ball,
+# weaving as the cut-in's ball does, the game's ball rolling inside it: the match ball is hidden); its object ev6197pb00 is built from the recipe ShotFxes/plasma_ball.toml and served by the game files beside it.
+schema = 1
+
+[[add]]
+id = "plasma_ball"
+base = "ega0085b"
+object = "ev6197pb00"
+
+[[VRFW.EffectShotAura]]
+id = "plasma_ball"
+when = { techniques = ["whs01970"] }
+aura = "plasma_ball"
+hide_ball = true

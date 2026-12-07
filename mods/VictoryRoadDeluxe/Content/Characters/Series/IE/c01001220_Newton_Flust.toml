@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "newton_flust"  # Newton Flust
+
+[edit.moves]
+whd00090 = 1  # Shadow Stitch
+who00140 = 22  # Bewildered
+whd00250 = 32  # Clone Defence
+whs01170 = 57  # Gunshot
+
+[[edit.cards]]
+id = "c01001220"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 231, control = 185, technique = 185, pressure = 225, physical = 252, intelligence = 262, agility = 204, freedom = 44 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001220"
+tags = ["trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001220_fujibayashi_s_clones"
+blocks = ["ie1_move_who00010", "ie1_techniquepower_team_8", "ie1_card_c01001220"]
+icon = "VictoryRoadDeluxe.passive_forest_team"
+element = "forest"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001220"
+passive = "c01001220_fujibayashi_s_clones"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie1_move_who00010"
+moves = ["who00010"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001220"
+passive = "signature_c01001220"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001220"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fujibayashi's Clones[C]\\nPower of [CR]Clone Faker[C] [CPASSIVE01]+8%[C] for the whole team"
+description.es = "[CPASSIVE01]Clones de Fujibayashi[C]\\nPoder de [CR]Regate múltiple[C] [CPASSIVE01]+8 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Clones de Fujibayashi[C]\\nPuissance de [CR]Détriplement[C] [CPASSIVE01]+8 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Fujibayashis Klone[C]\\nStärke von [CR]Multidribbling[C] [CPASSIVE01]+8 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Cloni di Fujibayashi[C]\\nPotenza di [CR]Illusione Ottica[C] [CPASSIVE01]+8%[C]\\nper tutta la squadra"
+description.pt = "[CPASSIVE01]Clones de Fujibayashi[C]\\nPoder de [CR]Multi-Finta[C] [CPASSIVE01]+8%[C] para todo o time"
+description.ja = "[CPASSIVE01]藤林の分身[C]\\nチーム全員の[CR]分身フェイント[C]の威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]藤林的分身[C]\\n全队[CR]分身过人[C]的威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]藤林的分身[C]\\n全隊[CR]分身欺敵之術[C]的威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001220"
+hair = "#947D47"
+face = "#EDAD6B"
+iris = "#8E2C1A"
+skin = "#EDAD6B"

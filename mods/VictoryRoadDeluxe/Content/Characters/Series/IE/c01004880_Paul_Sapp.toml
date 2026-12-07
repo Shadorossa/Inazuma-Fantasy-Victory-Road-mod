@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "paul_sapp"  # Paul Sapp
+
+[edit.moves]
+who00050 = 8  # Dash Accelerator
+who00300 = 12  # Double Touch
+whd00240 = 25  # Land of Ice
+whd00330 = 40  # Fake Bomber
+
+[[edit.cards]]
+id = "c01004880"  # MF/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 248, control = 215, technique = 189, pressure = 220, physical = 203, intelligence = 208, agility = 198, freedom = 46 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01004880"
+tags = ["striker", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01004880_patient_aim"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_stack_max3_60s", "ie1_techniquepower_self_chain_shoot_3", "ie1_card_c01004880"]
+icon = "VictoryRoadDeluxe.passive_chain_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01004880"
+passive = "c01004880_patient_aim"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01004880"
+passive = "signature_c01004880"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01004880"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Patient Aim[C]\\nWhen a teammate wins a duel:\\n[CPASSIVE01]chain shot[C] power [CPASSIVE01]+3%[C] for 60 s (stacks up to 3 times)"
+description.es = "[CPASSIVE01]Puntería paciente[C]\\nCuando un compañero gana un duelo:\\npoder de [CPASSIVE01]tiro encadenado[C] [CPASSIVE01]+3 %[C] durante 60 s (acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Visée patiente[C]\\nQuand un coéquipier gagne un duel :\\npuissance de [CPASSIVE01]tir enchaîné[C] [CPASSIVE01]+3 %[C] pendant 60 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Geduldige Zielgenauigkeit[C]\\nWenn ein Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Kettenschuss[C]-Stärke [CPASSIVE01]+3 %[C] für 60 s (bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Mira paziente[C]\\nQuando un compagno vince un duello:\\npotenza di [CPASSIVE01]tiro concatenato[C] [CPASSIVE01]+3%[C] per 60 s (cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Mira paciente[C]\\nQuando um colega ganha um duelo:\\npoder de [CPASSIVE01]chute encadeado[C] [CPASSIVE01]+3%[C] durante 60 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]忍耐の狙い[C]\\n味方のデュエル勝利時：[CPASSIVE01]シュートチェイン[C]威力[CPASSIVE01]+3％[C]\\n（60秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]耐心瞄准[C]\\n队友赢得对决时：[CPASSIVE01]连锁射门[C]威力[CPASSIVE01]+3%[C]\\n（持续60秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]耐心瞄準[C]\\n隊友贏得對決時：[CPASSIVE01]連鎖射門[C]威力[CPASSIVE01]+3%[C]\\n（持續60秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01004880"
+hair = "#EADDBA"
+face = "#F2CD96"
+iris = "#000000"
+skin = "#F2CD96"

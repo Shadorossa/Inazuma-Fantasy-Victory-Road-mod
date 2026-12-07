@@ -1,0 +1,36 @@
+type = "VRFW.ShotFx"
+# Comet Shot: the in-flight aura made from the cut-in's shot cut (c0400, frames 301-331 looped, x1): the swirling orb
+# on the ball (_300_Aura1/_300_Aura2), its rings (_400_Ring9/13) and the cyan blades off it (fakePar 05-08). The long
+# white beam behind it (_900_Line2) and the far glows stay out (they hide the way). Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "comet_shot"
+title = "Comet Shot"
+techniques = ["whs00140"]
+event = "ev60_00140"
+source = "ev60001400"
+object = "ev6014cs00"
+cut = "c0400"
+parts = ["_300_Aura2", "_920_fakePar_05", "_820_fakePar_06", "_920_fakePar_06", "_820_fakePar_07", "_920_fakePar_07", "_820_fakePar_08", "_400_Ring9", "_300_Aura1", "_400_Ring13"]
+kick_frame = 301
+hold_frame = 331
+ball_slot = "s00"
+flight = [301, 331]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_300_Aura2", first = 301, last = 331 },
+  { part = "_920_fakePar_05", first = 301, last = 331 },
+  { part = "_820_fakePar_06", first = 301, last = 331 },
+  { part = "_920_fakePar_06", first = 301, last = 331 },
+  { part = "_820_fakePar_07", first = 301, last = 331 },
+  { part = "_920_fakePar_07", first = 301, last = 331 },
+  { part = "_820_fakePar_08", first = 301, last = 331 },
+  { part = "_400_Ring9", first = 301, last = 331 },
+  { part = "_300_Aura1", first = 301, last = 331 },
+  { part = "_400_Ring13", first = 301, last = 331 },
+]

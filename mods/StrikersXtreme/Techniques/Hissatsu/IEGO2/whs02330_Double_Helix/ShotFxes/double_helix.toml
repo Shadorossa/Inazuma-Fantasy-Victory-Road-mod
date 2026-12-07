@@ -1,0 +1,45 @@
+type = "VRFW.ShotFx"
+# Double Helix: the in-flight aura made from the cut-in's shot cut (c0400, frames 406-436 looped, x1): the green and
+# white helix springs round the ball (seen from behind they are the rings round it at the cut's end) and their light;
+# every spring within 0.35 m of the ball, nothing else. Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by
+# the scratch replay pipeline from this recipe (no step outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "double_helix"
+title = "Double Helix"
+techniques = ["whs02330"]
+event = "ev60_02330"
+source = "ev60023300"
+object = "ev6233dh00"
+cut = "c0400"
+parts = ["_149__71_spring_2", "_151__71_spring_1", "_147__70_spring_1", "_148__70_spring_3", "_150__70_spring_2", "_132__61_spring_1", "_133__62_spring_1", "_157__75_a_spring_1", "_161__78_a_spring_1", "_158__75_b_spring_1", "_162__78_b_spring_1", "_168__91_spring_1", "_168__91_spring_2_last", "_167__90_spring_1", "_167__90_spring_2g_last", "_136__65_spring_1", "_135__64_spring_1", "_136__65_spring_last", "_135__64_spring_last", "_163__80_aura_light_1"]
+kick_frame = 406
+hold_frame = 436
+ball_slot = "s01"
+flight = [406, 436]
+from_start = true
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_149__71_spring_2", first = 406, last = 436 },
+  { part = "_151__71_spring_1", first = 406, last = 436 },
+  { part = "_147__70_spring_1", first = 406, last = 436 },
+  { part = "_148__70_spring_3", first = 406, last = 436 },
+  { part = "_150__70_spring_2", first = 406, last = 436 },
+  { part = "_132__61_spring_1", first = 406, last = 436 },
+  { part = "_133__62_spring_1", first = 406, last = 436 },
+  { part = "_157__75_a_spring_1", first = 406, last = 436 },
+  { part = "_161__78_a_spring_1", first = 406, last = 436 },
+  { part = "_158__75_b_spring_1", first = 406, last = 436 },
+  { part = "_162__78_b_spring_1", first = 406, last = 436 },
+  { part = "_168__91_spring_1", first = 406, last = 436 },
+  { part = "_168__91_spring_2_last", first = 406, last = 436 },
+  { part = "_167__90_spring_1", first = 406, last = 436 },
+  { part = "_167__90_spring_2g_last", first = 406, last = 436 },
+  { part = "_136__65_spring_1", first = 406, last = 436 },
+  { part = "_135__64_spring_1", first = 406, last = 436 },
+  { part = "_136__65_spring_last", first = 406, last = 436 },
+  { part = "_135__64_spring_last", first = 406, last = 436 },
+  { part = "_163__80_aura_light_1", first = 406, last = 436 },
+]

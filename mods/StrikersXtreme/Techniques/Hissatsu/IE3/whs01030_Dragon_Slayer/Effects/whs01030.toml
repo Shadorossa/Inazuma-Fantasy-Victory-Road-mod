@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Dragon Slayer (forest): the blue orb on the ball and the dragon's breath behind it; the orb is centred on the cut-in
+# ball, so the aura is raised by the ball's radius onto the match ball.
+schema = 1
+
+[[add]]
+id = "dragon_slayer"
+base = "ega0075d"
+object = "ev6103ds00"
+
+[[VRFW.EffectShotAura]]
+id = "dragon_slayer"
+when = { techniques = ["whs01030"] }
+aura = "dragon_slayer"
+ball_offset = [0.0, -0.14, 0.0]

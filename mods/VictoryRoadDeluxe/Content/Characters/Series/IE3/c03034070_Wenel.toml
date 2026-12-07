@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "wenel"  # Wenel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00550 = 50  # Snow Angel
+who00520 = 61  # The Ikaros
+who00200 = 75  # Heaven's Time
+
+[[edit.cards]]
+id = "c03034070"  # MF/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 192, control = 250, technique = 284, pressure = 211, physical = 204, intelligence = 246, agility = 166, freedom = 143 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034070"
+tags = ["divine", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03034070_fall_of_icarus"
+blocks = ["ie3_move_who00520", "ie3_techniquepower_team_10", "ie3_card_c03034070"]
+icon = "VictoryRoadDeluxe.passive_fire_team"
+element = "fire"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034070"
+passive = "c03034070_fall_of_icarus"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_who00520"
+moves = ["who00520"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034070"
+passive = "signature_c03034070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fall of Icarus[C]\\nPower of [CR]The Ikaros[C] [CPASSIVE01]+10%[C] for the whole team"
+description.es = "[CPASSIVE01]Caída de Ícaro[C]\\nPoder de [CR]Vuelo de Ícaro[C] [CPASSIVE01]+10 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Chute d'Icare[C]\\nPuissance de [CR]Icare[C] [CPASSIVE01]+10 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Sturz des Ikarus[C]\\nStärke von [CR]Ikarus[C] [CPASSIVE01]+10 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Caduta di Icaro[C]\\nPotenza di [CR]Volo di Icaro[C] [CPASSIVE01]+10%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Queda de Ícaro[C]\\nPoder de [CR]Asas de Ícaro[C] [CPASSIVE01]+10%[C] para todo o time"
+description.ja = "[CPASSIVE01]イカロスの墜落[C]\\nチーム全員の[CR]ジ・イカロス[C]の威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]伊卡洛斯之坠[C]\\n全队[CR]伊卡洛斯之翼[C]的威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]伊卡洛斯之墜[C]\\n全隊[CR]伊卡羅斯之翼[C]的威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034070"
+hair = "#ECDA92"
+face = "#FFD6BA"
+iris = "#7B3A72"
+skin = "#FFD6BA"

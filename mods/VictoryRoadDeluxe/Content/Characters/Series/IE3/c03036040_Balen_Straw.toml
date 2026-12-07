@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "balen_straw"  # Balen Straw
+
+[edit.moves]
+whk00020 = 13  # Power Shield
+whk00110 = 19  # Toughness Block
+whk00510 = 30  # Hammer of Fury
+whk00640 = 45  # Capoeira Grab
+
+[[edit.cards]]
+id = "c03036040"  # GK/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 193, control = 215, technique = 201, pressure = 219, physical = 177, intelligence = 215, agility = 243, freedom = 110 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036040"
+tags = ["wall", "acrobat"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036040_mountain_rampart"
+blocks = ["ie3_present_beast_team", "ie3_techniquepower_self_catch_8", "ie3_card_c03036040"]
+icon = "VictoryRoadDeluxe.passive_catch_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036040"
+passive = "c03036040_mountain_rampart"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036040"
+passive = "signature_c03036040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Mountain Rampart[C]\\nWith a «Beast» teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Muralla de la montaña[C]\\nCon un compañero «Bestia» en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Muraille de la montagne[C]\\nAvec un coéquipier «Bête» sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Bergmauer[C]\\nMit einem «Bestie»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Muraglia della montagna[C]\\nCon un compagno «Bestia» in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Muralha da montanha[C]\\nCom um colega «Fera» em campo: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]山の城壁[C]\\n「野獣」の味方がピッチにいる間：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]山岳城墙[C]\\n场上有「野兽」的队友时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]山嶽城牆[C]\\n場上有「野獸」的隊友時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036040"
+hair = "#70A19D"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#F1B67B"

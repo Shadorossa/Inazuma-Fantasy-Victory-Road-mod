@@ -1,0 +1,29 @@
+type = "VRFW.ShotFx"
+# Bahamut Crash: the green orb on the ball (its glows, waves and white core, two-sided) and the dragon's breath beam
+# fixed behind it on the ball's line, straightened and coming out of the kick point; the breath fan narrowed across to
+# 0.18 of its width, its length kept (joint_scale per axis on BeamSet2), its front 3 m tapered into the orb and turned
+# green there (taper); the loop's texture flows in whole periods (whole_flows). Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "bahamut_crash"
+title = "Bahamut Crash"
+techniques = ["whs10120"]
+event = "ev60_10120"
+source = "ev60101200"
+object = "ev6112bc00"
+cut = "c0200"
+parts = ["_100_fakePar_03", "_800_shoot_blue_sq", "_810_shoot_wave", "_830_shoot_wave", "_850_shoot_blue_sq1", "_850_shoot_blue_sq2", "_870_shoot_blue_sq4", "_890_shoot_blue_sq2", "_900_shoot_blue_sq3", "_940_shoot_white", "_600_Base1", "_620_Base2", "_650_Base6", "_700_Base3", "_700_Spark2"]
+kick_frame = 309
+hold_frame = 345
+flight = [313, 345]
+from_start = true
+hold_single_tracks = true
+tail_fade = 0.3
+beam = { joint = "BeamSet2", meshes = ["_600_Base1", "_620_Base2", "_650_Base6", "_700_Base3", "_700_Spark2"], body_joint = "_050_ryuusen1", head_y = 21.7, axis = "+Y", tail_y = -0.29, tail_fade = 0.3, around = 2, straighten = true, pin_head = true, on_ball_line = true, wrap_only = true, hold_single_keys = true, clip = true }
+joint_scale = [{ joint = "BeamSet2", factor = [0.18, 1.0, 0.18] }]
+two_sided = ["_100_fakePar_03", "_800_shoot_blue_sq", "_810_shoot_wave", "_830_shoot_wave", "_850_shoot_blue_sq1", "_850_shoot_blue_sq2", "_870_shoot_blue_sq4", "_890_shoot_blue_sq2", "_900_shoot_blue_sq3", "_940_shoot_white"]
+whole_flows = true
+taper = { length = 3.0, min = 0.3, rgb = [90, 255, 200], tint = 0.6, alpha = 0.35 }

@@ -33,46 +33,46 @@ local loader_commands = {
 local TXT = {
   HEADER = "Save Slots",
   GUIDE = "Choose the slot you want to play with.",
-  TAB_SLOT = "Slot %d",
-  TAB_LOCKED = "Slot %d · Original",
+  TAB_SLOT = "Slot {1}",
+  TAB_LOCKED = "Slot {1} · Original",
   NEW_GAME = "New game",
   EMPTY_HINT = "Empty slot",
   HINT_EMPTY = "Accept: new game · X: duplicate here",
   HINT_LOCKED = "Read only · X: duplicate to play",
   NO_TEAM = "No team",
-  LEVEL_LINE = "Lv. %d",
+  LEVEL_LINE = "Lv. {1}",
   T_STORY = "Story",
   T_CHRON = "Chronicle",
-  MATCHES = "%d matches",
+  MATCHES = "{1} matches",
   T_VIC = "Victories",
   T_TIME = "Total time",
   T_SAVED = "Saved",
-  ASK_LOAD = "Load Slot %d?\nAnything not saved in the current slot will be lost.",
-  ASK_NEW = "Slot %d is empty.\nStart a new game in this slot?",
+  ASK_LOAD = "Load Slot {1}?\nAnything not saved in the current slot will be lost.",
+  ASK_NEW = "Slot {1} is empty.\nStart a new game in this slot?",
   LOCKED_MSG = "Slot 1 (the original save) is locked. Duplicate it into another slot to play with mods.",
   ASK_DUP1 = "Slot 1 (the original save) is locked: it can only be duplicated.\nDuplicate it into another slot?",
-  NO_EMPTY_FOR = "There is no empty slot to copy Slot %d into.",
+  NO_EMPTY_FOR = "There is no empty slot to copy Slot {1} into.",
   NO_EMPTY = "There is no empty slot.\nDelete the game of another slot first (Delete).",
-  COPIED = "Game duplicated into Slot %d.\nPlay Slot %d now?",
-  COPY_FAIL = "The game could not be duplicated (code %d).",
+  COPIED = "Game duplicated into Slot {1}.\nPlay Slot {2} now?",
+  COPY_FAIL = "The game could not be duplicated (code {1}).",
   ASK_DELETE = "Do you really want to delete this saved game? This cannot be undone.",
-  DELETED = "The game of Slot %d was deleted.\n(A backup copy was kept.)",
-  DELETE_FAIL = "The game could not be deleted (code %d).",
+  DELETED = "The game of Slot {1} was deleted.\n(A backup copy was kept.)",
+  DELETE_FAIL = "The game could not be deleted (code {1}).",
   NEED_LOADER = "This feature needs a newer VRFW.",
-  KB_GUIDE = "Slot name (max. %d characters)",
+  KB_GUIDE = "Slot name (max. {1} characters)",
   KB_FAILED = "The keyboard could not be opened.\nChoose a name from the list.",
-  USE_NAME = "Use «%s» as the slot's name?",
+  USE_NAME = "Use «{1}» as the slot's name?",
   O_CANCEL = "Cancel",
   BACKUP_RESTORE = "Restore a backup",
   BACKUP_IMPORT = "Import save",
-  BACKUP_NONE = "There is no backup of Slot %d yet.",
-  BACKUP_COPY = "%s · %dh %02dm",
-  BACKUP_ASK = "Put the backup of %s into Slot %d?\nWhat the slot holds now is backed up first.",
+  BACKUP_NONE = "There is no backup of Slot {1} yet.",
+  BACKUP_COPY = "{1} · {2}h {3}m",
+  BACKUP_ASK = "Put the backup of {1} into Slot {2}?\nWhat the slot holds now is backed up first.",
   BACKUP_QUEUED = "Done the next time the game starts.\nClose the game and open it again.",
   BACKUP_FAILED = "The backup could not be prepared.\nThe slot is unchanged.",
   BACKUP_IMPORT_BAD = "The chosen file is not a valid save.\nThe slot is unchanged.",
-  O_SLOT = "Slot %d%s",
-  O_ASK = "%s?",                         -- fallback (chained yes/no): one question per option
+  O_SLOT = "Slot {1}{2}",
+  O_ASK = "{1}?",                         -- fallback (chained yes/no): one question per option
   O_CLEAR_NAME = "(no name)",
   ORIGINAL = "Original save",
   PRESETS = {"Main", "Story", "Chronicle", "Tests", "Second", "New game"},   -- preset names (keyboard unavailable)
@@ -207,10 +207,7 @@ local C = {
   ANIME = @crc:CMND_PLAY_ANIME_TYPE@,         -- CMND_PLAY_ANIME_TYPE (layer, idx, type, event 0 in / 2 out, set)
   FOCUS_ENABLE = @crc:CMND_SET_ENABLE_CTRL_FOCUS@,  -- CMND_SET_ENABLE_CTRL_FOCUS (layer, bool)
   FOCUS_ACTIVE = @crc:CMND_IS_CTRL_FOCUS_ACTIVE@,   -- CMND_IS_CTRL_FOCUS_ACTIVE (layer)
-  FOCUS_IDX = 2603265800,     -- (layer) -> focused instance
-  FOCUS_SET = 3466097042,     -- (layer, idx) set the focused instance (retail OnChangeLayerGroup)
   FOCUS_MARK = @crc:CMND_LAYER_SET_FOCUS@,    -- (layer, idx, bool) (retail OnChangeFocus)
-  LIST_NUM = 3252599449,      -- (layer, count) (retail OnOpenLayer of the list)
   CURSOR_LOC = @crc:CMND_SET_CURSOR_LOCATOR@,
   GUIDE_SET = 2209673388,     -- button guide (menu, layer, texts, icons, a, b, c)
   GUIDE_CMD = 452337289,      -- button guide commands (menu, layer, cmds)
@@ -271,7 +268,8 @@ local K_FUNC2, I_FUNC2 = 3170216173 --[[CMD_FUNC2]], 2387151820 --[[<CMD_FUNC2>]
 local G_DUP = 1825141567
 -- The slot's backups: CMD_FUNC2 on a player card (polled in Step like the provider's reset).
 -- GUIDE = vrfw_slot_guide_backups; LIST_MAX = the copies of a slot offered at most in the restore list, newest first;
--- on = the loader answers the backup commands.
+-- on = the loader answers the backup commands (they are registered with the slot commands, all or none, so the
+-- answer of NAME_GET tells it: asking BACKUP_COUNT would read every backup set's manifest on the game thread).
 local BACKUPS = {GUIDE = 2318562920, LIST_MAX = 12, SECONDS_PER_HOUR = 3600, SECONDS_PER_MINUTE = 60, on = false}
 local MENU_CTRL, CHECK_INPUT = 1332654303, @crc:CMND_CHECK_INPUT_CMD@   -- (MENU_CTRL, cmd)
 local SE_OK, SE_DECIDE, SE_BACK = 3848881948, 4235359837, 202039849
@@ -421,9 +419,9 @@ end
 local function TabLabel(n)
   local suffix = NameSuffix(n, true)
   if n == LOCKED_SLOT and (suffix == "" or names.unnamed[n]) then
-    return string.format(TXT.TAB_LOCKED, n)
+    return VRFW.text_fold.fill_template(TXT.TAB_LOCKED, n)
   end
-  return string.format(TXT.TAB_SLOT, n) .. suffix
+  return VRFW.text_fold.fill_template(TXT.TAB_SLOT, n) .. suffix
 end
 
 local function ReadName(n)
@@ -651,7 +649,7 @@ local function FillWindow(idx)
   Mesh(idx, N.CH_IMG, true)
   local team = s.teamName ~= "" and s.teamName or TXT.NO_TEAM
   Text(idx, N.CAT[6], team)
-  local level_line = string.format(TXT.LEVEL_LINE, Int(s.avgLevel))
+  local level_line = VRFW.text_fold.fill_template(TXT.LEVEL_LINE, Int(s.avgLevel))
   if n == LOCKED_SLOT then
     level_line = level_line .. LINE_JOIN .. TXT.HINT_LOCKED
   end
@@ -663,7 +661,7 @@ local function FillWindow(idx)
   Text(idx, N.SUB[2], Num(2849482415, ch))                 -- Chapter <NUM>
   Mesh(idx, N.STORY_STAR, s.clearBits % 2 == 1)
   Text(idx, N.CAT[2], TXT.T_CHRON)
-  Text(idx, N.SUB[3], string.format(TXT.MATCHES, s.chBattles))
+  Text(idx, N.SUB[3], VRFW.text_fold.fill_template(TXT.MATCHES, s.chBattles))
   Text(idx, N.CAT[3], TXT.T_VIC)
   CountPrim(idx, Int(s.victories), true)
   Text(idx, N.CAT[4], TXT.T_TIME)
@@ -837,7 +835,7 @@ end
 --@lib vrfw_menu_kit.lua#Message
 
 local function CodeText(fmt, code)
-  local t = string.format(fmt, Int(code))
+  local t = VRFW.text_fold.fill_template(fmt, Int(code))
   if TXT.CODE[Int(code)] ~= nil then
     t = t .. "\n(" .. TXT.CODE[Int(code)] .. ")"
   end
@@ -950,7 +948,7 @@ end
 -- Chained yes/no fallback.
 local function ChooseByQuestions(options)
   for i = 1, #options - 1 do
-    if Ask(string.format(TXT.O_ASK, options[i])) then
+    if Ask(VRFW.text_fold.fill_template(TXT.O_ASK, options[i])) then
       return i
     end
   end
@@ -1005,7 +1003,7 @@ local function Choose(tag, options)
 end
 
 local function SlotLabel(m)
-  return string.format(TXT.O_SLOT, m, NameSuffix(m, false))
+  return VRFW.text_fold.fill_template(TXT.O_SLOT, m, NameSuffix(m, false))
 end
 
 local function DoCopy(src, dst)
@@ -1018,7 +1016,7 @@ local function DoCopy(src, dst)
   end
   funcLuaCommand(C.SE, SE_DECIDE)
   Refresh()
-  if Ask(string.format(TXT.COPIED, dst, dst)) then
+  if Ask(VRFW.text_fold.fill_template(TXT.COPIED, dst, dst)) then
     funcLuaCommand(C.SE, SE_DECIDE)
     Log("close after copy", dst)
     Close(dst)
@@ -1036,7 +1034,7 @@ local function AskName(initial)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, false)
   local opened = false
   for attempt = 1, 2 do
-    funcLuaCommand(C.KB_OPEN, 0, initial or "", KB_TITLE, 0, KB_MAX, 0, 0, 0, 0, 0, 0, true, true, 2, string.format(TXT.KB_GUIDE, KB_MAX), 0, false, false)
+    funcLuaCommand(C.KB_OPEN, 0, initial or "", KB_TITLE, 0, KB_MAX, 0, 0, 0, 0, 0, 0, true, true, 2, VRFW.text_fold.fill_template(TXT.KB_GUIDE, KB_MAX), 0, false, false)
     local act = funcLuaCommand(C.KB_ACTIVE) == true
     local exists = funcLuaMenuCommand(C.EXIST_MENU, KB_MENU) == true
     Log("keyboard open attempt", attempt, "active", act and "yes" or "no", "menu exists", exists and "yes" or "no")
@@ -1081,7 +1079,7 @@ local function AskName(initial)
   funcLuaMenuCommand(C.MENU_ACTIVE, MENU, true)
   Log("keyboard closed after frames", frames, "raw cancelled", tostring(rawc), "text [" .. tostring(text) .. "]", "live [" .. live .. "]")
   if (type(text) ~= "string" or text == "") and live ~= "" then
-    if Ask(string.format(TXT.USE_NAME, live)) then
+    if Ask(VRFW.text_fold.fill_template(TXT.USE_NAME, live)) then
       return live
     end
     return nil
@@ -1156,7 +1154,7 @@ local function ReservedReset(it)
   else
     local fail = ResText(rs.fail, it)
     if fail ~= nil then
-      Message((fail:gsub("{1}", tostring(code))))
+      Message(VRFW.text_fold.fill_template(fail, code))
     end
   end
 end
@@ -1181,7 +1179,7 @@ local function Delete(i)
   if ok == true then
     funcLuaCommand(C.SE, SE_DECIDE)
     Refresh()
-    Message(string.format(TXT.DELETED, n))
+    Message(VRFW.text_fold.fill_template(TXT.DELETED, n))
   else
     Message(CodeText(TXT.DELETE_FAIL, code))
     Refresh()
@@ -1189,7 +1187,7 @@ local function Delete(i)
 end
 
 local function Play(n)
-  if n == active or Ask(string.format(TXT.ASK_LOAD, n)) then
+  if n == active or Ask(VRFW.text_fold.fill_template(TXT.ASK_LOAD, n)) then
     funcLuaCommand(C.SE, SE_DECIDE)
     Log("close: play", n, "active", active)
     Close(n)
@@ -1209,7 +1207,7 @@ local function StoryAsk(n)
 end
 
 local function NewGame(n)
-  if Ask(string.format(TXT.ASK_NEW, n)) then
+  if Ask(VRFW.text_fold.fill_template(TXT.ASK_NEW, n)) then
     funcLuaCommand(C.SE, SE_DECIDE)
     StoryAsk(n)
     RunHooks("new_game", n)
@@ -1228,7 +1226,7 @@ local function DuplicateInto(n)
     end
   end
   if #sources == 0 then
-    Message(string.format(TXT.ASK_NEW, n))
+    Message(VRFW.text_fold.fill_template(TXT.ASK_NEW, n))
     return
   end
   table.insert(opts, TXT.O_CANCEL)
@@ -1247,7 +1245,7 @@ local function DuplicateFrom(src)
   end
   local opts = {}
   for _, t in ipairs(targets) do
-    table.insert(opts, string.format(TXT.O_SLOT, t, ""))
+    table.insert(opts, VRFW.text_fold.fill_template(TXT.O_SLOT, t, ""))
   end
   table.insert(opts, TXT.O_CANCEL)
   local k = Choose("copy target", opts)
@@ -1273,7 +1271,7 @@ local function Decide(i)
       return
     end
     funcLuaCommand(C.SE, SE_OK)
-    if active == it.slot or r.p.ask == false or Ask(ResText(r.p.ask, it) or string.format(TXT.ASK_LOAD, it.slot)) then
+    if active == it.slot or r.p.ask == false or Ask(ResText(r.p.ask, it) or VRFW.text_fold.fill_template(TXT.ASK_LOAD, it.slot)) then
       funcLuaCommand(C.SE, SE_DECIDE)
       Close(it.slot)
     end
@@ -1300,7 +1298,7 @@ end
 function BACKUPS.restore(n)
   local count = math.min(Call(loader_commands.BACKUP_COUNT, n) or 0, BACKUPS.LIST_MAX)
   if count <= 0 then
-    Message(string.format(TXT.BACKUP_NONE, n))
+    Message(VRFW.text_fold.fill_template(TXT.BACKUP_NONE, n))
     return
   end
   local ids, dates, opts = {}, {}, {}
@@ -1310,12 +1308,12 @@ function BACKUPS.restore(n)
       seconds = type(seconds) == "number" and seconds or 0
       table.insert(ids, id)
       table.insert(dates, date)
-      table.insert(opts, string.format(TXT.BACKUP_COPY, date, math.floor(seconds / BACKUPS.SECONDS_PER_HOUR), math.floor(seconds % BACKUPS.SECONDS_PER_HOUR / BACKUPS.SECONDS_PER_MINUTE)))
+      table.insert(opts, VRFW.text_fold.fill_template(TXT.BACKUP_COPY, date, math.floor(seconds / BACKUPS.SECONDS_PER_HOUR), string.format("%02d", math.floor(seconds % BACKUPS.SECONDS_PER_HOUR / BACKUPS.SECONDS_PER_MINUTE))))
     end
   end
   table.insert(opts, TXT.O_CANCEL)
   local k = Choose("backup copy", opts)
-  if k <= 0 or not Ask(string.format(TXT.BACKUP_ASK, dates[k], n)) then
+  if k <= 0 or not Ask(VRFW.text_fold.fill_template(TXT.BACKUP_ASK, dates[k], n)) then
     return
   end
   local ok = Call(loader_commands.BACKUP_RESTORE, n, ids[k])
@@ -1374,7 +1372,7 @@ local function Duplicate(i)
   funcLuaCommand(C.SE, SE_OK)
   if s.exists then
     if #EmptyTargets() == 0 then
-      Message(string.format(TXT.NO_EMPTY_FOR, n))
+      Message(VRFW.text_fold.fill_template(TXT.NO_EMPTY_FOR, n))
       return
     end
     DuplicateFrom(n)
@@ -1477,7 +1475,16 @@ local function LogIdentification()
   end
 end
 
+-- The VRFW.commands names this screen sends; read at OnInit, since VRFW's `all` patches (which fill VRFW.commands) run
+-- after this chunk's body.
+local function BindCommands()
+  C.FOCUS_IDX = VRFW.commands.FOCUS_INDEX   -- (layer) -> focused instance
+  C.FOCUS_SET = VRFW.commands.FOCUS_MOVE    -- (layer, idx) set the focused instance (retail OnChangeLayerGroup)
+  C.LIST_NUM = VRFW.commands.FOCUS_COUNT    -- (layer, count) (retail OnOpenLayer of the list)
+end
+
 function OnInit()
+  BindCommands()
   BindSlotCard()
   LoadTexts()
   LogIdentification()
@@ -1500,7 +1507,7 @@ function OnInit()
     LOCKED_SLOT = type(lay[2]) == "number" and math.floor(lay[2]) or LOCKED_SLOT
   end
   has_ext = type(Call(loader_commands.NAME_GET, PLAYER[1])) == "string"
-  BACKUPS.on = type(Call(loader_commands.BACKUP_COUNT, PLAYER[1])) == "number"
+  BACKUPS.on = has_ext
   BuildItems()
   Log("layout: player slots", table.concat(PLAYER, ","), "locked", LOCKED_SLOT, "cards", #ITEMS, "groups", #GROUPS)
   local card = VRFW.slot_card.geometry()

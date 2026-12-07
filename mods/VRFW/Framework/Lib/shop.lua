@@ -84,8 +84,11 @@ local function layout()
   return out
 end
 
+-- the built-in game root global
+local GAME_ROOT = "game_root"
+
 local function root_member(offset)
-  local root = VRFW.game.global("Game.Root")
+  local root = VRFW.game.global(GAME_ROOT)
   local member = root and VRFW.memory.read("ptr", root + offset) or nil
   return (member and member ~= 0) and member or nil
 end
@@ -129,13 +132,37 @@ end
 --- item and amount, in slot order: `slot` = its place in the shop's price slots) then its item costs, each count at the
 --- framework's price (VRFW.price: 0 while prices are free, as the shop shows and charges it). nil when the row cannot
 --- be read.
+-- the costs of row `row` of shop `shop` (layout `L`): its price slots in slot order, then its item costs (row_facts)
+local function costs_of(L, row, shop)
+  local rd = VRFW.memory.read
+  local costs = {}
+  local tokens = shop_tokens(L, shop)
+  for slot = 1, math.floor((L.prices_end - L.prices) / 4) do
+    local amount = rd("i32", row + L.prices + 4 * (slot - 1)) or 0
+    if amount > 0 then costs[#costs + 1] = { item = tokens[slot] or 0, count = VRFW.price(amount), slot = slot } end
+  end
+  for _, pair in ipairs({ { L.cost1, L.count1 }, { L.cost2, L.count2 } }) do
+    local cost, count = rd("u32", row + pair[1]) or 0, rd("i32", row + pair[2]) or 0
+    if cost ~= 0 and count > 0 then costs[#costs + 1] = { item = cost, count = VRFW.price(count) } end
+  end
+  return costs
+end
+
+--- Advanced: VRFW.shop.row_costs(row, shop): only the `costs` of VRFW.shop.row_facts (no purchase count: the game's
+--- Shop.RowBought is not called), for a reader that compares prices over a whole tab. nil when the row cannot be read.
+function Shop.row_costs(row, shop)
+  local L = layout()
+  if not L or type(row) ~= "number" or row == 0 or VRFW.memory.read("u32", row + L.item) == nil then return nil end
+  return costs_of(L, row, shop)
+end
+
 function Shop.row_facts(row, shop)
   local L = layout()
   if not L or type(row) ~= "number" or row == 0 then return nil end
   local rd = VRFW.memory.read
   local item = rd("u32", row + L.item)
   if item == nil then return nil end
-  local facts = { item = item, stock = rd("u16", row + L.stock) or 0, bought = 0, costs = {} }
+  local facts = { item = item, stock = rd("u16", row + L.stock) or 0, bought = 0, costs = costs_of(L, row, shop) }
   if facts.stock > 0 then
     local manager = root_member(L.shop_tables)
     if manager then
@@ -146,15 +173,6 @@ function Shop.row_facts(row, shop)
       facts.bought = ok and type(n) == "number" and n % 256 or 0
     end
     facts.remaining = math.max(0, facts.stock - facts.bought)
-  end
-  local tokens = shop_tokens(L, shop)
-  for slot = 1, math.floor((L.prices_end - L.prices) / 4) do
-    local amount = rd("i32", row + L.prices + 4 * (slot - 1)) or 0
-    if amount > 0 then facts.costs[#facts.costs + 1] = { item = tokens[slot] or 0, count = VRFW.price(amount), slot = slot } end
-  end
-  for _, pair in ipairs({ { L.cost1, L.count1 }, { L.cost2, L.count2 } }) do
-    local cost, count = rd("u32", row + pair[1]) or 0, rd("i32", row + pair[2]) or 0
-    if cost ~= 0 and count > 0 then facts.costs[#facts.costs + 1] = { item = cost, count = VRFW.price(count) } end
   end
   return facts
 end

@@ -1,0 +1,145 @@
+type = "VRFW.Character"
+read_order = "CrossSeries"
+schema = 3
+language = "en"
+
+# Magito (マギト): the coach of Shin Zeus in Inazuma Eleven Cross, who calls the reborn Aphrodi his work of art (Cross
+# story chapter 5). Cross ships his head (c90000110, Models/c90000110) and his own full body (u90000110, Models/u90000110:
+# coat, trousers, boots and bare hands in one piece) but no stats for him, so he is built on Ray Dark, the coach of Zeus
+# in Inazuma Eleven, whose part he plays in Cross: Ray Dark is the template of his base row (gender, year; not his
+# voice: he has none) and of his model row, which wears his own Cross head and clothes instead, and his card is a clone of
+# Ray Dark's first card (stats of his own design in Characters/Roster/cross_series.toml) with moves from the Shin Zeus team.
+# Names: the Cross Japanese name and the Chinese names of the Karma Tower Cross story; the other languages keep
+# «Magito», as the Cross story port does.
+[[add]]
+id = "magito"  # Magito
+template = "c11801020"  # template: Ray Dark (the Zeus coach)
+order = 93
+gender = "male"
+name = { all = "Magito", ja = "マギト", zh_hans = "马吉托", zh_hant = "馬吉托" }
+short = { all = "Magito", ja = "マギト", zh_hans = "马吉托", zh_hant = "馬吉托" }
+upper = "MAGITO"
+description = { all = """
+The coach of Shin Zeus.
+He calls the reborn Aphrodi
+his own work of art.""", es = """
+El entrenador de Shin Zeus.
+Llama al renacido Aphrodi
+su propia obra de arte.""", fr = """
+L'entraîneur de Shin Zeus.
+Il appelle Aphrodi, ressuscité,
+sa propre œuvre d'art.""", de = """
+Der Trainer von Shin Zeus.
+Den wiedergeborenen Aphrodi
+nennt er sein eigenes Kunstwerk.""", it = """
+L'allenatore della Shin Zeus.
+Chiama il rinato Aphrodi
+la sua opera d'arte.""", pt = """
+O treinador do Shin Zeus.
+Chama ao renascido Aphrodi
+a sua própria obra de arte.""", ja = """
+シン・ゼウスの[監督/かんとく]。
+[生/う]まれ[変/か]わったアフロディを
+[自/みずか]らの[芸術/げいじゅつ][作品/さくひん]と[呼/よ]ぶ。""", zh_hans = """
+新·宙斯的教练。
+把重生的亚风炉称为
+自己的艺术作品。""", zh_hant = """
+新·宙斯的教練。
+把重生的亞風爐稱為
+自己的藝術作品。""" }
+team = "cross_belong_team"  # crc32("cross_belong_team")
+voice = "none"
+
+[add.base_row]
+team_2 = 0  # no team of origin: the template's teams are cleared
+team_3 = 0
+
+# His own Cross model on Ray Dark's model row: the Cross head and clothes on the retail c000101 male body (the youth
+# skeleton both are bound to; Cross draws him on it). His clothes are the model's own clothes, as Ray Dark's suit: the
+# game shows them where it shows a character's own clothes, and a team kit replaces them in a match (ForceKit 0).
+[add.new_model]
+from = "c11807230"  # model of c11801020 (Ray Dark)
+order = 101
+[add.new_model.cells]
+body = "the_retail_c000101_body"  # the retail c000101 body (profile 0), not Ray Dark's adult c000301
+head_mesh_path = "_face/90_CROSS/c90000110/c90000110.g4md"
+clothes = "u90000110_10"  # crc32("u90000110_10"), his own clothes, Looks/clothes.toml
+shoes = 0  # his boots are part of his own clothes
+gloves = 0
+
+# Ray Dark's first card (MF / FW) with the Shin Zeus element and moves of the Shin Zeus loadouts (Characters/zeus,
+# Teams/0001_shin_zeus.toml), God Knows Machina being the Cross move of his «work», Shin Aphrodi.
+[[add.cards]]
+from = "c11801020"  # Ray Dark's first card (c11801020)
+order = 98
+element = "forest"
+position = "mf"
+sub_position = "fw"
+offpitch_kit = "victoryroaddeluxe_uni_magito_own"  # his own clothes (his Cross coat u90000110_10, Looks/clothes.toml), his face icons only
+
+[add.cards.moves]
+who00200 = 1  # Heaven's Time
+who00710 = 13  # Future Eye
+whd00190 = 20  # Divine Stamp
+who00850 = 30  # Athena's Anthem
+whs95020 = 38  # God Knows Machina
+whs00900 = 43  # God Break
+
+# A coach card (chara_param flag_37 = 1, his template's): coaches keep their retail look, so without a rule his face
+# icons drew the game's staff tracksuit. The rule below (staff = true) gives his face icons his own clothes' bust
+# (uniform/u90000110_l.g4tx of this part); his 3D model and his match look are untouched.
+[[add.embed]]
+type = "VRFW.Look"
+schema = 2
+
+[[add.embed.VRFW.LookKit]]
+game_id = "victoryroaddeluxe_uni_magito_own"
+[[add.embed.VRFW.LookKit.model]]
+type = 0
+fielder = "u90000110_10"
+keeper = "u90000110_10"
+[[add.embed.VRFW.LookKit.model]]
+type = 1
+fielder = "u90000110_10"
+keeper = "u90000110_10"
+
+[[add.embed]]
+type = "VRFW.Card.Look"
+schema = 1
+
+[[add.embed.add]]
+id = "magito_own_clothes_face"
+column = "offpitch_kit"
+on = ["face"]
+cards = ["c90000110_card"]
+staff = true
+priority = 20
+
+# No office row: his card template, Ray Dark (a coach), is sold on no office page of the game, so a `beside` recruit
+# would add nothing (loader warning «that character is not sold in any shop», 2026-11-19).
+
+# Magito: Work of Art — in the 2nd half: his shot power +6 %
+[[edit]]
+id = "VictoryRoadDeluxe.magito"
+
+[[edit.cards]]
+id = "c90000110_card"
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 238, control = 302, technique = 305, pressure = 214, physical = 132, intelligence = 296, agility = 176, freedom = 138 }  # own design, total 1868 (Cross cards 1824-1915): a mastermind coach, control / technique / intelligence first, a frail body
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "work_of_art"
+name.en = "Work of Art"
+name.es = "Obra de arte"
+name.fr = "Œuvre d'art"
+name.de = "Kunstwerk"
+name.it = "Opera d'arte"
+name.pt = "Obra de arte"
+name.ja = "芸術作品"
+name.zh_hans = "艺术作品"
+name.zh_hant = "藝術作品"
+icon = "VictoryRoadDeluxe.passive_shoot_self_half"
+when = "second_half"
+shot_power = "+6%"

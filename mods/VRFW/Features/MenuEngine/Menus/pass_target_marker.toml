@@ -1,0 +1,20 @@
+type = "VRFW.Menu"
+# The pass target marker on the match HUD (graft vrfw_pass_target_marker, docs/framework/pass-target-marker.md): one
+# text row (a copy of the cmn03_01 back button's text box, its plates hidden) moved above the marked player every HUD
+# frame. Look and place: options.toml [config.pass_target_marker].
+schema = 2
+
+[[VRFW.MenuObject]]
+name = "vrfw_pass_target_marker_text"
+from = "cmn03_01_cmd_back"
+remove_block = ["MenuCollisionSetting", "MenuAnchorComponent"]
+set = [
+    { parameter = "m_drawPriority", match = { 1 = 301 }, values = { 1 = 309 } },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_constant_menu"
+add_layer = { name = "vrfw_pass_target_marker_text", object = "vrfw_pass_target_marker_text", count = 1, after = "soccer00_02_kp2_kp_empty_enemy", groups = [
+    { group = "soccer_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+    { group = "soccer_battle_constant_menu", flags = [0, 0, 0, 0, 1, 0] },
+] }

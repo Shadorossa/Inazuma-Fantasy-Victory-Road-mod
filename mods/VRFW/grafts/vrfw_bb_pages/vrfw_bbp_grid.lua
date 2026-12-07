@@ -688,7 +688,7 @@ end
 
 function VRFW.battle_bay_pages.hint()
   local B = VRFW.battle_bay_pages
-  local cur = funcLuaMenuCommand(2603265800 --[[focus index]], B.GRID)
+  local cur = funcLuaMenuCommand(VRFW.commands.FOCUS_INDEX, B.GRID)
   if type(cur) ~= "number" or cur < 0 then
     return
   end
@@ -786,7 +786,7 @@ function VRFW.battle_bay_pages.turn(d, mode)
     return
   end
   local from = {B.season, B.cat, B.page}
-  local cursor = funcLuaMenuCommand(2603265800, B.GRID)
+  local cursor = funcLuaMenuCommand(VRFW.commands.FOCUS_INDEX, B.GRID)
   -- a mod may prepare the target page's rows first, and answer another delta
   if type(B.before_turn) == "function" then
     local ok, delta = pcall(B.before_turn, d, mode)

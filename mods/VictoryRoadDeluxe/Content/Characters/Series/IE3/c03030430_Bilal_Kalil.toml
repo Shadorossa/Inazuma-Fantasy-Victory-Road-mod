@@ -1,0 +1,115 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c03030430"  # Bilal Kalil
+VRFW.MoveGrades = [
+  { Move = 0xAA67E325, Grade = 1 },                         # Desert Blast
+]
+
+[edit.moves]
+whs01190 = 1  # Mirage Shot
+who00510 = 1  # Bewilder Blast
+whd00580 = 1  # Desert Blast
+whs01650 = 23  # Sidewinder
+
+[[edit.cards]]
+id = "c03030430"  # DF/FW · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 170, technique = 242, pressure = 258, physical = 261, intelligence = 261, agility = 174, freedom = 109 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030430"
+tags = ["captain", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bilal Kalil: Child of the Desert (owner 2026-12-05), a levels passive: level 0 at kick-off, +1 level every 10 minutes of
+# match clock he plays (interval 600 game seconds, the one source of N), up to 3, kept to the end of the match;
+# intelligence and technique +5 % per level.
+[[edit.embed.add]]
+id = "c03030430_child_of_the_desert"
+blocks = ["c03030430_every_10_min_level_up", "c03030430_levels_max3", "c03030430_int_tec_5", "c03030430_card_signature"]
+icon = "VictoryRoadDeluxe.passive_intelligence_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030430"
+passive = "c03030430_child_of_the_desert"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+# every 600 game seconds (10 minutes of match clock) he plays: one level up
+[[edit.embed.VRFW.Trigger]]
+id = "c03030430_every_10_min_level_up"
+on = "interval"
+arg = "600"
+by = "self"
+step = 1
+label = "LevelWayTenMinutes"
+icon = "VictoryRoadDeluxe.passive_intelligence_self_count"
+
+# his level in the match: 0 at kick-off, 3 at most, never lost
+[[edit.embed.VRFW.Stack]]
+id = "c03030430_levels_max3"
+kind = "levels"
+max = 3
+start = 0
+effect_text = "LevelEffectIntelligenceTechnique"
+
+[[edit.embed.VRFW.Stat]]
+id = "c03030430_int_tec_5"
+value = 5
+mode = "percent"
+stats = ["intelligence", "technique"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "c03030430_card_signature"
+passive = "signature_c03030430"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030430"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Child of the Desert[C]\\nEvery 10 min on the pitch: +1 level (max 3)\n[CPASSIVE01]Intelligence[C] and [CPASSIVE01]Technique[C] [CPASSIVE01]+5%[C] per level"
+description.es = "[CPASSIVE01]Hijo del desierto[C]\\nCada 10 min en el campo: +1 nivel (máx. 3)\n[CPASSIVE01]Inteligencia[C] y [CPASSIVE01]técnica[C] [CPASSIVE01]+5 %[C] por nivel"
+description.fr = "[CPASSIVE01]Enfant du désert[C]\\nToutes les 10 min sur le terrain : +1 niveau (max 3)\n[CPASSIVE01]Intelligence[C] et [CPASSIVE01]technique[C] [CPASSIVE01]+5 %[C] par niveau"
+description.de = "[CPASSIVE01]Kind der Wüste[C]\\nAlle 10 Min. auf dem Platz: +1 Stufe (max. 3)\n[CPASSIVE01]Intelligenz[C] und [CPASSIVE01]Technik[C] [CPASSIVE01]+5 %[C] pro Stufe"
+description.it = "[CPASSIVE01]Figlio del deserto[C]\\nOgni 10 min in campo: +1 livello (max 3)\n[CPASSIVE01]Intelligenza[C] e [CPASSIVE01]tecnica[C] [CPASSIVE01]+5%[C] per livello"
+description.pt = "[CPASSIVE01]Filho do deserto[C]\\nA cada 10 min em campo: +1 nível (máx. 3)\n[CPASSIVE01]Inteligência[C] e [CPASSIVE01]técnica[C] [CPASSIVE01]+5%[C] por nível"
+description.ja = "[CPASSIVE01]砂漠の子[C]\\n出場10分ごとにレベル+1（最大3）\n[CPASSIVE01]知力[C]と[CPASSIVE01]テクニック[C][CPASSIVE01]+5％[C]（レベルごと）"
+description.zh_hans = "[CPASSIVE01]沙漠之子[C]\\n在场每10分钟：等级+1（最多3级）\n[CPASSIVE01]智慧[C]和[CPASSIVE01]技巧[C]每级[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]沙漠之子[C]\\n在場每10分鐘：等級+1（最多3級）\n[CPASSIVE01]智慧[C]和[CPASSIVE01]技巧[C]每級[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030430"
+hair = "#196364"
+face = "#BB8652"
+iris = "#92A54C"
+skin = "#BB8652"

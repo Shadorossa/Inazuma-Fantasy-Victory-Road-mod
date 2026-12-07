@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "skip_vinall"  # Skip Vinall
+
+[edit.moves]
+whk00260 = 19  # Fireball Head
+whk00530 = 20  # God Hand X
+whk00290 = 34  # Flame Breath
+whk00340 = 57  # Dual Smash
+
+[[edit.cards]]
+id = "c02025450"  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 228, control = 208, technique = 207, pressure = 221, physical = 259, intelligence = 228, agility = 248, freedom = 62 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02025450"
+tags = ["wall", "striker"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Skip Vinall: Smoke Shield
+[[edit.embed.add]]
+id = "c02025450_smoke_shield"
+blocks = ["ie2_count_godhand_team_max3", "ie2_techniquepower_self_catch_4", "ie2_card_c02025450"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02025450"
+passive = "c02025450_smoke_shield"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02025450"
+passive = "signature_c02025450"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02025450"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Smoke Shield[C]\\nPer teammate carrying a [CPASSIVE01]God Hand[C] technique on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Escudo de humo[C]\\nPor cada compañero con una supertécnica [CPASSIVE01]Mano Celestial[C] en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Bouclier de fumée[C]\\nPar coéquipier avec une technique spéciale [CPASSIVE01]Main céleste[C] sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Rauchschild[C]\\nPro Mitspieler mit einer [CPASSIVE01]Himmelshand[C]-Supertechnik auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Scudo di fumo[C]\\nPer ogni compagno con una tecnica speciale [CPASSIVE01]Mano di Luce[C] in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Escudo de fumo[C]\\nPor cada colega com uma técnica especial [CPASSIVE01]Mão Fantasma[C] em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]煙の盾[C]\\nピッチ上の[CPASSIVE01]ゴッドハンド[C]系の技を持つの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]烟之盾[C]\\n场上每有1名持有[CPASSIVE01]神之手[C]系技能的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]煙之盾[C]\\n場上每有1名持有[CPASSIVE01]神之手[C]系技能的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+4%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02025450"
+hair = "#474149"
+face = "#C9956B"
+iris = "#AB7353"
+skin = "#C9956B"

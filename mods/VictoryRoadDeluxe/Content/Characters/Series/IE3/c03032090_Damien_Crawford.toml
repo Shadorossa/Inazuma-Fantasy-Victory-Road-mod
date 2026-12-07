@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "damien_crawford"  # Damien Crawford
+
+[edit.moves]
+whd00540 = 1  # Diabolical Cut
+whs00080 = 20  # Death Zone
+who00060 = 45  # Rolling Hell
+whs01310 = 65  # Emperor Penguin X
+
+[[edit.cards]]
+id = "c03032090"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 203, control = 232, technique = 220, pressure = 184, physical = 184, intelligence = 200, agility = 201, freedom = 11 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032090"
+tags = ["mystic", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032090_death_zone"
+blocks = ["ie3_present_team_garcildo_team", "ie3_techniquepower_self_shoot_10", "ie3_card_c03032090"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032090"
+passive = "c03032090_death_zone"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Present]]
+id = "ie3_present_team_garcildo_team"
+trait = "ie3_trait_team_garcildo"
+side = "team"
+min = 1
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032090"
+passive = "signature_c03032090"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032090"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Death Zone[C]\\nWith a teammate from [CPASSIVE01]Team Garcildo[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+10%[C]"
+description.es = "[CPASSIVE01]Zona de la muerte[C]\\nCon un aliado de [CPASSIVE01]Equipo Garcildo[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+10 %[C]"
+description.fr = "[CPASSIVE01]Zone de la mort[C]\\nAvec un allié de [CPASSIVE01]Team Garcildo[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+10 %[C]"
+description.de = "[CPASSIVE01]Todeszone[C]\\nMit einem Mitspieler von [CPASSIVE01]Team Garcildo[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+10 %[C]"
+description.it = "[CPASSIVE01]Zona della morte[C]\\nCon un alleato di [CPASSIVE01]Team Garcildo[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+10%[C]"
+description.pt = "[CPASSIVE01]Zona da morte[C]\\nCom um aliado de [CPASSIVE01]Team Garcildo[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+10%[C]"
+description.ja = "[CPASSIVE01]デスゾーン[C]\\n[CPASSIVE01]チーム・ガルシルド[C]の味方がピッチにいる間：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+10％[C]"
+description.zh_hans = "[CPASSIVE01]死亡地带[C]\\n场上有[CPASSIVE01]贾尔席多队[C]的队友时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+10%[C]"
+description.zh_hant = "[CPASSIVE01]死亡地帶[C]\\n場上有[CPASSIVE01]賈爾席多隊[C]的隊友時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+10%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032090"
+hair = "#902941"
+face = "#B47543"
+iris = "#000000"
+skin = "#B47641"

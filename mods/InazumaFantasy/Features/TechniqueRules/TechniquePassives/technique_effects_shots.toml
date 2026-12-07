@@ -1,0 +1,15 @@
+type = "VRFW.Rule.Behaviour"
+if_option = "VictoryRoadDeluxe.technique_passives"
+schema = 1
+
+# The technique passives of this mod's shots, laid out like VictoryRoadDeluxe's
+# (Features/TechniqueRules/TechniquePassives) and switched by its option row «Pasivas de supertécnicas».
+
+# Tormenta meteoro V (tormenta_meteoro_v): it replaces Meteoric Fire Tornado V (whs10160) and keeps that move's effect,
+# +15 % power while its team leads by 2 or more, with the same card text (old HissatsuReforged rule te_tormenta_meteoro_v).
+[[add]]
+id = "te_tormenta_meteoro_v"
+on = "match:move_power"
+text = "VictoryRoadDeluxe.te_whs10160"
+when = { technique = ["InazumaFantasy.tormenta_meteoro_v"], score_margin = { min = 2 } }
+do = { power_mult = 1.15 }

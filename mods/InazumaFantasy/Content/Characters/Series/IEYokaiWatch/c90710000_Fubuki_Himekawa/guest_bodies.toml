@@ -1,0 +1,10 @@
+type = "VRFW.Game.TableEdit"
+schema = 1
+game_path = "common/gamedata/character/chara_model"
+table = "character/chara_body"
+# Ranto Kirigakure's body row: the c000101 (normal) body and retail skeleton, without the retail body mesh under his full-body clothes.
+
+[[add]]
+id = 0x74E8088B  # crc32("c90710000_body")
+from = 0x3D57F2AE  # the c000201 body of group 3 (sh000104)
+cells = { body_mesh_path = {} }

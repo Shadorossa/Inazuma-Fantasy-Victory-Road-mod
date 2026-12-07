@@ -1,0 +1,96 @@
+type = "VRFW.Character"
+read_order = "Chronicle"
+schema = 3
+language = "en"
+
+# Hidetoshi Nakata (IE3, Orfeo): a new character on retail model and face c02024760, moved from InazumaFantasy
+# 2026-11-19 with the same ids, so saves keep him (Framework/Migrations/0505_nakata_from_inazuma_fantasy.toml renames
+# his registry keys). His own passive «True Captain» and archetype tags are below, his Orfeo places in Content/Teams/IE3
+# (tm_cro_ie3_1100 / 1120, the Battle Bay Orfeo, the Chronicle story Orfeo). The game has no voice bank of his (retail
+# row c02024760 is a silent NPC): he speaks with Anton Kolosalyov's bank c08090030 (owner 2026-12-01: a whole Japanese
+# voice, Brave Shot included; classic characters have no English voices).
+[[add]]
+id = "nakata_hidetoshi"  # Nakata Hidetoshi
+template = "paolo_bianchi"  # template: Paolo Bianchi (Orfeo)
+order = 12
+name = { all = "Nakata Hidetoshi", ja = "中田英寿", zh_hans = "中田英寿", zh_hant = "中田英壽" }
+short = { all = "Hide Nakata", ja = "中田", zh = "中田" }
+description = { all = "This icon of international football is an undisputed legend!", es = "¡Este ícono del fútbol internacional es una leyenda indiscutible!", fr = "Cette icône du football international est une légende incontestée !", de = "Diese Ikone des internationalen Fußballs ist eine unbestrittene Legende!", it = "Questa icona del calcio internazionale è una leggenda indiscussa!", pt = "Este ícone do futebol internacional é uma lenda incontestável!", ja = """
+[世界中/せかいじゅう]で[知/し]られる
+[伝説/でんせつ]のプレーヤー。""", zh_hans = "享誉世界的传奇球员。", zh_hant = "享譽世界的傳奇球員。" }
+voice = "c08090030"  # Anton Kolosalyov's voice bank
+
+[add.base_row]
+team_3 = 0  # not in the Fantasy tab: series and team_1 stay the template's (Inazuma Eleven 3, Orfeo), so the album lists him with Orfeo
+name_text = 0x64B207D9
+short_name_text = 0x523427CD
+upper_name_text = 0x523427CD
+model = 0x8EC2F9F9
+description_text = 0x28EA4CD7
+
+[[add.cards]]
+id = "nakata_hidetoshi_card"  # new card: MF/FW · mountain · normal rarity
+from = "c03031700"  # template: Paolo Bianchi's normal card
+order = 12
+element = "mountain"
+position = "mf"
+sub_position = "fw"
+rank = 3
+growth = "normal"
+stats = { kick = 282, control = 227, technique = 274, pressure = 186, physical = 189, intelligence = 244, agility = 190, luck = 212, freedom = 139 }
+moves = [
+    { move = "whs01240", level = 1 },                     # Brave Shot
+    { move = "whd00260", level = 20 },                    # Circus Block
+    { move = "who00270", level = 38 },                    # Gale Dash
+    { move = "who00560", level = 60 },                    # Super Elastico
+  ]
+
+# Hidetoshi Nakata: True Captain (in the 2nd half, focus duel AT and DF +5 % for the Orpheus players of his team)
+[[edit]]
+id = "c02024760"
+
+# Own passive: a short passive (docs/framework/mod-layout-v2.md section 9g)
+[edit.passive]
+id = "true_captain"
+name.en = "True Captain"
+name.es = "Verdadero capitán"
+name.fr = "Vrai capitaine"
+name.de = "Wahrer Kapitän"
+name.it = "Vero capitano"
+name.pt = "Verdadeiro capitão"
+name.ja = "真のキャプテン"
+name.zh_hans = "真正的队长"
+name.zh_hant = "真正的隊長"
+icon = "VictoryRoadDeluxe.passive_shoot_block_team_clock"
+when = "second_half"
+duel_power = "+5%"
+target = "team"
+target_trait = "VictoryRoadDeluxe.orpheus"
+names."VictoryRoadDeluxe.orpheus".en = "Orpheus"
+names."VictoryRoadDeluxe.orpheus".es = "de |Orfeo"
+names."VictoryRoadDeluxe.orpheus".fr = "d'|Orphée"
+names."VictoryRoadDeluxe.orpheus".de = "Orpheus"
+names."VictoryRoadDeluxe.orpheus".it = "dell'|Orfeo"
+names."VictoryRoadDeluxe.orpheus".pt = "do |Orfeu"
+names."VictoryRoadDeluxe.orpheus".ja = "オルフェウス"
+names."VictoryRoadDeluxe.orpheus".zh_hans = "吟游诗人"
+names."VictoryRoadDeluxe.orpheus".zh_hant = "吟遊詩人"
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024760"
+tags = ["captain", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024760"
+hair = "#6A4E2D"
+face = "#C9956B"
+iris = "#000000"
+skin = "#C9956B"

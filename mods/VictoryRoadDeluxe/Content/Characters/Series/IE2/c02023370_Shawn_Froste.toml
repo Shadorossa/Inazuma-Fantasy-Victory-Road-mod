@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c02023370"  # Shawn Froste
+birthday = { month = 12, day = 22 }
+growth_pattern = 1
+growth = "normal"
+stats = { kick = 315, control = 242, technique = 259, pressure = 247, physical = 161, intelligence = 252, agility = 153, freedom = 111 }
+celebrations = ["VictoryRoadDeluxe.cross_fubuki"]
+celebration_auto = "VictoryRoadDeluxe.cross_fubuki"
+cells = { rogue_rarity = 5 }
+
+[edit.moves]
+whd00240 = 1  # Land of Ice
+whs00440 = 1  # Eternal Blizzard
+whs00600 = 1  # Legendary Wolf
+whd00550 = 38  # Snow Angel
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023370"
+tags = ["captain", "veteran"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02023370_voice_of_the_blizzard"
+blocks = ["ie2_when_half_start_by_self", "ie2_tension_5", "ie2_card_c02023370"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023370"
+passive = "c02023370_voice_of_the_blizzard"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023370"
+passive = "signature_c02023370"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023370"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Voice of the Blizzard[C]\\nAt the start of each half: team tension [CPASSIVE01]+5[C]"
+description.es = "[CPASSIVE01]Voz de la ventisca[C]\\nAl empezar cada parte: tensión del equipo [CPASSIVE01]+5[C]"
+description.fr = "[CPASSIVE01]Voix du blizzard[C]\\nAu début de chaque mi-temps :\\ntension de son équipe [CPASSIVE01]+5[C]"
+description.de = "[CPASSIVE01]Stimme des Schneesturms[C]\\nZu Beginn jeder Halbzeit: Spannung seines Teams [CPASSIVE01]+5[C]"
+description.it = "[CPASSIVE01]Voce della bufera[C]\\nAll'inizio di ogni tempo:\\ntensione della sua squadra [CPASSIVE01]+5[C]"
+description.pt = "[CPASSIVE01]Voz da nevasca[C]\\nNo início de cada tempo: tensão do seu time [CPASSIVE01]+5[C]"
+description.ja = "[CPASSIVE01]吹雪の声[C]\\n各ハーフ開始時：自チームのテンション[CPASSIVE01]+5[C]"
+description.zh_hans = "[CPASSIVE01]暴风雪之声[C]\\n每个半场开始时：己方的士气[CPASSIVE01]+5[C]"
+description.zh_hant = "[CPASSIVE01]暴風雪之聲[C]\\n每個半場開始時：己方的士氣[CPASSIVE01]+5[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023370"
+hair = "#C9D7F1"
+face = "#FFE0B1"
+iris = "#E67B09"
+skin = "#FFE0B1"

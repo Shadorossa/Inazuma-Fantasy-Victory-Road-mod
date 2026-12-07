@@ -1,0 +1,10 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# Keeper swap (docs/framework/keeper-swap.md): the choice per team set kept in the save (Scripts/keeper_swap.lua); the
+# card look run time turns the keeper look of the players that script lists.
+
+# (team set[, on]) -> true when the team set swaps the keeper and field looks (with `on`: the choice is set and saved first)
+[[VRFW.Command]]
+name = "CMND_VRFW_KEEPER_SWAP"
+handler = "KeeperSwap.Choice"

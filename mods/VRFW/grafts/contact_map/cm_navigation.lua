@@ -190,11 +190,7 @@ function VRFW_ContactMapPages.ghost_ask(i)
     return
   end
   funcLuaCommand(C.SE, SE_DECIDE)
-  VRFW.param.set(4261573565 --[[vrfw_window_yes_text]], T.GO)
-  VRFW.param.set(1121728934 --[[vrfw_window_no_text]], T.CLOSE)
-  local go = Ask(text)
-  VRFW.param.clear(4261573565)
-  VRFW.param.clear(1121728934)
+  local go = Ask(text, {buttons = {T.GO, T.CLOSE}})
   if not go then
     return
   end
@@ -250,8 +246,8 @@ local KEYS = {L1 = 3966226594, R1 = 942075773, BACK = 3011112225,
               DIR = {UP = {0, -1}, DOWN = {0, 1}, LEFT = {-1, 0}, RIGHT = {1, 0}},
               ANALOG = @crc:CMND_GET_ANALOG_VALUE@,    -- CMND_GET_ANALOG_VALUE (index: 0 / 1 = left stick x / y)
               FREE_CURSOR = @crc:CMND_SET_ENABLE_FREE_CURSOR_FOR_VIRTUAL_MOUSE@, free_off = false,
-              cb = {}, press = {}, owned = {}, next_rep = {}, stick = nil, co_was = false,
-              REPEAT_FIRST = 18, REPEAT = 6}
+              cb = {}, press = {}, owned = {}, beats = {}, stick = nil, co_was = false,
+              REPEAT_FIRST = 20, REPEAT = 6}   -- frames at 60 fps from the press (KEYS.beat times them in ms)
 -- Yields to the menu this screen opened over (its header, button guides, token panel).
 local function HubYield(on)
   if on == HUB.on then

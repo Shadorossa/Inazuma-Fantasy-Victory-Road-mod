@@ -1,0 +1,28 @@
+type = "VRFW.Game.Code"
+# Spirit list view (Scripts/spirit_list_view.lua, docs/framework/spirit-list-view.md): while a mod's view is open, the
+# retail spirit list of soccer_summon_menu shows the mod's cards instead of the player's spirit stock.
+schema = 2
+
+# 1 while a mod's view feeds the spirit list
+[[VRFW.State]]
+key = "VRFW.spirit_list_view"
+
+# The spirit list's sort, right after each build of its rows: the view's rows are written after it.
+[[VRFW.Hook]]
+name = "VRFW.SpiritListViewSort"
+game = "Card.SpiritListSort"
+kind = "function"
+arguments = ["ptr", "u8", "u8", "u8"]
+post_when = [{ state = "VRFW.spirit_list_view", equals = 1 }]
+
+# (card, card, ...) -> true and the handle of row 0 (row i = it + i), or false and why: from the spirit list's next
+# build on, the list holds those cards (chara_param ids), one row each at rarity 0, stock 1
+[[VRFW.Command]]
+name = "CMND_VRFW_SPIRIT_LIST_VIEW_ON"
+handler = "SpiritListView.On"
+
+# () -> the spirit list is the game's again from its next build on
+[[VRFW.Command]]
+name = "CMND_VRFW_SPIRIT_LIST_VIEW_OFF"
+handler = "SpiritListView.Off"
+

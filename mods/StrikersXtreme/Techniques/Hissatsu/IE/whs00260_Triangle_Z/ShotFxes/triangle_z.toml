@@ -1,0 +1,27 @@
+type = "VRFW.ShotFx"
+# Triangle Z: the fire burst round the ball (the round glows, the spikes and their waves) and its three fire ribbons
+# laid straight behind the ball (straight_trail: the cut-in's trail curls up and away from the flight), widened into
+# the burst where they meet and crossed so they read from the side and from above, coming out of the kick point
+# (reveal). Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe
+# (no step outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "triangle_z"
+title = "Triangle Z"
+techniques = ["whs00260"]
+event = "ev60_00260"
+source = "ev60002600"
+object = "ev6026tz00"
+cut = "c0800"
+parts = ["_410_shootC_round_aura_05", "_420_shootC_top1", "_430_shootC_sub1", "_440_shootC_sub_wave2", "_750_shootC_sub", "_830_shootC_top", "_850_shootC_top_wave", "_860_shootC_round_aura_01", "_580_Line_sub", "_583_Line_main", "_586_Line_center"]
+kick_frame = 477
+hold_frame = 478
+flight = [472, 478]
+from_start = true
+hold_single_tracks = true
+reveal = ["_580_Line_sub", "_583_Line_main", "_586_Line_center"]
+reveal_segments = 40
+tail_fade = 0.35
+side_dist = 12.0
+straight_trail = { parts = ["_580_Line_sub", "_583_Line_main", "_586_Line_center"] }

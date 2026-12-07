@@ -1,0 +1,123 @@
+type = "VRFW.Effect"
+schema = 1
+# Guardia celestial (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/guardia_celestial.toml): its events load a copy of Ultramanos magicas' effect
+# object (ev63016600 -> ev630166gc; the game's object is untouched). Everything of the two side giants is hidden (alpha
+# 0): Fujin's vortex and wind, Raijin's spikes and sparks, the thunder and the hand sparks beside them. Every effect of
+# the ghost takes the gold of Impulso del equipo definitivo (owner 2026-12-06: its torn back aura and waist band too).
+
+[[VRFW.EffectRecolor]]
+object = "ev63016600"
+copy = "ev630166gc"
+hue = 52
+mode = "set"
+textures = ["ev63016600_ef_03", "ev63016600_ef_30", "ev63016600_ef_36", "ev63016600_ef_47", "ev63016600_ef_54", "ev63016600_ef_59",
+  "ev63016600_ef_62", "ev63016600_ef_63", "ev63016600_ef_64", "ev63016600_ef_67", "ev63016600_ef_68", "ev63016600_ef_69", "ev63016600_ef_71",
+  # the hit lights, smoke, sparks, the keeper's hit burst and the ball's aura (owner 2026-12-06: all gold)
+  "ev63016600_ef_11", "ev63016600_ef_26", "ev63016600_ef_48", "ev63016600_ef_49", "KeeperHit_01", "KeeperHit_02",
+  "KeeperHit_05", "KeeperHit_Fake_parColor", "BallAura_01", "BallAura_02", "BallAura_03", "BallAura_04"]
+materials = ["Effect_ThresholdGrd_49", "Effect_ThresholdGrd_low_02", "Effect_ThresholdGrd_low_13", "Effect_ThresholdGrd_218", "Effect_T1_01",
+  "Effect_ThresholdGrd_low_25", "Effect_T3ThresholdF_55", "Effect_ThresholdGrd_low_01",
+  # the hands' cyan winds and lightning, purple light orbs and the orange impact waves (owner 2026-12-06: all gold)
+  "Effect_ThresholdGrd_08", "Effect_ThresholdGrd_20", "Effect_ThresholdGrd_22", "Effect_ThresholdGrd_43", "Effect_ThresholdGrd_44",
+  "Effect_ThresholdGrd_low_33", "Effect_ThresholdGrd_45", "Effect_ThresholdGrd_46", "Effect_ThresholdGrd_47", "Effect_ThresholdGrd_48",
+  "Effect_T1M1Rim_01", "Effect_T1M1Rim_02", "Effect_ThresholdGrd_low_23", "Effect_ThresholdGrd_low_24", "Effect_ThresholdGrd_low_26",
+  "Effect_T1_low_03", "Effect_T1_low_04", "Effect_T1_low_05", "Effect_T1_low_06", "Effect_ThresholdGrd_low_05",
+  "Effect_ThresholdGrd_low_06", "Effect_ThresholdGrd_low_07", "Effect_ThresholdGrd_low_08", "Effect_ThresholdGrd_low_09",
+  "Effect_ThresholdGrd_low_10", "Effect_ThresholdGrd_low_11", "Effect_ThresholdGrd_low_12", "Effect_ThresholdGrd_low_14",
+  "Effect_ThresholdGrd_low_15", "Effect_ThresholdGrd_low_16", "Effect_ThresholdGrd_low_17", "Effect_T3Threshold_04",
+  "Effect_FakeParticle_01", "Effect_BallAura1_01", "Effect_BallAura1_02", "Effect_BallAura1_03", "Effect_BallAura1_04",
+  "Effect_T3ThresholdF_57", "Effect_T3ThresholdF_58"]
+# the torn burst behind the keeper is the object's particles
+particles = true
+
+[[VRFW.EffectRecolor.tint]]
+mesh = ["Fujin", "Fuujin", "Raijin", "thunder", "hand_spark"]
+alpha = 0.0
+
+  # Material of the four impact winds beside Fujin (_290_Fhit_wind2_ura, _290_hit_wind1_ura, _400_hit_wind1, _400_hit_wind2).
+[[VRFW.EffectRecolor.tint]]
+material = "Effect_ThresholdGrd_33"
+alpha = 0.0
+
+# the events load the copy of the effect object
+[[VRFW.EffectEventCommand]]
+event = "ev63_81660"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63016600"]
+set = ["ev63016600", "common/effect/event/ev63/ev630166gc/ev630166gc.objbin"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81661"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63016600"]
+set = ["ev63016600", "common/effect/event/ev63/ev630166gc/ev630166gc.objbin"]
+
+# The golden giant with its aura (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/Models/ev63_91660; row move_model_guardia_celestial of Content/Characters/move_models.toml).
+[[VRFW.EffectEventCommand]]
+event = "ev63_81660"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01660_s00_p<VARIATION>"]
+set = ["ev63_01660_s00_p<VARIATION>", "ev63_91660"]
+
+[[VRFW.EffectEventCommand]]
+event = "ev63_81661"
+list = "evt"
+command = "CMD_799A1EBA"  # LOAD_ACTOR_RESOURCE
+args = ["ev63_01660_s00_p<VARIATION>"]
+set = ["ev63_01660_s00_p<VARIATION>", "ev63_91660"]
+
+# The rainbow area round the keeper (owner 2026-12-06): Mano ultradimensional's dome (ev63005000 -> ev630050gc; the
+# game's object is untouched) with only its dome meshes drawn, 1.6 times bigger. Its flowing texture (w103500_ef_22)
+# and its colour swatches are the rainbow picture, so the rainbow runs over the dome as the texture flows. Hung 14 m
+# along the locator's -z from evp_eff01, where the keeper stands, so the keeper is at its centre. Each cut spreads the
+# standing dome's frames 5-44 over its length: the clip never ends inside a cut, so the rainbow keeps flowing.
+[[VRFW.EffectRecolor]]
+object = "ev63005000"
+copy = "ev630050gc"
+textures = "none"
+materials = "none"
+hide = ["_400_slash_waveB_ura_p28", "_460_slash_waveB_p28", "_495_slash_waveA_p28", "_550_c_BallAura_sub_p28",
+  "_551_c_BallAura_p28", "_552_c_BallAura_p28", "_553_c_BallAura_sub_p28", "_556_c41_ball_hit_wave_p29", "_100_ryuhai_back1",
+  "_110_hand_light_1_1", "_110_hand_light_ground1", "_176_doom_spark_1_1", "_176_doom_spark_1_2", "_325_hand_light_1_2",
+  "_325_hand_light_ground2", "_400_hand_light_1_3", "_400_hand_light_ground3", "_400_slash_waveB_ura", "_400_spark1_1",
+  "_400_spark1_2", "_400_spark2_1", "_400_spark2_2", "_400_spark3_1_Z", "_400_spark3_2_Z", "_400_spark4_1_Z",
+  "_400_spark4_2_Z", "_400_spark4_3", "_400_spark4_4", "_400_spark5_1", "_400_spark5_2", "_460_slash_waveB",
+  "_460_slash_waveC", "_461_slash_waveC_red", "_465_c3_bsll_hit_wave_ura", "_465_doom_spark_2_1", "_465_doom_spark_2_2",
+  "_495_slash_waveA", "_495_slash_waveA1", "_496_slash_waveA_red1_b", "_498_slash_waveA_red1", "_550_c_BallAura_sub",
+  "_551_c_BallAura", "_552_c_BallAura", "_553_c_BallAura_sub", "_554_c3_bsll_hit_wave", "_555_c3_BallAura_Light_side_Z",
+  "_556_c3_BallAura_Light_center_Z", "_860_c42_hit_ring1", "_450_c42_doom_groud_wave_fail"]
+
+[VRFW.EffectRecolor.images]
+w103500_ef_22 = "textures/guardia_celestial_rainbow.png"
+w103500_ef_61 = "textures/guardia_celestial_rainbow.png"
+w103500_ef_62 = "textures/guardia_celestial_rainbow.png"
+w103500_ef_63 = "textures/guardia_celestial_rainbow.png"
+
+[[VRFW.EffectRecolor.scale]]
+joint = "doom"
+factor = 1.6
+
+# half see-through, so the keeper and the ball show inside it
+[[VRFW.EffectRecolor.tint]]
+mesh = ["doom"]
+alpha = 0.35
+op = "multiply"
+
+[[VRFW.EffectEventEffect]]
+event = "ev63_81660"
+object = "ev630050gc"
+actor = "ev630050gc"
+cuts = ["c0020", "c0030", "c0040"]
+clips = { c0020 = "c0401", c0030 = "c0401", c0040 = "c0401" }
+clip_frames = [5, 44]
+attach = { point = "point_eff", locator = "evp_eff01", offset = [0.0, 0.0, -14.0] }
+
+[[VRFW.EffectEventEffect]]
+event = "ev63_81661"
+object = "ev630050gc"
+actor = "ev630050gc"
+cuts = ["c0020", "c0030", "c0040"]
+clips = { c0020 = "c0401", c0030 = "c0401", c0040 = "c0401" }
+clip_frames = [5, 44]
+attach = { point = "point_eff", locator = "evp_eff01", offset = [0.0, 0.0, -14.0] }

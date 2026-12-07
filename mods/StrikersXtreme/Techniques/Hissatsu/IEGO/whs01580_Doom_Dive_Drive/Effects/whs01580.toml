@@ -1,0 +1,15 @@
+type = "VRFW.Effect"
+# Doom Dive Drive (fire): the red orb of the cut-in round the ball, its rings and its lightning; the shell is centred
+# on the cut-in ball, so it is raised by the ball's radius onto the match ball.
+schema = 1
+
+[[add]]
+id = "doom_dive_drive"
+base = "ega0075c"
+object = "ev6158dd00"
+
+[[VRFW.EffectShotAura]]
+id = "doom_dive_drive"
+when = { techniques = ["whs01580", "whs01580_mm"] }
+aura = "doom_dive_drive"
+ball_offset = [0.0, -0.14, 0.0]

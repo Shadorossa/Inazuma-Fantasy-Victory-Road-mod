@@ -1,0 +1,114 @@
+type = "VRFW.Passive"
+schema = 1
+# «PT+», a generic passive (its game passive is the VRFW.Hissatsu embed below): a player carrying its game passive in a passive slot raises his
+# team's full tension gauge by the % its game row holds, of the maximum the team started the match with (game_value:
+# the row's value, the number its text shows, is the one source). Carriers add: team maximum = starting maximum
+# × (1 + the sum of their values). The gauge's base is the game's maxTensionPower; VRFW sets no upper limit.
+# Each passive embeds the blocks it is the first to name ([[add.embed]], docs/framework/mod-layout-v2.md section 9b).
+
+[[add]]
+id = "tension_plus"
+blocks = ["tension_plus_at_half_start", "tension_plus_once_per_match", "tension_plus_team_max"]
+carried_by = ["victoryroaddeluxe_tension_plus"]
+game_value = true
+
+[[add.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+
+# the first half start he plays (a substitute: the next half start on the pitch), once per match
+[[add.embed.VRFW.Trigger]]
+id = "tension_plus_at_half_start"
+on = "half_start"
+
+[[add.embed.VRFW.Limit]]
+id = "tension_plus_once_per_match"
+per_match = 1
+
+# his team's full tension gauge: + 1 % of its starting maximum per point of the game passive's value (the passive is
+# game_value: the number lives only in its game row, the VRFW.HissatsuPassive below); carriers add, never compound
+[[add.embed.VRFW.TensionMaxPercent]]
+id = "tension_plus_team_max"
+percent = 1
+team = "carrier"
+
+# its game passive (the game row: the value, the texts)
+[[add.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# «PT+», a generic passive (a general slot, «Equipo» category; owner 2026-11-25, the 3DS «PT +N» books): the full
+# tension gauge of the carrier's team + its value in % of the gauge's starting maximum, for the whole match; every
+# carrier on the team adds his value (team maximum = starting maximum × (1 + the sum)). The effect:
+# the passive above. Built like the game's ps10112 («PP del equipo», category 5) for the whole team (target 4)
+# with the Tension buff icon 19; the timing 951 leaves the effect to the passive engine. Its ids are the CRC-32 of the
+# keys.
+[[add.embed.VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_tension_plus_effect"
+info = [5, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 4],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0x499AC375, 102, 0],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 19],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0x1A57DD90, the CRC-32 of its id) and the value: the % of the starting maximum the
+# team's full tension gauge grows per carrier, shown by the texts as <VALUE> and read by the effect
+# (the passive above is game_value): the one place of the number. 10 = the 3DS book «PT +10» at one percent
+# per book point (docs/plans/vrd-taisen-route-talents.md section 2a). desc_text: the text below (0x002F6D0E, the
+# CRC-32 of its id)
+[[add.embed.VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_tension_plus"
+from = "ps10112"
+cells = { desc_text = 0x002F6D0E }
+effects = [[0x1A57DD90, 10, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text: its name, then its effect
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_tension_plus_desc"
+kind = "noun"
+add = true
+es = "[CPASSIVE01]PT+[C]\\nTensión máxima del equipo [CPASSIVE01]+<VALUE> %[C]"
+en = "[CPASSIVE01]TP+[C]\\nTeam Max Tension [CPASSIVE01]+<VALUE>%[C]"
+fr = "[CPASSIVE01]PT+[C]\\nTension max. de l'équipe [CPASSIVE01]+<VALUE> %[C]"
+de = "[CPASSIVE01]TP+[C]\\nMax. Spannung des Teams [CPASSIVE01]+<VALUE> %[C]"
+it = "[CPASSIVE01]PT+[C]\\nTensione massima della squadra [CPASSIVE01]+<VALUE>%[C]"
+pt = "[CPASSIVE01]PT+[C]\\nTensão máxima do time [CPASSIVE01]+<VALUE>%[C]"
+ja = "[CPASSIVE01]ＴＰ＋[C]\\nチームの[最大/さいだい]テンション[CPASSIVE01]＋<VALUE>％[C]"
+zh_hans = "[CPASSIVE01]TP+[C]\\n本队士气上限[CPASSIVE01]+<VALUE>%[C]"
+zh_hant = "[CPASSIVE01]TP+[C]\\n本隊士氣上限[CPASSIVE01]+<VALUE>%[C]"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text above,
+# 0x499AC375, the CRC-32 of this id)
+[[add.embed.VRFW.HissatsuText]]
+id = "victoryroaddeluxe_tension_plus_total"
+kind = "noun"
+add = true
+es = "Tensión máxima del equipo <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Team Max Tension <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "Tension max. de l'équipe <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Max. Spannung des Teams <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "Tensione massima della squadra <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "Tensão máxima do time <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "チームの[最大/さいだい]テンション<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "本队士气上限<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "本隊士氣上限<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+
+[[add.embed]]
+type = "VRFW.Passive.Config"
+schema = 1
+
+# «PT+» in the passive lists (docs/framework/passive-config.md): a bigger full tension gauge for the carrier's team, + its value in % of the
+# starting maximum per carrier (its effect is the passive above). A general passive: coaches and managers
+# hold it (players carry archetype passives only).
+[[add.embed.VRFW.Passive.ConfigPassive]]
+passive = "victoryroaddeluxe_tension_plus"
+holders = ["staff"]

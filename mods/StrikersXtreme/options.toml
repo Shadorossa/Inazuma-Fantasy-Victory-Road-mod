@@ -4,7 +4,7 @@ schema = 2
 
 [[add]]
 id = "goal_scene"
-category_key = "mod_options.category_match"
+category_key = "mod_options.category_camera"
 visual = true
 kind = "toggle"
 label = "goal_scene"
@@ -13,7 +13,7 @@ help.es = "Activado: los goles con técnicas de este mod muestran su cinemática
 help.fr = "Activé : les buts marqués avec les techniques de ce mod montrent leur scène de but spéciale. Désactivé : ils montrent le but normal."
 help.de = "An: Tore mit Techniken dieses Mods zeigen ihre Spezial-Torszene. Aus: Sie zeigen die normale Torszene."
 help.it = "Attivato: i gol con le tecniche di questa mod mostrano la scena del gol speciale. Disattivato: mostrano il gol normale."
-help.pt = "Ativado: os golos com técnicas deste mod mostram a sua cena de golo especial. Desativado: mostram o golo normal."
+help.pt = "Ativado: os gols com técnicas deste mod mostram a sua cena de gol especial. Desativado: mostram o gol normal."
 help.ja = "オン：このMODの必殺技でのゴールは特殊ゴール演出になります。オフ：通常のゴール演出になります。"
 help.zh_hans = "开：用本模组必杀技的进球显示特殊进球演出。关：显示普通进球演出。"
 help.zh_hant = "開：用本模組必殺技的進球顯示特殊進球演出。關：顯示普通進球演出。"
@@ -23,26 +23,27 @@ order = 300
 # They show in the language of «Rótulos personalizados» like every telop; a live switch: a change applies from the next telop, no restart.
 [[add]]
 id = "strikers_telops"
-category_key = "mod_options.category_match"
+category_key = "mod_options.category_banners"
 visual = true
 kind = "toggle"
 label = "strikers_telops"
 help.en = "On: special moves and keshin show the Strikers banner in the language of «Custom technique banners». Off: the game's banner."
 help.es = "Activado: las supertécnicas y los espíritus guerreros muestran el rótulo de Strikers en el idioma de «Rótulos personalizados». Desactivado: el rótulo del juego."
-help.fr = "Activé : les supertechniques et les keshin montrent la bannière de Strikers dans la langue de « Bannières personnalisées ». Désactivé : la bannière du jeu."
+help.fr = "Activé : les techniques spéciales et les keshin montrent la bannière de Strikers dans la langue de « Bannières personnalisées ». Désactivé : la bannière du jeu."
 help.de = "An: Spezialtechniken und Keshin zeigen das Banner aus Strikers in der Sprache von „Eigene Technik-Banner“. Aus: das Banner des Spiels."
-help.it = "Attivato: supertecniche e keshin mostrano il banner di Strikers nella lingua di «Titoli tecniche personalizzati». Disattivato: il banner del gioco."
-help.pt = "Ativado: as supertécnicas e os keshin mostram o letreiro de Strikers na língua de «Letreiros personalizados». Desativado: o letreiro do jogo."
+help.it = "Attivato: tecniche speciali e keshin mostrano il banner di Strikers nella lingua di «Titoli tecniche personalizzati». Disattivato: il banner del gioco."
+help.pt = "Ativado: as técnicas especiais e os keshin mostram o letreiro de Strikers na língua de «Letreiros personalizados». Desativado: o letreiro do jogo."
 help.ja = "オン：必殺技と化身にストライカーズのテロップを「カスタム必殺技テロップ」の言語で表示します。オフ：ゲームのテロップ。"
 help.zh_hans = "开：必杀技和化身显示 Strikers 的字幕，语言为「自定义必杀技字幕」所选。关：游戏原有字幕。"
 help.zh_hant = "開：必殺技和化身顯示 Strikers 的字幕，語言為「自訂必殺技字幕」所選。關：遊戲原有字幕。"
 default = true
 live_switch = true
 order = 301
-# Mod options row: the touchline shot camera (Match/Cameras/shot_view.toml, read only while this row is on; read at the start).
+# Mod options row: the touchline shot camera (Match/Cameras/shot_view.toml, `switch = "shot_camera"`): a live switch, asked
+# when a shot would start the side view, so a change applies from the next shot. Visual: each PC keeps its own camera online.
 [[add]]
 id = "shot_camera"
-category_key = "mod_options.category_match"
+category_key = "mod_options.category_camera"
 visual = true
 kind = "toggle"
 label = "shot_camera"
@@ -51,12 +52,12 @@ help.es = "Activado: los tiros a puerta de tu equipo cambian a la cámara de ban
 help.fr = "Activé : les tirs au but de ton équipe passent à la caméra de bord de terrain de Strikers. Désactivé : la caméra reste comme tu l'as réglée."
 help.de = "An: Torschüsse deines Teams wechseln zur Seitenlinien-Kamera von Strikers. Aus: Die Kamera bleibt, wie du sie eingestellt hast."
 help.it = "Attivato: i tiri in porta della tua squadra passano alla telecamera a bordo campo di Strikers. Disattivato: la telecamera resta come l'hai impostata."
-help.pt = "Ativado: os remates à baliza da tua equipa mudam para a câmara de linha lateral de Strikers. Desativado: a câmara fica como a tiveres."
+help.pt = "Ativado: os chutes a gol do seu time mudam para a câmera de linha lateral de Strikers. Desativado: a câmera fica como você a deixou."
 help.ja = "オン：自チームのシュート時にストライカーズのサイドラインカメラに切り替わります。オフ：設定したカメラのままです。"
 help.zh_hans = "开：本队射门时切换到 Strikers 的边线镜头。关：镜头保持你的设置。"
 help.zh_hant = "開：本隊射門時切換到 Strikers 的邊線鏡頭。關：鏡頭保持你的設定。"
 default = true
-restart = true
+live_switch = true
 order = 302
 # Tunables of this mod (docs/plans/mods/open-owner-decisions.md section 2), file-only.
 # Scale of this mod's shot auras on the ball of the keeper / block cut-in the shot meets.
@@ -65,3 +66,21 @@ order = 302
 # Trajectory default of this mod's own moves: a shot flies one straight line unless its `trajectory` says `straight = false`.
 [defaults.technique.trajectory]
 straight = true
+# Telop layouts of the Strikers banners, named by each telop file (`[VRFW.TelopLayout] shared = "<name>"`).
+# `grade`: every banner has the grade badge at the end of its name, on the line of its last letters, shown once the
+# last piece landed, always after the name (`side = "game"` = the game's side) (docs/internal/types/telop.md, "Grade badge").
+[defaults.telop_layouts.strikers_es]
+scale = 0.5625
+animation = "pieces"
+squeeze = false
+grade = { distance = 100, scale = 0.8, flat_below = 4, end_band = 0.12, after_entry = true, side = "after" }
+[defaults.telop_layouts.strikers_ja]
+animation = "pieces"
+squeeze = false
+grade = { distance = 100, scale = 0.8, flat_below = 4, end_band = 0.12, after_entry = true, side = "after" }
+# The PAL Inazuma Eleven Strikers banners (en, it, fr, de), drawn from the disc's telop font at 1/1.8 of the in-game size.
+[defaults.telop_layouts.strikers_eu]
+scale = 1.8
+animation = "pieces"
+squeeze = false
+grade = { distance = 100, scale = 0.8, flat_below = 4, end_band = 0.12, after_entry = true, side = "after" }

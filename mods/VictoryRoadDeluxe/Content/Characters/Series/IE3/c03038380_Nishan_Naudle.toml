@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "nishan_naudle"  # Nishan Naudle
+
+[edit.moves]
+who00380 = 20  # Aikido
+whs00130 = 32  # Spinning Shot
+whs00150 = 35  # Rolling Kick
+whd00060 = 46  # Spider Web
+
+[[edit.cards]]
+id = "c03038380"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 259, control = 240, technique = 211, pressure = 188, physical = 186, intelligence = 189, agility = 193, freedom = 58 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038380"
+tags = ["striker", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038380_pack_of_the_rock"
+blocks = ["ie3_holder_wall_team", "ie3_stat_self_physical_6", "ie3_card_c03038380"]
+icon = "VictoryRoadDeluxe.passive_physical_self_ball"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038380"
+passive = "c03038380_pack_of_the_rock"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038380"
+passive = "signature_c03038380"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038380"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pack of the Rock[C]\\nWhile a «Wall» teammate has the ball: physical [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Manada de la roca[C]\\nCuando un compañero «Muro» tiene el balón:\\nfísico [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Meute du rocher[C]\\nQuand un coéquipier «Mur» a le ballon :\\nphysique [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Rudel des Felsens[C]\\nWenn ein «Mauer»-Mitspieler den Ball hat:\\nPhysis [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Branco della roccia[C]\\nQuando un compagno «Muro» ha palla: fisico [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Matilha da rocha[C]\\nQuando um colega «Muralha» tem a bola: físico [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]岩の群れ[C]\\n「壁」の味方がボール保持中：フィジカル[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]岩石之兽群[C]\\n「铁壁」的队友持球时：体格[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]岩石之獸群[C]\\n「鐵壁」的隊友持球時：體格[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038380"
+hair = "#584E23"
+face = "#FABC71"
+iris = "#000000"
+skin = "#FABC71"

@@ -36,11 +36,12 @@ captains_of = { type = "ids", ref = "team", doc = "belong team ids: the captains
 captains_of_teams = { type = "strings", ref = "team", doc = "game team keys (team_config): the captains of those teams join the pool" }
 all_captains = { type = "bool", default = false, doc = "the captain of every game team (team_config captain column) joins the pool" }
 rosters = { type = "strings", doc = "game team keys (team_config): every member of those teams joins the pool (the squad a team really plays with, when its players' belong teams are other clubs)" }
+tags = { type = "strings", doc = "archetype tag names ([[VRFW.Tag]] of the passive files): every character whose [[VRFW.CharacterTags]] hold one of them joins the pool" }
 captain_overrides = { type = "records", doc = "a game team's captain replaced by the declared character (the data's captain is wrong or not wanted)", fields = { team = { type = "string", required = true, doc = "game team key (team_config)" }, captain = { type = "string", ref = "character", required = true, doc = "the captain" } } }
 crests = { type = "records", doc = "exactly these crests in an empty row: a belong team's emblem of an era, or a game team's own emblem", fields = { team = { type = "string", ref = "team", doc = "belong team" }, era = { type = "string", values = ["ie", "go", "ares", "vr"], doc = "which era's emblem" }, game_team = { type = "string", doc = "game team key (team_config): its emblem" }, emblem = { type = "string", doc = "the emblem's item key (0x…)" } } }
 crest_eras = { type = "bool", default = false, doc = "a team pool's empty row shows the crests of every era of its teams (a pool of one era's series shows that era's crest)" }
 show_candidates = { type = "bool", default = false, doc = "an empty row of this pool draws its players as minifaces (first 8 persons), without team crests (pools of at most 8 persons do it anyway)" }
-hint = { type = "string", ref = "text_key", doc = "text key of an empty slot of this pool; {team} = the name of the pool's first team" }
+hint = { type = "string", ref = "text_key", doc = "text key of an empty slot of this pool; {1} = the name of the pool's first team" }
 
 [add.entry.SynergyPool.id]
 type = "name"
@@ -65,6 +66,12 @@ need = { type = "int", min = 1, doc = "with slots: how many of the slots must be
 slot_members = { type = "bool", default = false, doc = "with slots: each slot row shows its team's crest and players (every slot pool needs teams)" }
 hint = { type = "string", ref = "text_key", doc = "text key of an empty slot (when its pool has no hint)" }
 placeholder = { type = "string", ref = "character", doc = "the character an empty slot's row is drawn with (default: a pool character not in the team)" }
+
+[add.entry.SynergyEffect]
+doc = "a synergy effect (soccer/synergy_flag_effect_info key) the game shows but does not apply: while an equipped synergy with that effect is active in a match, every player of its team on the pitch is granted the passive, at the level of the effect's value in the synergy (docs/framework/synergy.md §11)"
+doc_es = "un efecto de sinergia que el juego muestra pero no aplica: mientras una sinergia equipada con ese efecto está activa en un partido, cada jugador de su equipo en el campo recibe la pasiva, al nivel del valor del efecto en la sinergia"
+effect = { type = "string", required = true, doc = "the effect's key in soccer/synergy_flag_effect_info (its id is crc32 of the key)" }
+passive = { type = "string", required = true, ref = "passive", doc = "the passive granted (<mod>.<name>, declared with grant = true; its effects' value_by_level turns the level into the amount)" }
 
 [add.entry.SynergyRules]
 doc = "rules for every synergy of the game and of the mods"

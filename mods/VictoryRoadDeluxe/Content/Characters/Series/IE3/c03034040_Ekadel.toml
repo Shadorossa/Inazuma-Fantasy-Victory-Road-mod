@@ -1,0 +1,94 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ekadel"  # Ekadel
+
+[edit.moves]
+who00640 = 1  # Angel Ball
+whd00550 = 52  # Snow Angel
+whs01080 = 58  # Heavenly Drive
+whd00240 = 67  # Land of Ice
+
+[[edit.cards]]
+id = "c03034040"  # DF/MF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 217, control = 201, technique = 220, pressure = 270, physical = 204, intelligence = 315, agility = 223, freedom = 162 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03034040"
+tags = ["divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ekadel: Angelic Snowfall
+[[edit.embed.add]]
+id = "c03034040_angelic_snowfall"
+blocks = ["ie3_half_1", "ie3_move_whd00550_who00640", "ie3_techniquepower_self_12", "ie3_card_c03034040"]
+icon = "VictoryRoadDeluxe.passive_wind_self_half"
+element = "wind"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03034040"
+passive = "c03034040_angelic_snowfall"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Half]]
+id = "ie3_half_1"
+halves = [1]
+
+[[edit.embed.VRFW.Move]]
+id = "ie3_move_whd00550_who00640"
+moves = ["whd00550", "who00640"]
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03034040"
+passive = "signature_c03034040"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03034040"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Angelic Snowfall[C]\\nIn the first half:\\npower of [CR]Snow Angel[C] and [CR]Angel Ball[C] [CPASSIVE01]+12%[C]"
+description.es = "[CPASSIVE01]Nevada angelical[C]\\nEn la primera parte:\\npoder de [CR]Ángel de nieve[C] y [CR]Balón angelical[C] [CPASSIVE01]+12 %[C]"
+description.fr = "[CPASSIVE01]Chute de neige angélique[C]\\nEn première mi-temps :\\npuissance de [CR]Ange des neiges[C] et [CR]Ballon angélique[C] [CPASSIVE01]+12 %[C]"
+description.de = "[CPASSIVE01]Engelsschnee[C]\\nIn der ersten Halbzeit:\\nStärke von [CR]Eisgefängnis[C] und [CR]Himmelsbote[C] [CPASSIVE01]+12 %[C]"
+description.it = "[CPASSIVE01]Nevicata angelica[C]\\nNel primo tempo:\\npotenza di [CR]Lastra di Ghiaccio[C] e [CR]Pallone Alato[C] [CPASSIVE01]+12%[C]"
+description.pt = "[CPASSIVE01]Nevasca angelical[C]\\nNo primeiro tempo:\\npoder de [CR]Anjo de Neve[C] e [CR]Bola Angelical[C] [CPASSIVE01]+12%[C]"
+description.ja = "[CPASSIVE01]天使の降雪[C]\\n前半：[CR]スノーエンジェル[C]と[CR]エンゼルボール[C]の威力[CPASSIVE01]+12％[C]"
+description.zh_hans = "[CPASSIVE01]天使之雪[C]\\n上半场：[CR]冰雪天使[C]和[CR]天使球[C]的威力[CPASSIVE01]+12%[C]"
+description.zh_hant = "[CPASSIVE01]天使之雪[C]\\n上半場：[CR]雪天使[C]和[CR]天使之球[C]的威力[CPASSIVE01]+12%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03034040"
+hair = "#557CA5"
+face = "#DAC6A8"
+iris = "#2C557F"
+skin = "#DAC6A8"

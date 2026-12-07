@@ -34,30 +34,35 @@ function ItemFilter.server(spec)
     return (ok and type(text) == "string" and text ~= "") and text or tostring(key)
   end
 
+  -- the section records this command serves, read here at the script's load (the schema and the declaration files are
+  -- read on the start thread, never on the first menu that asks)
+  local served = {}
+  for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
+    local d = f.record
+    if d.serve == spec.command and type(d.name) == "string" then served[#served + 1] = d end
+  end
+
   -- [section name] = its rows in a fixed order (a row's value = its place): { name, label, test, inventories }.
   local function load_sections()
     if sections then return sections end
     sections = {}
-    for _, f in ipairs(VRFW.declarations.entries(TYPE)) do
-      local d = f.record
-      if d.serve == spec.command and type(d.name) == "string" then
-        local rows = {}
-        for _, r in ipairs(type(d.rows) == "table" and d.rows or {}) do
-          if type(r.each) == "string" then
-            local okL, list = pcall(spec.list, r.each)
-            if not okL or type(list) ~= "table" then
-              warn(d.name .. ": list \"" .. r.each .. "\" gave no rows (" .. tostring(list) .. ")")
-              list = {}
-            end
-            for _, e in ipairs(list) do rows[#rows + 1] = e end
-          elseif type(r.name) == "string" and type(r.test) == "string" then
-            rows[#rows + 1] = { name = r.name, label = label_of(r.text), test = r.test, needs_player = r.needs_player == true }
-          else
-            warn(d.name .. ": a row has neither each nor name and test (left out)")
+    for _, d in ipairs(served) do
+      local rows = {}
+      for _, r in ipairs(type(d.rows) == "table" and d.rows or {}) do
+        if type(r.each) == "string" then
+          local okL, list = pcall(spec.list, r.each)
+          if not okL or type(list) ~= "table" then
+            warn(d.name .. ": list \"" .. r.each .. "\" gave no rows (" .. tostring(list) .. ")")
+            list = {}
           end
+          for _, e in ipairs(list) do rows[#rows + 1] = e end
+        elseif type(r.name) == "string" and type(r.test) == "string" then
+          rows[#rows + 1] = { name = r.name, label = label_of(r.text), test = r.test, needs_player = r.needs_player == true }
+        else
+          warn(d.name .. ": a row has neither each nor name and test (left out)")
         end
-        sections[d.name] = rows
       end
+      sections[d.name] = rows
     end
     return sections
   end

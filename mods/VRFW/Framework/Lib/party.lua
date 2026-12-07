@@ -1,4 +1,4 @@
---- Advanced: Library: the names the framework's party service (Teams/Docks/Scripts/party.lua) answers, for every script.
+--- Advanced: Library: the names the framework's party service (Features/Docks/Scripts/party.lua) answers, for every script.
 --- Each script runs in its own Lua state, so a name one script writes into VRFW is never seen by the others; the shared
 --- names live here, in the one place every script reads them from.
 

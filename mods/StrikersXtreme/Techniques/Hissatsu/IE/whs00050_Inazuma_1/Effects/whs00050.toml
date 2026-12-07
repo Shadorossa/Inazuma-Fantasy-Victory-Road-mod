@@ -1,0 +1,16 @@
+type = "VRFW.Effect"
+# Inazuma-1: in-flight shot aura (the cut-in's orange and yellow glow round the ball, its front light and lightning);
+# its object ev6005in00 is built from the recipe ShotFxes/inazuma_1.toml and served by the game files beside it. The
+# glow is centred on the ball (ball_offset: the ball's centre is 0.14 m over the flight point).
+schema = 1
+
+[[add]]
+id = "inazuma_1"
+base = "ega0075b"
+object = "ev6005in00"
+
+[[VRFW.EffectShotAura]]
+id = "inazuma_1"
+when = { techniques = ["whs00050"] }
+aura = "inazuma_1"
+ball_offset = [0.0, -0.14, 0.0]

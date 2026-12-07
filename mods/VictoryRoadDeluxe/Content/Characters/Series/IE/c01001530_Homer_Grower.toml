@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "homer_grower"  # Homer Grower
+
+[edit.moves]
+who00170 = 1  # Mole Fake
+whd00220 = 28  # About Face
+whd00580 = 38  # Desert Blast
+who00180 = 40  # Whirlwind Cut
+
+[[edit.cards]]
+id = "c01001530"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 177, control = 154, technique = 130, pressure = 304, physical = 257, intelligence = 265, agility = 217, freedom = 20 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01001530"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01001530_foreman_s_pass"
+blocks = ["ie1_present_farm_team", "ie1_stat_self_control_6", "ie1_card_c01001530"]
+icon = "VictoryRoadDeluxe.passive_control_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01001530"
+passive = "c01001530_foreman_s_pass"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie1_stat_self_control_6"
+value = 6
+mode = "percent"
+stats = ["control"]
+target = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01001530"
+passive = "signature_c01001530"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01001530"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Foreman's Pass[C]\\nWith a teammate from [CPASSIVE01]Farm[C] on the pitch:\\ncontrol [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Pase del capataz[C]\\nCon un aliado de [CPASSIVE01]Farm[C] en el campo: control [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Passe du contremaître[C]\\nAvec un allié de [CPASSIVE01]Terria[C] sur le terrain :\\ncontrôle [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Pass des Vorarbeiters[C]\\nMit einem Mitspieler von [CPASSIVE01]Farm[C] auf dem Platz:\\nKontrolle [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Passaggio del caposquadra[C]\\nCon un alleato di [CPASSIVE01]Farm[C] in campo: controllo [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Passe do capataz[C]\\nCom um aliado de [CPASSIVE01]Senbayama[C] em campo: controle [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]現場監督のパス[C]\\n[CPASSIVE01]千羽山中[C]の味方がピッチにいる間：コントロール[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]工头传球[C]\\n场上有[CPASSIVE01]千羽山[C]的队友时：控球[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]工頭傳球[C]\\n場上有[CPASSIVE01]千羽山[C]的隊友時：控球[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01001530"
+hair = "#938C70"
+face = "#EEAC6B"
+iris = "#000000"
+skin = "#EEAC6B"

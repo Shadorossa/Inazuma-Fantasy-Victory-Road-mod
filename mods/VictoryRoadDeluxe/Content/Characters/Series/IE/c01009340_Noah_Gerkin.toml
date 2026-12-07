@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "noah_gerkin"  # Noah Gerkin
+
+[edit.moves]
+whk00110 = 13  # Toughness Block
+whk00090 = 20  # Pressure Punch
+whk00120 = 30  # Full Power Shield
+whk00260 = 32  # Fireball Head
+
+[[edit.cards]]
+id = "c01009340"  # GK/DF · fire
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 312, control = 211, technique = 181, pressure = 190, physical = 181, intelligence = 178, agility = 211, freedom = 146 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009340"
+tags = ["striker", "speedster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Noah Gerkin: Impassable Strike
+[[edit.embed.add]]
+id = "c01009340_impassable_strike"
+blocks = ["ie1_present_fire_gk_team", "ie1_recasttime_self_catch_minus5", "ie1_card_c01009340"]
+icon = "VictoryRoadDeluxe.passive_recast_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009340"
+passive = "c01009340_impassable_strike"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009340"
+passive = "signature_c01009340"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009340"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Impassable Strike[C]\\nWith a Fire GK teammate on the pitch:\\nrecast time of [CPASSIVE01]catch[C] moves [CPASSIVE01]-5%[C]"
+description.es = "[CPASSIVE01]Golpeo infranqueable[C]\\nCon un compañero portero de fuego en el campo:\\ntiempo de recarga de [CPASSIVE01]parada[C] [CPASSIVE01]-5 %[C]"
+description.fr = "[CPASSIVE01]Frappe infranchissable[C]\\nAvec un coéquipier gardien Feu sur le terrain :\\ntemps de recharge de [CPASSIVE01]arrêt[C] [CPASSIVE01]-5 %[C]"
+description.de = "[CPASSIVE01]Undurchdringlicher Schlag[C]\\nMit einem Feuer-Torhüter-Mitspieler auf dem Platz:\\nAbklingzeit von [CPASSIVE01]Fang[C] [CPASSIVE01]-5 %[C]"
+description.it = "[CPASSIVE01]Colpo invalicabile[C]\\nCon un compagno portiere Fuoco in campo:\\ntempo di ricarica di [CPASSIVE01]parata[C] [CPASSIVE01]-5%[C]"
+description.pt = "[CPASSIVE01]Chute intransponível[C]\\nCom um colega goleiro de Fogo em campo:\\ntempo de recarga de [CPASSIVE01]defesa[C] [CPASSIVE01]-5%[C]"
+description.ja = "[CPASSIVE01]越えられない強打[C]\\n火属性のGKの味方がピッチにいる間：\\n[CPASSIVE01]キャッチ[C]のリキャスト時間[CPASSIVE01]-5％[C]"
+description.zh_hans = "[CPASSIVE01]难越击球[C]\\n场上有火属性的门将的队友时：[CPASSIVE01]扑救[C]的冷却时间[CPASSIVE01]-5%[C]"
+description.zh_hant = "[CPASSIVE01]難越擊球[C]\\n場上有火屬性的門將的隊友時：[CPASSIVE01]撲救[C]的冷卻時間[CPASSIVE01]-5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009340"
+hair = "#947D47"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

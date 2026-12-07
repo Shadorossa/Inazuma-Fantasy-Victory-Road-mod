@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jung_hoon_yi"  # Jung-Hoon Yi
+
+[edit.moves]
+who00500 = 1  # Heel Drop
+whd00060 = 24  # Spider Web
+who00060 = 25  # Rolling Hell
+who00350 = 61  # Foul Offence 2
+
+[[edit.cards]]
+id = "c03030740"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 144, control = 257, technique = 282, pressure = 227, physical = 171, intelligence = 275, agility = 213, freedom = 15 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03030740"
+tags = ["rebel", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03030740_spider_s_trap"
+blocks = ["ie3_count_knights_of_queen_opponents_max3", "ie3_stat_opponents_pressure_minus3", "ie3_card_c03030740"]
+icon = "VictoryRoadDeluxe.passive_pressure_rival_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03030740"
+passive = "c03030740_spider_s_trap"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie3_count_knights_of_queen_opponents_max3"
+trait = "ie3_trait_knights_of_queen"
+side = "opponents"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03030740"
+passive = "signature_c03030740"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03030740"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Spider's Trap[C]\\nPer opponent from [CPASSIVE01]Queen's Knights[C] on the pitch:\\npressure [CPASSIVE01]-3%[C] for the whole rival team (max 3)"
+description.es = "[CPASSIVE01]Trampa de la araña[C]\\nPor cada rival de [CPASSIVE01]Knights of Queen[C] en el campo:\\npresión [CPASSIVE01]-3 %[C] para todo el equipo rival (máx. 3)"
+description.fr = "[CPASSIVE01]Piège de l'araignée[C]\\nPar adversaire de [CPASSIVE01]Knights of Queen[C] sur le terrain :\\npression [CPASSIVE01]-3 %[C] pour toute l'équipe adverse (max 3)"
+description.de = "[CPASSIVE01]Falle der Spinne[C]\\nPro Gegner von [CPASSIVE01]Queen's Knights[C] auf dem Platz:\\nDruck [CPASSIVE01]-3 %[C] für das ganze gegnerische Team (max. 3)"
+description.it = "[CPASSIVE01]Trappola del ragno[C]\\nPer ogni avversario di [CPASSIVE01]Cavalieri della Regina[C] in campo:\\npressione [CPASSIVE01]-3%[C] per tutta la squadra avversaria (max 3)"
+description.pt = "[CPASSIVE01]Armadilha da aranha[C]\\nPor cada adversário de [CPASSIVE01]Cavaleiros da Rainha[C] em campo:\\npressão [CPASSIVE01]-3%[C] para todo o time adversário (máx. 3)"
+description.ja = "[CPASSIVE01]蜘蛛の罠[C]\\nピッチ上の[CPASSIVE01]ナイツオブクィーン[C]の相手1人につき：\\n相手チーム全員のプレッシャー[CPASSIVE01]-3％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]蜘蛛陷阱[C]\\n场上每有1名[CPASSIVE01]女王骑士[C]的对手：对方全队逼抢[CPASSIVE01]-3%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]蜘蛛陷阱[C]\\n場上每有1名[CPASSIVE01]女王騎士[C]的對手：對方全隊逼搶[CPASSIVE01]-3%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03030740"
+hair = "#2C586A"
+face = "#EEB891"
+iris = "#759254"
+skin = "#EEB891"

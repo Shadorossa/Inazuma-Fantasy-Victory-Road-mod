@@ -1,0 +1,131 @@
+type = "VRFW.Game.Text"
+# Texts of the photo bank in «Gestión de fotos» (docs/framework/photo-bank.md), menu_text rows in 9 languages.
+
+schema = 2
+table = "menu_text"
+
+# Footer glyphs of the page keys (Menus/photo_bank.toml): the game draws the bound pad button or keyboard key.
+[[add]]
+id = "vrfw_photo_bank_glyph_prev"
+text = "<CMD_FUNC5>"
+
+[[add]]
+id = "vrfw_photo_bank_glyph_next"
+text = "<CMD_FUNC6>"
+
+# Footer entry: the page before.
+[[add]]
+id = "vrfw_photo_bank_prev"
+text.en = "Previous page"
+text.es = "Página anterior"
+text.fr = "Page précédente"
+text.de = "Vorherige Seite"
+text.it = "Pagina precedente"
+text.pt = "Página anterior"
+text.ja = "前のページ"
+text.zh_hans = "上一页"
+text.zh_hant = "上一頁"
+
+# Footer entry: the page after (a new page when the last one has photos and the bank has room).
+[[add]]
+id = "vrfw_photo_bank_next"
+text.en = "Next page"
+text.es = "Página siguiente"
+text.fr = "Page suivante"
+text.de = "Nächste Seite"
+text.it = "Pagina successiva"
+text.pt = "Próxima página"
+text.ja = "次のページ"
+text.zh_hans = "下一页"
+text.zh_hant = "下一頁"
+
+# Menu title: {1} = the game's title, {2} = the page shown, {3} = the pages.
+[[add]]
+id = "vrfw_photo_bank_title"
+text.en = "{1} · Page {2}/{3}"
+text.es = "{1} · Página {2}/{3}"
+text.fr = "{1} · Page {2}/{3}"
+text.de = "{1} · Seite {2}/{3}"
+text.it = "{1} · Pagina {2}/{3}"
+text.pt = "{1} · Página {2}/{3}"
+text.ja = "{1}・{2}/{3}ページ"
+text.zh_hans = "{1}・第{2}/{3}页"
+text.zh_hant = "{1}・第{2}/{3}頁"
+
+# Refusal: the bank is not in use.
+[[add]]
+id = "vrfw_photo_bank_refused_1"
+text.en = "Photo pages are not available right now."
+text.es = "Las páginas de fotos no están disponibles ahora."
+text.fr = "Les pages de photos ne sont pas disponibles pour l'instant."
+text.de = "Fotoseiten sind gerade nicht verfügbar."
+text.it = "Le pagine di foto non sono disponibili ora."
+text.pt = "As páginas de fotos não estão disponíveis agora."
+text.ja = "現在、写真のページは使えません。"
+text.zh_hans = "目前无法使用照片页面。"
+text.zh_hant = "目前無法使用照片頁面。"
+
+# Refusal: no page before the first.
+[[add]]
+id = "vrfw_photo_bank_refused_2"
+text.en = "This is the first page."
+text.es = "Esta es la primera página."
+text.fr = "C'est la première page."
+text.de = "Das ist die erste Seite."
+text.it = "Questa è la prima pagina."
+text.pt = "Esta é a primeira página."
+text.ja = "これが最初のページです。"
+text.zh_hans = "这是第一页。"
+text.zh_hant = "這是第一頁。"
+
+# Refusal: no next page and no room for a new one.
+[[add]]
+id = "vrfw_photo_bank_refused_3"
+text.en = "There is no next page: this page has no photo to put away, or the photo library is full."
+text.es = "No hay página siguiente: esta página no tiene fotos que guardar o la galería está llena."
+text.fr = "Il n'y a pas de page suivante : cette page n'a aucune photo à ranger, ou la galerie est pleine."
+text.de = "Es gibt keine nächste Seite: Diese Seite hat kein Foto zum Ablegen, oder die Fotogalerie ist voll."
+text.it = "Non c'è una pagina successiva: questa pagina non ha foto da mettere via, oppure la galleria è piena."
+text.pt = "Não há próxima página: esta página não tem fotos para guardar, ou a galeria está cheia."
+text.ja = "次のページはありません。このページにしまう写真がないか、写真の保存数が上限です。"
+text.zh_hans = "没有下一页：本页没有可收起的照片，或相册已满。"
+text.zh_hant = "沒有下一頁：本頁沒有可收起的照片，或相簿已滿。"
+
+# Refusal: used save slots whose boards are unknown; {1} = their numbers.
+[[add]]
+id = "vrfw_photo_bank_refused_4"
+text.en = "Load save slot(s) {1} once first: their Kizuna boards may use photos of this page."
+text.es = "Carga antes una vez la(s) ranura(s) de guardado {1}: sus tableros Kizuna pueden usar fotos de esta página."
+text.fr = "Charge d'abord une fois l'emplacement de sauvegarde {1} : ses tableaux Kizuna peuvent utiliser des photos de cette page."
+text.de = "Lade zuerst einmal den Speicherplatz {1}: Seine Kizuna-Tafeln können Fotos dieser Seite nutzen."
+text.it = "Carica prima una volta lo slot di salvataggio {1}: le sue bacheche Kizuna possono usare foto di questa pagina."
+text.pt = "Carrega primeiro uma vez o espaço de gravação {1}: os seus quadros Kizuna podem usar fotos desta página."
+text.ja = "先にセーブスロット{1}を一度ロードしてください。そのキズナボードがこのページの写真を使っている可能性があります。"
+text.zh_hans = "请先读取一次存档槽{1}：其羁绊看板可能使用了本页的照片。"
+text.zh_hant = "請先讀取一次存檔槽{1}：其羈絆看板可能使用了本頁的照片。"
+
+# Refusal: every photo shown is pinned on a board.
+[[add]]
+id = "vrfw_photo_bank_refused_5"
+text.en = "Every photo here is on a Kizuna board, so none can be put away."
+text.es = "Todas las fotos de aquí están en un tablero Kizuna, así que no se puede guardar ninguna."
+text.fr = "Toutes les photos ici sont sur un tableau Kizuna : aucune ne peut être rangée."
+text.de = "Alle Fotos hier hängen an einer Kizuna-Tafel, daher kann keines abgelegt werden."
+text.it = "Tutte le foto qui sono su una bacheca Kizuna, quindi nessuna può essere messa via."
+text.pt = "Todas as fotos aqui estão num quadro Kizuna, por isso nenhuma pode ser guardada."
+text.ja = "ここの写真はすべてキズナボードに貼られているため、しまえません。"
+text.zh_hans = "这里的照片都贴在羁绊看板上，无法收起。"
+text.zh_hant = "這裡的照片都貼在羈絆看板上，無法收起。"
+
+# Refusal: the photo files could not be read.
+[[add]]
+id = "vrfw_photo_bank_refused_6"
+text.en = "The photo files could not be read. Nothing was moved."
+text.es = "No se pudieron leer los archivos de fotos. No se ha movido nada."
+text.fr = "Impossible de lire les fichiers photo. Rien n'a été déplacé."
+text.de = "Die Fotodateien konnten nicht gelesen werden. Nichts wurde verschoben."
+text.it = "Impossibile leggere i file delle foto. Non è stato spostato nulla."
+text.pt = "Não foi possível ler os ficheiros de fotos. Nada foi movido."
+text.ja = "写真ファイルを読み込めませんでした。何も移動していません。"
+text.zh_hans = "无法读取照片文件。没有移动任何内容。"
+text.zh_hant = "無法讀取照片檔案。沒有移動任何內容。"

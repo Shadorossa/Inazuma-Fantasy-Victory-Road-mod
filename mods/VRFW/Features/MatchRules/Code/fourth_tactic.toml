@@ -1,0 +1,195 @@
+type = "VRFW.Game.Code"
+# Fourth tactic slot (docs/framework/fourth-tactic.md, plan docs/plans/tactic-slot-normal.md): the special tactic slot 3
+# that the match keeps for the random super tactic («Buena racha» and the other st10001-6) becomes a fourth special
+# tactic the team declares (the dock's fourth row; a CPU team: the fourth entry of its team declaration's `tactics`).
+# The mechanism is VRFW's; a mod switches it on with `[defaults.fourth_tactic] when_option = "<row>"` (its option row is
+# the policy). Scripts\fourth_tactic.lua sets the switches at each match request: off only when no mod asks (every mode, online included).
+#
+# Every native piece below reads one switch, so a match with the feature off plays the retail code path:
+#   * the cell VRFW.FourthTactic (buffer of the script): +0 u32 slot count the loops and checks compare with (3 retail,
+#     4 on), +8 / +0x10 the four-entry button tables (0 = the game's three-entry ones);
+#   * the state VRFW.fourth_tactic.on (1 = this match plays four special tactics).
+schema = 2
+
+# ------------------------------------------------------------------------------------------------ game functions / globals
+
+# getter(this, out table, out count): the game's button tables (the call runs their lazy crc init; `this` is not read).
+[[VRFW.Function]]
+name = "FourthTactic.SpecialButtons"
+game = "Match.SpecialTacticsButtons"
+
+[[VRFW.Function]]
+name = "FourthTactic.SpecialDirectButtons"
+game = "Match.SpecialTacticsDirectButtons"
+
+[[VRFW.Function]]
+name = "FourthTactic.SuperButtons"
+game = "Match.SuperTacticsButtons"
+
+[[VRFW.Function]]
+name = "FourthTactic.SuperDirectButtons"
+game = "Match.SuperTacticsDirectButtons"
+
+# The party block [[g_gameRoot] + Game.RootParty].
+[[VRFW.Global]]
+name = "fourth_tactic_party"
+base = "game_root"
+chain = ["Game.RootParty"]
+
+# ------------------------------------------------------------------------------------------------ what other readers see
+
+# 1 while the match requested last plays four special tactics (no super tactics); 0 retail.
+[[VRFW.State]]
+key = "VRFW.fourth_tactic.on"
+fallback = 0
+
+# The party block [[g_gameRoot] + Game.RootParty] (set by the script; its match team setups are TeamInfo copies).
+[[VRFW.State]]
+key = "VRFW.fourth_tactic.party"
+fallback = 0
+
+# () -> plays (this match plays four special tactics), usable (the dock edits the fourth row now)
+[[VRFW.Command]]
+name = "CMND_VRFW_FOURTH_TACTIC"
+handler = "VRFW.fourth_tactic.state"
+
+# ------------------------------------------------------------------------------------------------ the buttons
+
+# The special tactic button getters (Match.SpecialTacticsButtons / Match.SpecialTacticsDirectButtons, one per pad
+# layout) answer the game's three-entry table and the immediate count 3. The stub replaces `mov dword [rbx], 3;
+# mov rbx, [rsp+30h]`: when the cell holds a table, the getter answers it with count 4 (VRFW's table: the game's three
+# entries + the super tactic button's entry on slot 3, built by the script from the game's tables), else the retail 3.
+#   push rax; mov rax, <cell + 8>; mov rax, [rax]; test rax, rax; jz retail; mov [rdi], rax; mov dword [rbx], 4;
+#   jmp done; retail: mov dword [rbx], 3; done: pop rax; mov rbx, [rsp+30h]
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.Buttons"
+kind = "stub"
+apply = "script"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 5E DA 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
+rva = 0x1599530
+offset = 0x36
+expect = "C7 03 03 00 00 00 48 8B 5C 24 30"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 48 8B 00 48 85 C0 74 0B 48 89 07 C7 03 04 00 00 00 EB 06 C7 03 03 00 00 00 58 48 8B 5C 24 30"
+imm = [{ at = 3, width = "u64", value = 0 }]
+
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.DirectButtons"
+kind = "stub"
+apply = "script"
+pattern = "48 89 5C 24 08 57 48 83 EC 20 65 48 8B 04 25 58 00 00 00 49 8B D8 B9 04 00 00 00 48 8B FA 48 8B 00 8B 04 01 39 05 02 DB 08 01 7F 1B 48 8D 05 ?? ?? ?? ?? 48 89 07 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 48 83 C4 20 5F C3"
+rva = 0x1599490
+offset = 0x36
+expect = "C7 03 03 00 00 00 48 8B 5C 24 30"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 48 8B 00 48 85 C0 74 0B 48 89 07 C7 03 04 00 00 00 EB 06 C7 03 03 00 00 00 58 48 8B 5C 24 30"
+imm = [{ at = 3, width = "u64", value = 0 }]
+
+# ------------------------------------------------------------------------------------------------ the slot count
+
+# Four places count the special tactic slots with the immediate 3 (slot 3 = the super tactic). Each `cmp <reg>, 3`
+# becomes `cmp <reg>, [cell]` (push rax; mov rax, <cell>; cmp <reg>, [rax]; pop rax; the game's branch as rel32):
+# 3 in the cell = the game's count.
+
+# SetupTacticsCmdInfo feeder 0x111DAF0 (the HUD plate of index r13d): below 3 the slot's tactic (+0xF00), else the
+# super tactic (+0x1010). cmp r13d, 3; jae super.
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.HudPlates"
+kind = "stub"
+apply = "script"
+pattern = "4C 89 B4 24 C0 00 00 00 49 8B 94 24 60 6A 00 00 0F B6 8A 29 2C 00 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? 80 F9 01 0F 87"
+rva = 0x111DB63
+offset = 0x17
+expect = "41 83 FD 03 0F 83 ?? ?? ?? ??"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 44 3B 28 58 0F 83 ?? ?? ?? ??"
+imm = [{ at = 3, width = "u64", value = 0 }]
+refs = [{ at = 17, branch = 0x1B }]
+
+# The tactics mode's open check 0x16FEFE0: any ready slot of 0..2, then the super tactic. inc r8d; cmp r8d, 3; jb loop.
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.ModeCheck"
+kind = "stub"
+apply = "script"
+pattern = "49 03 C2 74 06 83 78 10 00 75 4E 41 FF C0 ?? ?? ?? ?? ?? ?? 41 80 F9 01 77 22 48 69 CA 30 11 00 00"
+rva = 0x16FF036
+offset = 0x0E
+expect = "41 83 F8 03 72 ??"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 44 3B 00 58 0F 82 ?? ?? ?? ??"
+imm = [{ at = 3, width = "u64", value = 0 }]
+refs = [{ at = 17, branch = 0x12 }]
+
+# The recast loop 0x159A420 over the slots (inc ebx; cmp ebx, 3; jb loop).
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.RecastLoop"
+kind = "stub"
+apply = "script"
+pattern = "48 8B 01 FF 50 70 FF C3 ?? ?? ?? ?? ?? ?? ?? ?? ?? 0F 28 74 24 60 4C 8B 7C 24 70"
+rva = 0x159A5B0
+offset = 0x08
+expect = "83 FB 03 0F 82 ?? ?? ?? ??"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 3B 18 58 0F 82 ?? ?? ?? ??"
+imm = [{ at = 3, width = "u64", value = 0 }]
+refs = [{ at = 16, branch = 0x0B }]
+
+# The input loop 0x15A2500 over the slots (inc ebx; cmp ebx, 3; jb loop).
+[[VRFW.Patch]]
+name = "VRFW.FourthTactic.InputLoop"
+kind = "stub"
+apply = "script"
+pattern = "48 8B 01 FF 50 70 FF C3 ?? ?? ?? ?? ?? ?? ?? ?? ?? 4C 8B BC 24 80 00 00 00 4C 8B AC 24 88 00"
+rva = 0x15A2781
+offset = 0x08
+expect = "83 FB 03 0F 82 ?? ?? ?? ??"
+code = "50 48 B8 ?? ?? ?? ?? ?? ?? ?? ?? 3B 18 58 0F 82 ?? ?? ?? ??"
+imm = [{ at = 3, width = "u64", value = 0 }]
+refs = [{ at = 16, branch = 0x0B }]
+
+# ------------------------------------------------------------------------------------------------ no super tactics
+
+# The match setups write the rule word *arg1 (the match info being built); bit 0x100000 = super tactics (drawn at
+# kick-off 0x16FFB80, won in mini battles 0x15FA450). While the feature is on the bit is cleared: the game's own switch.
+[[VRFW.Hook]]
+name = "VRFW.FourthTactic.SuperRuleRequest"
+game = "Match.SetupFromRequest"
+kind = "function"
+arguments = ["ptr", "ptr"]
+returns = "u64"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [{ state = "VRFW.fourth_tactic.on", equals = 1 }, { value = "args[1]", not = 0 }]
+value = "int(mask([args[1]]:u32, 0xFFEFFFFF))"
+write = "[args[1]]:u32"
+
+[[VRFW.Hook]]
+name = "VRFW.FourthTactic.SuperRuleRetry"
+game = "Match.SetupFromRetry"
+kind = "function"
+arguments = ["ptr", "ptr"]
+returns = "u64"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [{ state = "VRFW.fourth_tactic.on", equals = 1 }, { value = "args[1]", not = 0 }]
+value = "int(mask([args[1]]:u32, 0xFFEFFFFF))"
+write = "[args[1]]:u32"
+
+# ------------------------------------------------------------------------------------------------ slot 3 in the match
+
+# TeamBuild(side, request) fills a side's TeamInfo copy (Party.MatchTeams +0x1E0, 0x4A8 per side; the four tactic ids
+# at +0x2A8) from the team set (the player's) or the team's tactics slice (the game copies up to 4 entries); the team
+# record build (Match.BuildTeamRecord) reads the four ids. While the feature is off (option off, no mod) the
+# copy's slot 3 (+0x2B4) is emptied: the match plays three special tactics as retail, and the tactic stays stored in
+# the save (a dock edit, owner rule 2026-12-05) or in the team's data.
+[[VRFW.Hook]]
+name = "VRFW.FourthTactic.TeamSlot"
+game = "Match.BuildTeam"
+kind = "function"
+arguments = ["u8", "ptr"]
+
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { state = "VRFW.fourth_tactic.on", equals = 0 },
+  { value = "state(VRFW.fourth_tactic.party)", not = 0 },
+]
+value = "0"
+write = "[[state(VRFW.fourth_tactic.party) + 0x1E0]:u64 + mask(args[1], 0xFF) * 0x4A8 + 0x2B4]:u32"

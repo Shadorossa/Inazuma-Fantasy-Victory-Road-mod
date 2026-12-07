@@ -1,0 +1,90 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bobbie_tomey"  # Bobbie Tomey
+
+[edit.moves]
+whs00110 = 11  # Meteor Attack
+whs00180 = 26  # Patriot Shot
+who00390 = 42  # Mole Shuffle
+whs00280 = 56  # Reflect Buster
+
+[[edit.cards]]
+id = "c02028830"  # FW/MF · forest
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 251, control = 239, technique = 213, pressure = 182, physical = 205, intelligence = 189, agility = 198, freedom = 73 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02028830"
+tags = ["striker", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bobbie Tomey: Undergrowth Lash
+[[edit.embed.add]]
+id = "c02028830_undergrowth_lash"
+blocks = ["ie2_when_goal_by_self", "ie2_stack_max3_0s_per_half", "ie2_stat_self_kick_5", "ie2_card_c02028830"]
+icon = "VictoryRoadDeluxe.passive_kick_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02028830"
+passive = "c02028830_undergrowth_lash"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Trigger]]
+id = "ie2_when_goal_by_self"
+on = "match:goal"
+by = "self"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02028830"
+passive = "signature_c02028830"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02028830"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Undergrowth Lash[C]\\nOn scoring: kick [CPASSIVE01]+5%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Latigazo de sotobosque[C]\\nAl marcar: tiro [CPASSIVE01]+5 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Coup de fouet du sous-bois[C]\\nEn marquant : tir [CPASSIVE01]+5 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Unterholzpeitsche[C]\\nBei eigenem Tor: Schuss [CPASSIVE01]+5 %[C]\\n(bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Frustata del sottobosco[C]\\nQuando segna: tiro [CPASSIVE01]+5%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Chicotada do sub-bosque[C]\\nAo marcar: chute [CPASSIVE01]+5%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]下草の鞭打ち[C]\\nゴール時：キック[CPASSIVE01]+5％[C]（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]灌木鞭击[C]\\n进球时：脚力[CPASSIVE01]+5%[C]（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]灌木鞭擊[C]\\n進球時：腳力[CPASSIVE01]+5%[C]（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02028830"
+hair = "#B14747"
+face = "#FFE1B1"
+iris = "#625A75"
+skin = "#FFE1B1"

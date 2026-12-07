@@ -41,7 +41,7 @@ do
   D.AURA = {band = {23, 35, 724, 69}, art = {629, 64, 128, 128}, percent = {469, 0}, icon = {57, 0}}
   D.ART_DELAY = 6                                   -- frames the portrait stays hidden after its texture is set
   D.game, D.diff, D.first, D.total, D.open = 0, 1, 0, 0, false
-  D.art_t, D.art_of, D.repeat_t = {}, {}, 0
+  D.art_t, D.art_of, D.stick_beat = {}, {}, nil
 
   local function pos(L, k, n, x, y)
     VRFW.host.menu_command(1856671416 --[[node translation]], L, k, n[1], x or n[2], y or n[3], 0)
@@ -239,15 +239,14 @@ do
     end
     local y = VRFW.host.command(D.ANALOG, 3)
     y = (type(y) == "number") and y or 0
-    if math.abs(y) > 0.5 then
-      if D.repeat_t <= 0 then
-        D.scroll(y > 0 and -1 or 1)
-        D.repeat_t = 8
-      else
-        D.repeat_t = D.repeat_t - 1
-      end
-    else
-      D.repeat_t = 0
+    -- a tilted stick scrolls at once, then every 9 frames' time at 60 fps (VRFW.key_repeat: any frame rate)
+    local dir = math.abs(y) > 0.5 and (y > 0 and -1 or 1) or nil
+    if D.stick_beat == nil then
+      local R = VRFW.key_repeat
+      D.stick_beat = R.new(R.frames_ms(9), R.frames_ms(9))
+    end
+    if D.stick_beat:beat(dir, true) ~= nil then
+      D.scroll(dir)
     end
   end
 end

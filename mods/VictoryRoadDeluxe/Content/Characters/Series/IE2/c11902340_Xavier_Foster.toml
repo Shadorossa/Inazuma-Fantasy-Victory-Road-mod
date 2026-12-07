@@ -1,0 +1,46 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c11902340"
+
+[[edit.cards]]
+id = "market_ie2_c11902340_card"
+growth = "normal"
+stats = { kick = 273, control = 271, technique = 220, pressure = 221, physical = 162, intelligence = 254, agility = 171, freedom = 154 }
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c11902340"
+hair = "#DC2B39"
+face = "#DBC6A9"
+iris = "#419A81"
+skin = "#DBC6A9"
+
+# own passive Galactic Gaze (owner 2026-12-03): first third of each half: his shot power +6 %
+[edit.passive]
+id = "galactic_gaze"
+name.en = "Galactic Gaze"
+name.es = "Mirada galáctica"
+name.fr = "Regard galactique"
+name.de = "Galaktischer Blick"
+name.it = "Sguardo galattico"
+name.pt = "Olhar galáctico"
+name.ja = "銀河のまなざし"
+name.zh_hans = "银河凝视"
+name.zh_hant = "銀河凝視"
+icon = "VictoryRoadDeluxe.passive_shoot_self_clock"
+when = "first_third"
+shot_power = "+6%"
+
+# archetype tags (owner 2026-12-03: every new VRD player has them)
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c11902340"
+tags = ["striker", "captain"]

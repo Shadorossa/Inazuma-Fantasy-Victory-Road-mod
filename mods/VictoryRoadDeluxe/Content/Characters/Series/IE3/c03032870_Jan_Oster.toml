@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jan_oster"  # Jan Oster
+
+[edit.moves]
+whd00590 = 1  # Am-Bush
+who00620 = 31  # Sub-Terfuge
+whd00140 = 40  # Defence Scan
+whs01170 = 66  # Gunshot
+
+[[edit.cards]]
+id = "c03032870"  # MF/DF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 216, control = 271, technique = 296, pressure = 181, physical = 159, intelligence = 246, agility = 193, freedom = 37 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032870"
+tags = ["brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032870_brigade_s_breather"
+blocks = ["ie3_staminarecovery_team_5", "ie3_card_c03032870"]
+icon = "VictoryRoadDeluxe.passive_stamina_team"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032870"
+passive = "c03032870_brigade_s_breather"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032870"
+passive = "signature_c03032870"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032870"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Brigade's Breather[C]\\nStamina recovery [CPASSIVE01]+5%[C] for the whole team"
+description.es = "[CPASSIVE01]Respiro de la brigada[C]\\nRecuperación de aguante [CPASSIVE01]+5 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Souffle de la brigade[C]\\nRécupération d'endurance [CPASSIVE01]+5 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Atempause der Brigade[C]\\nAusdauererholung [CPASSIVE01]+5 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Respiro della brigata[C]\\nRecupero di resistenza [CPASSIVE01]+5%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Fôlego da brigada[C]\\nRecuperação de fôlego [CPASSIVE01]+5%[C] para todo o time"
+description.ja = "[CPASSIVE01]旅団の一息[C]\\nチーム全員のスタミナ回復[CPASSIVE01]+5％[C]"
+description.zh_hans = "[CPASSIVE01]旅团的喘息[C]\\n全队体力恢复[CPASSIVE01]+5%[C]"
+description.zh_hant = "[CPASSIVE01]旅團的喘息[C]\\n全隊體力恢復[CPASSIVE01]+5%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032870"
+hair = "#7E6B5A"
+face = "#F1B67B"
+iris = "#000000"
+skin = "#EFB579"

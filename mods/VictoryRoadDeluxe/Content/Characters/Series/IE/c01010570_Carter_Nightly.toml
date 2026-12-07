@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "carter_nightly"  # Carter Nightly
+
+[edit.moves]
+whd00290 = 9  # Photon Crash
+whd00210 = 22  # Blade Attack
+who00160 = 28  # Afterimage
+whd00340 = 44  # Volcano Cut
+
+[[edit.cards]]
+id = "c01010570"  # DF/MF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 224, control = 197, technique = 200, pressure = 212, physical = 239, intelligence = 262, agility = 197, freedom = 62 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01010570"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c01010570_steady_rock_of_the_mountain"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_block_2", "ie1_card_c01010570"]
+icon = "VictoryRoadDeluxe.passive_block_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01010570"
+passive = "c01010570_steady_rock_of_the_mountain"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01010570"
+passive = "signature_c01010570"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01010570"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steady Rock of the Mountain[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]block[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Roca constante de la montaña[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Roc constant de la montagne[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Beständiger Fels des Berges[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Roccia costante della montagna[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Rocha constante da montanha[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]山の不変の岩[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]山之不变岩石[C]\\n场上每有1名同系列的队友：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]山之不變岩石[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01010570"
+hair = "#43576F"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

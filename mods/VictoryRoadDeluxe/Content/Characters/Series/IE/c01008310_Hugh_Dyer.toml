@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "hugh_dyer"  # Hugh Dyer
+
+[edit.moves]
+whk00190 = 15  # Killer Blade
+whk00020 = 20  # Power Shield
+whk00180 = 24  # Mistral
+whk00140 = 29  # Whirlwind
+
+[[edit.cards]]
+id = "c01008310"  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 159, control = 224, technique = 215, pressure = 180, physical = 254, intelligence = 200, agility = 216, freedom = 68 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01008310"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Hugh Dyer: Alert Bolt
+[[edit.embed.add]]
+id = "c01008310_alert_bolt"
+blocks = ["ie1_when_goal_by_team", "ie1_reset_goal_by_opponent", "ie1_techniquepower_self_catch_5", "ie1_card_c01008310"]
+icon = "VictoryRoadDeluxe.passive_catch_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01008310"
+passive = "c01008310_alert_bolt"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01008310"
+passive = "signature_c01008310"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01008310"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Alert Bolt[C]\\nWhen his team scores:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+5%[C] until the opponents score"
+description.es = "[CPASSIVE01]Cerrojo atento[C]\\nCuando su equipo marca:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+5 %[C] hasta que marque el rival"
+description.fr = "[CPASSIVE01]Verrou attentif[C]\\nQuand son équipe marque :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+5 %[C] jusqu'au prochain but adverse"
+description.de = "[CPASSIVE01]Aufmerksamer Riegel[C]\\nWenn sein Team ein Tor schießt:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+5 %[C] bis zum nächsten Gegentor"
+description.it = "[CPASSIVE01]Chiavistello attento[C]\\nQuando la sua squadra segna:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+5%[C] finché non segnano gli avversari"
+description.pt = "[CPASSIVE01]Ferrolho atento[C]\\nQuando o seu time marca:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+5%[C] até o adversário marcar"
+description.ja = "[CPASSIVE01]油断なき閂[C]\\n自チームのゴール時：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+5％[C]\\n（相手の得点まで）"
+description.zh_hans = "[CPASSIVE01]警觉门闩[C]\\n己方进球时：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+5%[C]（直到对方进球）"
+description.zh_hant = "[CPASSIVE01]警覺門閂[C]\\n己方進球時：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+5%[C]（直到對方進球）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01008310"
+hair = "#928B6E"
+face = "#E7B06F"
+iris = ""
+skin = "#E7B06F"

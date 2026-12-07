@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "art_teest"  # Art Teest
+
+[edit.moves]
+who00090 = 9  # Rodeo Clown
+who00040 = 24  # Illusory Ball
+whd00440 = 42  # Perimeter Zone
+who00150 = 54  # Boost Glider
+
+[[edit.cards]]
+id = "c01006790"  # MF/DF · wind
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 184, control = 225, technique = 211, pressure = 242, physical = 203, intelligence = 236, agility = 215, freedom = 47 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006790"
+tags = ["brain", "wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Art Teest: Fluid Read
+[[edit.embed.add]]
+id = "c01006790_fluid_read"
+blocks = ["ie1_present_wind_mf_team", "ie1_tensiongain_self_6", "ie1_card_c01006790"]
+icon = "VictoryRoadDeluxe.passive_tension_gain_self_present"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006790"
+passive = "c01006790_fluid_read"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006790"
+passive = "signature_c01006790"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006790"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Fluid Read[C]\\nWith a Wind MF teammate on the pitch:\\ntension earned [CPASSIVE01]+6%[C]"
+description.es = "[CPASSIVE01]Lectura fluida[C]\\nCon un compañero centrocampista de viento en el campo:\\ntensión ganada [CPASSIVE01]+6 %[C]"
+description.fr = "[CPASSIVE01]Lecture fluide[C]\\nAvec un coéquipier milieu Vent sur le terrain :\\ntension gagnée [CPASSIVE01]+6 %[C]"
+description.de = "[CPASSIVE01]Fließendes Spiellesen[C]\\nMit einem Wind-Mittelfeldspieler-Mitspieler auf dem Platz:\\nGewonnene Spannung [CPASSIVE01]+6 %[C]"
+description.it = "[CPASSIVE01]Lettura fluida[C]\\nCon un compagno centrocampista Vento in campo:\\ntensione guadagnata [CPASSIVE01]+6%[C]"
+description.pt = "[CPASSIVE01]Leitura fluida[C]\\nCom um colega meio-campista de Vento em campo:\\ntensão ganha [CPASSIVE01]+6%[C]"
+description.ja = "[CPASSIVE01]流れる読み[C]\\n風属性のMFの味方がピッチにいる間：\\n獲得テンション[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]流畅读场[C]\\n场上有风属性的中场的队友时：获得的士气[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]流暢讀場[C]\\n場上有風屬性的中場的隊友時：獲得的士氣[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006790"
+hair = "#79A397"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

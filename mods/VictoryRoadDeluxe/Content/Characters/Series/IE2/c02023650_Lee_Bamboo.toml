@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "lee_bamboo"  # Lee Bamboo
+
+[edit.moves]
+whd00030 = 1  # Coil Turn
+who00350 = 1  # Foul Offence 2
+whd00130 = 25  # Spinning Cut
+who00370 = 46  # Lightning Bolt
+
+[[edit.cards]]
+id = "c02023650"  # DF/MF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 208, control = 208, technique = 220, pressure = 224, physical = 235, intelligence = 290, agility = 190, freedom = 26 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02023650"
+tags = ["speedster", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Lee Bamboo: Racing Start
+[[edit.embed.add]]
+id = "c02023650_racing_start"
+blocks = ["ie2_when_dash_by_self", "ie2_stack_max3_20s", "ie2_techniquepower_self_block_4", "ie2_card_c02023650"]
+icon = "VictoryRoadDeluxe.passive_block_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02023650"
+passive = "c02023650_racing_start"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02023650"
+passive = "signature_c02023650"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02023650"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Racing Start[C]\\nOn sprinting: [CPASSIVE01]block[C] power [CPASSIVE01]+4%[C] for 20 s\\n(stacks up to 3 times)"
+description.es = "[CPASSIVE01]Salida de carrera[C]\\nAl esprintar: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+4 %[C] durante 20 s\\n(acumulable hasta 3 veces)"
+description.fr = "[CPASSIVE01]Départ de course[C]\\nEn sprintant :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+4 %[C] pendant 20 s (cumulable jusqu'à 3 fois)"
+description.de = "[CPASSIVE01]Rennstart[C]\\nBeim Sprinten: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+4 %[C] für 20 s\\n(bis zu 3× stapelbar)"
+description.it = "[CPASSIVE01]Partenza da gara[C]\\nQuando scatta: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+4%[C] per 20 s\\n(cumulabile fino a 3 volte)"
+description.pt = "[CPASSIVE01]Arranque de corrida[C]\\nAo fazer um sprint:\\npoder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+4%[C] durante 20 s (acumulável até 3 vezes)"
+description.ja = "[CPASSIVE01]スタートダッシュ[C]\\nダッシュ時：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+4％[C]\\n（20秒間、最大3回累積）"
+description.zh_hans = "[CPASSIVE01]起跑冲刺[C]\\n冲刺时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+4%[C]（持续20秒，最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]起跑衝刺[C]\\n衝刺時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+4%[C]（持續20秒，最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02023650"
+hair = "#695C6E"
+face = "#C7974E"
+iris = ""
+skin = "#C7974E"

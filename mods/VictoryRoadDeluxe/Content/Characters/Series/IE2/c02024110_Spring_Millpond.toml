@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "spring_millpond"  # Spring Millpond
+
+[edit.moves]
+whs00300 = 1  # Shine Drive
+who00080 = 1  # Zigzag Spark
+whs00210 = 34  # Cross Drive
+whs00720 = 49  # Eagle Buster
+
+[[edit.cards]]
+id = "c02024110"  # FW/MF · wind
+rank = 3
+growth = "normal"
+stats = { kick = 293, control = 243, technique = 224, pressure = 208, physical = 186, intelligence = 213, agility = 192, freedom = 44 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02024110"
+tags = ["striker", "cannon"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Spring Millpond: Pond of Shots
+[[edit.embed.add]]
+id = "c02024110_pond_of_shots"
+blocks = ["ie2_count_who00130_whd00140_team_max3", "ie2_techniquepower_self_shoot_4", "ie2_card_c02024110"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02024110"
+passive = "c02024110_pond_of_shots"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02024110"
+passive = "signature_c02024110"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02024110"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Pond of Shots[C]\\nPer teammate carrying [CR]Attack Scan[C] and [CR]Defence Scan[C] on the pitch:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+4%[C] (max 3)"
+description.es = "[CPASSIVE01]Estanque de tiros[C]\\nPor cada compañero con [CR]Escáner ataque[C] y [CR]Escáner defensa[C] en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+4 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Bassin de tirs[C]\\nPar coéquipier avec [CR]Scanner attaque[C] et [CR]Scanner défense[C] sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+4 %[C] (max 3)"
+description.de = "[CPASSIVE01]Schussteich[C]\\nPro Mitspieler mit [CR]Superscan[C] und [CR]Superscan[C] auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+4 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Stagno di tiri[C]\\nPer ogni compagno con [CR]Scan Offensivo[C] e [CR]Scan Difensivo[C] in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+4%[C] (max 3)"
+description.pt = "[CPASSIVE01]Lago de chutes[C]\\nPor cada colega com [CR]Escâner Ofensivo[C] e [CR]Escâner Defensivo[C] em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+4%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]シュートの池[C]\\nピッチ上の[CR]スーパースキャン[C]と[CR]スーパースキャン[C]を持つの味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+4％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]射门之池[C]\\n场上每有1名持有[CR]超级扫描[C]和[CR]超级扫描[C]的队友：\\n[CPASSIVE01]射门[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]射門之池[C]\\n場上每有1名持有[CR]超級掃描[C]和[CR]超級掃描[C]的隊友：\\n[CPASSIVE01]射門[C]威力[CPASSIVE01]+4%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02024110"
+hair = "#585E93"
+face = "#D6A05A"
+iris = "#BF3746"
+skin = "#D6A05A"

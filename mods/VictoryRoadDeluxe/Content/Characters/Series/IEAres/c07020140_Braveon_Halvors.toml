@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "braveon_halvors"  # Braveon Halvors
+
+[edit.moves]
+whs00280 = 13  # Reflect Buster
+whs00530 = 20  # Kung Fu Fighting
+whs00720 = 30  # Eagle Buster
+whd00430 = 38  # Body Shield
+
+[[edit.cards]]
+id = "c07020140"  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 261, control = 251, technique = 232, pressure = 196, physical = 197, intelligence = 211, agility = 185, freedom = 137 }
+cells = { rogue_rarity = 2 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c07020140"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Braveon Halvors: Shield Body
+[[edit.embed.add]]
+id = "c07020140_shield_body"
+blocks = ["gx_ares_score_trailing", "gx_ares_techniquepower_self_block_8", "gx_ares_card_c07020140"]
+icon = "VictoryRoadDeluxe.passive_block_self_trailing"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c07020140"
+passive = "c07020140_shield_body"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "gx_ares_card_c07020140"
+passive = "signature_c07020140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c07020140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Shield Body[C]\\nWhen losing: [CPASSIVE01]block[C] power [CPASSIVE01]+8%[C]"
+description.es = "[CPASSIVE01]Cuerpo de escudo[C]\\nSi va perdiendo: poder de [CPASSIVE01]bloqueo[C] [CPASSIVE01]+8 %[C]"
+description.fr = "[CPASSIVE01]Corps bouclier[C]\\nSi son équipe est menée :\\npuissance de [CPASSIVE01]blocage[C] [CPASSIVE01]+8 %[C]"
+description.de = "[CPASSIVE01]Schildkörper[C]\\nBei Rückstand: [CPASSIVE01]Block[C]-Stärke [CPASSIVE01]+8 %[C]"
+description.it = "[CPASSIVE01]Corpo scudo[C]\\nSe è in svantaggio: potenza di [CPASSIVE01]blocco[C] [CPASSIVE01]+8%[C]"
+description.pt = "[CPASSIVE01]Corpo de escudo[C]\\nSe estiver perdendo: poder de [CPASSIVE01]bloqueio[C] [CPASSIVE01]+8%[C]"
+description.ja = "[CPASSIVE01]盾の体[C]\\nビハインド中：[CPASSIVE01]ブロック[C]威力[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]盾之躯[C]\\n落后时：[CPASSIVE01]拦截[C]威力[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]盾之軀[C]\\n落後時：[CPASSIVE01]攔截[C]威力[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c07020140"
+hair = "#373F42"
+face = "#FBC8A0"
+iris = "#D45163"
+skin = "#FBC8A0"

@@ -35,6 +35,13 @@ default = "#/menu/200_icon/26_icon_nm_season/nm05501_season00.g4tx:nm05501_seaso
 description = "Free-size picture for a mod's own screens"
 placement = "own_atlas"
 
+[kind.technique_preview]
+description = "A move's 16:9 preview picture: the preview.png of its folder (layout.toml [owner_folder_files] preview), one picture per atlas, loaded when a screen shows it"
+placement = "own_atlas"
+per_atlas = 1
+# the menu themes (dark, contrast) leave the pictures in their true colours
+theme_keep = true
+
 [kind.emblem]
 description = "Team emblem (crest): declared with the team type"
 placement = "delegated"

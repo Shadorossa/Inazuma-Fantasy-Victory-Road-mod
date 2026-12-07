@@ -1,0 +1,31 @@
+type = "VRFW.ShotFx"
+# Grand Fenrir: the in-flight aura made from the cut-in's shot cut (c0400, 398-404): the white head and purple flames
+# round the ball, the wolf head pointing along the flight by its own long axis (align_to on the head pieces), the line
+# and twists held on the flight (onto_flight), the twists spinning on and the line, twists and flames coming out of the
+# kick point (reveal, tail fade 0.3); the loop's texture flows in whole periods. Plan:
+# docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step outside
+# it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "grand_fenrir"
+title = "Grand Fenrir"
+techniques = ["whs01060"]
+event = "ev60_01060"
+source = "ev60010600"
+object = "ev6106gf00"
+cut = "c0400"
+parts = ["_400_BallAura", "_700_BallAura", "_450_BallHead", "_750_BallHead", "_430_BallAura_b", "_690_BallAura_b", "_604_line_01", "_540_twist_01", "_550_twist_02", "_640_twist_03", "_650_twist_04", "_828_wind_sc_01a", "_884_wind_sc_02a", "_380_wind_sc_03a", "_324_wind_sc_04a"]
+kick_frame = 398
+hold_frame = 404
+flight = [398, 410]
+spin = ["_540_twist_01", "_550_twist_02", "_640_twist_03", "_650_twist_04"]
+align_to = ["_400_BallAura", "_700_BallAura"]
+onto_flight = [{ joint = "j_ball_set", along = ["_604_line_01"] }]
+whole_flows = true
+from_start = true
+hold_single_tracks = true
+reveal = ["_430_BallAura_b", "_690_BallAura_b", "_604_line_01", "_540_twist_01", "_550_twist_02", "_640_twist_03", "_650_twist_04", "_400_BallAura", "_700_BallAura", "_450_BallHead", "_750_BallHead"]
+tail_fade = 0.3
+side_dist = 10.0
+side_back = 3.0

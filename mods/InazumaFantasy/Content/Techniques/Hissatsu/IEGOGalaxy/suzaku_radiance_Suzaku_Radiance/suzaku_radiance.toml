@@ -1,0 +1,82 @@
+type = "VRFW.Hissatsu"
+schema = 3
+# Suzaku Totem: a new fire totem, Suzaku (Celestial) of Yo-kai Watch 4++ on the skeleton of the Phoenichias totem
+# (wso000180, model a000180), with its own model a900010 (Content/Techniques/Hypertechniques/Soul/a900010_Suzaku/Models, row Content/Characters/move_models.toml). Its move, Suzaku
+# Radiance, is the Peacock's «Radiance» cut-in (ev61_01340, the move of Phoenichias too) with Suzaku in it. The model,
+# its packs (Content/Techniques/Hissatsu/IEGOGalaxy/suzaku_radiance_Suzaku_Radiance/Event/ev61_01340, Content/Techniques/Hypertechniques/Soul/a900010_Suzaku/Event/ev83_00010: the Peacock's with the joint positions rebased on Suzaku's
+# skeleton) and its menu pictures are built in the scratch folder D:/agents/suzakutotem/tools (build_rig.py,
+# build_game_files.py, build_icons.py) and frozen: `_frozen_assets.tsv` beside the files (family `release_assets`). Owner defaults 2026-11-18:
+# name, fire element, offensive totem, the move; he may change them.
+
+[[add]]
+id = "suzaku_radiance"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+base = "who01341"  # Phoenichias Radiance: the same cut-in, power and TP
+users = 1
+element = "fire"
+name.es = "Fulgor de Suzaku"
+name.en = "Suzaku Radiance"
+name.fr = "Rayonnement de Suzaku"
+name.de = "Suzaku-Glanz"
+name.it = "Fulgore di Suzaku"
+name.pt = "Brilho de Suzaku"
+name.ja = "スザク・ブラインド"
+name.zh_hans = "朱雀眩光"
+name.zh_hant = "朱雀奪目"
+description.es = "Suzaku despliega sus plumas de fuego\ny su fulgor ciega al rival."
+description.en = "Suzaku spreads its feathers of fire\nand its radiance blinds the rival."
+description.fr = "Suzaku déploie ses plumes de feu et\nson éclat aveugle l'adversaire."
+description.de = "Suzaku breitet seine Feuerfedern aus\nund sein Glanz blendet den Gegner."
+description.it = "Suzaku spiega le sue piume di fuoco e\nil suo fulgore acceca l'avversario."
+description.pt = "Suzaku abre as suas penas de fogo e o\nseu brilho cega o adversário."
+description.ja = "スザクが炎の羽を広げ\nその輝きで相手の目をくらませる！"
+description.zh_hans = "朱雀展开火焰之羽，\n炫目的光芒令对手目眩。"
+description.zh_hant = "朱雀展開火焰之羽，\n奪目的光芒令對手目眩。"
+  # The whole Radiance cut-in with Suzaku's packs (`assigned`) and its own banner.
+[add.animation]
+from = "ev61_01340"
+id = "ev61_91340"
+telop = "suzaku_radiance"  # its own banner (Telops/suzaku_radiance.toml)
+assigned = ["a900010"]
+
+# The totem: a copy of the Phoenichias totem's command with its own model, name, fire element and move. It gets its own
+# manual item (redeem code Content/RedeemCodes/suzakuftsy.toml).
+[[VRFW.HissatsuAuraCommand]]
+id = "wso_fantasy_a900010"
+shop_lock = "VictoryRoadDeluxe.earned_rows"
+from = "wso000180"
+manual = true
+technique = "suzaku_radiance"
+name.es = "Tótem Suzaku"
+name.en = "Suzaku Totem"
+name.fr = "Totem Suzaku"
+name.de = "Suzaku-Totem"
+name.it = "Totem di Suzaku"
+name.pt = "Totem: Suzaku"
+name.ja = "ソウル・スザク"
+name.zh_hans = "魂兽·朱雀"
+name.zh_hant = "魂獸·朱雀"
+description.es = "Un ave celestial de fuego que guarda el sur.\nSus plumas arden con el brillo del sol."
+description.en = "A celestial bird of fire that guards the south.\nIts feathers burn with the light of the sun."
+description.fr = "Un oiseau céleste de feu qui garde le sud.\nSes plumes brûlent de l'éclat du soleil."
+description.de = "Ein himmlischer Feuervogel, der den Süden\nbewacht. Seine Federn glühen wie die Sonne."
+description.it = "Un uccello celeste di fuoco che protegge il sud.\nLe sue piume ardono della luce del sole."
+description.pt = "Uma ave celeste de fogo que guarda o sul.\nAs suas penas ardem com a luz do sol."
+description.ja = "南を守る炎の霊鳥。\nその羽は太陽の光のように燃えている。"
+description.zh_hans = "守护南方的火焰神鸟。\n其羽毛如阳光般燃烧。"
+description.zh_hant = "守護南方的火焰神鳥。\n其羽毛如陽光般燃燒。"
+# aura_chara = its model; element 3 = fire (as wso000440, the fire totem Brachias); order after Phoenichias (2110).
+cells = { aura_chara = { crc = "a900010" }, element = 3, order = 2115 }
+
+# The cut-in's totem is the performer's own Suzaku, whose packs the event ships; its cries are Phoenichias's sounds
+# (the game's sound groups name a sound set per totem model, and a900010 has none of its own).
+[[VRFW.HissatsuEventEnv]]
+event = "ev61_91340"
+tag_words = { set = { a900010 = "a900010" } }
+snd_tag_words = { set = { a900010 = "a000180" } }
+
+# The totem summon (ev83_00010_1, the event of every totem command): its actor group sends only the game's own totems to
+# other packs, so a900010 plays its own pack (Content/Techniques/Hypertechniques/Soul/a900010_Suzaku/Event/ev83_00010); its sounds are Phoenichias's as above.
+[[VRFW.HissatsuEventEnv]]
+event = "ev83_00010_1"
+snd_tag_words = { set = { a900010 = "a000180" } }

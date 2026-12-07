@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "jack_tradesman"  # Jack Tradesman
+
+[edit.moves]
+whs00550 = 22  # Gyro Head
+whs00170 = 34  # Dynamite Shot
+who00170 = 42  # Mole Fake
+whs00540 = 48  # Double Grenade
+
+[[edit.cards]]
+id = "c01009100"  # FW/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 242, control = 254, technique = 235, pressure = 201, physical = 170, intelligence = 213, agility = 176, freedom = 91 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009100"
+tags = ["striker", "trickster"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Jack Tradesman: Bold Strike
+[[edit.embed.add]]
+id = "c01009100_bold_strike"
+blocks = ["ie1_when_duel_won_by_self", "ie1_stack_max3_0s_per_half", "ie1_tensioncost_self_shoot_minus3", "ie1_card_c01009100"]
+icon = "VictoryRoadDeluxe.passive_tension_cost_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009100"
+passive = "c01009100_bold_strike"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009100"
+passive = "signature_c01009100"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009100"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Bold Strike[C]\\nOn winning a duel: tension cost of [CPASSIVE01]shot[C] moves [CPASSIVE01]-3%[C]\\n(stacks up to 3 times per half)"
+description.es = "[CPASSIVE01]Golpeo audaz[C]\\nAl ganar un duelo: coste de tensión de [CPASSIVE01]tiro[C] [CPASSIVE01]-3 %[C]\\n(acumulable hasta 3 veces por parte)"
+description.fr = "[CPASSIVE01]Frappe hardie[C]\\nEn gagnant un duel : coût de tension de [CPASSIVE01]tir[C] [CPASSIVE01]-3 %[C]\\n(cumulable jusqu'à 3 fois par mi-temps)"
+description.de = "[CPASSIVE01]Mutiger Schlag[C]\\nBei gewonnenem Duell:\\nSpannungskosten von [CPASSIVE01]Schuss[C] [CPASSIVE01]-3 %[C] (bis zu 3× pro Halbzeit stapelbar)"
+description.it = "[CPASSIVE01]Colpo audace[C]\\nQuando vince un duello: costo tensione di [CPASSIVE01]tiro[C] [CPASSIVE01]-3%[C]\\n(cumulabile fino a 3 volte per tempo)"
+description.pt = "[CPASSIVE01]Chute audaz[C]\\nAo ganhar um duelo: custo de tensão de [CPASSIVE01]chute[C] [CPASSIVE01]-3%[C]\\n(acumulável até 3 vezes por tempo)"
+description.ja = "[CPASSIVE01]果敢な強打[C]\\nデュエル勝利時：[CPASSIVE01]シュート[C]のテンション消費[CPASSIVE01]-3％[C]\\n（ハーフごとに最大3回累積）"
+description.zh_hans = "[CPASSIVE01]果敢击球[C]\\n赢得对决时：[CPASSIVE01]射门[C]的士气消耗[CPASSIVE01]-3%[C]\\n（每半场最多叠加3次）"
+description.zh_hant = "[CPASSIVE01]果敢擊球[C]\\n贏得對決時：[CPASSIVE01]射門[C]的士氣消耗[CPASSIVE01]-3%[C]\\n（每半場最多疊加3次）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009100"
+hair = "#435770"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

@@ -1,0 +1,27 @@
+type = "VRFW.Menu"
+# The frame-only stamina gauge for HUD sprite layers (docs/framework/hud-quad.md §1b): a copy of the retail layout of
+# btl06_13_stamina_gauge whose label, empty and fill quads are shrunk to no size, so only the frame quad _hp_base01 (the
+# one a layer gives its sprite) can be seen. The gauge's animations move only _pos_base01 / _pos_hp01 and play material
+# tracks (fade, blink, hide) that show those quads again after a runtime hide; with no size they draw nothing whatever
+# the animations do and whatever scale a layer takes, with no engine call. (Moving them 20000 units right did not hold:
+# a layer scaled down for a small sprite, like Furor's sparkles at ~0.02, brought them back on screen.) The size is a
+# quad joint's local scale; not 0, so the joint keeps an inverse bind matrix (as card_layout.rs LEFT_OUT_SCALE). An
+# object copied from btl06_13_stamina_gauge uses it with
+# `set = [{ parameter = "SkeletonAnime", values = { 1 = "<file below>" } }]`.
+schema = 2
+
+[[VRFW.MenuLayout]]
+file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
+from = "common/menu/02_btl/btl06/btl06_13/btl06_13.g4pkm"
+joint = "_gtxt_stamina01"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
+joint = "_hp_empty01"
+scale = [0.0001, 0.0001, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/02_btl/btl06/vrfw_hud_frame/vrfw_hud_frame.g4pkm"
+joint = "_hp_bar02"
+scale = [0.0001, 0.0001, 1.0]

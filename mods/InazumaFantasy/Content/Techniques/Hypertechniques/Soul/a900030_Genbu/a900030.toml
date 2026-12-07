@@ -1,0 +1,72 @@
+type = "VRFW.Model"
+schema = 1
+# Genbu's totem: its model (the built files in Models/) and, embedded in its record, its menu row and its Victory
+# Road Deluxe Spirit values; its summon banner is Telops/a900030.toml; its own game files are the [[VRFW.Game.File]] records at the end: its menu portrait (Portraits/),
+# its summon pack (Event/ev83_00010/), its soul effect picture (Effects/) and its menu loop pack (Animations/) (docs/framework/mod-layout-v2.md section 1.2, Souls).
+
+[[add]]
+id = "a900030"
+# Genbu's totem: the Yo-kai Watch 4++ model of Genbu (Celestial) on its own Yo-kai
+# Watch 4 skeleton (w00110000), scaled to the Grizzly totem's size; row Content/Characters/MoveModels/move_models.toml.
+format = "native"
+files = "Models"
+game_path = "chr/_waza/a900030"
+kind = "prop"
+
+[[add.embed]]
+type = "VRFW.Game.Table"
+schema = 1
+game_path = "gamedata/menu/chara_menu_resource"
+
+# Genbu's totem: a copy of the Grizzly totem's row with its own portrait and soul effect.
+[[add.embed.VRFW.Game.TableKeyed]]
+table = "menu/chara_menu_resource_info"
+[[add.embed.VRFW.Game.TableKeyed.add]]
+key = "a900030"
+from = "a000150"
+cells = { c14 = "200_icon/10_icon_chr/aura_soul/a900030.g4tx", c15 = "200_icon/10_icon_chr/aura_soul/a900030_l.g4tx", c16 = "220_img/soul_effect/ef_wso_fantasy_a900030.g4tx" }
+
+[[add.embed]]
+type = "VictoryRoadDeluxe.Totem"
+schema = 1
+if_mod = "VictoryRoadDeluxe"
+# its SP per level, its level-up cost group (that of the Galaxy soul it copies) and its six reel slots
+
+[[add.embed.add]]
+id = "wso_fantasy_a900030"  # Genbu: the values of the Grizzly totem, whose events it uses
+sp = [100, 120, 150, 200, 270]
+level_costs = "slow"
+roulette = ["invincible:2", "miss", "dribble_up:2", "miss", "invincible:1", "dribble_up:1"]
+
+[[add.embed]]
+type = "VRFW.Menu.Loop"
+schema = 1
+
+# Its menu loop (owner 2026-12-06: each Yo-kai totem plays the motion that suits it best on the «Habilidades» totem
+# tab, Victory Road Deluxe's keshin_skill_model): its own Yo-kai Watch 4 battle stand loop (`戦1立ち1L` of w00110000, 201 frames), on its
+# own skeleton at its model's scale: a slow, heavy breathing stance. Built by the scratch script
+# tools/InazumaFantasy/yw4/totem_menu_loops.py (scratch repo); its pack is Animations/ (record at the end).
+[[add.embed.add]]
+id = "a900030"
+model = "a900030"
+auras = ["wso_fantasy_a900030"]
+clip = "menu_std01"
+pack = "common/anims/fantasy_totems/menu_a900030.g4pk"
+
+# Its own game files: the menu portrait (the chara_menu_resource row's c15), the summon pack of the totem event
+# ev83_00010 (every totem's summon), the soul effect picture (c16) and the menu loop pack (its VRFW.Menu.Loop above).
+[[VRFW.Game.File]]
+folder = "Portraits"
+game_path = "menu/200_icon/10_icon_chr/aura_soul"
+
+[[VRFW.Game.File]]
+folder = "Event/ev83_00010"
+game_path = "event/ev83/ev83_00010"
+
+[[VRFW.Game.File]]
+folder = "Effects"
+game_path = "menu/220_img/soul_effect"
+
+[[VRFW.Game.File]]
+folder = "Animations"
+game_path = "anims/fantasy_totems"

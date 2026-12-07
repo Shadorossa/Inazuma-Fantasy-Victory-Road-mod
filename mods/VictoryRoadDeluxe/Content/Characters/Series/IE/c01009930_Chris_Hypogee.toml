@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "chris_hypogee"  # Chris Hypogee
+
+[edit.moves]
+whd00140 = 21  # Defence Scan
+whs00170 = 26  # Dynamite Shot
+who00320 = 33  # Bubble Gum
+whs01100 = 68  # The Dawn
+
+[[edit.cards]]
+id = "c01009930"  # MF/FW · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 154, control = 275, technique = 285, pressure = 155, physical = 177, intelligence = 213, agility = 170, freedom = 113 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01009930"
+tags = ["trickster", "brain"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Chris Hypogee: Steady Fervor
+[[edit.embed.add]]
+id = "c01009930_steady_fervor"
+blocks = ["ie1_when_interval_60_by_self", "ie1_tension_1", "ie1_card_c01009930"]
+icon = "VictoryRoadDeluxe.passive_tension_self_event"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01009930"
+passive = "c01009930_steady_fervor"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01009930"
+passive = "signature_c01009930"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01009930"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Steady Fervor[C]\\nEvery 60 s: team tension [CPASSIVE01]+1[C]"
+description.es = "[CPASSIVE01]Ardor constante[C]\\nCada 60 s: tensión del equipo [CPASSIVE01]+1[C]"
+description.fr = "[CPASSIVE01]Ardeur constante[C]\\nToutes les 60 s : tension de son équipe [CPASSIVE01]+1[C]"
+description.de = "[CPASSIVE01]Beständige Glut[C]\\nAlle 60 s: Spannung seines Teams [CPASSIVE01]+1[C]"
+description.it = "[CPASSIVE01]Ardore costante[C]\\nOgni 60 s: tensione della sua squadra [CPASSIVE01]+1[C]"
+description.pt = "[CPASSIVE01]Ardor constante[C]\\nA cada 60 s: tensão do seu time [CPASSIVE01]+1[C]"
+description.ja = "[CPASSIVE01]不変の熱気[C]\\n60秒ごと：自チームのテンション[CPASSIVE01]+1[C]"
+description.zh_hans = "[CPASSIVE01]不变热情[C]\\n每60秒：己方的士气[CPASSIVE01]+1[C]"
+description.zh_hant = "[CPASSIVE01]不變熱情[C]\\n每60秒：己方的士氣[CPASSIVE01]+1[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01009930"
+hair = "#747239"
+face = "#E7B06F"
+iris = "#000000"
+skin = "#E7B06F"

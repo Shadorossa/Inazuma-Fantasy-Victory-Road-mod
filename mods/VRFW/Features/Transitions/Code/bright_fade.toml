@@ -1,0 +1,76 @@
+type = "VRFW.Game.Code"
+schema = 2
+
+# The one always-on detour on the game's bright fade FadeLayerTo (Render.BrightFadeLayer); every framework service that changes a fade adds its native answer here.
+# Pre: the fade's seconds scaled by the PC pacing preset (tables VRFW.PcPacing and VRFW.PcPacing.PlayModes, Features/Transitions/Scripts/pc_pacing.lua).
+# Post: the PC pacing fade colour (table VRFW.PcPacing.FadeColour, black) on its scope, else the theme's fade colour (table Theme.FadeWhite, formulas in theme.toml).
+# The first post answer that gives a colour wins, so the pacing colour goes first.
+
+# A fade of SECONDS scaled by SCALE, never shorter than FLOOR (a fade already shorter than FLOOR keeps its own length).
+[[VRFW.Formula]]
+name = "PcPacing.FadeSeconds"
+parameters = ["SECONDS", "SCALE", "FLOOR"]
+value = "max(SECONDS * SCALE, min(SECONDS, FLOOR))"
+
+# Whether a colour R, G, B is the PC pacing fade colour (VRFW.PcPacing.FadeColour, written as f32 by the colour answers below).
+[[VRFW.Formula]]
+name = "PcPacing.IsFadeColour"
+parameters = ["R", "G", "B"]
+value = "(abs(R - lookup(VRFW.PcPacing.FadeColour, 0)) < 0.002) * (abs(G - lookup(VRFW.PcPacing.FadeColour, 1)) < 0.002) * (abs(B - lookup(VRFW.PcPacing.FadeColour, 2)) < 0.002)"
+
+[[VRFW.Hook]]
+name = "BrightFade.Layer"
+game = "Render.BrightFadeLayer"
+kind = "function"
+
+# Duration (args[5], seconds) of a fade of a scoped layer (args[2], an entry of VRFW.PcPacing) while the engine's play mode is a scoped one
+# (VRFW.PcPacing.PlayModes), outside a match and with no network session, each read at this fade: the PC preset's scale and floor.
+# Anything unreadable, the Retail preset (both tables empty) or another layer leaves the game's seconds.
+[[VRFW.Hook.answer]]
+phase = "pre"
+when = [
+  { value = "state(net.session)", equals = 0 },
+  { value = "state(match.in_match)", equals = 0 },
+  { value = "state(match.play_mode)", in_table = "VRFW.PcPacing.PlayModes" },
+]
+value = "PcPacing.FadeSeconds(args[5], lookup(VRFW.PcPacing:fade_scale, mask(args[2], 0xFFFFFFFF)), lookup(VRFW.PcPacing:fade_floor_s, mask(args[2], 0xFFFFFFFF)))"
+write = "args[5]"
+
+# Start colour of a scoped layer (args[2] in VRFW.PcPacing) outside a match and the play modes that keep white fades
+# (VRFW.PcPacing.WhitePlayModes): a white start (args[3] = 1, 1, 1) of a recoloured fade takes the pacing colour.
+# The Retail preset (tables empty) leaves it to the theme's answers below.
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "mask(args[2], 0xFFFFFFFF)", in_table = "VRFW.PcPacing" },
+  { value = "state(match.in_match)", equals = 0 },
+  { value = "state(match.play_mode)", not_in_table = "VRFW.PcPacing.WhitePlayModes" },
+]
+each = { count = "3", max = 3 }
+value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3]]:f32 == 1) * ([args[3] + 4]:f32 == 1) * ([args[3] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32"
+
+# Target colour on the same scope: a white target (args[4] = 1, 1, 1) of a fade that starts on the pacing colour or is recoloured takes it.
+[[VRFW.Hook.answer]]
+phase = "post"
+when = [
+  { value = "mask(args[2], 0xFFFFFFFF)", in_table = "VRFW.PcPacing" },
+  { value = "state(match.in_match)", equals = 0 },
+  { value = "state(match.play_mode)", not_in_table = "VRFW.PcPacing.WhitePlayModes" },
+]
+each = { count = "3", max = 3 }
+value = "if(max(PcPacing.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 4]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 8]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4]]:f32 == 1) * ([args[4] + 4]:f32 == 1) * ([args[4] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32 == 1), lookup(VRFW.PcPacing.FadeColour, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32"
+
+# Start colour: a white start (args[3] = 1, 1, 1) of a recoloured fade takes the theme's colour, channel by channel.
+[[VRFW.Hook.answer]]
+phase = "post"
+each = { count = "3", max = 3 }
+value = "if(Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF)) * ([args[3]]:f32 == 1) * ([args[3] + 4]:f32 == 1) * ([args[3] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + i * 4]:f32"
+
+[[VRFW.Hook.answer]]
+phase = "post"
+each = { count = "3", max = 3 }
+value = "if(max(Theme.IsFadeColour([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 4]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 8]:f32), Theme.FadeRecoloured([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x0C]:f32, [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x1C]:f32, mask(args[2], 0xFFFFFFFF))) * ([args[4]]:f32 == 1) * ([args[4] + 4]:f32 == 1) * ([args[4] + 8]:f32 == 1) * ([args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32 == 1), lookup(Theme.FadeWhite, i), [args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32)"
+write = "[args[1] + mask(args[2], 0xFFFFFFFF) * 0x3C + 0x10 + i * 4]:f32"

@@ -16,7 +16,7 @@ rows = { type = "string", required = true, doc = "\"families\": one row per tech
 text = { type = "string", required = true, doc = "text key of the tab's name (shown under the tab icons)" }
 base_text = { type = "string", default = "", doc = "rows = \"mods\": text key of the row of the game's own techniques" }
 none_text = { type = "string", default = "", doc = "rows = \"series\": text key of the row of the game moves no series holds (no text key: no such row)" }
-list = { type = "records", doc = "rows = \"listed\": the tab's rows in order", fields = { name = { type = "name", doc = "the row's name (the list menu finds the row by it)" }, text = { type = "string", doc = "text key of the row's label" } } }
+list = { type = "records", doc = "rows = \"listed\": the tab's rows in order", fields = { name = { type = "name", doc = "the row's name (the list menu finds the row by it)" }, text = { type = "string", doc = "text key of the row's label" }, option = { type = "bool", doc = "true: a setting of the list, not a filter: ticked by default, kept for the session, never counted as a ticked filter row (VRFW.technique_filter.option)" } } }
 icon = { type = "string", default = "icon_list_tab_filter09", doc = "tab icon: a sprite of the window's tab icon atlas (icon_list_tab_filter.g4tx); <icon>_off is its unfocused look" }
 symbol = { type = "string", default = "filter_symbol09", doc = "the window's background symbol while the tab is shown (a sprite of win07_01.g4tx)" }
 

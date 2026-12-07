@@ -1,0 +1,85 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "eddy_pentaris"  # Eddy Pentaris
+
+[edit.moves]
+whk00020 = 1  # Power Shield
+whk00040 = 29  # Shot Pocket
+whk00280 = 45  # Table-Turner
+whk00080 = 45  # Triple Defence
+
+[[edit.cards]]
+id = "c02029070"  # GK/DF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 209, technique = 211, pressure = 198, physical = 251, intelligence = 204, agility = 235, freedom = 97 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02029070"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Eddy Pentaris: Cliff Watchtower
+[[edit.embed.add]]
+id = "c02029070_cliff_watchtower"
+blocks = ["ie2_clock_last_third", "ie2_techniquepower_self_catch_3", "ie2_card_c02029070"]
+icon = "VictoryRoadDeluxe.passive_catch_self_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02029070"
+passive = "c02029070_cliff_watchtower"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02029070"
+passive = "signature_c02029070"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02029070"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cliff Watchtower[C]\\nIn the last third of each half: [CPASSIVE01]catch[C] power [CPASSIVE01]+3%[C]"
+description.es = "[CPASSIVE01]Atalaya de acantilado[C]\\nEn el último tercio de cada parte:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+3 %[C]"
+description.fr = "[CPASSIVE01]Tour de guet de falaise[C]\\nDans le dernier tiers de chaque mi-temps :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+3 %[C]"
+description.de = "[CPASSIVE01]Klippen-Wachturm[C]\\nIm letzten Drittel jeder Halbzeit:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+3 %[C]"
+description.it = "[CPASSIVE01]Torre di guardia della scogliera[C]\\nNell'ultimo terzo di ogni tempo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+3%[C]"
+description.pt = "[CPASSIVE01]Atalaia da falésia[C]\\nNo último terço de cada tempo: poder de [CPASSIVE01]defesa[C] [CPASSIVE01]+3%[C]"
+description.ja = "[CPASSIVE01]断崖の物見櫓[C]\\n各ハーフの最後の3分の1：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]悬崖瞭望塔[C]\\n每个半场的最后三分之一：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]懸崖瞭望塔[C]\\n每個半場的最後三分之一：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02029070"
+hair = "#FFEF96"
+face = "#FFE1B1"
+iris = "#111110"
+skin = "#FFE1B1"

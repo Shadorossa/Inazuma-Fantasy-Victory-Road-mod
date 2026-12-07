@@ -16,7 +16,8 @@ doc = "a tab of the emblem picker, shown on the pages after the game's series ta
 order = { type = "int", doc = "place among the mods' tabs: lower comes first (default 0), then by key" }
 icon = { type = "string", required = true, doc = "sprite name of the tab icon atlas (menu/200_icon/16_icon_list_tab/icon_list_tab) shown on the focused tab" }
 icon_off = { type = "string", doc = "sprite name of the unfocused tab (default: icon)" }
-emblems = { type = "strings", ref = "emblem", doc = "the emblems the tab lists: 0x… ids or keys (em070001); default: every emblem the mod declares (its item_emblem rows of content\\base_tables\\gamedata\\item\\item_config.toml and the emblems its teams make from an image)" }
+emblems = { type = "strings", ref = "emblem", doc = "the emblems the tab lists: 0x… ids or keys (em070001); default: every emblem the mod declares (its item_emblem rows of content\\base_tables\\gamedata\\item\\item_config.toml, the emblems its teams make from an image, and the new crest items (`VRFW.Item` category `emblem`) of the mod and of its parts with an id of their own)" }
+exclusive = { type = "bool", default = false, doc = "the tab's new crest items leave the game's series: their item series row is emptied, so only «Todos» and this tab list them (not with `emblems` or `when`; docs/framework/kit-tabs.md)" }
 when = { type = "when", doc = "conditions on the declaring mod's config: all must hold, else the declaration is left out" }
 
 [add.entry.EmblemTab.id]

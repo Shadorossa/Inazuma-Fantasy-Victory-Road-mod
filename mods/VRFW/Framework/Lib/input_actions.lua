@@ -33,7 +33,8 @@ local function key_index(v)
   return nil
 end
 
--- One action record as { id, name (the command), command (its crc32), category, pad, key, pad_mask, vk, mod }.
+-- One action record as { id, name (the command), command (its crc32), category, pad, key, pad_mask, vk, focus ("" when
+-- none: the focused thing it acts on in its screens, VRFW.focus.acts), mod }.
 local function entry_of(a, mod)
   local pad, key = pad_index(a.pad), key_index(a.keyboard)
   return {
@@ -41,6 +42,7 @@ local function entry_of(a, mod)
     pad = pad or -1, key = key or -1,
     pad_mask = pad and math.floor(2 ^ pad) or 0,
     vk = (key ~= nil and key <= 25) and (string.byte("A") + key) or 0,
+    focus = type(a.focus) == "string" and a.focus or "",
     mod = mod,
   }
 end

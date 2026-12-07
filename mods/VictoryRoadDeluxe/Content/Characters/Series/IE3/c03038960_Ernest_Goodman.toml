@@ -1,0 +1,91 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ernest_goodman"  # Ernest Goodman
+
+[edit.moves]
+who00430 = 19  # Southern Cross
+whs00310 = 25  # Divine Arrows
+whs00970 = 59  # Excalibur
+whs00480 = 75  # The Earth
+
+[[edit.cards]]
+id = "c03038960"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 238, control = 242, technique = 247, pressure = 203, physical = 163, intelligence = 228, agility = 186, freedom = 57 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03038960"
+tags = ["brain", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03038960_gift_of_the_breeze"
+blocks = ["ie3_clock_last_third", "ie3_stat_team_technique_6_mystic", "ie3_card_c03038960"]
+icon = "VictoryRoadDeluxe.passive_technique_team_clock"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03038960"
+passive = "c03038960_gift_of_the_breeze"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Stat]]
+id = "ie3_stat_team_technique_6_mystic"
+value = 6
+mode = "percent"
+stats = ["technique"]
+target = "team"
+trait = "ie3_trait_mystic"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03038960"
+passive = "signature_c03038960"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03038960"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Gift of the Breeze[C]\\nIn the last third of each half:\\ntechnique [CPASSIVE01]+6%[C] for every «Mystic» teammate"
+description.es = "[CPASSIVE01]Don de la brisa[C]\\nEn el último tercio de cada parte:\\ntécnica [CPASSIVE01]+6 %[C] para cada compañero «Místico»"
+description.fr = "[CPASSIVE01]Don de la brise[C]\\nDans le dernier tiers de chaque mi-temps :\\ntechnique [CPASSIVE01]+6 %[C] pour chaque coéquipier «Mystique»"
+description.de = "[CPASSIVE01]Gabe der Brise[C]\\nIm letzten Drittel jeder Halbzeit:\\nTechnik [CPASSIVE01]+6 %[C] für jeden «Mystiker»-Mitspieler"
+description.it = "[CPASSIVE01]Dono della brezza[C]\\nNell'ultimo terzo di ogni tempo:\\ntecnica [CPASSIVE01]+6%[C] per ogni compagno «Mistico»"
+description.pt = "[CPASSIVE01]Dom da brisa[C]\\nNo último terço de cada tempo:\\ntécnica [CPASSIVE01]+6%[C] para cada colega «Místico»"
+description.ja = "[CPASSIVE01]そよ風の天賦[C]\\n各ハーフの最後の3分の1：\\n「神秘」の味方全員のテクニック[CPASSIVE01]+6％[C]"
+description.zh_hans = "[CPASSIVE01]微风之天赋[C]\\n每个半场的最后三分之一：\\n所有「神秘」的队友的技术[CPASSIVE01]+6%[C]"
+description.zh_hant = "[CPASSIVE01]微風之天賦[C]\\n每個半場的最後三分之一：\\n所有「神秘」的隊友的技術[CPASSIVE01]+6%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03038960"
+hair = "#354757"
+face = "#F1B67B"
+iris = "#437A70"
+skin = "#F1B67B"

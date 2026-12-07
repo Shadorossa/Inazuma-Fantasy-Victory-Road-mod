@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "chip_spacek"  # Chip Spacek
+
+[edit.moves]
+whk00050 = 13  # Warp Space
+whk00410 = 13  # Wormhole
+whk00270 = 37  # Aurora Curtain
+whk00060 = 51  # Counter Strike
+
+[[edit.cards]]
+id = "c02026630"  # GK/MF · mountain
+growth_pattern = 1
+rank = 3
+growth = "normal"
+stats = { kick = 223, control = 213, technique = 219, pressure = 220, physical = 247, intelligence = 236, agility = 251, freedom = 57 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c02026630"
+tags = ["wall"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c02026630_summit_glove"
+blocks = ["ie2_count_mountain_team_max4", "ie2_techniquepower_self_catch_2", "ie2_card_c02026630"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c02026630"
+passive = "c02026630_summit_glove"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie2_card_c02026630"
+passive = "signature_c02026630"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c02026630"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Summit Glove[C]\\nPer Mountain teammate on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C] (max 4)"
+description.es = "[CPASSIVE01]Guante de cima[C]\\nPor cada compañero de montaña en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 4)"
+description.fr = "[CPASSIVE01]Gant du sommet[C]\\nPar coéquipier Montagne sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 4)"
+description.de = "[CPASSIVE01]Gipfelhandschuh[C]\\nPro Berg-Mitspieler auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 4)"
+description.it = "[CPASSIVE01]Guanto della vetta[C]\\nPer ogni compagno Montagna in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 4)"
+description.pt = "[CPASSIVE01]Luva do cume[C]\\nPor cada colega de Montanha em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 4)"
+description.ja = "[CPASSIVE01]山頂のグローブ[C]\\nピッチ上の山属性の味方1人につき：[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]\\n（最大4人）"
+description.zh_hans = "[CPASSIVE01]山巅手套[C]\\n场上每有1名山属性的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+description.zh_hant = "[CPASSIVE01]山巔手套[C]\\n場上每有1名山屬性的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多4名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c02026630"
+hair = "#8E7263"
+face = "#FABC71"
+iris = ""
+skin = "#FABC71"

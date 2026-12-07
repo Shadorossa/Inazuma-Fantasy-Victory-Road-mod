@@ -1,0 +1,79 @@
+type = "VRFW.Menu"
+schema = 2
+
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+add_layer = { name = "vrfw_syn_row", object = "team16_03_synergy_chara_condition_list", count = 6, groups = [{ group = "equip_synergy_menu_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+add_layer = { name = "vrfw_syn_face", object = "team16_03_synergy_chara_condition_list", count = 72, groups = [{ group = "equip_synergy_menu_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+add_layer = { name = "vrfw_syn_crest", object = "vrfw_emblem_tile", count = 36, groups = [{ group = "equip_synergy_menu_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+add_layer = { name = "vrfw_syn_icon", object = "team16_03_synergy_chara_condition_list", count = 24, groups = [{ group = "equip_synergy_menu_list" }] }
+
+# The category tabs (docs/framework/synergy.md §10): the tab bar holds one tab per synergy category, up to the bar's
+# 10 tabs; R2 switches the slot the list equips (the screen's OnFunction takes VRFW.synergy_slot_switch).
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+layer = "cmn06_20_list_tab_item"
+count = 10
+
+[[VRFW.MenuPatch]]
+menu = "equip_synergy_menu"
+add_commands = [
+    { layer = "team05_03_synergy_list", input = "CMD_FUNCR2", command = "CMD_FUNCTION", arg = "VRFW.synergy_slot_switch" },
+]
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_syn_row", object = "team16_03_synergy_chara_condition_list", count = 6, groups = [{ group = "shop_menu_buy" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_syn_face", object = "team16_03_synergy_chara_condition_list", count = 72, groups = [{ group = "shop_menu_buy" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_syn_crest", object = "vrfw_emblem_tile", count = 36, groups = [{ group = "shop_menu_buy" }] }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_syn_icon", object = "team16_03_synergy_chara_condition_list", count = 24, groups = [{ group = "shop_menu_buy" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "vrfw_syn_row", object = "team16_03_synergy_chara_condition_list", count = 6, groups = [{ group = "team_dock_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "vrfw_syn_face", object = "team16_03_synergy_chara_condition_list", count = 72, groups = [{ group = "team_dock_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "vrfw_syn_crest", object = "vrfw_emblem_tile", count = 36, groups = [{ group = "team_dock_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_formation_menu"
+add_layer = { name = "vrfw_syn_icon", object = "team16_03_synergy_chara_condition_list", count = 24, groups = [{ group = "team_dock_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+add_layer = { name = "vrfw_syn_row", object = "team16_03_synergy_chara_condition_list", count = 6, groups = [{ group = "soccer_battle_setting_flow_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+add_layer = { name = "vrfw_syn_face", object = "team16_03_synergy_chara_condition_list", count = 72, groups = [{ group = "soccer_battle_setting_flow_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+add_layer = { name = "vrfw_syn_crest", object = "vrfw_emblem_tile", count = 36, groups = [{ group = "soccer_battle_setting_flow_formation_menu" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_battle_setting_flow_vs_menu"
+add_layer = { name = "vrfw_syn_icon", object = "team16_03_synergy_chara_condition_list", count = 24, groups = [{ group = "soccer_battle_setting_flow_formation_menu" }] }

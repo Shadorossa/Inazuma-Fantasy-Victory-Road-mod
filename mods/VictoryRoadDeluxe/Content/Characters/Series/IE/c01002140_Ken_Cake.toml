@@ -1,0 +1,88 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "ken_cake"  # Ken Cake
+
+[edit.moves]
+whs00190 = 5  # Spiral Shot
+whd00100 = 12  # Sumo Stomp
+whd00460 = 29  # Road Roller
+whs00530 = 53  # Kung Fu Fighting
+
+[[edit.cards]]
+id = "c01002140"  # FW/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 270, control = 261, technique = 189, pressure = 155, physical = 169, intelligence = 161, agility = 167, freedom = 139 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01002140"
+tags = ["rookie", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Ken Cake: Sweet Charge
+[[edit.embed.add]]
+id = "c01002140_sweet_charge"
+blocks = ["ie1_when_duel_won_by_teammate", "ie1_by_mountain", "ie1_stack_max1_15s", "ie1_techniquepower_self_shoot_8", "ie1_card_c01002140"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_event"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01002140"
+passive = "c01002140_sweet_charge"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.By]]
+id = "ie1_by_mountain"
+trait = "ie1_trait_mountain"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01002140"
+passive = "signature_c01002140"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01002140"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Sweet Charge[C]\\nWhen a Mountain teammate wins a duel:\\n[CPASSIVE01]shot[C] power [CPASSIVE01]+8%[C] for 15 s"
+description.es = "[CPASSIVE01]Embestida dulce[C]\\nCuando un compañero de montaña gana un duelo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+8 %[C] durante 15 s"
+description.fr = "[CPASSIVE01]Charge douce[C]\\nQuand un coéquipier Montagne gagne un duel :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+8 %[C] pendant 15 s"
+description.de = "[CPASSIVE01]Süßer Ansturm[C]\\nWenn ein Berg-Mitspieler ein Duell gewinnt:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+8 %[C] für 15 s"
+description.it = "[CPASSIVE01]Carica dolce[C]\\nQuando un compagno Montagna vince un duello:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+8%[C] per 15 s"
+description.pt = "[CPASSIVE01]Investida doce[C]\\nQuando um colega de Montanha ganha um duelo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+8%[C] durante 15 s"
+description.ja = "[CPASSIVE01]甘い突進[C]\\n山属性の味方のデュエル勝利時：[CPASSIVE01]シュート[C]威力[CPASSIVE01]+8％[C]\\n（15秒間）"
+description.zh_hans = "[CPASSIVE01]甜蜜冲锋[C]\\n山属性的队友赢得对决时：[CPASSIVE01]射门[C]威力[CPASSIVE01]+8%[C]（持续15秒）"
+description.zh_hant = "[CPASSIVE01]甜蜜衝鋒[C]\\n山屬性的隊友贏得對決時：[CPASSIVE01]射門[C]威力[CPASSIVE01]+8%[C]（持續15秒）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01002140"
+hair = "#5D5A2D"
+face = "#EFAD6B"
+iris = ""
+skin = "#EFAD6B"

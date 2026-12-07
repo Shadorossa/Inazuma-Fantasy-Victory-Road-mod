@@ -1,0 +1,36 @@
+type = "VRFW.Kit"
+schema = 1
+
+# The outfit's kit (uniform_config): the same clothes as fielder and keeper, home and away.
+[[add]]
+id = "ryusuke_outfit"
+game_id = "inazumafantasy_uni_ryusuke_outfit"
+[[add.model]]
+type = 0
+fielder = "u90720000_10"
+keeper = "u90720000_10"
+[[add.model]]
+type = 1
+fielder = "u90720000_10"
+keeper = "u90720000_10"
+
+[[add.clothes]]
+id = "u90720000_10"
+rows = [
+  ["_uniform/u90720000/u90720000.g4md", "_uniform/u90720000/u90720000_10.g4tx", 0, 0, 0, 0, "_uniform/u90720000/u90720000_skin.g4md", "_uniform/sk000101/sk000101_10.g4tx", 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0],
+]
+
+# The own-clothes miniface bust of this character (u90720000_10_l.g4tx): the game draws it under the face icon
+# wherever no team kit dresses the card, and names it after the clothes texture.
+# Git-ignored: frozen in `_frozen_assets.tsv` beside the files (family `release_assets`).
+[[add.game_file]]
+folder = "ryusuke_outfit/uniform"
+game_path = "menu/200_icon/10_icon_chr/uniform"
+
+[[add.mesh]]
+files = "ryusuke_outfit/u90720000"
+id = "u90720000"
+# Ryusuke Kyubi's school uniform and shoes: one full-body clothes model with its skin part, his own and an outfit.
+format = "native"
+game_path = "chr/_uniform/u90720000"
+kind = "kit"

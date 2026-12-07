@@ -1,0 +1,89 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "maximino_cruz"  # Maximino Cruz
+
+[edit.moves]
+whs00750 = 1  # Gaia Break
+who00590 = 25  # Air Ride
+who00040 = 30  # Illusory Ball
+whs00560 = 38  # Revolution V
+
+[[edit.cards]]
+id = "c03032290"  # MF/FW · wind
+rank = 3
+growth = "normal"
+stats = { kick = 221, control = 259, technique = 294, pressure = 219, physical = 174, intelligence = 267, agility = 194, freedom = 7 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03032290"
+tags = ["speedster", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03032290_giant_stride"
+blocks = ["ie3_movespeed_team_8_little_gigantes", "ie3_card_c03032290"]
+icon = "VictoryRoadDeluxe.passive_speed_team"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03032290"
+passive = "c03032290_giant_stride"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.MoveSpeed]]
+id = "ie3_movespeed_team_8_little_gigantes"
+percent = 8
+target = "team"
+trait = "ie3_trait_little_gigantes"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03032290"
+passive = "signature_c03032290"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03032290"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Giant Stride[C]\\nMove speed [CPASSIVE01]+8%[C]\\nfor every teammate from [CPASSIVE01]Little Gigantes[C]"
+description.es = "[CPASSIVE01]Paso de gigante[C]\\nVelocidad de movimiento [CPASSIVE01]+8 %[C]\\npara cada aliado de [CPASSIVE01]Pequeños Gigantes[C]"
+description.fr = "[CPASSIVE01]Pas de géant[C]\\nVitesse de déplacement [CPASSIVE01]+8 %[C]\\npour chaque allié de [CPASSIVE01]Petits géants[C]"
+description.de = "[CPASSIVE01]Riesenschritt[C]\\nLaufgeschwindigkeit [CPASSIVE01]+8 %[C]\\nfür jeden Mitspieler von [CPASSIVE01]Little Gigantes[C]"
+description.it = "[CPASSIVE01]Passo da gigante[C]\\nVelocità di movimento [CPASSIVE01]+8%[C]\\nper ogni alleato di [CPASSIVE01]Piccoli Giganti[C]"
+description.pt = "[CPASSIVE01]Passo de gigante[C]\\nVelocidade de movimento [CPASSIVE01]+8%[C]\\npara cada aliado de [CPASSIVE01]Pequenos Gigantes[C]"
+description.ja = "[CPASSIVE01]巨人の一歩[C]\\n[CPASSIVE01]リトルギガント[C]の味方全員の移動速度[CPASSIVE01]+8％[C]"
+description.zh_hans = "[CPASSIVE01]巨人之步[C]\\n所有[CPASSIVE01]小巨人[C]的队友的移动速度[CPASSIVE01]+8%[C]"
+description.zh_hant = "[CPASSIVE01]巨人之步[C]\\n所有[CPASSIVE01]小巨人[C]的隊友的移動速度[CPASSIVE01]+8%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03032290"
+hair = "#694336"
+face = "#B47641"
+iris = "#000000"
+skin = "#B47641"

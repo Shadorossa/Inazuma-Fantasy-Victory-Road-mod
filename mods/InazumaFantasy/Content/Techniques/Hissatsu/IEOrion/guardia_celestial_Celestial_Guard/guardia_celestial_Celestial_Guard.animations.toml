@@ -1,0 +1,86 @@
+type = "VRFW.Animation"
+schema = 2
+owner = "match"
+
+# Guardia celestial: Ultramanos magicas without the two side giants: their actors and placement points are hidden in
+# every cut and the two cuts that only show them (c0400, c0500) are dropped. The sound effect is spliced to match
+# (Content/Techniques/Hissatsu/IEOrion/guardia_celestial_Celestial_Guard/Sounds/guardia_celestial.toml). No cut plays
+# the pooled speed lines `ega0001` (owner 2026-12-06: the move has no lines behind it; a round rainbow area instead,
+# Effects/guardia_celestial.toml).
+
+[[add]]
+id = "guardia_celestial"
+base = "whk01660"
+game_id = "ev63_81660"
+sound_cue = "ev63_81660_me"
+cuts = [
+  { cut = "c0100", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0200", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0300", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0600", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0701", hide = ["ega0001"] },
+]
+
+[[add]]
+id = "guardia_celestial_fail"
+base = "whk01660"
+base_event = "fail"
+game_id = "ev63_81661"
+sound_cue = "ev63_81661_me"
+cuts = [
+  { cut = "c0100", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0200", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0300", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0600", hide = ["ev63_01490_s00_p<VARIATION>", "ev63_01491_s00_p<VARIATION>", "point_s80", "point_s81", "ega0001"] },
+  { cut = "c0702", hide = ["ega0001"] },
+]
+
+# The cuts with the rainbow dome (c0020-c0040, Effects/guardia_celestial.toml) are seen from outside it, whole round the
+# keeper (owner 2026-12-06): each cut's own camera pulled back 20 m along its view, raised over the dome and
+# a little wider, its motion and timing kept.
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial"
+cut = "c0020"
+preset = "offset"
+distance = 20.0
+pitch = 40.0
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial"
+cut = "c0030"
+preset = "offset"
+distance = 20.0
+pitch = 40.0
+zoom = 0.7
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial"
+cut = "c0040"
+preset = "offset"
+distance = 20.0
+pitch = 20.0
+zoom = 0.85
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial_fail"
+cut = "c0020"
+preset = "offset"
+distance = 20.0
+pitch = 40.0
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial_fail"
+cut = "c0030"
+preset = "offset"
+distance = 20.0
+pitch = 40.0
+zoom = 0.7
+
+[[VRFW.AnimationCamera]]
+event = "InazumaFantasy.guardia_celestial_fail"
+cut = "c0040"
+preset = "offset"
+distance = 20.0
+pitch = 20.0
+zoom = 0.85

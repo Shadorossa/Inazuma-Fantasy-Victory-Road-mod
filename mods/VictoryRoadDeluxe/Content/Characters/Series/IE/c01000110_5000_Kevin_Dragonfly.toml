@@ -1,0 +1,98 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "c01000110_5000"  # Kevin Dragonfly
+celebrations = ["VictoryRoadDeluxe.cross_someoka"]
+celebration_auto = "VictoryRoadDeluxe.cross_someoka"
+
+moves = [
+  { move = "whs00060", level = 1 },                         # Dragon Crash
+  { move = "whs01030", level = 1 },                         # Dragon Slayer
+  { move = "whs00830", level = 18 },                        # Wyvern Crash
+  { move = "whs00840", level = 32 },                        # Wyvern Blizzard
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = 0, level = 0 },                                  # (empty)
+  { move = "wks00050", level = 1 },                         # Musashi
+]
+
+[[edit.cards]]
+id = "c01000110_5000"  # FW/MF · forest
+rank = 3
+growth = "normal"
+stats = { kick = 302, control = 255, technique = 178, pressure = 153, physical = 250, intelligence = 178, agility = 176, freedom = 137 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01000110_5000"
+tags = ["striker", "rebel"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Kevin Dragonfly: Rebel Wyvern
+[[edit.embed.add]]
+id = "c01000110_5000_rebel_wyvern"
+blocks = ["ie1_count_rebel_team_max3", "ie1_techniquepower_self_shoot_5", "ie1_card_c01000110_5000"]
+icon = "VictoryRoadDeluxe.passive_shoot_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01000110_5000"
+passive = "c01000110_5000_rebel_wyvern"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.Count]]
+id = "ie1_count_rebel_team_max3"
+trait = "ie1_trait_rebel"
+side = "team"
+max = 3
+others = true
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01000110_5000"
+passive = "signature_c01000110_5000"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01000110_5000"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Rebel Wyvern[C]\\nPer «Rebel» teammate on the pitch: [CPASSIVE01]shot[C] power [CPASSIVE01]+5%[C]\\n(max 3)"
+description.es = "[CPASSIVE01]Guiverno insumiso[C]\\nPor cada compañero «Rebelde» en el campo:\\npoder de [CPASSIVE01]tiro[C] [CPASSIVE01]+5 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Vouivre rebelle[C]\\nPar coéquipier «Rebelle» sur le terrain :\\npuissance de [CPASSIVE01]tir[C] [CPASSIVE01]+5 %[C] (max 3)"
+description.de = "[CPASSIVE01]Rebellischer Lindwurm[C]\\nPro «Rebell»-Mitspieler auf dem Platz:\\n[CPASSIVE01]Schuss[C]-Stärke [CPASSIVE01]+5 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Viverna ribelle[C]\\nPer ogni compagno «Ribelle» in campo:\\npotenza di [CPASSIVE01]tiro[C] [CPASSIVE01]+5%[C] (max 3)"
+description.pt = "[CPASSIVE01]Wyvern rebelde[C]\\nPor cada colega «Rebelde» em campo:\\npoder de [CPASSIVE01]chute[C] [CPASSIVE01]+5%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]反逆の飛竜[C]\\nピッチ上の「反逆者」の味方1人につき：\\n[CPASSIVE01]シュート[C]威力[CPASSIVE01]+5％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]叛逆飞龙[C]\\n场上每有1名「叛逆」的队友：[CPASSIVE01]射门[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+description.zh_hant = "[CPASSIVE01]叛逆飛龍[C]\\n場上每有1名「叛逆」的隊友：[CPASSIVE01]射門[C]威力[CPASSIVE01]+5%[C]\\n（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01000110_5000"
+hair = "#C1706C"
+face = "#C9966B"
+iris = "#0F0901"
+skin = "#C9966B"

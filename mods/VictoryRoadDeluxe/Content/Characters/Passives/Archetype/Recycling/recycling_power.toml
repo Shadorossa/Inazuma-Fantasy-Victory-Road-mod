@@ -1,0 +1,64 @@
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+
+# A «Reciclaje» archetype passive (docs/plans/vrd-archetype-recycling.md): the team's focus duel AT / DF + its value in % per 30 PEG / SP the team spent this match (at most 40 %; the effect: Content/Characters/Passives/Archetype/Recycling/Passives/recycling.toml).
+# Always declared, so the cards and stored choices that hold it stay valid while the PEG option «keshin_points» is
+# off (Content/Characters/Passives/Archetype/Recycling/recycling_passives.toml hides it then). Built like the game's ps10053 (the team passive
+# summary row, GRAND_TOTAL_INFO order 101 so the archetype pick counts it) without a build icon: the archetype is
+# the declared one (Content/Characters/Passives/Archetype/Recycling/recycling.toml). The timing 951 leaves the effect to the
+# passive engine. Its ids are the CRC-32 of the keys.
+[[VRFW.HissatsuPassiveEffectDef]]
+id = "victoryroaddeluxe_recycling_power_effect"
+info = [5, 0, 0]
+entries = [
+  ["EXEC_TIMING_DATA", 951],
+  ["TARGET_DATA", 4],
+  ["EXEC_DATA", 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_BEG", 1],
+  ["EFFECT_DATA", 0x713C7D84, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A],
+  ["EFFECT_DATA_LIST_END"],
+  ["GRAND_TOTAL_INFO", 0xED2A8C90, 101, 40],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_BEG", 1],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA", 4],
+  ["GRAND_TOTAL_INFO_BUFF_ICON_DATA_LIST_END"],
+]
+
+# effects: the definition above (0xCA937B28, the CRC-32 of its id) and the value the texts show as <VALUE>;
+# desc_text: the text below (0x61A4E568, the CRC-32 of its id)
+[[VRFW.HissatsuPassive]]
+id = "victoryroaddeluxe_recycling_power"
+from = "ps10053"
+cells = { desc_text = 0x61A4E568 }
+effects = [[0xCA937B28, 1, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A, 0xC4DC849A]]
+
+# the passive's text
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_power_desc"
+kind = "noun"
+add = true
+es = "Por cada 30 PEG/SP que gasta el equipo:\\nAT/DF del equipo en duelos [CPASSIVE01]+<VALUE> %[C] (máx. 40 %)"
+en = "Per 30 PEG/SP the team spends:\\nteam duel AT/DF [CPASSIVE01]+<VALUE>%[C] (max 40%)"
+fr = "Pour 30 PG/SP dépensés par l'équipe :\\nAT/DF de l'équipe en duel [CPASSIVE01]+<VALUE> %[C] (max 40 %)"
+de = "Je 30 KGP/SP, die das Team verbraucht:\\nAT/DF des Teams in Duellen [CPASSIVE01]+<VALUE> %[C] (max. 40 %)"
+it = "Ogni 30 PSG/SP spesi dalla squadra:\\nAT/DF della squadra nei duelli [CPASSIVE01]+<VALUE>%[C] (max 40%)"
+pt = "A cada 30 PEG/SP gastos pela equipe:\\nAT/DF da equipe em duelos [CPASSIVE01]+<VALUE>%[C] (máx. 40%)"
+ja = "チームがFSP/SPを30[消費/しょうひ]するごとに\\nチームのデュエルAT/DF[CPASSIVE01]＋<VALUE>％[C]（[最大/さいだい]40％）"
+zh_hans = "队伍每消耗30 FSP/SP：\\n队伍对决AT/DF[CPASSIVE01]+<VALUE>%[C]（最多40%）"
+zh_hant = "隊伍每消耗30 FSP/SP：\\n隊伍對決AT/DF[CPASSIVE01]+<VALUE>%[C]（最多40%）"
+
+# the effect's name in the «Habilidades pasivas» filter and the team passive summary (the GRAND_TOTAL_INFO text
+# above, 0xED2A8C90, the CRC-32 of this id)
+[[VRFW.HissatsuText]]
+id = "victoryroaddeluxe_recycling_power_total"
+kind = "noun"
+add = true
+es = "AT/DF en duelos por cada 30 PEG/SP gastados <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+en = "Duel AT/DF per 30 PEG/SP spent <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+fr = "AT/DF en duel pour 30 PG/SP dépensés <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+de = "Duell-AT/DF je 30 verbrauchte KGP/SP <PASSIVE_COLOR>+<VALUE> %[C] <OVER_PASSIVE_INFO>"
+it = "AT/DF nei duelli ogni 30 PSG/SP spesi <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+pt = "AT/DF em duelos a cada 30 PEG/SP gastos <PASSIVE_COLOR>+<VALUE>%[C] <OVER_PASSIVE_INFO>"
+ja = "FSP/SP30[消費/しょうひ]ごとのデュエルAT/DF<PASSIVE_COLOR>＋<VALUE>％[C]<OVER_PASSIVE_INFO>"
+zh_hans = "每消耗30 FSP/SP的对决AT/DF<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"
+zh_hant = "每消耗30 FSP/SP的對決AT/DF<PASSIVE_COLOR>+<VALUE>%[C]<OVER_PASSIVE_INFO>"

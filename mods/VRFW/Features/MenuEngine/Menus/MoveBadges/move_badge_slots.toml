@@ -1,0 +1,385 @@
+type = "VRFW.Menu"
+# The badge strip of the retail move rows (VRFW move badges, docs/internal/types/technique.md §4c): every mod's badges
+# of a row sit in one row from right to left, the first in the row's own badge quad, the second and third in slots 2
+# and 3 left of it at a fixed step, never on top of each other or over the AT number. Every slot is its own layer, one
+# instance per move row, hung on the row's _pos_base01 by a NullLayerIndexName attach row (row instance i carries slot
+# instance i). The slot layers are registered for their rows and filled by the graft vrfw_move_badges; the plate slot
+# objects (vrfw_badge_slot2/3_plate) serve every layer that shows the retail plate object or a copy of it.
+# * Objects: copies of the row objects without their attach, touch and pad blocks, on copied layouts where only the badge
+#   quad _icon_sp_sub_dmy01 is left (moved under the output joint; every other group scaled to 0).
+# * Anchor: a slot keeps the retail quad's own size and place from the row layout and only moves left by `offset`, so
+#   every slot sits on the retail badge's baseline (_pos_base01 is the identity in both layouts, so moving the quad
+#   under the output joint keeps its place).
+# * Step: (k - 1) steps left of the retail quad for slot k, one step = the badge box (27 / 30) + a 4-unit gap = 31 units
+#   on the match rows (quad 34), 34 units on the player page rows (quad 38).
+# * Layers: in the row's layer group with the default flags (the screen opens and closes them; the graft hides an
+#   unclaimed instance at its setup), with the count, align and scale of the row layer they hang on. Where the row is in no
+#   group (shop_menu) the slot joins none either and opens and closes with its row instance. A slot the script opened by
+#   hand stayed outside the screen's close and could hold it closing for ever (docs/framework/paint.md §5, 2026-12-04).
+schema = 2
+
+# ---- match command rows (soccer08_10): retail quad 34 x 34, one step 31
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer08_10_output"
+offset = [-31.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_pos_cmd_base_sp_effect01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm"
+joint = "_pos_cmd_tp_cube01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+from = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer08_10_output"
+offset = [-62.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_pos_cmd_base_sp_effect01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm"
+joint = "_pos_cmd_tp_cube01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot2_row"
+from = "soccer08_10_focus_battle_skill_cmd"
+priority = 302
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting", "MenuVirtualPadComponent"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot2.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot3_row"
+from = "soccer08_10_focus_battle_skill_cmd"
+priority = 302
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting", "MenuVirtualPadComponent"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer08/soccer08_10/soccer08_10_vrfw_badge_slot3.g4pkm" } },
+]
+
+# Row instance i carries instance i of both slots on _pos_base01 (the command rows and their override rows).
+[[VRFW.MenuObjectSet]]
+object = "soccer08_10_focus_battle_skill_cmd"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_cmd" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_cmd" }] },
+]
+
+[[VRFW.MenuObjectSet]]
+object = "soccer08_10_skill_cmd_override"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_cmd_override" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_cmd_override" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_badge_slot2_cmd", object = "vrfw_badge_slot2_row", count = 6, align = [0, 0], scale = 1, after = "soccer08_10_cmd_act_skill_cmd", groups = [{ group = "soccer_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd" }, { group = "soccer_battle_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_badge_slot3_cmd", object = "vrfw_badge_slot3_row", count = 6, align = [0, 0], scale = 1, after = "vrfw_badge_slot2_cmd", groups = [{ group = "soccer_command_action_menu", after = "vrfw_badge_slot2_cmd" }, { group = "soccer_battle_command_action_menu", after = "vrfw_badge_slot2_cmd" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_badge_slot2_cmd_override", object = "vrfw_badge_slot2_row", count = 4, align = [0, 0], scale = 1, after = "soccer08_10_cmd_act_skill_cmd_override", groups = [{ group = "soccer_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd_override" }, { group = "soccer_battle_command_action_menu", after = "soccer08_10_cmd_act_skill_cmd_override" }] }
+
+[[VRFW.MenuPatch]]
+menu = "soccer_command_action_menu"
+add_layer = { name = "vrfw_badge_slot3_cmd_override", object = "vrfw_badge_slot3_row", count = 4, align = [0, 0], scale = 1, after = "vrfw_badge_slot2_cmd_override", groups = [{ group = "soccer_command_action_menu", after = "vrfw_badge_slot2_cmd_override" }, { group = "soccer_battle_command_action_menu", after = "vrfw_badge_slot2_cmd_override" }] }
+
+# ---- player page and chara edit rows (soccer11_09): retail quad 38 x 38, one step 34
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer11_09_output"
+offset = [-34.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer11_09_output"
+offset = [-68.0, 0.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot2_plate"
+from = "soccer11_09_formation_chara_skill"
+priority = 303
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot2.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot3_plate"
+from = "soccer11_09_formation_chara_skill"
+priority = 303
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_slot3.g4pkm" } },
+]
+
+# Row instance i carries instance i of both slots on _pos_base01 (every screen that shows these rows).
+[[VRFW.MenuObjectSet]]
+object = "soccer11_09_formation_chara_skill"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_skill" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_skill" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_skill", groups = [{ group = "personal_plate_menu", after = "vrfw_badge_slot2_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_datafile"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_skill", groups = [{ group = "personal_plate_menu", after = "vrfw_badge_slot2_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_mode_change"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "personal_plate_menu_for_mode_change", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "personal_plate_menu_for_mode_change"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_skill", groups = [{ group = "personal_plate_menu_for_mode_change", after = "vrfw_badge_slot2_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_aura_skill_menu"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 4, align = [3, 8], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "equip_aura_skill_menu", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "equip_aura_skill_menu"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 4, align = [3, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_skill", groups = [{ group = "equip_aura_skill_menu", after = "vrfw_badge_slot2_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "sub_window"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "soccer11_09_formation_chara_skill", groups = [{ group = "sub_window_group", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "sub_window"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 6, align = [3, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_skill", groups = [{ group = "sub_window_group", after = "vrfw_badge_slot2_skill" }] }
+
+# The retail shop_menu keeps its move rows outside every layer group (shop_menu_buy lists 60 of the 74 layers, never
+# soccer11_09_formation_chara_skill): the slot layers join no group either, like the row they hang on.
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 6, align = [3, 8], scale = 1, after = "soccer11_09_formation_chara_skill" }
+
+[[VRFW.MenuPatch]]
+menu = "shop_menu"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 6, align = [3, 8], scale = 1, after = "vrfw_badge_slot2_skill" }
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_parts_menu_status"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 3, align = [0, 0], scale = 1, after = "soccer11_09_formation_chara_skill", groups = [{ group = "chara_edit_parts_menu_status", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_parts_menu_status"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 3, align = [0, 0], scale = 1, after = "vrfw_badge_slot2_skill", groups = [{ group = "chara_edit_parts_menu_status", after = "vrfw_badge_slot2_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_parts_menu_status_ability_learning"
+add_layer = { name = "vrfw_badge_slot2_skill", object = "vrfw_badge_slot2_plate", count = 2, align = [0, 0], scale = 1, after = "soccer11_09_formation_chara_skill", groups = [{ group = "chara_edit_parts_menu_status_ability_learning", after = "soccer11_09_formation_chara_skill" }] }
+
+[[VRFW.MenuPatch]]
+menu = "chara_edit_parts_menu_status_ability_learning"
+add_layer = { name = "vrfw_badge_slot3_skill", object = "vrfw_badge_slot3_plate", count = 2, align = [0, 0], scale = 1, after = "vrfw_badge_slot2_skill", groups = [{ group = "chara_edit_parts_menu_status_ability_learning", after = "vrfw_badge_slot2_skill" }] }
+
+# ---- move list rows of ability_list_menu (team08_02_ability_list_item): the row has no badge quad of its own, so its
+# three badges sit in slots 1-3 (soccer11_09 quad 38 x 38, one step 42) left of the row's «E» box (_pos_equip01 at x 620,
+# the check mark at 600): slot 1 is x 558..596, slot 2 516..554, slot 3 474..512, top y 14 (the «E» box's top, 15).
+# The quads are placed by `translate` (their own place in the row's frame: _pos_base01 of team08_02 and of soccer11_09
+# are both the identity), never by `offset`: `from` copies soccer11_09 WITH the other mods' edits, and BasicQOL moves the
+# player page's badge quad to (168, 49), which put every list badge 44 px right and 30 px up, over the «E» box and above
+# the row (owner capture 2026-12-07). The row's name box narrows for the badges it shows (graft vrfw_move_badges `text`).
+# Each quad hangs on the slot layout's
+# soccer11_09_output (identity; _pos_base01 and _pos_base02 with the rest of the plate scaled to 0), the joint
+# VRFW.move_badges.set_row_shift moves when the row hides its counters (unlimited copies:
+# docs/framework/unlimited-copies.md). A joint moves only under a joint that comes before it in the layout:
+# _pos_base02 comes after the quad, so a layout that hung the quad there was refused and the list never loaded.
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list1.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list1.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer11_09_output"
+translate = [558.0, 14.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list1.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list1.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list2.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list2.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer11_09_output"
+translate = [516.0, 14.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list2.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list2.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list3.g4pkm"
+from = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm"
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list3.g4pkm"
+joint = "_icon_sp_sub_dmy01"
+parent = "soccer11_09_output"
+translate = [474.0, 14.0, 0.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list3.g4pkm"
+joint = "_pos_base01"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuLayout]]
+file = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list3.g4pkm"
+joint = "_pos_base02"
+scale = [0.0, 0.0, 1.0]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot1_list_item"
+from = "soccer11_09_formation_chara_skill"
+priority = 303
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list1.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot2_list_item"
+from = "soccer11_09_formation_chara_skill"
+priority = 303
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list2.g4pkm" } },
+]
+
+[[VRFW.MenuObject]]
+name = "vrfw_badge_slot3_list_item"
+from = "soccer11_09_formation_chara_skill"
+priority = 303
+remove_block = ["CMenuAttachLocator", "MenuCollisionSetting"]
+set = [
+    { parameter = "SkeletonAnime", match = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09.g4pkm" }, values = { 1 = "common/menu/00_soccer/soccer11/soccer11_09/soccer11_09_vrfw_badge_list3.g4pkm" } },
+]
+
+# Row instance i carries instance i of the three slots on _pos_base01.
+[[VRFW.MenuObjectSet]]
+object = "team08_02_ability_list_item"
+add = [
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot1_list" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot2_list" }] },
+    { block = "CMenuAttachLocator", parameter = "NullLayerIndexName", values = [{ crc = "_pos_base01" }, { crc = "_pos_base01" }, { crc = "vrfw_badge_slot3_list" }] },
+]
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "vrfw_badge_slot1_list", object = "vrfw_badge_slot1_list_item", count = 11, align = [1, 8], scale = 0.20000000298023224, after = "team08_02_ability_list_item", groups = [{ group = "ability_list_menu", after = "team08_02_ability_list_item" }, { group = "ability_list_menu_on_bluebg", after = "team08_02_ability_list_item" }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "vrfw_badge_slot2_list", object = "vrfw_badge_slot2_list_item", count = 11, align = [1, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot1_list", groups = [{ group = "ability_list_menu", after = "vrfw_badge_slot1_list" }, { group = "ability_list_menu_on_bluebg", after = "vrfw_badge_slot1_list" }] }
+
+[[VRFW.MenuPatch]]
+menu = "ability_list_menu"
+add_layer = { name = "vrfw_badge_slot3_list", object = "vrfw_badge_slot3_list_item", count = 11, align = [1, 8], scale = 0.20000000298023224, after = "vrfw_badge_slot2_list", groups = [{ group = "ability_list_menu", after = "vrfw_badge_slot2_list" }, { group = "ability_list_menu_on_bluebg", after = "vrfw_badge_slot2_list" }] }

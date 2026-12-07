@@ -19,6 +19,7 @@ label = { type = "string", required = true }
 pad = { type = "string", required = true }
 keyboard = { type = "string", required = true }
 screens = { type = "strings" }
+focus = { type = "string", values = ["row", "model"], doc = "the focused thing the action acts on in its screens: row (the list row) or model (a model a mod shows for it); the action acts only while VRFW.focus.kind() answers it" }
 
 [add.entry.Command]
 entry_table = "command"

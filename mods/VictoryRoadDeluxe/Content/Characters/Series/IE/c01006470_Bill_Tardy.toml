@@ -1,0 +1,84 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "bill_tardy"  # Bill Tardy
+
+[edit.moves]
+whk00030 = 12  # Fireball Knuckle
+whk00130 = 26  # Wood Chopper
+whk00280 = 37  # Table-Turner
+whk00180 = 78  # Mistral
+
+[[edit.cards]]
+id = "c01006470"  # GK/DF · mountain
+rank = 3
+growth = "normal"
+stats = { kick = 220, control = 204, technique = 189, pressure = 204, physical = 238, intelligence = 198, agility = 244, freedom = 69 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c01006470"
+tags = ["wall", "beast"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+# Bill Tardy: Impassable Barrier
+[[edit.embed.add]]
+id = "c01006470_impassable_barrier"
+blocks = ["ie1_count_own_saga_team_max3", "ie1_techniquepower_self_catch_2", "ie1_card_c01006470"]
+icon = "VictoryRoadDeluxe.passive_catch_self_count"
+caps = ["own_total"]
+
+[[edit.embed.VRFW.Character]]
+character = "c01006470"
+passive = "c01006470_impassable_barrier"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie1_card_c01006470"
+passive = "signature_c01006470"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c01006470"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Impassable Barrier[C]\\nPer teammate of his saga on the pitch:\\n[CPASSIVE01]catch[C] power [CPASSIVE01]+2%[C] (max 3)"
+description.es = "[CPASSIVE01]Barrera infranqueable[C]\\nPor cada compañero de su saga en el campo:\\npoder de [CPASSIVE01]parada[C] [CPASSIVE01]+2 %[C] (máx. 3)"
+description.fr = "[CPASSIVE01]Barrière infranchissable[C]\\nPar coéquipier de sa saga sur le terrain :\\npuissance de [CPASSIVE01]arrêt[C] [CPASSIVE01]+2 %[C] (max 3)"
+description.de = "[CPASSIVE01]Undurchdringliche Barriere[C]\\nPro Mitspieler aus seiner Saga auf dem Platz:\\n[CPASSIVE01]Fang[C]-Stärke [CPASSIVE01]+2 %[C] (max. 3)"
+description.it = "[CPASSIVE01]Barriera invalicabile[C]\\nPer ogni compagno della sua saga in campo:\\npotenza di [CPASSIVE01]parata[C] [CPASSIVE01]+2%[C] (max 3)"
+description.pt = "[CPASSIVE01]Barreira intransponível[C]\\nPor cada colega da sua saga em campo:\\npoder de [CPASSIVE01]defesa[C] [CPASSIVE01]+2%[C] (máx. 3)"
+description.ja = "[CPASSIVE01]越えられない防壁[C]\\nピッチ上の同じシリーズの味方1人につき：\\n[CPASSIVE01]キャッチ[C]威力[CPASSIVE01]+2％[C]（最大3人）"
+description.zh_hans = "[CPASSIVE01]难越屏障[C]\\n场上每有1名同系列的队友：[CPASSIVE01]扑救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+description.zh_hant = "[CPASSIVE01]難越屏障[C]\\n場上每有1名同系列的隊友：[CPASSIVE01]撲救[C]威力[CPASSIVE01]+2%[C]（最多3名）"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c01006470"
+hair = "#C1706C"
+face = "#C89150"
+iris = "#000000"
+skin = "#C89150"

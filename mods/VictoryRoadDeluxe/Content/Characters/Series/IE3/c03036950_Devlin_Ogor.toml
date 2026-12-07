@@ -1,0 +1,83 @@
+type = "VRFW.Character"
+schema = 3
+
+[[edit]]
+id = "devlin_ogor"  # Devlin Ogor
+
+[edit.moves]
+whk01710 = 11  # God Hand
+whk00530 = 30  # God Hand X
+whk00220 = 43  # Majin the Hand
+whk00170 = 52  # Gigant Wall
+
+[[edit.cards]]
+id = "c03036950"  # GK/DF · fire
+rank = 3
+growth = "normal"
+stats = { kick = 205, control = 207, technique = 184, pressure = 215, physical = 212, intelligence = 207, agility = 255, freedom = 27 }
+cells = { rogue_rarity = 1 }
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+
+[[edit.embed.VRFW.CharacterTags]]
+character = "c03036950"
+tags = ["wall", "divine"]
+
+[[edit.embed]]
+type = "VRFW.Passive"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.add]]
+id = "c03036950_cool_head_of_fire"
+blocks = ["ie3_clock_first_third", "ie3_stat_team_intelligence_3", "ie3_card_c03036950"]
+icon = "VictoryRoadDeluxe.passive_intelligence_team_clock"
+caps = ["own_total", "own_open"]
+
+[[edit.embed.VRFW.Character]]
+character = "c03036950"
+passive = "c03036950_cool_head_of_fire"
+
+[[edit.embed]]
+type = "VRFW.Passive.Block"
+schema = 1
+if_option = "own_passives"
+
+[[edit.embed.VRFW.GamePassive]]
+id = "ie3_card_c03036950"
+passive = "signature_c03036950"
+unlock = "always"
+
+[[edit.embed]]
+type = "VRFW.Hissatsu"
+schema = 3
+language = "none"
+if_option = "own_passives"
+
+[[edit.embed.VRFW.HissatsuPassive]]
+id = "signature_c03036950"
+from = "ps10020"
+effects = []
+buff_icons = []
+description.en = "[CPASSIVE01]Cool Head of Fire[C]\\nIn the first third of each half:\\nintelligence [CPASSIVE01]+3%[C] for the whole team"
+description.es = "[CPASSIVE01]Cabeza fría del fuego[C]\\nEn el primer tercio de cada parte:\\ninteligencia [CPASSIVE01]+3 %[C] para todo el equipo"
+description.fr = "[CPASSIVE01]Sang-froid du feu[C]\\nDans le premier tiers de chaque mi-temps :\\nintelligence [CPASSIVE01]+3 %[C] pour toute l'équipe"
+description.de = "[CPASSIVE01]Kühler Kopf des Feuers[C]\\nIm ersten Drittel jeder Halbzeit:\\nIntelligenz [CPASSIVE01]+3 %[C] für das ganze Team"
+description.it = "[CPASSIVE01]Sangue freddo del fuoco[C]\\nNel primo terzo di ogni tempo:\\nintelligenza [CPASSIVE01]+3%[C] per tutta la squadra"
+description.pt = "[CPASSIVE01]Cabeça fria do fogo[C]\\nNo primeiro terço de cada tempo:\\ninteligência [CPASSIVE01]+3%[C] para todo o time"
+description.ja = "[CPASSIVE01]炎の冷静沈着[C]\\n各ハーフの最初の3分の1：\\nチーム全員のインテリジェンス[CPASSIVE01]+3％[C]"
+description.zh_hans = "[CPASSIVE01]火焰之冷静头脑[C]\\n每个半场的最初三分之一：全队智慧[CPASSIVE01]+3%[C]"
+description.zh_hant = "[CPASSIVE01]火焰之冷靜頭腦[C]\\n每個半場的最初三分之一：全隊智慧[CPASSIVE01]+3%[C]"
+
+[[edit.embed]]
+type = "VRFW.Character.MiximaxPalette"
+schema = 1
+
+[[edit.embed.add]]
+character = "c03036950"
+hair = "#E1D3B8"
+face = "#E29084"
+iris = "#000000"
+skin = "#E29084"

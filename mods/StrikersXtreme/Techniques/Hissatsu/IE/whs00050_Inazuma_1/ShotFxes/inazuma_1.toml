@@ -1,0 +1,39 @@
+type = "VRFW.ShotFx"
+# Inazuma-1: the in-flight aura made from the cut-in's shot cut (c0030, frames 220-254 looped, x1): the orange and
+# yellow glow round the ball with its white front light and the lightning bolts on it, every card turned to the camera.
+# Plan: docs/plans/mods/strikersxtreme-round-auras.md. Built by the scratch replay pipeline from this recipe (no step
+# outside it); the object is the game files beside this file.
+schema = 1
+
+[[add]]
+id = "inazuma_1"
+title = "Inazuma-1"
+techniques = ["whs00050"]
+event = "ev60_00050"
+source = "ev60000500"
+object = "ev6005in00"
+cut = "c0030"
+parts = ["_100_ball_back_Light_orange", "_110_ball_back_Light_yellow", "_120_ball_front_Light", "_800_ball_thunder_1_Z", "_800_ball_thunder_2_Z", "_800_ball_thunder_3_Z", "_800_ball_thunder_5_Z", "_810_ball_thunder_4_Z", "_810_ball_thunder_6_Z"]
+kick_frame = 220
+hold_frame = 254
+flight = [220, 254]
+from_start = true
+hold_single_tracks = true
+reveal = []
+tail_fade = 0.0
+billboard = ["_100_ball_back_Light_orange", "_110_ball_back_Light_yellow", "_120_ball_front_Light", "_800_ball_thunder_1_Z", "_800_ball_thunder_2_Z", "_800_ball_thunder_3_Z", "_800_ball_thunder_5_Z", "_810_ball_thunder_4_Z", "_810_ball_thunder_6_Z"]
+side_dist = 4.0
+side_back = 0.5
+cycle = [
+  { part = "_100_ball_back_Light_orange", first = 220, last = 254 },
+  { part = "_110_ball_back_Light_yellow", first = 220, last = 254 },
+  { part = "_120_ball_front_Light", first = 220, last = 254 },
+  { part = "_800_ball_thunder_1_Z", first = 220, last = 254 },
+  { part = "_800_ball_thunder_2_Z", first = 220, last = 254 },
+  { part = "_800_ball_thunder_3_Z", first = 220, last = 254 },
+  { part = "_800_ball_thunder_5_Z", first = 220, last = 254 },
+  { part = "_810_ball_thunder_4_Z", first = 220, last = 254 },
+  { part = "_810_ball_thunder_6_Z", first = 220, last = 254 },
+  { part = "ball_Light_rol", first = 220, last = 254 },
+  { part = "ball_Light_rot", first = 220, last = 254 },
+]
